@@ -3,7 +3,7 @@
   "id": "x-2132152175891742787",
   "currentRevision": 1,
   "revisionHash": "82d91ccbcd61173e8b68e3e06f643f9d725034cdf732849e961dbc3c5d88e372",
-  "status": "needsReconciliation",
+  "status": "pendingReview",
   "reviews": [
     {
       "revision": 1,
@@ -14,13 +14,7 @@
       "reviewedAt": "2026-12-13T19:17:47.3512352+00:00"
     }
   ],
-  "approval": {
-    "kind": "human",
-    "revision": 1,
-    "revisionHash": "82d91ccbcd61173e8b68e3e06f643f9d725034cdf732849e961dbc3c5d88e372",
-    "approvedBy": "console-owner",
-    "approvedAt": "2026-12-13T19:17:56.5022238+00:00"
-  },
+  "approval": null,
   "publication": {
     "attempts": [
       {
@@ -28,12 +22,12 @@
         "id": "1849e1e2b3c44df1b3813e691a124120",
         "revision": 1,
         "revisionHash": "82d91ccbcd61173e8b68e3e06f643f9d725034cdf732849e961dbc3c5d88e372",
-        "status": "needsReconciliation",
+        "status": "notPublished",
         "startedAt": "2026-12-13T19:29:49.5229446+00:00",
         "completedAt": "2026-12-13T19:30:03.7125378+00:00",
         "postId": "",
         "postUrl": "",
-        "error": "Publication failed (WorkflowException). Reconcile before retrying."
+        "error": "Reconciled by admin:5d974553a3d74cacadf8cbfe8fd788e8: Checked the signed-in @Risersoft Posts timeline after the failed attempt: latest post remains the earlier sheet-metal bracket (2132097117342835051); no pillow-block post. The local publisher process ended. Live sample source and saved geometry now verify successfully."
       }
     ]
   }
