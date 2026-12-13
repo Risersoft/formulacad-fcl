@@ -3,7 +3,7 @@
   "id": "x-2132152175891742787",
   "currentRevision": 1,
   "revisionHash": "82d91ccbcd61173e8b68e3e06f643f9d725034cdf732849e961dbc3c5d88e372",
-  "status": "pendingReview",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 1,
@@ -12,6 +12,14 @@
       "decision": "accepted",
       "comment": "Owner confirmed the exact revision in the interactive console.",
       "reviewedAt": "2026-12-13T19:17:47.3512352+00:00"
+    },
+    {
+      "revision": 1,
+      "revisionHash": "82d91ccbcd61173e8b68e3e06f643f9d725034cdf732849e961dbc3c5d88e372",
+      "reviewer": "admin:5d974553a3d74cacadf8cbfe8fd788e8",
+      "decision": "accepted",
+      "comment": "The owner approved this exact caption and image in chat. Revision 1 is unchanged; the previous failed attempt has been reconciled as not published.",
+      "reviewedAt": "2026-12-13T19:43:11.2624122+00:00"
     }
   ],
   "approval": null,
