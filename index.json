@@ -34,7 +34,7 @@
     },
     "x-2132152175891742787": {
       "env": "Part",
-      "name": "OutreachModel",
+      "name": "Parametric Pillow-Block Bearing Mount",
       "description": "Environment: Part. Build a parametric pillow-block bearing mount (80 x 30 x 48 mm base-to-top) with a central H7-clearance bore (e.g., 22 mm OD for a 608 bearing), 4 mm retaining shoulder, two slotted M6 mounting ears (6.5 x 14 mm slots on a 60 mm pitch), and 3 mm base-to-tower fillets. Value: Demonstrates single-body parametric regeneration where changing the bearing diameter or shaft centerline height automatically updates slot clearances and wall thickness without breaking geometry checks.",
       "markdown": null,
       "file": "Samples/FCL/x-2132152175891742787-r001.fclpart",
