@@ -1,0 +1,21 @@
+{
+  "id": "run-20261213-181645-d1e2ffa0b07d4604afba9ccc291a9429",
+  "status": "running",
+  "stage": "scheduled",
+  "scheduledAt": "2026-12-13T18:16:45.9383583+00:00",
+  "startedAt": "2026-12-13T18:16:51.8250689+00:00",
+  "finishedAt": null,
+  "queries": [],
+  "candidates": [],
+  "candidatesRead": 0,
+  "candidatesConsidered": 0,
+  "selectedSourceId": "",
+  "selectionReason": "",
+  "hashtags": [],
+  "proposalIds": [],
+  "readsReserved": 0,
+  "geminiCallsReserved": 0,
+  "geminiCallsDispatched": 0,
+  "geminiCostReservedUsd": 0,
+  "failure": ""
+}
