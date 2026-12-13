@@ -1,0 +1,75 @@
+#Env Part
+
+param width:number=100 input=true name="Width (X)" group="Dimensions" unit="mm" min=20 max=500 step=1
+param base_depth:number=70 input=true name="Base Depth (Y)" group="Dimensions" unit="mm" min=15 max=500 step=1
+param upright_height:number=45 input=true name="Upright Height (Z)" group="Dimensions" unit="mm" min=10 max=500 step=1
+param thickness:number=2 input=true name="Thickness" group="Dimensions" unit="mm" min=0.5 max=20 step=0.5
+param inner_radius:number=2 input=true name="Inner Bend Radius" group="Bend" unit="mm" min=0.2 max=50 step=0.2
+
+params outer_radius=@($inner_radius + $thickness)
+params cos45=@CosDeg(45)
+params sin45=@SinDeg(45)
+params inner_mid_x=@(-$outer_radius + $inner_radius * $cos45)
+params inner_mid_y=@($outer_radius - $inner_radius * $sin45)
+params outer_mid_x=@(-$outer_radius + $outer_radius * $cos45)
+params outer_mid_y=@($outer_radius - $outer_radius * $sin45)
+
+sketch name=LProfile
+  line mode=2p p1=(0,$outer_radius) p2=(0,$base_depth)
+  line mode=2p p1=(0,$base_depth) p2=(-$thickness,$base_depth)
+  line mode=2p p1=(-$thickness,$base_depth) p2=(-$thickness,$outer_radius)
+  arc mode=3p p1=(-$thickness,$outer_radius) p2=($inner_mid_x,$inner_mid_y) p3=(-$outer_radius,$thickness)
+  line mode=2p p1=(-$outer_radius,$thickness) p2=(-$upright_height,$thickness)
+  line mode=2p p1=(-$upright_height,$thickness) p2=(-$upright_height,0)
+  line mode=2p p1=(-$upright_height,0) p2=(-$outer_radius,0)
+  arc mode=3p p1=(-$outer_radius,0) p2=($outer_mid_x,$outer_mid_y) p3=(0,$outer_radius)
+endsketch
+
+extrude name=LBody profile=#LProfile distance=$width mode=add .ry=90
+
+
+// Rounded adjustment slots and central access opening.
+sketch name=Mounting
+    circle mode=cr c=(50,35) r=11
+    line mode=2p p1=(22,40) p2=(22,50)
+    arc mode=3p p1=(22,50) p2=(25,53) p3=(28,50)
+    line mode=2p p1=(28,50) p2=(28,40)
+    arc mode=3p p1=(28,40) p2=(25,37) p3=(22,40)
+    line mode=2p p1=(72,40) p2=(72,50)
+    arc mode=3p p1=(72,50) p2=(75,53) p3=(78,50)
+    line mode=2p p1=(78,50) p2=(78,40)
+    arc mode=3p p1=(78,40) p2=(75,37) p3=(72,40)
+endsketch
+extrude name=MountCuts profile=#Mounting distance=$thickness mode=cut
+
+// A 45-degree return flange. Concept geometry, not an unfolded sheet definition.
+sketch name=ReturnProfile on=@planevor(((1,0,0)),(0,0,0))
+    line mode=2p p1=(2,44) p2=(-10,56)
+    line mode=2p p1=(-10,56) p2=(-11.4142,54.5858)
+    line mode=2p p1=(-11.4142,54.5858) p2=(0.585786,42.5858)
+    line mode=2p p1=(0.585786,42.5858) p2=(2,44)
+endsketch
+extrude name=ReturnLip profile=#ReturnProfile distance=$width mode=add
+
+// Paired reinforcing webs with circular lightening openings.
+sketch name=LeftWebProfile on=@planevor(((1,0,0)),(12,0,0))
+    line mode=2p p1=(1.5,1.5) p2=(35,1.5)
+    line mode=2p p1=(35,1.5) p2=(1.5,33)
+    line mode=2p p1=(1.5,33) p2=(1.5,1.5)
+    circle mode=cr c=(12,11) r=4.5
+endsketch
+extrude name=LeftWeb profile=#LeftWebProfile distance=2 mode=add
+
+sketch name=RightWebProfile on=@planevor(((1,0,0)),(86,0,0))
+    line mode=2p p1=(1.5,1.5) p2=(35,1.5)
+    line mode=2p p1=(35,1.5) p2=(1.5,33)
+    line mode=2p p1=(1.5,33) p2=(1.5,1.5)
+    circle mode=cr c=(12,11) r=4.5
+endsketch
+extrude name=RightWeb profile=#RightWebProfile distance=2 mode=add
+
+sketch name=RiserHoles on=@planevor(((0,-1,0)),(0,3,0))
+    circle mode=cr c=(-24,25) r=4
+    circle mode=cr c=(-24,75) r=4
+endsketch
+extrude name=RiserCuts profile=#RiserHoles distance=4 mode=cut
