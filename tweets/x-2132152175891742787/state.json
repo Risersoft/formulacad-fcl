@@ -3,7 +3,7 @@
   "id": "x-2132152175891742787",
   "currentRevision": 1,
   "revisionHash": "82d91ccbcd61173e8b68e3e06f643f9d725034cdf732849e961dbc3c5d88e372",
-  "status": "approved",
+  "status": "publishing",
   "reviews": [
     {
       "revision": 1,
@@ -42,6 +42,18 @@
         "postId": "",
         "postUrl": "",
         "error": "Reconciled by admin:5d974553a3d74cacadf8cbfe8fd788e8: Checked the signed-in @Risersoft Posts timeline after the failed attempt: latest post remains the earlier sheet-metal bracket (2132097117342835051); no pillow-block post. The local publisher process ended. Live sample source and saved geometry now verify successfully."
+      },
+      {
+        "traceId": "45376e867d54410154dc6303d9213aa5",
+        "id": "3780adf974d84a93bec196d00f91be20",
+        "revision": 1,
+        "revisionHash": "82d91ccbcd61173e8b68e3e06f643f9d725034cdf732849e961dbc3c5d88e372",
+        "status": "publishing",
+        "startedAt": "2026-12-13T19:44:31.8630715+00:00",
+        "completedAt": null,
+        "postId": "",
+        "postUrl": "",
+        "error": ""
       }
     ]
   }
