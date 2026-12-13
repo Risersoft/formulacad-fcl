@@ -3,8 +3,17 @@
   "id": "x-2132152175891742787",
   "currentRevision": 1,
   "revisionHash": "82d91ccbcd61173e8b68e3e06f643f9d725034cdf732849e961dbc3c5d88e372",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "82d91ccbcd61173e8b68e3e06f643f9d725034cdf732849e961dbc3c5d88e372",
+      "reviewer": "console-owner",
+      "decision": "accepted",
+      "comment": "Owner confirmed the exact revision in the interactive console.",
+      "reviewedAt": "2026-12-13T19:17:47.3512352+00:00"
+    }
+  ],
   "approval": null,
   "publication": {
     "attempts": []
