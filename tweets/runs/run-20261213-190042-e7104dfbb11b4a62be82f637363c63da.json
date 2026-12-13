@@ -1,24 +1,336 @@
 {
   "id": "run-20261213-190042-e7104dfbb11b4a62be82f637363c63da",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-13T19:00:42.5490471+00:00",
   "startedAt": "2026-12-13T19:00:45.0204485+00:00",
-  "finishedAt": null,
-  "queries": [],
-  "candidates": [],
-  "candidatesRead": 0,
-  "candidatesConsidered": 0,
-  "selectedSourceId": "",
-  "selectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
-  "readsReserved": 0,
+  "finishedAt": "2026-12-13T19:06:54.6688292+00:00",
+  "queries": [
+    "(\u0022text-to-CAD\u0022 OR \u0022AI CAD\u0022 OR \u0022CAD agent\u0022) (mechanical OR parametric OR engineering)",
+    "(\u0022code-first CAD\u0022 OR \u0022text-based CAD\u0022 OR CadQuery OR Build123d OR OpenSCAD)",
+    "(Zoo OR Zookeeper OR KCL) (CAD OR \u0022text-to-CAD\u0022 OR KittyCAD)"
+  ],
+  "candidates": [
+    {
+      "id": "2132086438883643705",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:18.6651701+00:00",
+      "createdAt": "2026-12-13T12:13:13+00:00",
+      "likes": 24,
+      "reposts": 5,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132152175891742787",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:25.7771195+00:00",
+      "createdAt": "2026-12-13T16:34:26+00:00",
+      "likes": 14,
+      "reposts": 3,
+      "replies": 0,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132089370416992640",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:25.7771195+00:00",
+      "createdAt": "2026-12-13T12:24:52+00:00",
+      "likes": 20,
+      "reposts": 0,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132059058953650311",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:18.6651701+00:00",
+      "createdAt": "2026-12-13T10:24:26+00:00",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 8,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2130107286202765509",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:32.3453257+00:00",
+      "createdAt": "2026-12-08T01:08:47+00:00",
+      "likes": 531,
+      "reposts": 55,
+      "replies": 31,
+      "quotes": 4,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132133846200315984",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:25.7771195+00:00",
+      "createdAt": "2026-12-13T15:21:36+00:00",
+      "likes": 10,
+      "reposts": 1,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132113487212278201",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:25.7771195+00:00",
+      "createdAt": "2026-12-13T14:00:42+00:00",
+      "likes": 0,
+      "reposts": 4,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2131122789696561237",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:32.3453257+00:00",
+      "createdAt": "2026-12-10T20:24:02+00:00",
+      "likes": 27,
+      "reposts": 4,
+      "replies": 7,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132187693794881845",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:25.7771195+00:00",
+      "createdAt": "2026-12-13T18:55:34+00:00",
+      "likes": 0,
+      "reposts": 3,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132182669320450424",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:25.7771195+00:00",
+      "createdAt": "2026-12-13T18:35:37+00:00",
+      "likes": 0,
+      "reposts": 3,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132173171122168101",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:25.7771195+00:00",
+      "createdAt": "2026-12-13T17:57:52+00:00",
+      "likes": 0,
+      "reposts": 3,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2130834087430521293",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:32.3453257+00:00",
+      "createdAt": "2026-12-10T01:16:50+00:00",
+      "likes": 19,
+      "reposts": 3,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2131033950198075675",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:32.3453257+00:00",
+      "createdAt": "2026-12-10T14:31:01+00:00",
+      "likes": 0,
+      "reposts": 11,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2131730257371869249",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:18.6651701+00:00",
+      "createdAt": "2026-12-12T12:37:53+00:00",
+      "likes": 2,
+      "reposts": 0,
+      "replies": 3,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2131090931554345115",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:18.6651701+00:00",
+      "createdAt": "2026-12-10T18:17:26+00:00",
+      "likes": 9,
+      "reposts": 0,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2131525747814674661",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:32.3453257+00:00",
+      "createdAt": "2026-12-11T23:05:14+00:00",
+      "likes": 6,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132097042981757132",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:25.7771195+00:00",
+      "createdAt": "2026-12-13T12:55:22+00:00",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2131824380162543996",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:32.3453257+00:00",
+      "createdAt": "2026-12-12T18:51:54+00:00",
+      "likes": 0,
+      "reposts": 2,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2131291289790632183",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:18.6651701+00:00",
+      "createdAt": "2026-12-11T07:33:35+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132180383391494471",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-13T19:01:25.7771195+00:00",
+      "createdAt": "2026-12-13T18:26:32+00:00",
+      "likes": 2,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    }
+  ],
+  "candidatesRead": 58,
+  "candidatesConsidered": 57,
+  "selectedSourceId": "2132152175891742787",
+  "selectionReason": "Very recent (under 3 hours old) with strong early engagement (14 likes, 3 reposts, 1 quote) and directly centered on a concrete code-first CAD engineering requirement: deterministic parametric rebuilds and geometry validation without re-calling an LLM.",
+  "hashtags": [
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2132097042981757132"
+      ],
+      "lastSeen": "2026-12-13T19:01:25.7771195+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.2362526113033852
+    },
+    {
+      "tag": "#OpenSCAD",
+      "sourceIds": [
+        "2132097042981757132",
+        "2132174856800043499"
+      ],
+      "lastSeen": "2026-12-13T19:01:25.7771195+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.8741626046844417
+    },
+    {
+      "tag": "#AI_Aruc",
+      "sourceIds": [
+        "2132161587402113472"
+      ],
+      "lastSeen": "2026-12-13T19:01:25.7771195+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Aruc",
+      "sourceIds": [
+        "2132161587402113472"
+      ],
+      "lastSeen": "2026-12-13T19:01:25.7771195+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#bambulab",
+      "sourceIds": [
+        "2132174856800043499"
+      ],
+      "lastSeen": "2026-12-13T19:01:25.7771195+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#MechanicalEngineering",
+      "sourceIds": [
+        "2131421396160962734"
+      ],
+      "lastSeen": "2026-12-13T19:01:18.6651701+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#SOLIDWORKS",
+      "sourceIds": [
+        "2131421396160962734"
+      ],
+      "lastSeen": "2026-12-13T19:01:18.6651701+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "proposalIds": [
+    "x-2132152175891742787"
+  ],
+  "readsReserved": 60,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 9,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 8,
+  "admittedAt": "2026-12-13T19:00:50.7696981+00:00",
+  "admissionDay": "2026-12-14",
   "failure": ""
 }
