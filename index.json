@@ -2,7 +2,9 @@
   "title": "FormulaCAD samples",
   "description": "Editable FCL examples and interactive CAD models.",
   "owner": {
-    "name": "Risersoft"
+    "name": "Risersoft",
+    "image": null,
+    "bio": null
   },
   "items": {
     "reinforced-bracket": {
@@ -21,6 +23,30 @@
         "FormulaCAD",
         "TextToCAD",
         "SheetMetal",
+        "CAD"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
+    },
+    "x-2132152175891742787": {
+      "env": "Part",
+      "name": "OutreachModel",
+      "description": "Environment: Part. Build a parametric pillow-block bearing mount (80 x 30 x 48 mm base-to-top) with a central H7-clearance bore (e.g., 22 mm OD for a 608 bearing), 4 mm retaining shoulder, two slotted M6 mounting ears (6.5 x 14 mm slots on a 60 mm pitch), and 3 mm base-to-tower fillets. Value: Demonstrates single-body parametric regeneration where changing the bearing diameter or shaft centerline height automatically updates slot clearances and wall thickness without breaking geometry checks.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2132152175891742787-r001.fclpart",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2132152175891742787-r001.fclpart/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "MechanicalEngineering",
         "CAD"
       ],
       "features": null,
