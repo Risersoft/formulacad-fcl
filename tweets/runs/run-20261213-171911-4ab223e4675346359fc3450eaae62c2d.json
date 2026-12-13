@@ -1,11 +1,13 @@
 {
   "id": "run-20261213-171911-4ab223e4675346359fc3450eaae62c2d",
-  "status": "running",
-  "stage": "scheduled",
+  "status": "failed",
+  "stage": "search",
   "scheduledAt": "2026-12-13T17:19:11.2402741+00:00",
   "startedAt": "2026-12-13T17:19:14.3538936+00:00",
-  "finishedAt": null,
-  "queries": [],
+  "finishedAt": "2026-12-13T17:19:34.6331396+00:00",
+  "queries": [
+    "\u0022text-to-CAD\u0022 OR \u0022AI CAD\u0022 OR \u0022code-first CAD\u0022"
+  ],
   "candidates": [],
   "candidatesRead": 0,
   "candidatesConsidered": 0,
@@ -14,8 +16,8 @@
   "hashtags": [],
   "proposalIds": [],
   "readsReserved": 0,
-  "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
-  "geminiCostReservedUsd": 0,
-  "failure": ""
+  "geminiCallsReserved": 16,
+  "geminiCallsDispatched": 1,
+  "geminiCostReservedUsd": 2,
+  "failure": "Preparation search failed (RequestFailedException)."
 }
