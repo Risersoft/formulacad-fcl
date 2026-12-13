@@ -1,14 +1,14 @@
 {
-  "title": "FormulaCAD outreach samples",
-  "description": "Editable FCL and saved CAD models from FormulaCAD outreach.",
+  "title": "FormulaCAD samples",
+  "description": "Editable FCL examples and interactive CAD models.",
   "owner": {
     "name": "Risersoft"
   },
   "items": {
     "reinforced-bracket": {
       "env": "Part",
-      "name": "Reinforced bracket",
-      "description": "AI-assisted FCL bracket concept with perforated reinforcing webs, mounting slots, central opening and a 45-degree return. A fabricated geometric concept, not a validated one-piece flat pattern or strength-rated design.",
+      "name": "Sheet-metal mounting bracket",
+      "description": "Single-piece sheet-metal bracket with five native bends, panel-local holes and slots, and a developed flat pattern. 2 mm sheet, 3 mm inside radius, K=0.4 assumption; not a manufacturing or strength certification.",
       "markdown": null,
       "file": "Samples/FCL/reinforced-bracket.fclpart",
       "build": null,
