@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "x-2132152175891742787",
+  "revision": 1,
+  "sourceId": "2132152175891742787",
+  "text": "AI-authored FCL: parametric pillow-block mount (80x30x48 mm) with 22.01 mm bore, 4 mm shoulder, two 6.5x14 mm M6 slots, 3 mm fillets, and auto-updated clearances. #FormulaCAD #MechanicalEngineering #CAD https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2132152175891742787 https://x.com/i/web/status/2132152175891742787",
+  "notes": "Automated preparation; independent Codex review pending. Selection: Very recent (under 3 hours old) with strong early engagement (14 likes, 3 reposts, 1 quote) and directly centered on a concrete code-first CAD engineering requirement: deterministic parametric rebuilds and geometry validation without re-calling an LLM.",
+  "sample": {
+    "env": "Part",
+    "name": "OutreachModel",
+    "description": "Environment: Part. Build a parametric pillow-block bearing mount (80 x 30 x 48 mm base-to-top) with a central H7-clearance bore (e.g., 22 mm OD for a 608 bearing), 4 mm retaining shoulder, two slotted M6 mounting ears (6.5 x 14 mm slots on a 60 mm pitch), and 3 mm base-to-tower fillets. Value: Demonstrates single-body parametric regeneration where changing the bearing diameter or shaft centerline height automatically updates slot clearances and wall thickness without breaking geometry checks.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2132152175891742787-r001.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2132152175891742787-r001.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "MechanicalEngineering",
+      "CAD"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2132152175891742787/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2132152175891742787-r001.fclpart": "99748c5d268a05f9d494675f6050c7ace1ef574f10b6eacab2cdf6c1cc8ec99d",
+    "Samples/FCL/.formulacad/x-2132152175891742787-r001.fclpart/manifest.json": "7e25357676b7fce39cb42514db9fee41c7da6713fb1f5a472f469e255df0ea1c",
+    "Samples/FCL/.formulacad/x-2132152175891742787-r001.fclpart/build.zip": "c797c9ef624efd3bfd86bfda0b9f4f5d55e08d0382bda5dab6e3ca14ebe4bc5c",
+    "Samples/FCL/.formulacad/x-2132152175891742787-r001.fclpart/cache.zip": "11fb80ae1328e0b40815461e49e9aca44dbf68cff308ccb4ea0e7b88f3edc0fa",
+    "Samples/FCL/.formulacad/x-2132152175891742787-r001.fclpart/thumb.png": "996d0405ed347c27e4a56fbede2d3d947d6d99cf79c7a530ab147567d4eb8f84",
+    "tweets/x-2132152175891742787/revisions/001/images/01.png": "996d0405ed347c27e4a56fbede2d3d947d6d99cf79c7a530ab147567d4eb8f84"
+  },
+  "createdAt": "2026-12-13T19:06:30.2789964+00:00"
+}
