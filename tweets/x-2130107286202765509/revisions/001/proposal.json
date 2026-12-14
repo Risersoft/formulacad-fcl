@@ -1,0 +1,47 @@
+{
+  "existingSample": {
+    "repository": "",
+    "identity": "github:samples/fcl/reinforced-bracket.fclpart",
+    "fingerprint": "6c022d00e6a24c5f7b3ca89fe05999a6e9691881e91307ef297cfb1213c30744",
+    "kind": "github",
+    "key": "reinforced-bracket",
+    "file": "Samples/FCL/reinforced-bracket.fclpart",
+    "name": "Sheet-metal mounting bracket",
+    "description": "Single-piece sheet-metal bracket with five native bends, panel-local holes and slots, and a developed flat pattern. 2 mm sheet, 3 mm inside radius, K=0.4 assumption; not a manufacturing or strength certification.",
+    "url": "https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/reinforced-bracket",
+    "imageUrl": "https://raw.githubusercontent.com/Risersoft/formulacad-fcl/bfb209351169ea4460cb2a93259a3e106008f3e5/Samples/FCL/.formulacad/reinforced-bracket.fclpart/thumb.png"
+  },
+  "version": 1,
+  "id": "x-2130107286202765509",
+  "revision": 1,
+  "sourceId": "2130107286202765509",
+  "text": "Adjust thickness, bend radius, or the K=0.4 assumption in readable FCL text for a five-bend sheet-metal bracket with a flat pattern. Explore the live model. #FormulaCAD #CAD #SheetMetal https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/reinforced-bracket https://x.com/i/web/status/2130107286202765509",
+  "notes": "Existing published sample; review contextual copy and media. Reuses the published sheet-metal mounting bracket sample, which is authored purely in readable parametric FCL text (#Env Part) with user-configurable thickness, bend radius, and K-factor inputs, five native bends, and panel-local mounting cuts.",
+  "sample": {
+    "env": null,
+    "name": "Sheet-metal mounting bracket",
+    "description": "Single-piece sheet-metal bracket with five native bends, panel-local holes and slots, and a developed flat pattern. 2 mm sheet, 3 mm inside radius, K=0.4 assumption; not a manufacturing or strength certification.",
+    "markdown": null,
+    "file": "Samples/FCL/reinforced-bracket.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2130107286202765509/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2130107286202765509/revisions/001/images/01.png": "72ac9183e247b4d86bac8900dd9b787ecb755c30157d002f21e6563711efb982"
+  },
+  "createdAt": "2026-12-14T19:46:47.0086522+00:00"
+}
