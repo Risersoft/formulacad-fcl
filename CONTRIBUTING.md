@@ -1,16 +1,12 @@
-# Contributing to FormulaCAD FCL — Language, Samples, and Library
+# Contributing to FormulaCAD FCL — Language and Examples
 
 Thanks for your interest in contributing.
 
-This repository contains the FCL specification, sample models, and the standard component library used by FormulaCAD.
+This repository contains the FCL language reference and editable sample models. Component libraries are published through the [FormulaCAD web app](https://formulacad.com/library/list), not maintained in this repository.
 
 Models defined here are executed and rendered by the FormulaCAD platform. The platform itself is not part of this repository.
 
-Before you start, it's useful to understand how this repository relates to the FormulaCAD platform:
-
-- **This repository is the publication channel.** Changes here are reviewed and then propagated into FormulaCAD's canonical cloud database, which is what the platform runs against.
-- **The cloud database is the runtime.** Users of FormulaCAD author their own components through the web editor or desktop client; those components live in their own namespaces and are not published here.
-- **Your contribution affects downstream users.** A merged correction to a library component updates the canonical cloud version on deployment, and every assembly that references it picks up the change.
+Changes here update the public reference and examples. They do not automatically publish library changes or update users' Documents and Components.
 
 Because contributions affect downstream users, we review carefully and prioritize correctness.
 
@@ -19,7 +15,7 @@ Because contributions affect downstream users, we review carefully and prioritiz
 ## What you can contribute
 
 **Library component corrections.**  
-If a dimension in a standard section is incorrect against the published standard, or a cross-section template produces incorrect geometry, submit a PR fixing it. This is the most common and highest-value contribution.
+For a published library correction, open an issue with the web library link, component key, expected values and authoritative reference. The library files are maintained outside this repository.
 
 **Specification clarifications.**  
 If language in `context.md`, `rules.catalog.json`, or `functions.json` is ambiguous or incorrect, propose clearer wording.
@@ -43,7 +39,7 @@ You may also include an implementation sketch or reference algorithm where helpf
 The parser, engine, and runtime are not part of this repository. If you think there is a language design issue, open an issue to discuss.
 
 **Platform features.**  
-Requests or changes to the FormulaCAD platform (web editor, desktop client, cloud service, rendering) are not implemented through this repository.
+Requests or changes to the FormulaCAD platform (web editor, Desktop client, cloud service, rendering) are not implemented through this repository.
 
 **Private catalogs.**  
 If your organization has a proprietary component library, that belongs in your own FormulaCAD namespace, not in this repository.
@@ -53,39 +49,22 @@ If your organization has a proprietary component library, that belongs in your o
 ## Before you open a PR
 
 1. **Check the issue tracker.** Someone may already be working on the same thing.  
-2. **Open an issue for anything non-trivial.** Dimensional corrections are usually safe to PR directly. Larger changes should start with discussion.  
+2. **Open an issue for anything non-trivial.** Small reference or sample corrections can be proposed directly. Report published library corrections as issues; larger changes should start with discussion.  
 3. **Verify against the source standard.** Cite the specific clause, table, or page that supports your change.  
 4. **Fork and branch.** One logical change per PR.
 
 ---
 
-## Correcting a library component
+## Reporting a library correction
 
-This is the most frequent contribution type.
+Open the component in the [web library](https://formulacad.com/library/list) and report:
 
-**1. Identify the error.**  
-Open the relevant `index.json` (e.g., `Library/EN/index.json`) and compare parameters against the published standard.
+- The library page link and component key.
+- The current and expected dimensions or geometry.
+- The source standard, clause, table or page supporting the correction.
+- Whether the issue concerns catalog data or the FCL definition.
 
-**2. Verify your source.**  
-Use authoritative standards (EN, IS, AISC, DIN, etc.). Commercial catalogs are acceptable secondary references where necessary.
-
-**3. Make the correction.**  
-Edit the `params` values. Keep naming and structure consistent.
-
-**4. Check template impact.**  
-Most corrections are data-only. Structural changes to FCL templates should start with an issue.
-
-**5. Submit the PR.**  
-Include:
-- Source standard and reference  
-- Values changed (before → after)  
-- Whether the change is data-only or structural  
-
-**Example PR description:**
-
-> Correcting root radius of `EN.IPE240` from 12mm to 15mm per EN 10365 Table 3.2. Template unchanged; data only.
-
-We merge quickly when the source citation is clear and the change is data-only.
+Use authoritative standards; commercial catalogs can provide secondary references where appropriate. Maintainers handle accepted library corrections in the library's own source and release workflow. Do not add replacement library directories here.
 
 ---
 
@@ -100,7 +79,7 @@ Include:
 - **Source availability** (published vs commercial)  
 - **Template reuse vs new templates**
 
-Once agreed, you can submit structured PRs.
+Maintainers will agree on the sourcing and contribution route for the web library before implementation.
 
 ---
 
@@ -162,7 +141,7 @@ Risersoft maintainers review all PRs, with domain expertise as needed.
 We aim to review simple data corrections within a few days. Larger contributions may take longer.
 
 **After merge.**  
-Changes are propagated into the FormulaCAD cloud library on deployment and affect downstream users.
+Merged reference and sample changes become available in this repository. Web library and application changes follow their own release workflow.
 
 ---
 
@@ -187,5 +166,3 @@ Keep discussions constructive. Technical disagreement is fine; disrespectful beh
 - Want to discuss ideas? Open an issue with `discussion` tag  
 
 Thanks for contributing.
-```
-

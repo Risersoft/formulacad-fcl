@@ -1,4 +1,4 @@
-# FormulaCAD FCL — Language, Samples and Library
+# FormulaCAD FCL — Language and Examples
 
 [FCL](https://formulacad.com/fcl-language) brings an Excel-like, formula-driven approach to engineering design: express dimensions and relationships as formulas, then build the model they describe. Named parameters, reusable functions and readable CAD features keep the design editable.
 
@@ -6,7 +6,7 @@
 
 **[Explore this repository's models interactively →](https://formulacad.com/repo/list/github/Risersoft/formulacad-fcl)** — view the CAD and inspect its editable FCL in your browser.
 
-This repository contains the public language reference, editable example models and standard-library definitions. The FormulaCAD application and CAD engine are separate from this repository.
+This repository contains the public language reference and editable example models. Reusable libraries are published through the FormulaCAD web app. The FormulaCAD application and CAD engine are separate from this repository.
 
 FormulaCAD connects parts, assemblies, sheet metal, 2D drafting, drawings, presentations, BOM, FEM and CAM in one formula-driven engineering environment. Architectural, structural and MEP design use the same approach and authoring tools.
 
@@ -27,9 +27,8 @@ FormulaCAD connects parts, assemblies, sheet metal, 2D drafting, drawings, prese
 | [`functions.json`](functions.json) | Expression functions and signatures. |
 | [`index.json`](index.json) | Catalog of the new samples published from this repository. |
 | [`Samples/FCL`](Samples/FCL) | Editable source for those samples. |
-| [`Library/IS`](Library/IS), [`Library/EN`](Library/EN), [`Library/AISC`](Library/AISC) | Regional steel-section catalogs and FCL definitions. |
 
-The bundled examples are maintained in FormulaCAD's [main gallery](https://formulacad.com/sample/list), rather than duplicated here. The root sample index includes only models published from this repository; it does not replace the regional library indexes.
+The bundled examples are maintained in FormulaCAD's [main gallery](https://formulacad.com/sample/list), rather than duplicated here. The root sample index includes only models published from this repository. Browse reusable libraries separately through the web links below.
 
 ## From text to CAD
 
@@ -53,13 +52,23 @@ Authorized external AI agents can also work with FormulaCAD through the applicat
 
 Published examples include their editable FCL so readers can inspect the design, change parameters and reproduce it. Sample descriptions explain relevant limitations; engineering concepts are not automatically manufacturing-ready or validated for strength.
 
-## Standard components
+## Component libraries
 
-The library contains IS, EN and AISC steel-section definitions with regional indexes and parametric FCL. Inspect the corresponding catalog for available keys and dimensions, then pass the required inputs when referencing a component. These definitions can be reviewed as text alongside the designs that use them.
+Browse the published libraries in FormulaCAD to inspect available families, member dimensions and FCL, then reference components by key in your designs. These libraries are maintained in the web app rather than duplicated in this repository.
+
+| Library | Contents |
+| --- | --- |
+| [AISC](https://formulacad.com/library/list/AISC) | American steel sections. |
+| [ALU](https://formulacad.com/library/list/ALU) | Aluminium profiles. |
+| [BIM](https://formulacad.com/library/list/BIM) | Building, equipment and services components. |
+| [EN](https://formulacad.com/library/list/EN) | European steel sections. |
+| [IS](https://formulacad.com/library/list/IS) | Indian steel sections. |
+| [SAMPLES](https://formulacad.com/library/list/SAMPLES) | Reusable example components. |
+| [Browse all libraries](https://formulacad.com/library/list) | The current published library collection. |
 
 ## Contributing and license
 
-Corrections to language guidance, sample models and library definitions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Include enough information to reproduce a modeling issue and explain the intended geometry.
+Corrections to language guidance and sample models are welcome. Report published library issues with the web link, component key and supporting reference. See [CONTRIBUTING.md](CONTRIBUTING.md). Include enough information to reproduce a modeling issue and explain the intended geometry.
 
 Repository contents are available under the [MIT License](LICENSE). Execution, rendering and application services are provided by FormulaCAD.
 
