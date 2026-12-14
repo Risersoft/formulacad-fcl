@@ -6,7 +6,7 @@
 
 **[Explore this repository's models interactively →](https://formulacad.com/repo/list/github/Risersoft/formulacad-fcl)** — view the CAD and inspect its editable FCL in your browser.
 
-This repository contains the public language reference and editable example models. Reusable libraries are published through the FormulaCAD web app. The FormulaCAD application and CAD engine are separate from this repository.
+This repository contains the AI authoring entry guide and editable example models. The deployed [FCL reference](https://formulacad.com/fcl/reference) serves shared environment guidance, rules and functions; reusable libraries are published through the FormulaCAD web app. The FormulaCAD application and CAD engine are separate from this repository.
 
 FormulaCAD connects parts, assemblies, sheet metal, 2D drafting, drawings, presentations, BOM, FEM and CAM in one formula-driven engineering environment. Architectural, structural and MEP design use the same approach and authoring tools.
 
@@ -22,13 +22,15 @@ FormulaCAD connects parts, assemblies, sheet metal, 2D drafting, drawings, prese
 
 | Path | Contents |
 | --- | --- |
-| [`context.md`](context.md) | Language context and authoring guidance. |
-| [`rules.catalog.json`](rules.catalog.json) | FCL rules and their supported arguments. |
-| [`functions.json`](functions.json) | Expression functions and signatures. |
+| [`context.md`](context.md) | Entry guide for AI and agents, with reference-loading instructions. |
 | [`index.json`](index.json) | Catalog of the new samples published from this repository. |
 | [`Samples/FCL`](Samples/FCL) | Editable source for those samples. |
 
 The bundled examples are maintained in FormulaCAD's [main gallery](https://formulacad.com/sample/list), rather than duplicated here. The root sample index includes only models published from this repository. Browse reusable libraries separately through the web links below.
+
+## Language reference
+
+Start with [context.md](context.md), then use the [public reference page](https://formulacad.com/fcl/reference) or [JSON index](https://formulacad.com/fcl/reference/index.json) to load guidance, rules and functions for your environment. Assembly also requires Part guidance and rules for inline part bodies. The app serves the deployed files directly; this repository does not maintain duplicate catalogs.
 
 ## From text to CAD
 
@@ -48,7 +50,7 @@ Documents preserve readable FCL in files. Managed components provide reusable ke
 
 Chat with FormulaCAD's [built-in assistant](https://formulacad.com/generative-ai) on the web or Desktop to create and revise editable CAD, then develop drawings and presentations from the same design. The assistant works with document context, CAD tools and build feedback; you inspect the result and choose what to apply and save.
 
-Authorized external AI agents can also work with FormulaCAD through the application's MCP capabilities. Developers building their own AI workflows can use this repository's context, catalogs and examples directly.
+Authorized external AI agents can also work with FormulaCAD through the application's MCP capabilities. Developers building their own AI workflows can start with this repository's context.md and follow its links to the shared reference.
 
 Published examples include their editable FCL so readers can inspect the design, change parameters and reproduce it. Sample descriptions explain relevant limitations; engineering concepts are not automatically manufacturing-ready or validated for strength.
 

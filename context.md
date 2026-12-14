@@ -1,16 +1,26 @@
-﻿# 📘 NOTE FOR AI — HOW TO GENERATE VALID FCL (FORMULACAD LANGUAGE)
+# FCL authoring guide for AI and agents
 
-Use this note as the **complete specification** when generating FCL.
+This is the entry guide for authoring FormulaCAD Language (FCL) using the public reference. Read it together with the relevant environment files before generating a design.
 
-Assume **no prior context**.
+## Load the reference
 
-In this session the user **may provide**:
+1. Read the [reference index](https://formulacad.com/fcl/reference/index.json). The [reference page](https://formulacad.com/fcl/reference) lists the same files for browsing.
+2. Choose the document environment. Fetch every URL in that environment's `read` list, including the [function catalog](https://formulacad.com/fcl/reference/functions.json). A relative URL is relative to https://formulacad.com.
+3. For **Assembly**, read **both Assembly and Part guidance and rules**. Apply Part operations only inside inline `part ... endpart` bodies; keep the outer document `#Env Assembly`.
+4. If a document references another design, read that source and the reference material for its environment as needed to understand it. Do not invent source names, dimensions or occurrence paths.
+5. Consult relevant [built-in examples](https://formulacad.com/sample/list), [repository examples](https://formulacad.com/repo/list/github/Risersoft/formulacad-fcl) and [library members](https://formulacad.com/library/list).
 
-* `catalog.json` — list of FCL rules and parameters
-* `functions.json` — list of allowed `@functions`
-* `components.json` — allowed external component keys
+The raw Markdown and JSON endpoints require no sign-in. The index includes content checksums and a version fingerprint. Revalidate cached references when the deployed version changes. If a required reference cannot be retrieved, report that rather than guessing unsupported syntax.
 
-Your job is to produce **syntactically valid**, **catalog-correct**, and **engine-compatible** FCL.
+## Discover component keys
+
+Library pages display exact keys for use in `child` rules. Choose a member and read its parameters; a designation alone is not necessarily its complete key. Dependencies outside the public library must be supplied with the design.
+
+## Author and verify
+
+Produce complete FCL with the correct `#Env` declaration. Preserve formulas, units and references. Ask for missing essential inputs; describe deliberate simplifications. Build and inspect the design in FormulaCAD when execution is available, using diagnostics to correct errors. If you cannot execute it, state that the source is unbuilt; never claim validation or visual inspection you did not perform. A rendered image alone does not establish engineering suitability.
+
+The sections below explain shared FCL conventions. Environment catalogs define the available rules and arguments; follow their scope and do not invent operations.
 
 ---
 
@@ -38,7 +48,7 @@ Properties:
 
 # 2. External Data You May Be Given
 
-## 2.1 `catalog.json`
+## 2.1 `rules.{env}.json`
 
 Defines all **available rules**.
 
@@ -105,19 +115,15 @@ rotation=@rotZDeg(90)
 
 ---
 
-## 2.3 `components.json`
+## 2.3 Component and library keys
 
-Defines **external components**.
+Browse https://formulacad.com/library/list, open the appropriate family/member page, and use the exact displayed Library key. For example:
 
-Used with the `child` rule.
-
-Example:
-
-```text
-child name=Beam1 key=BeamProfile
+```fcl
+child name=Channel key="IS.ISMC200"
 ```
 
-The `key` must match a component defined in `components.json`.
+Read that member's available parameters before supplying overrides. Do not invent keys. For other referenced designs, use only definitions and dependencies that the user has provided or made available.
 
 ---
 
@@ -132,6 +138,21 @@ params name=value
 params name:type=value
 params a=10, b=20, c=30
 ```
+
+Use singular `param` for one declaration with viewer metadata. It uses the same
+parameter scope and evaluator as compact `params`:
+
+```text
+param width:number=100mm input=true name="Width" group="Size" unit="mm" min=10 max=200 step=5
+param size:string="S" input=true choices=[["S","Small"],["L","Large"]]
+```
+
+Supported metadata: `name`, `notes`, `group`, `unit`, `input`, `inprint`,
+`inputformula`, `check`, `order`, `min`, `max`, `step`, `control`, and `choices`.
+Metadata values are literals; formula attributes contain quoted expressions.
+Only eligible inputs are exposed by the viewer. Bounds and choices are validated
+by the shared evaluator as well as the controls. Duplicate declarations in the
+same scope (including mixed `param`/`params`) and duplicate metadata are errors.
 
 Rules:
 
@@ -383,256 +404,6 @@ Do **not repeat the feature key** on continuation lines.
 
 ---
 
-# 5. Environments
-
-FCL has four environments.
-
----
-
-## 5.1 Part Environment (`EnvPart`)
-
-Contains:
-
-* `sketch ... endsketch`
-* `curve ... endcurve`
-* 2D geometry
-* reusable section/path definitions
-* 3D operations such as `extrude`, `revolve`, `sweep`, and `loft`
-
-Example:
-
-```text
-sketch name=base
-  rect p1=(0,0) p2=(100,50) mode=2p
-endsketch
-
-extrude profile=#base distance=10 mode=add
-```
-
-Explicit-function form is also valid:
-
-```text
-sketch name=base
-  rect p1=@point(0,0) p2=@point(100,50) mode=2p
-endsketch
-```
-
-### Sketch plane placement
-
-`sketch` may also be created on an explicit plane using `on=...` when the catalog supports it.
-
-Example:
-
-```text
-sketch name=sec on=@plane((0,0,0),((0,0,1)))
-  circle c=(0,0) r=8 mode=cr
-endsketch
-```
-
-Use explicit sketch planes when the section orientation is an important part of the geometry, especially for 3D sweep rails.
-
-Supports **topology tags**.
-
-### `curve ... endcurve`
-
-Use `curve` blocks for reusable path/section geometry that is referenced later by other features.
-
-Typical use cases:
-
-* `sweep` path curves
-* `loft` section curves
-* standalone 3D circles, splines, and helices
-
-Example:
-
-```text
-curve name=rail
-  spline
-    pointlist=[(0,0,0),(40,0,20),(80,20,40),(120,20,80)]
-endcurve
-```
-
-### Sweep and loft guidance
-
-* `sweep` typically uses a **sketch** as the profile/section and a **curve** as the path.
-* `loft` typically uses a list of **curve** sections.
-* Keep section definitions clean and explicit.
-* Prefer named references such as `profile=#sec`, `path=#rail`, and `sections=[#c0,#c1,#c2]`.
-
-### Important modeling guidance for users
-
-* For `sweep`, the profile should normally be a **closed sketch** when a solid result is desired. Nested closed loops may produce hollow sections.
-* For `loft`, all sections should be mutually compatible. In practice, keep the same section family across the loft when possible.
-* For `loft`, avoid mixing unrelated section structures unless you know the engine supports that combination.
-* For 3D curves (circles, arcs), `normal=((x,y,z))` defines the plane orientation. Without it, a default plane is assumed.
-* For vectors/axes, use **double parentheses**: `((x,y,z))`. Single parentheses denote points.
-* `helix` is a path-style curve rule. It is useful as sweep rail geometry and should normally be defined inside a `curve` block.
-* For helix-based sweeps, the profile sketch should be defined on a plane derived from the helix start frame (e.g., via @CurvePlane(...)), unless there is a deliberate and justified alternative.
-* The helix start frame refers to a coordinate frame aligned with the curve at its start (typically tangent direction with a stable normal/binormal basis).
-* Do not assume a profile drawn on the default XY plane will sweep correctly along a helix.
-* In general, use placement/transform operations for positioning geometry. However, when the sweep rail is strongly 3D (such as a helix), orientation must be encoded at the sketch-plane level rather than via post-placement transforms.
-* When generating FCL, do not rely on implicit sweep behavior to reorient profiles, as this can introduce unintended twist or misalignment.
-* If you specify a sketch plane using `on=...`, do not apply additional transforms or rely on sweep behavior to change its orientation. The specified plane is the sole source of orientation for that sketch.
-* Implicit Booleans: Closed profiles inside another closed profile on the same sketch are automatically treated as holes upon extrusion.
-* Native Z-Axis: 3D primitives like cylinder, cone, and torus build natively along the Z-axis. Stack them vertically by applying Z-translations (.translate = @vector(0, 0, Z)) to their parent component.
-
----
-
-## 5.2 Assembly Environment (`EnvAsm`)
-
-Contains:
-
-* `child`
-* inline `part`
-* inline `assembly`
-* placement operations
-
-### Placement rule
-
-External components → use `child`.
-
-Inline components → use placement operations directly on the inline container.
-
-Never instantiate an inline component using `child`.
-
-> Inline `assembly` blocks support the same placement operations as `part`, including `.translate`, `.rx`, `.ry`, `.rz`, `.rotation`, and constraint calls.
-
----
-
-## 📦 Inline Assembly Example (showing placement)
-
-```text
-assembly name=Frame
-
-    params span=400, height=300
-
-    // Place entire sub-assembly
-    .translate = ((100,0,0))
-    .rz = 15
-
-    // Inline parts
-    part name=Leg qty=2
-        .translate = (( $index * $span , 0 , 0 ))
-
-        sketch name=base
-            rect p1=(0,0) p2=(40,40) mode=2p
-        endsketch
-
-        extrude profile=#base distance=$height mode=add
-    endpart
-
-    // External component
-    child name=Beam key=BeamProfile
-        .translate = ((0,0,$height))
-        .rx = 90
-
-endassembly
-```
-
----
-
-### Inline container semantics (`qty`, `$index`, `newdef`)
-
-Inline `part` and `assembly` blocks may specify `qty` to create multiple instances.
-
-```text
-part name=Panel qty=10
-```
-
-`$index` is **1-based** and is available inside the container body.
-
-Two evaluation modes exist:
-
-#### Shared definition (default)
-
-```text
-part name=Panel qty=10
-```
-
-* geometry and params are evaluated **once** using `$index = 1`
-* the same definition is reused
-* placement operations are evaluated per instance
-
-#### Per-instance definition
-
-```text
-part name=Panel qty=10 newdef=true
-```
-
-* the container body is evaluated per instance
-* `$index` may affect:
-
-  * params
-  * geometry
-  * placement
-* each instance becomes a separate definition
-
-Use `newdef=true` when geometry varies across instances.
-
----
-
-### Placement operations
-
-Placement operations:
-
-```text
-.translate
-.rx
-.ry
-.rz
-.rotation
-.constraint calls
-```
-
-Rules:
-
-* may appear anywhere inside the container body
-* are executed **in the order written**
-* evaluated per instance
-* All transformations are applied to the primitive at the origin in the order they are written.
-
-Placement may:
-
-* use `$index` directly
-* use parameters
-
-If placement depends on parameters that themselves depend on `$index`, use `newdef=true`.
-
----
-
-## 5.3 2D Environment (`Env2d`)
-
-Optional blocks:
-
-```text
-block ... endblock
-```
-
-Geometry may also appear directly.
-
----
-
-## 5.4 Drawing Environment (`EnvDraw`)
-
-Contains:
-
-```text
-sheet ... endsheet
-```
-
-Drawing rules may include:
-
-* views
-* sections
-* detail views
-* balloons
-* leaders
-* dimensions
-* tables
-* BOM tables
-
----
-
 # 6. Expressions
 
 Expressions must be explicitly evaluated using `@(...)` when they appear as top-level values.
@@ -687,143 +458,6 @@ circle
 
 ```text
 1,2,3
-```
-
----
-
-# 8. The `child` Rule (Assembly Placement)
-
-Placement uses **ordered inline placement operations**.
-
-Two syntaxes exist.
-
-### Assignment form
-
-```text
-.rx = 90
-.translate = @vector(10,0,0)
-.rotation = @rotZDeg(90)
-```
-
-Shorthand form may also be used where appropriate:
-
-```text
-.translate = ((10,0,0))
-```
-
-### Call form
-
-```text
-.xy : mate(yz,2)
-.z  : offset(z,100)
-```
-
-These operations are executed **in the order written**.
-
-They are **not normal feature parameters**.
-
----
-
-## 8.1 Canonical child form
-
-```text
-child name=label key=<componentKey>
-      qty=<number>?
-      .translate = @vector(x,y,z)?
-      .rx = <number>?
-      .ry = <number>?
-      .rz = <number>?
-      .rotation = [...]?
-      .dof : constraintCall(...)?
-```
-
-Equivalent shorthand may also be used for typed values:
-
-```text
-child name=label key=<componentKey>
-      .translate = ((x,y,z))
-```
-
----
-
-## 8.2 Non-placement parameters
-
-`key`
-
-* required
-* string or `$param`
-
-`qty`
-
-* optional
-* default = 1
-* defines `$index`
-
----
-
-## 8.3 Inline placement operations
-
-Examples:
-
-```text
-.translate = @vector(100,0,0)
-.translate = ((100,0,0))
-.rx = 90
-.rotation = @rotZDeg(30)
-
-.xy : mate(yz,2)
-.z  : offset(#Edge7,100)
-```
-
-Rules:
-
-* start with `.`
-* valid only in placement contexts
-* executed in file order
-* stored separately from normal parameters
-
----
-
-# 9. Inline Part / Assembly Placement
-
-Inline `part` or `assembly` definitions **create instances automatically**.
-
-If placement operations are not provided, instances appear at **default placement** (typically origin) and may overlap.
-
-Therefore inline components should normally include placement operations.
-
-Example:
-
-```text
-part name=Bracket1 qty=4
-    .translate = ((0,0,$index*100))
-    .rz = 90
-
-    sketch name=base
-      rect p1=(0,0) p2=(100,50) mode=2p
-    endsketch
-
-    extrude profile=#base distance=10 mode=add
-endpart
-```
-
-Equivalent explicit-function form is also valid:
-
-```text
-part name=Bracket1 qty=4
-    .translate = @vector(0,0,$index*100)
-```
-
-Inline components **must not** be instantiated using `child`.
-
-Invalid example:
-
-```text
-part name=Bracket1
- ...
-endpart
-
-child name=Bracket1 key=Bracket1
 ```
 
 ---
@@ -888,11 +522,11 @@ Rules:
 
 ---
 
-# 12. Rule & Param Correctness (using `catalog.json`)
+# 12. Rule & Param Correctness (using `rules.{env}.json`)
 
 For every feature (rule) you emit:
 
-1. The feature key (e.g. `circle`, `rect`, `extrude`, `child`) must exist in `catalog.json` as `ShortKey`.
+1. The feature key (e.g. `circle`, `rect`, `extrude`, `child`) must exist in `rules.{env}.json` as `ShortKey`.
 
 2. If the rule has multiple `Variants`, choose parameters that match exactly one variant.
 
@@ -911,199 +545,6 @@ Inline placement operations (`.rx=`, `.translate=`, `.xy:mate(...)`) are **not p
 
 ---
 
-# 13. Common Patterns
 
-### Params
 
-```text
-params plate_len=800, plate_wid=400, plate_thk=20
-```
-
-### Sketch + extrude
-
-```text
-sketch name=base
-  rect p1=(0,0) p2=($plate_len,$plate_wid) mode=2p
-endsketch
-
-extrude profile=#base distance=$plate_thk mode=add
-```
-
-Equivalent explicit-function form:
-
-```text
-sketch name=base
-  rect p1=@point(0,0) p2=@point($plate_len,$plate_wid) mode=2p
-endsketch
-```
-
-### Pattern via `$index`
-
-```text
-circle
-    c=($edge + $index*$pitch, $width/2)
-    r=10
-    qty=$count
-```
-
-### Curve + sweep
-
-```text
-sketch name=sec
-  circle c=(0,0,0) r=8 mode=cr
-endsketch
-
-curve name=rail
-  spline
-    pointlist=[
-      (0,0,0),
-      (40,0,20),
-      (80,20,40),
-      (120,20,80)
-    ]
-endcurve
-
-sweep name=Body profile=#sec path=#rail solid=true
-```
-
-### Helix + sweep
-
-```text
-curve name=SpringPath
-  helix
-    radius=30
-    height=200
-    turns=6
-endcurve
-
-sketch name=WireProfile on=@CurvePlane(#SpringPath)
-  circle mode=cr centre=(0,0) radius=5
-endsketch
-
-sweep name=Coil profile=#WireProfile path=#SpringPath solid=true
-```
-
-### Curve + loft
-
-```text
-curve name=c0
-  circle c=(0,0,0) r=20 mode=cr
-endcurve
-
-curve name=c1
-  circle c=(20,10,40) r=16 normal=((0.2,0,1)) mode=cr
-endcurve
-
-curve name=c2
-  circle c=(-12,22,80) r=10 normal=((0.4,0.2,1)) mode=cr
-endcurve
-
-curve name=c3
-  circle c=(8,-6,120) r=6 normal=((0.1,0.5,1)) mode=cr
-endcurve
-
-loft name=Body sections=[#c0,#c1,#c2,#c3] solid=true
-```
-
-### Helix as a path curve
-
-```text
-curve name=rail
-  helix
-    radius=20
-    height=100
-    turns=5
-endcurve
-```
-
-### Child placement
-
-```text
-child name=BrktRow key=BracketDef
-      qty=$count
-      .translate = (($edge + $index*$pitch,0,0))
-      .rz = 90
-      .xy : mate(yz,2)
-```
-
-Equivalent explicit-function form:
-
-```text
-child name=BrktRow key=BracketDef
-      qty=$count
-      .translate = @vector($edge + $index*$pitch,0,0)
-      .rz = 90
-      .xy : mate(yz,2)
-```
-
-### Inline part placement
-
-```text
-part name=Bracket1 qty=4
-    .translate = ((0,0,$index*100))
-    .rz = 90
-
-    sketch name=base
-      rect p1=(0,0) p2=(100,50) mode=2p
-    endsketch
-
-    extrude profile=#base distance=10 mode=add
-endpart
-```
-
-Equivalent explicit-function form:
-
-```text
-part name=Bracket1 qty=4
-    .translate = @vector(0,0,$index*100)
-```
-
-### Spring array assembly
-
-```text
-params spacing=120, height=200
-
-assembly name=LinearSuspension
-
-    part name=Spring qty=3 newdef=true
-        .translate = ((($index-1) * $spacing, 0, 0))
-
-        curve name=SpringPath
-            helix radius=30 height=$height turns=6
-        endcurve
-
-        sketch name=WireProfile on=@CurvePlane(#SpringPath)
-            circle mode=cr centre=(0,0) radius=5
-        endsketch
-
-        sweep name=Coil profile=#WireProfile path=#SpringPath solid=true
-    endpart
-
-    part name=TopMount
-        .translate = ((0, 0, $height))
-
-        sketch name=PlateBase
-            rect mode=plw point1=(-40, -40) length=320 width=80
-        endsketch
-
-        extrude profile=#PlateBase distance=10 mode=add
-    endpart
-
-endassembly
-```
-
----
-
-# Final Generation Rules
-
-When generating FCL:
-
-1. Use only rules in `catalog.json`.
-2. Use only functions in `functions.json`.
-3. Use only components in `components.json`.
-4. Respect environment rules.
-5. Use inline placement operations for ordered placement.
-6. Never instantiate inline components using `child`.
-7. Prefer explicit geometric intent over relying on hidden or implicit engine behavior.
-
-Following these rules ensures generated FCL is **valid, deterministic, and engine-compatible**.
+Use the relevant environment rules and function signatures, check parameter defaults against their constraints, and keep the design consistent with the requested engineering intent.

@@ -2,11 +2,11 @@
 
 Help improve FormulaCAD and share what you build. Useful FCL models, clearer documentation, bug reports and practical feature suggestions are welcome.
 
-This repository holds the public FCL reference and editable examples. FormulaCAD's application and engine are maintained separately; published component libraries are available in the [web library](https://formulacad.com/library/list).
+This repository holds the AI authoring entry guide and editable examples. Shared environment guidance, rules and functions are served by the [FCL reference](https://formulacad.com/fcl/reference). FormulaCAD's application and engine are maintained separately; published component libraries are available in the [web library](https://formulacad.com/library/list).
 
 ## Share a model or improve the reference
 
-Open a pull request for a new example, a sample correction, or improvements to `context.md`, `rules.catalog.json` and `functions.json`. AI-assisted designs are welcome too: review the generated FCL and build the result before submitting it.
+Open a pull request for a new example, a sample correction, or improvements to `context.md`. For corrections to app-hosted guidance, rules or functions, open an issue with the reference URL and expected behavior. AI-assisted designs are welcome too: review the generated FCL and build the result before submitting it.
 
 For a sample, include:
 
@@ -27,7 +27,7 @@ For a library correction, include the [library page](https://formulacad.com/libr
 
 For a feature idea, explain the task you want to accomplish and what would make the workflow better. Suggestions for new functions, components and library collections are welcome.
 
-Pull requests change files maintained in this repository. Application, engine and web-library changes follow their own implementation and release process.
+Pull requests change files maintained in this repository. Application, engine, app-hosted reference and web-library changes follow their own implementation and release process.
 
 ## Licensing and participation
 
