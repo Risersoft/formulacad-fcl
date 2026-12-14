@@ -1,0 +1,92 @@
+{
+  "previewPending": false,
+  "context": {
+    "source": {
+      "id": "2132542324978966948",
+      "text": "Until recently, if your CAD software couldn\u2019t produce the shape you wanted, it was cheaper to change the design than to change the software.\n\nI\u2019m not so sure anymore. https://t.co/rZAzz4lJcN",
+      "query": "(\u0022AI CAD\u0022 OR \u0022text-to-CAD\u0022 OR \u0022CAD agent\u0022 OR \u0022CAD agents\u0022) -is:retweet",
+      "retrievedAt": "2026-12-14T22:36:17.5486709+00:00",
+      "createdAt": "2026-12-14T18:24:45+00:00",
+      "likes": 101,
+      "reposts": 6,
+      "replies": 11,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "bundled:fcl/bionic.fclasm",
+      "sampleReason": "Reuses the bundled Bionic Plate sample, which directly illustrates the post\u0027s point: programmatic Voronoi-edge-metric pore sizing creates a complex, tunable geometric pattern that traditional GUI CAD tools struggle to author natively.",
+      "name": "Voronoi-Driven Perforated Bionic Plate",
+      "sourceId": "2132542324978966948",
+      "reason": "Top-ranked candidate by engagement and recency (101 likes, 6 reposts, 11 replies, 1 quote on 2026-12-14). Although the post is a high-level observation about custom CAD geometry rather than a specific part spec, its high visibility pairs cleanly with an existing algorithmic sample rather than generic promotion.",
+      "cadIdea": "Environment: Assembly (single inline plate part). Reuse the existing 400 x 200 x 5 mm parametric plate with 50 grid-pitched cutouts whose radii (0.3 to 4.2 mm) are driven by @VoronoiEdgeMetric, demonstrating how code-first CAD produces non-uniform structural perforation patterns directly from math instead of simplifying the geometry to fit GUI workflows.",
+      "environment": "Part"
+    },
+    "hashtags": [
+      {
+        "tag": "#AI",
+        "sourceIds": [
+          "2132521121765359678"
+        ],
+        "lastSeen": "2026-12-14T22:36:17.0428829+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#OpenSCAD",
+        "sourceIds": [
+          "2132521121765359678"
+        ],
+        "lastSeen": "2026-12-14T22:36:17.0428829+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/bionic.fclasm",
+    "fingerprint": "a3ffbe306713038f602f899e4c564f97bdc44497f3124c0cbccdd1704fe377cb",
+    "kind": "bundled",
+    "key": "bionic",
+    "file": "fcl/Bionic.fclasm",
+    "name": "Bionic Plate",
+    "description": "Perforated plate with Voronoi-driven pore sizing.",
+    "url": "https://formulacad.com/Sample/View/bionic",
+    "imageUrl": "https://formulacad.com/samples/images/bionic.png"
+  },
+  "version": 1,
+  "id": "x-2132542324978966948",
+  "revision": 1,
+  "sourceId": "2132542324978966948",
+  "text": "Why change the design just because GUI CAD struggles? Programmatic Voronoi-edge-metric pore sizing builds a tunable pattern on this perforated Bionic Plate. Explore the live model: #FormulaCAD #CAD #Voronoi https://formulacad.com/Sample/View/bionic https://x.com/i/web/status/2132542324978966948",
+  "notes": "Existing published sample; review contextual copy and media. Reuses the bundled Bionic Plate sample, which directly illustrates the post\u0027s point: programmatic Voronoi-edge-metric pore sizing creates a complex, tunable geometric pattern that traditional GUI CAD tools struggle to author natively.",
+  "sample": {
+    "env": null,
+    "name": "Bionic Plate",
+    "description": "Perforated plate with Voronoi-driven pore sizing.",
+    "markdown": null,
+    "file": "fcl/Bionic.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2132542324978966948/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2132542324978966948/revisions/001/images/01.png": "5ad32e3d188a0e7079732037ac08aa8206e90d2da826f8b217ff97b49bc86ac1"
+  },
+  "createdAt": "2026-12-14T22:37:48.1576614+00:00"
+}
