@@ -1,15 +1,20 @@
 # FormulaCAD FCL — Language, Samples and Library
 
-[FCL](https://formulacad.com/fcl-language) is FormulaCAD's text-based language for formula-driven engineering design. Named parameters, formulas, reusable functions and readable CAD features describe a model that you can inspect and change.
+[FCL](https://formulacad.com/fcl-language) brings an Excel-like, formula-driven approach to engineering design: express dimensions and relationships as formulas, then build the model they describe. Named parameters, reusable functions and readable CAD features keep the design editable.
 
 [FormulaCAD](https://formulacad.com/) brings together an FCL editor, parameter forms, visual tools and built-in AI on the web and Desktop. Work with documents in GitHub, local documents on Desktop, or managed components that other designs can reference by key.
 
+**[Explore this repository's models interactively →](https://formulacad.com/repo/list/github/Risersoft/formulacad-fcl)** — view the CAD and inspect its editable FCL in your browser.
+
 This repository contains the public language reference, editable example models and standard-library definitions. The FormulaCAD application and CAD engine are separate from this repository.
+
+FormulaCAD connects parts, assemblies, sheet metal, 2D drafting, drawings, presentations, BOM, FEM and CAM in one formula-driven engineering environment. Architectural, structural and MEP design use the same approach and authoring tools.
+
+[FormulaCAD](https://formulacad.com/) is free for personal and commercial use, including professional projects and paid client work.
 
 ## Start here
 
-- [Explore the bundled sample gallery](https://formulacad.com/sample/list) to inspect FCL and saved models across FormulaCAD's supported design environments.
-- [Browse this repository's samples](https://formulacad.com/repo/list/github/Risersoft/formulacad-fcl) for new models shared through FormulaCAD posts and demonstrations.
+- [Explore the bundled sample gallery](https://formulacad.com/sample/list) for examples covering FormulaCAD's supported design environments. The repository gallery linked above contains additional models shared through FormulaCAD posts and demonstrations.
 - [Browse the component library](https://formulacad.com/library/list) for reusable definitions.
 - [Open FormulaCAD](https://formulacad.com/app) to sign in and work on your own designs. Editing and hosted builds follow your account and workspace permissions.
 
@@ -32,19 +37,19 @@ A small part definition:
 
 ```fcl
 #Env Part
-params plate_len=100, plate_wid=60, plate_thk=4
-box name=Plate length=$plate_len width=$plate_wid height=$plate_thk
+params plate_len=100, plate_thk=4
+box name=Plate length=$plate_len width=@($plate_len*0.6) height=$plate_thk
 ```
 
-Parameters make dimensions explicit. Expressions connect them, and features describe how the geometry is constructed. Assemblies can reuse managed components by key, for example `child name=Beam key="EN.IPE200" span=3000`. Use the current catalogs and examples for the environment and operations you need.
+Change `plate_len` and the width stays at 60% of its length. Parameters make dimensions explicit, formulas preserve relationships, and features describe how the geometry is constructed. Assemblies can reuse managed components by key, for example `child name=Beam key="EN.IPE200" span=3000`. Use the current catalogs and examples for the environment and operations you need.
 
 Documents preserve readable FCL in files. Managed components provide reusable keys and inputs. Rebuild referencing designs when you want them to pick up changes to their definitions or dependencies.
 
 ## AI-assisted design
 
-FormulaCAD's [built-in assistant](https://formulacad.com/generative-ai) can help create and revise editable CAD through conversation. It works with document context, CAD tools and build feedback. Authorized external agents can also connect through the application's MCP capabilities.
+Chat with FormulaCAD's [built-in assistant](https://formulacad.com/generative-ai) on the web or Desktop to create and revise editable CAD, then develop drawings and presentations from the same design. The assistant works with document context, CAD tools and build feedback; you inspect the result and choose what to apply and save.
 
-For an external AI workflow, provide `context.md`, the rule and function catalogs, and relevant sample or library definitions. Ask for explicit dimensions, units, constraints and intended behavior. Build the generated FCL, send diagnostics back for correction, and inspect the resulting geometry before accepting it. A plausible image alone is not evidence of a correct model.
+Authorized external AI agents can also work with FormulaCAD through the application's MCP capabilities. Developers building their own AI workflows can use this repository's context, catalogs and examples directly.
 
 Published examples include their editable FCL so readers can inspect the design, change parameters and reproduce it. Sample descriptions explain relevant limitations; engineering concepts are not automatically manufacturing-ready or validated for strength.
 
