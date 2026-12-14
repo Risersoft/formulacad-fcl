@@ -14,7 +14,11 @@ The raw Markdown and JSON endpoints require no sign-in. The index includes conte
 
 ## Discover component keys
 
-Library pages display exact keys for use in `child` rules. Choose a member and read its parameters; a designation alone is not necessarily its complete key. Dependencies outside the public library must be supplied with the design.
+Discover libraries through the [README library table](README.md#component-libraries), which links each library's browse page and anonymous JSON index, for example [IS/index.json](https://formulacad.com/library/IS/index.json).
+
+Read `standard`, then choose an existing member under `families.<family>.items`. The full component key is `<standard>.<item-key>`; for example, `IS` and `ISMC200` produce `IS.ISMC200`. The family name is a grouping, not an additional key segment. Library pages also display the exact full key.
+
+Read family and member `inputParams`, member `params`, and any catalog usage notes before authoring. Respect the published inputs; catalog dimensions are not automatically override parameters. Use the complete key in the `child` rule and do not invent members or keys. Dependencies outside the public library must be supplied with the design.
 
 ## Author and verify
 

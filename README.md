@@ -21,7 +21,7 @@ FormulaCAD connects parts, assemblies, sheet metal, 2D drafting, drawings, prese
 ## Repository contents
 
 | Path | Contents |
-| --- | --- |
+| --- | --- | --- |
 | [`context.md`](context.md) | Entry guide for AI and agents, with reference-loading instructions. |
 | [`index.json`](index.json) | Catalog of the new samples published from this repository. |
 | [`Samples/FCL`](Samples/FCL) | Editable source for those samples. |
@@ -64,17 +64,17 @@ Reference a library member by its exact key, for example:
 child name=Channel key="IS.ISMC200"
 ```
 
-Open the member's library page to find its exact key and available parameters; use that key in your design's `child` rule.
+Find members and parameters on the library pages or in the JSON indexes below. In an index, combine `standard` with a member key under `families.<family>.items`: `IS` + `ISMC200` gives `IS.ISMC200`. Use that exact key in your design's `child` rule; consult `inputParams` for supported inputs.
 
-| Library | Contents |
-| --- | --- |
-| [AISC](https://formulacad.com/library/list/AISC) | American steel sections. |
-| [ALU](https://formulacad.com/library/list/ALU) | Aluminium profiles. |
-| [BIM](https://formulacad.com/library/list/BIM) | Building, equipment and services components. |
-| [EN](https://formulacad.com/library/list/EN) | European steel sections. |
-| [IS](https://formulacad.com/library/list/IS) | Indian steel sections. |
-| [SAMPLES](https://formulacad.com/library/list/SAMPLES) | Reusable example components. |
-| [Browse all libraries](https://formulacad.com/library/list) | The current published library collection. |
+| Library | Contents | JSON index |
+| --- | --- | --- |
+| [AISC](https://formulacad.com/library/list/AISC) | American steel sections. | [index.json](https://formulacad.com/library/AISC/index.json) |
+| [ALU](https://formulacad.com/library/list/ALU) | Aluminium profiles. | [index.json](https://formulacad.com/library/ALU/index.json) |
+| [BIM](https://formulacad.com/library/list/BIM) | Building, equipment and services components. | [index.json](https://formulacad.com/library/BIM/index.json) |
+| [EN](https://formulacad.com/library/list/EN) | European steel sections. | [index.json](https://formulacad.com/library/EN/index.json) |
+| [IS](https://formulacad.com/library/list/IS) | Indian steel sections. | [index.json](https://formulacad.com/library/IS/index.json) |
+| [SAMPLES](https://formulacad.com/library/list/SAMPLES) | Reusable example components. | [index.json](https://formulacad.com/library/SAMPLES/index.json) |
+| [Browse all libraries](https://formulacad.com/library/list) | The current published library collection. | Index links on each library page. |
 
 ## Contributing and license
 
