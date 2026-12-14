@@ -28,9 +28,26 @@ FormulaCAD connects parts, assemblies, sheet metal, 2D drafting, drawings, prese
 
 The bundled examples are maintained in FormulaCAD's [main gallery](https://formulacad.com/sample/list), rather than duplicated here. The root sample index includes only models published from this repository. Browse reusable libraries separately through the web links below.
 
-## Language reference
+## FCL reference
 
-Start with [context.md](context.md), then use the [public reference page](https://formulacad.com/fcl/reference) or [JSON index](https://formulacad.com/fcl/reference/index.json) to load guidance, rules and functions for your environment. Assembly also requires Part guidance and rules for inline part bodies. The app serves the deployed files directly; this repository does not maintain duplicate catalogs.
+Explore the [FCL reference](https://formulacad.com/fcl/reference) for authoring guidance, rules and functions across FormulaCAD's design environments. Each guide explains the workflow, supported operations and working examples.
+
+| Environment | Design workflow | Authoring guide | Rules |
+| --- | --- | --- | --- |
+| Part | Solid and sheet-metal modeling | [Guide](https://formulacad.com/fcl/reference/context/part.md) | [JSON](https://formulacad.com/fcl/reference/rules/part.json) |
+| Assembly | Components, placement and inline parts | [Guide](https://formulacad.com/fcl/reference/context/assy.md) | [JSON](https://formulacad.com/fcl/reference/rules/assy.json) |
+| 2D | Profiles, curves and annotations | [Guide](https://formulacad.com/fcl/reference/context/twod.md) | [JSON](https://formulacad.com/fcl/reference/rules/twod.json) |
+| Drawing | Views, dimensions and documentation | [Guide](https://formulacad.com/fcl/reference/context/draw.md) | [JSON](https://formulacad.com/fcl/reference/rules/draw.json) |
+| Presentation | Motion and visual explanations | [Guide](https://formulacad.com/fcl/reference/context/pres.md) | [JSON](https://formulacad.com/fcl/reference/rules/pres.json) |
+| Architecture | Levels, walls, rooms and building components | [Guide](https://formulacad.com/fcl/reference/context/architecture.md) | [JSON](https://formulacad.com/fcl/reference/rules/architecture.json) |
+| Structure | Analytical members, load cases and foundation bearing | [Guide](https://formulacad.com/fcl/reference/context/structure.md) | [JSON](https://formulacad.com/fcl/reference/rules/structure.json) |
+| MEP | Equipment, ports and building-service routes | [Guide](https://formulacad.com/fcl/reference/context/mep.md) | [JSON](https://formulacad.com/fcl/reference/rules/mep.json) |
+| FEM | Linear-static member and continuum analysis | [Guide](https://formulacad.com/fcl/reference/context/fem.md) | [JSON](https://formulacad.com/fcl/reference/rules/fem.json) |
+| CAM | Stock, tools and three-axis machining operations | [Guide](https://formulacad.com/fcl/reference/context/cam.md) | [JSON](https://formulacad.com/fcl/reference/rules/cam.json) |
+
+[Function catalog](https://formulacad.com/fcl/reference/functions.json) · [Machine-readable reference index](https://formulacad.com/fcl/reference/index.json)
+
+For AI authoring, start with [context.md](context.md) and load the environment's files from the index. Assembly also requires Part guidance and rules for inline part bodies; Structure and MEP use Architecture reference material for their physical companion. The app serves the shared files directly, so this repository does not maintain duplicate catalogs.
 
 ## From text to CAD
 
