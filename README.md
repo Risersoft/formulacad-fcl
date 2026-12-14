@@ -21,7 +21,7 @@ FormulaCAD connects parts, assemblies, sheet metal, 2D drafting, drawings, prese
 ## Repository contents
 
 | Path | Contents |
-| --- | --- | --- |
+| --- | --- |
 | [`context.md`](context.md) | Entry guide for AI and agents, with reference-loading instructions. |
 | [`index.json`](index.json) | Catalog of the new samples published from this repository. |
 | [`Samples/FCL`](Samples/FCL) | Editable source for those samples. |
