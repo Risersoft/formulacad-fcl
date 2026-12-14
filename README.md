@@ -56,6 +56,14 @@ Published examples include their editable FCL so readers can inspect the design,
 
 Browse the published libraries in FormulaCAD to inspect available families, member dimensions and FCL, then reference components by key in your designs. These libraries are maintained in the web app rather than duplicated in this repository.
 
+Reference a library member by its exact key, for example:
+
+```fcl
+child name=Channel key="IS.ISMC200"
+```
+
+Open the member's library page to find its exact key and available parameters; use that key in your design's `child` rule.
+
 | Library | Contents |
 | --- | --- |
 | [AISC](https://formulacad.com/library/list/AISC) | American steel sections. |
