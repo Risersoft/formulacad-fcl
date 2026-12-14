@@ -7,7 +7,7 @@ This is the entry guide for authoring FormulaCAD Language (FCL) using the public
 1. Read the [reference index](https://formulacad.com/fcl/reference/index.json). The [reference page](https://formulacad.com/fcl/reference) lists the same files for browsing.
 2. Choose the document environment. Fetch every URL in that environment's `read` list, including the [function catalog](https://formulacad.com/fcl/reference/functions.json). A relative URL is relative to https://formulacad.com.
 3. For **Assembly**, read **both Assembly and Part guidance and rules**. Apply Part operations only inside inline `part ... endpart` bodies; keep the outer document `#Env Assembly`.
-4. If a document references another design, read that source and the reference material for its environment as needed to understand it. Do not invent source names, dimensions or occurrence paths.
+4. Structure and MEP require Architecture guidance and rules for their physical companion; follow the index read list. If a document references another design, read that source and the reference material for its environment as needed to understand it. Do not invent source names, dimensions or occurrence paths.
 5. Consult relevant [built-in examples](https://formulacad.com/sample/list), [repository examples](https://formulacad.com/repo/list/github/Risersoft/formulacad-fcl) and [library members](https://formulacad.com/library/list).
 
 The raw Markdown and JSON endpoints require no sign-in. The index includes content checksums and a version fingerprint. Revalidate cached references when the deployed version changes. If a required reference cannot be retrieved, report that rather than guessing unsupported syntax.
@@ -39,6 +39,12 @@ It describes:
 * reusable **curve** definitions
 * **2D geometry**
 * **drawings**
+* **presentations**
+* **architectural buildings and spaces**
+* **structural analysis and foundation bearing**
+* **MEP equipment and service routes**
+* **finite element studies (FEM)**
+* **machining operations (CAM)**
 
 Properties:
 
