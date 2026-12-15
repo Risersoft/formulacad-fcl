@@ -1,0 +1,88 @@
+#Env Part
+
+param leg_h:number=80 input=true name="Horizontal Leg Length" group="Bracket" unit="mm" min=45 max=200 step=5
+param leg_v:number=60 input=true name="Vertical Leg Length" group="Bracket" unit="mm" min=45 max=200 step=5
+param width:number=50 input=true name="Bracket Width" group="Bracket" unit="mm" min=30 max=150 step=5
+param thk:number=8 input=true name="Wall Thickness" group="Bracket" unit="mm" min=4 max=20 step=1
+param root_fillet_r:number=4 input=true name="Inner Root Fillet Radius" group="Bracket" unit="mm" min=1 max=12 step=0.5
+
+param include_gusset:bool=true input=true name="Include Gusset Rib" group="Gusset" notes="Toggle triangular gusset rib on/off for baseline vs stiffened FEM stress comparison"
+param gusset_thk:number=6 input=true name="Gusset Thickness" group="Gusset" unit="mm" min=3 max=20 step=1
+param gusset_leg:number=28 input=true name="Gusset Leg Length" group="Gusset" unit="mm" min=10 max=50 step=2
+
+param bore_dia:number=6.6 input=true name="M6 Mounting Bore Diameter" group="Mounting" unit="mm" min=4.0 max=12.0 step=0.2
+param bore_z_pitch:number=24 input=true name="Bore Z Pitch" group="Mounting" unit="mm" min=14 max=80 step=2
+param bore_h_edge:number=20 input=true name="Horizontal Bore Edge Distance" group="Mounting" unit="mm" min=10 max=40 step=1
+param bore_v_edge:number=12 input=true name="Vertical Bore Edge Distance" group="Mounting" unit="mm" min=8 max=30 step=1
+
+params gusset_overlap=@($thk * 0.5)
+params gusset_z0=@(($width - $gusset_thk) * 0.5)
+params gusset_z1=@(($width + $gusset_thk) * 0.5)
+params bore_h_x=@($leg_h - $bore_h_edge)
+params bore_v_y=@($leg_v - $bore_v_edge)
+params bore_z1=@($width * 0.5 - $bore_z_pitch * 0.5)
+params bore_z2=@($width * 0.5 + $bore_z_pitch * 0.5)
+params bore_r=@($bore_dia * 0.5)
+params bore_clear=2
+
+sketch name=LProfile
+  line p1=(0,0) p2=(0,$leg_v) mode=2p
+  line p1=(0,$leg_v) p2=($thk,$leg_v) mode=2p
+  line p1=($thk,$leg_v) p2=($thk,$thk + $root_fillet_r) mode=2p
+  arc p1=($thk,$thk + $root_fillet_r) p2=($thk + $root_fillet_r,$thk) c=($thk + $root_fillet_r,$thk + $root_fillet_r) mode=2pc
+  line p1=($thk + $root_fillet_r,$thk) p2=($leg_h,$thk) mode=2p
+  line p1=($leg_h,$thk) p2=($leg_h,0) mode=2p
+  line p1=($leg_h,0) p2=(0,0) mode=2p
+endsketch
+
+extrude name=BracketBody profile=#LProfile distance=$width mode=new
+
+curve name=BoreH1C0
+  circle c=($bore_h_x,0 - $bore_clear,$bore_z1) r=$bore_r normal=((0,1,0)) mode=cr
+endcurve
+curve name=BoreH1C1
+  circle c=($bore_h_x,$thk + $bore_clear,$bore_z1) r=$bore_r normal=((0,1,0)) mode=cr
+endcurve
+loft name=BoreH1Cyl sections=[#BoreH1C0,#BoreH1C1] solid=true
+subtract name=BracketB1 part1="BracketBody" part2="BoreH1Cyl"
+
+curve name=BoreH2C0
+  circle c=($bore_h_x,0 - $bore_clear,$bore_z2) r=$bore_r normal=((0,1,0)) mode=cr
+endcurve
+curve name=BoreH2C1
+  circle c=($bore_h_x,$thk + $bore_clear,$bore_z2) r=$bore_r normal=((0,1,0)) mode=cr
+endcurve
+loft name=BoreH2Cyl sections=[#BoreH2C0,#BoreH2C1] solid=true
+subtract name=BracketB2 part1="BracketB1" part2="BoreH2Cyl"
+
+curve name=BoreV1C0
+  circle c=(0 - $bore_clear,$bore_v_y,$bore_z1) r=$bore_r normal=((1,0,0)) mode=cr
+endcurve
+curve name=BoreV1C1
+  circle c=($thk + $bore_clear,$bore_v_y,$bore_z1) r=$bore_r normal=((1,0,0)) mode=cr
+endcurve
+loft name=BoreV1Cyl sections=[#BoreV1C0,#BoreV1C1] solid=true
+subtract name=BracketB3 part1="BracketB2" part2="BoreV1Cyl"
+
+curve name=BoreV2C0
+  circle c=(0 - $bore_clear,$bore_v_y,$bore_z2) r=$bore_r normal=((1,0,0)) mode=cr
+endcurve
+curve name=BoreV2C1
+  circle c=($thk + $bore_clear,$bore_v_y,$bore_z2) r=$bore_r normal=((1,0,0)) mode=cr
+endcurve
+loft name=BoreV2Cyl sections=[#BoreV2C0,#BoreV2C1] solid=true
+subtract name=BracketB4 part1="BracketB3" part2="BoreV2Cyl"
+
+curve name=GussetC0 evalif=$include_gusset
+  polygon pointlist=[($thk - $gusset_overlap,$thk - $gusset_overlap,$gusset_z0),($thk + $gusset_leg,$thk - $gusset_overlap,$gusset_z0),($thk + $gusset_leg,$thk,$gusset_z0),($thk,$thk + $gusset_leg,$gusset_z0),($thk - $gusset_overlap,$thk + $gusset_leg,$gusset_z0)]
+endcurve
+curve name=GussetC1 evalif=$include_gusset
+  polygon pointlist=[($thk - $gusset_overlap,$thk - $gusset_overlap,$gusset_z1),($thk + $gusset_leg,$thk - $gusset_overlap,$gusset_z1),($thk + $gusset_leg,$thk,$gusset_z1),($thk,$thk + $gusset_leg,$gusset_z1),($thk - $gusset_overlap,$thk + $gusset_leg,$gusset_z1)]
+endcurve
+loft name=GussetRib sections=[#GussetC0,#GussetC1] solid=true evalif=$include_gusset
+union name=FinalBracket part1="BracketB4" part2="GussetRib" evalif=$include_gusset
+
+tag name=MountBaseFace sel=faces.front[0] color="blue"
+tag name=MountBackFace sel=faces.left[0] color="cyan"
+tag name=LoadTipHoriz sel=faces.right[0] color="red"
+tag name=LoadTipVert sel=faces.back[0] color="orange"
