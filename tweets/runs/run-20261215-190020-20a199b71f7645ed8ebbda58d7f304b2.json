@@ -3,30 +3,352 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261215-190020-20a199b71f7645ed8ebbda58d7f304b2",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-15T19:00:20.7308183+00:00",
   "startedAt": "2026-12-15T19:00:21.8805925+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-15T19:00:21.9461106+00:00",
-  "queries": [],
-  "candidates": [],
-  "candidatesRead": 0,
-  "candidatesConsidered": 0,
-  "selectedSourceId": "",
-  "selectionReason": "",
-  "bundledSamplesChecked": 0,
-  "gallerySamplesChecked": 0,
+  "finishedAt": "2026-12-15T19:08:54.4910658+00:00",
+  "updatedAt": "2026-12-15T19:08:54.5053975+00:00",
+  "queries": [
+    "(\u0022code-first CAD\u0022 OR \u0022text-based CAD\u0022 OR CadQuery OR Build123d OR OpenSCAD) (parametric OR mechanical OR engineering)",
+    "(\u0022AI CAD\u0022 OR \u0022text-to-CAD\u0022 OR \u0022CAD agent\u0022) (mechanical OR parametric OR STEP OR 3D)",
+    "((\u0022Zoo\u0022 CAD) OR (Zookeeper CAD) OR (\u0022Adam\u0022 CAD) OR CADAM OR KittyCAD)"
+  ],
+  "candidates": [
+    {
+      "id": "2132542324978966948",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:12.4180163+00:00",
+      "createdAt": "2026-12-14T18:24:45+00:00",
+      "likes": 239,
+      "reposts": 23,
+      "replies": 19,
+      "quotes": 2,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132771463979794495",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:12.4180163+00:00",
+      "createdAt": "2026-12-15T09:35:16+00:00",
+      "likes": 55,
+      "reposts": 9,
+      "replies": 9,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132555829840912472",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:11.9047601+00:00",
+      "createdAt": "2026-12-14T19:18:25+00:00",
+      "likes": 50,
+      "reposts": 4,
+      "replies": 4,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132133846200315984",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:11.9047601+00:00",
+      "createdAt": "2026-12-13T15:21:36+00:00",
+      "likes": 37,
+      "reposts": 5,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132089370416992640",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:11.9047601+00:00",
+      "createdAt": "2026-12-13T12:24:52+00:00",
+      "likes": 27,
+      "reposts": 5,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132697675875090754",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:12.4180163+00:00",
+      "createdAt": "2026-12-15T04:42:04+00:00",
+      "likes": 6,
+      "reposts": 1,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132444518888714610",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:11.9047601+00:00",
+      "createdAt": "2026-12-14T11:56:06+00:00",
+      "likes": 10,
+      "reposts": 0,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132497153721258259",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:12.9442758+00:00",
+      "createdAt": "2026-12-14T15:25:15+00:00",
+      "likes": 4,
+      "reposts": 2,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132584184741073351",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:12.4180163+00:00",
+      "createdAt": "2026-12-14T21:11:05+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 3,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132849925981405526",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:12.4180163+00:00",
+      "createdAt": "2026-12-15T14:47:03+00:00",
+      "likes": 5,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132693697221529906",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:12.4180163+00:00",
+      "createdAt": "2026-12-15T04:26:15+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132873022495228055",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:11.9047601+00:00",
+      "createdAt": "2026-12-15T16:18:50+00:00",
+      "likes": 2,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2131828839420690896",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:11.9047601+00:00",
+      "createdAt": "2026-12-12T19:09:37+00:00",
+      "likes": 0,
+      "reposts": 10,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2131820122897895434",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:11.9047601+00:00",
+      "createdAt": "2026-12-12T18:34:59+00:00",
+      "likes": 0,
+      "reposts": 10,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2131785754732827086",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:11.9047601+00:00",
+      "createdAt": "2026-12-12T16:18:25+00:00",
+      "likes": 0,
+      "reposts": 10,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2131779388740108715",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:11.9047601+00:00",
+      "createdAt": "2026-12-12T15:53:07+00:00",
+      "likes": 0,
+      "reposts": 10,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132853552976638126",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:11.9047601+00:00",
+      "createdAt": "2026-12-15T15:01:28+00:00",
+      "likes": 2,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132481443658178673",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:12.9442758+00:00",
+      "createdAt": "2026-12-14T14:22:50+00:00",
+      "likes": 0,
+      "reposts": 4,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132186603443413103",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:12.4180163+00:00",
+      "createdAt": "2026-12-13T18:51:15+00:00",
+      "likes": 4,
+      "reposts": 2,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132899866036822279",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-15T19:01:12.9442758+00:00",
+      "createdAt": "2026-12-15T18:05:30+00:00",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    }
+  ],
+  "candidatesRead": 59,
+  "candidatesConsidered": 56,
+  "selectedSourceId": "2132771463979794495",
+  "selectionReason": "Highest engagement (55 likes, 9 reposts, 9 replies) and very recent (2026-12-15T09:35Z), presenting a concrete mechanical design prompt with exact dimensions (100x60x5mm aluminum L-bracket, four corner mounting holes, two reinforcing gussets) rather than generic AI-CAD promotion.",
+  "bundledSamplesChecked": 72,
+  "gallerySamplesChecked": 9,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
-  "readsReserved": 0,
+  "sampleSelectionReason": "Checked bundled:engineering/bracket.fclpart (flat 100x30x10mm bar with one center hole, no L-flange or gussets), bundled:fcl/bracketarray.fclasm (500x350x20mm structural steel column baseplate assembly with EN.IPE200 beam), bundled:fcl/anglebracket.fclasm (large structural IS steel angles with fasteners), and bundled:engineering/sheetmetalangledbracket.fclpart (45-degree sheet metal return without corner holes or gussets). None matches a 100x60x5mm single-body L-bracket with four corner holes and two reinforcing ribs, so a new Part sample is warranted.",
+  "hashtags": [
+    {
+      "tag": "#Franklin",
+      "sourceIds": [
+        "2132476051016077730"
+      ],
+      "lastSeen": "2026-12-15T19:01:12.9442758+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0828674692355373
+    },
+    {
+      "tag": "#LUMI",
+      "sourceIds": [
+        "2132596018973757700",
+        "2132758900604604922",
+        "2132866078262853915"
+      ],
+      "lastSeen": "2026-12-15T19:01:12.9442758+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.7976821572335127
+    },
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2132729682118508836"
+      ],
+      "lastSeen": "2026-12-15T19:01:12.4180163+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.5642405533755335
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2132729682118508836"
+      ],
+      "lastSeen": "2026-12-15T19:01:12.4180163+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.5642405533722878
+    },
+    {
+      "tag": "#aitools",
+      "sourceIds": [
+        "2132889925179572522"
+      ],
+      "lastSeen": "2026-12-15T19:01:12.4180163+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#claudecode",
+      "sourceIds": [
+        "2132889925179572522"
+      ],
+      "lastSeen": "2026-12-15T19:01:12.4180163+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#github",
+      "sourceIds": [
+        "2132889925179572522"
+      ],
+      "lastSeen": "2026-12-15T19:01:12.4180163+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#shorts",
+      "sourceIds": [
+        "2132889925179572522"
+      ],
+      "lastSeen": "2026-12-15T19:01:12.4180163+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "proposalIds": [
+    "x-2132771463979794495"
+  ],
+  "readsReserved": 60,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 20,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 8,
+  "admittedAt": "2026-12-15T19:00:22.0628955+00:00",
+  "admissionDay": "2026-12-16",
   "failure": ""
 }
