@@ -3,30 +3,316 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261216-010047-a8b2906cdf4b4ad2981fd8ca9f753faf",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-16T01:00:47.6367952+00:00",
   "startedAt": "2026-12-16T01:00:48.7799577+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-16T01:00:48.8494931+00:00",
-  "queries": [],
-  "candidates": [],
-  "candidatesRead": 0,
-  "candidatesConsidered": 0,
-  "selectedSourceId": "",
-  "selectionReason": "",
-  "bundledSamplesChecked": 0,
-  "gallerySamplesChecked": 0,
+  "finishedAt": "2026-12-16T01:09:05.1499209+00:00",
+  "updatedAt": "2026-12-16T01:09:05.1682494+00:00",
+  "queries": [
+    "(\u0022AI CAD\u0022 OR \u0022text-to-CAD\u0022 OR \u0022CAD agent\u0022) (mechanical OR parametric OR STEP)",
+    "(\u0022code-first CAD\u0022 OR \u0022text-based CAD\u0022 OR CadQuery OR build123d)",
+    "(\u0022Zoo\u0022 Zookeeper CAD) OR (\u0022KCL\u0022 CAD) OR (\u0022Adam\u0022 CAD) OR CADAM"
+  ],
+  "candidates": [
+    {
+      "id": "2132542324978966948",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:46.5696861+00:00",
+      "createdAt": "2026-12-14T18:24:45+00:00",
+      "likes": 327,
+      "reposts": 45,
+      "replies": 20,
+      "quotes": 3,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132771463979794495",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:46.5696861+00:00",
+      "createdAt": "2026-12-15T09:35:16+00:00",
+      "likes": 67,
+      "reposts": 9,
+      "replies": 9,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132917009180733576",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:47.5454014+00:00",
+      "createdAt": "2026-12-15T19:13:37+00:00",
+      "likes": 0,
+      "reposts": 15,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132992854955802873",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:46.5696861+00:00",
+      "createdAt": "2026-12-16T00:15:00+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 3,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132031747181457674",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:46.5696861+00:00",
+      "createdAt": "2026-12-13T08:35:54+00:00",
+      "likes": 59,
+      "reposts": 1,
+      "replies": 3,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132951331237486767",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:47.0745366+00:00",
+      "createdAt": "2026-12-15T21:30:00+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 3,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132497153721258259",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:47.5454014+00:00",
+      "createdAt": "2026-12-14T15:25:15+00:00",
+      "likes": 4,
+      "reposts": 2,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132584184741073351",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:47.0745366+00:00",
+      "createdAt": "2026-12-14T21:11:05+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 3,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132873022495228055",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:47.0745366+00:00",
+      "createdAt": "2026-12-15T16:18:50+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132693697221529906",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:46.5696861+00:00",
+      "createdAt": "2026-12-15T04:26:15+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132849925981405526",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:46.5696861+00:00",
+      "createdAt": "2026-12-15T14:47:03+00:00",
+      "likes": 5,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132618544135450826",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:47.0745366+00:00",
+      "createdAt": "2026-12-14T23:27:37+00:00",
+      "likes": 3,
+      "reposts": 1,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132481443658178673",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:47.5454014+00:00",
+      "createdAt": "2026-12-14T14:22:50+00:00",
+      "likes": 0,
+      "reposts": 4,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132853552976638126",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:47.0745366+00:00",
+      "createdAt": "2026-12-15T15:01:28+00:00",
+      "likes": 2,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132186603443413103",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:46.5696861+00:00",
+      "createdAt": "2026-12-13T18:51:15+00:00",
+      "likes": 4,
+      "reposts": 2,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132590808943714636",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:47.0745366+00:00",
+      "createdAt": "2026-12-14T21:37:25+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132899866036822279",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:47.5454014+00:00",
+      "createdAt": "2026-12-15T18:05:30+00:00",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132867738452578486",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:47.0745366+00:00",
+      "createdAt": "2026-12-15T15:57:50+00:00",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132503002401640805",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:47.5454014+00:00",
+      "createdAt": "2026-12-14T15:48:30+00:00",
+      "likes": 0,
+      "reposts": 2,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132499728608677992",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-16T01:01:47.5454014+00:00",
+      "createdAt": "2026-12-14T15:35:29+00:00",
+      "likes": 0,
+      "reposts": 2,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    }
+  ],
+  "candidatesRead": 60,
+  "candidatesConsidered": 55,
+  "selectedSourceId": "2132031747181457674",
+  "selectionReason": "Highest engagement in the batch (59 likes, 1 repost, 3 replies) on a concrete mechanical design topic\u2014generating exact B-rep bike saddle geometry for STEP export\u2014trading off slightly older age (Dec 13) for strong community interest and engineering depth.",
+  "bundledSamplesChecked": 72,
+  "gallerySamplesChecked": 9,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
-  "readsReserved": 0,
+  "sampleSelectionReason": "Inspected bundled:fcl/cyberbike.fclasm, which only includes a minimal extruded polygon Saddle inside a multi-part TrackBike assembly, and checked the rest of the bundled and GitHub catalogs; no standalone contoured bike saddle Part sample exists.",
+  "hashtags": [
+    {
+      "tag": "#Franklin",
+      "sourceIds": [
+        "2132476051016077730"
+      ],
+      "lastSeen": "2026-12-16T01:01:47.5454014+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0262816727404647
+    },
+    {
+      "tag": "#LUMI",
+      "sourceIds": [
+        "2132596018973757700",
+        "2132758900604604922",
+        "2132866078262853915"
+      ],
+      "lastSeen": "2026-12-16T01:01:47.5454014+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.7436436425392609
+    },
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2132128740935102964"
+      ],
+      "lastSeen": "2026-12-16T01:01:46.5696861+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2132128740935102964"
+      ],
+      "lastSeen": "2026-12-16T01:01:46.5696861+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "proposalIds": [
+    "x-2132031747181457674"
+  ],
+  "readsReserved": 60,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 15,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 8,
+  "admittedAt": "2026-12-16T01:00:48.9425028+00:00",
+  "admissionDay": "2026-12-16",
   "failure": ""
 }
