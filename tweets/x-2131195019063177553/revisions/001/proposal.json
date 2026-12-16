@@ -1,0 +1,101 @@
+{
+  "previewPending": false,
+  "context": {
+    "source": {
+      "id": "2131195019063177553",
+      "text": "\u6295\u8CC7\u5148\u306EAdam\u304C\u3001AI\u30E2\u30C7\u30EB\u306ECAD\u8A2D\u8A08\u80FD\u529B\u3092\u6E2C\u308B\u30D9\u30F3\u30C1\u30DE\u30FC\u30AF\u300CAdamBench\u300D\u3092\u516C\u958B\u3057\u307E\u3057\u305F\uFF01\n\n\u6587\u7AE0\u3067\u66F8\u3044\u305F\u8A2D\u8A08\u6307\u793A\u304B\u3089\u3001AI\u304C\u6A5F\u68B0\u306E\u30A2\u30BB\u30F3\u30D6\u30EA\uFF08\u8907\u6570\u90E8\u54C1\u306E\u7D44\u307F\u7ACB\u3066\uFF09\u3092\u4E00\u304B\u3089\u4F5C\u308C\u308B\u304B\u3092\u8A55\u4FA1\u3059\u308B\u3082\u306E\u3002\n\n\u30C8\u30C3\u30D7\u306FGPT-6.2 Astra\u3067\u3001Claude Fable https://t.co/FzGwa3QJO1",
+      "query": "(Adam OR CADAM) CAD (\u0022mechanical design\u0022 OR parametric OR AI)",
+      "retrievedAt": "2026-12-16T19:03:25.360492+00:00",
+      "createdAt": "2026-12-11T01:11:02+00:00",
+      "likes": 31,
+      "reposts": 3,
+      "replies": 0,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "bundled:fcl/gear.fclasm",
+      "sampleReason": "Reusing the existing Planetary Gear Set assembly sample (bundled:fcl/gear.fclasm), which already demonstrates generating a parameterized multi-part meshing mechanical assembly directly from concise text definitions.",
+      "name": "Parametric Planetary Gear Set",
+      "sourceId": "2131195019063177553",
+      "reason": "Strongest public engagement among relevant mechanical CAD candidates (31 likes, 3 reposts, 1 quote), outweighing its 5-day age compared to lower-engagement Dec 16 benchmark score recaps. It directly centers on turning written design instructions into a multi-part mechanical assembly.",
+      "cadIdea": "Environment: Assembly. Showcase how deterministic formula-driven FCL converts compact mechanical specifications (module=2, 20 deg pressure angle, 12/12/36 tooth counts, and thickness) into an involute sun gear, four phase-aligned planet gears, and an internal ring gear that mesh cleanly without geometric drift.",
+      "environment": "Part"
+    },
+    "hashtags": [
+      {
+        "tag": "#AI",
+        "sourceIds": [
+          "2133160332344574269"
+        ],
+        "lastSeen": "2026-12-16T19:03:24.3666997+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2133160332344574269"
+        ],
+        "lastSeen": "2026-12-16T19:03:24.3666997+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#ICARUS",
+        "sourceIds": [
+          "2133160332344574269"
+        ],
+        "lastSeen": "2026-12-16T19:03:24.3666997+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/gear.fclasm",
+    "fingerprint": "3b8397d00630568c2d33c5dd57a7076965408c0ce995931b0b4570e14f8742c3",
+    "kind": "bundled",
+    "key": "gear",
+    "file": "fcl/Gear.fclasm",
+    "name": "Planetary Gear Set",
+    "description": "Sun and planet gear arrangement.",
+    "url": "https://formulacad.com/Sample/View/gear",
+    "imageUrl": "https://formulacad.com/samples/images/gear.png"
+  },
+  "version": 1,
+  "id": "x-2131195019063177553",
+  "revision": 1,
+  "sourceId": "2131195019063177553",
+  "text": "Define a meshing sun-and-planet gear assembly with concise, parameterized text. Explore how the multi-part Planetary Gear Set comes together in the live model. #FormulaCAD #CAD #MechanicalDesign https://formulacad.com/Sample/View/gear https://x.com/i/web/status/2131195019063177553",
+  "notes": "Existing published sample; review contextual copy and media. Reusing the existing Planetary Gear Set assembly sample (bundled:fcl/gear.fclasm), which already demonstrates generating a parameterized multi-part meshing mechanical assembly directly from concise text definitions.",
+  "sample": {
+    "env": null,
+    "name": "Planetary Gear Set",
+    "description": "Sun and planet gear arrangement.",
+    "markdown": null,
+    "file": "fcl/Gear.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2131195019063177553/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2131195019063177553/revisions/001/images/01.png": "fc772cf262739a48f0a81f9ce7e9af301b0de5e11c03abcaf04849bbade6d4a6"
+  },
+  "createdAt": "2026-12-16T19:05:54.9556434+00:00"
+}
