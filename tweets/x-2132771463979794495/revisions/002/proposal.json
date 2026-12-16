@@ -1,0 +1,148 @@
+{
+  "previewPending": false,
+  "context": {
+    "source": {
+      "id": "2132771463979794495",
+      "text": "\u5367\u69FD\uFF01\u73B0\u5728\u771F\u7684\u53EF\u4EE5\u76F4\u63A5\u8BA9 Codex \u5E2E\u4F60\u753B\u4E09\u7EF4\u673A\u68B0\u96F6\u4EF6\u4E86\uFF01\uFF01\n\n\u53D1\u73B0\u4E00\u4E2A\u5F00\u6E90\u9879\u76EE\uFF0C\u53EB text-to-cad\u3002\n\n\u5B83\u7ED9 Claude Code\u3001Codex \u7B49 AI Agent \u914D\u5907\u4E86\u4E00\u6574\u5957\u673A\u68B0\u8BBE\u8BA1 Skills\u3002\n\n\u6BD4\u5982\u76F4\u63A5\u544A\u8BC9\u5B83\uFF1A\n\n\u201C\u8BBE\u8BA1\u4E00\u4E2A\u94DD\u5408\u91D1 L \u578B\u5B89\u88C5\u652F\u67B6\uFF0C\u5E95\u677F\u957F 100mm\uFF0C\u5BBD 60mm\uFF0C\u539A 5mm\uFF0C\u56DB\u89D2\u5F00\u5B89\u88C5\u5B54\uFF0C\u518D\u52A0\u4E24\u5757\u52A0\u5F3A\u7B4B\u3002\u201D https://t.co/JlgtQ7ef9D",
+      "query": "(\u0022AI CAD\u0022 OR \u0022text-to-CAD\u0022 OR \u0022CAD agent\u0022) (mechanical OR parametric OR STEP OR 3D)",
+      "retrievedAt": "2026-12-15T19:01:12.4180163+00:00",
+      "createdAt": "2026-12-15T09:35:16+00:00",
+      "likes": 55,
+      "reposts": 9,
+      "replies": 9,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "",
+      "sampleReason": "Checked bundled:engineering/bracket.fclpart (flat 100x30x10mm bar with one center hole, no L-flange or gussets), bundled:fcl/bracketarray.fclasm (500x350x20mm structural steel column baseplate assembly with EN.IPE200 beam), bundled:fcl/anglebracket.fclasm (large structural IS steel angles with fasteners), and bundled:engineering/sheetmetalangledbracket.fclpart (45-degree sheet metal return without corner holes or gussets). None matches a 100x60x5mm single-body L-bracket with four corner holes and two reinforcing ribs, so a new Part sample is warranted.",
+      "name": "Parametric Gusseted L-Mounting Bracket",
+      "sourceId": "2132771463979794495",
+      "reason": "Highest engagement (55 likes, 9 reposts, 9 replies) and very recent (2026-12-15T09:35Z), presenting a concrete mechanical design prompt with exact dimensions (100x60x5mm aluminum L-bracket, four corner mounting holes, two reinforcing gussets) rather than generic AI-CAD promotion.",
+      "cadIdea": "Environment: Part. Build a single-body parametric aluminum L-mounting bracket featuring a 100x60x5mm base plate with four corner mounting holes, an upright mounting flange with clearance holes, two triangular reinforcing gussets joining the plates, and edge fillets so users can measure hole clearances, wall thickness, and rib stiffness directly from text parameters.",
+      "environment": "Part"
+    },
+    "hashtags": [
+      {
+        "tag": "#Franklin",
+        "sourceIds": [
+          "2132476051016077730"
+        ],
+        "lastSeen": "2026-12-15T19:01:12.9442758+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.0828674692355373
+      },
+      {
+        "tag": "#LUMI",
+        "sourceIds": [
+          "2132596018973757700",
+          "2132758900604604922",
+          "2132866078262853915"
+        ],
+        "lastSeen": "2026-12-15T19:01:12.9442758+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.7976821572335127
+      },
+      {
+        "tag": "#AI",
+        "sourceIds": [
+          "2132729682118508836"
+        ],
+        "lastSeen": "2026-12-15T19:01:12.4180163+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.5642405533755335
+      },
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2132729682118508836"
+        ],
+        "lastSeen": "2026-12-15T19:01:12.4180163+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.5642405533722878
+      },
+      {
+        "tag": "#aitools",
+        "sourceIds": [
+          "2132889925179572522"
+        ],
+        "lastSeen": "2026-12-15T19:01:12.4180163+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#claudecode",
+        "sourceIds": [
+          "2132889925179572522"
+        ],
+        "lastSeen": "2026-12-15T19:01:12.4180163+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#github",
+        "sourceIds": [
+          "2132889925179572522"
+        ],
+        "lastSeen": "2026-12-15T19:01:12.4180163+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#shorts",
+        "sourceIds": [
+          "2132889925179572522"
+        ],
+        "lastSeen": "2026-12-15T19:01:12.4180163+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": "Native CAD preview rendering failed (FormatException)."
+  },
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2132771463979794495",
+  "revision": 2,
+  "sourceId": "2132771463979794495",
+  "text": "Change wall thickness or gusset leg in text parameters to recompute hole clearances and rib-to-plate inertia ratio on this 6061-T6 L-bracket. Explore the live model! #FormulaCAD #CAD #ParametricCAD https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2132771463979794495 https://x.com/i/web/status/2132771463979794495",
+  "notes": "Automated preparation; independent Codex review pending. Selection: Highest engagement (55 likes, 9 reposts, 9 replies) and very recent (2026-12-15T09:35Z), presenting a concrete mechanical design prompt with exact dimensions (100x60x5mm aluminum L-bracket, four corner mounting holes, two reinforcing gussets) rather than generic AI-CAD promotion.",
+  "sample": {
+    "env": "Part",
+    "name": "Parametric Gusseted L-Mounting Bracket",
+    "description": "Environment: Part. Build a single-body parametric aluminum L-mounting bracket featuring a 100x60x5mm base plate with four corner mounting holes, an upright mounting flange with clearance holes, two triangular reinforcing gussets joining the plates, and edge fillets so users can measure hole clearances, wall thickness, and rib stiffness directly from text parameters.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2132771463979794495-r002.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2132771463979794495-r002.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CAD",
+      "ParametricCAD"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2132771463979794495/revisions/002/images/01.png",
+    "tweets/x-2132771463979794495/revisions/002/images/02.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2132771463979794495-r002.fclpart": "d3e2bf9457d176bd5768218b22279ba77f2792e9b88ecdb0a02abe95bdcd8d8a",
+    "Samples/FCL/.formulacad/x-2132771463979794495-r002.fclpart/manifest.json": "18e9abb80b55ae1b7c5d852884964bbabd59931fc9e10238c50669179e8623c1",
+    "Samples/FCL/.formulacad/x-2132771463979794495-r002.fclpart/build.zip": "18ef1ff09866a5359d1f8fe831d010d1d23663b1d924c411ba65fc6ab4580dd2",
+    "Samples/FCL/.formulacad/x-2132771463979794495-r002.fclpart/cache.zip": "c67a99b8e542168be824083ca2c1d1d3779fa5396b871247addb228fe8de2cb7",
+    "Samples/FCL/.formulacad/x-2132771463979794495-r002.fclpart/thumb.png": "5e83b4d8bfb71e3858005e46eeccecabeff49265be57e08c68df62ad72800766",
+    "tweets/x-2132771463979794495/revisions/002/images/01.png": "5e83b4d8bfb71e3858005e46eeccecabeff49265be57e08c68df62ad72800766",
+    "tweets/x-2132771463979794495/revisions/002/images/02.png": "d6ecc5ff39668a346a4fbd36a2197d0a9b428a4e0dfe4a82621f6bb6c89fdcbc"
+  },
+  "createdAt": "2026-12-16T21:36:40.0686403+00:00"
+}
