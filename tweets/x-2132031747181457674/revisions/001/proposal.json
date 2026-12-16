@@ -1,0 +1,106 @@
+{
+  "previewPending": true,
+  "context": {
+    "source": {
+      "id": "2132031747181457674",
+      "text": "made a bike saddle in text-to-cad studio\n\nthe cushion is an implicit graded lattice built with omega, softer under the sit bones. the shell and carbon rails are exact B-rep you can export to STEP\n\nthe agent picks implicit vs B-rep on its own https://t.co/EhEWHbWsQC",
+      "query": "(\u0022AI CAD\u0022 OR \u0022text-to-CAD\u0022 OR \u0022CAD agent\u0022) (mechanical OR parametric OR STEP)",
+      "retrievedAt": "2026-12-16T01:01:46.5696861+00:00",
+      "createdAt": "2026-12-13T08:35:54+00:00",
+      "likes": 59,
+      "reposts": 1,
+      "replies": 3,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "",
+      "sampleReason": "Inspected bundled:fcl/cyberbike.fclasm, which only includes a minimal extruded polygon Saddle inside a multi-part TrackBike assembly, and checked the rest of the bundled and GitHub catalogs; no standalone contoured bike saddle Part sample exists.",
+      "name": "Parametric Bike Saddle Shell",
+      "sourceId": "2132031747181457674",
+      "reason": "Highest engagement in the batch (59 likes, 1 repost, 3 replies) on a concrete mechanical design topic\u2014generating exact B-rep bike saddle geometry for STEP export\u2014trading off slightly older age (Dec 13) for strong community interest and engineering depth.",
+      "cadIdea": "Environment: Part. Build a single-body contoured B-rep bike saddle shell using lofted cross-sections and boolean cutouts, parameterized by sit-bone width, overall length, shell thickness, nose taper, and underside twin rail-mount bosses. Provides measurable clearances and clean STEP output for downstream rail-clamp fit checks.",
+      "environment": "Part"
+    },
+    "hashtags": [
+      {
+        "tag": "#Franklin",
+        "sourceIds": [
+          "2132476051016077730"
+        ],
+        "lastSeen": "2026-12-16T01:01:47.5454014+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.0262816727404647
+      },
+      {
+        "tag": "#LUMI",
+        "sourceIds": [
+          "2132596018973757700",
+          "2132758900604604922",
+          "2132866078262853915"
+        ],
+        "lastSeen": "2026-12-16T01:01:47.5454014+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.7436436425392609
+      },
+      {
+        "tag": "#AI",
+        "sourceIds": [
+          "2132128740935102964"
+        ],
+        "lastSeen": "2026-12-16T01:01:46.5696861+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2132128740935102964"
+        ],
+        "lastSeen": "2026-12-16T01:01:46.5696861+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": "Native CAD preview rendering failed (FormatException)."
+  },
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2132031747181457674",
+  "revision": 1,
+  "sourceId": "2132031747181457674",
+  "text": "Adjust sit-bone width, nose taper, and rail spacing on this lofted B-rep bike saddle shell with a relief cutout and rail bosses for STEP export. Explore the live model. #FormulaCAD #CAD #ParametricDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2132031747181457674 https://x.com/i/web/status/2132031747181457674",
+  "notes": "Automated preparation; independent Codex review pending. Selection: Highest engagement in the batch (59 likes, 1 repost, 3 replies) on a concrete mechanical design topic\u2014generating exact B-rep bike saddle geometry for STEP export\u2014trading off slightly older age (Dec 13) for strong community interest and engineering depth.",
+  "sample": {
+    "env": "Part",
+    "name": "Parametric Bike Saddle Shell",
+    "description": "Environment: Part. Build a single-body contoured B-rep bike saddle shell using lofted cross-sections and boolean cutouts, parameterized by sit-bone width, overall length, shell thickness, nose taper, and underside twin rail-mount bosses. Provides measurable clearances and clean STEP output for downstream rail-clamp fit checks.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2132031747181457674-r001.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2132031747181457674-r001.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CAD",
+      "ParametricDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [],
+  "sha256": {
+    "Samples/FCL/x-2132031747181457674-r001.fclpart": "5bf72d29bc7b9527b1e0cdc6f557a200230965754a3dd1bb2d046cf40bec8172",
+    "Samples/FCL/.formulacad/x-2132031747181457674-r001.fclpart/manifest.json": "4af6e112c242a18b41ab3b8555fce7b2053b365b0ddd05373d7c22e0abaa4f39",
+    "Samples/FCL/.formulacad/x-2132031747181457674-r001.fclpart/build.zip": "d80626e60f355a958bbd3dfa58d34ff62c603f198a6d20936c83b0821a04d767",
+    "Samples/FCL/.formulacad/x-2132031747181457674-r001.fclpart/cache.zip": "cecb145c15ba462bd854e14bb3430dd6fe7f3716b378ca7b635c962f985bf1ed"
+  },
+  "createdAt": "2026-12-16T01:08:45.7882183+00:00"
+}

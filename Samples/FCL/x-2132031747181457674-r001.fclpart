@@ -1,0 +1,179 @@
+#Env Part
+
+param sit_bone_width:number=130 input=true name="Sit-Bone Width" group="Ergonomics" unit="mm" min=100 max=160 step=2 notes="Anatomical ischial tuberosity spacing"
+param overall_length:number=270 input=true name="Overall Length" group="Ergonomics" unit="mm" min=240 max=300 step=5 notes="Total longitudinal saddle length along X"
+param shell_thickness:number=3.5 input=true name="Shell Thickness" group="Structure" unit="mm" min=2.5 max=5.5 step=0.25 notes="Nominal structural shell wall thickness"
+param nose_taper:number=0.28 input=true name="Nose Taper" group="Ergonomics" unit="" min=0.22 max=0.40 step=0.02 notes="Ratio of nose width to rear saddle width"
+param rail_spacing:number=44 input=true name="Rail Center Spacing" group="Rail Mount" unit="mm" min=40 max=46 step=1 notes="Standard 44 mm twin rail center-to-center spacing"
+param rail_diameter:number=7.0 input=true name="Rail Diameter" group="Rail Mount" unit="mm" min=7.0 max=9.0 step=0.5 notes="Round 7 mm or oval rail minor diameter"
+param cutout_enable_margin:number=6 input=true name="Cutout Edge Margin" group="Relief Cutout" unit="mm" min=4 max=10 step=1 notes="Minimum solid margin beside waist cutout"
+
+params rear_width=@($sit_bone_width + 14)
+params waist_width=@($rear_width * 0.52)
+params nose_width=@($rear_width * $nose_taper)
+
+params x0=0, x1=@($overall_length * 0.24), x2=@($overall_length * 0.50), x3=@($overall_length * 0.66), x4=@($overall_length * 0.80), x5=$overall_length
+params ry0=@($rear_width * 0.42), ry1=@($rear_width * 0.50), ry2=@($rear_width * 0.46), ry3=@($waist_width * 0.50), ry4=@($nose_width * 0.72), ry5=@($nose_width * 0.50)
+params z0=31.0, z1=28.5, z2=26.5, z3=25.0, z4=24.0, z5=20.5
+params rz0=11.0, rz1=12.0, rz2=12.0, rz3=10.5, rz4=9.5, rz5=8.0
+
+params x_in0=@($overall_length * 0.03), x_in5=@($overall_length * 0.91)
+params ry_in0=@($ry0 - $shell_thickness), ry_in1=@($ry1 - $shell_thickness), ry_in2=@($ry2 - $shell_thickness), ry_in3=@($ry3 - $shell_thickness), ry_in4=@($ry4 - $shell_thickness), ry_in5=@Max(8.5, ($ry4 + $ry5) * 0.5 - $shell_thickness)
+params rz_in0=15.0, rz_in1=16.0, rz_in2=16.0, rz_in3=14.0, rz_in4=@Min(11.5, $ry_in4 - 0.5), rz_in5=@Min(8.0, $ry_in5 - 0.5)
+params z_in0=@($z0 + $rz0 - $shell_thickness - $rz_in0)
+params z_in1=@($z1 + $rz1 - $shell_thickness - $rz_in1)
+params z_in2=@($z2 + $rz2 - $shell_thickness - $rz_in2)
+params z_in3=@($z3 + $rz3 - $shell_thickness - $rz_in3)
+params z_in4=@($z4 + $rz4 - $shell_thickness - $rz_in4)
+params z_in5=@(($z4 + $z5) * 0.5 + ($rz4 + $rz5) * 0.5 - $shell_thickness - $rz_in5)
+
+params cutout_x0=@($overall_length * 0.28), cutout_x1=@($overall_length * 0.70)
+params cutout_width=@Min(24, $waist_width - 2 * $cutout_enable_margin - 2 * $shell_thickness)
+params cutout_r=@($cutout_width * 0.45)
+
+params rail_y=@($rail_spacing * 0.5)
+params boss_width=@($rail_diameter + 5.0)
+params front_rail_y=@Max(7.0, @Min($rail_y, $ry4 - $boss_width * 0.5 - 2.0))
+params rail_hole_r=@($rail_diameter * 0.5 + 0.15)
+params boss_below_rail=@($rail_diameter * 0.5 + 4.0)
+params boss_z0=@(-$boss_below_rail)
+
+params rear_boss_x0=@($overall_length * 0.24), rear_boss_len=34
+params rear_boss_x1=@($rear_boss_x0 + $rear_boss_len)
+params front_boss_x0=@($overall_length * 0.72), front_boss_len=26
+params front_boss_x1=@($front_boss_x0 + $front_boss_len)
+
+params rear_y_edge=@($rail_y + $boss_width * 0.5)
+params outer_top_rear=@(($z1 + $z2) * 0.5 + ($rz1 + $rz2) * 0.5 * @Sqrt(@Max(0.10, 1 - @Power($rear_y_edge / (($ry1 + $ry2) * 0.5), 2))))
+params rear_boss_top_z=@($outer_top_rear - $shell_thickness * 0.5)
+params rear_boss_h=@($rear_boss_top_z - $boss_z0)
+
+params front_y_edge=@($front_rail_y + $boss_width * 0.5)
+params outer_top_front=@($z4 + $rz4 * @Sqrt(@Max(0.10, 1 - @Power($front_y_edge / $ry4, 2))))
+params front_boss_top_z=@($outer_top_front - $shell_thickness * 0.5)
+params front_boss_h=@($front_boss_top_z - $boss_z0)
+
+params clamp_span_clear=@($front_boss_x0 - ($rear_boss_x0 + $rear_boss_len))
+params clamp_vertical_clear=@($z2 + $rz2 - $shell_thickness - $rail_diameter * 0.5)
+
+curve name=OuterSec0
+  ellipse c=($x0, 0, $z0) majorradius=$ry0 minorradius=$rz0 normal=((1, 0, 0)) rotang=0
+endcurve
+
+curve name=OuterSec1
+  ellipse c=($x1, 0, $z1) majorradius=$ry1 minorradius=$rz1 normal=((1, 0, 0)) rotang=0
+endcurve
+
+curve name=OuterSec2
+  ellipse c=($x2, 0, $z2) majorradius=$ry2 minorradius=$rz2 normal=((1, 0, 0)) rotang=0
+endcurve
+
+curve name=OuterSec3
+  ellipse c=($x3, 0, $z3) majorradius=$ry3 minorradius=$rz3 normal=((1, 0, 0)) rotang=0
+endcurve
+
+curve name=OuterSec4
+  ellipse c=($x4, 0, $z4) majorradius=$ry4 minorradius=$rz4 normal=((1, 0, 0)) rotang=0
+endcurve
+
+curve name=OuterSec5
+  ellipse c=($x5, 0, $z5) majorradius=$ry5 minorradius=$rz5 normal=((1, 0, 0)) rotang=0
+endcurve
+
+loft name=OuterBlank sections=[#OuterSec0,#OuterSec1,#OuterSec2,#OuterSec3,#OuterSec4,#OuterSec5] solid=true
+
+curve name=InnerSec0
+  ellipse c=($x_in0, 0, $z_in0) majorradius=$ry_in0 minorradius=$rz_in0 normal=((1, 0, 0)) rotang=0
+endcurve
+
+curve name=InnerSec1
+  ellipse c=($x1, 0, $z_in1) majorradius=$ry_in1 minorradius=$rz_in1 normal=((1, 0, 0)) rotang=0
+endcurve
+
+curve name=InnerSec2
+  ellipse c=($x2, 0, $z_in2) majorradius=$ry_in2 minorradius=$rz_in2 normal=((1, 0, 0)) rotang=0
+endcurve
+
+curve name=InnerSec3
+  ellipse c=($x3, 0, $z_in3) majorradius=$ry_in3 minorradius=$rz_in3 normal=((1, 0, 0)) rotang=0
+endcurve
+
+curve name=InnerSec4
+  ellipse c=($x4, 0, $z_in4) majorradius=$ry_in4 minorradius=$rz_in4 normal=((1, 0, 0)) rotang=0
+endcurve
+
+curve name=InnerSec5
+  ellipse c=($x_in5, 0, $z_in5) majorradius=$ry_in5 minorradius=$rz_in5 normal=((1, 0, 0)) rotang=0
+endcurve
+
+loft name=InnerCavity sections=[#InnerSec0,#InnerSec1,#InnerSec2,#InnerSec3,#InnerSec4,#InnerSec5] solid=true
+
+subtract name=ShellBlank part1=#OuterBlank part2=#InnerCavity
+
+sketch name=ReliefCutout on=@PlaneVor(((0, 0, 1)), (0, 0, 0))
+  rect mode=2p p1=($cutout_x0, -$cutout_width*0.5) p2=($cutout_x1, $cutout_width*0.5) filletradius=$cutout_r
+endsketch
+
+extrude name=ReliefCutter profile=#ReliefCutout distance=60 mode=new
+
+subtract name=ShellWithCutout part1=#ShellBlank part2=#ReliefCutter
+
+sketch name=RearBossSketchL on=@PlaneVor(((0, 0, 1)), (0, 0, $boss_z0))
+  rect mode=2p p1=($rear_boss_x0, $rail_y - $boss_width*0.5) p2=($rear_boss_x1, $rail_y + $boss_width*0.5) filletradius=2
+endsketch
+extrude name=RearBossL profile=#RearBossSketchL distance=$rear_boss_h mode=new
+
+sketch name=RearBossSketchR on=@PlaneVor(((0, 0, 1)), (0, 0, $boss_z0))
+  rect mode=2p p1=($rear_boss_x0, -$rail_y - $boss_width*0.5) p2=($rear_boss_x1, -$rail_y + $boss_width*0.5) filletradius=2
+endsketch
+extrude name=RearBossR profile=#RearBossSketchR distance=$rear_boss_h mode=new
+
+sketch name=FrontBossSketchL on=@PlaneVor(((0, 0, 1)), (0, 0, $boss_z0))
+  rect mode=2p p1=($front_boss_x0, $front_rail_y - $boss_width*0.5) p2=($front_boss_x1, $front_rail_y + $boss_width*0.5) filletradius=2
+endsketch
+extrude name=FrontBossL profile=#FrontBossSketchL distance=$front_boss_h mode=new
+
+sketch name=FrontBossSketchR on=@PlaneVor(((0, 0, 1)), (0, 0, $boss_z0))
+  rect mode=2p p1=($front_boss_x0, -$front_rail_y - $boss_width*0.5) p2=($front_boss_x1, -$front_rail_y + $boss_width*0.5) filletradius=2
+endsketch
+extrude name=FrontBossR profile=#FrontBossSketchR distance=$front_boss_h mode=new
+
+union name=ShellBoss1 part1=#ShellWithCutout part2=#RearBossL
+union name=ShellBoss2 part1=#ShellBoss1 part2=#RearBossR
+union name=ShellBoss3 part1=#ShellBoss2 part2=#FrontBossL
+union name=ShellWithBosses part1=#ShellBoss3 part2=#FrontBossR
+
+sketch name=RearPinSketchL on=@PlaneVor(((1, 0, 0)), ($rear_boss_x0 - 3, $rail_y, 0))
+  circle mode=cr c=(0, 0) r=$rail_hole_r
+endsketch
+extrude name=RearPinL profile=#RearPinSketchL distance=@($rear_boss_len + 6) mode=new
+
+sketch name=RearPinSketchR on=@PlaneVor(((1, 0, 0)), ($rear_boss_x0 - 3, -$rail_y, 0))
+  circle mode=cr c=(0, 0) r=$rail_hole_r
+endsketch
+extrude name=RearPinR profile=#RearPinSketchR distance=@($rear_boss_len + 6) mode=new
+
+sketch name=FrontPinSketchL on=@PlaneVor(((1, 0, 0)), ($front_boss_x0 - 3, $front_rail_y, 0))
+  circle mode=cr c=(0, 0) r=$rail_hole_r
+endsketch
+extrude name=FrontPinL profile=#FrontPinSketchL distance=@($front_boss_len + 6) mode=new
+
+sketch name=FrontPinSketchR on=@PlaneVor(((1, 0, 0)), ($front_boss_x0 - 3, -$front_rail_y, 0))
+  circle mode=cr c=(0, 0) r=$rail_hole_r
+endsketch
+extrude name=FrontPinR profile=#FrontPinSketchR distance=@($front_boss_len + 6) mode=new
+
+subtract name=ShellPin1 part1=#ShellWithBosses part2=#RearPinL
+subtract name=ShellPin2 part1=#ShellPin1 part2=#RearPinR
+subtract name=ShellPin3 part1=#ShellPin2 part2=#FrontPinL
+subtract name=SaddleShell part1=#ShellPin3 part2=#FrontPinR
+
+bom
+  params part_no="SADDLE-SHELL-01"
+  params descrip="Contoured Bike Saddle Shell"
+  params material="PA12-CF"
+  params length=$overall_length
+  params width=$rear_width
+  params thk=$shell_thickness
+  params qty=1
+endbom
