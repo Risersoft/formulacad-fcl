@@ -1,0 +1,73 @@
+{
+  "previewPending": false,
+  "context": {
+    "source": {
+      "id": "2131540012499882079",
+      "text": "PRESS F FOR \u0022TEXT-TO-3D\u0022 SLOP\n\nMost AI 3D tools spit out pretty meshes that snap the second you print them.\n\nNow an AI agent writes the part in CAD, runs a real stress test, sees the red corner fail at 64 MPa, adds a gusset rib by itself, re-tests it, and slices printable G-code https://t.co/kIPlMLoag2 https://t.co/7aaLA6CaBe",
+      "query": "(OpenSCAD OR CadQuery OR Build123d) (mechanical OR STEP OR comparison)",
+      "retrievedAt": "2026-12-14T16:36:25.3859817+05:30",
+      "createdAt": "2026-12-12T05:31:55+05:30",
+      "likes": 247,
+      "reposts": 27,
+      "replies": 16,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "",
+      "sampleReason": "Reviewed bundled:engineering/bracket.fclpart (a flat 100 x 30 x 10 mm bar with one hole and no bend or gusset), github:samples/fcl/reinforced-bracket.fclpart (a 2 mm sheet-metal bracket with bends and slots rather than a solid printed gusset rib), and bundled:fcl/bracketarray.fclasm (a multi-part structural steel Assembly with an IPE200 column). None demonstrate a single printable Part with an explicit corner gusset rib for reducing bending stress.",
+      "name": "Parametric Gusseted L-Bracket",
+      "sourceId": "2131540012499882079",
+      "reason": "Very high engagement (247 likes, 27 reposts, 16 replies) and recent (Dec 12) post addressing a concrete mechanical failure mode: replacing fragile AI mesh output with CAD that can be stress-tested and reinforced with a gusset rib. Ranked first over higher-like licensing post 2130107286202765509 because it combines strong engagement with a specific geometric stress-reduction problem.",
+      "cadIdea": "Environment: Part. Model a single-body 90-degree L-bracket (e.g., 80 x 60 mm legs, 8 mm wall thickness, two M6 mounting bores per flange) with a parameterized triangular corner gusset rib (thickness, leg length) and root fillet, plus tagged mounting and load faces so downstream FEM can compare peak corner stress with and without the gusset before exporting STEP/STL.",
+      "environment": "Part"
+    },
+    "hashtags": [],
+    "previewFailure": "Native CAD preview rendering failed (FormatException)."
+  },
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2131540012499882079",
+  "revision": 4,
+  "sourceId": "2131540012499882079",
+  "text": "Compare bare vs. stiffened L-brackets for FEM: toggle the gusset rib, adjust bracket or fillet sizes, and keep tagged mount and load faces. Explore the live model. #FormulaCAD #CAD #FEM https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2131540012499882079 https://x.com/i/web/status/2131540012499882079",
+  "notes": "Automated preparation; independent Codex review pending. Selection: Very high engagement (247 likes, 27 reposts, 16 replies) and recent (Dec 12) post addressing a concrete mechanical failure mode: replacing fragile AI mesh output with CAD that can be stress-tested and reinforced with a gusset rib. Ranked first over higher-like licensing post 2130107286202765509 because it combines strong engagement with a specific geometric stress-reduction problem.",
+  "sample": {
+    "env": "Part",
+    "name": "Parametric Gusseted L-Bracket",
+    "description": "Environment: Part. Model a single-body 90-degree L-bracket (e.g., 80 x 60 mm legs, 8 mm wall thickness, two M6 mounting bores per flange) with a parameterized triangular corner gusset rib (thickness, leg length) and root fillet, plus tagged mounting and load faces so downstream FEM can compare peak corner stress with and without the gusset before exporting STEP/STL.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2131540012499882079-r004.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2131540012499882079-r004.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CAD",
+      "FEM"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2131540012499882079/revisions/004/images/01.png",
+    "tweets/x-2131540012499882079/revisions/004/images/02.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2131540012499882079-r004.fclpart": "3583c2458dbce7974fb3409c7a0db740a43359c4126137197c336492dd665c19",
+    "Samples/FCL/.formulacad/x-2131540012499882079-r004.fclpart/manifest.json": "639e76d28d487e0e13a8debc7d298faaf79349edc889ce53df90cb707c5c6c7a",
+    "Samples/FCL/.formulacad/x-2131540012499882079-r004.fclpart/build.zip": "23c47827711492d3302f3fe5b6b12f86607ecbf2645517b5eafc21cdd81acecf",
+    "Samples/FCL/.formulacad/x-2131540012499882079-r004.fclpart/cache.zip": "d2154c008eb59e0d8b4bc5bc3384d307e59f2c5a2b0272f538f4d4276bad3ed7",
+    "Samples/FCL/.formulacad/x-2131540012499882079-r004.fclpart/thumb.png": "391ab544e19024aedc5104b6f03f770ce645b1c4fda0df12ba7f5d594ffb57e2",
+    "tweets/x-2131540012499882079/revisions/004/images/01.png": "391ab544e19024aedc5104b6f03f770ce645b1c4fda0df12ba7f5d594ffb57e2",
+    "tweets/x-2131540012499882079/revisions/004/images/02.png": "f286aaad853fe584418e403808ad0abc5a54f17134c8c83b2c2dc483d945fe6d"
+  },
+  "createdAt": "2026-12-16T21:35:42.195781+00:00"
+}
