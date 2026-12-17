@@ -3,30 +3,314 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261217-190356-c3341c24d6904967bdac9ce9d895a5ba",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-17T19:03:56.4737013+00:00",
   "startedAt": "2026-12-17T19:03:57.5607927+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-17T19:03:57.6517433+00:00",
-  "queries": [],
-  "candidates": [],
-  "candidatesRead": 0,
-  "candidatesConsidered": 0,
-  "selectedSourceId": "",
-  "selectionReason": "",
-  "bundledSamplesChecked": 0,
-  "gallerySamplesChecked": 0,
-  "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
-  "readsReserved": 0,
+  "finishedAt": "2026-12-17T19:07:56.9148809+00:00",
+  "updatedAt": "2026-12-17T19:07:56.9337218+00:00",
+  "queries": [
+    "\u0022text-to-CAD\u0022 OR \u0022AI CAD\u0022 (mechanical OR parametric OR engineering)",
+    "(CadQuery OR build123d OR OpenSCAD) (parametric OR mechanical OR \u0022code-first\u0022)",
+    "(\u0022Zoo\u0022 OR \u0022Zookeeper\u0022 OR \u0022KittyCAD\u0022) CAD"
+  ],
+  "candidates": [
+    {
+      "id": "2133447448286613669",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.0846272+00:00",
+      "createdAt": "2026-12-17T06:21:23+00:00",
+      "likes": 1054,
+      "reposts": 91,
+      "replies": 25,
+      "quotes": 8,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133561374139887699",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:19.5824198+00:00",
+      "createdAt": "2026-12-17T13:54:05+00:00",
+      "likes": 43,
+      "reposts": 1,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132542324978966948",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.0846272+00:00",
+      "createdAt": "2026-12-14T18:24:45+00:00",
+      "likes": 495,
+      "reposts": 79,
+      "replies": 26,
+      "quotes": 7,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133558798782501139",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:19.5824198+00:00",
+      "createdAt": "2026-12-17T13:43:51+00:00",
+      "likes": 17,
+      "reposts": 3,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133514721420816550",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.0846272+00:00",
+      "createdAt": "2026-12-17T10:48:43+00:00",
+      "likes": 12,
+      "reposts": 1,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132555829840912472",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.0846272+00:00",
+      "createdAt": "2026-12-14T19:18:25+00:00",
+      "likes": 66,
+      "reposts": 4,
+      "replies": 5,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133316176100913513",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.0846272+00:00",
+      "createdAt": "2026-12-16T21:39:46+00:00",
+      "likes": 3,
+      "reposts": 1,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133416281688645981",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.6262682+00:00",
+      "createdAt": "2026-12-17T04:17:33+00:00",
+      "likes": 5,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2131122789696561237",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.6262682+00:00",
+      "createdAt": "2026-12-10T20:24:02+00:00",
+      "likes": 28,
+      "reposts": 4,
+      "replies": 7,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133620897625858545",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.0846272+00:00",
+      "createdAt": "2026-12-17T17:50:37+00:00",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132584184741073351",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.0846272+00:00",
+      "createdAt": "2026-12-14T21:11:05+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 3,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132693697221529906",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:19.5824198+00:00",
+      "createdAt": "2026-12-15T04:26:15+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133629279552590275",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.0846272+00:00",
+      "createdAt": "2026-12-17T18:23:55+00:00",
+      "likes": 0,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132481443658178673",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.6262682+00:00",
+      "createdAt": "2026-12-14T14:22:50+00:00",
+      "likes": 0,
+      "reposts": 4,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133368581555663006",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.6262682+00:00",
+      "createdAt": "2026-12-17T01:08:00+00:00",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132873022495228055",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.0846272+00:00",
+      "createdAt": "2026-12-15T16:18:50+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133576912823832838",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.6262682+00:00",
+      "createdAt": "2026-12-17T14:55:50+00:00",
+      "likes": 0,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133575620667773354",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.6262682+00:00",
+      "createdAt": "2026-12-17T14:50:42+00:00",
+      "likes": 0,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133297289783337365",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.0846272+00:00",
+      "createdAt": "2026-12-16T20:24:43+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133533177926881429",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T19:05:20.6262682+00:00",
+      "createdAt": "2026-12-17T12:02:03+00:00",
+      "likes": 0,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    }
+  ],
+  "candidatesRead": 56,
+  "candidatesConsidered": 51,
+  "selectedSourceId": "2132584184741073351",
+  "selectionReason": "Strongest engagement (3 likes, 3 replies) among concrete engineering posts on text-to-CAD workflows. Prioritized over higher-engagement hype/listicle posts (such as 2133447448286613669 and 2133561374139887699), bare links, and job listings (#RustLang/#RustJobs) because this post directly addresses turning plain-language intent into verifiable B-rep geometry.",
+  "bundledSamplesChecked": 72,
+  "gallerySamplesChecked": 11,
+  "sampleIdentity": "github:samples/fcl/reinforced-bracket.fclpart",
+  "sampleSelectionReason": "Directly matches the post\u0027s focus on text-to-CAD producing real, manufacturable physical parts: reinforced-bracket.fclpart is a complete declarative Part model with explicit thickness, bend radius, and K-factor inputs, five native sheet-metal flanges, and panel-local cutout sketches ready for fabrication.",
+  "hashtags": [
+    {
+      "tag": "#RustLang",
+      "sourceIds": [
+        "2133416281688645981"
+      ],
+      "lastSeen": "2026-12-17T19:05:20.6262682+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.408922402326581
+    },
+    {
+      "tag": "#RustJobs",
+      "sourceIds": [
+        "2133416281688645981"
+      ],
+      "lastSeen": "2026-12-17T19:05:20.6262682+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.4089224022716287
+    },
+    {
+      "tag": "#ANTPC",
+      "sourceIds": [
+        "2133425694520783259"
+      ],
+      "lastSeen": "2026-12-17T19:05:19.5824198+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.5494755116511034
+    },
+    {
+      "tag": "#NVIDIA",
+      "sourceIds": [
+        "2133425694520783259"
+      ],
+      "lastSeen": "2026-12-17T19:05:19.5824198+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.5494755116477064
+    }
+  ],
+  "proposalIds": [
+    "x-2132584184741073351"
+  ],
+  "readsReserved": 60,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 10,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 0.300610275,
+  "admittedAt": "2026-12-17T19:03:57.7647145+00:00",
+  "admissionDay": "2026-12-18",
   "failure": ""
 }
