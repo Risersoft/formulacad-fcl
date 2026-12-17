@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "virtual-pivot-monitor-tilt",
+  "revision": 1,
+  "sourceId": "se-60487",
+  "text": "How do you tilt a monitor without moving its bottom edge?\n\nThis AI-authored FCL assembly uses two pins and a curved slot to create a virtual pivot.\n\n#FormulaCAD #CAD #MechanicalDesign\n\nView the live model: https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/virtual-pivot-monitor-tilt\n\nInspired by: https://engineering.stackexchange.com/questions/60487",
+  "notes": "Concept assembly. Motion, interference and load capacity have not been validated.",
+  "sample": {
+    "env": "Assy",
+    "name": "Virtual Pivot Monitor Tilt",
+    "description": "Parametric monitor mount concept with a 200 \u00D7 200 mm VESA plate and two pins following a curved guide centred on the lower rear edge. Shown at 20\u00B0 tilt.",
+    "markdown": null,
+    "file": "Samples/FCL/virtual-pivot-monitor-tilt-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/virtual-pivot-monitor-tilt-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CAD",
+      "MechanicalDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/virtual-pivot-monitor-tilt/revisions/001/images/01.png",
+    "tweets/virtual-pivot-monitor-tilt/revisions/001/images/02.png"
+  ],
+  "sha256": {
+    "Samples/FCL/virtual-pivot-monitor-tilt-r001.fclasm": "ff84cd77eaecbf7e4bbe6d5da54a96cf4d1d398f4dd18b7f1839616ce97907ca",
+    "Samples/FCL/.formulacad/virtual-pivot-monitor-tilt-r001.fclasm/manifest.json": "2e658a3293bf4da88a9812efcd82aa278a25d0684da8bd15a6db978fe115c304",
+    "Samples/FCL/.formulacad/virtual-pivot-monitor-tilt-r001.fclasm/build.zip": "4d4ea713c423a9592f882d3d821cabde3a42519ec1fb84f73fa6b772b21ddd5b",
+    "Samples/FCL/.formulacad/virtual-pivot-monitor-tilt-r001.fclasm/cache.zip": "c62053851b18c6fc2beea3767968a68e837a6034749e0b9e6ada54cd409d6741",
+    "Samples/FCL/.formulacad/virtual-pivot-monitor-tilt-r001.fclasm/thumb.png": "9b94564dcf28048f508a2a36646365a06535763a250dfa1dc3adfb86633ce0c5",
+    "tweets/virtual-pivot-monitor-tilt/revisions/001/images/01.png": "9b94564dcf28048f508a2a36646365a06535763a250dfa1dc3adfb86633ce0c5",
+    "tweets/virtual-pivot-monitor-tilt/revisions/001/images/02.png": "21bf77276bc70c96f4bd279a3e7a30569aad01d1852920b299c328614886562f"
+  },
+  "createdAt": "2026-12-17T20:00:41.7855567+00:00"
+}

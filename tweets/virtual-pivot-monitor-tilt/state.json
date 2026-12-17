@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "virtual-pivot-monitor-tilt",
+  "currentRevision": 1,
+  "revisionHash": "365b202a0d4b35c30db16b6224890d2dc329c0eaed3c3fa41d26cba4e2cc7157",
+  "status": "pendingReview",
+  "reviews": [],
+  "approval": null,
+  "publication": {
+    "attempts": []
+  }
+}
