@@ -1,0 +1,131 @@
+{
+  "previewPending": false,
+  "context": {
+    "source": {
+      "id": "2133223125974483178",
+      "text": "Our DevRel, @tavily_rick says he wants to create 3D models to send to his printer, but doesn\u0027t have a lot of time to create the models himself.\n\nSo, he decided to use Tavily, @nebiustf, and CadQuery to build an app that helps generate models instead.\n\nTavilyCAD allows you to https://t.co/eDoMvyhtYG",
+      "query": "(CadQuery OR build123d OR OpenSCAD OR \u0022Zoo KCL\u0022) (CAD OR mechanical) -is:retweet",
+      "retrievedAt": "2026-12-17T07:04:39.9163323+00:00",
+      "createdAt": "2026-12-16T15:30:01+00:00",
+      "likes": 26,
+      "reposts": 4,
+      "replies": 4,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "github/akshicodez/buildandbloom:fcl/phone-stand.fclasm",
+      "sampleReason": "Reuses the existing Desktop Phone Stand repository sample, which directly answers the post\u0027s goal of generating a practical, immediately 3D-printable model from concise code-first CAD with parameterized tilt angle, wall thickness, desk-contact geometry, and open charging-cable slots.",
+      "name": "Parametric Desktop Smartphone Stand",
+      "sourceId": "2133223125974483178",
+      "reason": "High recent engagement (26 likes, 4 reposts, 4 replies, 1 quote on 2026-12-16) focused on a concrete maker problem: rapidly generating practical, 3D-printable parts via code-first CAD instead of manual modeling. Ranked ahead of 2133447448286613669 (35 likes) because that post is a generic multi-repo listicle rather than an actionable engineering problem.",
+      "cadIdea": "Environment: Assembly (3 inline parts: BackRest, FrontShelf, RearLeg). A ready-to-print 75 mm wide angled smartphone stand with 30-degree tilt, 8 mm wall thickness, 4 mm rounded corners, trig-derived desk-contact lengths, and 10 mm open-entry cable slots through both the backrest and front shelf. Demonstrates how concise parametric formulas turn a real-world desk print requirement into clean, printable geometry in seconds.",
+      "environment": "Part"
+    },
+    "hashtags": [
+      {
+        "tag": "#soildworks",
+        "sourceIds": [
+          "2131936723299135568"
+        ],
+        "lastSeen": "2026-12-17T07:04:40.4409774+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.48177851419142015
+      },
+      {
+        "tag": "#tech",
+        "sourceIds": [
+          "2131936723299135568"
+        ],
+        "lastSeen": "2026-12-17T07:04:40.4409774+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.48177851418627277
+      },
+      {
+        "tag": "#startup",
+        "sourceIds": [
+          "2131936723299135568"
+        ],
+        "lastSeen": "2026-12-17T07:04:40.4409774+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.481778514185254
+      },
+      {
+        "tag": "#engineer",
+        "sourceIds": [
+          "2131936723299135568"
+        ],
+        "lastSeen": "2026-12-17T07:04:40.4409774+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.4817785141844498
+      },
+      {
+        "tag": "#ai",
+        "sourceIds": [
+          "2131936723299135568",
+          "2132128740935102964"
+        ],
+        "lastSeen": "2026-12-17T07:04:40.4409774+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.3406688544316798
+      },
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2131936723299135568",
+          "2133427638371029032",
+          "2132128740935102964"
+        ],
+        "lastSeen": "2026-12-17T07:04:40.4409774+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.2781549548597731
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "github/akshicodez/buildandbloom",
+    "identity": "github/akshicodez/buildandbloom:fcl/phone-stand.fclasm",
+    "fingerprint": "1e312acd0df63b8d18a715801050a199943092718ffb0e46a584365c88d8a7e5",
+    "kind": "repository",
+    "key": "phone-stand",
+    "file": "FCL/phone-stand.fclasm",
+    "name": "Desktop Phone Stand",
+    "description": "An angled desktop smartphone stand with rounded corners and open charging-cable slots.",
+    "url": "https://formulacad.com/repo/view/github/akshicodez/buildandbloom/phone-stand",
+    "imageUrl": "https://raw.githubusercontent.com/akshicodez/buildandbloom/main/Images/phone-stand.png"
+  },
+  "version": 1,
+  "id": "x-2133223125974483178",
+  "revision": 1,
+  "sourceId": "2133223125974483178",
+  "text": "Need a desk stand fast? Tweak tilt angle and wall thickness in this code-first phone stand with open charging-cable slots and rounded corners. Explore the live model! #FormulaCAD #CAD #3DPrinting https://formulacad.com/repo/view/github/akshicodez/buildandbloom/phone-stand https://x.com/i/web/status/2133223125974483178",
+  "notes": "Existing published sample; review contextual copy and media. Reuses the existing Desktop Phone Stand repository sample, which directly answers the post\u0027s goal of generating a practical, immediately 3D-printable model from concise code-first CAD with parameterized tilt angle, wall thickness, desk-contact geometry, and open charging-cable slots.",
+  "sample": {
+    "env": null,
+    "name": "Desktop Phone Stand",
+    "description": "An angled desktop smartphone stand with rounded corners and open charging-cable slots.",
+    "markdown": null,
+    "file": "FCL/phone-stand.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2133223125974483178/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2133223125974483178/revisions/001/images/01.png": "19ea889728afb185ac925f9d7b1fe4929917c06b0d63157c1f6be35fb658963f"
+  },
+  "createdAt": "2026-12-17T07:07:29.4509194+00:00"
+}
