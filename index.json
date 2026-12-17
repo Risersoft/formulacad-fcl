@@ -55,6 +55,30 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "x-2131540012499882079": {
+      "env": "Part",
+      "name": "Parametric Gusseted L-Bracket",
+      "description": "Environment: Part. Model a single-body 90-degree L-bracket (e.g., 80 x 60 mm legs, 8 mm wall thickness, two M6 mounting bores per flange) with a parameterized triangular corner gusset rib (thickness, leg length) and root fillet, plus tagged mounting and load faces so downstream FEM can compare peak corner stress with and without the gusset before exporting STEP/STL.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2131540012499882079-r004.fclpart",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2131540012499882079-r004.fclpart/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "CAD",
+        "FEM"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }
