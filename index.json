@@ -79,6 +79,30 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "x-2132771463979794495": {
+      "env": "Part",
+      "name": "Parametric Gusseted L-Mounting Bracket",
+      "description": "Environment: Part. Build a single-body parametric aluminum L-mounting bracket featuring a 100x60x5mm base plate with four corner mounting holes, an upright mounting flange with clearance holes, two triangular reinforcing gussets joining the plates, and edge fillets so users can measure hole clearances, wall thickness, and rib stiffness directly from text parameters.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2132771463979794495-r002.fclpart",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2132771463979794495-r002.fclpart/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "CAD",
+        "ParametricCAD"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }
