@@ -3,30 +3,335 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261217-070315-20c78b6720af40dba6c9892b084f65f3",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-17T07:03:15.3870943+00:00",
   "startedAt": "2026-12-17T07:03:16.6422508+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-17T07:03:16.7344857+00:00",
-  "queries": [],
-  "candidates": [],
-  "candidatesRead": 0,
-  "candidatesConsidered": 0,
-  "selectedSourceId": "",
-  "selectionReason": "",
-  "bundledSamplesChecked": 0,
-  "gallerySamplesChecked": 0,
-  "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
-  "readsReserved": 0,
+  "finishedAt": "2026-12-17T07:07:40.2080117+00:00",
+  "updatedAt": "2026-12-17T07:07:40.232076+00:00",
+  "queries": [
+    "(\u0022text-to-CAD\u0022 OR \u0022code-first CAD\u0022 OR \u0022text-based CAD\u0022) (mechanical OR parametric OR engineering)",
+    "(CadQuery OR build123d OR OpenSCAD OR \u0022Zoo KCL\u0022) (CAD OR mechanical) -is:retweet",
+    "(\u0022AI CAD\u0022 OR \u0022CAD agent\u0022 OR \u0022AI mechanical design\u0022) (parametric OR STEP OR workflow)"
+  ],
+  "candidates": [
+    {
+      "id": "2133447448286613669",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.9163323+00:00",
+      "createdAt": "2026-12-17T06:21:23+00:00",
+      "likes": 35,
+      "reposts": 0,
+      "replies": 5,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132542324978966948",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.3886373+00:00",
+      "createdAt": "2026-12-14T18:24:45+00:00",
+      "likes": 489,
+      "reposts": 77,
+      "replies": 26,
+      "quotes": 7,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133223125974483178",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.9163323+00:00",
+      "createdAt": "2026-12-16T15:30:01+00:00",
+      "likes": 26,
+      "reposts": 4,
+      "replies": 4,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133251955275567595",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.9163323+00:00",
+      "createdAt": "2026-12-16T17:24:34+00:00",
+      "likes": 19,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133094242553626689",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.9163323+00:00",
+      "createdAt": "2026-12-16T06:57:53+00:00",
+      "likes": 19,
+      "reposts": 0,
+      "replies": 3,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133305638789025896",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.9163323+00:00",
+      "createdAt": "2026-12-16T20:57:53+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 4,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133316176100913513",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.9163323+00:00",
+      "createdAt": "2026-12-16T21:39:46+00:00",
+      "likes": 3,
+      "reposts": 1,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133141769852530730",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.9163323+00:00",
+      "createdAt": "2026-12-16T10:06:44+00:00",
+      "likes": 7,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 2,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132086438883643705",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.3886373+00:00",
+      "createdAt": "2026-12-13T12:13:13+00:00",
+      "likes": 34,
+      "reposts": 8,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133338910323601454",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.9163323+00:00",
+      "createdAt": "2026-12-16T23:10:06+00:00",
+      "likes": 4,
+      "reposts": 1,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133423199710831085",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.9163323+00:00",
+      "createdAt": "2026-12-17T04:45:02+00:00",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132584184741073351",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.3886373+00:00",
+      "createdAt": "2026-12-14T21:11:05+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 3,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132693697221529906",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.3886373+00:00",
+      "createdAt": "2026-12-15T04:26:15+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133297289783337365",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.9163323+00:00",
+      "createdAt": "2026-12-16T20:24:43+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2132849925981405526",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:40.4409774+00:00",
+      "createdAt": "2026-12-15T14:47:03+00:00",
+      "likes": 5,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133129338614616170",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.9163323+00:00",
+      "createdAt": "2026-12-16T09:17:20+00:00",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133038154257244661",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.3886373+00:00",
+      "createdAt": "2026-12-16T03:15:00+00:00",
+      "likes": 1,
+      "reposts": 1,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2131730257371869249",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:40.4409774+00:00",
+      "createdAt": "2026-12-12T12:37:53+00:00",
+      "likes": 2,
+      "reposts": 0,
+      "replies": 3,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2131933494179950872",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:40.4409774+00:00",
+      "createdAt": "2026-12-13T02:05:29+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "id": "2133148056996466780",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-17T07:04:39.9163323+00:00",
+      "createdAt": "2026-12-16T10:31:43+00:00",
+      "likes": 0,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    }
+  ],
+  "candidatesRead": 52,
+  "candidatesConsidered": 49,
+  "selectedSourceId": "2133223125974483178",
+  "selectionReason": "High recent engagement (26 likes, 4 reposts, 4 replies, 1 quote on 2026-12-16) focused on a concrete maker problem: rapidly generating practical, 3D-printable parts via code-first CAD instead of manual modeling. Ranked ahead of 2133447448286613669 (35 likes) because that post is a generic multi-repo listicle rather than an actionable engineering problem.",
+  "bundledSamplesChecked": 72,
+  "gallerySamplesChecked": 9,
+  "sampleIdentity": "github/akshicodez/buildandbloom:fcl/phone-stand.fclasm",
+  "sampleSelectionReason": "Reuses the existing Desktop Phone Stand repository sample, which directly answers the post\u0027s goal of generating a practical, immediately 3D-printable model from concise code-first CAD with parameterized tilt angle, wall thickness, desk-contact geometry, and open charging-cable slots.",
+  "hashtags": [
+    {
+      "tag": "#soildworks",
+      "sourceIds": [
+        "2131936723299135568"
+      ],
+      "lastSeen": "2026-12-17T07:04:40.4409774+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.48177851419142015
+    },
+    {
+      "tag": "#tech",
+      "sourceIds": [
+        "2131936723299135568"
+      ],
+      "lastSeen": "2026-12-17T07:04:40.4409774+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.48177851418627277
+    },
+    {
+      "tag": "#startup",
+      "sourceIds": [
+        "2131936723299135568"
+      ],
+      "lastSeen": "2026-12-17T07:04:40.4409774+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.481778514185254
+    },
+    {
+      "tag": "#engineer",
+      "sourceIds": [
+        "2131936723299135568"
+      ],
+      "lastSeen": "2026-12-17T07:04:40.4409774+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.4817785141844498
+    },
+    {
+      "tag": "#ai",
+      "sourceIds": [
+        "2131936723299135568",
+        "2132128740935102964"
+      ],
+      "lastSeen": "2026-12-17T07:04:40.4409774+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.3406688544316798
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2131936723299135568",
+        "2133427638371029032",
+        "2132128740935102964"
+      ],
+      "lastSeen": "2026-12-17T07:04:40.4409774+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.2781549548597731
+    }
+  ],
+  "proposalIds": [
+    "x-2133223125974483178"
+  ],
+  "readsReserved": 60,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 10,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 6,
+  "admittedAt": "2026-12-17T07:03:16.8577356+00:00",
+  "admissionDay": "2026-12-17",
   "failure": ""
 }
