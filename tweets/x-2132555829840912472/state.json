@@ -3,8 +3,17 @@
   "id": "x-2132555829840912472",
   "currentRevision": 2,
   "revisionHash": "436807eb5b428ee54fd5ac5b059f46df7ea9b72183cc2db78110acbd6e9adc14",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "436807eb5b428ee54fd5ac5b059f46df7ea9b72183cc2db78110acbd6e9adc14",
+      "reviewer": "admin:40ca1b89fd044d83b3ed33c065e80a61",
+      "decision": "accepted",
+      "comment": "",
+      "reviewedAt": "2026-12-17T08:52:56.1196538+00:00"
+    }
+  ],
   "approval": null,
   "publication": {
     "attempts": []
