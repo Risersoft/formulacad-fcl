@@ -1,0 +1,110 @@
+{
+  "previewPending": false,
+  "context": {
+    "source": {
+      "id": "2132584184741073351",
+      "text": "AI coding agents can already write software. text-to-cad tries to teach them physical engineering.\n\nThe open-source, MIT-licensed plugin turns a plain-language request into real CAD: the agent writes a Python model with build123d/OpenCASCADE, runs it locally, then shows the part https://t.co/IoP5KWvs9w",
+      "query": "(CadQuery OR build123d OR OpenSCAD) (parametric OR mechanical OR \u0022code-first\u0022)",
+      "retrievedAt": "2026-12-17T19:05:20.0846272+00:00",
+      "createdAt": "2026-12-14T21:11:05+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 3,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "github:samples/fcl/reinforced-bracket.fclpart",
+      "sampleReason": "Directly matches the post\u0027s focus on text-to-CAD producing real, manufacturable physical parts: reinforced-bracket.fclpart is a complete declarative Part model with explicit thickness, bend radius, and K-factor inputs, five native sheet-metal flanges, and panel-local cutout sketches ready for fabrication.",
+      "name": "Parametric Sheet-Metal Mounting Bracket",
+      "sourceId": "2132584184741073351",
+      "reason": "Strongest engagement (3 likes, 3 replies) among concrete engineering posts on text-to-CAD workflows. Prioritized over higher-engagement hype/listicle posts (such as 2133447448286613669 and 2133561374139887699), bare links, and job listings (#RustLang/#RustJobs) because this post directly addresses turning plain-language intent into verifiable B-rep geometry.",
+      "cadIdea": "Environment: Part. A single-piece parametric sheet-metal mounting bracket with user-adjustable sheet thickness (1-3 mm), inside bend radius (2-6 mm), and K-factor (0.4 baseline), featuring five native bends, panel-local mounting holes, rounded adjustment slots, and a developed flat pattern. It demonstrates how declarative text-based CAD captures manufacturable physical constraints rather than unverified surface meshes.",
+      "environment": "Part"
+    },
+    "hashtags": [
+      {
+        "tag": "#RustLang",
+        "sourceIds": [
+          "2133416281688645981"
+        ],
+        "lastSeen": "2026-12-17T19:05:20.6262682+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.408922402326581
+      },
+      {
+        "tag": "#RustJobs",
+        "sourceIds": [
+          "2133416281688645981"
+        ],
+        "lastSeen": "2026-12-17T19:05:20.6262682+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.4089224022716287
+      },
+      {
+        "tag": "#ANTPC",
+        "sourceIds": [
+          "2133425694520783259"
+        ],
+        "lastSeen": "2026-12-17T19:05:19.5824198+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.5494755116511034
+      },
+      {
+        "tag": "#NVIDIA",
+        "sourceIds": [
+          "2133425694520783259"
+        ],
+        "lastSeen": "2026-12-17T19:05:19.5824198+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.5494755116477064
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "github:samples/fcl/reinforced-bracket.fclpart",
+    "fingerprint": "6c022d00e6a24c5f7b3ca89fe05999a6e9691881e91307ef297cfb1213c30744",
+    "kind": "github",
+    "key": "reinforced-bracket",
+    "file": "Samples/FCL/reinforced-bracket.fclpart",
+    "name": "Sheet-metal mounting bracket",
+    "description": "Single-piece sheet-metal bracket with five native bends, panel-local holes and slots, and a developed flat pattern. 2 mm sheet, 3 mm inside radius, K=0.4 assumption; not a manufacturing or strength certification.",
+    "url": "https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/reinforced-bracket",
+    "imageUrl": "https://raw.githubusercontent.com/Risersoft/formulacad-fcl/c00b1df39f4ac6505cc73b68dfad446482aa301b/Samples/FCL/.formulacad/reinforced-bracket.fclpart/thumb.png"
+  },
+  "version": 1,
+  "id": "x-2132584184741073351",
+  "revision": 1,
+  "sourceId": "2132584184741073351",
+  "text": "Declarative CAD keeps sheet-metal rules editable: adjust thickness, bend radius, or the K=0.4 assumption across 5 bends and a flat pattern. Explore the live bracket. #FormulaCAD #CAD #SheetMetal https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/reinforced-bracket https://x.com/i/web/status/2132584184741073351",
+  "notes": "Existing published sample; review contextual copy and media. Directly matches the post\u0027s focus on text-to-CAD producing real, manufacturable physical parts: reinforced-bracket.fclpart is a complete declarative Part model with explicit thickness, bend radius, and K-factor inputs, five native sheet-metal flanges, and panel-local cutout sketches ready for fabrication.",
+  "sample": {
+    "env": null,
+    "name": "Sheet-metal mounting bracket",
+    "description": "Single-piece sheet-metal bracket with five native bends, panel-local holes and slots, and a developed flat pattern. 2 mm sheet, 3 mm inside radius, K=0.4 assumption; not a manufacturing or strength certification.",
+    "markdown": null,
+    "file": "Samples/FCL/reinforced-bracket.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2132584184741073351/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2132584184741073351/revisions/001/images/01.png": "72ac9183e247b4d86bac8900dd9b787ecb755c30157d002f21e6563711efb982"
+  },
+  "createdAt": "2026-12-17T19:07:46.264783+00:00"
+}
