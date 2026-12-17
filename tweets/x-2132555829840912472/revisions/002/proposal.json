@@ -1,0 +1,101 @@
+{
+  "previewPending": false,
+  "context": {
+    "source": {
+      "id": "2132555829840912472",
+      "text": "This gives me a lot of hope for the future of mechanical engineering! \n\nI did a low key version of this with Fable and build123d in FaenoCAD. In the part below, Fable iterated many times to get the root fillets to work with OCCT, creating, essentially, a part-specific fillet. https://t.co/3Qe47PJrvF https://t.co/pnsQEbHNEj",
+      "query": "(\u0022code-first CAD\u0022 OR \u0022text-based CAD\u0022 OR OpenSCAD OR CadQuery OR build123d) (parametric OR mechanical OR assembly)",
+      "retrievedAt": "2026-12-17T01:03:56.9698207+00:00",
+      "createdAt": "2026-12-14T19:18:25+00:00",
+      "likes": 66,
+      "reposts": 4,
+      "replies": 5,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "",
+      "sampleReason": "Although bundled:engineering/edgefinish.fclpart and bundled:engineering/facescopedfinish.fclpart demonstrate fillet3d and semantic edge selection (edges.top[0], faces.top[0].edges.left[0]), both are simple 80x40x20 mm rectangular blocks without intersecting boss or rib junctions where true root-fillet robustness is tested, so a dedicated new Part model is warranted.",
+      "name": "Parametric Gusseted Mounting Boss with Root Fillets",
+      "sourceId": "2132555829840912472",
+      "reason": "Highest engagement in the batch (66 likes, 4 reposts, 5 replies) with a recent post (2026-12-14) centered on a concrete OCCT mechanical CAD challenge: iterating to get root fillets to succeed reliably on a 3D part.",
+      "cadIdea": "Environment: Part. Model a single-body flanged mounting boss with two stiffening gussets, a through-bore (12 mm diameter), four M5 mounting holes on a 70x50 mm base plate (8 mm thick), and parametric root fillets (3 mm radius) at the boss-to-base and gusset-to-boss junctions using deterministic face-and-edge selectors so fillet radii remain measurable and regenerable without brittle edge indices.",
+      "environment": "Part"
+    },
+    "hashtags": [
+      {
+        "tag": "#AI",
+        "sourceIds": [
+          "2133160332344574269"
+        ],
+        "lastSeen": "2026-12-17T01:03:57.4725536+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2133160332344574269"
+        ],
+        "lastSeen": "2026-12-17T01:03:57.4725536+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#ICARUS",
+        "sourceIds": [
+          "2133160332344574269"
+        ],
+        "lastSeen": "2026-12-17T01:03:57.4725536+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": "Native CAD preview rendering failed (FormatException)."
+  },
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2132555829840912472",
+  "revision": 2,
+  "sourceId": "2132555829840912472",
+  "text": "Face-and-edge selectors keep root fillets regenerable when dimensions change\u2014no brittle edge indices. Resize the gusseted boss or M5 mount holes and explore the live model. #FormulaCAD #CAD #ParametricDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2132555829840912472 https://x.com/i/web/status/2132555829840912472",
+  "notes": "Automated preparation; independent Codex review pending. Selection: Highest engagement in the batch (66 likes, 4 reposts, 5 replies) with a recent post (2026-12-14) centered on a concrete OCCT mechanical CAD challenge: iterating to get root fillets to succeed reliably on a 3D part.",
+  "sample": {
+    "env": "Part",
+    "name": "Parametric Gusseted Mounting Boss with Root Fillets",
+    "description": "Environment: Part. Model a single-body flanged mounting boss with two stiffening gussets, a through-bore (12 mm diameter), four M5 mounting holes on a 70x50 mm base plate (8 mm thick), and parametric root fillets (3 mm radius) at the boss-to-base and gusset-to-boss junctions using deterministic face-and-edge selectors so fillet radii remain measurable and regenerable without brittle edge indices.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2132555829840912472-r002.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2132555829840912472-r002.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CAD",
+      "ParametricDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2132555829840912472/revisions/002/images/01.png",
+    "tweets/x-2132555829840912472/revisions/002/images/02.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2132555829840912472-r002.fclpart": "bf64c3a07cf0891f879afb17ae8080ef1d946839fd5b61efad49e6491bf1ec87",
+    "Samples/FCL/.formulacad/x-2132555829840912472-r002.fclpart/manifest.json": "ac19464aa20bd74c8618e332fc7d94925cec1b012f96376548fbea857bba1ea4",
+    "Samples/FCL/.formulacad/x-2132555829840912472-r002.fclpart/build.zip": "5ac24e322eadfaf254a374389036f33dcfa13e55aa435db41a562d905cfa8701",
+    "Samples/FCL/.formulacad/x-2132555829840912472-r002.fclpart/cache.zip": "d08387ec11f8d07a8f33da76a4c02cd15c9a39008e29e9c9ceb26add26e3b492",
+    "Samples/FCL/.formulacad/x-2132555829840912472-r002.fclpart/thumb.png": "eafe8ef18ef9e9c0681a723a11d1e4b623232b6928f14ed2add88ca86a2797cc",
+    "tweets/x-2132555829840912472/revisions/002/images/01.png": "eafe8ef18ef9e9c0681a723a11d1e4b623232b6928f14ed2add88ca86a2797cc",
+    "tweets/x-2132555829840912472/revisions/002/images/02.png": "4e867df691f00ff3afc100b6cafda071bf83bf15d5e82008b5988faf887db669"
+  },
+  "createdAt": "2026-12-17T03:37:45.6843506+00:00"
+}

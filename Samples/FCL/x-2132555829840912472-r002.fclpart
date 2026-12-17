@@ -1,0 +1,77 @@
+#Env Part
+
+param base_len:number=70 input=true name="Base Length" group="Base Plate" unit="mm" min=70 max=160 step=2 notes="Base plate X length"
+param base_wid:number=50 input=true name="Base Width" group="Base Plate" unit="mm" min=44 max=120 step=2 notes="Base plate Y width"
+param base_thk:number=8 input=true name="Base Thickness" group="Base Plate" unit="mm" min=5 max=20 step=1 notes="Base plate thickness"
+param base_corner_r:number=5 input=true name="Base Corner Radius" group="Base Plate" unit="mm" min=2 max=8 step=1 notes="Outer base plate corner fillet radius"
+
+param hole_dx:number=54 input=true name="Hole Pitch X" group="Mounting Holes" unit="mm" min=46 max=140 step=2 notes="Center-to-center M5 hole spacing along X"
+param hole_dy:number=34 input=true name="Hole Pitch Y" group="Mounting Holes" unit="mm" min=32 max=100 step=2 notes="Center-to-center M5 hole spacing along Y"
+param mount_hole_d:number=5.5 input=true name="M5 Clearance Dia" group="Mounting Holes" unit="mm" min=4.5 max=8.0 step=0.1 notes="ISO 273 medium M5 clearance hole diameter"
+
+param boss_od:number=26 input=true name="Boss Outer Dia" group="Boss" unit="mm" min=20 max=28 step=1 notes="Cylindrical mounting boss outer diameter"
+param boss_h:number=28 input=true name="Boss Height" group="Boss" unit="mm" min=28 max=36 step=1 notes="Boss height above base plate top face"
+param bore_d:number=12 input=true name="Through-Bore Dia" group="Boss" unit="mm" min=6 max=16 step=0.5 notes="Central through-bore diameter"
+
+param gusset_thk:number=6 input=true name="Gusset Thickness" group="Gussets & Fillets" unit="mm" min=4 max=8 step=1 notes="Stiffening gusset thickness along Y"
+param gusset_reach:number=31 input=true name="Gusset Reach" group="Gussets & Fillets" unit="mm" min=30 max=33 step=1 notes="Radial reach from center along +/-X"
+param gusset_h:number=18 input=true name="Gusset Height" group="Gussets & Fillets" unit="mm" min=18 max=19 step=1 notes="Gusset height above base plate top face"
+param gusset_chamfer:number=12 input=true name="Gusset Bevel" group="Gussets & Fillets" unit="mm" min=12 max=13 step=1 notes="45-deg bevel offset forming gusset slope"
+param fillet_r:number=3 input=true name="Root Fillet Radius" group="Gussets & Fillets" unit="mm" min=1.5 max=4 step=0.5 notes="Parametric root fillet radius at boss-base and gusset-boss junctions"
+
+sketch name=BaseSketch
+  rect name=BaseRect p1=(-$base_len/2, -$base_wid/2) p2=($base_len/2, $base_wid/2) mode=2p
+endsketch
+
+extrude name=BasePlate profile=#BaseSketch distance=$base_thk mode=new
+
+sketch name=BossSketch
+  circle name=BossCircle c=(0,0) r=@($boss_od/2) mode=cr
+endsketch
+
+extrude name=BossAdd profile=#BossSketch distance=@($base_thk + $boss_h) mode=Add
+
+sketch name=GussetLeftSketch on=@PlaneVor(((0,0,1)), (0, 0, $base_thk - 1))
+  rect name=GussetLeftRect p1=(-$gusset_reach, -$gusset_thk/2) p2=(-$boss_od/2 + 2, $gusset_thk/2) mode=2p
+endsketch
+
+extrude name=GussetLeft profile=#GussetLeftSketch distance=@($gusset_h + 1) mode=Add
+
+chamfer3d name=GussetLeftChamfer edge="faces.left[1].edges.top[0]" distance=$gusset_chamfer
+
+fillet3d name=GussetLeftFilletBack edge="faces.back[1].edges.right[0]" radius=$fillet_r
+fillet3d name=GussetLeftFilletFront edge="faces.front[1].edges.right[0]" radius=$fillet_r
+
+sketch name=GussetRightSketch on=@PlaneVor(((0,0,1)), (0, 0, $base_thk - 1))
+  rect name=GussetRightRect p1=($boss_od/2 - 2, -$gusset_thk/2) p2=($gusset_reach, $gusset_thk/2) mode=2p
+endsketch
+
+extrude name=GussetRight profile=#GussetRightSketch distance=@($gusset_h + 1) mode=Add
+
+chamfer3d name=GussetRightChamfer edge="faces.right[1].edges.top[0]" distance=$gusset_chamfer
+
+fillet3d name=GussetRightFillet1 edge="faces.right[3].edges.left[0]" radius=$fillet_r
+fillet3d name=GussetRightFillet2 edge="faces.right[4].edges.left[0]" radius=$fillet_r
+
+fillet3d name=BossBaseFillet1 edge="faces.top[3].edges.bottom[0]" radius=$fillet_r
+fillet3d name=BossBaseFillet2 edge="faces.top[3].edges.bottom[0]" radius=$fillet_r
+
+fillet3d name=BaseCornerFL edge="faces.left[0].edges.front[0]" radius=$base_corner_r
+fillet3d name=BaseCornerBL edge="faces.left[0].edges.back[0]" radius=$base_corner_r
+fillet3d name=BaseCornerFR edge="faces.right[0].edges.front[0]" radius=$base_corner_r
+fillet3d name=BaseCornerBR edge="faces.right[0].edges.back[0]" radius=$base_corner_r
+
+sketch name=BoreSketch on=@PlaneVor(((0,0,1)), (0, 0, -2))
+  circle name=BoreCircle c=(0,0) r=@($bore_d/2) mode=cr
+endsketch
+
+extrude name=ThroughBore profile=#BoreSketch distance=@($base_thk + $boss_h + 4) mode=cut
+
+sketch name=MountHolesSketch on=@PlaneVor(((0,0,1)), (0, 0, -2))
+  circle name=HoleFL c=(-$hole_dx/2, -$hole_dy/2) r=@($mount_hole_d/2) mode=cr
+  circle name=HoleFR c=($hole_dx/2, -$hole_dy/2) r=@($mount_hole_d/2) mode=cr
+  circle name=HoleBR c=($hole_dx/2, $hole_dy/2) r=@($mount_hole_d/2) mode=cr
+  circle name=HoleBL c=(-$hole_dx/2, $hole_dy/2) r=@($mount_hole_d/2) mode=cr
+endsketch
+
+extrude name=MountHoles profile=#MountHolesSketch distance=@($base_thk + 4) mode=cut
