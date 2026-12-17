@@ -3,9 +3,24 @@
   "id": "x-2131195019063177553",
   "currentRevision": 1,
   "revisionHash": "2d829dc2d47dc9275ba87632df98d4a467394843a7e956903d51ef7f031fb77f",
-  "status": "pendingReview",
-  "reviews": [],
-  "approval": null,
+  "status": "approved",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "2d829dc2d47dc9275ba87632df98d4a467394843a7e956903d51ef7f031fb77f",
+      "reviewer": "admin:2bc3ce62173d46e0a703460b61e19ae8",
+      "decision": "accepted",
+      "comment": "",
+      "reviewedAt": "2026-12-17T11:53:49.0126886+00:00"
+    }
+  ],
+  "approval": {
+    "kind": "human",
+    "revision": 1,
+    "revisionHash": "2d829dc2d47dc9275ba87632df98d4a467394843a7e956903d51ef7f031fb77f",
+    "approvedBy": "admin:2bc3ce62173d46e0a703460b61e19ae8",
+    "approvedAt": "2026-12-17T11:53:49.0126908+00:00"
+  },
   "publication": {
     "attempts": []
   }
