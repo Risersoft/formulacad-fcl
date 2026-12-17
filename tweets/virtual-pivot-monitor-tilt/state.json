@@ -3,9 +3,24 @@
   "id": "virtual-pivot-monitor-tilt",
   "currentRevision": 1,
   "revisionHash": "365b202a0d4b35c30db16b6224890d2dc329c0eaed3c3fa41d26cba4e2cc7157",
-  "status": "pendingReview",
-  "reviews": [],
-  "approval": null,
+  "status": "approved",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "365b202a0d4b35c30db16b6224890d2dc329c0eaed3c3fa41d26cba4e2cc7157",
+      "reviewer": "admin:8f683d201542482482a7b07f3459fbc8",
+      "decision": "accepted",
+      "comment": "",
+      "reviewedAt": "2026-12-17T20:19:23.2777784+00:00"
+    }
+  ],
+  "approval": {
+    "kind": "human",
+    "revision": 1,
+    "revisionHash": "365b202a0d4b35c30db16b6224890d2dc329c0eaed3c3fa41d26cba4e2cc7157",
+    "approvedBy": "admin:8f683d201542482482a7b07f3459fbc8",
+    "approvedAt": "2026-12-17T20:19:23.2786564+00:00"
+  },
   "publication": {
     "attempts": []
   }
