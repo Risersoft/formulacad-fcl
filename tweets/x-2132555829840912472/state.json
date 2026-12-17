@@ -3,7 +3,7 @@
   "id": "x-2132555829840912472",
   "currentRevision": 2,
   "revisionHash": "436807eb5b428ee54fd5ac5b059f46df7ea9b72183cc2db78110acbd6e9adc14",
-  "status": "readyForApproval",
+  "status": "approved",
   "reviews": [
     {
       "revision": 2,
@@ -14,7 +14,13 @@
       "reviewedAt": "2026-12-17T08:52:56.1196538+00:00"
     }
   ],
-  "approval": null,
+  "approval": {
+    "kind": "human",
+    "revision": 2,
+    "revisionHash": "436807eb5b428ee54fd5ac5b059f46df7ea9b72183cc2db78110acbd6e9adc14",
+    "approvedBy": "admin:2bc3ce62173d46e0a703460b61e19ae8",
+    "approvedAt": "2026-12-17T11:51:50.3012994+00:00"
+  },
   "publication": {
     "attempts": []
   }
