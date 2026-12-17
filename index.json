@@ -103,6 +103,30 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "x-2132031747181457674": {
+      "env": "Part",
+      "name": "Parametric Bike Saddle Shell",
+      "description": "Environment: Part. Build a single-body contoured B-rep bike saddle shell using lofted cross-sections and boolean cutouts, parameterized by sit-bone width, overall length, shell thickness, nose taper, and underside twin rail-mount bosses. Provides measurable clearances and clean STEP output for downstream rail-clamp fit checks.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2132031747181457674-r002.fclpart",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2132031747181457674-r002.fclpart/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "CAD",
+        "ParametricDesign"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }
