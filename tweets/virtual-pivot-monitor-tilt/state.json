@@ -3,7 +3,7 @@
   "id": "virtual-pivot-monitor-tilt",
   "currentRevision": 1,
   "revisionHash": "365b202a0d4b35c30db16b6224890d2dc329c0eaed3c3fa41d26cba4e2cc7157",
-  "status": "publishing",
+  "status": "published",
   "reviews": [
     {
       "revision": 1,
@@ -28,11 +28,12 @@
         "id": "2cc553ad327a49dea5dd94eca11d3943",
         "revision": 1,
         "revisionHash": "365b202a0d4b35c30db16b6224890d2dc329c0eaed3c3fa41d26cba4e2cc7157",
-        "status": "publishing",
+        "status": "published",
+        "postAttempted": true,
         "startedAt": "2026-12-18T14:58:01.3957213+00:00",
-        "completedAt": null,
-        "postId": "",
-        "postUrl": "",
+        "completedAt": "2026-12-18T14:58:26.9079965+00:00",
+        "postId": "2133939954636243217",
+        "postUrl": "https://x.com/i/web/status/2133939954636243217",
         "error": ""
       }
     ]
