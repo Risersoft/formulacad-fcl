@@ -1,0 +1,244 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Constraints",
+    "Formulas"
+  ],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2133447448286613669",
+      "text": "stop generating ugly 3D slop with GPT-6.3 Astra until you send this list to Codex\n\na f*cking goldmine for turning GPT-6.3 Astra into a 3D studio...\n\n370K\u002B GitHub stars across 20 open-source Blender, CAD, Splatting and 3D repos\n\nno Blender MCP, no CAD engine, no 3D splatting = 15% https://t.co/8H3ZB9bSam https://t.co/6lmQJhUgqB",
+      "query": "(OpenSCAD OR CadQuery OR build123d OR FreeCAD) (parametric OR \u0022mechanical design\u0022 OR assembly)",
+      "retrievedAt": "2026-12-18T19:22:36.1031846+00:00",
+      "createdAt": "2026-12-17T06:21:23+00:00",
+      "likes": 1917,
+      "reposts": 182,
+      "replies": 39,
+      "quotes": 10,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "bundled:fcl/pipeassembly.fclasm",
+      "sampleReason": "Reuses the bundled Parametric Pipeline with Configurable Valve sample, which directly proves how text-based CAD preserves assembly intent, conditional valve instantiation, and constraint-driven geometry when dimensions change.",
+      "name": "Parametric Pipeline with Configurable Valve",
+      "sourceId": "2133447448286613669",
+      "reason": "Strongest X candidate by public engagement (1,917 likes, 182 reposts, 39 replies, 10 quotes) and recent activity (2026-12-17), directly contrasting real parametric mechanical CAD kernels against non-editable AI mesh outputs. Prioritized ahead of lower-specificity Blender-heavy AI lists because the topic explicitly centers on parametric engineering and assemblies.",
+      "cadIdea": "Demonstrates how formula-driven parameters (totlen, vpos, vt) dynamically compute flanged pipe counts, segment lengths, and inline gate or globe valve selection while maintaining topological insopp mating constraints across configurations.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#AI",
+        "sourceIds": [
+          "2133913413269008764"
+        ],
+        "lastSeen": "2026-12-18T19:22:35.6229132+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.9797476395655188
+      },
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2133913413269008764",
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-18T19:22:36.1031846+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.6927861997264336
+      },
+      {
+        "tag": "#Mechanicalengineering",
+        "sourceIds": [
+          "2133860997521952831",
+          "2133859596376645785"
+        ],
+        "lastSeen": "2026-12-18T19:22:36.1031846+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Autodesk",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-18T19:22:36.1031846+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Catia",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-18T19:22:36.1031846+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Freecad",
+        "sourceIds": [
+          "2133859596376645785"
+        ],
+        "lastSeen": "2026-12-18T19:22:36.1031846+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Fusion360",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-18T19:22:36.1031846+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Mechanicaldesign",
+        "sourceIds": [
+          "2133859596376645785"
+        ],
+        "lastSeen": "2026-12-18T19:22:36.1031846+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#opentwork",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-18T19:22:36.1031846+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Siemens",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-18T19:22:36.1031846+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Solidworks",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-18T19:22:36.1031846+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#AICAD",
+        "sourceIds": [
+          "2133911129638441066"
+        ],
+        "lastSeen": "2026-12-18T19:22:35.6229132+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#BambuLab",
+        "sourceIds": [
+          "2133911129638441066"
+        ],
+        "lastSeen": "2026-12-18T19:22:35.6229132+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Cline",
+        "sourceIds": [
+          "2133911129638441066"
+        ],
+        "lastSeen": "2026-12-18T19:22:35.6229132+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#DeepSeek",
+        "sourceIds": [
+          "2133911129638441066"
+        ],
+        "lastSeen": "2026-12-18T19:22:35.6229132+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#MakerWorld",
+        "sourceIds": [
+          "2133911129638441066"
+        ],
+        "lastSeen": "2026-12-18T19:22:35.6229132+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#MCP",
+        "sourceIds": [
+          "2133911129638441066"
+        ],
+        "lastSeen": "2026-12-18T19:22:35.6229132+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#SolidCraft",
+        "sourceIds": [
+          "2133911129638441066"
+        ],
+        "lastSeen": "2026-12-18T19:22:35.6229132+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/pipeassembly.fclasm",
+    "fingerprint": "a79664f89cb9942c1165d240b2498f59e448c6bcf5a95066fa43c2b2dac1e115",
+    "kind": "bundled",
+    "key": "pipe-assembly",
+    "file": "fcl/PipeAssembly.fclasm",
+    "name": "Parametric Pipeline with Configurable Valve",
+    "description": "A modular pipeline system that dynamically chains flanged pipe segments and integrates an inline control valve using topological insertion constraints.",
+    "url": "https://formulacad.com/Sample/View/pipe-assembly",
+    "imageUrl": "https://formulacad.com/samples/images/pipe_assembly.png"
+  },
+  "version": 1,
+  "id": "x-2133447448286613669",
+  "revision": 1,
+  "sourceId": "2133447448286613669",
+  "text": "Preserve assembly intent when dimensions change: text-based CAD chains flanged pipe segments and conditionally inserts an inline control valve. Explore the live model. #FormulaCAD #CAD #MechanicalDesign https://formulacad.com/Sample/View/pipe-assembly https://x.com/i/web/status/2133447448286613669",
+  "notes": "Existing published sample; review contextual copy and media. Reuses the bundled Parametric Pipeline with Configurable Valve sample, which directly proves how text-based CAD preserves assembly intent, conditional valve instantiation, and constraint-driven geometry when dimensions change.",
+  "sample": {
+    "env": null,
+    "name": "Parametric Pipeline with Configurable Valve",
+    "description": "A modular pipeline system that dynamically chains flanged pipe segments and integrates an inline control valve using topological insertion constraints.",
+    "markdown": null,
+    "file": "fcl/PipeAssembly.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2133447448286613669/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2133447448286613669/revisions/001/images/01.png": "b006d70860f657c5791cb52de1bbb845272d444d72cba6df411cb9ee7d16f662"
+  },
+  "createdAt": "2026-12-18T19:25:12.3944503+00:00"
+}
