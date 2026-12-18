@@ -1,0 +1,177 @@
+{
+  "capabilities": [],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2133762676941873521",
+      "text": "\u4EE5\u524D\u5B66CAD\uFF0C\u753B\u4E00\u5F20\u590D\u6742\u7684\u673A\u68B0\u88C5\u914D\u56FE\u53EF\u80FD\u8981\u6298\u817E\u51E0\u4E2A\u5C0F\u65F6\u3002\n\n\u73B0\u5728\u7F51\u4E0A\u5DF2\u7ECF\u6709\u4EBA\u5C55\u793AAI\u81EA\u52A8\u7ED8\u5236\u6574\u5957\u673A\u68B0\u5DE5\u7A0B\u56FE\u7684\u8FC7\u7A0B\uFF0C\u8FDE\u5C3A\u5BF8\u6807\u6CE8\u3001\u5256\u9762\u56FE\u548C\u96F6\u4EF6\u6E05\u5355\u90FD\u5B89\u6392\u4E0A\u4E86\u3002\n\n\u4E0D\u8FC7\uFF0C\u673A\u68B0\u5DE5\u7A0B\u6700\u8D35\u7684\u9519\u8BEF\uFF0C\u5F80\u5F80\u53EA\u5DEE\u4E00\u4E2A\u5C0F\u6570\u70B9\u3002\n\n\u4EE5\u540E\u5DE5\u7A0B\u5E08\u7684\u65F6\u95F4\u53EF\u80FD\u66F4\u591A\u82B1\u5728\u5BA1\u6838AI\u753B\u7684\u56FE\uFF0C\u800C\u4E0D\u662F\u4EB2\u624B\u753B\u56FE\u3002\n\n#AI #CAD https://t.co/RqPMtLDurA https://t.co/zh5GUY0DYT",
+      "query": "(\u0022AI CAD\u0022 OR \u0022Zoo CAD\u0022 OR \u0022Zookeeper\u0022 CAD OR \u0022Adam CAD\u0022 OR CADAM)",
+      "retrievedAt": "2026-12-18T16:25:10.7853336+00:00",
+      "createdAt": "2026-12-18T03:14:00+00:00",
+      "likes": 2,
+      "reposts": 0,
+      "replies": 3,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "bundled:engineering/drone.fcldraw",
+      "sampleReason": "Reuses the bundled two-sheet Drone Drawing (bundled:engineering/drone.fcldraw), which references drone.fclasm and directly demonstrates Top/Front/Right/Isometric assembly views, linear dimensions, 14 balloons, a structured parts list, and 1:1/1.5:1 fabricated component detail views with hole callout leaders.",
+      "name": "Drone Assembly and Fabricated Parts Drawing",
+      "sourceId": "2133762676941873521",
+      "reason": "Addresses the discussion on AI-assisted mechanical engineering drawings\u2014covering orthographic views, dimensioning, section/detail layouts, and parts lists\u2014where catching a single decimal-place mistake is critical. It also showcases FormulaCAD\u0027s Draw capability, which is absent from recent proposals. On X this post combines active discussion (2 likes, 3 replies on 2026-12-18) with high-performing #AI and #CAD hashtags, outranking higher-like off-topic or generic listicle posts on relevance.",
+      "cadIdea": "Highlight how declarative drawing scripts bind multi-view assembly sheets, numbered balloons, an aligned 14-item parts list, and 1:1 fabricated part views with hole callouts directly to a referenced assembly model so engineers can audit every dimension deterministically.",
+      "environment": "Draw"
+    },
+    "hashtags": [
+      {
+        "tag": "#AI",
+        "sourceIds": [
+          "2133762676941873521",
+          "2133913413269008764"
+        ],
+        "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+        "inSelectedSource": true,
+        "engagementScore": 1.9770399926105344
+      },
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2133762676941873521",
+          "2133913413269008764"
+        ],
+        "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+        "inSelectedSource": true,
+        "engagementScore": 1.9770399924593762
+      },
+      {
+        "tag": "#AICAD",
+        "sourceIds": [
+          "2133911129638441066"
+        ],
+        "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#AIWorkstation",
+        "sourceIds": [
+          "2133753265859031539"
+        ],
+        "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#BambuLab",
+        "sourceIds": [
+          "2133911129638441066"
+        ],
+        "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Cline",
+        "sourceIds": [
+          "2133911129638441066"
+        ],
+        "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#DeepSeek",
+        "sourceIds": [
+          "2133911129638441066"
+        ],
+        "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#MakerWorld",
+        "sourceIds": [
+          "2133911129638441066"
+        ],
+        "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#MCP",
+        "sourceIds": [
+          "2133911129638441066"
+        ],
+        "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#SingaporeTech",
+        "sourceIds": [
+          "2133753265859031539"
+        ],
+        "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#SolidCraft",
+        "sourceIds": [
+          "2133911129638441066"
+        ],
+        "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:engineering/drone.fcldraw",
+    "fingerprint": "af7dbf4875a8902e829b7ff8e0770e2fd307a1fec621ff15abf67209c79e2e95",
+    "kind": "bundled",
+    "key": "drone-drawing",
+    "file": "engineering/drone.fcldraw",
+    "name": "Drone Drawing",
+    "description": "Inspect a two-sheet drone drawing with assembly views, dimensions, balloons, a parts list and detailed views of fabricated components.",
+    "url": "https://formulacad.com/Sample/View/drone-drawing",
+    "imageUrl": "https://formulacad.com/samples/Images/drone-drawing.png"
+  },
+  "version": 1,
+  "id": "x-2133762676941873521",
+  "revision": 1,
+  "sourceId": "2133762676941873521",
+  "text": "Hand-authored or AI-assisted, CAD drawings still need fast human review. Explore the live two-sheet Drone Drawing linked to drone.fclasm, with 14 balloons and hole callouts. #FormulaCAD #CAD #AI https://formulacad.com/Sample/View/drone-drawing https://x.com/i/web/status/2133762676941873521",
+  "notes": "Existing published sample; review contextual copy and media. Reuses the bundled two-sheet Drone Drawing (bundled:engineering/drone.fcldraw), which references drone.fclasm and directly demonstrates Top/Front/Right/Isometric assembly views, linear dimensions, 14 balloons, a structured parts list, and 1:1/1.5:1 fabricated component detail views with hole callout leaders.",
+  "sample": {
+    "env": null,
+    "name": "Drone Drawing",
+    "description": "Inspect a two-sheet drone drawing with assembly views, dimensions, balloons, a parts list and detailed views of fabricated components.",
+    "markdown": null,
+    "file": "engineering/drone.fcldraw",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2133762676941873521/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2133762676941873521/revisions/001/images/01.png": "2e879a71e5a954c353e4fa813a7cef72435140c3a3697c16a08a31a741700bbf"
+  },
+  "createdAt": "2026-12-18T16:52:50.3734004+00:00"
+}
