@@ -3,25 +3,129 @@
   "continuedFromRunId": "run-manual-707218f4f6414070a26e8cb8d5363aea",
   "continuedFromRevision": 0,
   "id": "run-20261218-165106-320ed26ce05f495b9be46ffb21afd524",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-18T16:51:06.6152308+00:00",
   "startedAt": "2026-12-18T16:51:10.9529161+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-18T16:51:11.0713181+00:00",
+  "finishedAt": "2026-12-18T16:53:01.1142252+00:00",
+  "updatedAt": "2026-12-18T16:53:01.1316955+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
   "candidatesRead": 0,
   "candidatesConsidered": 0,
   "selectedSourceId": "2133762676941873521",
-  "selectionReason": "",
+  "selectionReason": "Addresses the discussion on AI-assisted mechanical engineering drawings\u2014covering orthographic views, dimensioning, section/detail layouts, and parts lists\u2014where catching a single decimal-place mistake is critical. It also showcases FormulaCAD\u0027s Draw capability, which is absent from recent proposals. On X this post combines active discussion (2 likes, 3 replies on 2026-12-18) with high-performing #AI and #CAD hashtags, outranking higher-like off-topic or generic listicle posts on relevance.",
   "bundledSamplesChecked": 0,
   "gallerySamplesChecked": 0,
-  "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
+  "sampleIdentity": "bundled:engineering/drone.fcldraw",
+  "sampleSelectionReason": "Reuses the bundled two-sheet Drone Drawing (bundled:engineering/drone.fcldraw), which references drone.fclasm and directly demonstrates Top/Front/Right/Isometric assembly views, linear dimensions, 14 balloons, a structured parts list, and 1:1/1.5:1 fabricated component detail views with hole callout leaders.",
+  "hashtags": [
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2133762676941873521",
+        "2133913413269008764"
+      ],
+      "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+      "inSelectedSource": true,
+      "engagementScore": 1.9770399926105344
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2133762676941873521",
+        "2133913413269008764"
+      ],
+      "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+      "inSelectedSource": true,
+      "engagementScore": 1.9770399924593762
+    },
+    {
+      "tag": "#AICAD",
+      "sourceIds": [
+        "2133911129638441066"
+      ],
+      "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#AIWorkstation",
+      "sourceIds": [
+        "2133753265859031539"
+      ],
+      "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#BambuLab",
+      "sourceIds": [
+        "2133911129638441066"
+      ],
+      "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Cline",
+      "sourceIds": [
+        "2133911129638441066"
+      ],
+      "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#DeepSeek",
+      "sourceIds": [
+        "2133911129638441066"
+      ],
+      "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#MakerWorld",
+      "sourceIds": [
+        "2133911129638441066"
+      ],
+      "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#MCP",
+      "sourceIds": [
+        "2133911129638441066"
+      ],
+      "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#SingaporeTech",
+      "sourceIds": [
+        "2133753265859031539"
+      ],
+      "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#SolidCraft",
+      "sourceIds": [
+        "2133911129638441066"
+      ],
+      "lastSeen": "2026-12-18T16:25:10.7853336+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "proposalIds": [
+    "x-2133762676941873521"
+  ],
   "readsReserved": 0,
   "geminiCallsReserved": 0,
   "geminiCallsDispatched": 0,
