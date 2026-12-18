@@ -3,7 +3,7 @@
   "id": "x-2133721309070979192",
   "currentRevision": 1,
   "revisionHash": "b4d4697d6aa8fa0cc13a4acfa0399de0e7fa497b4f0d6c009a8cdf46a8211edc",
-  "status": "publishing",
+  "status": "published",
   "reviews": [
     {
       "revision": 1,
@@ -28,11 +28,12 @@
         "id": "eb607455d38e4839ba3d92f495641baa",
         "revision": 1,
         "revisionHash": "b4d4697d6aa8fa0cc13a4acfa0399de0e7fa497b4f0d6c009a8cdf46a8211edc",
-        "status": "publishing",
+        "status": "published",
+        "postAttempted": true,
         "startedAt": "2026-12-18T18:33:19.8550998+00:00",
-        "completedAt": null,
-        "postId": "",
-        "postUrl": "",
+        "completedAt": "2026-12-18T18:33:33.1001599+00:00",
+        "postId": "2133994087380611308",
+        "postUrl": "https://x.com/i/web/status/2133994087380611308",
         "error": ""
       }
     ]
