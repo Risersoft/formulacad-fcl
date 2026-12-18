@@ -3,8 +3,21 @@
   "id": "x-2133691080201715879",
   "currentRevision": 1,
   "revisionHash": "7493d9219775d3ddd1dabab4f79db73354bfd0f1252d2bae5ae5e841c7488d56",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "rejected",
+  "reviews": [
+    {
+      "sampleHold": {
+        "identity": "github:samples/fcl/reinforced-bracket.fclpart",
+        "fingerprint": "6c022d00e6a24c5f7b3ca89fe05999a6e9691881e91307ef297cfb1213c30744"
+      },
+      "revision": 1,
+      "revisionHash": "7493d9219775d3ddd1dabab4f79db73354bfd0f1252d2bae5ae5e841c7488d56",
+      "reviewer": "admin:0662ccba002a4ab1b55a3f998ea37257",
+      "decision": "rejected",
+      "comment": "already published",
+      "reviewedAt": "2026-12-18T05:53:13.9822284+00:00"
+    }
+  ],
   "approval": null,
   "publication": {
     "attempts": []
