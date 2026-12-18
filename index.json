@@ -127,6 +127,30 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "x-2132555829840912472": {
+      "env": "Part",
+      "name": "Parametric Gusseted Mounting Boss with Root Fillets",
+      "description": "Environment: Part. Model a single-body flanged mounting boss with two stiffening gussets, a through-bore (12 mm diameter), four M5 mounting holes on a 70x50 mm base plate (8 mm thick), and parametric root fillets (3 mm radius) at the boss-to-base and gusset-to-boss junctions using deterministic face-and-edge selectors so fillet radii remain measurable and regenerable without brittle edge indices.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2132555829840912472-r002.fclpart",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2132555829840912472-r002.fclpart/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "CAD",
+        "ParametricDesign"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }
