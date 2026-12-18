@@ -1,0 +1,84 @@
+#Env Part
+
+param bearing_od:number=22 input=true name="Bearing OD (Nominal)" group="Bearing" unit="mm" min=10 max=42 step=1
+param bore_clearance:number=0.01 input=true name="H7 Clearance Allowance" group="Bearing" unit="mm" min=0 max=0.05 step=0.005
+param shoulder_thk:number=4 input=true name="Retaining Shoulder Thickness" group="Bearing" unit="mm" min=2 max=8 step=0.5
+param shoulder_step:number=4 input=true name="Retaining Shoulder Radial Step" group="Bearing" unit="mm" min=1.5 max=6 step=0.5
+
+param shaft_z:number=30 input=true name="Shaft Centerline Height" group="Envelope" unit="mm" min=18 max=45 step=1
+param target_height:number=48 input=true name="Target Base-to-Top Height" group="Envelope" unit="mm" min=32 max=70 step=1
+param block_depth:number=30 input=true name="Housing Depth" group="Envelope" unit="mm" min=16 max=60 step=1
+
+param base_len:number=80 input=true name="Nominal Base Length" group="Base" unit="mm" min=60 max=140 step=2
+param base_thk:number=10 input=true name="Base Ear Thickness" group="Base" unit="mm" min=6 max=18 step=1
+param fillet_r:number=3 input=true name="Base-to-Tower Fillet Radius" group="Fillets" unit="mm" min=1 max=8 step=0.5
+
+param mount_pitch:number=60 input=true name="Nominal Mounting Pitch" group="Mounting" unit="mm" min=40 max=110 step=2
+param slot_width:number=6.5 input=true name="M6 Slot Width" group="Mounting" unit="mm" min=4.5 max=12 step=0.5
+param slot_length:number=14 input=true name="M6 Slot Length" group="Mounting" unit="mm" min=8 max=24 step=1
+
+params min_wall=6, min_slot_land=2, min_end_land=3
+params bore_d=@($bearing_od + $bore_clearance)
+params bore_r=@($bore_d / 2)
+params through_bore_r=@Max(3, $bore_r - $shoulder_step)
+
+params raw_boss_r=@Max($bore_r + $min_wall, $target_height - $shaft_z)
+params boss_r=@Min($raw_boss_r, @Max($bore_r + 2, $shaft_z - 1))
+params wall_thk=@($boss_r - $bore_r)
+params actual_height=@($shaft_z + $boss_r)
+
+params eff_base_thk=@Min($base_thk, @Max(4, $shaft_z - $bore_r - $fillet_r - 1))
+params eff_fillet_r=@Min($fillet_r, @Max(0.5, $shaft_z - $eff_base_thk - 1))
+params eff_depth=@Max($block_depth, $slot_width + 6)
+params eff_shoulder_thk=@Min($shoulder_thk, $eff_depth - 2)
+
+params eff_slot_len=@Max($slot_length, $slot_width + 0.5)
+params min_pitch=@(2 * ($boss_r + $eff_fillet_r + $min_slot_land + $eff_slot_len / 2))
+params eff_pitch=@Max($mount_pitch, $min_pitch)
+params slot_x=@($eff_pitch / 2)
+params eff_base_len=@Max($base_len, $eff_pitch + $eff_slot_len + 2 * $min_end_land)
+
+sketch name=base_sk
+  rect p1=(-$eff_base_len/2, -$eff_depth/2) p2=($eff_base_len/2, $eff_depth/2) mode=2p
+endsketch
+
+extrude name=Base profile=#base_sk distance=$eff_base_thk mode=new
+
+sketch name=tower_sk
+  rect p1=(-$boss_r, -$eff_depth/2) p2=($boss_r, $eff_depth/2) mode=2p
+endsketch
+
+extrude name=TowerStem profile=#tower_sk distance=$shaft_z mode=Add
+
+fillet3d name=FilletLeft edge="faces.left[1].edges.right[0]" radius=$eff_fillet_r
+fillet3d name=FilletRight edge="faces.right[1].edges.left[0]" radius=$eff_fillet_r
+
+sketch name=boss_sk on=@PlaneVor(((0,1,0)), (0, -$eff_depth/2, $shaft_z))
+  circle c=(0,0) r=$boss_r mode=cr
+endsketch
+
+extrude name=TowerBoss profile=#boss_sk distance=$eff_depth mode=Add
+
+sketch name=slot_left_sk on=@PlaneVor(((0,0,1)), (0, 0, -1))
+  rect p1=(-$slot_x - $eff_slot_len/2, -$slot_width/2) p2=(-$slot_x + $eff_slot_len/2, $slot_width/2) fr=@($slot_width/2 - 0.005) mode=2p
+endsketch
+
+extrude name=SlotLeftCut profile=#slot_left_sk distance=@($eff_base_thk + 2) mode=cut
+
+sketch name=slot_right_sk on=@PlaneVor(((0,0,1)), (0, 0, -1))
+  rect p1=($slot_x - $eff_slot_len/2, -$slot_width/2) p2=($slot_x + $eff_slot_len/2, $slot_width/2) fr=@($slot_width/2 - 0.005) mode=2p
+endsketch
+
+extrude name=SlotRightCut profile=#slot_right_sk distance=@($eff_base_thk + 2) mode=cut
+
+sketch name=shaft_bore_sk on=@PlaneVor(((0,1,0)), (0, -$eff_depth/2 - 1, $shaft_z))
+  circle c=(0,0) r=$through_bore_r mode=cr
+endsketch
+
+extrude name=ShaftClearanceBore profile=#shaft_bore_sk distance=@($eff_depth + 2) mode=cut
+
+sketch name=bearing_bore_sk on=@PlaneVor(((0,1,0)), (0, -$eff_depth/2 - 1, $shaft_z))
+  circle c=(0,0) r=$bore_r mode=cr
+endsketch
+
+extrude name=BearingBore profile=#bearing_bore_sk distance=@($eff_depth - $eff_shoulder_thk + 1) mode=cut

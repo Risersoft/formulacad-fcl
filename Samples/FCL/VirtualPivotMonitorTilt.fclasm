@@ -1,0 +1,257 @@
+#Env Assembly
+
+// Virtual Pivot Monitor Tilt - Self-Contained Assembly (units: mm)
+// Coordinate system: XY = side view (+X toward wall, +Y up), Z = across width
+// Virtual pivot axis O passes through (0,0) parallel to Z (no physical pin at O)
+
+param tilt:number=20 input=true name="Monitor Tilt (deg)" group="Kinematics" unit="deg" min=-15 max=45 step=1 notes="Forward tilt about virtual pivot O(0,0); nominal geometric range -15 to +45 deg"
+
+// Monitor cutaway slice (neutral pose: x=-100..0, y=0..600, 280mm slice centered on Z=0)
+params mon_depth=100, mon_height=600, mon_slice_w=280
+params screen_thk=6, screen_inset=8
+params mon_body_x0=@(-$mon_depth + $screen_thk), mon_slice_z0=@(-$mon_slice_w / 2)
+params screen_h=@($mon_height - 2 * $screen_inset), screen_w=@($mon_slice_w - 2 * $screen_inset)
+params screen_z0=@(-$screen_w / 2)
+
+// Centered 200x200 VESA mounting plate at y=300, x=0..12
+params vesa_thk=12, vesa_w=240, vesa_h=240, vesa_y_ctr=300, vesa_pitch=200
+params vesa_hole_r=4.5, vesa_screw_r=7, vesa_screw_h=5
+params vesa_y_bot=@($vesa_y_ctr - $vesa_pitch / 2), vesa_y_top=@($vesa_y_ctr + $vesa_pitch / 2)
+params vesa_z_half=@($vesa_pitch / 2)
+
+// Concentric curved slotted guide (fixed, Z=2..18)
+params slot_r=320, slot_w=18, slot_ang_min=-11, slot_ang_max=70
+params guide_r_in=285, guide_r_out=355, guide_ang_min=-15, guide_ang_max=72.5
+params guide_thk=16, guide_z0=2
+params slot_r_in=@($slot_r - $slot_w / 2), slot_r_out=@($slot_r + $slot_w / 2)
+params slot_ang_mid=@(($slot_ang_min + $slot_ang_max) / 2)
+params guide_ang_mid=@(($guide_ang_min + $guide_ang_max) / 2)
+
+// Moving stiff cheek (Z=-16..0) and separated sliding studs (diameter 16)
+params cheek_thk=16, cheek_z0=-16, cheek_y_bot=190, cheek_y_top=410
+params cheek_win_x=130, cheek_win_y=230, cheek_win_r=38
+params stud1_ang=7, stud2_ang=22, stud_dia=16
+params stud_r=@($stud_dia / 2), stud_z0=-16, stud_len=34
+params cap_r=14, cap_thk=6, cap_z0=18
+params collar_r=12, collar_thk=5, collar_z0=-21
+params stud1_x=@($slot_r * @CosDeg($stud1_ang)), stud1_y=@($slot_r * @SinDeg($stud1_ang))
+params stud2_x=@($slot_r * @CosDeg($stud2_ang)), stud2_y=@($slot_r * @SinDeg($stud2_ang))
+params stud1_world_ang=@($stud1_ang + $tilt), stud2_world_ang=@($stud2_ang + $tilt)
+
+// Fixed wall backplate at x=390 and mounting holes
+params wall_x=390, wall_plate_thk=12, wall_plate_w=160, wall_y_min=-100, wall_y_max=380
+params wall_hole_r=5.5, wall_hole_y_bot=-50, wall_hole_y_top=330, wall_hole_z=55
+
+// 1. Moving Monitor Body (graphite cutaway slice, neutral x=-94..0, y=0..600)
+part name=MonitorBody
+    .translate = ((0, 0, $mon_slice_z0))
+    .rz = $tilt
+
+    sketch name=MonitorBodyProfile
+        rect mode=2p p1=($mon_body_x0, 0) p2=(0, $mon_height)
+    endsketch
+
+    extrude name=MonitorBodySolid profile=#MonitorBodyProfile distance=$mon_slice_w mode=add
+
+    tag name=TopFace sel=faces.top color="dimgray"
+    tag name=BottomFace sel=faces.bottom color="dimgray"
+    tag name=LeftFace sel=faces.left color="dimgray"
+    tag name=RightFace sel=faces.right color="dimgray"
+    tag name=FrontFace sel=faces.front color="dimgray"
+    tag name=BackFace sel=faces.back color="dimgray"
+endpart
+
+// 2. Moving Slim Contrasting Screen (neutral x=-100..-94, y=8..592)
+part name=MonitorScreen
+    .translate = ((0, 0, $screen_z0))
+    .rz = $tilt
+
+    sketch name=ScreenProfile
+        rect mode=2p p1=(-$mon_depth, $screen_inset) p2=($mon_body_x0, $mon_height - $screen_inset)
+    endsketch
+
+    extrude name=MonitorScreenSolid profile=#ScreenProfile distance=$screen_w mode=add
+
+    tag name=TopFace sel=faces.top color="lightsteelblue"
+    tag name=BottomFace sel=faces.bottom color="lightsteelblue"
+    tag name=LeftFace sel=faces.left color="lightsteelblue"
+    tag name=RightFace sel=faces.right color="lightsteelblue"
+    tag name=FrontFace sel=faces.front color="lightsteelblue"
+    tag name=BackFace sel=faces.back color="lightsteelblue"
+endpart
+
+// 3. Moving VESA 200x200 Mounting Plate (neutral x=0..12, y=180..420, Z=-120..120)
+part name=VesaMountPlate
+    .ry = 90
+    .rz = $tilt
+
+    sketch name=VesaPlateProfile
+        rect mode=2p p1=(-$vesa_w / 2, $vesa_y_ctr - $vesa_h / 2) p2=($vesa_w / 2, $vesa_y_ctr + $vesa_h / 2)
+        circle mode=cr c=(-$vesa_z_half, $vesa_y_bot) r=$vesa_hole_r
+        circle mode=cr c=($vesa_z_half, $vesa_y_bot) r=$vesa_hole_r
+        circle mode=cr c=(-$vesa_z_half, $vesa_y_top) r=$vesa_hole_r
+        circle mode=cr c=($vesa_z_half, $vesa_y_top) r=$vesa_hole_r
+    endsketch
+
+    extrude name=VesaPlateSolid profile=#VesaPlateProfile distance=$vesa_thk mode=add
+
+    tag name=TopFace sel=faces.top color="silver"
+    tag name=BottomFace sel=faces.bottom color="silver"
+    tag name=LeftFace sel=faces.left color="silver"
+    tag name=RightFace sel=faces.right color="silver"
+    tag name=FrontFace sel=faces.front color="silver"
+    tag name=BackFace sel=faces.back color="silver"
+endpart
+
+// 4. VESA Mounting Screw Heads (4x at y=200,400 and z=+/-100)
+part name=VesaScrew qty=4
+    .ry = 90
+    .rz = $tilt
+    .translate = (($vesa_thk * @CosDeg($tilt) - @Choose($index, $vesa_y_bot, $vesa_y_bot, $vesa_y_top, $vesa_y_top) * @SinDeg($tilt), $vesa_thk * @SinDeg($tilt) + @Choose($index, $vesa_y_bot, $vesa_y_bot, $vesa_y_top, $vesa_y_top) * @CosDeg($tilt), @Choose($index, -$vesa_z_half, $vesa_z_half, -$vesa_z_half, $vesa_z_half)))
+
+    cylinder name=ScrewHead radius=$vesa_screw_r height=$vesa_screw_h
+
+    tag name=RightFace sel=faces.right color="darkgray"
+    tag name=TopFace sel=faces.top color="darkgray"
+endpart
+
+// 5. Moving Blue Stiff Cheek (behind guide in Z: Z=-16..0, connecting VESA plate to both studs)
+part name=MovingCheek
+    .translate = ((0, 0, $cheek_z0))
+    .rz = $tilt
+
+    sketch name=CheekProfile
+        polygon filletradius=8 pointlist=[($vesa_thk, $cheek_y_top), ($vesa_thk, $cheek_y_bot), ($stud1_x - 10, $stud1_y - 26), ($stud1_x + 28, $stud1_y - 11), ($stud2_x + 24, $stud2_y + 18), ($stud2_x + 6, $stud2_y + 28)]
+        circle mode=cr c=($cheek_win_x, $cheek_win_y) r=$cheek_win_r
+        circle mode=cr c=($stud1_x, $stud1_y) r=$stud_r
+        circle mode=cr c=($stud2_x, $stud2_y) r=$stud_r
+    endsketch
+
+    extrude name=MovingCheekSolid profile=#CheekProfile distance=$cheek_thk mode=add
+
+    tag name=TopFace sel=faces.top color="dodgerblue"
+    tag name=BottomFace sel=faces.bottom color="dodgerblue"
+    tag name=LeftFace sel=faces.left color="dodgerblue"
+    tag name=RightFace sel=faces.right color="dodgerblue"
+    tag name=FrontFace sel=faces.front color="dodgerblue"
+    tag name=BackFace sel=faces.back color="dodgerblue"
+endpart
+
+// 6. Sliding Studs (diameter 16, spanning cheek and guide Z=-16..+18, flush with cap underside, at 7+tilt and 22+tilt deg)
+part name=SlidingStudShank qty=2
+    .translate = (($slot_r * @CosDeg(@If($index == 1, $stud1_world_ang, $stud2_world_ang)), $slot_r * @SinDeg(@If($index == 1, $stud1_world_ang, $stud2_world_ang)), $stud_z0))
+
+    cylinder name=StudPin radius=$stud_r height=$stud_len
+
+    tag name=TopFace sel=faces.top color="silver"
+    tag name=RightFace sel=faces.right color="silver"
+endpart
+
+// 7. Front Silver Retaining Caps (visible from +Z over the curved slot, Z=18..24)
+part name=StudRetainingCap qty=2
+    .translate = (($slot_r * @CosDeg(@If($index == 1, $stud1_world_ang, $stud2_world_ang)), $slot_r * @SinDeg(@If($index == 1, $stud1_world_ang, $stud2_world_ang)), $cap_z0))
+
+    cylinder name=CapFlange radius=$cap_r height=$cap_thk
+
+    tag name=TopFace sel=faces.top color="silver"
+    tag name=BottomFace sel=faces.bottom color="silver"
+    tag name=RightFace sel=faces.right color="silver"
+    tag name=LeftFace sel=faces.left color="silver"
+endpart
+
+// 8. Rear Stud Retaining Collars (behind cheek, Z=-21..-16)
+part name=StudRearCollar qty=2
+    .translate = (($slot_r * @CosDeg(@If($index == 1, $stud1_world_ang, $stud2_world_ang)), $slot_r * @SinDeg(@If($index == 1, $stud1_world_ang, $stud2_world_ang)), $collar_z0))
+
+    cylinder name=RearFlange radius=$collar_r height=$collar_thk
+
+    tag name=TopFace sel=faces.top color="silver"
+    tag name=BottomFace sel=faces.bottom color="silver"
+    tag name=RightFace sel=faces.right color="silver"
+endpart
+
+// 9. Fixed Gold/Orange Curved Slotted Guide (R_in=285, R_out=355, slot R=320 width=18 span -11..+70 deg, Z=2..18)
+part name=CurvedSlotGuide
+    .translate = ((0, 0, $guide_z0))
+
+    sketch name=GuideProfile
+        // Outer guide boundary
+        arc mode=3p p1=($guide_r_in * @CosDeg($guide_ang_min), $guide_r_in * @SinDeg($guide_ang_min)) p2=($guide_r_in * @CosDeg($guide_ang_mid), $guide_r_in * @SinDeg($guide_ang_mid)) p3=($guide_r_in * @CosDeg($guide_ang_max), $guide_r_in * @SinDeg($guide_ang_max))
+        arc mode=3p p1=($guide_r_out * @CosDeg($guide_ang_min), $guide_r_out * @SinDeg($guide_ang_min)) p2=($guide_r_out * @CosDeg($guide_ang_mid), $guide_r_out * @SinDeg($guide_ang_mid)) p3=($guide_r_out * @CosDeg($guide_ang_max), $guide_r_out * @SinDeg($guide_ang_max))
+        line mode=2p p1=($guide_r_in * @CosDeg($guide_ang_min), $guide_r_in * @SinDeg($guide_ang_min)) p2=($guide_r_out * @CosDeg($guide_ang_min), $guide_r_out * @SinDeg($guide_ang_min))
+        line mode=2p p1=($guide_r_in * @CosDeg($guide_ang_max), $guide_r_in * @SinDeg($guide_ang_max)) p2=($guide_r_out * @CosDeg($guide_ang_max), $guide_r_out * @SinDeg($guide_ang_max))
+        // Concentric curved slot cutout
+        arc mode=3p p1=($slot_r_in * @CosDeg($slot_ang_min), $slot_r_in * @SinDeg($slot_ang_min)) p2=($slot_r_in * @CosDeg($slot_ang_mid), $slot_r_in * @SinDeg($slot_ang_mid)) p3=($slot_r_in * @CosDeg($slot_ang_max), $slot_r_in * @SinDeg($slot_ang_max))
+        arc mode=3p p1=($slot_r_out * @CosDeg($slot_ang_min), $slot_r_out * @SinDeg($slot_ang_min)) p2=($slot_r_out * @CosDeg($slot_ang_mid), $slot_r_out * @SinDeg($slot_ang_mid)) p3=($slot_r_out * @CosDeg($slot_ang_max), $slot_r_out * @SinDeg($slot_ang_max))
+        line mode=2p p1=($slot_r_in * @CosDeg($slot_ang_min), $slot_r_in * @SinDeg($slot_ang_min)) p2=($slot_r_out * @CosDeg($slot_ang_min), $slot_r_out * @SinDeg($slot_ang_min))
+        line mode=2p p1=($slot_r_in * @CosDeg($slot_ang_max), $slot_r_in * @SinDeg($slot_ang_max)) p2=($slot_r_out * @CosDeg($slot_ang_max), $slot_r_out * @SinDeg($slot_ang_max))
+    endsketch
+
+    extrude name=CurvedGuideSolid profile=#GuideProfile distance=$guide_thk mode=add
+
+    tag name=TopFace sel=faces.top color="orange"
+    tag name=BottomFace sel=faces.bottom color="orange"
+    tag name=LeftFace sel=faces.left color="orange"
+    tag name=RightFace sel=faces.right color="orange"
+    tag name=FrontFace sel=faces.front color="orange"
+    tag name=BackFace sel=faces.back color="orange"
+endpart
+
+// 10. Fixed Lower Support Web (ties outer rim of guide to wall backplate at x=390, Z=2..18)
+part name=WallSupportWebLower
+    .translate = ((0, 0, $guide_z0))
+
+    sketch name=LowerWebProfile
+        pline closed=true pointlist=[(345, -55), ($wall_x, -55), ($wall_x, 25), (345, 25)]
+    endsketch
+
+    extrude name=LowerWebSolid profile=#LowerWebProfile distance=$guide_thk mode=add
+
+    tag name=TopFace sel=faces.top color="slategray"
+    tag name=BottomFace sel=faces.bottom color="slategray"
+    tag name=LeftFace sel=faces.left color="slategray"
+    tag name=RightFace sel=faces.right color="slategray"
+    tag name=FrontFace sel=faces.front color="slategray"
+    tag name=BackFace sel=faces.back color="slategray"
+endpart
+
+// 11. Fixed Upper Support Web (ties upper outer rim of guide to wall backplate at x=390, Z=2..18)
+part name=WallSupportWebUpper
+    .translate = ((0, 0, $guide_z0))
+
+    sketch name=UpperWebProfile
+        pline closed=true pointlist=[(264, 230), ($wall_x, 230), ($wall_x, 275), (216, 275)]
+    endsketch
+
+    extrude name=UpperWebSolid profile=#UpperWebProfile distance=$guide_thk mode=add
+
+    tag name=TopFace sel=faces.top color="slategray"
+    tag name=BottomFace sel=faces.bottom color="slategray"
+    tag name=LeftFace sel=faces.left color="slategray"
+    tag name=RightFace sel=faces.right color="slategray"
+    tag name=FrontFace sel=faces.front color="slategray"
+    tag name=BackFace sel=faces.back color="slategray"
+endpart
+
+// 12. Fixed Wall Backplate at x=390..402 with 4 mounting holes
+part name=WallBackplate
+    .ry = 90
+    .translate = (($wall_x, 0, 0))
+
+    sketch name=WallBackplateProfile
+        rect mode=2p p1=(-$wall_plate_w / 2, $wall_y_min) p2=($wall_plate_w / 2, $wall_y_max)
+        circle mode=cr c=(-$wall_hole_z, $wall_hole_y_bot) r=$wall_hole_r
+        circle mode=cr c=($wall_hole_z, $wall_hole_y_bot) r=$wall_hole_r
+        circle mode=cr c=(-$wall_hole_z, $wall_hole_y_top) r=$wall_hole_r
+        circle mode=cr c=($wall_hole_z, $wall_hole_y_top) r=$wall_hole_r
+    endsketch
+
+    extrude name=WallBackplateSolid profile=#WallBackplateProfile distance=$wall_plate_thk mode=add
+
+    tag name=TopFace sel=faces.top color="slategray"
+    tag name=BottomFace sel=faces.bottom color="slategray"
+    tag name=LeftFace sel=faces.left color="slategray"
+    tag name=RightFace sel=faces.right color="slategray"
+    tag name=FrontFace sel=faces.front color="slategray"
+    tag name=BackFace sel=faces.back color="slategray"
+endpart

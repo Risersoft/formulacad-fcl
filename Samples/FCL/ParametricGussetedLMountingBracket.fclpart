@@ -1,0 +1,124 @@
+#Env Part
+
+param base_len:number=100 input=true name="Base Plate Length" group="Dimensions" unit="mm" min=60 max=300 step=5 notes="Overall bracket length along Z axis"
+param base_wid:number=60 input=true name="Base Plate Width" group="Dimensions" unit="mm" min=40 max=200 step=5 notes="Base plate width along X axis"
+param wall_thk:number=5 input=true name="Wall Thickness" group="Wall Thickness" unit="mm" min=3 max=20 step=0.5 notes="Uniform thickness of base plate and upright flange"
+param flange_clear_h:number=60 input=true name="Flange Clear Height" group="Dimensions" unit="mm" min=30 max=200 step=5 notes="Clear height of upright flange above base plate"
+
+param base_hole_d:number=6.6 input=true name="Base Hole Diameter" group="Base Holes" unit="mm" min=3 max=14 step=0.1 notes="M6 clearance hole diameter at 4 corners"
+param base_edge_x:number=12 input=true name="Base Hole Outer X Offset" group="Base Holes" unit="mm" min=6 max=24 step=1 notes="Outer base hole center distance from X=base_wid edge"
+param base_in_edge_x:number=18 input=true name="Base Hole Inner X Position" group="Base Holes" unit="mm" min=12 max=35 step=1 notes="Inner base hole center X coordinate from flange back"
+param base_edge_z:number=12 input=true name="Base Hole Z End Offset" group="Base Holes" unit="mm" min=6 max=30 step=1 notes="Base hole center distance from Z=0 and Z=base_len ends"
+
+param flange_hole_d:number=8.4 input=true name="Flange Hole Diameter" group="Flange Holes" unit="mm" min=3 max=16 step=0.1 notes="M8 clearance hole diameter in upright flange"
+param flange_hole_pitch:number=24 input=true name="Flange Hole Z Pitch" group="Flange Holes" unit="mm" min=12 max=60 step=2 notes="Center-to-center spacing between the 2 upright holes"
+param flange_hole_y:number=45 input=true name="Flange Hole Height" group="Flange Holes" unit="mm" min=20 max=180 step=1 notes="Center height of upright holes from Y=0 bottom"
+
+param gusset_leg:number=30 input=true name="Gusset Leg Length" group="Reinforcing Gussets" unit="mm" min=12 max=80 step=2 notes="Exposed triangular leg length along each plate"
+param gusset_thk:number=5 input=true name="Gusset Thickness" group="Reinforcing Gussets" unit="mm" min=3 max=15 step=0.5 notes="Triangular reinforcing rib thickness"
+param gusset_inset:number=22 input=true name="Gusset End Inset" group="Reinforcing Gussets" unit="mm" min=10 max=40 step=1 notes="Distance from bracket ends to outer gusset faces"
+
+param inner_fillet_r:number=4 input=true name="Inner Bend Fillet Radius" group="Edge Fillets" unit="mm" min=1 max=12 step=0.5 notes="Internal bend fillet between base and flange"
+param outer_fillet_r:number=3 input=true name="Outer Heel Fillet Radius" group="Edge Fillets" unit="mm" min=1 max=10 step=0.5 notes="External heel fillet at X=0, Y=0 corner"
+param corner_fillet_r:number=6 input=true name="Base Corner Fillet Radius" group="Edge Fillets" unit="mm" min=1 max=15 step=0.5 notes="3D corner edge fillet radius on outer base plate corners"
+
+param alu_E_MPa:number=69000 input=true name="Aluminum Modulus E" group="Material" unit="MPa" min=65000 max=75000 step=500 notes="6061-T6 aluminum Youngs modulus"
+param alu_density_kgm3:number=2700 input=true name="Aluminum Density" group="Material" unit="kg/m3" min=2500 max=2900 step=10 notes="6061-T6 aluminum density"
+
+params flange_h=@($wall_thk + $flange_clear_h)
+params base_hole_r=@($base_hole_d / 2), flange_hole_r=@($flange_hole_d / 2)
+params cut_pad=2, gusset_overlap=1.5
+params arc_k=@(1 - 1 / @Sqrt(2))
+
+params bh_x_in=$base_in_edge_x, bh_x_out=@($base_wid - $base_edge_x)
+params bh_z1=$base_edge_z, bh_z2=@($base_len - $base_edge_z)
+params fh_z1=@($base_len / 2 - $flange_hole_pitch / 2), fh_z2=@($base_len / 2 + $flange_hole_pitch / 2)
+
+params gusset1_z=$gusset_inset
+params gusset2_z=@($base_len - $gusset_inset - $gusset_thk)
+params g_in=@($wall_thk - $gusset_overlap)
+params g_end=@($wall_thk + $gusset_leg)
+
+params clr_base_outer_x=@($base_edge_x - $base_hole_r)
+params clr_base_end_z=@($base_edge_z - $base_hole_r)
+params clr_base_inner_to_flange=@($bh_x_in - $wall_thk - $base_hole_r)
+params clr_base_inner_to_fillet=@($bh_x_in - $wall_thk - $inner_fillet_r - $base_hole_r)
+params clr_base_inner_to_gusset=@($gusset_inset - $base_edge_z - $base_hole_r)
+params clr_base_hole_pitch_x=@($bh_x_out - $bh_x_in - $base_hole_d)
+params clr_flange_top_edge=@($flange_h - $flange_hole_y - $flange_hole_r)
+params clr_flange_to_base=@($flange_hole_y - $wall_thk - $flange_hole_r)
+params clr_flange_to_gusset_z=@($fh_z1 - ($gusset_inset + $gusset_thk) - $flange_hole_r)
+params clr_flange_to_gusset_y=@($flange_hole_y - ($wall_thk + $gusset_leg) - $flange_hole_r)
+params clr_flange_hole_web=@($flange_hole_pitch - $flange_hole_d)
+
+params gusset_hypotenuse=@(@Sqrt(2) * $gusset_leg)
+params gusset_slenderness=@($gusset_leg / $gusset_thk)
+params gusset_root_I_mm4=@($gusset_thk * @Power($gusset_leg, 3) / 12)
+params dual_rib_EI_Nmm2=@(2 * $alu_E_MPa * $gusset_root_I_mm4)
+params flange_plate_I_mm4=@($base_len * @Power($wall_thk, 3) / 12)
+params rib_to_plate_I_ratio=@((2 * $gusset_root_I_mm4) / $flange_plate_I_mm4)
+
+sketch name=LSectionSketch
+  arc p1=(0, $outer_fillet_r) p2=(@($outer_fillet_r * $arc_k), @($outer_fillet_r * $arc_k)) p3=($outer_fillet_r, 0) mode=3p
+  line p1=($outer_fillet_r, 0) p2=($base_wid, 0) mode=2p
+  line p1=($base_wid, 0) p2=($base_wid, $wall_thk) mode=2p
+  line p1=($base_wid, $wall_thk) p2=(@($wall_thk + $inner_fillet_r), $wall_thk) mode=2p
+  arc p1=(@($wall_thk + $inner_fillet_r), $wall_thk) p2=(@($wall_thk + $inner_fillet_r * $arc_k), @($wall_thk + $inner_fillet_r * $arc_k)) p3=($wall_thk, @($wall_thk + $inner_fillet_r)) mode=3p
+  line p1=($wall_thk, @($wall_thk + $inner_fillet_r)) p2=($wall_thk, $flange_h) mode=2p
+  line p1=($wall_thk, $flange_h) p2=(0, $flange_h) mode=2p
+  line p1=(0, $flange_h) p2=(0, $outer_fillet_r) mode=2p
+endsketch
+
+extrude name=BracketLBody profile=#LSectionSketch distance=$base_len mode=Add
+
+sketch name=Gusset1Sketch on=@PlaneVor(((0, 0, 1)), (0, 0, $gusset1_z))
+  polygon pointlist=[($g_in, $g_in), ($g_end, $g_in), ($g_in, $g_end)]
+endsketch
+extrude name=Gusset1 profile=#Gusset1Sketch distance=$gusset_thk mode=Add
+
+sketch name=Gusset2Sketch on=@PlaneVor(((0, 0, 1)), (0, 0, $gusset2_z))
+  polygon pointlist=[($g_in, $g_in), ($g_end, $g_in), ($g_in, $g_end)]
+endsketch
+extrude name=Gusset2 profile=#Gusset2Sketch distance=$gusset_thk mode=Add
+
+sketch name=BaseHole1Sketch on=@PlaneVor(((0, 1, 0)), ($bh_x_in, -$cut_pad, $bh_z1))
+  circle c=(0, 0) r=$base_hole_r mode=cr
+endsketch
+extrude name=BaseHole1 profile=#BaseHole1Sketch distance=@($wall_thk + 2 * $cut_pad) mode=cut
+
+sketch name=BaseHole2Sketch on=@PlaneVor(((0, 1, 0)), ($bh_x_out, -$cut_pad, $bh_z1))
+  circle c=(0, 0) r=$base_hole_r mode=cr
+endsketch
+extrude name=BaseHole2 profile=#BaseHole2Sketch distance=@($wall_thk + 2 * $cut_pad) mode=cut
+
+sketch name=BaseHole3Sketch on=@PlaneVor(((0, 1, 0)), ($bh_x_in, -$cut_pad, $bh_z2))
+  circle c=(0, 0) r=$base_hole_r mode=cr
+endsketch
+extrude name=BaseHole3 profile=#BaseHole3Sketch distance=@($wall_thk + 2 * $cut_pad) mode=cut
+
+sketch name=BaseHole4Sketch on=@PlaneVor(((0, 1, 0)), ($bh_x_out, -$cut_pad, $bh_z2))
+  circle c=(0, 0) r=$base_hole_r mode=cr
+endsketch
+extrude name=BaseHole4 profile=#BaseHole4Sketch distance=@($wall_thk + 2 * $cut_pad) mode=cut
+
+sketch name=FlangeHole1Sketch on=@PlaneVor(((1, 0, 0)), (-$cut_pad, $flange_hole_y, $fh_z1))
+  circle c=(0, 0) r=$flange_hole_r mode=cr
+endsketch
+extrude name=FlangeHole1 profile=#FlangeHole1Sketch distance=@($wall_thk + 2 * $cut_pad) mode=cut
+
+sketch name=FlangeHole2Sketch on=@PlaneVor(((1, 0, 0)), (-$cut_pad, $flange_hole_y, $fh_z2))
+  circle c=(0, 0) r=$flange_hole_r mode=cr
+endsketch
+extrude name=FlangeHole2 profile=#FlangeHole2Sketch distance=@($wall_thk + 2 * $cut_pad) mode=cut
+
+fillet3d name=BaseCornerFillet0 edge="faces.right[0].edges.bottom[0]" radius=$corner_fillet_r
+fillet3d name=BaseCornerFillet1 edge="faces.right[0].edges.top[0]" radius=$corner_fillet_r
+
+bom
+  params descrip="Parametric 6061-T6 Aluminum L-Mounting Bracket with Dual Gussets"
+  params material="6061-T6 Aluminum"
+  params density=$alu_density_kgm3
+  params length=$base_len
+  params width=$base_wid
+  params thk=$wall_thk
+endbom
