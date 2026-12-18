@@ -151,6 +151,30 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "virtual-pivot-monitor-tilt": {
+      "env": "Assy",
+      "name": "Virtual Pivot Monitor Tilt",
+      "description": "Parametric monitor mount concept with a 200 \u00D7 200 mm VESA plate and two pins following a curved guide centred on the lower rear edge. Shown at 20\u00B0 tilt.",
+      "markdown": null,
+      "file": "Samples/FCL/virtual-pivot-monitor-tilt-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/virtual-pivot-monitor-tilt-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "CAD",
+        "MechanicalDesign"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }
