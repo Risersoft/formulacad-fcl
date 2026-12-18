@@ -1,0 +1,116 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2133721309070979192",
+      "text": "I\u0027m looking for two kinds of engineering data:  \n\n1. PCB / ECAD files (Altium, KiCad, Eagle, OrCAD) from real products that actually got built\n2. CAD that comes with the code that generates it (CadQuery, OpenSCAD, FeatureScript, parametric scripts)\n\nPlease reach out if you have",
+      "query": "(\u0022code-first CAD\u0022 OR \u0022text-based CAD\u0022 OR CadQuery OR Build123d)",
+      "retrievedAt": "2026-12-18T07:09:03.7302344+00:00",
+      "createdAt": "2026-12-18T00:29:37+00:00",
+      "likes": 16,
+      "reposts": 1,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "bundled:fcl/aluminiumgantryworkstation.fclasm",
+      "sampleReason": "The bundled Aluminium Gantry Workstation assembly directly satisfies the request for buildable multi-component engineering CAD paired with its generating parametric script, using standard ALU extrusion library profiles and formula-driven subassemblies.",
+      "name": "Aluminium Gantry Workstation",
+      "sourceId": "2133721309070979192",
+      "reason": "Among X candidates, this recent post has the strongest relevant engagement (16 likes, 1 repost, 2 replies) while higher-metric off-topic or Blender-only posts were skipped. It directly seeks real-world engineering CAD paired with the parametric source code that generates it, aligning with FormulaCAD\u0027s declarative assembly scripts.",
+      "cadIdea": "Demonstrate a complete industrial workstation generated from readable parametric rules, covering base framing, an overhead linear C-track gantry with an adjustable carriage, safety guarding, a cantilevered HMI console, and a tabletop fixture jig driven by user-facing length, width, height, and carriage parameters.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#AI",
+        "sourceIds": [
+          "2133762676941873521"
+        ],
+        "lastSeen": "2026-12-18T07:09:04.9890261+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 2.036616004849398
+      },
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2133762676941873521"
+        ],
+        "lastSeen": "2026-12-18T07:09:04.9890261+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 2.0366160046782698
+      },
+      {
+        "tag": "#AIWorkstation",
+        "sourceIds": [
+          "2133753265859031539"
+        ],
+        "lastSeen": "2026-12-18T07:09:04.9890261+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#SingaporeTech",
+        "sourceIds": [
+          "2133753265859031539"
+        ],
+        "lastSeen": "2026-12-18T07:09:04.9890261+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/aluminiumgantryworkstation.fclasm",
+    "fingerprint": "8c4e049a3ca8cd2ae6d49c77cbebdf117a13d771e641fdd3d62298e4c32aa946",
+    "kind": "bundled",
+    "key": "aluminium-gantry-workstation",
+    "file": "fcl/AluminiumGantryWorkstation.fclasm",
+    "name": "Aluminium Gantry Workstation",
+    "description": "Explore a parametric aluminium workstation with a heavy frame, overhead linear gantry, safety guarding, a side control console and a tabletop fixture jig.",
+    "url": "https://formulacad.com/Sample/View/aluminium-gantry-workstation",
+    "imageUrl": "https://formulacad.com/samples/Images/aluminium-gantry-workstation.png"
+  },
+  "version": 1,
+  "id": "x-2133721309070979192",
+  "revision": 1,
+  "sourceId": "2133721309070979192",
+  "text": "CAD paired with its generating script: this Aluminium Gantry Workstation uses ALU extrusions and formula-driven subassemblies for its gantry and guarding. Explore the live model. #FormulaCAD #CAD #CodeCAD https://formulacad.com/Sample/View/aluminium-gantry-workstation https://x.com/i/web/status/2133721309070979192",
+  "notes": "Existing published sample; review contextual copy and media. The bundled Aluminium Gantry Workstation assembly directly satisfies the request for buildable multi-component engineering CAD paired with its generating parametric script, using standard ALU extrusion library profiles and formula-driven subassemblies.",
+  "sample": {
+    "env": null,
+    "name": "Aluminium Gantry Workstation",
+    "description": "Explore a parametric aluminium workstation with a heavy frame, overhead linear gantry, safety guarding, a side control console and a tabletop fixture jig.",
+    "markdown": null,
+    "file": "fcl/AluminiumGantryWorkstation.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2133721309070979192/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2133721309070979192/revisions/001/images/01.png": "9b3ad342f27e8b18c028e3189b77abdf462d886d500a6ae3e114f27424d435bc"
+  },
+  "createdAt": "2026-12-18T07:11:37.112612+00:00"
+}
