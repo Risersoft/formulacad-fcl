@@ -1,0 +1,44 @@
+#Env Part
+param base_len:number=180 input=true name="Base Length" group="Base Envelope" unit="mm" min=140 max=320 step=10
+param base_wid:number=120 input=true name="Base Width" group="Base Envelope" unit="mm" min=100 max=240 step=10
+param gauge_step:number=3 input=true name="Thickness Gauge Step" group="Sheet & Bend" min=1 max=6 step=1 notes="Sheet thickness = 1.0 + 0.5 * step (mm)"
+param hole_dia:number=8.0 input=true name="Mounting Hole Diameter" group="Mounting Holes" unit="mm" min=4.0 max=12.0 step=0.5
+param flange_aspect:number=2.5 input=true name="Flange Height Factor" group="Flanges" min=1.5 max=4.0 step=0.25
+param flange_angle:number=90 input=true name="Flange Bend Angle" group="Flanges" unit="deg" min=75 max=105 step=5
+param k_factor:number=0.42 input=true name="Bend K-Factor" group="Sheet & Bend" min=0.2 max=0.5 step=0.02
+
+params thk=@(1.0 + 0.5 * $gauge_step)
+params bend_r=@Max(2.0, 1.5 * $thk)
+params corner_r=@Min(0.15 * $base_wid, @Max(10.0, 4.0 * $thk))
+params relief_w=@Max(5.0, 2.0 * $thk)
+params relief_d=@($bend_r + $thk + 2.0)
+params relief_r=@($relief_w / 2)
+params flange_h=@($bend_r + $thk + 10.0 * $flange_aspect)
+params flange_straight=@($flange_h - $bend_r - $thk)
+
+params hx=@($base_len / 2), hy=@($base_wid / 2)
+params x_c=@($hx - $corner_r), y_c=@($hy - $corner_r)
+params x_f=@($x_c - $relief_w), y_slot_c=@($hy - $relief_d + $relief_r)
+params b_corner=@(-@TanDeg(22.5))
+
+params hole_r=@($hole_dia / 2)
+params hole_margin=@Max(8.0, 2.5 * $thk)
+params hole_x=@($x_f - $hole_r - $hole_margin)
+params hole_y=@($hy - @Max($relief_d, $bend_r + $thk) - $hole_r - $hole_margin)
+params mat_density=2700
+
+sketch name=BaseProfile
+  pline name=BasePerimeter closed=true pointlist=[(-$hx, -$y_c), (-$x_c, -$hy), (-$x_c, -$y_slot_c), (-$x_f, -$y_slot_c), (-$x_f, -$hy), ($x_f, -$hy), ($x_f, -$y_slot_c), ($x_c, -$y_slot_c), ($x_c, -$hy), ($hx, -$y_c), ($hx, $y_c), ($x_c, $hy), ($x_c, $y_slot_c), ($x_f, $y_slot_c), ($x_f, $hy), (-$x_f, $hy), (-$x_f, $y_slot_c), (-$x_c, $y_slot_c), (-$x_c, $hy), (-$hx, $y_c)] bulgelist=[$b_corner, 0, 1, 0, 0, 0, 1, 0, $b_corner, 0, $b_corner, 0, 1, 0, 0, 0, 1, 0, $b_corner, 0]
+  circle name=HoleBL mode=cr centre=(-$hole_x, -$hole_y) radius=$hole_r
+  circle name=HoleBR mode=cr centre=($hole_x, -$hole_y) radius=$hole_r
+  circle name=HoleTR mode=cr centre=($hole_x, $hole_y) radius=$hole_r
+  circle name=HoleTL mode=cr centre=(-$hole_x, $hole_y) radius=$hole_r
+endsketch
+
+sheetmetal name=BasePanel profile=#BaseProfile thickness=$thk density=$mat_density
+flange name=FrontFlange parent=#BasePanel edge="faces.top[0].edges.front[0]" direction="up" angle=$flange_angle radius=$bend_r length=$flange_straight kfactor=$k_factor
+flange name=BackFlange parent=#BasePanel edge="faces.top[0].edges.back[0]" direction="up" angle=$flange_angle radius=$bend_r length=$flange_straight kfactor=$k_factor
+
+tag name=BaseBottom sel=faces.bottom[0] color="lightgray"
+tag name=FrontWall sel=faces.front[0] color="orange"
+tag name=BackWall sel=faces.back[0] color="orange"

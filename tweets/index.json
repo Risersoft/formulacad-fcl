@@ -35,6 +35,7 @@
     "se-65379": "Parametric Serpentine Channel Plate",
     "gh-freecad-33405": "Parametric Belt-Drive Idler and Tensioner Assembly",
     "se-62926": "Parametric Serrated-Flange Hex Locknut",
-    "se-31098": "Parametric Flanged Rail Wheel and Track Segment Assembly"
+    "se-31098": "Parametric Flanged Rail Wheel and Track Segment Assembly",
+    "gh-sheetmetal-616": "Parametric Rounded-Corner Sheet-Metal Retaining Flange"
   }
 }
