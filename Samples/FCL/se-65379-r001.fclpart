@@ -1,0 +1,54 @@
+#Env Part
+
+param wave_count:number=4 input=true name="Wave Count" group="Serpentine" min=1 max=10 step=1 notes="Number of full serpentine wave cycles."
+param wave_pitch:number=48mm input=true name="Wave Pitch" group="Serpentine" unit="mm" min=24 max=100 step=2 notes="Full-wave X pitch; sets bend_radius = wave_pitch / 4 for 180-degree tangent semicircular bends."
+param channel_width:number=8mm input=true name="Channel Width" group="Serpentine" unit="mm" min=2 max=10 step=0.5 notes="Groove width; bounded below minimum bend diameter so inner radii remain positive."
+param straight_len:number=50mm input=true name="Straight Segment Length" group="Serpentine" unit="mm" min=15 max=150 step=5 notes="Length of each straight vertical leg between semicircular bends."
+param cut_depth:number=6mm input=true name="Cut Depth" group="Plate & Groove" unit="mm" min=1 max=12 step=0.5 notes="Depth of the serpentine groove cut from the top face."
+param plate_thk:number=18mm input=true name="Plate Thickness" group="Plate & Groove" unit="mm" min=14 max=40 step=1 notes="Overall base plate thickness; exceeds max cut depth."
+param margin_x:number=28mm input=true name="X Side Margin" group="Plate & Groove" unit="mm" min=20 max=60 step=2 notes="Clear plate margin along X outside the groove."
+param margin_y:number=24mm input=true name="Y End Margin" group="Plate & Groove" unit="mm" min=20 max=60 step=2 notes="Clear plate margin along Y outside the bends."
+param hole_dia:number=6.6mm input=true name="Corner Hole Diameter" group="Mounting" unit="mm" min=3 max=10 step=0.2 notes="Diameter of four simplified corner mounting holes."
+
+params bend_radius=@($wave_pitch / 4), half_width=@($channel_width / 2)
+params r_out=@($bend_radius + $half_width), r_in=@($bend_radius - $half_width), leg_spacing=@(2 * $bend_radius)
+params plate_len=@($wave_count * $wave_pitch + $channel_width + 2 * $margin_x)
+params plate_wid=@($straight_len + 2 * $bend_radius + $channel_width + 2 * $margin_y)
+params start_x=@($margin_x + $half_width), end_x=@($margin_x + $half_width + $wave_count * $wave_pitch)
+params y_bot=@($margin_y + $bend_radius + $half_width), y_top=@($margin_y + $bend_radius + $half_width + $straight_len)
+params hole_r=@($hole_dia / 2), hole_inset=10mm
+params cut_z=@($plate_thk - $cut_depth), overcut=1mm
+
+sketch name=BasePlateSketch
+    rect name=PlateOutline mode=2p p1=(0,0) p2=($plate_len,$plate_wid)
+    circle name=HoleBL mode=cr c=($hole_inset,$hole_inset) r=$hole_r
+    circle name=HoleBR mode=cr c=($plate_len - $hole_inset,$hole_inset) r=$hole_r
+    circle name=HoleTL mode=cr c=($hole_inset,$plate_wid - $hole_inset) r=$hole_r
+    circle name=HoleTR mode=cr c=($plate_len - $hole_inset,$plate_wid - $hole_inset) r=$hole_r
+endsketch
+
+extrude name=BasePlate profile=#BasePlateSketch distance=$plate_thk mode=add
+
+sketch name=SerpentineGrooveSketch on=@PlaneVor(((0,0,1)), (0,0,$cut_z))
+    arc name=EntryCap mode=3p p1=($start_x - $half_width,$y_bot) p2=($start_x,$y_bot - $half_width) p3=($start_x + $half_width,$y_bot)
+    line name=UpLegLeft mode=2p p1=($start_x + ($index - 1)*$wave_pitch - $half_width,$y_bot) p2=($start_x + ($index - 1)*$wave_pitch - $half_width,$y_top) qty=$wave_count
+    line name=UpLegRight mode=2p p1=($start_x + ($index - 1)*$wave_pitch + $half_width,$y_bot) p2=($start_x + ($index - 1)*$wave_pitch + $half_width,$y_top) qty=$wave_count
+    arc name=TopBendOuter mode=3p p1=($start_x + ($index - 1)*$wave_pitch - $half_width,$y_top) p2=($start_x + ($index - 1)*$wave_pitch + $bend_radius,$y_top + $r_out) p3=($start_x + ($index - 1)*$wave_pitch + $leg_spacing + $half_width,$y_top) qty=$wave_count
+    arc name=TopBendInner mode=3p p1=($start_x + ($index - 1)*$wave_pitch + $half_width,$y_top) p2=($start_x + ($index - 1)*$wave_pitch + $bend_radius,$y_top + $r_in) p3=($start_x + ($index - 1)*$wave_pitch + $leg_spacing - $half_width,$y_top) qty=$wave_count
+    line name=DownLegLeft mode=2p p1=($start_x + ($index - 1)*$wave_pitch + $leg_spacing - $half_width,$y_top) p2=($start_x + ($index - 1)*$wave_pitch + $leg_spacing - $half_width,$y_bot) qty=$wave_count
+    line name=DownLegRight mode=2p p1=($start_x + ($index - 1)*$wave_pitch + $leg_spacing + $half_width,$y_top) p2=($start_x + ($index - 1)*$wave_pitch + $leg_spacing + $half_width,$y_bot) qty=$wave_count
+    arc name=BotBendOuter mode=3p p1=($start_x + ($index - 1)*$wave_pitch + $leg_spacing - $half_width,$y_bot) p2=($start_x + ($index - 1)*$wave_pitch + 3*$bend_radius,$y_bot - $r_out) p3=($start_x + $index*$wave_pitch + $half_width,$y_bot) qty=$wave_count
+    arc name=BotBendInner mode=3p p1=($start_x + ($index - 1)*$wave_pitch + $leg_spacing + $half_width,$y_bot) p2=($start_x + ($index - 1)*$wave_pitch + 3*$bend_radius,$y_bot - $r_in) p3=($start_x + $index*$wave_pitch - $half_width,$y_bot) qty=$wave_count
+    line name=ExitLegLeft mode=2p p1=($end_x - $half_width,$y_bot) p2=($end_x - $half_width,$y_top)
+    line name=ExitLegRight mode=2p p1=($end_x + $half_width,$y_bot) p2=($end_x + $half_width,$y_top)
+    arc name=ExitCap mode=3p p1=($end_x - $half_width,$y_top) p2=($end_x,$y_top + $half_width) p3=($end_x + $half_width,$y_top)
+endsketch
+
+extrude name=SerpentineGroove profile=#SerpentineGrooveSketch distance=@($cut_depth + $overcut) mode=cut
+
+tag name=TopLand sel=faces.top color="lightsteelblue"
+tag name=BottomFace sel=faces.bottom color="darkslategray"
+tag name=LeftWall sel=faces.left color="steelblue"
+tag name=RightWall sel=faces.right color="steelblue"
+tag name=FrontWall sel=faces.front color="steelblue"
+tag name=BackWall sel=faces.back color="steelblue"

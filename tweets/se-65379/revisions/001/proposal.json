@@ -1,0 +1,50 @@
+{
+  "capabilities": [
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-65379",
+  "revision": 1,
+  "sourceId": "se-65379",
+  "text": "How do you sketch a serpentine groove without drawing every turn? Set a 48 mm pitch, derive a 12 mm return radius and repeat the wave in one profile. #FormulaCAD #ParametricDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-65379 https://engineering.stackexchange.com/questions/65379",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Part",
+    "name": "Parametric Serpentine Channel Plate",
+    "description": "A plate with a serpentine channel made from a single sketch and cut. Adjust the wave pitch, number of cycles and groove width to study the return bends.",
+    "markdown": null,
+    "file": "Samples/FCL/se-65379-r001.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-65379-r001.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "ParametricDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-65379/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/se-65379-r001.fclpart": "52c64194c4093552189c3ecee2915a2d2fe613e649a57e4f1026c0ad89405b1e",
+    "Samples/FCL/.formulacad/se-65379-r001.fclpart/manifest.json": "fdd1f15024da2161580f5c4c28616999cd322f2b145416597259beaa70d3ee46",
+    "Samples/FCL/.formulacad/se-65379-r001.fclpart/build.zip": "699338f8776d3772c6f7995abb34268dee12cc169654948523c706f1666b1aeb",
+    "Samples/FCL/.formulacad/se-65379-r001.fclpart/cache.zip": "910cfbd8fc1b68d8d2a5024cd16f140f34786d5f54f14c37b1dfb877785e6886",
+    "Samples/FCL/.formulacad/se-65379-r001.fclpart/thumb.png": "8459b52f58171ab07a9f3e1cca2377ca6b24d8a225c95a28aa77fc1b551ae24f",
+    "tweets/se-65379/revisions/001/images/01.png": "8459b52f58171ab07a9f3e1cca2377ca6b24d8a225c95a28aa77fc1b551ae24f"
+  },
+  "createdAt": "2026-12-19T10:01:31.3645637+00:00"
+}
