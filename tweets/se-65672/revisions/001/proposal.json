@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-65672",
+  "revision": 1,
+  "sourceId": "se-65672",
+  "text": "A 2 mm probe, a 3.1 mm disk and a small gap between them. Bring the gap down to zero to inspect the common axis through the guide bushing. #FormulaCAD #FixtureDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-65672 https://engineering.stackexchange.com/questions/65672",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Coaxial Probe and Disk Alignment Fixture",
+    "description": "A bridge and guide bushing hold a probe over a small disk. Vary the axial gap and diameters to inspect nominal alignment. No tolerance or contact analysis.",
+    "markdown": null,
+    "file": "Samples/FCL/se-65672-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-65672-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "FixtureDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-65672/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/se-65672-r001.fclasm": "fdf144e0b1642f934c2031708df3fe06b2cb99a1ea2c53dd564ed7bc7d323cd1",
+    "Samples/FCL/.formulacad/se-65672-r001.fclasm/manifest.json": "82c3f22529f89a5b59940d0f9d9eaa4d54c4c9b27b0c0a34aecc3221965f24e9",
+    "Samples/FCL/.formulacad/se-65672-r001.fclasm/build.zip": "d0e85b22e1fb3061ad126fae822308cc5c70ccbdad53d6a0c8ae4bfd221c061c",
+    "Samples/FCL/.formulacad/se-65672-r001.fclasm/cache.zip": "739540f28b51c87e73fe59c3ffda5c265192f1376bcb61b5d741e5526edd16d1",
+    "Samples/FCL/.formulacad/se-65672-r001.fclasm/thumb.png": "ed0604b1738d77b284d9ae003c17af02203d45f69f36462202e76713c6861ae4",
+    "tweets/se-65672/revisions/001/images/01.png": "ed0604b1738d77b284d9ae003c17af02203d45f69f36462202e76713c6861ae4"
+  },
+  "createdAt": "2026-12-19T10:21:14.0439681+00:00"
+}
