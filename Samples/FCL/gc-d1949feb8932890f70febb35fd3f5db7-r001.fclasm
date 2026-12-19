@@ -1,0 +1,270 @@
+#Env Assembly
+
+param tube_od:number=50 input=true name="Tube Outer Diameter" group="Primary" unit="mm" min=20 max=120 step=1
+param flange_bevel_deg:number=20 input=true name="Flange Bevel Angle" group="Primary" unit="deg" min=10 max=35 step=1
+param clamp_wall_thk:number=5 input=true name="Clamp Wall Thickness" group="Primary" unit="mm" min=3 max=12 step=0.5
+param tube_wall_thk:number=2 input=true name="Tube Wall Thickness" group="Secondary" unit="mm" min=1 max=6 step=0.5
+param gasket_thk:number=4 input=true name="Gasket Thickness" group="Secondary" unit="mm" min=2 max=8 step=0.5
+param clamp_open_deg:number=0 input=true name="Clamp Open Angle" group="Secondary" unit="deg" min=0 max=45 step=1
+
+params tube_r = @($tube_od / 2)
+params bore_r = @($tube_r - $tube_wall_thk)
+params flange_proj = @($tube_od * 0.14)
+params flange_r = @($tube_r + $flange_proj)
+params flange_face_thk = @($tube_od * 0.06)
+params flange_bevel_ax = @($flange_proj * @TanDeg($flange_bevel_deg))
+params flange_hub_thk = @($flange_face_thk + $flange_bevel_ax)
+params ferrule_len = @($tube_od * 0.65)
+
+params gasket_half = @($gasket_thk / 2)
+params gasket_r = @($flange_r + 0.6)
+
+params rad_clear = 1.5
+params clamp_inner_r = @($tube_r + 1.0)
+params groove_outer_r = @($flange_r + $rad_clear)
+params clamp_outer_r = @($groove_outer_r + $clamp_wall_thk)
+params groove_face_half = @($gasket_half + $flange_face_thk + 0.4)
+params groove_back_half = @($groove_face_half + ($groove_outer_r - $clamp_inner_r) * @TanDeg($flange_bevel_deg))
+params clamp_half_w = @($groove_back_half + $clamp_wall_thk)
+
+params split_half = 2.0
+params cut_size = @($clamp_outer_r + 10)
+
+params pin_r = @($tube_od * 0.08)
+params latch_pin_r = @($pin_r * 0.75)
+params bolt_r = @($tube_od * 0.08)
+params ear_outer_r = @($pin_r + $clamp_wall_thk * 0.9)
+params knuckle_w = @($clamp_half_w * 0.65)
+params fork_ear_w = @Min($clamp_wall_thk, $clamp_half_w * 0.42)
+params hinge_y = @(-($clamp_outer_r + $pin_r * 0.6))
+params hinge_pin_len = @($knuckle_w + 2 * (0.5 + $fork_ear_w + 2.0))
+
+params latch_y = @($clamp_outer_r + $bolt_r + 2.0)
+params latch_pin_z = @(-($split_half + $latch_pin_r + $clamp_wall_thk * 0.5))
+params latch_ear_r = @($latch_pin_r + $clamp_wall_thk * 0.85)
+params fork_z_top = @($split_half + $clamp_wall_thk * 1.6)
+params fork_x_offset = @($bolt_r + 0.8)
+params latch_fork_w = @Min($clamp_wall_thk, $clamp_half_w * 0.42)
+params bolt_len = @($fork_z_top - $latch_pin_z + $bolt_r * 3.0)
+
+part name=Ferrule qty=2
+    .rz = @If($index == 1, 0, 180)
+    .translate = ((@If($index == 1, $gasket_half, -$gasket_half), 0, 0))
+
+    bom material="SS316L" descrip="Sanitary Flanged Ferrule"
+    endbom
+
+    sketch name=FerruleProfile
+        pline closed=true pointlist=[(0, $bore_r), (0, $flange_r), ($flange_face_thk, $flange_r), ($flange_hub_thk, $tube_r), ($ferrule_len, $tube_r), ($ferrule_len, $bore_r)]
+    endsketch
+
+    revolve profile=#FerruleProfile axis=((1,0,0)) angle=360 mode=add
+endpart
+
+part name=Gasket
+    bom material="EPDM" descrip="Sanitary Central Gasket"
+    endbom
+
+    sketch name=GasketProfile
+        pline closed=true pointlist=[(-$gasket_half, $bore_r), (-$gasket_half, $gasket_r), ($gasket_half, $gasket_r), ($gasket_half, $bore_r)]
+    endsketch
+
+    revolve profile=#GasketProfile axis=((1,0,0)) angle=360 mode=add
+endpart
+
+assembly name=ClampAssembly
+    .rx = 35
+
+    assembly name=ClampHalfUpper
+        .translate = ((0, -$hinge_y, 0))
+        .rx = $clamp_open_deg
+        .translate = ((0, $hinge_y, 0))
+
+        part name=UpperClampRing
+            bom material="SS304" descrip="Upper Clamp V-Channel Half"
+            endbom
+
+            sketch name=UpperClampProfile
+                pline closed=true pointlist=[(-$clamp_half_w, $clamp_inner_r), (-$clamp_half_w, $clamp_outer_r), ($clamp_half_w, $clamp_outer_r), ($clamp_half_w, $clamp_inner_r), ($groove_back_half, $clamp_inner_r), ($groove_face_half, $groove_outer_r), (-$groove_face_half, $groove_outer_r), (-$groove_back_half, $clamp_inner_r)]
+            endsketch
+
+            revolve profile=#UpperClampProfile axis=((1,0,0)) angle=360 mode=add
+
+            sketch name=UpperSplitCut on=@PlaneVor(((0,0,1)), (0,0,$split_half))
+                rect mode=2p p1=(-$cut_size, -$cut_size) p2=($cut_size, $cut_size)
+            endsketch
+
+            extrude profile=#UpperSplitCut distance=@(-($clamp_outer_r + 12)) mode=cut
+        endpart
+
+        part name=UpperHingeKnuckle
+            .ry = 90
+            .translate = ((-$knuckle_w / 2, 0, 0))
+
+            bom material="SS304" descrip="Upper Hinge Knuckle"
+            endbom
+
+            sketch name=UpperLugBoss
+                circle mode=cr c=(0, $hinge_y) r=$ear_outer_r
+            endsketch
+            extrude profile=#UpperLugBoss distance=$knuckle_w mode=add
+
+            sketch name=UpperLugHole
+                circle mode=cr c=(0, $hinge_y) r=@($pin_r + 0.25)
+            endsketch
+            extrude profile=#UpperLugHole distance=$knuckle_w mode=cut
+        endpart
+
+        part name=UpperLatchFork qty=2
+            .ry = 90
+            .translate = ((@If($index == 1, -($fork_x_offset + $latch_fork_w), $fork_x_offset), 0, 0))
+
+            bom material="SS304" descrip="Upper Latch Fork Tab"
+            endbom
+
+            sketch name=UpperLatchTab
+                rect mode=2p p1=(-$fork_z_top, $clamp_outer_r - $clamp_wall_thk * 0.7) p2=(-$split_half, $latch_y + $bolt_r * 2.1)
+            endsketch
+            extrude profile=#UpperLatchTab distance=$latch_fork_w mode=add
+        endpart
+    endassembly
+
+    assembly name=ClampHalfLower
+        part name=LowerClampRing
+            .ry = 180
+
+            bom material="SS304" descrip="Lower Clamp V-Channel Half"
+            endbom
+
+            sketch name=LowerClampProfile
+                pline closed=true pointlist=[(-$clamp_half_w, $clamp_inner_r), (-$clamp_half_w, $clamp_outer_r), ($clamp_half_w, $clamp_outer_r), ($clamp_half_w, $clamp_inner_r), ($groove_back_half, $clamp_inner_r), ($groove_face_half, $groove_outer_r), (-$groove_face_half, $groove_outer_r), (-$groove_back_half, $clamp_inner_r)]
+            endsketch
+
+            revolve profile=#LowerClampProfile axis=((1,0,0)) angle=360 mode=add
+
+            sketch name=LowerSplitCut on=@PlaneVor(((0,0,1)), (0,0,$split_half))
+                rect mode=2p p1=(-$cut_size, -$cut_size) p2=($cut_size, $cut_size)
+            endsketch
+
+            extrude profile=#LowerSplitCut distance=@(-($clamp_outer_r + 12)) mode=cut
+        endpart
+
+        part name=LowerHingeFork qty=2
+            .ry = 90
+            .translate = ((@If($index == 1, -($knuckle_w / 2 + 0.5 + $fork_ear_w), $knuckle_w / 2 + 0.5), 0, 0))
+
+            bom material="SS304" descrip="Lower Hinge Clevis Ear"
+            endbom
+
+            sketch name=LowerLugBoss
+                circle mode=cr c=(0, $hinge_y) r=$ear_outer_r
+            endsketch
+            extrude profile=#LowerLugBoss distance=$fork_ear_w mode=add
+
+            sketch name=LowerLugHole
+                circle mode=cr c=(0, $hinge_y) r=@($pin_r + 0.25)
+            endsketch
+            extrude profile=#LowerLugHole distance=$fork_ear_w mode=cut
+        endpart
+
+        part name=LowerLatchClevis qty=2
+            .ry = 90
+            .translate = ((@If($index == 1, -($knuckle_w / 2 + 0.5 + $fork_ear_w), $knuckle_w / 2 + 0.5), 0, 0))
+
+            bom material="SS304" descrip="Lower Latch Clevis Ear"
+            endbom
+
+            sketch name=LatchClevisBoss
+                circle mode=cr c=(-$latch_pin_z, $latch_y) r=$latch_ear_r
+            endsketch
+            extrude profile=#LatchClevisBoss distance=$fork_ear_w mode=add
+
+            sketch name=LatchClevisNeck
+                pline closed=true pointlist=[(-$latch_pin_z - $latch_ear_r * 0.55, $clamp_outer_r - $clamp_wall_thk * 0.7), (-$latch_pin_z + $latch_ear_r * 0.85, $clamp_outer_r - $clamp_wall_thk * 0.7), (-$latch_pin_z + $latch_ear_r * 0.85, $latch_y), (-$latch_pin_z - $latch_ear_r * 0.65, $latch_y)]
+            endsketch
+            extrude profile=#LatchClevisNeck distance=$fork_ear_w mode=add
+
+            sketch name=LatchClevisHole
+                circle mode=cr c=(-$latch_pin_z, $latch_y) r=@($latch_pin_r + 0.25)
+            endsketch
+            extrude profile=#LatchClevisHole distance=$fork_ear_w mode=cut
+        endpart
+    endassembly
+
+    part name=HingePin
+        .ry = 90
+        .translate = ((-$hinge_pin_len / 2, $hinge_y, 0))
+
+        bom material="Brass" descrip="Hinge Clevis Pin"
+        endbom
+
+        cylinder r=$pin_r h=$hinge_pin_len
+    endpart
+
+    part name=LatchPivotPin
+        .ry = 90
+        .translate = ((-$hinge_pin_len / 2, $latch_y, $latch_pin_z))
+
+        bom material="Brass" descrip="Latch Pivot Pin"
+        endbom
+
+        cylinder r=$latch_pin_r h=$hinge_pin_len
+    endpart
+
+    assembly name=SwingBolt
+        .translate = ((0, $latch_y, $latch_pin_z))
+
+        part name=BoltShaft
+            bom material="SS304" descrip="Swing Bolt Shaft"
+            endbom
+
+            cylinder r=$bolt_r h=$bolt_len
+        endpart
+
+        part name=BoltEye
+            .ry = 90
+            .translate = ((-$knuckle_w / 2, 0, 0))
+
+            bom material="SS304" descrip="Swing Bolt Eye"
+            endbom
+
+            sketch name=BoltEyeOuter
+                circle mode=cr c=(0, 0) r=@($latch_pin_r + $clamp_wall_thk * 0.7)
+            endsketch
+            extrude profile=#BoltEyeOuter distance=$knuckle_w mode=add
+
+            sketch name=BoltEyeHole
+                circle mode=cr c=(0, 0) r=@($latch_pin_r + 0.25)
+            endsketch
+            extrude profile=#BoltEyeHole distance=$knuckle_w mode=cut
+        endpart
+    endassembly
+
+    assembly name=WingNut
+        .translate = ((0, $latch_y, $fork_z_top))
+
+        part name=NutCollar
+            bom material="Bronze" descrip="Wing Nut Collar"
+            endbom
+
+            sketch name=NutCollarProfile
+                circle mode=cr c=(0, 0) r=@($bolt_r * 2.1)
+                circle mode=cr c=(0, 0) r=@($bolt_r + 0.1)
+            endsketch
+            extrude profile=#NutCollarProfile distance=@($bolt_r * 1.8) mode=add
+        endpart
+
+        part name=NutWings
+            .rx = 90
+            .translate = ((0, $bolt_r * 0.75, 0))
+
+            bom material="Bronze" descrip="Wing Nut Ears"
+            endbom
+
+            sketch name=WingProfile
+                pline closed=true pointlist=[(-$bolt_r * 4.5, $bolt_r * 3.2), (-$bolt_r * 1.6, $bolt_r * 1.8), ($bolt_r * 1.6, $bolt_r * 1.8), ($bolt_r * 4.5, $bolt_r * 3.2), ($bolt_r * 3.8, $bolt_r * 0.4), ($bolt_r * 1.6, 0), (-$bolt_r * 1.6, 0), (-$bolt_r * 3.8, $bolt_r * 0.4)]
+            endsketch
+            extrude profile=#WingProfile distance=@($bolt_r * 1.5) mode=add
+        endpart
+    endassembly
+endassembly

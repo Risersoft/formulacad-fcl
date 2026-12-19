@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gc-d1949feb8932890f70febb35fd3f5db7",
+  "revision": 1,
+  "sourceId": "gc-library/1-1-1-slash-2-tri-clover-sanitary-fitting-clamp",
+  "text": "How does a split clamp clear the pipe flanges when it opens? Start at the hinge, then change the opening angle and follow the opposite end near the wing nut. #FormulaCAD #MechanicalDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gc-d1949feb8932890f70febb35fd3f5db7 https://grabcad.com/library/1-1-1-slash-2-tri-clover-sanitary-fitting-clamp",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Hinged Tri-Clover Sanitary Clamp Assembly",
+    "description": "A hinged clamp around two pipe ends with a wing nut and gasket. Study the opening angle and flange geometry. Illustrative dimensions only, without sealing or pressure certification.",
+    "markdown": null,
+    "file": "Samples/FCL/gc-d1949feb8932890f70febb35fd3f5db7-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gc-d1949feb8932890f70febb35fd3f5db7-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "MechanicalDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gc-d1949feb8932890f70febb35fd3f5db7/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gc-d1949feb8932890f70febb35fd3f5db7-r001.fclasm": "884814d2ac901eab3753cd241c180a1155f7093041794b027bf17b9f4b302c7d",
+    "Samples/FCL/.formulacad/gc-d1949feb8932890f70febb35fd3f5db7-r001.fclasm/manifest.json": "2c6680485400ee0292a92947580c3bcea69441405e2d134302c83a2773121b71",
+    "Samples/FCL/.formulacad/gc-d1949feb8932890f70febb35fd3f5db7-r001.fclasm/build.zip": "ec30ec31a6932c329277ad09e45607163fe7183351800d58cc4347bbfcda74dc",
+    "Samples/FCL/.formulacad/gc-d1949feb8932890f70febb35fd3f5db7-r001.fclasm/cache.zip": "ee1e6a8aca3c29174f8e506cb85be823a3a9b04ce7796dda3bd993806a77666a",
+    "Samples/FCL/.formulacad/gc-d1949feb8932890f70febb35fd3f5db7-r001.fclasm/thumb.png": "751779fc5735ba73861e17dd159282a463969bbcf250be1631e7a8f02240c921",
+    "tweets/gc-d1949feb8932890f70febb35fd3f5db7/revisions/001/images/01.png": "751779fc5735ba73861e17dd159282a463969bbcf250be1631e7a8f02240c921"
+  },
+  "createdAt": "2026-12-19T10:26:05.0008413+00:00"
+}
