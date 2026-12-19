@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/bottomtank.fclasm",
+    "fingerprint": "345af7a201060faee5cdb0f8022a1632ef339761563b8c369bfa333ebe088d82",
+    "kind": "bundled",
+    "key": "bottom-tank",
+    "file": "fcl/BottomTank.fclasm",
+    "name": "Bottom Tank",
+    "description": "Fabricated tank base and walls assembled from extruded plates.",
+    "url": "https://formulacad.com/Sample/View/bottom-tank",
+    "imageUrl": "https://formulacad.com/samples/images/bottom-tank.png"
+  },
+  "version": 1,
+  "id": "se-2696",
+  "revision": 1,
+  "sourceId": "se-2696",
+  "text": "Before ordering cut plate, separate the wall thickness from the floor thickness. This tank starts with 6 mm walls and an 8 mm bottom. Try changing one at a time. #FormulaCAD #Fabrication https://formulacad.com/Sample/View/bottom-tank https://engineering.stackexchange.com/questions/2696",
+  "notes": "Existing published sample; review contextual copy and media. The open tank has distinct shell and bottom thicknesses. Tie the separate plate requirements to ordering cut material without specifying a steel grade.",
+  "sample": {
+    "env": null,
+    "name": "Bottom Tank",
+    "description": "Fabricated tank base and walls assembled from extruded plates.",
+    "markdown": null,
+    "file": "fcl/BottomTank.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-2696/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/se-2696/revisions/001/images/01.png": "8321a120226bbbd1a7cc847adbe1e6a598af533d1c00ae883632ec83e518f1d5"
+  },
+  "createdAt": "2026-12-19T10:00:33.3147161+00:00"
+}

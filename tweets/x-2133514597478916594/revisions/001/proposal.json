@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/rosettegrille.fclasm",
+    "fingerprint": "a9e49645bd420eeed1a772ed9c421eb17a2550308bae33c3433deafcfef303df",
+    "kind": "bundled",
+    "key": "rosette-grille",
+    "file": "fcl/RosetteGrille.fclasm",
+    "name": "Rosette Grille",
+    "description": "Decorative radial grille plate with cruciform ribs and three-band tracery.",
+    "url": "https://formulacad.com/Sample/View/rosette-grille",
+    "imageUrl": "https://formulacad.com/samples/images/rosette-grille.png"
+  },
+  "version": 1,
+  "id": "x-2133514597478916594",
+  "revision": 1,
+  "sourceId": "2133514597478916594",
+  "text": "Three bands of openings and six radial ribs, all laid out in one sketch. Look at how the grille repeats groups of holes around the centre. #FormulaCAD #ParametricCAD https://formulacad.com/Sample/View/rosette-grille https://x.com/i/web/status/2133514597478916594",
+  "notes": "Existing published sample; review contextual copy and media. The grille shows patterned cuts, groups of holes and radial ribs. Focus on how the pattern is defined, not how a particular shop punches it.",
+  "sample": {
+    "env": null,
+    "name": "Rosette Grille",
+    "description": "Decorative radial grille plate with cruciform ribs and three-band tracery.",
+    "markdown": null,
+    "file": "fcl/RosetteGrille.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2133514597478916594/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2133514597478916594/revisions/001/images/01.png": "386f5048f799e6d7bdc24209736b3a969755dbf16c93b5b0310b3dde20a11e9c"
+  },
+  "createdAt": "2026-12-19T10:00:33.3162799+00:00"
+}

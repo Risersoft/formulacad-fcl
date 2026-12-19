@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "Constraints",
+    "Formulas"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/componentline.fclasm",
+    "fingerprint": "68fdf002768c20cfd3b4e94165480c460002fbb195cded584580b0cdec4d7817",
+    "kind": "bundled",
+    "key": "component-line",
+    "file": "fcl/componentline.fclasm",
+    "name": "Dynamic Component Line",
+    "description": "A sequential assembly routing chain that dynamically parses a single configuration string to instantiate and constrain progressive component combinations.",
+    "url": "https://formulacad.com/Sample/View/component-line",
+    "imageUrl": "https://formulacad.com/samples/images/componentline.png"
+  },
+  "version": 1,
+  "id": "se-65533",
+  "revision": 1,
+  "sourceId": "se-65533",
+  "text": "Left, straight, right. Change the order in one configuration string to reroute this assembly and see how each component meets the next. #FormulaCAD #ParametricCAD https://formulacad.com/Sample/View/component-line https://engineering.stackexchange.com/questions/65533",
+  "notes": "Existing published sample; review contextual copy and media. Three linked components show the change of direction. Explain the ordered left, straight and right component choices. Do not promise dependency stability.",
+  "sample": {
+    "env": null,
+    "name": "Dynamic Component Line",
+    "description": "A sequential assembly routing chain that dynamically parses a single configuration string to instantiate and constrain progressive component combinations.",
+    "markdown": null,
+    "file": "fcl/componentline.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-65533/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/se-65533/revisions/001/images/01.png": "2442eee370562f5745d7cab03c40d5400311f45a1bda5e6b658709a946239f9c"
+  },
+  "createdAt": "2026-12-19T10:00:33.3113751+00:00"
+}

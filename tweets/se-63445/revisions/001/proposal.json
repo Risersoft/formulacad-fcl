@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/fan.fclasm",
+    "fingerprint": "b4c295f24aea119ed3fe3a155c3ddd06f623b283a51ba887981d0706d73f3130",
+    "kind": "bundled",
+    "key": "fan",
+    "file": "fcl/fan.fclasm",
+    "name": "Fan Rotor",
+    "description": "Ducted fan with revolved body, boolean-hollowed hub, and arrayed blades.",
+    "url": "https://formulacad.com/Sample/View/fan",
+    "imageUrl": "https://formulacad.com/samples/images/fan.png"
+  },
+  "version": 1,
+  "id": "se-63445",
+  "revision": 1,
+  "sourceId": "se-63445",
+  "text": "Will the fan fit inside the enclosure? Start with the duct and check how nine rotor blades and five stators share the space. Then try another blade count. #FormulaCAD #MechanicalDesign https://formulacad.com/Sample/View/fan https://engineering.stackexchange.com/questions/63445",
+  "notes": "Existing published sample; review contextual copy and media. The duct and blades are visible. Focus on the space a ducted fan needs and blade count. No air flow or cooling performance claim.",
+  "sample": {
+    "env": null,
+    "name": "Fan Rotor",
+    "description": "Ducted fan with revolved body, boolean-hollowed hub, and arrayed blades.",
+    "markdown": null,
+    "file": "fcl/fan.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-63445/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/se-63445/revisions/001/images/01.png": "83bafce060765641a0eb7715a47bb15c7320b631f53c50ff9557f825ba03675d"
+  },
+  "createdAt": "2026-12-19T10:00:33.3086228+00:00"
+}

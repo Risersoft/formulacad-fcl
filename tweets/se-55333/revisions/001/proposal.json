@@ -1,0 +1,50 @@
+{
+  "capabilities": [],
+  "previewPending": false,
+  "context": null,
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:engineering/drawingfixture.fcldraw",
+    "fingerprint": "3d8da789d92aac178f9e7e9730b4c0546d8a340b0f94161e5971349930ff1d99",
+    "kind": "bundled",
+    "key": "engineering-drawingfixture-fcldraw",
+    "file": "engineering/DrawingFixture.fcldraw",
+    "name": "Drawing \u2014 DrawingFixture",
+    "description": "Engineering getting started: companion design and study files stay together in the engineering folder.",
+    "url": "https://formulacad.com/Sample/View/engineering-drawingfixture-fcldraw",
+    "imageUrl": "https://formulacad.com/samples/images/engineering-drawingfixture-fcldraw.png"
+  },
+  "version": 1,
+  "id": "se-55333",
+  "revision": 1,
+  "sourceId": "se-55333",
+  "text": "Which dimensions need a closer look? This fixture drawing keeps the overview at 1:1 on sheet one and gives the post its own 2:1 detail on sheet two. #FormulaCAD #Drafting https://formulacad.com/Sample/View/engineering-drawingfixture-fcldraw https://engineering.stackexchange.com/questions/55333",
+  "notes": "Existing published sample; review contextual copy and media. The overview is on the first sheet. Connect scale and dimensions to the second sheet with the 2:1 detail. Do not imply that the thumbnail shows both sheets.",
+  "sample": {
+    "env": null,
+    "name": "Drawing \u2014 DrawingFixture",
+    "description": "Engineering getting started: companion design and study files stay together in the engineering folder.",
+    "markdown": null,
+    "file": "engineering/DrawingFixture.fcldraw",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-55333/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/se-55333/revisions/001/images/01.png": "0f4ddbde648913d9b3dad3a449c7787b100b6882a5f640eaf46cb4b976a70d39"
+  },
+  "createdAt": "2026-12-19T10:00:33.2434623+00:00"
+}

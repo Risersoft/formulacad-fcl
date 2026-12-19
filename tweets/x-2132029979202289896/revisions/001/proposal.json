@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/anglebracket.fclasm",
+    "fingerprint": "fc93805f79e7a789f9c95f771afad984120812abab3584d893beef6aa86ac151",
+    "kind": "bundled",
+    "key": "angle-bracket",
+    "file": "fcl/AngleBracket.fclasm",
+    "name": "Heavy Duty Angle Bracket",
+    "description": "A robust assembly nesting standard library unequal and equal angles (UA/EA) with custom multi-part fasteners.",
+    "url": "https://formulacad.com/Sample/View/angle-bracket",
+    "imageUrl": "https://formulacad.com/samples/images/angle_bracket.png"
+  },
+  "version": 1,
+  "id": "x-2132029979202289896",
+  "revision": 1,
+  "sourceId": "2132029979202289896",
+  "text": "Two smaller angles sit inside this L-shaped assembly. Change the length and follow the cleats and fastener stacks along both legs. #FormulaCAD #MechanicalDesign https://formulacad.com/Sample/View/angle-bracket https://x.com/i/web/status/2132029979202289896",
+  "notes": "Existing published sample; review contextual copy and media. Two angle cleats are clearly visible against the larger L assembly. Explain the assembly relationships in the actual source. No strength claim.",
+  "sample": {
+    "env": null,
+    "name": "Heavy Duty Angle Bracket",
+    "description": "A robust assembly nesting standard library unequal and equal angles (UA/EA) with custom multi-part fasteners.",
+    "markdown": null,
+    "file": "fcl/AngleBracket.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2132029979202289896/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2132029979202289896/revisions/001/images/01.png": "0972071997b6c41487f5dbc68d3f24c2289307d3db5635f3998d7b9d29ca0a76"
+  },
+  "createdAt": "2026-12-19T10:00:33.3136561+00:00"
+}

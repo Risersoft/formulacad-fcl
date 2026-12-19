@@ -1,0 +1,50 @@
+{
+  "capabilities": [],
+  "previewPending": false,
+  "context": null,
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:engineering/fixturepresentation.fclpres",
+    "fingerprint": "b92b93992ad099710187f2de4fec8e719cec25bcac4f30a0b2575d52baafa68a",
+    "kind": "bundled",
+    "key": "fixture-presentation",
+    "file": "engineering/FixturePresentation.fclpres",
+    "name": "Fixture Presentation",
+    "description": "Parallel explosion, full rotation, sequential hold and named snapshots.",
+    "url": "https://formulacad.com/Sample/View/fixture-presentation",
+    "imageUrl": "https://formulacad.com/samples/images/fixture-presentation.png"
+  },
+  "version": 1,
+  "id": "se-40868",
+  "revision": 1,
+  "sourceId": "se-40868",
+  "text": "Which post goes where? Lift the supports off the base in this exploded fixture view, then bring them back down to inspect the mounting layout. #FormulaCAD #FixtureDesign https://formulacad.com/Sample/View/fixture-presentation https://engineering.stackexchange.com/questions/40868",
+  "notes": "Existing published sample; review contextual copy and media. Two posts lifted above the base show assembly order. Position as a fixture layout study before adding clamps, not a complete workholding solution.",
+  "sample": {
+    "env": null,
+    "name": "Fixture Presentation",
+    "description": "Parallel explosion, full rotation, sequential hold and named snapshots.",
+    "markdown": null,
+    "file": "engineering/FixturePresentation.fclpres",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-40868/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/se-40868/revisions/001/images/01.png": "606394af64398970438c06493fd7d6a9883eef739b12e926198750df5c23551c"
+  },
+  "createdAt": "2026-12-19T10:00:33.2524803+00:00"
+}

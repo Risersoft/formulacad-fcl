@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/helicalspring.fclasm",
+    "fingerprint": "2127dc855caf8bc49318cf57dcb52e5fb598ecd00f634e36a01a77f20a97ce42",
+    "kind": "bundled",
+    "key": "helical-spring",
+    "file": "fcl/HelicalSpring.fclasm",
+    "name": "Helical Spring",
+    "description": "Array of helix-swept springs with a shared mounting plate.",
+    "url": "https://formulacad.com/Sample/View/helical-spring",
+    "imageUrl": "https://formulacad.com/samples/images/helical-spring.png"
+  },
+  "version": 1,
+  "id": "se-53492",
+  "revision": 1,
+  "sourceId": "se-53492",
+  "text": "A spring starts with a circle. Put it perpendicular to the helix, sweep the wire, then set the spacing for three copies under the plate. #FormulaCAD #CAD https://formulacad.com/Sample/View/helical-spring https://engineering.stackexchange.com/questions/53492",
+  "notes": "Existing published sample; review contextual copy and media. Three springs clearly visible under the plate. Explain why the wire profile starts perpendicular to the helix and how a single sweep is repeated.",
+  "sample": {
+    "env": null,
+    "name": "Helical Spring",
+    "description": "Array of helix-swept springs with a shared mounting plate.",
+    "markdown": null,
+    "file": "fcl/HelicalSpring.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-53492/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/se-53492/revisions/001/images/01.png": "dde24dd48e2dc2285bd74273fc7493ca655c56a895b9664daf37043e3104f603"
+  },
+  "createdAt": "2026-12-19T10:00:33.2447731+00:00"
+}

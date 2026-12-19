@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "Sheet metal",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:engineering/sheetmetalchannel.fclpart",
+    "fingerprint": "7708cc03c1653fc44df930e96381f4d3330e23f484da340de111d89a3b26911e",
+    "kind": "bundled",
+    "key": "sheet-metal-channel",
+    "file": "engineering/SheetMetalChannel.fclpart",
+    "name": "Sheet Metal U-Channel",
+    "description": "Two 90-degree flanges and a panel-local mounting hole.",
+    "url": "https://formulacad.com/Sample/View/sheet-metal-channel",
+    "imageUrl": "https://formulacad.com/samples/images/sheet-metal-channel.png"
+  },
+  "version": 1,
+  "id": "gh-sheetmetal-644",
+  "revision": 1,
+  "sourceId": "gh-sheetmetal-644",
+  "text": "A U-channel starts with one sheet. Pick the front and back edges for the flanges and follow how the two bends take shape. #FormulaCAD #SheetMetal https://formulacad.com/Sample/View/sheet-metal-channel https://github.com/shaise/FreeCAD_SheetMetal/issues/644",
+  "notes": "Existing published sample; review contextual copy and media. Two real sheet-metal bends form a U from one plate. Point to the sheet definition and flange edges, without claiming a fix for the reported issue.",
+  "sample": {
+    "env": null,
+    "name": "Sheet Metal U-Channel",
+    "description": "Two 90-degree flanges and a panel-local mounting hole.",
+    "markdown": null,
+    "file": "engineering/SheetMetalChannel.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gh-sheetmetal-644/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/gh-sheetmetal-644/revisions/001/images/01.png": "c9b0368b7cc76e567c42fb49e9034c3345e87755cc7a86e1d8f2fb4c3f396f0e"
+  },
+  "createdAt": "2026-12-19T10:00:33.2680041+00:00"
+}

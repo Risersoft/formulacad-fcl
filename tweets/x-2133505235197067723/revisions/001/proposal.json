@@ -1,0 +1,50 @@
+{
+  "capabilities": [],
+  "previewPending": false,
+  "context": null,
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:engineering/sheetmetalchannel.fcldraw",
+    "fingerprint": "b7a22f598a8e4b4ccef230788bfccd0ff47ac37d896c2c4b5be2c30f298a280b",
+    "kind": "bundled",
+    "key": "sheet-metal-channel-drawing",
+    "file": "engineering/SheetMetalChannel.fcldraw",
+    "name": "Sheet Metal Folded and Flat Drawing",
+    "description": "The U-channel shown folded and developed on one drawing sheet.",
+    "url": "https://formulacad.com/Sample/View/sheet-metal-channel-drawing",
+    "imageUrl": "https://formulacad.com/samples/images/sheet-metal-channel-drawing.png"
+  },
+  "version": 1,
+  "id": "x-2133505235197067723",
+  "revision": 1,
+  "sourceId": "2133505235197067723",
+  "text": "Folded on one side, flat on the other. Follow each corner of this channel back to its bend line on the same A4 drawing. #FormulaCAD #SheetMetal https://formulacad.com/Sample/View/sheet-metal-channel-drawing https://x.com/i/web/status/2133505235197067723",
+  "notes": "Existing published sample; review contextual copy and media. Explain what the developed strip reveals next to the folded channel. Treat K-factor as an input, not a shop recommendation.",
+  "sample": {
+    "env": null,
+    "name": "Sheet Metal Folded and Flat Drawing",
+    "description": "The U-channel shown folded and developed on one drawing sheet.",
+    "markdown": null,
+    "file": "engineering/SheetMetalChannel.fcldraw",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2133505235197067723/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2133505235197067723/revisions/001/images/01.png": "f89970b81930307b4921a9efd022b6a7267941b3e134fd3a49a01538eaebb5dd"
+  },
+  "createdAt": "2026-12-19T10:00:33.245865+00:00"
+}

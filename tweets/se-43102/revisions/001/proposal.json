@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/baseframe.fclasm",
+    "fingerprint": "16bf4743f64e87fda97ccb368bf25768477fd9084b82fdcb71c3690c15e56d41",
+    "kind": "bundled",
+    "key": "base-frame-assy",
+    "file": "fcl/BaseFrame.fclasm",
+    "name": "Modular Extrusion Table with Dynamic Control Panel",
+    "description": "A heavy-duty parametric industrial workstation frame featuring optimized leg grid layouts and a dynamic, repositionable control panel framework using centered library profile extrusions.",
+    "url": "https://formulacad.com/Sample/View/base-frame-assy",
+    "imageUrl": "https://formulacad.com/samples/images/base_frame_assy.png"
+  },
+  "version": 1,
+  "id": "se-43102",
+  "revision": 1,
+  "sourceId": "se-43102",
+  "text": "What moves when a worktable gets wider? Resize the extrusion frame, check the leg spacing and choose where the side control panel belongs. #FormulaCAD #MachineDesign https://formulacad.com/Sample/View/base-frame-assy https://engineering.stackexchange.com/questions/43102",
+  "notes": "Existing published sample; review contextual copy and media. The wide extrusion frame and side panel are visible. Changing width or length updates support count. This is a layout study only, not a section load rating.",
+  "sample": {
+    "env": null,
+    "name": "Modular Extrusion Table with Dynamic Control Panel",
+    "description": "A heavy-duty parametric industrial workstation frame featuring optimized leg grid layouts and a dynamic, repositionable control panel framework using centered library profile extrusions.",
+    "markdown": null,
+    "file": "fcl/BaseFrame.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-43102/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/se-43102/revisions/001/images/01.png": "2f4bc5d991ef672b56a11e4fdb8e9af68769884b22c9198347da745c17c71cfb"
+  },
+  "createdAt": "2026-12-19T10:00:33.3125625+00:00"
+}

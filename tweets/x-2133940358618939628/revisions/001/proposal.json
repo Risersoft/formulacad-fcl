@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:engineering/sheetmetalangledbracket.fclpart",
+    "fingerprint": "75c68e404660b188da2754cfad57f853c38e766d0bcdecb9f4bbb2a3f1e5ecbb",
+    "kind": "bundled",
+    "key": "sheet-metal-angled-bracket",
+    "file": "engineering/SheetMetalAngledBracket.fclpart",
+    "name": "Sheet Metal 45-Degree Bracket",
+    "description": "A 45-degree upward flange and downward return demonstrate bend direction and K-factor.",
+    "url": "https://formulacad.com/Sample/View/sheet-metal-angled-bracket",
+    "imageUrl": "https://formulacad.com/samples/images/sheet-metal-angled-bracket.png"
+  },
+  "version": 1,
+  "id": "x-2133940358618939628",
+  "revision": 1,
+  "sourceId": "2133940358618939628",
+  "text": "How long should the blank be for a 45-degree bracket? Start with the 2 mm sheet and 5 mm inside radius, then change the K-factor and check the developed length in the BOM. #FormulaCAD #SheetMetal https://formulacad.com/Sample/View/sheet-metal-angled-bracket https://x.com/i/web/status/2133940358618939628",
+  "notes": "Existing published sample; review contextual copy and media. The opposing flanges are clear. Show why a 45 degree bend alone cannot determine blank length. Use the 2 mm base and 5 mm inside radius. Avoid fabrication guarantees.",
+  "sample": {
+    "env": null,
+    "name": "Sheet Metal 45-Degree Bracket",
+    "description": "A 45-degree upward flange and downward return demonstrate bend direction and K-factor.",
+    "markdown": null,
+    "file": "engineering/SheetMetalAngledBracket.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2133940358618939628/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2133940358618939628/revisions/001/images/01.png": "5743ad6968ece360cbc12c0ea96d84f928810f707bc35d7f4be9f54d1139ccdd"
+  },
+  "createdAt": "2026-12-19T10:00:33.2354933+00:00"
+}

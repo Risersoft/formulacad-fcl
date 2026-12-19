@@ -1,0 +1,50 @@
+{
+  "capabilities": [],
+  "previewPending": false,
+  "context": null,
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:buildings/industrialhall.fcldraw",
+    "fingerprint": "86d624c33bce153d5d3384c535a9dde355cf4d8e970bff502ad4cab6c840d1ad",
+    "kind": "bundled",
+    "key": "building-industrialhall-draw",
+    "file": "buildings/IndustrialHall.fcldraw",
+    "name": "Industrial Hall \u2014 Draw",
+    "description": "Cut plan, section, exploded view and schedules",
+    "url": "https://formulacad.com/Sample/View/building-industrialhall-draw",
+    "imageUrl": "https://formulacad.com/samples/images/building-industrialhall-draw.png"
+  },
+  "version": 1,
+  "id": "se-7721",
+  "revision": 1,
+  "sourceId": "se-7721",
+  "text": "Can you trace a member from the hall plan to the schedule? This drawing set brings the plan, section and exploded view together with the member list. #FormulaCAD #Drafting https://formulacad.com/Sample/View/building-industrialhall-draw https://engineering.stackexchange.com/questions/7721",
+  "notes": "Existing published sample; review contextual copy and media. Show the link between the plan and member schedule. Avoid claims about another system or about specific member annotation unless supported.",
+  "sample": {
+    "env": null,
+    "name": "Industrial Hall \u2014 Draw",
+    "description": "Cut plan, section, exploded view and schedules",
+    "markdown": null,
+    "file": "buildings/IndustrialHall.fcldraw",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-7721/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/se-7721/revisions/001/images/01.png": "7a8e2766c90fad98687b5b652c0994c2b7df9d938a70f45320056523600d6633"
+  },
+  "createdAt": "2026-12-19T10:00:33.3071863+00:00"
+}

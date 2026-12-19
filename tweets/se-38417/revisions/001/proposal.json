@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/tableframe.fclasm",
+    "fingerprint": "aedf9f426e6ad5e0dbbb4d6a603376227701671952ca85c3f857a1401446d6ec",
+    "kind": "bundled",
+    "key": "table-frame",
+    "file": "fcl/TableFrame.fclasm",
+    "name": "Structural Table Frame",
+    "description": "Parametric frame assembly utilizing square hollow sections for the main structure and round pipes for X-bracing.",
+    "url": "https://formulacad.com/Sample/View/table-frame",
+    "imageUrl": "https://formulacad.com/samples/images/table_frame.png"
+  },
+  "version": 1,
+  "id": "se-38417",
+  "revision": 1,
+  "sourceId": "se-38417",
+  "text": "Make a table frame taller and the cross braces need more than a new cut length. Watch their angle change with the height and span. #FormulaCAD #Fabrication https://formulacad.com/Sample/View/table-frame https://engineering.stackexchange.com/questions/38417",
+  "notes": "Existing published sample; review contextual copy and media. The cross braces are clearly visible. Show how frame length and height drive brace length and angle. Explicitly leave detachable joint detailing open.",
+  "sample": {
+    "env": null,
+    "name": "Structural Table Frame",
+    "description": "Parametric frame assembly utilizing square hollow sections for the main structure and round pipes for X-bracing.",
+    "markdown": null,
+    "file": "fcl/TableFrame.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-38417/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/se-38417/revisions/001/images/01.png": "75b30e92d5d071821f9e0ef3c128cb6baf96f7cea82b70dfe00468f43c2c627d"
+  },
+  "createdAt": "2026-12-19T10:00:33.3061119+00:00"
+}
