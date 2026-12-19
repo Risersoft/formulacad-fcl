@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-31098",
+  "revision": 1,
+  "sourceId": "se-31098",
+  "text": "Where does the wheel flange sit relative to the rail head? Rotate this railway wheel and short rail section to see the profile from both sides. #FormulaCAD #Railway https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-31098 https://engineering.stackexchange.com/questions/31098",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Flanged Rail Wheel and Track Segment Assembly",
+    "description": "A revolved railway wheel and short rail section for studying the flange, tread and rail head in a static assembly. No contact or running simulation.",
+    "markdown": null,
+    "file": "Samples/FCL/se-31098-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-31098-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Railway"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-31098/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/se-31098-r001.fclasm": "1ecc707f1840e2942b0347386807c285ce0ef39ebbf929cbfa857345e5531643",
+    "Samples/FCL/.formulacad/se-31098-r001.fclasm/manifest.json": "5a057dfc9835bd491e9a19e32dc1ac91c819c027a59c15d2f765761b8e79c72f",
+    "Samples/FCL/.formulacad/se-31098-r001.fclasm/build.zip": "a853000077b678fe1b53143c287abb41ddf53a24f83b17824311b40fab36812a",
+    "Samples/FCL/.formulacad/se-31098-r001.fclasm/cache.zip": "4be27f7470eda5acb0bbc44a5f4f5a1be4f56054d6e2904cf24fe746045acc64",
+    "Samples/FCL/.formulacad/se-31098-r001.fclasm/thumb.png": "9ec3b40802000f8ca129ad7eed01fcd24694eccedd6d3a2fcd1714d389ed2461",
+    "tweets/se-31098/revisions/001/images/01.png": "9ec3b40802000f8ca129ad7eed01fcd24694eccedd6d3a2fcd1714d389ed2461"
+  },
+  "createdAt": "2026-12-19T10:02:59.2403603+00:00"
+}
