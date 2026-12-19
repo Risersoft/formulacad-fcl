@@ -1,0 +1,13 @@
+#Env Part
+// External transition envelope. Solid loft for section inspection.
+param rise:number=85 input=true min=50 max=140 name="Transition height" unit="mm"
+param shift:number=24 input=true min=0 max=45 name="Centre offset" unit="mm"
+param major_r:number=62 input=true min=45 max=85 name="Outlet major radius" unit="mm"
+param minor_r:number=21 input=true min=14 max=36 name="Outlet minor radius" unit="mm"
+curve name=Inlet
+ circle c=(0,0,0) r=40 normal=((0,0,1)) mode=cr
+endcurve
+curve name=Outlet
+ ellipse c=($shift,0,$rise) majorradius=$major_r minorradius=$minor_r rotang=0 normal=((0,0,1))
+endcurve
+loft name=Transition sections=[#Inlet,#Outlet] solid=true

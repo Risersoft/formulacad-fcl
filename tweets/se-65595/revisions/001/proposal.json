@@ -1,0 +1,47 @@
+{
+  "capabilities": [],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-65595",
+  "revision": 1,
+  "sourceId": "se-65595",
+  "text": "How do you get from a circle to an ellipse when the centres are offset? Move the upper section 24 mm sideways and compare the slopes on opposite sides of this loft. #FormulaCAD #CAD https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-65595 https://engineering.stackexchange.com/questions/65595",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Part",
+    "name": "Offset Round to Elliptical Loft",
+    "description": "A solid loft between a circular section and an offset ellipse. Adjust the centre shift, rise and two outlet radii to explore the exterior transition.",
+    "markdown": null,
+    "file": "Samples/FCL/se-65595-r001.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-65595-r001.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CAD"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-65595/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/se-65595-r001.fclpart": "70f00f0ee98a27f9142a3fe88f77ab1e3661bcdbc235b721e8b315e33d6c7b03",
+    "Samples/FCL/.formulacad/se-65595-r001.fclpart/manifest.json": "2a20277cb4e4b2ec988ae6f4b17bcaf149c8944e562fa80e2c0bb77cc5354a0b",
+    "Samples/FCL/.formulacad/se-65595-r001.fclpart/build.zip": "4e65f1495af287c159138f84fd7c5aca905ec0944148ac5f7f537348828a9995",
+    "Samples/FCL/.formulacad/se-65595-r001.fclpart/cache.zip": "adcb30a574260f25b70b8da670b1ce5f66d042df4554464964fc56b7399a6429",
+    "Samples/FCL/.formulacad/se-65595-r001.fclpart/thumb.png": "c1b209d1fdd79d231e4ed28ee8d18ae6afb01618b7a9621766b9a606325bf71d",
+    "tweets/se-65595/revisions/001/images/01.png": "c1b209d1fdd79d231e4ed28ee8d18ae6afb01618b7a9621766b9a606325bf71d"
+  },
+  "createdAt": "2026-12-19T10:19:19.2705549+00:00"
+}
