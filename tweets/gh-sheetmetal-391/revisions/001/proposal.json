@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gh-sheetmetal-391",
+  "revision": 1,
+  "sourceId": "gh-sheetmetal-391",
+  "text": "Four walls, one bend angle. Try changing it on this 2 mm electronics chassis and look at the space between adjacent flanges at each corner. #FormulaCAD #SheetMetal https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gh-sheetmetal-391 https://github.com/shaise/FreeCAD_SheetMetal/issues/391",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Part",
+    "name": "Parametric Folded Sheet-Metal Electronics Chassis with Bend Reliefs",
+    "description": "A folded electronics chassis with four side walls, reliefs and six slotted holes. Change the common bend angle, wall height or sheet thickness to compare layouts.",
+    "markdown": null,
+    "file": "Samples/FCL/gh-sheetmetal-391-r001.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gh-sheetmetal-391-r001.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "SheetMetal"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gh-sheetmetal-391/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gh-sheetmetal-391-r001.fclpart": "978a181a09ef6ea2854e3b470f2f4d4c35d9f461627d533ea25cd7f4532e9d03",
+    "Samples/FCL/.formulacad/gh-sheetmetal-391-r001.fclpart/manifest.json": "9406a5bdc5276871a570195180665e771063b78e3934a3c23309cb3ea60df306",
+    "Samples/FCL/.formulacad/gh-sheetmetal-391-r001.fclpart/build.zip": "1c0463ef7341f5c5add80dd79ba23b5235faac2b466ab5685d69c96a10c7fc1e",
+    "Samples/FCL/.formulacad/gh-sheetmetal-391-r001.fclpart/cache.zip": "153b8d84e69b80677ac3c44c09ed31445b59838fbfd827010155774c0c2d1282",
+    "Samples/FCL/.formulacad/gh-sheetmetal-391-r001.fclpart/thumb.png": "ef3c100ac9b66a6f8e6047495301cd915bbd300b45c5c19968ca1931d1e03e67",
+    "tweets/gh-sheetmetal-391/revisions/001/images/01.png": "ef3c100ac9b66a6f8e6047495301cd915bbd300b45c5c19968ca1931d1e03e67"
+  },
+  "createdAt": "2026-12-19T10:06:53.2490769+00:00"
+}

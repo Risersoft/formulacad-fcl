@@ -1,0 +1,80 @@
+#Env Part
+
+// Folded Sheet-Metal Electronics Chassis Base
+// Self-contained parametric sheet-metal model with mounting slots,
+// corner bend-relief notches, and four thickness/angle-driven upturned flanges.
+
+param web_len:number=240 input=true name="Web Length (X)" group="Web Dimensions" unit="mm" min=180 max=400 step=10
+param web_wid:number=160 input=true name="Web Width (Y)" group="Web Dimensions" unit="mm" min=140 max=300 step=10
+param thk:number=2.0 input=true name="Sheet Thickness" group="Material & Bend" unit="mm" min=1.0 max=3.5 step=0.5
+param bend_ang:number=90 input=true name="Flange Bend Angle" group="Material & Bend" unit="deg" min=45 max=125 step=5
+param k_factor:number=0.44 input=true name="Bend K-Factor" group="Material & Bend" min=0.25 max=0.50 step=0.01
+param flange_wall:number=16 input=true name="Base Flange Wall" group="Flanges" unit="mm" min=12 max=40 step=2
+param slot_len:number=20 input=true name="Mounting Slot Length" group="Mounting Slots" unit="mm" min=12 max=24 step=2
+param slot_wid:number=6.5 input=true name="Mounting Slot Width" group="Mounting Slots" unit="mm" min=4.0 max=10.0 step=0.5
+
+// Derived thickness- and angle-driven bend parameters
+params bend_r=@($thk * (1.0 + 0.5 * ($bend_ang / 90)))
+params bend_clear=@($thk + ($bend_r + $thk) * @Max(1, @TanDeg($bend_ang / 2)))
+params flange_len=@($flange_wall + 1.5 * $thk)
+params flange_outer_h=@(($bend_r + $thk) * (1 - @CosDeg($bend_ang)) + $flange_len * @SinDeg($bend_ang))
+
+// Half-extents and corner relief notch coordinates
+params hx=@($web_len / 2)
+params hy=@($web_wid / 2)
+params nx=@($hx - $bend_clear)
+params ny=@($hy - $bend_clear)
+
+// Mounting slot locations clearly inside the un-notched inner web region
+params slot_r=@($slot_wid * 0.45)
+params slot_x=@($nx - $slot_len / 2 - 10)
+params slot_y=@($ny * 0.48)
+params center_slot_x=@($nx * 0.30)
+
+sketch name=WebBase
+  pline closed=true pointlist=[(-$nx,-$hy),($nx,-$hy),($nx,-$ny),($hx,-$ny),($hx,$ny),($nx,$ny),($nx,$hy),(-$nx,$hy),(-$nx,$ny),(-$hx,$ny),(-$hx,-$ny),(-$nx,-$ny)]
+endsketch
+
+sheetmetal name=BaseWeb profile=#WebBase thickness=$thk density=2700
+
+flange name=FlangeFront parent=#BaseWeb edge="faces.top[0].edges.front[0]" direction="up" angle=$bend_ang radius=$bend_r length=$flange_len kfactor=$k_factor
+flange name=FlangeBack parent=#BaseWeb edge="faces.top[0].edges.back[0]" direction="up" angle=$bend_ang radius=$bend_r length=$flange_len kfactor=$k_factor
+flange name=FlangeLeft parent=#BaseWeb edge="faces.top[0].edges.left[0]" direction="up" angle=$bend_ang radius=$bend_r length=$flange_len kfactor=$k_factor
+flange name=FlangeRight parent=#BaseWeb edge="faces.top[0].edges.right[0]" direction="up" angle=$bend_ang radius=$bend_r length=$flange_len kfactor=$k_factor
+
+sketch name=SlotFLSk
+  rect mode=2p p1=(-$slot_x - $slot_len/2, -$slot_y - $slot_wid/2) p2=(-$slot_x + $slot_len/2, -$slot_y + $slot_wid/2) filletradius=$slot_r
+endsketch
+extrude name=CutSlotFL mode=cut profile=#SlotFLSk panel=#BaseWeb distance=@(-$thk)
+
+sketch name=SlotFRSk
+  rect mode=2p p1=($slot_x - $slot_len/2, -$slot_y - $slot_wid/2) p2=($slot_x + $slot_len/2, -$slot_y + $slot_wid/2) filletradius=$slot_r
+endsketch
+extrude name=CutSlotFR mode=cut profile=#SlotFRSk panel=#BaseWeb distance=@(-$thk)
+
+sketch name=SlotBRSk
+  rect mode=2p p1=($slot_x - $slot_len/2, $slot_y - $slot_wid/2) p2=($slot_x + $slot_len/2, $slot_y + $slot_wid/2) filletradius=$slot_r
+endsketch
+extrude name=CutSlotBR mode=cut profile=#SlotBRSk panel=#BaseWeb distance=@(-$thk)
+
+sketch name=SlotBLSk
+  rect mode=2p p1=(-$slot_x - $slot_len/2, $slot_y - $slot_wid/2) p2=(-$slot_x + $slot_len/2, $slot_y + $slot_wid/2) filletradius=$slot_r
+endsketch
+extrude name=CutSlotBL mode=cut profile=#SlotBLSk panel=#BaseWeb distance=@(-$thk)
+
+sketch name=SlotCenterLSk
+  rect mode=2p p1=(-$center_slot_x - $slot_wid/2, -$slot_len/2) p2=(-$center_slot_x + $slot_wid/2, $slot_len/2) filletradius=$slot_r
+endsketch
+extrude name=CutSlotCenterL mode=cut profile=#SlotCenterLSk panel=#BaseWeb distance=@(-$thk)
+
+sketch name=SlotCenterRSk
+  rect mode=2p p1=($center_slot_x - $slot_wid/2, -$slot_len/2) p2=($center_slot_x + $slot_wid/2, $slot_len/2) filletradius=$slot_r
+endsketch
+extrude name=CutSlotCenterR mode=cut profile=#SlotCenterRSk panel=#BaseWeb distance=@(-$thk)
+
+tag name=WebTopFace sel=faces.top[0] color="slategray"
+tag name=WebBottomFace sel=faces.bottom[0] color="silver"
+tag name=FlangeFrontFace sel=faces.front[0] color="orange"
+tag name=FlangeBackFace sel=faces.back[0] color="orange"
+tag name=FlangeLeftFace sel=faces.left[0] color="teal"
+tag name=FlangeRightFace sel=faces.right[0] color="teal"
