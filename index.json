@@ -175,6 +175,30 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "x-2134051487861121202": {
+      "env": "Assy",
+      "name": "Parametric Bicycle Crankset Assembly",
+      "description": "Build a multi-component Assembly with a bottom-bracket spindle, left and right crank arms driven by a crankLength parameter (170 to 175 mm), a 5-arm spider, chainring bolts, and a parametric chainring whose pitch radius and radial tooth cutouts (qty=toothCount, 46T to 50T) recalculate cleanly from toothCount and chainPitch formulas.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2134051487861121202-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2134051487861121202-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "CAD",
+        "ParametricDesign"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }
