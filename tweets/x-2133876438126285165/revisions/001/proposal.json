@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2133876438126285165",
+  "revision": 1,
+  "sourceId": "2133876438126285165",
+  "text": "Look along the front edge of this inspection cover. The sheet folds back on itself, leaving a 3 mm gap. Change the gap and inspect where the hem stops near the side flanges. #FormulaCAD #SheetMetal https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2133876438126285165 https://x.com/i/web/status/2133876438126285165",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Part",
+    "name": "Parametric Sheet-Metal Hemmed Inspection Cover with Bend Reliefs",
+    "description": "Folded inspection cover with a front hem, side flanges and four mounting slots. Adjust the hem gap and relief width for a visual design review. Tooling feasibility is outside the model.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2133876438126285165-r001.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2133876438126285165-r001.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "SheetMetal"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2133876438126285165/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2133876438126285165-r001.fclpart": "6714f9ca016f8debdebb3ebbfe4b0f4b1f1c526b3c316ef7d50b6363ebdfebd4",
+    "Samples/FCL/.formulacad/x-2133876438126285165-r001.fclpart/manifest.json": "1d5cc9640132246dac6f1cfabde070608bbe83ccb827f1f0d666f314dc621cff",
+    "Samples/FCL/.formulacad/x-2133876438126285165-r001.fclpart/build.zip": "80fa794e593081b972be534ce60291e4ea54f2501bf082b7412c531e9ecc7735",
+    "Samples/FCL/.formulacad/x-2133876438126285165-r001.fclpart/cache.zip": "5f59484b67d84f779934bd6b753c94e9f3f9fceaaef3a6ab1d2bc2d3af72c252",
+    "Samples/FCL/.formulacad/x-2133876438126285165-r001.fclpart/thumb.png": "c983e071e7d72559501da163e77884d56c27ca2cd34c684c3b4671197cd85471",
+    "tweets/x-2133876438126285165/revisions/001/images/01.png": "c983e071e7d72559501da163e77884d56c27ca2cd34c684c3b4671197cd85471"
+  },
+  "createdAt": "2026-12-19T10:08:16.0534146+00:00"
+}

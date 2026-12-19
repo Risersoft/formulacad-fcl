@@ -1,0 +1,82 @@
+#Env Part
+
+// Parametric Sheet-Metal Inspection Cover (DFM-constrained)
+// User-editable inputs
+param cover_length:number=220 input=true name="Cover Length" group="Envelope" unit="mm" min=100 max=600 step=5
+param cover_width:number=150 input=true name="Cover Width" group="Envelope" unit="mm" min=80 max=450 step=5
+
+param thickness:number=2.0 input=true name="Sheet Thickness" group="Sheet Metal" unit="mm" min=0.8 max=6.0 step=0.2
+param bend_radius:number=2.0 input=true name="Inside Bend Radius" group="Sheet Metal" unit="mm" min=0.5 max=10.0 step=0.5
+param k_factor:number=0.42 input=true name="K-Factor" group="Sheet Metal" min=0.1 max=0.9 step=0.01
+
+param flange_height:number=22 input=true name="Flange Height" group="Flanges & Hem" unit="mm" min=8 max=80 step=1
+param hem_gap:number=3.0 input=true name="Hem Return Gap" group="Flanges & Hem" unit="mm" min=0.8 max=8.0 step=0.2
+param hem_leg_len:number=10 input=true name="Hem Return Length" group="Flanges & Hem" unit="mm" min=5 max=25 step=1
+
+param relief_slot_width:number=5.0 input=true name="Relief Slot Width" group="Corner Relief" unit="mm" min=2.0 max=20.0 step=0.5
+param relief_slot_depth:number=6.0 input=true name="Relief Slot Depth" group="Corner Relief" unit="mm" min=2.0 max=20.0 step=0.5
+
+param slot_length:number=18 input=true name="Mounting Slot Length" group="Mounting Slots" unit="mm" min=10 max=40 step=1
+param slot_width:number=7.0 input=true name="Mounting Slot Width" group="Mounting Slots" unit="mm" min=4.0 max=14.0 step=0.5
+param slot_offset_x:number=14 input=true name="Slot Edge Offset X" group="Mounting Slots" unit="mm" min=4 max=50 step=1
+param slot_offset_y:number=20 input=true name="Slot Edge Offset Y" group="Mounting Slots" unit="mm" min=4 max=50 step=1
+
+// DFM minimum rules and enforced effective dimensions
+params min_flange_height=@(4 * $thickness + $bend_radius)
+params eff_flange_height=@Max($flange_height, $min_flange_height)
+params flange_straight_len=@($eff_flange_height - $thickness - $bend_radius)
+
+params eff_hem_gap=@Max($hem_gap, $thickness)
+params hem_bend_radius=@($eff_hem_gap / 2)
+params min_hem_leg=@(3 * $thickness)
+params eff_hem_leg=@Max($hem_leg_len, $min_hem_leg)
+params hem_angle=175
+
+params min_relief_width=@Max(1.5 * $thickness, 2.0)
+params min_relief_depth=@($thickness + $bend_radius + 1.0)
+params eff_relief_width=@Max($relief_slot_width, $min_relief_width)
+params eff_relief_depth=@Max($relief_slot_depth, $min_relief_depth)
+
+params min_slot_bend_clearance=@(2.5 * $thickness + $bend_radius)
+params min_slot_offset_x=@Max($min_slot_bend_clearance, $eff_relief_depth + $thickness)
+params min_slot_offset_y=@Max($min_slot_bend_clearance, $eff_hem_leg + $min_slot_bend_clearance)
+params eff_slot_offset_x=@Max($slot_offset_x, $min_slot_offset_x)
+params eff_slot_offset_y=@Max($slot_offset_y, $min_slot_offset_y)
+
+params eff_cover_len=@Max($cover_length, 2 * ($eff_slot_offset_x + $slot_length) + 20)
+params eff_cover_wid=@Max($cover_width, 2 * ($eff_slot_offset_y + $slot_width) + 20)
+params slot_fillet_r=@($slot_width * 0.49)
+
+// Base panel profile with corner bend-relief notches
+sketch name=BaseSketch
+  pline name=BaseContour closed=true pointlist=[($eff_relief_depth, 0), ($eff_cover_len - $eff_relief_depth, 0), ($eff_cover_len - $eff_relief_depth, $eff_relief_width), ($eff_cover_len, $eff_relief_width), ($eff_cover_len, $eff_cover_wid - $eff_relief_width), ($eff_cover_len - $eff_relief_depth, $eff_cover_wid - $eff_relief_width), ($eff_cover_len - $eff_relief_depth, $eff_cover_wid), ($eff_relief_depth, $eff_cover_wid), ($eff_relief_depth, $eff_cover_wid - $eff_relief_width), (0, $eff_cover_wid - $eff_relief_width), (0, $eff_relief_width), ($eff_relief_depth, $eff_relief_width)]
+endsketch
+
+sheetmetal name=Base profile=#BaseSketch thickness=$thickness density=7850
+
+// Three 90-deg downward stiffening flanges and one visible 175-deg upward safety hem
+flange name=FlangeLeft parent=#Base edge="faces.top[0].edges.left[0]" direction="down" angle=90 length=$flange_straight_len radius=$bend_radius kfactor=$k_factor
+flange name=FlangeRight parent=#Base edge="faces.top[0].edges.right[0]" direction="down" angle=90 length=$flange_straight_len radius=$bend_radius kfactor=$k_factor
+flange name=FlangeFront parent=#Base edge="faces.top[0].edges.front[0]" direction="down" angle=90 length=$flange_straight_len radius=$bend_radius kfactor=$k_factor
+flange name=HemBack parent=#Base edge="faces.top[0].edges.back[0]" direction="up" angle=$hem_angle length=$eff_hem_leg radius=$hem_bend_radius kfactor=$k_factor
+
+// Four mounting slots in the base panel local XY frame
+sketch name=SlotFLSketch
+  rect mode=2p p1=($eff_slot_offset_x, $eff_slot_offset_y) p2=($eff_slot_offset_x + $slot_length, $eff_slot_offset_y + $slot_width) fr=$slot_fillet_r
+endsketch
+extrude name=CutSlotFL mode=cut panel=#Base profile=#SlotFLSketch distance=@(-$thickness)
+
+sketch name=SlotFRSketch
+  rect mode=2p p1=($eff_cover_len - $eff_slot_offset_x - $slot_length, $eff_slot_offset_y) p2=($eff_cover_len - $eff_slot_offset_x, $eff_slot_offset_y + $slot_width) fr=$slot_fillet_r
+endsketch
+extrude name=CutSlotFR mode=cut panel=#Base profile=#SlotFRSketch distance=@(-$thickness)
+
+sketch name=SlotBLSketch
+  rect mode=2p p1=($eff_slot_offset_x, $eff_cover_wid - $eff_slot_offset_y - $slot_width) p2=($eff_slot_offset_x + $slot_length, $eff_cover_wid - $eff_slot_offset_y) fr=$slot_fillet_r
+endsketch
+extrude name=CutSlotBL mode=cut panel=#Base profile=#SlotBLSketch distance=@(-$thickness)
+
+sketch name=SlotBRSketch
+  rect mode=2p p1=($eff_cover_len - $eff_slot_offset_x - $slot_length, $eff_cover_wid - $eff_slot_offset_y - $slot_width) p2=($eff_cover_len - $eff_slot_offset_x, $eff_cover_wid - $eff_slot_offset_y) fr=$slot_fillet_r
+endsketch
+extrude name=CutSlotBR mode=cut panel=#Base profile=#SlotBRSketch distance=@(-$thickness)
