@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gh-sheetmetal-516",
+  "revision": 1,
+  "sourceId": "gh-sheetmetal-516",
+  "text": "One flange bends up, the other down. Change the relief width on this slotted Z-bracket and check the ends of both bends. #FormulaCAD #SheetMetal https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gh-sheetmetal-516 https://github.com/shaise/FreeCAD_SheetMetal/issues/516",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Part",
+    "name": "Parametric Sheet-Metal Offset Z-Bracket with Bend Reliefs",
+    "description": "Slotted sheet metal Z-bracket with opposing bends and reliefs at the ends. Change the plate thickness, flange lengths and relief dimensions to explore the offset geometry.",
+    "markdown": null,
+    "file": "Samples/FCL/gh-sheetmetal-516-r001.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gh-sheetmetal-516-r001.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "SheetMetal"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gh-sheetmetal-516/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gh-sheetmetal-516-r001.fclpart": "22225e0b4925f24459a423f8b424cd55cc6624ef1e73006c06c0143f8aaff764",
+    "Samples/FCL/.formulacad/gh-sheetmetal-516-r001.fclpart/manifest.json": "0fdd9e9f3cfd47abc3b62f4e438490a7775dd932b89d4812e12ae12493642c7e",
+    "Samples/FCL/.formulacad/gh-sheetmetal-516-r001.fclpart/build.zip": "a8051c42a76b71abeca9cc5cb6088f27f39f3fab0fb3143c9826a17886b0e59a",
+    "Samples/FCL/.formulacad/gh-sheetmetal-516-r001.fclpart/cache.zip": "3d260ad8f1ffa9338de6c2ea8666de87198d6978a2fd39f6adc966a9f04c558a",
+    "Samples/FCL/.formulacad/gh-sheetmetal-516-r001.fclpart/thumb.png": "c947831c299e733c300e3ea6300679b92fc50cf78a10464fe44f232431dc03e3",
+    "tweets/gh-sheetmetal-516/revisions/001/images/01.png": "c947831c299e733c300e3ea6300679b92fc50cf78a10464fe44f232431dc03e3"
+  },
+  "createdAt": "2026-12-19T10:03:57.2768289+00:00"
+}

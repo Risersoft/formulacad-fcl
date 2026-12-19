@@ -1,0 +1,56 @@
+#Env Part
+
+param thk:number=3 input=true name="Plate Thickness" group="Sheet Metal" unit="mm" min=1 max=6 step=0.5 order=1
+param bend_r:number=4 input=true name="Inside Bend Radius" group="Sheet Metal" unit="mm" min=1 max=10 step=0.5 order=2
+param k_factor:number=0.45 input=true name="K-Factor" group="Sheet Metal" min=0 max=1 step=0.05 order=3
+param offset_h:number=70 input=true name="Outer Offset Height" group="Dimensions" unit="mm" min=60 max=150 step=1 order=4
+param flange1_len:number=45 input=true name="Left Flange Length" group="Dimensions" unit="mm" min=20 max=150 step=1 order=5
+param flange2_len:number=45 input=true name="Right Flange Length" group="Dimensions" unit="mm" min=20 max=150 step=1 order=6
+param bracket_w:number=80 input=true name="Bracket Width" group="Dimensions" unit="mm" min=70 max=200 step=1 order=7
+param relief_w:number=6 input=true name="Relief Notch Width" group="Relief & Slots" unit="mm" min=2 max=10 step=0.5 order=8
+param relief_d:number=6 input=true name="Relief Notch Depth" group="Relief & Slots" unit="mm" min=2 max=8 step=0.5 order=9
+param slot_len:number=18 input=true name="Slot Length" group="Relief & Slots" unit="mm" min=12 max=24 step=1 order=10
+param slot_w:number=8 input=true name="Slot Width" group="Relief & Slots" unit="mm" min=4 max=10 step=0.5 order=11
+param slot_pitch:number=28 input=true name="Slot Pitch Y" group="Relief & Slots" unit="mm" min=18 max=30 step=1 order=12
+
+params web_flat=@($offset_h - 2 * ($bend_r + $thk))
+params half_w=@($bracket_w / 2)
+params half_bend_w=@($half_w - $relief_w)
+params bend_allow_90=@(@Pi() * 0.5 * ($bend_r + $k_factor * $thk))
+params flat_length=@($flange1_len + $flange2_len + $web_flat + 2 * $bend_allow_90)
+params slot_cx=@($web_flat / 2)
+params slot_r=@($slot_w / 2)
+params slot_hs=@($slot_len / 2 - $slot_r)
+params dx30=@($slot_r * @CosDeg(30))
+params dy30=@($slot_r * @SinDeg(30))
+params dx60=@($slot_r * @CosDeg(60))
+params dy60=@($slot_r * @SinDeg(60))
+params slot_y1=@($slot_pitch / 2)
+params slot_y2=@(-$slot_pitch / 2)
+
+sketch name=BaseWebSketch
+    pline
+        closed=true
+        pointlist=[(0,$half_bend_w),(0,-$half_bend_w),($relief_d,-$half_bend_w),($relief_d,-$half_w),($web_flat - $relief_d,-$half_w),($web_flat - $relief_d,-$half_bend_w),($web_flat,-$half_bend_w),($web_flat,$half_bend_w),($web_flat - $relief_d,$half_bend_w),($web_flat - $relief_d,$half_w),($relief_d,$half_w),($relief_d,$half_bend_w)]
+endsketch
+
+sheetmetal name=BaseWeb profile=#BaseWebSketch thickness=$thk density=7850
+
+flange name=LeftFlange parent=#BaseWeb edge="faces.top[0].edges.left[0]" direction="up" angle=90 radius=$bend_r length=$flange1_len kfactor=$k_factor
+
+flange name=RightFlange parent=#BaseWeb edge="faces.top[0].edges.right[0]" direction="down" angle=90 radius=$bend_r length=$flange2_len kfactor=$k_factor
+
+sketch name=Slot1Sketch
+    pline
+        closed=true
+        pointlist=[($slot_cx - $slot_hs,$slot_y1 - $slot_r),($slot_cx + $slot_hs,$slot_y1 - $slot_r),($slot_cx + $slot_hs + $dx60,$slot_y1 - $dy60),($slot_cx + $slot_hs + $dx30,$slot_y1 - $dy30),($slot_cx + $slot_hs + $slot_r,$slot_y1),($slot_cx + $slot_hs + $dx30,$slot_y1 + $dy30),($slot_cx + $slot_hs + $dx60,$slot_y1 + $dy60),($slot_cx + $slot_hs,$slot_y1 + $slot_r),($slot_cx - $slot_hs,$slot_y1 + $slot_r),($slot_cx - $slot_hs - $dx60,$slot_y1 + $dy60),($slot_cx - $slot_hs - $dx30,$slot_y1 + $dy30),($slot_cx - $slot_hs - $slot_r,$slot_y1),($slot_cx - $slot_hs - $dx30,$slot_y1 - $dy30),($slot_cx - $slot_hs - $dx60,$slot_y1 - $dy60)]
+endsketch
+
+sketch name=Slot2Sketch
+    pline
+        closed=true
+        pointlist=[($slot_cx - $slot_hs,$slot_y2 - $slot_r),($slot_cx + $slot_hs,$slot_y2 - $slot_r),($slot_cx + $slot_hs + $dx60,$slot_y2 - $dy60),($slot_cx + $slot_hs + $dx30,$slot_y2 - $dy30),($slot_cx + $slot_hs + $slot_r,$slot_y2),($slot_cx + $slot_hs + $dx30,$slot_y2 + $dy30),($slot_cx + $slot_hs + $dx60,$slot_y2 + $dy60),($slot_cx + $slot_hs,$slot_y2 + $slot_r),($slot_cx - $slot_hs,$slot_y2 + $slot_r),($slot_cx - $slot_hs - $dx60,$slot_y2 + $dy60),($slot_cx - $slot_hs - $dx30,$slot_y2 + $dy30),($slot_cx - $slot_hs - $slot_r,$slot_y2),($slot_cx - $slot_hs - $dx30,$slot_y2 - $dy30),($slot_cx - $slot_hs - $dx60,$slot_y2 - $dy60)]
+endsketch
+
+extrude name=SlotCut1 mode=cut profile=#Slot1Sketch panel=#BaseWeb distance=@(-$thk)
+extrude name=SlotCut2 mode=cut profile=#Slot2Sketch panel=#BaseWeb distance=@(-$thk)
