@@ -1,0 +1,31 @@
+#Env Part
+
+param base_len:number=180 input=true name="Base Length" group="Base & Relief" unit="mm" min=80 max=400 step=5 order=1
+param base_wid:number=140 input=true name="Base Width" group="Base & Relief" unit="mm" min=80 max=400 step=5 order=2
+param miter_relief:number=24 input=true name="Corner Miter Relief" group="Base & Relief" unit="mm" min=10 max=50 step=1 order=3 notes="45-degree corner chamfer setback for bend and lip clearance"
+
+param thickness:number=2 input=true name="Sheet Thickness" group="Sheet Metal" unit="mm" min=0.5 max=6 step=0.5 order=4
+param bend_radius:number=4 input=true name="Bend Radius" group="Sheet Metal" unit="mm" min=1 max=15 step=0.5 order=5
+param k_factor:number=0.42 input=true name="K-Factor" group="Sheet Metal" min=0.05 max=0.95 step=0.01 order=6
+param density:number=7850 input=true name="Material Density" group="Sheet Metal" unit="kg/m3" min=1000 max=10000 step=50 order=7
+
+param flange_len:number=45 input=true name="Side Flange Length" group="Side Flanges" unit="mm" min=15 max=120 step=5 order=8
+param ang_front:number=-80 input=true name="Front Flange Angle" group="Side Flanges" unit="deg" min=-95 max=95 step=5 order=9 notes="Negative folds inward (+Z), positive folds outward (-Z)"
+param ang_back:number=-80 input=true name="Back Flange Angle" group="Side Flanges" unit="deg" min=-95 max=95 step=5 order=10 notes="Negative folds inward (+Z), positive folds outward (-Z)"
+param ang_left:number=-70 input=true name="Left Flange Angle" group="Side Flanges" unit="deg" min=-95 max=95 step=5 order=11 notes="Negative folds inward (+Z), positive folds outward (-Z)"
+param ang_right:number=-70 input=true name="Right Flange Angle" group="Side Flanges" unit="deg" min=-95 max=95 step=5 order=12 notes="Negative folds inward (+Z), positive folds outward (-Z)"
+
+
+sketch name=BaseSketch
+  pline closed=true pointlist=[(-$base_len/2 + $miter_relief, -$base_wid/2), ($base_len/2 - $miter_relief, -$base_wid/2), ($base_len/2, -$base_wid/2 + $miter_relief), ($base_len/2, $base_wid/2 - $miter_relief), ($base_len/2 - $miter_relief, $base_wid/2), (-$base_len/2 + $miter_relief, $base_wid/2), (-$base_len/2, $base_wid/2 - $miter_relief), (-$base_len/2, -$base_wid/2 + $miter_relief)]
+endsketch
+
+sheetmetal name=Base profile=#BaseSketch thickness=$thickness density=$density
+
+flange name=FlangeFront parent=#Base edge="faces.top[0].edges.front[0]" length=$flange_len radius=$bend_radius kfactor=$k_factor angle=@If(@Abs($ang_front) < 1, 1, @Min(179, @Abs($ang_front))) direction=@If($ang_front < 0, "up", "down")
+flange name=FlangeBack parent=#Base edge="faces.top[0].edges.back[0]" length=$flange_len radius=$bend_radius kfactor=$k_factor angle=@If(@Abs($ang_back) < 1, 1, @Min(179, @Abs($ang_back))) direction=@If($ang_back < 0, "up", "down")
+flange name=FlangeLeft parent=#Base edge="faces.top[0].edges.left[0]" length=$flange_len radius=$bend_radius kfactor=$k_factor angle=@If(@Abs($ang_left) < 1, 1, @Min(179, @Abs($ang_left))) direction=@If($ang_left < 0, "up", "down")
+flange name=FlangeRight parent=#Base edge="faces.top[0].edges.right[0]" length=$flange_len radius=$bend_radius kfactor=$k_factor angle=@If(@Abs($ang_right) < 1, 1, @Min(179, @Abs($ang_right))) direction=@If($ang_right < 0, "up", "down")
+
+
+

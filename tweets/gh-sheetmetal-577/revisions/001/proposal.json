@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gh-sheetmetal-577",
+  "revision": 1,
+  "sourceId": "gh-sheetmetal-577",
+  "text": "What does a negative bend angle mean? In this model the sign chooses the bend direction and the magnitude sets the angle. Try reversing just one of the four walls. #FormulaCAD #SheetMetal https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gh-sheetmetal-577 https://github.com/shaise/FreeCAD_SheetMetal/issues/577",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Part",
+    "name": "Multi-Angle Sheet Metal Hopper",
+    "description": "A sheet metal panel with clipped corners and four independently angled flanges. Each signed angle sets the direction and magnitude of its own bend. Open corners are intentional.",
+    "markdown": null,
+    "file": "Samples/FCL/gh-sheetmetal-577-r001.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gh-sheetmetal-577-r001.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "SheetMetal"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gh-sheetmetal-577/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gh-sheetmetal-577-r001.fclpart": "9669edd51b92055b1eb86c00b146adb30528f18c1af1a7313e3f0b054d2a7d8d",
+    "Samples/FCL/.formulacad/gh-sheetmetal-577-r001.fclpart/manifest.json": "3629947c584ef204974987d46d57af7d0358be835ca944a01ee370808a49760c",
+    "Samples/FCL/.formulacad/gh-sheetmetal-577-r001.fclpart/build.zip": "203b575c54d316396aa4da11f3b6a2366f9ebfa4d3421eb62a892b365832a9e8",
+    "Samples/FCL/.formulacad/gh-sheetmetal-577-r001.fclpart/cache.zip": "a302c2d312022cd277c2e9fb1e7b045a5a758efe242224648b47ee83e1029579",
+    "Samples/FCL/.formulacad/gh-sheetmetal-577-r001.fclpart/thumb.png": "2af8ef1653dd69558a6559c3c1599fe0f976bcafa02a80c5f4aba5e6527b4a76",
+    "tweets/gh-sheetmetal-577/revisions/001/images/01.png": "2af8ef1653dd69558a6559c3c1599fe0f976bcafa02a80c5f4aba5e6527b4a76"
+  },
+  "createdAt": "2026-12-19T10:20:16.5808385+00:00"
+}
