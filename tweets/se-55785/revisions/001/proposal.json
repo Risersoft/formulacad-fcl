@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-55785",
+  "revision": 1,
+  "sourceId": "se-55785",
+  "text": "Trace the path from the cam to the spring. The roller lifts one end of the lever while the other end bears on the spring seat. Try a different pivot ratio. #FormulaCAD #Mechanisms https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-55785 https://engineering.stackexchange.com/questions/55785",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cam-Follower Spring Counterbalance Assembly",
+    "description": "A cam and roller follower acting through a pivoted lever on a spring. Explore lift and pivot ratio as geometry. No spring force or balance calculation.",
+    "markdown": null,
+    "file": "Samples/FCL/se-55785-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-55785-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Mechanisms"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-55785/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/se-55785-r001.fclasm": "aeda9fe5d63cd2951416a1fa88cac6a00d96c9509fc2895552d3278c5cc26df1",
+    "Samples/FCL/.formulacad/se-55785-r001.fclasm/manifest.json": "86c425961113206396d0fe565ab7028c9954097c73d3179af4478dedf7413274",
+    "Samples/FCL/.formulacad/se-55785-r001.fclasm/build.zip": "3d1a509c24a5eba60aaaf5123a45db2ab00818979c6db54a8ecd104c6b1ac8c9",
+    "Samples/FCL/.formulacad/se-55785-r001.fclasm/cache.zip": "35a0e41a4309b3098429bdc5ed23a9c3c96d96454f74cab6bc86e318b538c472",
+    "Samples/FCL/.formulacad/se-55785-r001.fclasm/thumb.png": "f0089d9af89bb279e094d188a435a3e895ad9863d26654a5855e31fda0279de6",
+    "tweets/se-55785/revisions/001/images/01.png": "f0089d9af89bb279e094d188a435a3e895ad9863d26654a5855e31fda0279de6"
+  },
+  "createdAt": "2026-12-19T10:22:12.2638125+00:00"
+}
