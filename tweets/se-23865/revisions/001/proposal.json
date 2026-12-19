@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-23865",
+  "revision": 1,
+  "sourceId": "se-23865",
+  "text": "How could a screw slide back without winding through every turn? Separate the two halves of this simplified nut and inspect the opening around the shaft. #FormulaCAD #Mechanisms https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-23865 https://engineering.stackexchange.com/questions/23865",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Split Nut Screw Release Study",
+    "description": "A split nut layout with sliding halves and a smooth reference shaft. Explore the separation needed for release. Threads and the return mechanism are omitted.",
+    "markdown": null,
+    "file": "Samples/FCL/se-23865-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-23865-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Mechanisms"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-23865/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/se-23865-r001.fclasm": "3d242c1035a6c29195fb65747dd1e71c97357fb1a4fb8fa043b6e63f9fe8e68c",
+    "Samples/FCL/.formulacad/se-23865-r001.fclasm/manifest.json": "f45ab1a93259b4e4120d90f5837231154323ba38f4be939552f69219a667e965",
+    "Samples/FCL/.formulacad/se-23865-r001.fclasm/build.zip": "37f595a98c38dd86a6045463675729b61b9380a17eaa241149ceaea946a70532",
+    "Samples/FCL/.formulacad/se-23865-r001.fclasm/cache.zip": "3847d560ce9519da010e4c85c547d67b9f6a1ddc88994c1a3580410a6577a0f9",
+    "Samples/FCL/.formulacad/se-23865-r001.fclasm/thumb.png": "7a5d3fcdbe09f72afb3f9e922d7cd6ae75350bb3d4f37c0ab71d826aed9d3e02",
+    "tweets/se-23865/revisions/001/images/01.png": "7a5d3fcdbe09f72afb3f9e922d7cd6ae75350bb3d4f37c0ab71d826aed9d3e02"
+  },
+  "createdAt": "2026-12-19T10:20:44.7256613+00:00"
+}
