@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gh-freecad-33405",
+  "revision": 1,
+  "sourceId": "gh-freecad-33405",
+  "text": "Where does the idler sit when its arm swings 18 degrees? Change the angle in this pulley layout and compare the groove positions before adding a belt. #FormulaCAD #MechanicalDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gh-freecad-33405 https://github.com/FreeCAD/FreeCAD/issues/33405",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Belt-Drive Idler and Tensioner Assembly",
+    "description": "Explore pulley spacing and swing-arm angle on a slotted mounting plate. The static layout shows the grooved drive pulley and pivoting idler. Belt and motion simulation are outside the model.",
+    "markdown": null,
+    "file": "Samples/FCL/gh-freecad-33405-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gh-freecad-33405-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "MechanicalDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gh-freecad-33405/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gh-freecad-33405-r001.fclasm": "d1effae0bda61f265988a48d877383f46b44a26eaa8834cada95b4bf7a5977d0",
+    "Samples/FCL/.formulacad/gh-freecad-33405-r001.fclasm/manifest.json": "34982d6176e9018ca95f3de06f9f688806eb4143b3c130c911f5e6923eb8ae43",
+    "Samples/FCL/.formulacad/gh-freecad-33405-r001.fclasm/build.zip": "06a943aadccb158b598853a09e41be036653fcb2c89dca4245849131dd8713ba",
+    "Samples/FCL/.formulacad/gh-freecad-33405-r001.fclasm/cache.zip": "b362b3affbac8e0c85114060c237df7f8dc5fa63311e597dc099d4b4672b46d5",
+    "Samples/FCL/.formulacad/gh-freecad-33405-r001.fclasm/thumb.png": "c84806ad6a6d07638b2d05029a217f44845acee7700ba176a8aa4ec5be74f0c1",
+    "tweets/gh-freecad-33405/revisions/001/images/01.png": "c84806ad6a6d07638b2d05029a217f44845acee7700ba176a8aa4ec5be74f0c1"
+  },
+  "createdAt": "2026-12-19T10:02:02.0765134+00:00"
+}
