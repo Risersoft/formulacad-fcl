@@ -1,0 +1,48 @@
+#Env Assembly
+// Hollow box with three identical top spigots and an open underside for inspection.
+param pitch:number=365 input=true name="Outlet pitch" min=335 max=460 unit="mm"
+param diam:number=305 input=true name="Clear outlet diameter" min=220 max=315 unit="mm"
+param height:number=210 input=true name="Box height" min=120 max=330 unit="mm"
+param neck:number=95 input=true name="Spigot height" min=55 max=150 unit="mm"
+part name=Walls
+ .translate = ((0,0,0))
+ sketch name=WallsProfile
+ rect mode=2p p1=(-$pitch-190,-190) p2=($pitch+190,190) filletradius=16
+ rect mode=2p p1=(-$pitch-187,-187) p2=($pitch+187,187) filletradius=13
+ endsketch
+ extrude name=WallsSolid profile=#WallsProfile distance=$height mode=add
+endpart
+part name=Cover
+ .translate = ((0,0,$height))
+ sketch name=CoverProfile
+ rect mode=2p p1=(-$pitch-190,-190) p2=($pitch+190,190) filletradius=16
+ circle mode=cr c=(-$pitch,0) r=@($diam/2)
+ circle mode=cr c=(0,0) r=@($diam/2)
+ circle mode=cr c=($pitch,0) r=@($diam/2)
+ endsketch
+ extrude name=CoverSolid profile=#CoverProfile distance=3 mode=add
+endpart
+part name=West
+ .translate = ((0,0,$height+3))
+ sketch name=WestProfile
+ circle mode=cr c=(-$pitch,0) r=@($diam/2+3)
+ circle mode=cr c=(-$pitch,0) r=@($diam/2)
+ endsketch
+ extrude name=WestSolid profile=#WestProfile distance=$neck mode=add
+endpart
+part name=Middle
+ .translate = ((0,0,$height+3))
+ sketch name=MiddleProfile
+ circle mode=cr c=(0,0) r=@($diam/2+3)
+ circle mode=cr c=(0,0) r=@($diam/2)
+ endsketch
+ extrude name=MiddleSolid profile=#MiddleProfile distance=$neck mode=add
+endpart
+part name=East
+ .translate = ((0,0,$height+3))
+ sketch name=EastProfile
+ circle mode=cr c=($pitch,0) r=@($diam/2+3)
+ circle mode=cr c=($pitch,0) r=@($diam/2)
+ endsketch
+ extrude name=EastSolid profile=#EastProfile distance=$neck mode=add
+endpart
