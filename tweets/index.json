@@ -37,6 +37,7 @@
     "se-62926": "Parametric Serrated-Flange Hex Locknut",
     "se-31098": "Parametric Flanged Rail Wheel and Track Segment Assembly",
     "gh-sheetmetal-616": "Parametric Rounded-Corner Sheet-Metal Retaining Flange",
-    "gh-sheetmetal-516": "Parametric Sheet-Metal Offset Z-Bracket with Bend Reliefs"
+    "gh-sheetmetal-516": "Parametric Sheet-Metal Offset Z-Bracket with Bend Reliefs",
+    "gh-freecad-18361": "Parametric Involute Rack-and-Pinion Linear Drive Assembly"
   }
 }

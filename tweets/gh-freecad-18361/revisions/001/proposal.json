@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gh-freecad-18361",
+  "revision": 1,
+  "sourceId": "gh-freecad-18361",
+  "text": "Where should the pinion centre sit? With module 4 and 18 teeth, the pitch radius is 36 mm. Change the tooth count and inspect the layout above the rack. #FormulaCAD #Gears https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gh-freecad-18361 https://github.com/FreeCAD/FreeCAD/issues/18361",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Involute Rack-and-Pinion Linear Drive Assembly",
+    "description": "An involute pinion above a rack on a slotted guide. Module and tooth count set the pitch geometry. Static layout without contact or motion analysis.",
+    "markdown": null,
+    "file": "Samples/FCL/gh-freecad-18361-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gh-freecad-18361-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Gears"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gh-freecad-18361/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gh-freecad-18361-r001.fclasm": "42d103bcbd392fb7a4ff88b9b315f62c8658f316a9127c009f307756c931e199",
+    "Samples/FCL/.formulacad/gh-freecad-18361-r001.fclasm/manifest.json": "725d9e7c76044b45f9956a9daf1628866c0bfd62b794c9e900917a074d8cec72",
+    "Samples/FCL/.formulacad/gh-freecad-18361-r001.fclasm/build.zip": "cae80f4a2e79ff986c0cccbc53e85fd073f827339393c3984bf310f83d45a1b5",
+    "Samples/FCL/.formulacad/gh-freecad-18361-r001.fclasm/cache.zip": "dec66a3a4a5fe6b697f12f37df1171a119d298556b6fddf1385bc33832c93d7a",
+    "Samples/FCL/.formulacad/gh-freecad-18361-r001.fclasm/thumb.png": "50d8ed4505cbee9d9b3f05e47f36993155404f4830556cca18c25f06fabcacab",
+    "tweets/gh-freecad-18361/revisions/001/images/01.png": "50d8ed4505cbee9d9b3f05e47f36993155404f4830556cca18c25f06fabcacab"
+  },
+  "createdAt": "2026-12-19T10:04:28.0820509+00:00"
+}
