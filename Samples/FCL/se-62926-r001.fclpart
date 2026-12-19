@@ -1,0 +1,144 @@
+#Env Part
+
+param thread_bore:number=12 input=true name="Nominal Thread Bore" group="Primary Dimensions" unit="mm" min=6 max=24 step=1
+param wrench_flat:number=20 input=true name="Wrench Flat Width" group="Primary Dimensions" unit="mm" min=12 max=38 step=1
+param flange_dia:number=29 input=true name="Flange Diameter" group="Primary Dimensions" unit="mm" min=18 max=52 step=1
+param serration_count:number=18 input=true name="Serration Count" group="Serrations" min=8 max=36 step=1
+
+param nut_height:number=13 input=true name="Overall Nut Height" group="Proportions" unit="mm" min=8 max=28 step=0.5
+param flange_thk:number=3.6 input=true name="Flange Shoulder Height" group="Proportions" unit="mm" min=2 max=8 step=0.2
+param serration_depth:number=1.2 input=true name="Serration Tooth Height" group="Serrations" unit="mm" min=0.4 max=2.5 step=0.1
+param serration_angle:number=22 input=true name="Serration Cant Angle" group="Serrations" unit="deg" min=5 max=35 step=1
+
+params r_bore=@($thread_bore / 2), r_flat=@($wrench_flat / 2)
+params r_hex=@($r_flat / @CosDeg(30)), r_flange=@($flange_dia / 2)
+params c_bore=@($thread_bore * 0.08)
+params z_base=$serration_depth
+params z_rim_bot=@($z_base + 0.5), z_rim_top=@($z_base + $flange_thk * 0.45)
+params z_shoulder=@($z_base + $flange_thk), r_shoulder=@($r_flat * 0.85)
+params hex_base_z=@($z_base + 0.5), hex_ext_h=@($nut_height - ($z_base + 0.5))
+params r_crown=@($r_flat * 0.96), r_cut_out=@($r_hex + 2.0)
+params z_crown_cut=@($nut_height - ($r_cut_out - $r_crown) * @TanDeg(30))
+params r_serr_in=@Max($r_bore + $c_bore + 0.3, $r_bore + ($r_flange - $r_bore) * 0.18)
+params r_serr_out=@($r_bore + ($r_flange - $r_bore) * 0.92)
+params ang_step=@(360 / $serration_count)
+params pitch_in=@(2 * @Pi() * $r_serr_in / $serration_count)
+params w_in=@($pitch_in * 0.22), w_out=@($w_in * 1.35)
+params tang_shift=@(($r_serr_out - $r_serr_in) * @TanDeg($serration_angle))
+
+// 1. Revolved integral washer flange with integrated bottom bore lead-in chamfer (PlaneVor((0,1,0)) has local X=+Z, local Y=+R)
+sketch name=flange_prof on=@PlaneVor(((0,1,0)), (0,0,0))
+  pline
+    closed=true
+    pointlist=[
+      ($z_base, $r_bore + $c_bore),
+      ($z_base, $r_flange - 0.5),
+      ($z_rim_bot, $r_flange),
+      ($z_rim_top, $r_flange),
+      ($z_shoulder, $r_shoulder),
+      ($z_shoulder, $r_bore - 0.5),
+      ($z_base + $c_bore + 0.5, $r_bore - 0.5)
+    ]
+endsketch
+
+revolve
+  name=flange_body
+  profile=#flange_prof
+  axis=((0,0,1))
+  angle=360
+  mode=new
+
+// 2. Extruded hex body embedded into the flange shoulder
+sketch name=hex_sk on=@PlaneVor(((0,0,1)), (0,0,$hex_base_z))
+  polygon
+    pointlist=[
+      @Polar($r_hex, 0),
+      @Polar($r_hex, 60),
+      @Polar($r_hex, 120),
+      @Polar($r_hex, 180),
+      @Polar($r_hex, 240),
+      @Polar($r_hex, 300)
+    ]
+endsketch
+
+extrude
+  name=hex_body
+  profile=#hex_sk
+  distance=$hex_ext_h
+  mode=Add
+
+// 3. Conical crown chamfer across hex corners
+sketch name=crown_cut_sk on=@PlaneVor(((0,1,0)), (0,0,0))
+  pline
+    closed=true
+    pointlist=[
+      ($nut_height, $r_crown),
+      ($z_crown_cut, $r_cut_out),
+      ($nut_height + 1.0, $r_cut_out),
+      ($nut_height + 1.0, $r_crown)
+    ]
+endsketch
+
+revolve
+  name=crown_chamfer
+  profile=#crown_cut_sk
+  axis=((0,0,1))
+  angle=360
+  mode=cut
+
+// 4. Radial array of angled locking serrations underneath the flange
+sketch name=serration_sk
+  polygon
+    qty=$serration_count
+    pointlist=[
+      @Rotate(@Point($r_serr_in, 0 - $w_in), $index * $ang_step),
+      @Rotate(@Point($r_serr_out, $tang_shift - $w_out), $index * $ang_step),
+      @Rotate(@Point($r_serr_out, $tang_shift + $w_out), $index * $ang_step),
+      @Rotate(@Point($r_serr_in, $w_in), $index * $ang_step)
+    ]
+endsketch
+
+extrude
+  name=serrations
+  profile=#serration_sk
+  distance=@($serration_depth + 0.6)
+  mode=Add
+
+// 5. Central bore and top lead-in chamfer
+sketch name=bore_sk on=@PlaneVor(((0,0,1)), (0,0,-1))
+  circle
+    mode=cr
+    centre=(0,0)
+    radius=$r_bore
+endsketch
+
+extrude
+  name=central_bore
+  profile=#bore_sk
+  distance=@($nut_height + 2)
+  mode=cut
+
+sketch name=bore_chamfer_top_sk on=@PlaneVor(((0,1,0)), (0,0,0))
+  pline
+    closed=true
+    pointlist=[
+      ($nut_height - $c_bore - 0.5, $r_bore - 0.5),
+      ($nut_height + 0.5, $r_bore + $c_bore + 0.5),
+      ($nut_height + 0.5, $r_bore - 0.5)
+    ]
+endsketch
+
+revolve
+  name=bore_chamfer_top
+  profile=#bore_chamfer_top_sk
+  axis=((0,0,1))
+  angle=360
+  mode=cut
+
+// 6. Contrasting topology face tags
+tag name=CrownTop sel=faces.top[0] color="gold"
+tag name=WrenchFlatFront sel=faces.front[0] color="steelblue"
+tag name=WrenchFlatBack sel=faces.back[0] color="steelblue"
+tag name=WrenchFlatLeft sel=faces.left[0] color="steelblue"
+tag name=WrenchFlatRight sel=faces.right[0] color="steelblue"
+tag name=SerrationBearingFace sel=faces.bottom[0] color="orange"

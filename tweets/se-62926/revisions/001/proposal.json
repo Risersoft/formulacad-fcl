@@ -1,0 +1,50 @@
+{
+  "capabilities": [
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-62926",
+  "revision": 1,
+  "sourceId": "se-62926",
+  "text": "Look under the flange. Those small teeth come from one angled feature repeated 18 times. Try changing the count and angle in the model. #FormulaCAD #Fasteners https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-62926 https://engineering.stackexchange.com/questions/62926",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Part",
+    "name": "Parametric Serrated-Flange Hex Locknut",
+    "description": "Hex flange nut with adjustable wrench flats and a circular pattern of angled teeth. The bore is smooth. Thread geometry and locking performance are outside this example.",
+    "markdown": null,
+    "file": "Samples/FCL/se-62926-r001.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-62926-r001.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Fasteners"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-62926/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/se-62926-r001.fclpart": "71a706cb92560345ed130d5c11f49e0131f1e3f5e948a61c14d6d32f9a910e64",
+    "Samples/FCL/.formulacad/se-62926-r001.fclpart/manifest.json": "0e1bef244baf264ec127161a9dc8cd6fd888f494e7a195a32038d5ca7227f3d8",
+    "Samples/FCL/.formulacad/se-62926-r001.fclpart/build.zip": "c21adf37c084a19e835eb7961bd8b5bb09ab16a35d8e3255957d03cd7b6ad197",
+    "Samples/FCL/.formulacad/se-62926-r001.fclpart/cache.zip": "a8efe9df301a87f1bd5e40c620fd386d722dad11d316a4a58067fed72b76d58c",
+    "Samples/FCL/.formulacad/se-62926-r001.fclpart/thumb.png": "3ea63902ab060e88f6da314871a0c0e6f515c4a17bb29f36141bb046d5a15789",
+    "tweets/se-62926/revisions/001/images/01.png": "3ea63902ab060e88f6da314871a0c0e6f515c4a17bb29f36141bb046d5a15789"
+  },
+  "createdAt": "2026-12-19T10:02:30.9052255+00:00"
+}
