@@ -1,0 +1,170 @@
+#Env Assembly
+// Walking leg linkage study, one pose. Pivot coordinates scale together. No kinematics solver.
+param scale_factor:number=1 input=true name="Link scale" min=0.85 max=1.4 unit="ratio"
+param pin_r:number=2.4 input=true name="Pivot radius" min=1.5 max=2.7 unit="mm"
+part name=Link1
+ .rz = 74.407189
+ .translate = ((0*$scale_factor,32*$scale_factor,0))
+ sketch name=Bar
+  rect mode=2p p1=(-5,-5) p2=(44.643029*$scale_factor+5,5) filletradius=4.9
+  circle c=(0,0) r=$pin_r mode=cr
+  circle c=(44.643029*$scale_factor,0) r=$pin_r mode=cr
+ endsketch
+ extrude profile=#Bar distance=3 mode=add
+endpart
+part name=Link2
+ .rz = 129.093859
+ .translate = ((38*$scale_factor,43*$scale_factor,3))
+ sketch name=Bar
+  rect mode=2p p1=(-5,-5) p2=(41.231056*$scale_factor+5,5) filletradius=4.9
+  circle c=(0,0) r=$pin_r mode=cr
+  circle c=(41.231056*$scale_factor,0) r=$pin_r mode=cr
+ endsketch
+ extrude profile=#Bar distance=3 mode=add
+endpart
+part name=Link3
+ .rz = -12.724356
+ .translate = ((12*$scale_factor,75*$scale_factor,6))
+ sketch name=Bar
+  rect mode=2p p1=(-5,-5) p2=(63.560994*$scale_factor+5,5) filletradius=4.9
+  circle c=(0,0) r=$pin_r mode=cr
+  circle c=(63.560994*$scale_factor,0) r=$pin_r mode=cr
+ endsketch
+ extrude profile=#Bar distance=3 mode=add
+endpart
+part name=Link4
+ .rz = 26.565051
+ .translate = ((38*$scale_factor,43*$scale_factor,0))
+ sketch name=Bar
+  rect mode=2p p1=(-5,-5) p2=(40.249224*$scale_factor+5,5) filletradius=4.9
+  circle c=(0,0) r=$pin_r mode=cr
+  circle c=(40.249224*$scale_factor,0) r=$pin_r mode=cr
+ endsketch
+ extrude profile=#Bar distance=3 mode=add
+endpart
+part name=Link5
+ .rz = -114.443955
+ .translate = ((74*$scale_factor,61*$scale_factor,3))
+ sketch name=Bar
+  rect mode=2p p1=(-5,-5) p2=(48.332184*$scale_factor+5,5) filletradius=4.9
+  circle c=(0,0) r=$pin_r mode=cr
+  circle c=(48.332184*$scale_factor,0) r=$pin_r mode=cr
+ endsketch
+ extrude profile=#Bar distance=3 mode=add
+endpart
+part name=Link6
+ .rz = -58.392498
+ .translate = ((38*$scale_factor,43*$scale_factor,6))
+ sketch name=Bar
+  rect mode=2p p1=(-5,-5) p2=(30.528675*$scale_factor+5,5) filletradius=4.9
+  circle c=(0,0) r=$pin_r mode=cr
+  circle c=(30.528675*$scale_factor,0) r=$pin_r mode=cr
+ endsketch
+ extrude profile=#Bar distance=3 mode=add
+endpart
+part name=Link7
+ .rz = -67.619865
+ .translate = ((0*$scale_factor,32*$scale_factor,3))
+ sketch name=Bar
+  rect mode=2p p1=(-5,-5) p2=(36.769553*$scale_factor+5,5) filletradius=4.9
+  circle c=(0,0) r=$pin_r mode=cr
+  circle c=(36.769553*$scale_factor,0) r=$pin_r mode=cr
+ endsketch
+ extrude profile=#Bar distance=3 mode=add
+endpart
+part name=Link8
+ .rz = -154.592282
+ .translate = ((54*$scale_factor,17*$scale_factor,0))
+ sketch name=Bar
+  rect mode=2p p1=(-5,-5) p2=(44.283180*$scale_factor+5,5) filletradius=4.9
+  circle c=(0,0) r=$pin_r mode=cr
+  circle c=(44.283180*$scale_factor,0) r=$pin_r mode=cr
+ endsketch
+ extrude profile=#Bar distance=3 mode=add
+endpart
+part name=Link9
+ .rz = -74.827085
+ .translate = ((54*$scale_factor,17*$scale_factor,6))
+ sketch name=Bar
+  rect mode=2p p1=(-5,-5) p2=(61.131007*$scale_factor+5,5) filletradius=4.9
+  circle c=(0,0) r=$pin_r mode=cr
+  circle c=(61.131007*$scale_factor,0) r=$pin_r mode=cr
+ endsketch
+ extrude profile=#Bar distance=3 mode=add
+endpart
+part name=Link10
+ .rz = -56.976132
+ .translate = ((14*$scale_factor,-2*$scale_factor,6))
+ sketch name=Bar
+  rect mode=2p p1=(-5,-5) p2=(47.707442*$scale_factor+5,5) filletradius=4.9
+  circle c=(0,0) r=$pin_r mode=cr
+  circle c=(47.707442*$scale_factor,0) r=$pin_r mode=cr
+ endsketch
+ extrude profile=#Bar distance=3 mode=add
+endpart
+part name=Link11
+ .rz = 180.000000
+ .translate = ((70*$scale_factor,-42*$scale_factor,0))
+ sketch name=Bar
+  rect mode=2p p1=(-5,-5) p2=(30.000000*$scale_factor+5,5) filletradius=4.9
+  circle c=(0,0) r=$pin_r mode=cr
+  circle c=(30.000000*$scale_factor,0) r=$pin_r mode=cr
+ endsketch
+ extrude profile=#Bar distance=3 mode=add
+endpart
+part name=Joint1
+ .translate = ((0,0,-1))
+ sketch name=Joint1Profile
+ circle mode=cr c=(0*$scale_factor,32*$scale_factor) r=$pin_r
+ endsketch
+ extrude name=Joint1Solid profile=#Joint1Profile distance=11 mode=add
+endpart
+part name=Joint2
+ .translate = ((0,0,-1))
+ sketch name=Joint2Profile
+ circle mode=cr c=(38*$scale_factor,43*$scale_factor) r=$pin_r
+ endsketch
+ extrude name=Joint2Solid profile=#Joint2Profile distance=11 mode=add
+endpart
+part name=Joint3
+ .translate = ((0,0,-1))
+ sketch name=Joint3Profile
+ circle mode=cr c=(12*$scale_factor,75*$scale_factor) r=$pin_r
+ endsketch
+ extrude name=Joint3Solid profile=#Joint3Profile distance=11 mode=add
+endpart
+part name=Joint4
+ .translate = ((0,0,-1))
+ sketch name=Joint4Profile
+ circle mode=cr c=(74*$scale_factor,61*$scale_factor) r=$pin_r
+ endsketch
+ extrude name=Joint4Solid profile=#Joint4Profile distance=11 mode=add
+endpart
+part name=Joint5
+ .translate = ((0,0,-1))
+ sketch name=Joint5Profile
+ circle mode=cr c=(54*$scale_factor,17*$scale_factor) r=$pin_r
+ endsketch
+ extrude name=Joint5Solid profile=#Joint5Profile distance=11 mode=add
+endpart
+part name=Joint6
+ .translate = ((0,0,-1))
+ sketch name=Joint6Profile
+ circle mode=cr c=(14*$scale_factor,-2*$scale_factor) r=$pin_r
+ endsketch
+ extrude name=Joint6Solid profile=#Joint6Profile distance=11 mode=add
+endpart
+part name=Joint7
+ .translate = ((0,0,-1))
+ sketch name=Joint7Profile
+ circle mode=cr c=(70*$scale_factor,-42*$scale_factor) r=$pin_r
+ endsketch
+ extrude name=Joint7Solid profile=#Joint7Profile distance=11 mode=add
+endpart
+part name=Joint8
+ .translate = ((0,0,-1))
+ sketch name=Joint8Profile
+ circle mode=cr c=(40*$scale_factor,-42*$scale_factor) r=$pin_r
+ endsketch
+ extrude name=Joint8Solid profile=#Joint8Profile distance=11 mode=add
+endpart

@@ -1,0 +1,50 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2133985066405577199",
+  "revision": 1,
+  "sourceId": "2133985066405577199",
+  "text": "Start at the foot and trace the links upward. Eleven bars share eight pins across three layers in this static walking-leg layout. Can you follow each pivot? #FormulaCAD #Mechanisms https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2133985066405577199 https://x.com/i/web/status/2133985066405577199",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Walking Leg Linkage and Foot Layout",
+    "description": "A walking-leg layout with eleven links in three planes and eight pivot pins. Change the scale or pin radius to inspect a single pose. No walking trajectory is simulated.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2133985066405577199-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2133985066405577199-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Mechanisms"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2133985066405577199/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2133985066405577199-r001.fclasm": "962bc3451af3b99a357041f28e661a0d9954e132488480d76dfc80d68147d02e",
+    "Samples/FCL/.formulacad/x-2133985066405577199-r001.fclasm/manifest.json": "8bbdf7dfec5b3d2ba4a4f2a5c980bd15ac4b60fe57c4552973facdf6ca170b91",
+    "Samples/FCL/.formulacad/x-2133985066405577199-r001.fclasm/build.zip": "9c22cd493dd318abce1593ca7b97e331c8862354d3d22fa1027ede5e2fbe5683",
+    "Samples/FCL/.formulacad/x-2133985066405577199-r001.fclasm/cache.zip": "5c36b4816c32a5d35a89e6578c9ae537b7011068f9dcd0e7a12a529fcf748f93",
+    "Samples/FCL/.formulacad/x-2133985066405577199-r001.fclasm/thumb.png": "4d0f166616289b4b9c1184fca0352ddcb7173bfe1edf99361134f1b28c87be87",
+    "tweets/x-2133985066405577199/revisions/001/images/01.png": "4d0f166616289b4b9c1184fca0352ddcb7173bfe1edf99361134f1b28c87be87"
+  },
+  "createdAt": "2026-12-19T10:21:42.6017387+00:00"
+}
