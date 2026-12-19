@@ -1,0 +1,11 @@
+#Env Part
+param depth:number=42 input=true min=25 max=75 name="Guard height" unit="mm"
+param cover:number=62 input=true min=40 max=85 name="Cover reach" unit="mm"
+sketch name=Blank
+ rect mode=2p p1=(0,0) p2=(170,90)
+ circle c=(12,14) r=4 mode=cr
+ circle c=(158,14) r=4 mode=cr
+endsketch
+sheetmetal name=Base profile=#Blank thickness=1.5 density=7850
+flange name=Wall parent=#Base edge="faces.top[0].edges.back[0]" length=$depth radius=3 angle=90 direction=up kfactor=0.4
+flange name=Roof parent=#Wall edge="faces.top[0].edges.front[0]" length=$cover radius=3 angle=90 direction=up kfactor=0.4

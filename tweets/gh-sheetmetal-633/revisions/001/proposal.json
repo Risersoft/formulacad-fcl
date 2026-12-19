@@ -1,0 +1,50 @@
+{
+  "capabilities": [
+    "Sheet metal",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gh-sheetmetal-633",
+  "revision": 1,
+  "sourceId": "gh-sheetmetal-633",
+  "text": "The first fold creates a wall. The second starts on that wall and brings the cover back over the base. Follow both bends in this cable guard. #FormulaCAD #SheetMetal https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gh-sheetmetal-633 https://github.com/shaise/FreeCAD_SheetMetal/issues/633",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Part",
+    "name": "Two-Bend Cable Guard",
+    "description": "A cable guard formed from a base, upright and return. The second flange uses an edge of the first. Adjust the height and cover reach separately.",
+    "markdown": null,
+    "file": "Samples/FCL/gh-sheetmetal-633-r001.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gh-sheetmetal-633-r001.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "SheetMetal"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gh-sheetmetal-633/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gh-sheetmetal-633-r001.fclpart": "100532550e50aa8fc08b4e794b768ed67b8b67d2e0ae8f689a18a7d3f79219a1",
+    "Samples/FCL/.formulacad/gh-sheetmetal-633-r001.fclpart/manifest.json": "92e6012c309907254d1a255f127105dfc2672240ab0af7730407870735da17ec",
+    "Samples/FCL/.formulacad/gh-sheetmetal-633-r001.fclpart/build.zip": "318bb9a075606b463710e8b95527de35bb2f70783b279c47329591ac0d0254d3",
+    "Samples/FCL/.formulacad/gh-sheetmetal-633-r001.fclpart/cache.zip": "608f9420f357459a9bdcddeb39f95a9f6d153959d9bc04bd8abd0f15f9d907c6",
+    "Samples/FCL/.formulacad/gh-sheetmetal-633-r001.fclpart/thumb.png": "a2378cc307a68fc8f33e902daf527b8d48954b5c1228e2ec59c01d774c9430d5",
+    "tweets/gh-sheetmetal-633/revisions/001/images/01.png": "a2378cc307a68fc8f33e902daf527b8d48954b5c1228e2ec59c01d774c9430d5"
+  },
+  "createdAt": "2026-12-19T10:23:12.0027905+00:00"
+}
