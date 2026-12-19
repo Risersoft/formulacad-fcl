@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gc-9d4e9a04622c71c0b7479f748592f724",
+  "revision": 1,
+  "sourceId": "gc-library/scotch-yoke-mechanism-6",
+  "text": "The pin follows a circle. The slider follows a straight line. Change the crank angle in this Scotch yoke and watch where the pin sits in the slot. #FormulaCAD #Mechanisms https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gc-9d4e9a04622c71c0b7479f748592f724 https://grabcad.com/library/scotch-yoke-mechanism-6",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Scotch Yoke Reciprocating Mechanism",
+    "description": "A Scotch yoke on a slotted base with a crank disc, pin and guided slider. Adjust crank radius and angle to compare static positions.",
+    "markdown": null,
+    "file": "Samples/FCL/gc-9d4e9a04622c71c0b7479f748592f724-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gc-9d4e9a04622c71c0b7479f748592f724-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Mechanisms"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gc-9d4e9a04622c71c0b7479f748592f724/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gc-9d4e9a04622c71c0b7479f748592f724-r001.fclasm": "0c6bcc47cf9a3c296cfa4f63daac0d6a277c835a9c8fed8c2c0f0552044e5be5",
+    "Samples/FCL/.formulacad/gc-9d4e9a04622c71c0b7479f748592f724-r001.fclasm/manifest.json": "bf96bb850df0d11a1890db94cd3dddd5a80398ca09b74b4544e6f24abb221117",
+    "Samples/FCL/.formulacad/gc-9d4e9a04622c71c0b7479f748592f724-r001.fclasm/build.zip": "ccacc932f5bb71421105f0962d42bf967ded3ace02c6b5f864d09da291ed1813",
+    "Samples/FCL/.formulacad/gc-9d4e9a04622c71c0b7479f748592f724-r001.fclasm/cache.zip": "68b8b373c37b9c12c568ade8a2a08d10982fe338f96b290195ff10f813fc3768",
+    "Samples/FCL/.formulacad/gc-9d4e9a04622c71c0b7479f748592f724-r001.fclasm/thumb.png": "5717f2955b5eb8c87d19929aa41d97ba46a1c14f0fb8455cf35f6ac5f96a6567",
+    "tweets/gc-9d4e9a04622c71c0b7479f748592f724/revisions/001/images/01.png": "5717f2955b5eb8c87d19929aa41d97ba46a1c14f0fb8455cf35f6ac5f96a6567"
+  },
+  "createdAt": "2026-12-19T10:24:38.1431056+00:00"
+}
