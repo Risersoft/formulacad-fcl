@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gc-de4df86b83ecd490e5f779ca32a090d3",
+  "revision": 1,
+  "sourceId": "gc-library/hinge-joint-pin-plates-1",
+  "text": "A pin joint has two different gaps to think about. Change the clearance around the pin, then adjust the room on either side of the tongue between the fork ears. #FormulaCAD #MechanicalDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gc-de4df86b83ecd490e5f779ca32a090d3 https://grabcad.com/library/hinge-joint-pin-plates-1",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Clevis-and-Tongue Hinge Pin Joint Assembly",
+    "description": "A clevis, tongue, stepped pin and collar with separate inputs for radial and axial clearance. Static geometry for studying the joint, without load or wear analysis.",
+    "markdown": null,
+    "file": "Samples/FCL/gc-de4df86b83ecd490e5f779ca32a090d3-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gc-de4df86b83ecd490e5f779ca32a090d3-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "MechanicalDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gc-de4df86b83ecd490e5f779ca32a090d3/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gc-de4df86b83ecd490e5f779ca32a090d3-r001.fclasm": "dc38f6b8e30c567dd837022ae2334290ca7dddbddff8e95b6c522d892bb0147b",
+    "Samples/FCL/.formulacad/gc-de4df86b83ecd490e5f779ca32a090d3-r001.fclasm/manifest.json": "03c0fc88b3ac5c4b53f93a7ac9a81062ea0060709129e815d026765efecf0e25",
+    "Samples/FCL/.formulacad/gc-de4df86b83ecd490e5f779ca32a090d3-r001.fclasm/build.zip": "da2c0e2a66397fb5ea9c9d08a24a7158865ae3201f0f5109e89e9f3810e6af49",
+    "Samples/FCL/.formulacad/gc-de4df86b83ecd490e5f779ca32a090d3-r001.fclasm/cache.zip": "78047ee1d2c44c16778f92e98833e78b7b3301393ccc2b942b1ccf893153aa7b",
+    "Samples/FCL/.formulacad/gc-de4df86b83ecd490e5f779ca32a090d3-r001.fclasm/thumb.png": "76072b525472b9f4ecfd5bde0a057e30c2f640606a0097fe862e4abec143df17",
+    "tweets/gc-de4df86b83ecd490e5f779ca32a090d3/revisions/001/images/01.png": "76072b525472b9f4ecfd5bde0a057e30c2f640606a0097fe862e4abec143df17"
+  },
+  "createdAt": "2026-12-19T10:26:34.4667286+00:00"
+}
