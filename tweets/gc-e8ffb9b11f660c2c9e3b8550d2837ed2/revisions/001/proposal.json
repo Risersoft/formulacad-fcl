@@ -1,0 +1,50 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gc-e8ffb9b11f660c2c9e3b8550d2837ed2",
+  "revision": 1,
+  "sourceId": "gc-library/c-clamp-3-1",
+  "text": "Two measurements tell you different things about a C-clamp. The throat sets how far it reaches over the work, while the opening sets the gap under the pad. Try both. #FormulaCAD #MachineDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gc-e8ffb9b11f660c2c9e3b8550d2837ed2 https://grabcad.com/library/c-clamp-3-1",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "C-Clamp Frame and Spindle Layout",
+    "description": "C-clamp layout with separate throat and opening controls. Adjust the pad position along the smooth spindle. Thread detail and structural checks are omitted.",
+    "markdown": null,
+    "file": "Samples/FCL/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "MachineDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gc-e8ffb9b11f660c2c9e3b8550d2837ed2/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-r001.fclasm": "7d42bb02d8214fa44807892f79cbc7e68d4a5ee4a85c5bb105d07589ea4b6a32",
+    "Samples/FCL/.formulacad/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-r001.fclasm/manifest.json": "08d40516c48157f4254a81a329c56014045ca54880ee4042c77609d6939da235",
+    "Samples/FCL/.formulacad/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-r001.fclasm/build.zip": "82fe5a6600d4bd7f3359680bd685163a8e28f012fa8904203312287044c1a16a",
+    "Samples/FCL/.formulacad/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-r001.fclasm/cache.zip": "bcfc52ec5386d2c468dac1b30f58073e7b637a205dc47ba5a6d43d1846d440dd",
+    "Samples/FCL/.formulacad/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-r001.fclasm/thumb.png": "1f051b3f3a0905f045d2d2c575f08eae66eb66efbf2e71eedfd10348d75c1cc0",
+    "tweets/gc-e8ffb9b11f660c2c9e3b8550d2837ed2/revisions/001/images/01.png": "1f051b3f3a0905f045d2d2c575f08eae66eb66efbf2e71eedfd10348d75c1cc0"
+  },
+  "createdAt": "2026-12-19T10:27:02.7816784+00:00"
+}

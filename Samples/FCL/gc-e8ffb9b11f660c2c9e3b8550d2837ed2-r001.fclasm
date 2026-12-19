@@ -1,0 +1,43 @@
+#Env Assembly
+// C-frame in XY. The screw is represented by a smooth shank.
+param opening:number=50 input=true name="Jaw opening" min=15 max=75 unit="mm"
+param throat:number=75 input=true name="Throat depth" min=55 max=95 unit="mm"
+part name=Frame
+ .translate = ((0,0,-10))
+ sketch name=FrameProfile
+ polygon pointlist=[(-24,-16),($throat+10,-16),($throat+10,0),(0,0),(0,90),($throat-11,90),($throat-11,110),(-24,110)]
+ endsketch
+ extrude name=FrameSolid profile=#FrameProfile distance=20 mode=add
+endpart
+part name=Nut
+ .rx = -90
+ .translate = (($throat,90,0))
+ sketch name=Barrel
+  rect mode=2p p1=(-11,-10) p2=(11,10)
+  circle mode=cr c=(0,0) r=5.1
+ endsketch
+ extrude profile=#Barrel distance=20 mode=add
+endpart
+part name=Spindle
+ .rx = -90
+ .translate = (($throat,$opening+6,0))
+ sketch name=Rod
+  circle mode=cr c=(0,0) r=5
+ endsketch
+ extrude profile=#Rod distance=125 mode=add
+endpart
+part name=Pad
+ .rx = -90
+ .translate = (($throat,$opening,0))
+ sketch name=Contact
+  circle mode=cr c=(0,0) r=12
+ endsketch
+ extrude profile=#Contact distance=6 mode=add
+endpart
+part name=Handle
+ .translate = ((0,0,-5))
+ sketch name=HandleProfile
+ rect mode=2p p1=($throat-31,$opening+131) p2=($throat+31,$opening+139) filletradius=3
+ endsketch
+ extrude name=HandleSolid profile=#HandleProfile distance=10 mode=add
+endpart
