@@ -1,0 +1,248 @@
+#Env Assembly
+
+// --- Primary Interactive Parameters ---
+param crank_r:number=70 input=true name="Crank Radius" group="Kinematics" unit="mm" min=60 max=100 step=5
+param crank_ang:number=20 input=true name="Crank Engagement Angle" group="Kinematics" unit="deg" min=-45 max=45 step=5
+param wheel_thk:number=14 input=true name="Wheel & Sector Thickness" group="Proportions" unit="mm" min=8 max=24 step=2
+param pin_r:number=8 input=true name="Engagement Pin Radius" group="Proportions" unit="mm" min=5 max=12 step=1
+
+// --- Derived Kinematic & Geometric Parameters ---
+params n_slots=6
+params half_slot_ang=@(180 / $n_slots)
+params center_dist=@($crank_r / @SinDeg($half_slot_ang))
+params wheel_ang=@ATan2Deg(-$crank_r * @SinDeg($crank_ang), $center_dist - $crank_r * @CosDeg($crank_ang))
+
+params wheel_r=@($center_dist * @CosDeg($half_slot_ang) - 7)
+params slot_half_w=@($pin_r + 0.4)
+params slot_end_r=@($center_dist - $crank_r - 4)
+params lock_r=@($crank_r * 0.56)
+params crescent_r=@($lock_r + 2)
+
+// --- Shaft, Boss & Axial Stack Dimensions ---
+params base_thk=14, boss_step1_h=8, axial_clear=0.5
+params z_parts=@($base_thk + $boss_step1_h + $axial_clear)
+params wheel_shaft_r=14, wheel_bore_r=14.3, wheel_collar_r=28
+params crank_shaft_r=10.5, crank_bore_r=10.8, crank_collar_r=18, crank_hub_r=16
+params lock_relief_r=@($crank_r - $crank_hub_r - 0.5)
+params arm_gap=2, crank_arm_thk=10, arm_half_w=@($pin_r + 6), pin_tip_z=1.5
+
+// --- Base Plate Envelope & Mounting Slots ---
+params plate_xmin=@(-$wheel_r - 34), plate_xmax=@($center_dist + $crank_r + 40)
+params plate_half_w=@($wheel_r + 30)
+params mslot_len=36, mslot_wid=14, mslot_fr=6.5
+params mslot_x_left=@($plate_xmin + 14), mslot_x_right=@($plate_xmax - 14 - $mslot_len)
+params mslot_y_off=@($plate_half_w - 22)
+
+// ============================================================
+// 1. Slotted Base Plate with Stepped Pivot Bosses
+// ============================================================
+part name=BasePlate
+    .translate = ((0, 0, 0))
+
+    bom
+        params descrip="Slotted Base Plate with Stepped Pivot Bosses"
+        params material="Cast Iron (Charcoal Grey)"
+        params density=7200
+    endbom
+
+    sketch name=BasePlateSk
+        rect mode=2p point1=($plate_xmin, -$plate_half_w) point2=($plate_xmax, $plate_half_w) filletradius=12
+        rect mode=plw point1=($mslot_x_left, -$mslot_y_off - $mslot_wid / 2) length=$mslot_len width=$mslot_wid filletradius=$mslot_fr
+        rect mode=plw point1=($mslot_x_left, $mslot_y_off - $mslot_wid / 2) length=$mslot_len width=$mslot_wid filletradius=$mslot_fr
+        rect mode=plw point1=($mslot_x_right, -$mslot_y_off - $mslot_wid / 2) length=$mslot_len width=$mslot_wid filletradius=$mslot_fr
+        rect mode=plw point1=($mslot_x_right, $mslot_y_off - $mslot_wid / 2) length=$mslot_len width=$mslot_wid filletradius=$mslot_fr
+    endsketch
+    extrude profile=#BasePlateSk distance=$base_thk mode=add
+
+    // Wheel stepped pivot boss (lower collar + upper pivot journal)
+    sketch name=WheelCollarSk on=@PlaneVdi(((0, 0, 1)), 2)
+        circle mode=cr centre=(0, 0) radius=$wheel_collar_r
+    endsketch
+    extrude profile=#WheelCollarSk distance=@($base_thk + $boss_step1_h - 2) mode=add
+
+    sketch name=WheelShaftSk on=@PlaneVdi(((0, 0, 1)), 4)
+        circle mode=cr centre=(0, 0) radius=$wheel_shaft_r
+    endsketch
+    extrude profile=#WheelShaftSk distance=@($base_thk + $boss_step1_h + $wheel_thk - 2) mode=add
+
+    // Crank stepped pivot boss (lower collar + upper pivot journal)
+    sketch name=CrankCollarSk on=@PlaneVdi(((0, 0, 1)), 2)
+        circle mode=cr centre=($center_dist, 0) radius=$crank_collar_r
+    endsketch
+    extrude profile=#CrankCollarSk distance=@($base_thk + $boss_step1_h - 2) mode=add
+
+    sketch name=CrankShaftSk on=@PlaneVdi(((0, 0, 1)), 4)
+        circle mode=cr centre=($center_dist, 0) radius=$crank_shaft_r
+    endsketch
+    extrude profile=#CrankShaftSk distance=@($base_thk + $boss_step1_h + $wheel_thk + $arm_gap + $crank_arm_thk - 2.5) mode=add
+endpart
+
+// ============================================================
+// 2. Six-Slot Geneva Wheel with Radial Slots & Crescent Cutouts
+// ============================================================
+part name=GenevaWheel
+    .rz = $wheel_ang
+    .translate = ((0, 0, $z_parts))
+
+    bom
+        params descrip="Six-Slot Geneva Wheel"
+        params material="Tool Steel (Anodized Blue)"
+        params density=7850
+    endbom
+
+    sketch name=WheelBlankSk
+        circle mode=cr centre=(0, 0) radius=$wheel_r
+        circle mode=cr centre=(0, 0) radius=$wheel_bore_r
+    endsketch
+    extrude profile=#WheelBlankSk distance=$wheel_thk mode=add
+
+    // Six crescent dwell cutouts (one single-loop sketch per cutout)
+    sketch name=CrescentSk1 on=@PlaneVdi(((0, 0, 1)), -1)
+        circle mode=cr centre=@Polar($center_dist, 0.5 * 360 / $n_slots) radius=$crescent_r
+    endsketch
+    extrude profile=#CrescentSk1 distance=@($wheel_thk + 2) mode=cut
+
+    sketch name=CrescentSk2 on=@PlaneVdi(((0, 0, 1)), -1)
+        circle mode=cr centre=@Polar($center_dist, 1.5 * 360 / $n_slots) radius=$crescent_r
+    endsketch
+    extrude profile=#CrescentSk2 distance=@($wheel_thk + 2) mode=cut
+
+    sketch name=CrescentSk3 on=@PlaneVdi(((0, 0, 1)), -1)
+        circle mode=cr centre=@Polar($center_dist, 2.5 * 360 / $n_slots) radius=$crescent_r
+    endsketch
+    extrude profile=#CrescentSk3 distance=@($wheel_thk + 2) mode=cut
+
+    sketch name=CrescentSk4 on=@PlaneVdi(((0, 0, 1)), -1)
+        circle mode=cr centre=@Polar($center_dist, 3.5 * 360 / $n_slots) radius=$crescent_r
+    endsketch
+    extrude profile=#CrescentSk4 distance=@($wheel_thk + 2) mode=cut
+
+    sketch name=CrescentSk5 on=@PlaneVdi(((0, 0, 1)), -1)
+        circle mode=cr centre=@Polar($center_dist, 4.5 * 360 / $n_slots) radius=$crescent_r
+    endsketch
+    extrude profile=#CrescentSk5 distance=@($wheel_thk + 2) mode=cut
+
+    sketch name=CrescentSk6 on=@PlaneVdi(((0, 0, 1)), -1)
+        circle mode=cr centre=@Polar($center_dist, 5.5 * 360 / $n_slots) radius=$crescent_r
+    endsketch
+    extrude profile=#CrescentSk6 distance=@($wheel_thk + 2) mode=cut
+
+    // Six radial drive slots with chamfered inner clearance ends
+    sketch name=SlotSk1 on=@PlaneVdi(((0, 0, 1)), -1)
+        polygon pointlist=[
+            @Rotate(($slot_end_r - $slot_half_w, -$slot_half_w * 0.45), 0 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w * 0.45, -$slot_half_w), 0 * 360 / $n_slots),
+            @Rotate(($wheel_r + 8, -$slot_half_w), 0 * 360 / $n_slots),
+            @Rotate(($wheel_r + 8, $slot_half_w), 0 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w * 0.45, $slot_half_w), 0 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w, $slot_half_w * 0.45), 0 * 360 / $n_slots)
+        ]
+    endsketch
+    extrude profile=#SlotSk1 distance=@($wheel_thk + 2) mode=cut
+
+    sketch name=SlotSk2 on=@PlaneVdi(((0, 0, 1)), -1)
+        polygon pointlist=[
+            @Rotate(($slot_end_r - $slot_half_w, -$slot_half_w * 0.45), 1 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w * 0.45, -$slot_half_w), 1 * 360 / $n_slots),
+            @Rotate(($wheel_r + 8, -$slot_half_w), 1 * 360 / $n_slots),
+            @Rotate(($wheel_r + 8, $slot_half_w), 1 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w * 0.45, $slot_half_w), 1 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w, $slot_half_w * 0.45), 1 * 360 / $n_slots)
+        ]
+    endsketch
+    extrude profile=#SlotSk2 distance=@($wheel_thk + 2) mode=cut
+
+    sketch name=SlotSk3 on=@PlaneVdi(((0, 0, 1)), -1)
+        polygon pointlist=[
+            @Rotate(($slot_end_r - $slot_half_w, -$slot_half_w * 0.45), 2 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w * 0.45, -$slot_half_w), 2 * 360 / $n_slots),
+            @Rotate(($wheel_r + 8, -$slot_half_w), 2 * 360 / $n_slots),
+            @Rotate(($wheel_r + 8, $slot_half_w), 2 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w * 0.45, $slot_half_w), 2 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w, $slot_half_w * 0.45), 2 * 360 / $n_slots)
+        ]
+    endsketch
+    extrude profile=#SlotSk3 distance=@($wheel_thk + 2) mode=cut
+
+    sketch name=SlotSk4 on=@PlaneVdi(((0, 0, 1)), -1)
+        polygon pointlist=[
+            @Rotate(($slot_end_r - $slot_half_w, -$slot_half_w * 0.45), 3 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w * 0.45, -$slot_half_w), 3 * 360 / $n_slots),
+            @Rotate(($wheel_r + 8, -$slot_half_w), 3 * 360 / $n_slots),
+            @Rotate(($wheel_r + 8, $slot_half_w), 3 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w * 0.45, $slot_half_w), 3 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w, $slot_half_w * 0.45), 3 * 360 / $n_slots)
+        ]
+    endsketch
+    extrude profile=#SlotSk4 distance=@($wheel_thk + 2) mode=cut
+
+    sketch name=SlotSk5 on=@PlaneVdi(((0, 0, 1)), -1)
+        polygon pointlist=[
+            @Rotate(($slot_end_r - $slot_half_w, -$slot_half_w * 0.45), 4 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w * 0.45, -$slot_half_w), 4 * 360 / $n_slots),
+            @Rotate(($wheel_r + 8, -$slot_half_w), 4 * 360 / $n_slots),
+            @Rotate(($wheel_r + 8, $slot_half_w), 4 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w * 0.45, $slot_half_w), 4 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w, $slot_half_w * 0.45), 4 * 360 / $n_slots)
+        ]
+    endsketch
+    extrude profile=#SlotSk5 distance=@($wheel_thk + 2) mode=cut
+
+    sketch name=SlotSk6 on=@PlaneVdi(((0, 0, 1)), -1)
+        polygon pointlist=[
+            @Rotate(($slot_end_r - $slot_half_w, -$slot_half_w * 0.45), 5 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w * 0.45, -$slot_half_w), 5 * 360 / $n_slots),
+            @Rotate(($wheel_r + 8, -$slot_half_w), 5 * 360 / $n_slots),
+            @Rotate(($wheel_r + 8, $slot_half_w), 5 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w * 0.45, $slot_half_w), 5 * 360 / $n_slots),
+            @Rotate(($slot_end_r - $slot_half_w, $slot_half_w * 0.45), 5 * 360 / $n_slots)
+        ]
+    endsketch
+    extrude profile=#SlotSk6 distance=@($wheel_thk + 2) mode=cut
+endpart
+
+// ============================================================
+// 3. Drive Crank with Engagement Pin & Locking Sector
+// ============================================================
+part name=DriveCrank
+    .rz = $crank_ang
+    .translate = (($center_dist, 0, $z_parts))
+
+    bom
+        params descrip="Drive Crank with Engagement Pin and Locking Sector"
+        params material="Phosphor Bronze (Gold)"
+        params density=8800
+    endbom
+
+    // Locking disc co-planar with Geneva wheel, relieved on pin side
+    sketch name=LockDiscSk
+        circle mode=cr centre=(0, 0) radius=$lock_r
+        circle mode=cr centre=(0, 0) radius=$crank_bore_r
+    endsketch
+    extrude profile=#LockDiscSk distance=$wheel_thk mode=add
+
+    sketch name=LockReliefSk on=@PlaneVdi(((0, 0, 1)), -1)
+        circle mode=cr centre=(-$crank_r, 0) radius=$lock_relief_r
+    endsketch
+    extrude profile=#LockReliefSk distance=@($wheel_thk + 2) mode=cut
+
+    // Central hub bridging locking disc to upper crank arm
+    sketch name=CrankHubSk on=@PlaneVdi(((0, 0, 1)), $wheel_thk - 2)
+        circle mode=cr centre=(0, 0) radius=$crank_hub_r
+        circle mode=cr centre=(0, 0) radius=$crank_bore_r
+    endsketch
+    extrude profile=#CrankHubSk distance=@($arm_gap + 4) mode=add
+
+    // Upper crank arm bridging hub to engagement pin above wheel plane
+    sketch name=CrankArmSk on=@PlaneVdi(((0, 0, 1)), $wheel_thk + $arm_gap)
+        rect mode=2p point1=(-$crank_r - $arm_half_w, -$arm_half_w) point2=($arm_half_w, $arm_half_w) filletradius=@($arm_half_w - 0.5)
+        circle mode=cr centre=(0, 0) radius=$crank_bore_r
+    endsketch
+    extrude profile=#CrankArmSk distance=$crank_arm_thk mode=add
+
+    // Engagement pin projecting down into active Geneva slot
+    sketch name=CrankPinSk on=@PlaneVdi(((0, 0, 1)), $pin_tip_z)
+        circle mode=cr centre=(-$crank_r, 0) radius=$pin_r
+    endsketch
+    extrude profile=#CrankPinSk distance=@($wheel_thk + $arm_gap + 2 - $pin_tip_z) mode=add
+endpart

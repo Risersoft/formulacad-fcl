@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gc-d8fd650e8950f143060b10ed008269cd",
+  "revision": 1,
+  "sourceId": "gc-library/6-slotes-geneva-mechanism",
+  "text": "Six slots give this Geneva wheel a 60-degree step. Change the crank angle in the static model to see where the drive pin sits in the slot. #FormulaCAD #Mechanisms https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gc-d8fd650e8950f143060b10ed008269cd https://grabcad.com/library/6-slotes-geneva-mechanism",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Six-Slot Geneva Indexing Mechanism",
+    "description": "A six-slot Geneva indexing layout with a crank, drive pin and slotted wheel. Change crank radius or angle to study a static position. Motion and interference are unverified.",
+    "markdown": null,
+    "file": "Samples/FCL/gc-d8fd650e8950f143060b10ed008269cd-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gc-d8fd650e8950f143060b10ed008269cd-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Mechanisms"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gc-d8fd650e8950f143060b10ed008269cd/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gc-d8fd650e8950f143060b10ed008269cd-r001.fclasm": "c1d47b3bb2cf5b585600397fd210e1275f7bcf6066a5577016a217717dc0c897",
+    "Samples/FCL/.formulacad/gc-d8fd650e8950f143060b10ed008269cd-r001.fclasm/manifest.json": "422c8d60dccacd6f83efc0d426effba0b1d33118e9fe2cf59d123cc0552563ac",
+    "Samples/FCL/.formulacad/gc-d8fd650e8950f143060b10ed008269cd-r001.fclasm/build.zip": "2e45382a7134a339c2af6ad643e9319c7e793cf147c01d586b96f54d6c3e32c2",
+    "Samples/FCL/.formulacad/gc-d8fd650e8950f143060b10ed008269cd-r001.fclasm/cache.zip": "f162589d639aa41e6215173d35dd73d652f97153d1435b35e4bc059983d6321e",
+    "Samples/FCL/.formulacad/gc-d8fd650e8950f143060b10ed008269cd-r001.fclasm/thumb.png": "ad34d5b5e191f5344315adbd1e064f80b6063273afea22b4b5abb04d0a36bdb7",
+    "tweets/gc-d8fd650e8950f143060b10ed008269cd/revisions/001/images/01.png": "ad34d5b5e191f5344315adbd1e064f80b6063273afea22b4b5abb04d0a36bdb7"
+  },
+  "createdAt": "2026-12-19T10:24:09.3271313+00:00"
+}
