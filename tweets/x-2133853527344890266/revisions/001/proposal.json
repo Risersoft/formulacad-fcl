@@ -1,0 +1,79 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2133853527344890266",
+      "text": "claude can now design a robot for you with these free open source tools\n\ntext-to-cad: https://t.co/jtzpTSwbED\nfreecad mcp: https://t.co/en75umGtTw\ncadam: https://t.co/XeV9n0pydD\nblender mcp: https://t.co/cWp0pS8QQ1\nkicad mcp for circuit boards: https://t.co/t3W5Zl4YRx\nrobotics",
+      "query": "\u0022Zoo CAD\u0022 OR \u0022Zookeeper CAD\u0022 OR \u0022Adam CAD\u0022 OR \u0022CADAM\u0022 CAD",
+      "retrievedAt": "2026-12-19T07:22:55.9352778+00:00",
+      "createdAt": "2026-12-18T09:15:00+00:00",
+      "likes": 56,
+      "reposts": 13,
+      "replies": 3,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "bundled:engineering/drone.fclasm",
+      "sampleReason": "Reuses the bundled Drone Assembly sample, which directly illustrates text-driven robotic mechanical design with 8 structured sub-assemblies, formula-driven geometry, revolved hardware, and an articulated servo linkage.",
+      "name": "Drone Assembly",
+      "sourceId": "2133853527344890266",
+      "reason": "Combines strong recent X engagement (56 likes, 13 reposts, 3 replies on 2026-12-18) with direct relevance to text-to-CAD and AI-assisted robotics design. Ranked ahead of higher-engagement robotics repo listicles because it specifically highlights text-to-CAD and open-source mechanical tools rather than generic AI-robotics hype.",
+      "cadIdea": "Demonstrate a complete multi-subsystem robotic quadcopter defined purely in readable parametric CAD script, including a 340 mm frame, four propulsion arms with brushless outrunner motors and counter-rotating propellers, an internal avionics stack, landing skids, and a servo-driven camera gimbal whose pitch linkage updates from cam_pitch.",
+      "environment": "Assembly"
+    },
+    "hashtags": [],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:engineering/drone.fclasm",
+    "fingerprint": "9087dd4573a894ef801c5985ce9a25a1c6ab2d0378bff498d6c3f0e5eb383e6a",
+    "kind": "bundled",
+    "key": "drone",
+    "file": "engineering/drone.fclasm",
+    "name": "Drone Assembly",
+    "description": "Explore a parametric quadcopter with four rotors, a central frame, landing skids and a camera mount.",
+    "url": "https://formulacad.com/Sample/View/drone",
+    "imageUrl": "https://formulacad.com/samples/Images/drone.png"
+  },
+  "version": 1,
+  "id": "x-2133853527344890266",
+  "revision": 1,
+  "sourceId": "2133853527344890266",
+  "text": "Text-based CAD keeps robotics structured. This Drone Assembly builds 8 sub-assemblies and an articulated servo linkage with formula-driven geometry. Explore the live model! #FormulaCAD #CAD #Robotics https://formulacad.com/Sample/View/drone https://x.com/i/web/status/2133853527344890266",
+  "notes": "Existing published sample; review contextual copy and media. Reuses the bundled Drone Assembly sample, which directly illustrates text-driven robotic mechanical design with 8 structured sub-assemblies, formula-driven geometry, revolved hardware, and an articulated servo linkage.",
+  "sample": {
+    "env": null,
+    "name": "Drone Assembly",
+    "description": "Explore a parametric quadcopter with four rotors, a central frame, landing skids and a camera mount.",
+    "markdown": null,
+    "file": "engineering/drone.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2133853527344890266/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2133853527344890266/revisions/001/images/01.png": "ee3d48cb47e6de38b0a8b46fc718d9039669bd58713ab93c76182ef11b6c46c2"
+  },
+  "createdAt": "2026-12-19T07:27:47.8671207+00:00"
+}
