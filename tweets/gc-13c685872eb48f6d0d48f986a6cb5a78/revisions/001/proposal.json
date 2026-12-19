@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gc-13c685872eb48f6d0d48f986a6cb5a78",
+  "revision": 1,
+  "sourceId": "gc-library/toggle-clamp-assembly-5",
+  "text": "The arm is 85 mm long, but the clamp reach is 65 mm. Move the spindle along the paired arms to see why those dimensions differ. #FormulaCAD #FixtureDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gc-13c685872eb48f6d0d48f986a6cb5a78 https://grabcad.com/library/toggle-clamp-assembly-5",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Vertical Toggle Clamp Assembly",
+    "description": "A vertical toggle clamp with a pivoting handle, paired arms and adjustable spindle position. Compare reach and stroke angle as a static study without a force or locking analysis.",
+    "markdown": null,
+    "file": "Samples/FCL/gc-13c685872eb48f6d0d48f986a6cb5a78-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gc-13c685872eb48f6d0d48f986a6cb5a78-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "FixtureDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gc-13c685872eb48f6d0d48f986a6cb5a78/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gc-13c685872eb48f6d0d48f986a6cb5a78-r001.fclasm": "fca2f21588595e348ac1042d11437b3dd9a2e1a3b8af1a83d465e74a0cb05d46",
+    "Samples/FCL/.formulacad/gc-13c685872eb48f6d0d48f986a6cb5a78-r001.fclasm/manifest.json": "b0844bd48ebc31f0bb4fdfbc54f1887b9975459f3c655b57698b6b039de3994d",
+    "Samples/FCL/.formulacad/gc-13c685872eb48f6d0d48f986a6cb5a78-r001.fclasm/build.zip": "f14996be15be18b1e347a1c9dd360702ac51e68341ba3bc0a21637a418c08998",
+    "Samples/FCL/.formulacad/gc-13c685872eb48f6d0d48f986a6cb5a78-r001.fclasm/cache.zip": "40a0f6757f85d9f328085ed45fe5aee1c012eeda3e4f2d42ec51c5a43b8b862c",
+    "Samples/FCL/.formulacad/gc-13c685872eb48f6d0d48f986a6cb5a78-r001.fclasm/thumb.png": "6c16490c84527c89f9c3f6b611282b0c05ae7e9a860d3684d286710cc11bb9d1",
+    "tweets/gc-13c685872eb48f6d0d48f986a6cb5a78/revisions/001/images/01.png": "6c16490c84527c89f9c3f6b611282b0c05ae7e9a860d3684d286710cc11bb9d1"
+  },
+  "createdAt": "2026-12-19T10:25:06.8453352+00:00"
+}
