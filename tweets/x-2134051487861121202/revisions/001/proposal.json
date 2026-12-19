@@ -1,0 +1,92 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": true,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2134051487861121202",
+      "text": "Testing what AI CAD can actually do on real mechanical parts.\n\nBuilt this 7-part bicycle crankset with Gemini Helium in @CadX_Studio  then adjusted tooth count (46T \u2192 50T) and crank length (170 \u2192 175 mm) live with parametric sliders. https://t.co/2DlJHfS14p",
+      "query": "(\u0022AI CAD\u0022 OR \u0022text-to-CAD\u0022 OR \u0022CAD agent\u0022) mechanical",
+      "retrievedAt": "2026-12-19T01:22:44.7226128+00:00",
+      "createdAt": "2026-12-18T22:21:38+00:00",
+      "likes": 5,
+      "reposts": 0,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "",
+      "sampleReason": "Inspected bundled:fcl/cyberbike.fclasm, which models an entire stylized track bike whose Crankset part is only a fixed-radius disc with 5 circular cutouts and no crank arms, chainring teeth, or tooth-count/arm-length formulas; no other catalog sample covers a bicycle crankset.",
+      "name": "Parametric Bicycle Crankset Assembly",
+      "sourceId": "2134051487861121202",
+      "reason": "This very recent X post (2026-12-18) has strong engagement for a concrete mechanical CAD test (5 likes, 2 replies), outranking higher-like generic repo listicles (74 and 9 likes) and bare-link posts (16 likes) on engineering relevance. It directly addresses text-driven parametric updates to tooth count and crank arm length across a multi-part drivetrain assembly.",
+      "cadIdea": "Build a multi-component Assembly with a bottom-bracket spindle, left and right crank arms driven by a crankLength parameter (170 to 175 mm), a 5-arm spider, chainring bolts, and a parametric chainring whose pitch radius and radial tooth cutouts (qty=toothCount, 46T to 50T) recalculate cleanly from toothCount and chainPitch formulas.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#RustLang",
+        "sourceIds": [
+          "2133416281688645981"
+        ],
+        "lastSeen": "2026-12-19T01:22:45.1977027+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.1467867177305606
+      },
+      {
+        "tag": "#RustJobs",
+        "sourceIds": [
+          "2133416281688645981"
+        ],
+        "lastSeen": "2026-12-19T01:22:45.1977027+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.1467867177197273
+      }
+    ],
+    "previewFailure": "Native CAD preview rendering failed (FormatException)."
+  },
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2134051487861121202",
+  "revision": 1,
+  "sourceId": "2134051487861121202",
+  "text": "Adjust toothCount (46-50T) or crankLength (170-175 mm) and this crankset updates its pitch radius, tooth cutouts, and crank arms from FCL formulas. Explore the live model. #FormulaCAD #CAD #ParametricDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2134051487861121202 https://x.com/i/web/status/2134051487861121202",
+  "notes": "Automated preparation; independent Codex review pending. Selection: This very recent X post (2026-12-18) has strong engagement for a concrete mechanical CAD test (5 likes, 2 replies), outranking higher-like generic repo listicles (74 and 9 likes) and bare-link posts (16 likes) on engineering relevance. It directly addresses text-driven parametric updates to tooth count and crank arm length across a multi-part drivetrain assembly.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Bicycle Crankset Assembly",
+    "description": "Build a multi-component Assembly with a bottom-bracket spindle, left and right crank arms driven by a crankLength parameter (170 to 175 mm), a 5-arm spider, chainring bolts, and a parametric chainring whose pitch radius and radial tooth cutouts (qty=toothCount, 46T to 50T) recalculate cleanly from toothCount and chainPitch formulas.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2134051487861121202-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2134051487861121202-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CAD",
+      "ParametricDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [],
+  "sha256": {
+    "Samples/FCL/x-2134051487861121202-r001.fclasm": "306dfe00b29543aa4e72c84202a1960fc044e993562cce731451288a82d266c0",
+    "Samples/FCL/.formulacad/x-2134051487861121202-r001.fclasm/manifest.json": "39f375f3b968e48e08913097404802e689086335f97ab357beb18c8a52a7e62e",
+    "Samples/FCL/.formulacad/x-2134051487861121202-r001.fclasm/build.zip": "d7b506f74eae5e46b3aa50379095d8bfe821d964f3e6228527705c47704949c3",
+    "Samples/FCL/.formulacad/x-2134051487861121202-r001.fclasm/cache.zip": "0b25a5e2318e8b6eeac5d170ea0f321e6978cffb9dbe024128b24a78e60b639f"
+  },
+  "createdAt": "2026-12-19T01:26:18.9342169+00:00"
+}

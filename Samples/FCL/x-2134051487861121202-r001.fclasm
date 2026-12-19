@@ -1,0 +1,149 @@
+#Env Assembly
+
+param crankLength:number=172.5 input=true name="Crank Length" group="Crankset" unit="mm" min=170 max=175 step=2.5
+param toothCount:number=48 input=true name="Chainring Teeth" group="Chainring" min=46 max=50 step=1
+param chainPitch:number=12.7 input=true name="Chain Pitch" group="Chainring" unit="mm" min=12.5 max=12.9 step=0.1
+
+params bbShellWidth=68, cupWidth=10, chainlineY=45
+params spindleR=12, spindleBoreR=7.5
+params crankThk=14, armHubR=20, armTipR=15, pedalBoreR=7.14
+params spiderThk=6, bcd=110, boltCircleR=@($bcd / 2), boltHoleR=5.1
+params ringThk=4, ringInnerR=46, lightHoleR=@($boltCircleR + 17), lightHoleRad=7.5
+params pitchRadius=@($chainPitch / (2 * @SinDeg(180 / $toothCount)))
+params ringOuterR=@($pitchRadius + 0.28 * $chainPitch)
+params spindleStartY=@(-($bbShellWidth / 2 + $cupWidth + $crankThk - 2))
+params spindleEndY=@($chainlineY + $ringThk / 2 + $spiderThk + $crankThk - 2)
+params spindleLen=@($spindleEndY - $spindleStartY)
+params armTaperDeg=@ASinDeg(($armHubR - $armTipR) / $crankLength)
+params pocketR1=10.5, pocketR2=7.0, pocketStartX=@($armHubR + 14), pocketEndX=@($crankLength - $armTipR - 12)
+params pocketTaperDeg=@ASinDeg(($pocketR1 - $pocketR2) / ($pocketEndX - $pocketStartX))
+
+part name=Spindle
+    .rx = -90
+    .translate = ((0, $spindleStartY, 0))
+
+    sketch name=SpindleSection
+        circle mode=cr c=(0,0) r=$spindleR
+        circle mode=cr c=(0,0) r=$spindleBoreR
+    endsketch
+
+    extrude name=SpindleBody profile=#SpindleSection distance=$spindleLen mode=add
+endpart
+
+part name=RightCrankArm
+    .rx = -90
+    .translate = ((0, $chainlineY + $ringThk / 2 + $spiderThk, 0))
+
+    sketch name=RightArmProfile
+        pline closed=true pointlist=[($armHubR * @SinDeg($armTaperDeg), -$armHubR * @CosDeg($armTaperDeg)), ($crankLength + $armTipR * @SinDeg($armTaperDeg), -$armTipR * @CosDeg($armTaperDeg)), ($crankLength + $armTipR * @SinDeg($armTaperDeg), $armTipR * @CosDeg($armTaperDeg)), ($armHubR * @SinDeg($armTaperDeg), $armHubR * @CosDeg($armTaperDeg))] bulgelist=[0, @TanDeg(45 - $armTaperDeg / 2), 0, @TanDeg(45 + $armTaperDeg / 2)]
+        circle mode=cr c=(0,0) r=$spindleR
+        circle mode=cr c=($crankLength, 0) r=$pedalBoreR
+    endsketch
+
+    extrude name=RightArmSolid profile=#RightArmProfile distance=$crankThk mode=add
+
+    sketch name=RightArmPocket on=@PlaneVor(((0,0,1)), (0,0,$crankThk - 3.0))
+        pline closed=true pointlist=[($pocketStartX + $pocketR1 * @SinDeg($pocketTaperDeg), -$pocketR1 * @CosDeg($pocketTaperDeg)), ($pocketEndX + $pocketR2 * @SinDeg($pocketTaperDeg), -$pocketR2 * @CosDeg($pocketTaperDeg)), ($pocketEndX + $pocketR2 * @SinDeg($pocketTaperDeg), $pocketR2 * @CosDeg($pocketTaperDeg)), ($pocketStartX + $pocketR1 * @SinDeg($pocketTaperDeg), $pocketR1 * @CosDeg($pocketTaperDeg))] bulgelist=[0, @TanDeg(45 - $pocketTaperDeg / 2), 0, @TanDeg(45 + $pocketTaperDeg / 2)]
+    endsketch
+
+    extrude name=RightArmCut profile=#RightArmPocket distance=3.5 mode=cut
+endpart
+
+part name=LeftCrankArm
+    .rz = 180
+    .rx = 90
+    .translate = ((0, -($bbShellWidth / 2 + $cupWidth), 0))
+
+    sketch name=LeftArmProfile
+        pline closed=true pointlist=[($armHubR * @SinDeg($armTaperDeg), -$armHubR * @CosDeg($armTaperDeg)), ($crankLength + $armTipR * @SinDeg($armTaperDeg), -$armTipR * @CosDeg($armTaperDeg)), ($crankLength + $armTipR * @SinDeg($armTaperDeg), $armTipR * @CosDeg($armTaperDeg)), ($armHubR * @SinDeg($armTaperDeg), $armHubR * @CosDeg($armTaperDeg))] bulgelist=[0, @TanDeg(45 - $armTaperDeg / 2), 0, @TanDeg(45 + $armTaperDeg / 2)]
+        circle mode=cr c=(0,0) r=$spindleR
+        circle mode=cr c=($crankLength, 0) r=$pedalBoreR
+    endsketch
+
+    extrude name=LeftArmSolid profile=#LeftArmProfile distance=$crankThk mode=add
+
+    sketch name=LeftArmPocket on=@PlaneVor(((0,0,1)), (0,0,$crankThk - 3.0))
+        pline closed=true pointlist=[($pocketStartX + $pocketR1 * @SinDeg($pocketTaperDeg), -$pocketR1 * @CosDeg($pocketTaperDeg)), ($pocketEndX + $pocketR2 * @SinDeg($pocketTaperDeg), -$pocketR2 * @CosDeg($pocketTaperDeg)), ($pocketEndX + $pocketR2 * @SinDeg($pocketTaperDeg), $pocketR2 * @CosDeg($pocketTaperDeg)), ($pocketStartX + $pocketR1 * @SinDeg($pocketTaperDeg), $pocketR1 * @CosDeg($pocketTaperDeg))] bulgelist=[0, @TanDeg(45 - $pocketTaperDeg / 2), 0, @TanDeg(45 + $pocketTaperDeg / 2)]
+    endsketch
+
+    extrude name=LeftArmCut profile=#LeftArmPocket distance=3.5 mode=cut
+endpart
+
+part name=Spider
+    .rx = -90
+    .translate = ((0, $chainlineY + $ringThk / 2, 0))
+
+    sketch name=SpiderHub
+        circle mode=cr c=(0,0) r=28
+        circle mode=cr c=(0,0) r=$spindleR
+    endsketch
+
+    extrude name=SpiderHubSolid profile=#SpiderHub distance=$spiderThk mode=add
+
+    sketch name=SpiderArms
+        polygon qty=5 pointlist=[@Rotate((22, -8.5), 36 + ($index - 1) * 72), @Rotate(($boltCircleR, -6.5), 36 + ($index - 1) * 72), @Rotate(($boltCircleR, 6.5), 36 + ($index - 1) * 72), @Rotate((22, 8.5), 36 + ($index - 1) * 72)]
+    endsketch
+
+    extrude name=SpiderArmSolid profile=#SpiderArms distance=$spiderThk mode=add
+
+    sketch name=SpiderBosses
+        circle mode=cr c=@Polar($boltCircleR, 36 + ($index - 1) * 72) r=10 qty=5
+    endsketch
+
+    extrude name=SpiderBossSolid profile=#SpiderBosses distance=$spiderThk mode=add
+
+    sketch name=SpiderBoltHoles on=@PlaneVor(((0,0,1)), (0,0,-0.5))
+        circle mode=cr c=@Polar($boltCircleR, 36 + ($index - 1) * 72) r=$boltHoleR qty=5
+    endsketch
+
+    extrude name=SpiderBoltHoleCut profile=#SpiderBoltHoles distance=@($spiderThk + 1.0) mode=cut
+endpart
+
+part name=Chainring
+    .rx = -90
+    .translate = ((0, $chainlineY - $ringThk / 2, 0))
+
+    sketch name=RingBlank
+        circle mode=cr c=(0,0) r=$ringOuterR
+        circle mode=cr c=(0,0) r=$ringInnerR
+        circle mode=cr c=@Polar($boltCircleR, 36 + ($index - 1) * 72) r=$boltHoleR qty=5
+        circle mode=cr c=@Polar($lightHoleR, ($index - 1) * 72) r=$lightHoleRad qty=5
+    endsketch
+
+    extrude name=RingSolid profile=#RingBlank distance=$ringThk mode=add
+
+    sketch name=ToothCutouts on=@PlaneVor(((0,0,1)), (0,0,-0.5))
+        polygon qty=$toothCount pointlist=[@Rotate(($pitchRadius - 0.315 * $chainPitch, -0.14 * $chainPitch), ($index - 1) * 360 / $toothCount), @Rotate(($pitchRadius - 0.25 * $chainPitch, -0.275 * $chainPitch), ($index - 1) * 360 / $toothCount), @Rotate(($pitchRadius, -0.325 * $chainPitch), ($index - 1) * 360 / $toothCount), @Rotate(($pitchRadius + 0.40 * $chainPitch, -0.43 * $chainPitch), ($index - 1) * 360 / $toothCount), @Rotate(($pitchRadius + 0.40 * $chainPitch, 0.43 * $chainPitch), ($index - 1) * 360 / $toothCount), @Rotate(($pitchRadius, 0.325 * $chainPitch), ($index - 1) * 360 / $toothCount), @Rotate(($pitchRadius - 0.25 * $chainPitch, 0.275 * $chainPitch), ($index - 1) * 360 / $toothCount), @Rotate(($pitchRadius - 0.315 * $chainPitch, 0.14 * $chainPitch), ($index - 1) * 360 / $toothCount)]
+    endsketch
+
+    extrude name=CutTeeth profile=#ToothCutouts distance=@($ringThk + 1.0) mode=cut
+endpart
+
+part name=ChainringBolt qty=5
+    .rx = -90
+    .translate = (($boltCircleR * @CosDeg(36 + ($index - 1) * 72), $chainlineY - $ringThk / 2 - 1.5, $boltCircleR * @SinDeg(36 + ($index - 1) * 72)))
+
+    sketch name=BackFlange
+        circle mode=cr c=(0,0) r=7.2
+    endsketch
+
+    extrude name=BackFlangeSolid profile=#BackFlange distance=1.5 mode=add
+
+    sketch name=BoltShank on=@PlaneVor(((0,0,1)), (0,0,1.0))
+        circle mode=cr c=(0,0) r=4.9
+    endsketch
+
+    extrude name=BoltShankSolid profile=#BoltShank distance=11.0 mode=add
+
+    sketch name=FrontHead on=@PlaneVor(((0,0,1)), (0,0,11.5))
+        circle mode=cr c=(0,0) r=7.5
+    endsketch
+
+    extrude name=FrontHeadSolid profile=#FrontHead distance=2.5 mode=add
+
+    sketch name=HexSocket on=@PlaneVor(((0,0,1)), (0,0,12.2))
+        polygon pointlist=[@Polar(3.0, 0), @Polar(3.0, 60), @Polar(3.0, 120), @Polar(3.0, 180), @Polar(3.0, 240), @Polar(3.0, 300)]
+    endsketch
+
+    extrude name=HexSocketCut profile=#HexSocket distance=2.3 mode=cut
+endpart
