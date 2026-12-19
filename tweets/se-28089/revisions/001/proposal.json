@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-28089",
+  "revision": 1,
+  "sourceId": "se-28089",
+  "text": "One 25 mm shaft, three different fits. Keep the shaft diameter fixed and compare the bore offsets for the hub, collar and sleeve in the parameter list. #FormulaCAD #MachineDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-28089 https://engineering.stackexchange.com/questions/28089",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Shaft-Basis Fit Zones and Collar Assembly",
+    "description": "A common shaft carrying a hub, collar and sleeve. Compare independently specified radial offsets at each bore. Idealized fits without deformation or tolerance analysis.",
+    "markdown": null,
+    "file": "Samples/FCL/se-28089-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-28089-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "MachineDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-28089/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/se-28089-r001.fclasm": "f08d022274e6028a6670e77b245420bec19cb780274b979b4c822e06d030338d",
+    "Samples/FCL/.formulacad/se-28089-r001.fclasm/manifest.json": "dd35d57fa474cc29648e7923df1770591e39f8484a6fda49e1ee37c4e79f3d43",
+    "Samples/FCL/.formulacad/se-28089-r001.fclasm/build.zip": "5180507a57dbd5366db4afc15d20805bae9bd88b9bd59201b793bb112d9638d2",
+    "Samples/FCL/.formulacad/se-28089-r001.fclasm/cache.zip": "372bedcddf976708bb7f8cb28de43ebb66af6916f266ecbaa9eda2c5d4ae7dd6",
+    "Samples/FCL/.formulacad/se-28089-r001.fclasm/thumb.png": "db6f29bf75eadee432985cebc336eec573adbc2cb1ca1f311d3dc2f0865e3bd7",
+    "tweets/se-28089/revisions/001/images/01.png": "db6f29bf75eadee432985cebc336eec573adbc2cb1ca1f311d3dc2f0865e3bd7"
+  },
+  "createdAt": "2026-12-19T10:14:24.7292808+00:00"
+}

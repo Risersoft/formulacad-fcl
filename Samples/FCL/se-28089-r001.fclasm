@@ -1,0 +1,106 @@
+#Env Assembly
+
+// Shaft-Basis Fit Demonstration Assembly (25 mm constant-diameter basis)
+// Independent parameters; units are millimeters.
+
+param shaft_dia:number=25 input=true name="Shaft Nominal Diameter" group="Shaft Basis" unit="mm" min=15 max=50 step=1
+param shaft_len:number=220 input=true name="Shaft Overall Length" group="Shaft Basis" unit="mm" min=160 max=350 step=5
+param groove_depth:number=0.7 input=true name="Retaining Groove Depth" group="Shaft Basis" unit="mm" min=0.4 max=1.5 step=0.1
+param groove_w:number=1.6 input=true name="Retaining Groove Width" group="Shaft Basis" unit="mm" min=1.0 max=3.0 step=0.1
+param hub_radial_fit:number=-0.025 input=true name="Keyed Hub Radial Fit Allowance" group="Radial Fit Allowances" unit="mm" min=-0.10 max=0.00 step=0.005 notes="Negative radial offset produces an interference bore."
+param collar_radial_fit:number=0.005 input=true name="Bearing Collar Radial Fit Allowance" group="Radial Fit Allowances" unit="mm" min=-0.02 max=0.02 step=0.005 notes="Near-zero radial offset represents a transition bore."
+param sleeve_radial_fit:number=0.050 input=true name="Sliding Sleeve Radial Fit Allowance" group="Radial Fit Allowances" unit="mm" min=0.01 max=0.25 step=0.005 notes="Positive radial offset produces a clearance bore."
+
+params shaft_r = @($shaft_dia / 2)
+params groove_r = @($shaft_r - $groove_depth)
+params shaft_chamfer = 1.0
+params g1_x = 80, g2_x = 115, g3_x = 190
+params hub_x = 20, hub_len = 45, hub_od = 54, key_w = 8, key_depth = 3.3
+params collar_len = 32, collar_od = 46
+params sleeve_x = 132, sleeve_len = 46, sleeve_od = 38
+params ring_thk = 1.4, ring_od = 31, ring_gap_half = 3.0
+
+params hub_od_r = @($hub_od / 2), hub_bore_r = @($shaft_r + $hub_radial_fit)
+params collar_od_r = @($collar_od / 2), collar_bore_r = @($shaft_r + $collar_radial_fit)
+params collar_x = @($g1_x + $groove_w + ($g2_x - ($g1_x + $groove_w) - $collar_len) / 2)
+params sleeve_od_r = @($sleeve_od / 2), sleeve_bore_r = @($shaft_r + $sleeve_radial_fit)
+params ring_id_r = @($groove_r + 0.05), ring_od_r = @($ring_od / 2)
+params key_half_w = @($key_w / 2), key_top_r = @($hub_bore_r + $key_depth)
+
+part name=PrecisionShaft
+    sketch name=ShaftProfile
+        pline closed=true pointlist=[(0, 0), (0, $shaft_r - $shaft_chamfer), ($shaft_chamfer, $shaft_r), ($g1_x, $shaft_r), ($g1_x, $groove_r), ($g1_x + $groove_w, $groove_r), ($g1_x + $groove_w, $shaft_r), ($g2_x, $shaft_r), ($g2_x, $groove_r), ($g2_x + $groove_w, $groove_r), ($g2_x + $groove_w, $shaft_r), ($g3_x, $shaft_r), ($g3_x, $groove_r), ($g3_x + $groove_w, $groove_r), ($g3_x + $groove_w, $shaft_r), ($shaft_len - $shaft_chamfer, $shaft_r), ($shaft_len, $shaft_r - $shaft_chamfer), ($shaft_len, 0)]
+    endsketch
+    revolve name=ShaftBody profile=#ShaftProfile axis=((1,0,0)) angle=360 mode=add
+    tag name=ShaftLeftEnd sel=faces.left color="silver"
+    tag name=ShaftRightEnd sel=faces.right color="silver"
+endpart
+
+part name=KeyedHub
+    .ry = 90
+    .translate = (($hub_x, 0, 0))
+
+    sketch name=HubBlank
+        circle c=(0,0) r=$hub_od_r mode=cr
+        circle c=(0,0) r=$hub_bore_r mode=cr
+    endsketch
+    extrude name=HubSolid profile=#HubBlank distance=$hub_len mode=add
+
+    sketch name=KeywayCut on=@PlaneVor(((0,0,1)), (0,0,-1))
+        rect p1=(-$key_top_r, -$key_half_w) p2=(0, $key_half_w) mode=2p
+    endsketch
+    extrude name=KeywaySlot profile=#KeywayCut distance=@($hub_len + 2) mode=cut
+
+    tag name=HubFront sel=faces.top color="darkorange"
+    tag name=HubBack sel=faces.bottom color="darkorange"
+    tag name=HubKeyRoof sel=faces.left color="gold"
+endpart
+
+part name=BearingCollar
+    .ry = 90
+    .translate = (($collar_x, 0, 0))
+
+    sketch name=CollarProfile
+        circle c=(0,0) r=$collar_od_r mode=cr
+        circle c=(0,0) r=$collar_bore_r mode=cr
+    endsketch
+    extrude name=CollarSolid profile=#CollarProfile distance=$collar_len mode=add
+
+    tag name=CollarFront sel=faces.top color="seagreen"
+    tag name=CollarBack sel=faces.bottom color="seagreen"
+endpart
+
+part name=SlidingSleeve
+    .ry = 90
+    .translate = (($sleeve_x, 0, 0))
+
+    sketch name=SleeveProfile
+        circle c=(0,0) r=$sleeve_od_r mode=cr
+        circle c=(0,0) r=$sleeve_bore_r mode=cr
+    endsketch
+    extrude name=SleeveSolid profile=#SleeveProfile distance=$sleeve_len mode=add
+
+    tag name=SleeveFront sel=faces.top color="royalblue"
+    tag name=SleeveBack sel=faces.bottom color="royalblue"
+endpart
+
+part name=RetainingRing qty=3
+    .ry = 90
+    .translate = ((@Choose($index, $g1_x, $g2_x, $g3_x) + ($groove_w - $ring_thk) / 2, 0, 0))
+
+    sketch name=RingBlank
+        circle c=(0,0) r=$ring_od_r mode=cr
+        circle c=(0,0) r=$ring_id_r mode=cr
+    endsketch
+    extrude name=RingSolid profile=#RingBlank distance=$ring_thk mode=add
+
+    sketch name=RingGapCut on=@PlaneVor(((0,0,1)), (0,0,-1))
+        rect p1=(-$ring_od_r - 2, -$ring_gap_half) p2=(0, $ring_gap_half) mode=2p
+    endsketch
+    extrude name=RingGap profile=#RingGapCut distance=@($ring_thk + 2) mode=cut
+
+    tag name=RingFront sel=faces.top color="crimson"
+    tag name=RingBack sel=faces.bottom color="crimson"
+    tag name=RingGapPos sel=faces.front color="crimson"
+    tag name=RingGapNeg sel=faces.back color="crimson"
+endpart
