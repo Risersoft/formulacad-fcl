@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-43057",
+  "revision": 1,
+  "sourceId": "se-43057",
+  "text": "Why do the steps on these pulleys run in opposite directions? Trace each pair from the smallest diameter on one shaft to the largest on the other. #FormulaCAD #MachineDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-43057 https://engineering.stackexchange.com/questions/43057",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Multi-Sheave Step Cone Pulley Pair Assembly",
+    "description": "Two opposing four-step pulleys with adjustable spacing, step width and ratio. A geometric layout without a physical belt or speed certification.",
+    "markdown": null,
+    "file": "Samples/FCL/se-43057-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-43057-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "MachineDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-43057/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/se-43057-r001.fclasm": "54bd4682a4f9b48375cc179c644f89f96bbaec0f487cfad91b438a9b7a365b0f",
+    "Samples/FCL/.formulacad/se-43057-r001.fclasm/manifest.json": "d54e36b8db64bdcd2240df12d1e1d05f2d906a39ccf06b103cd72969f9edc399",
+    "Samples/FCL/.formulacad/se-43057-r001.fclasm/build.zip": "4ff51f7adca960c9996853bd101be2a06f9476e9ad65c856afcefce8438081d1",
+    "Samples/FCL/.formulacad/se-43057-r001.fclasm/cache.zip": "b4f5fc9ecb7a7ba111d9258d3f4e933512a09424c818a757935c3643c34d0328",
+    "Samples/FCL/.formulacad/se-43057-r001.fclasm/thumb.png": "79124099267caaf55639180d79a2c862952282f864de86eb77f4c6127d3cd764",
+    "tweets/se-43057/revisions/001/images/01.png": "79124099267caaf55639180d79a2c862952282f864de86eb77f4c6127d3cd764"
+  },
+  "createdAt": "2026-12-19T10:06:23.9703505+00:00"
+}

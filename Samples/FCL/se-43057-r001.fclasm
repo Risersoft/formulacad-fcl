@@ -1,0 +1,98 @@
+#Env Assembly
+
+// Configurable user inputs (dimensions in mm)
+param center_dist:number=240 input=true name="Center Distance" group="Layout" unit="mm" min=210 max=300 step=10 notes="Parallel shaft center-to-center distance"
+param belt_len:number=880 input=true name="Target Belt Length" group="Drive" unit="mm" min=840 max=960 step=10 notes="Target open-belt pitch length shared across all four stages"
+param ratio_step:number=1.35 input=true name="Speed Ratio Step" group="Drive" min=1.15 max=1.50 step=0.05 notes="Geometric speed-ratio multiplier between adjacent stages"
+param step_width:number=28 input=true name="Step Width" group="Pulley" unit="mm" min=18 max=40 step=2 notes="Axial width of each pulley step"
+param bore_dia:number=24 input=true name="Shaft Bore Diameter" group="Pulley" unit="mm" min=16 max=32 step=2 notes="Central shaft bore diameter"
+
+// Derived geometry and open-belt pitch diameter calculations
+params pi=@Pi()
+params dl=@($belt_len - 2 * $center_dist)
+params r_bore=@($bore_dia / 2)
+params w_total=@(4 * $step_width)
+params rs_sqrt=@Sqrt($ratio_step)
+
+// Symmetric 4-stage geometric speed-ratio progression k_i = D_drive,i / D_spindle,i
+params k1=@(1 / ($ratio_step * $rs_sqrt))
+params k2=@(1 / $rs_sqrt)
+params k3=$rs_sqrt
+params k4=@($ratio_step * $rs_sqrt)
+
+// Exact open-belt quadratic solution: L = 2*C + (pi/2)*(k+1)*D_s + ((k-1)^2/(4*C))*D_s^2
+params b1=@(($pi / 2) * ($k1 + 1))
+params a1=@((($k1 - 1) * ($k1 - 1)) / (4 * $center_dist))
+params ds1=@((2 * $dl) / ($b1 + @Sqrt($b1 * $b1 + 4 * $a1 * $dl)))
+params dd1=@($k1 * $ds1)
+
+params b2=@(($pi / 2) * ($k2 + 1))
+params a2=@((($k2 - 1) * ($k2 - 1)) / (4 * $center_dist))
+params ds2=@((2 * $dl) / ($b2 + @Sqrt($b2 * $b2 + 4 * $a2 * $dl)))
+params dd2=@($k2 * $ds2)
+
+params b3=@(($pi / 2) * ($k3 + 1))
+params a3=@((($k3 - 1) * ($k3 - 1)) / (4 * $center_dist))
+params ds3=@((2 * $dl) / ($b3 + @Sqrt($b3 * $b3 + 4 * $a3 * $dl)))
+params dd3=@($k3 * $ds3)
+
+params b4=@(($pi / 2) * ($k4 + 1))
+params a4=@((($k4 - 1) * ($k4 - 1)) / (4 * $center_dist))
+params ds4=@((2 * $dl) / ($b4 + @Sqrt($b4 * $b4 + 4 * $a4 * $dl)))
+params dd4=@($k4 * $ds4)
+
+params rd1=@($dd1 / 2), rd2=@($dd2 / 2), rd3=@($dd3 / 2), rd4=@($dd4 / 2)
+params rs1=@($ds1 / 2), rs2=@($ds2 / 2), rs3=@($ds3 / 2), rs4=@($ds4 / 2)
+
+// Component 1: Drive cone pulley centered at (0, 0) along Z-axis
+part name=DrivePulley
+    .ry = -90
+
+    bom material="Steel" descrip="Drive 4-step cone pulley" density=7850
+        params part_no="PUL-DRV-01"
+    endbom
+
+    sketch name=DriveProfile
+        pline closed=true pointlist=[(0,$r_bore),($w_total,$r_bore),($w_total,$rd4),(3*$step_width,$rd4),(3*$step_width,$rd3),(2*$step_width,$rd3),(2*$step_width,$rd2),($step_width,$rd2),($step_width,$rd1),(0,$rd1)]
+    endsketch
+
+    revolve name=DriveSolid profile=#DriveProfile axis=((1,0,0)) angle=360 mode=Add
+
+    tag name=DriveFace0 sel=faces[0] color="teal"
+    tag name=DriveFace1 sel=faces[1] color="teal"
+    tag name=DriveFace2 sel=faces[2] color="teal"
+    tag name=DriveFace3 sel=faces[3] color="teal"
+    tag name=DriveFace4 sel=faces[4] color="teal"
+    tag name=DriveFace5 sel=faces[5] color="teal"
+    tag name=DriveFace6 sel=faces[6] color="teal"
+    tag name=DriveFace7 sel=faces[7] color="teal"
+    tag name=DriveFace8 sel=faces[8] color="teal"
+    tag name=DriveFace9 sel=faces[9] color="teal"
+endpart
+
+// Component 2: Opposing spindle cone pulley placed at parallel shaft center distance along X
+part name=SpindlePulley
+    .ry = -90
+    .translate = (($center_dist, 0, 0))
+
+    bom material="Brass" descrip="Spindle 4-step cone pulley" density=8500
+        params part_no="PUL-SPN-01"
+    endbom
+
+    sketch name=SpindleProfile
+        pline closed=true pointlist=[(0,$r_bore),($w_total,$r_bore),($w_total,$rs4),(3*$step_width,$rs4),(3*$step_width,$rs3),(2*$step_width,$rs3),(2*$step_width,$rs2),($step_width,$rs2),($step_width,$rs1),(0,$rs1)]
+    endsketch
+
+    revolve name=SpindleSolid profile=#SpindleProfile axis=((1,0,0)) angle=360 mode=Add
+
+    tag name=SpindleFace0 sel=faces[0] color="orange"
+    tag name=SpindleFace1 sel=faces[1] color="orange"
+    tag name=SpindleFace2 sel=faces[2] color="orange"
+    tag name=SpindleFace3 sel=faces[3] color="orange"
+    tag name=SpindleFace4 sel=faces[4] color="orange"
+    tag name=SpindleFace5 sel=faces[5] color="orange"
+    tag name=SpindleFace6 sel=faces[6] color="orange"
+    tag name=SpindleFace7 sel=faces[7] color="orange"
+    tag name=SpindleFace8 sel=faces[8] color="orange"
+    tag name=SpindleFace9 sel=faces[9] color="orange"
+endpart
