@@ -1,0 +1,50 @@
+{
+  "capabilities": [
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gh-freecad-28338",
+  "revision": 1,
+  "sourceId": "gh-freecad-28338",
+  "text": "Feature order matters on a gear. Here the web gets six holes and a small bevel before the 18 teeth are added. Inspect the edge between adjacent teeth. #FormulaCAD #Gears https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gh-freecad-28338 https://github.com/FreeCAD/FreeCAD/issues/28338",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Part",
+    "name": "Perforated Spur Gear with Core Bevel",
+    "description": "An 18-tooth spur gear with sampled involute flanks and six web holes. The bevel is applied to the core before adding the teeth. No slicing or mesh validation.",
+    "markdown": null,
+    "file": "Samples/FCL/gh-freecad-28338-r001.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gh-freecad-28338-r001.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Gears"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gh-freecad-28338/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gh-freecad-28338-r001.fclpart": "70527234757cf64cf846c626e86f316f74af625eadbfbddfefa8693b65b25370",
+    "Samples/FCL/.formulacad/gh-freecad-28338-r001.fclpart/manifest.json": "c8652cc6f444911e58d46ea081b3b686241789a597e1ce5f03f4b5b16c4d9d4f",
+    "Samples/FCL/.formulacad/gh-freecad-28338-r001.fclpart/build.zip": "79857e231dad804bbffb39f5f6728c540644b9b578f59e848f40968324287697",
+    "Samples/FCL/.formulacad/gh-freecad-28338-r001.fclpart/cache.zip": "3b039096ddf62cb107ffea192e1a85b21a817a9dfb1d51f61d2c2cdfd3d1bc43",
+    "Samples/FCL/.formulacad/gh-freecad-28338-r001.fclpart/thumb.png": "632ae7c4ae6494fd4810fa2637988c26a73cc192bbec5b21ce432b84474411be",
+    "tweets/gh-freecad-28338/revisions/001/images/01.png": "632ae7c4ae6494fd4810fa2637988c26a73cc192bbec5b21ce432b84474411be"
+  },
+  "createdAt": "2026-12-19T10:19:47.8504695+00:00"
+}

@@ -1,0 +1,44 @@
+#Env Part
+// Sampled involute flanks. Drill the web and chamfer the core before adding teeth.
+param module:number=4 input=true name="Module" group="Gear & Rack" unit="mm" min=2 max=10 step=0.5
+param pinion_teeth:number=18 input=true name="Pinion Tooth Count" group="Gear & Rack" min=10 max=40 step=1
+param pressure_angle:number=20 input=true name="Pressure Angle" group="Gear & Rack" unit="deg" min=14.5 max=25 step=0.5
+param face_width:number=20 input=true name="Face Width" group="Dimensions" unit="mm" min=8 max=60 step=2
+param shaft_dia:number=16 input=true name="Pinion Bore Diameter" group="Pinion" unit="mm" min=6 max=40 step=1
+param pinion_phase_deg:number=0 input=true name="Pinion Phase Trim" group="Alignment" unit="deg" min=-30 max=30 step=0.5
+params pitch = @(@Pi() * $module)
+params pitch_radius = @($module * $pinion_teeth / 2)
+params addendum = $module
+params dedendum = @(1.25 * $module)
+params root_radius = @($pitch_radius - $dedendum)
+params outer_radius = @($pitch_radius + $addendum)
+params bore_radius = @Min($shaft_dia / 2, $root_radius * 0.6)
+params base_radius = @($pitch_radius * @CosDeg($pressure_angle))
+params inv_pa_rad = @(@TanDeg($pressure_angle) - @DegToRad($pressure_angle))
+params half_tooth_base_deg = @(90 / $pinion_teeth + @RadToDeg($inv_pa_rad))
+params tooth_step_deg = @(360 / $pinion_teeth)
+params root_overlap = @Min(0.5, $module * 0.25)
+params r_in = @($root_radius - $root_overlap)
+params r_0 = @Max($root_radius, $base_radius)
+params r_1 = @Lerp($r_0, $outer_radius, 0.33)
+params r_2 = @Lerp($r_0, $outer_radius, 0.67)
+params r_tip = $outer_radius
+params th_0 = @($half_tooth_base_deg - @RadToDeg(@TanDeg(@ACosDeg(@Min(1, $base_radius / $r_0))) - @DegToRad(@ACosDeg(@Min(1, $base_radius / $r_0)))))
+params th_1 = @($half_tooth_base_deg - @RadToDeg(@TanDeg(@ACosDeg(@Min(1, $base_radius / $r_1))) - @DegToRad(@ACosDeg(@Min(1, $base_radius / $r_1)))))
+params th_2 = @($half_tooth_base_deg - @RadToDeg(@TanDeg(@ACosDeg(@Min(1, $base_radius / $r_2))) - @DegToRad(@ACosDeg(@Min(1, $base_radius / $r_2)))))
+params th_tip = @($half_tooth_base_deg - @RadToDeg(@TanDeg(@ACosDeg(@Min(1, $base_radius / $r_tip))) - @DegToRad(@ACosDeg(@Min(1, $base_radius / $r_tip)))))
+sketch name=PinionCoreSketch
+        circle name=RootCircle mode=cr centre=(0, 0) radius=$root_radius
+        circle name=ShaftBore mode=cr centre=(0, 0) radius=$bore_radius
+    circle name=WebHoles mode=cr c=(0.64*$root_radius*@CosDeg($index*60),0.64*$root_radius*@SinDeg($index*60)) r=@($root_radius*0.13) qty=6
+    endsketch
+
+    extrude name=PinionCore profile=#PinionCoreSketch distance=$face_width mode=add
+
+    chamfer3d name=CoreBevel edge="edges.top[0]" distance=0.6
+    sketch name=PinionTeethSketch
+        polygon name=PinionTooth qty=$pinion_teeth pointlist=[($r_in * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_0), $r_in * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_0)), ($r_0 * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_0), $r_0 * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_0)), ($r_1 * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_1), $r_1 * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_1)), ($r_2 * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_2), $r_2 * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_2)), ($r_tip * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_tip), $r_tip * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_tip)), ($r_tip * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_tip), $r_tip * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_tip)), ($r_2 * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_2), $r_2 * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_2)), ($r_1 * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_1), $r_1 * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_1)), ($r_0 * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_0), $r_0 * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_0)), ($r_in * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_0), $r_in * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_0))]
+    endsketch
+
+    extrude name=PinionTeeth profile=#PinionTeethSketch distance=$face_width mode=add
+
