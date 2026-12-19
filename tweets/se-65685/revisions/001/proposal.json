@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-65685",
+  "revision": 1,
+  "sourceId": "se-65685",
+  "text": "What happens to the footprint of a 24-cell pack as the gap grows? Compare the two spacer plates across six columns and four rows. Geometry only, with no cooling assumptions. #FormulaCAD #PackagingDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-65685 https://engineering.stackexchange.com/questions/65685",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric 6S4P Battery Pack Holder Assembly",
+    "description": "A six-by-four array of cylindrical cell envelopes with two perforated spacers. Vary spacing to study packaging. No cooling, safety or electrical analysis.",
+    "markdown": null,
+    "file": "Samples/FCL/se-65685-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-65685-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "PackagingDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-65685/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/se-65685-r001.fclasm": "7d92144ff11f8b98e19d90f2e494dc1dbcc0f56cf034e102fbe8f1189a25debb",
+    "Samples/FCL/.formulacad/se-65685-r001.fclasm/manifest.json": "f4c194c5f7e76ccc74c078feb4e713b906892d13a4526dd46b8e554f099ee7a0",
+    "Samples/FCL/.formulacad/se-65685-r001.fclasm/build.zip": "c89a1d37d253f2c6604427521c8343d41017440dab5cf5f91594686f93f32796",
+    "Samples/FCL/.formulacad/se-65685-r001.fclasm/cache.zip": "72aa4fb3106876bea102263ed402a23aaa41d2af22f4c66d7eaf67e94a8968d9",
+    "Samples/FCL/.formulacad/se-65685-r001.fclasm/thumb.png": "4390130b89932f0799dc4f0a3b8ee4d3682505359c7217d0f66b8e273caf5381",
+    "tweets/se-65685/revisions/001/images/01.png": "4390130b89932f0799dc4f0a3b8ee4d3682505359c7217d0f66b8e273caf5381"
+  },
+  "createdAt": "2026-12-19T10:13:26.9680281+00:00"
+}
