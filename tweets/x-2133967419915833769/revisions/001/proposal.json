@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2133967419915833769",
+  "revision": 1,
+  "sourceId": "2133967419915833769",
+  "text": "How much room does an open panel door take? This 500 mm wide cabinet starts with the door at 45 degrees. Swing it to 90 and compare the space in front. #FormulaCAD #EnclosureDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2133967419915833769 https://x.com/i/web/status/2133967419915833769",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Hinged Electrical Panel Cabinet Assembly",
+    "description": "An empty 500 by 700 by 200 mm enclosure with hinges and a latch. Adjust the door opening angle and cabinet dimensions to study access. No electrical equipment or protection rating is specified.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2133967419915833769-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2133967419915833769-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "EnclosureDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2133967419915833769/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2133967419915833769-r001.fclasm": "65124e564b5433c9f73747abfab154eabf88c6b5170ca75535a1654fbf4de208",
+    "Samples/FCL/.formulacad/x-2133967419915833769-r001.fclasm/manifest.json": "49ce8cb360ad66db8e043920e337b8fdb72a4cc959528fc25efaafa325b3ddc3",
+    "Samples/FCL/.formulacad/x-2133967419915833769-r001.fclasm/build.zip": "e6c0cc15323d682a8484c7f4ed68620f14d738d83c76bc72b5bd2d5848cbc25a",
+    "Samples/FCL/.formulacad/x-2133967419915833769-r001.fclasm/cache.zip": "3ad17f1ca6175678cdf291889e7cf8fc705a7cde569010f42a2d2b1b876a12a9",
+    "Samples/FCL/.formulacad/x-2133967419915833769-r001.fclasm/thumb.png": "558a9e2a255c3b8c173616a8925d9240d50d9859e0ae43d2a0331b4031e901ef",
+    "tweets/x-2133967419915833769/revisions/001/images/01.png": "558a9e2a255c3b8c173616a8925d9240d50d9859e0ae43d2a0331b4031e901ef"
+  },
+  "createdAt": "2026-12-19T10:07:47.6798542+00:00"
+}
