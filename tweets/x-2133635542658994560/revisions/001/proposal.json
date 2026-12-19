@@ -1,0 +1,52 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2133635542658994560",
+  "revision": 1,
+  "sourceId": "2133635542658994560",
+  "text": "Can you pick out the 3 mm sheet between the punch and the V-die? Rotate this press-brake model to see the bend from the end of the tooling. #FormulaCAD #SheetMetal https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2133635542658994560 https://x.com/i/web/status/2133635542658994560",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Press-Brake Punch and V-Die Assembly",
+    "description": "A press-brake punch, V-die and folded workpiece in a static assembly. Vary the sheet thickness and target angle to explore the geometry. No tooling or force calculations.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2133635542658994560-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2133635542658994560-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "SheetMetal"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2133635542658994560/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2133635542658994560-r001.fclasm": "2fbe369dc51681fc57172dbf49f190afa549bd256b61941eda47b7c2cfff72a4",
+    "Samples/FCL/.formulacad/x-2133635542658994560-r001.fclasm/manifest.json": "fc0c5afbaf89a3a31a8f577e30ec77abadd2e0c59979e6380d8588355592b338",
+    "Samples/FCL/.formulacad/x-2133635542658994560-r001.fclasm/build.zip": "13ba85004ea4bcfe2af066a26da24f4c03ff3ec65f92b049cbe893781925f60d",
+    "Samples/FCL/.formulacad/x-2133635542658994560-r001.fclasm/cache.zip": "3e70d7c6bbd4461adf8f8c90504f2018ad10b0e30450d3240daa87c356e683d4",
+    "Samples/FCL/.formulacad/x-2133635542658994560-r001.fclasm/thumb.png": "71f84275028907b1f09a06f6eeebb6434335507270398e10b6ac6dca96c684d4",
+    "tweets/x-2133635542658994560/revisions/001/images/01.png": "71f84275028907b1f09a06f6eeebb6434335507270398e10b6ac6dca96c684d4"
+  },
+  "createdAt": "2026-12-19T10:05:09.861084+00:00"
+}
