@@ -1,0 +1,50 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2133276301196763521",
+  "revision": 1,
+  "sourceId": "2133276301196763521",
+  "text": "Press the middle piano key and its far end rises. Set the tilt to four degrees and compare both ends with the two keys beside it. #FormulaCAD #Mechanisms https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2133276301196763521 https://x.com/i/web/status/2133276301196763521",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Piano Key Balance Rail Study",
+    "description": "A simplified piano balance rail with three keys. Adjust the middle key angle to compare travel on either side of the support. The hammer and damper action is omitted.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2133276301196763521-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2133276301196763521-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Mechanisms"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2133276301196763521/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2133276301196763521-r001.fclasm": "ce6353469b458737fe0afee5dd5012d0ad12b0c9a36d870cf8c0446ac4c07a1d",
+    "Samples/FCL/.formulacad/x-2133276301196763521-r001.fclasm/manifest.json": "4ac8d77a0436da255ce8172d95a39f25e77ac02e44118acffbd5935a30018f85",
+    "Samples/FCL/.formulacad/x-2133276301196763521-r001.fclasm/build.zip": "3b7eb97ff44787c2b91bfc74f05203d333db091b07d6d5d9423539ffd06343f4",
+    "Samples/FCL/.formulacad/x-2133276301196763521-r001.fclasm/cache.zip": "3450cdeff5f37a8b6c2579f6b6cb698b191e9014b5ce6823455d19c2acfadd05",
+    "Samples/FCL/.formulacad/x-2133276301196763521-r001.fclasm/thumb.png": "775462f069d07c9f66576af31f3573e0ad72708cf65b738b3bf69578802eb4fa",
+    "tweets/x-2133276301196763521/revisions/001/images/01.png": "775462f069d07c9f66576af31f3573e0ad72708cf65b738b3bf69578802eb4fa"
+  },
+  "createdAt": "2026-12-19T10:18:22.0609483+00:00"
+}

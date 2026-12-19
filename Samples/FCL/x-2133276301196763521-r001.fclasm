@@ -1,0 +1,44 @@
+#Env Assembly
+// Simplified three-key lever model. The middle key tilts around its balance point.
+param tilt:number=4 input=true name="Middle key lift" min=0 max=6 unit="deg"
+param spacing:number=24 input=true name="Key pitch" min=23 max=28 unit="mm"
+part name=Rail
+ .translate = ((0,0,0))
+ sketch name=RailProfile
+ rect mode=2p p1=(-42,-7) p2=(42,7) filletradius=3
+ endsketch
+ extrude name=RailSolid profile=#RailProfile distance=12 mode=add
+endpart
+part name=Key1
+ .rx = 0
+ .translate = ((-1*$spacing,0,13))
+ sketch name=Blank
+  rect mode=2p p1=(-11,-105) p2=(11,68) filletradius=3
+ endsketch
+ extrude mode=add profile=#Blank distance=9
+endpart
+part name=Key2
+ .rx = $tilt
+ .translate = ((0*$spacing,0,13))
+ sketch name=Blank
+  rect mode=2p p1=(-11,-105) p2=(11,68) filletradius=3
+ endsketch
+ extrude mode=add profile=#Blank distance=9
+endpart
+part name=Key3
+ .rx = 0
+ .translate = ((1*$spacing,0,13))
+ sketch name=Blank
+  rect mode=2p p1=(-11,-105) p2=(11,68) filletradius=3
+ endsketch
+ extrude mode=add profile=#Blank distance=9
+endpart
+part name=PivotBase
+ .translate = ((0,0,-4))
+ sketch name=PivotBaseProfile
+ rect mode=2p p1=(-48,-17) p2=(48,17) filletradius=3
+ circle mode=cr c=(-41,-10) r=3
+ circle mode=cr c=(41,10) r=3
+ endsketch
+ extrude name=PivotBaseSolid profile=#PivotBaseProfile distance=4 mode=add
+endpart
