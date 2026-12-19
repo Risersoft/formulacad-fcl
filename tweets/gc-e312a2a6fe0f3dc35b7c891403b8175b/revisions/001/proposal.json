@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gc-e312a2a6fe0f3dc35b7c891403b8175b",
+  "revision": 1,
+  "sourceId": "gc-library/piston-connecting-rod-assembly-with-piston-pin-1",
+  "text": "That opening in the piston skirt gives a clear view of the hollow wrist pin. Try changing its 22 mm diameter and follow the joint into the connecting rod. #FormulaCAD #EngineDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gc-e312a2a6fe0f3dc35b7c891403b8175b https://grabcad.com/library/piston-connecting-rod-assembly-with-piston-pin-1",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Piston, Connecting Rod, and Wrist Pin Assembly",
+    "description": "A piston and connecting rod with a hollow wrist pin, ring grooves and split big end. Adjust bore, pin size or crank angle to study the layout without a dynamics solver.",
+    "markdown": null,
+    "file": "Samples/FCL/gc-e312a2a6fe0f3dc35b7c891403b8175b-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gc-e312a2a6fe0f3dc35b7c891403b8175b-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "EngineDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gc-e312a2a6fe0f3dc35b7c891403b8175b/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gc-e312a2a6fe0f3dc35b7c891403b8175b-r001.fclasm": "a74e2e79abea4b83c4afeaa86c46f4db54e351ddcbbc87ab3a8a28b6c98adcdb",
+    "Samples/FCL/.formulacad/gc-e312a2a6fe0f3dc35b7c891403b8175b-r001.fclasm/manifest.json": "67409277a7282b4be6c9bad663b29cce89b8215e9e87c07492ef66481a8e7ff4",
+    "Samples/FCL/.formulacad/gc-e312a2a6fe0f3dc35b7c891403b8175b-r001.fclasm/build.zip": "f02714a3c51db71dd1610aa3c7c09984a2d9676098c7515525a2a318c8112cd9",
+    "Samples/FCL/.formulacad/gc-e312a2a6fe0f3dc35b7c891403b8175b-r001.fclasm/cache.zip": "41b7c21b6fd03b8b552ac4e789d459c49e9b9312a3287d51d732836249ea1686",
+    "Samples/FCL/.formulacad/gc-e312a2a6fe0f3dc35b7c891403b8175b-r001.fclasm/thumb.png": "0eed6a23ab7846e670c5a0cec4c4ddc6bbc1bcfa5be82057ea729f40d48eca5f",
+    "tweets/gc-e312a2a6fe0f3dc35b7c891403b8175b/revisions/001/images/01.png": "0eed6a23ab7846e670c5a0cec4c4ddc6bbc1bcfa5be82057ea729f40d48eca5f"
+  },
+  "createdAt": "2026-12-19T10:25:35.4353178+00:00"
+}
