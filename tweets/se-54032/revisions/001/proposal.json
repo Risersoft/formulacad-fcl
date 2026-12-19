@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-54032",
+  "revision": 1,
+  "sourceId": "se-54032",
+  "text": "What does engagement length mean in a pullout calculation? This cutaway lets you explore bolt diameter and engagement as geometry before considering material strength. #FormulaCAD #Fasteners https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-54032 https://engineering.stackexchange.com/questions/54032",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Tapped Collar and Bolt Pullout Assembly",
+    "description": "A cutaway bolt and collar assembly for comparing nominal diameter, pitch and engagement length. Threads are simplified. No pullout or joint strength calculation.",
+    "markdown": null,
+    "file": "Samples/FCL/se-54032-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-54032-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Fasteners"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-54032/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/se-54032-r001.fclasm": "aeb0d6df169dd942cedfb8613c63c8cca23a9ee76dc0cd4a90267290514aeed0",
+    "Samples/FCL/.formulacad/se-54032-r001.fclasm/manifest.json": "9a197a9094fa5db3a0cf8b6af06a1bb113e5d852d6346cb2c6428a27c8d8264d",
+    "Samples/FCL/.formulacad/se-54032-r001.fclasm/build.zip": "6427e47da703356204f04b10db098b2b2baa6b1f7b2e0bf2f26086279c726aaf",
+    "Samples/FCL/.formulacad/se-54032-r001.fclasm/cache.zip": "f84e89fe205174d770e1abd7ac6fdfb56ff82d8a67ff14a3c508bbd7cad3f136",
+    "Samples/FCL/.formulacad/se-54032-r001.fclasm/thumb.png": "97b2653c8441048cd9749635565b182ffd85e56ee99fa088809e7e46a6e15d08",
+    "tweets/se-54032/revisions/001/images/01.png": "97b2653c8441048cd9749635565b182ffd85e56ee99fa088809e7e46a6e15d08"
+  },
+  "createdAt": "2026-12-19T10:05:45.647212+00:00"
+}

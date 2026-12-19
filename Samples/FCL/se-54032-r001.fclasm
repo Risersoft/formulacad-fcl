@@ -1,0 +1,157 @@
+#Env Assembly
+
+// Fastener Pullout Assembly: Stepped Tapped Housing, Load-Bearing Spacer Collar, and Mating Hex-Head Bolt
+
+param nom_dia:number=16mm input=true name="Nominal Thread Diameter" group="Fastener" unit="mm" min=8 max=32 step=2 notes="Nominal major diameter of the mating bolt"
+param pitch:number=2mm input=true name="Thread Pitch" group="Fastener" unit="mm" min=1 max=4 step=0.5 notes="Simplified thread pitch driving minor diameter, relief groove, and tip clearance"
+param tapped_wall:number=9mm input=true name="Tapped Wall Thickness" group="Housing" unit="mm" min=4 max=20 step=1 notes="Radial wall thickness around the nominal thread diameter in the stepped boss"
+param engage_factor:number=1.5 input=true name="Engagement Ratio (Le/d)" group="Fastener" min=1.0 max=3.0 step=0.1 notes="Multiplier linking thread engagement length to nominal diameter"
+param collar_wall:number=10mm input=true name="Spacer Collar Wall" group="Collar" unit="mm" min=5 max=20 step=1 notes="Radial wall thickness of the load-bearing spacer collar"
+param collar_flange_thk:number=10mm input=true name="Collar Flange Thickness" group="Collar" unit="mm" min=5 max=20 step=1 notes="Thickness of the collar upper load-bearing flange"
+param base_flange_thk:number=12mm input=true name="Housing Base Thickness" group="Housing" unit="mm" min=6 max=24 step=1 notes="Thickness of the stepped housing lower mounting flange"
+
+// Derived geometric and clearance parameters
+params engage_len=@($engage_factor * $nom_dia)
+params thread_depth=@(0.54 * $pitch)
+params tap_minor_dia=@($nom_dia - 2 * $thread_depth)
+params tip_clearance=@(2 * $pitch)
+params boss_root_pad=4
+params boss_height=@($engage_len + $tip_clearance + $boss_root_pad)
+params bore_depth=@($engage_len + $tip_clearance)
+params boss_od=@($nom_dia + 2 * $tapped_wall)
+
+// Shear-zone clearances linked to bolt size and pitch
+params shear_radial_clr=@(0.35 * $nom_dia + 1.5 * $pitch)
+params shear_axial_clr=@(0.4 * $nom_dia + $pitch)
+
+// Spacer collar dimensions
+params collar_id=@($boss_od + 2 * $shear_radial_clr)
+params collar_od=@($collar_id + 2 * $collar_wall)
+params collar_bolt_bore=@($nom_dia + 1.5)
+params collar_or=@($collar_od / 2)
+params collar_ir=@($collar_id / 2)
+params collar_br=@($collar_bolt_bore / 2)
+params collar_standoff_h=@($boss_height + $shear_axial_clr)
+params collar_total_h=@($collar_standoff_h + $collar_flange_thk)
+
+// Stepped housing dimensions
+params housing_step_h=@(0.5 * $base_flange_thk)
+params housing_step_od=@($collar_od + 12)
+params base_size=@($housing_step_od + 36)
+params mount_hole_offset=@($base_size / 2 - 12)
+params mount_hole_r=4.5
+
+// Assembly Z-stack coordinates
+params z_seat=@($base_flange_thk + $housing_step_h)
+params z_boss_top=@($z_seat + $boss_height)
+params z_bore_bottom=@($z_boss_top - $bore_depth)
+params z_collar_top=@($z_seat + $collar_total_h)
+
+// Mating hex-head bolt dimensions
+params hex_waf=@(1.5 * $nom_dia)
+params hex_r=@($hex_waf / @Sqrt(3))
+params washer_h=@(0.1 * $nom_dia)
+params head_h=@(0.65 * $nom_dia)
+params shank_unthreaded_len=@($collar_flange_thk + $shear_axial_clr)
+params bolt_total_underhead=@($shank_unthreaded_len + $engage_len)
+params z_bolt_tip=@($z_collar_top - $bolt_total_underhead)
+
+// 1. Stepped Tapped Housing Block
+part name=TappedHousing
+    .translate = ((0, 0, 0))
+
+    sketch name=HousingBase
+        rect mode=plw point1=(-$base_size / 2, -$base_size / 2) length=$base_size width=$base_size filletradius=6
+        circle mode=cr centre=(-$mount_hole_offset, -$mount_hole_offset) radius=$mount_hole_r
+        circle mode=cr centre=($mount_hole_offset, -$mount_hole_offset) radius=$mount_hole_r
+        circle mode=cr centre=($mount_hole_offset, $mount_hole_offset) radius=$mount_hole_r
+        circle mode=cr centre=(-$mount_hole_offset, $mount_hole_offset) radius=$mount_hole_r
+    endsketch
+    extrude profile=#HousingBase distance=$base_flange_thk mode=add
+
+    sketch name=HousingStep on=@PlaneVor(((0, 0, 1)), (0, 0, $base_flange_thk - 0.5))
+        circle mode=cr centre=(0, 0) radius=@($housing_step_od / 2)
+    endsketch
+    extrude profile=#HousingStep distance=@($housing_step_h + 0.5) mode=add
+
+    sketch name=HousingBoss on=@PlaneVor(((0, 0, 1)), (0, 0, $z_seat - 0.5))
+        circle mode=cr centre=(0, 0) radius=@($boss_od / 2)
+    endsketch
+    extrude profile=#HousingBoss distance=@($boss_height + 0.5) mode=add
+
+    sketch name=TappedBoreCut on=@PlaneVor(((0, 0, 1)), (0, 0, $z_bore_bottom))
+        circle mode=cr centre=(0, 0) radius=@($tap_minor_dia / 2)
+    endsketch
+    extrude profile=#TappedBoreCut distance=@($bore_depth + 1) mode=cut
+
+    sketch name=LeadInCounterbore on=@PlaneVor(((0, 0, 1)), (0, 0, $z_boss_top - $pitch))
+        circle mode=cr centre=(0, 0) radius=@($nom_dia / 2 + 0.6)
+    endsketch
+    extrude profile=#LeadInCounterbore distance=@($pitch + 1) mode=cut
+
+    tag name=HousingTop sel=faces.top color="steelblue"
+    tag name=HousingBottom sel=faces.bottom color="steelblue"
+    tag name=HousingLeft sel=faces.left color="steelblue"
+    tag name=HousingRight sel=faces.right color="steelblue"
+    tag name=HousingFront sel=faces.front color="steelblue"
+    tag name=HousingBack sel=faces.back color="steelblue"
+endpart
+
+// 2. Load-Bearing Spacer Collar (240-deg C-collar open across 255-to-15 deg facing camera to expose boss height and shear-zone clearances)
+part name=SpacerCollar
+    .translate = ((0, 0, $z_seat))
+
+    sketch name=CollarWall
+        polygon pointlist=[@Polar($collar_or, 15), @Polar($collar_or, 30), @Polar($collar_or, 45), @Polar($collar_or, 60), @Polar($collar_or, 75), @Polar($collar_or, 90), @Polar($collar_or, 105), @Polar($collar_or, 120), @Polar($collar_or, 135), @Polar($collar_or, 150), @Polar($collar_or, 165), @Polar($collar_or, 180), @Polar($collar_or, 195), @Polar($collar_or, 210), @Polar($collar_or, 225), @Polar($collar_or, 240), @Polar($collar_or, 255), @Polar($collar_ir, 255), @Polar($collar_ir, 240), @Polar($collar_ir, 225), @Polar($collar_ir, 210), @Polar($collar_ir, 195), @Polar($collar_ir, 180), @Polar($collar_ir, 165), @Polar($collar_ir, 150), @Polar($collar_ir, 135), @Polar($collar_ir, 120), @Polar($collar_ir, 105), @Polar($collar_ir, 90), @Polar($collar_ir, 75), @Polar($collar_ir, 60), @Polar($collar_ir, 45), @Polar($collar_ir, 30), @Polar($collar_ir, 15)]
+    endsketch
+    extrude profile=#CollarWall distance=@($collar_standoff_h + 0.5) mode=add
+
+    sketch name=CollarFlange on=@PlaneVor(((0, 0, 1)), (0, 0, $collar_standoff_h))
+        polygon pointlist=[@Polar($collar_or, 15), @Polar($collar_or, 30), @Polar($collar_or, 45), @Polar($collar_or, 60), @Polar($collar_or, 75), @Polar($collar_or, 90), @Polar($collar_or, 105), @Polar($collar_or, 120), @Polar($collar_or, 135), @Polar($collar_or, 150), @Polar($collar_or, 165), @Polar($collar_or, 180), @Polar($collar_or, 195), @Polar($collar_or, 210), @Polar($collar_or, 225), @Polar($collar_or, 240), @Polar($collar_or, 255), @Polar($collar_br, 255), @Polar($collar_br, 240), @Polar($collar_br, 225), @Polar($collar_br, 210), @Polar($collar_br, 195), @Polar($collar_br, 180), @Polar($collar_br, 165), @Polar($collar_br, 150), @Polar($collar_br, 135), @Polar($collar_br, 120), @Polar($collar_br, 105), @Polar($collar_br, 90), @Polar($collar_br, 75), @Polar($collar_br, 60), @Polar($collar_br, 45), @Polar($collar_br, 30), @Polar($collar_br, 15)]
+    endsketch
+    extrude profile=#CollarFlange distance=$collar_flange_thk mode=add
+
+    tag name=CollarTop sel=faces.top color="orange"
+    tag name=CollarBottom sel=faces.bottom color="orange"
+    tag name=CollarLeft sel=faces.left color="orange"
+    tag name=CollarRight sel=faces.right color="orange"
+    tag name=CollarFront sel=faces.front color="orange"
+    tag name=CollarBack sel=faces.back color="orange"
+endpart
+
+// 3. Mating Hex-Head Bolt
+part name=HexBolt
+    .translate = ((0, 0, $z_bolt_tip))
+
+    sketch name=BoltThreadEnv
+        circle mode=cr centre=(0, 0) radius=@($nom_dia / 2)
+    endsketch
+    extrude profile=#BoltThreadEnv distance=$engage_len mode=add
+
+    sketch name=BoltReliefNeck on=@PlaneVor(((0, 0, 1)), (0, 0, $engage_len - 0.2))
+        circle mode=cr centre=(0, 0) radius=@($tap_minor_dia / 2)
+    endsketch
+    extrude profile=#BoltReliefNeck distance=@($pitch + 0.4) mode=add
+
+    sketch name=BoltShank on=@PlaneVor(((0, 0, 1)), (0, 0, $engage_len + $pitch))
+        circle mode=cr centre=(0, 0) radius=@($nom_dia / 2)
+    endsketch
+    extrude profile=#BoltShank distance=@($shank_unthreaded_len - $pitch + 0.2) mode=add
+
+    sketch name=BoltWasherFace on=@PlaneVor(((0, 0, 1)), (0, 0, $bolt_total_underhead))
+        circle mode=cr centre=(0, 0) radius=@($hex_waf / 2)
+    endsketch
+    extrude profile=#BoltWasherFace distance=@($washer_h + 0.2) mode=add
+
+    sketch name=BoltHexHead on=@PlaneVor(((0, 0, 1)), (0, 0, $bolt_total_underhead + $washer_h))
+        polygon pointlist=[@Polar($hex_r, 0), @Polar($hex_r, 60), @Polar($hex_r, 120), @Polar($hex_r, 180), @Polar($hex_r, 240), @Polar($hex_r, 300)]
+    endsketch
+    extrude profile=#BoltHexHead distance=$head_h mode=add
+
+    tag name=BoltTop sel=faces.top color="gold"
+    tag name=BoltBottom sel=faces.bottom color="gold"
+    tag name=BoltLeft sel=faces.left color="gold"
+    tag name=BoltRight sel=faces.right color="gold"
+    tag name=BoltFront sel=faces.front color="gold"
+    tag name=BoltBack sel=faces.back color="gold"
+endpart
