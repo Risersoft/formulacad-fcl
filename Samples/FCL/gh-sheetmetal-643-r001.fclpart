@@ -1,0 +1,16 @@
+#Env Part
+param lip:number=7 input=true min=5 max=18 name="Short flange length" unit="mm"
+param gauge:number=1.2 input=true min=1 max=2 name="Sheet thickness" unit="mm"
+param long_leg:number=32 input=true min=20 max=50 name="Rear wall length" unit="mm"
+sketch name=Web
+ rect mode=2p p1=(0,0) p2=(115,48)
+endsketch
+sheetmetal name=Base profile=#Web thickness=$gauge density=7850
+flange name=ShortLip parent=#Base edge="faces.top[0].edges.back[0]" length=$lip radius=2 angle=90 direction=up kfactor=0.42
+flange name=LongLeg parent=#Base edge="faces.top[0].edges.front[0]" length=$long_leg radius=2 angle=90 direction=up kfactor=0.42
+sketch name=Mounts
+ circle c=(15,24) r=4 mode=cr
+ circle c=(100,24) r=4 mode=cr
+ rect mode=2p p1=(38,16) p2=(77,32) filletradius=6
+endsketch
+extrude mode=cut profile=#Mounts panel=#Base distance=@(-$gauge)

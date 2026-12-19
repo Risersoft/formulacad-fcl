@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gh-sheetmetal-643",
+  "revision": 1,
+  "sourceId": "gh-sheetmetal-643",
+  "text": "A 7 mm lip on one side and a 32 mm wall on the other. Vary the short flange and see how much of the channel profile changes while the slot stays put. #FormulaCAD #SheetMetal https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gh-sheetmetal-643 https://github.com/shaise/FreeCAD_SheetMetal/issues/643",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Part",
+    "name": "Short Return Flange Study",
+    "description": "An asymmetric channel with a short lip, a taller wall and a slotted web. Change the two flange lengths independently. Minimum formable lengths depend on tooling.",
+    "markdown": null,
+    "file": "Samples/FCL/gh-sheetmetal-643-r001.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gh-sheetmetal-643-r001.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "SheetMetal"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gh-sheetmetal-643/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gh-sheetmetal-643-r001.fclpart": "59874214dd3ef5a33c214b40a9a26d1784c7217da26238cb8c062fa4fb273da6",
+    "Samples/FCL/.formulacad/gh-sheetmetal-643-r001.fclpart/manifest.json": "7fbad20cb93865ec609912513bb66cc98d75659f414bbb7df16d4711914a5ba2",
+    "Samples/FCL/.formulacad/gh-sheetmetal-643-r001.fclpart/build.zip": "246dace9fd24a9df4077cad060e19b4ed9f0701146821fab10fe9c1fb7e42d1f",
+    "Samples/FCL/.formulacad/gh-sheetmetal-643-r001.fclpart/cache.zip": "7929eb97d4827d4d336b422a8f19d55d01f1a89d5206f746d6c04f1b77b7e416",
+    "Samples/FCL/.formulacad/gh-sheetmetal-643-r001.fclpart/thumb.png": "6fa6f6b3f0ee318e9074ec30aebb30bd22f5303b6a27c5562c54d9cfe968cad7",
+    "tweets/gh-sheetmetal-643/revisions/001/images/01.png": "6fa6f6b3f0ee318e9074ec30aebb30bd22f5303b6a27c5562c54d9cfe968cad7"
+  },
+  "createdAt": "2026-12-19T10:18:51.2106796+00:00"
+}
