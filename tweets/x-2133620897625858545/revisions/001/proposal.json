@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2133620897625858545",
+  "revision": 1,
+  "sourceId": "2133620897625858545",
+  "text": "Count the pins, then count the lobes. This cycloidal reducer layout puts 11 lobes inside a ring of 12 pins. Open the model to see how the two counts are linked. #FormulaCAD #Mechanisms https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2133620897625858545 https://x.com/i/web/status/2133620897625858545",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cycloidal Speed Reducer Assembly",
+    "description": "An eleven-lobe disk inside a ring of twelve pins, with an eccentric and output carrier. The profile uses sampled points. This layout does not verify running clearances.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2133620897625858545-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2133620897625858545-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Mechanisms"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2133620897625858545/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2133620897625858545-r001.fclasm": "773ca185dba2368c288f857db0c6dac9de8ea54d33702b2e6530e5284ae8432d",
+    "Samples/FCL/.formulacad/x-2133620897625858545-r001.fclasm/manifest.json": "bd05b3ab0a055e52b1b9d410a63c8a4ddc5e12fe89cdd1215883f1baa1c5aa19",
+    "Samples/FCL/.formulacad/x-2133620897625858545-r001.fclasm/build.zip": "1fd4160b71a7f56c2de3a37edb417b30b7a8e2788ec5dfc1e2fb583752f977f4",
+    "Samples/FCL/.formulacad/x-2133620897625858545-r001.fclasm/cache.zip": "166c374c6ecc449eae959d4878a012bfa16ee13a0de38e7a31725f22be643b79",
+    "Samples/FCL/.formulacad/x-2133620897625858545-r001.fclasm/thumb.png": "df4ed84ef86a943ca77842f3392e5718506a99fa99dfd3694c320e779295f7c3",
+    "tweets/x-2133620897625858545/revisions/001/images/01.png": "df4ed84ef86a943ca77842f3392e5718506a99fa99dfd3694c320e779295f7c3"
+  },
+  "createdAt": "2026-12-19T10:12:58.2440338+00:00"
+}
