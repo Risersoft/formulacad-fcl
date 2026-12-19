@@ -1,0 +1,16 @@
+#Env Part
+param height:number=58 input=true min=50 max=85 unit="mm" name="Wall length"
+param notch:number=32 input=true min=18 max=45 unit="mm" name="Opening width"
+sketch name=Foot
+ rect mode=2p p1=(0,0) p2=(110,48)
+ circle mode=cr c=(16,23) r=5
+ circle mode=cr c=(94,23) r=5
+endsketch
+sheetmetal name=Base profile=#Foot thickness=2 density=7850
+flange name=Wall parent=#Base edge="faces.top[0].edges.back[0]" length=$height radius=3 angle=90 direction=up kfactor=0.4
+sketch name=Window
+ rect mode=2p p1=(55-$notch/2,10) p2=(55+$notch/2,$height-9) filletradius=5
+ circle c=(16,26) r=6 mode=cr
+ circle c=(94,26) r=6 mode=cr
+endsketch
+extrude mode=cut panel=#Wall profile=#Window distance=-2
