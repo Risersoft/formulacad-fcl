@@ -1,0 +1,115 @@
+#Env Assembly
+
+// Shared user-editable engineering parameters (mm)
+param motor_frame:number=42.3 input=true name="Motor Frame Width" group="Motor & Bolt Pattern" unit="mm" min=35.0 max=60.0 step=0.1
+param bolt_circle_d:number=43.84 input=true name="Bolt Circle Diameter" group="Motor & Bolt Pattern" unit="mm" min=32.0 max=65.0 step=0.01
+param pilot_d:number=22.4 input=true name="Pilot Bore Diameter" group="Motor & Bolt Pattern" unit="mm" min=18.0 max=32.0 step=0.1
+param bolt_hole_d:number=3.4 input=true name="Mounting Hole Diameter" group="Motor & Bolt Pattern" unit="mm" min=2.5 max=6.0 step=0.1
+
+param wall_thk:number=6 input=true name="Wall Thickness" group="Structure" unit="mm" min=3.0 max=12.0 step=0.5
+param rail_len:number=90.0 input=true name="Base Rail Length" group="Structure" unit="mm" min=60.0 max=150.0 step=5.0
+param rail_slot_d:number=5.5 input=true name="Rail Slot Width" group="Structure" unit="mm" min=4.0 max=8.0 step=0.5
+
+param shaft_d:number=5.0 input=true name="Shaft Bore Diameter" group="Shaft Coupler" unit="mm" min=4.0 max=10.0 step=0.5
+param coupler_od:number=19.0 input=true name="Coupler Outer Diameter" group="Shaft Coupler" unit="mm" min=14.0 max=30.0 step=1.0
+param coupler_len:number=25.0 input=true name="Coupler Length" group="Shaft Coupler" unit="mm" min=16.0 max=40.0 step=1.0
+
+// Derived alignment and clearance parameters
+params inner_span=@Max($motor_frame + 4, $bolt_circle_d * 0.70710678 + $bolt_hole_d + 6)
+params flange_w=@($inner_span + 2 * $wall_thk)
+params flange_h=@Max($motor_frame + 8, $bolt_circle_d * 0.70710678 + $bolt_hole_d + 8)
+params axis_z=@($wall_thk + $flange_h / 2)
+
+params rail_wing_w=16
+params rail_w=@($wall_thk + $rail_wing_w)
+params slot_margin=6, slot_web=8
+params slot_x0=@($wall_thk + $slot_margin)
+params slot_x3=@($rail_len - $slot_margin)
+params slot_mid=@(($slot_x0 + $slot_x3) / 2)
+params slot_x1=@($slot_mid - $slot_web / 2)
+params slot_x2=@($slot_mid + $slot_web / 2)
+
+params coupler_gap=4
+params hub_len=@($coupler_len * 0.25)
+params waist_r=@($coupler_od / 2 - 0.8)
+params collar_ir=@(($shaft_d / 2 + $waist_r) / 2)
+
+// 1. Vertical NEMA-17 Mounting Flange (X = 0 .. wall_thk, Z = wall_thk .. wall_thk + flange_h)
+part name=MountingFlange
+    .rx = 90
+    .rz = 90
+    .translate = ((0, 0, $wall_thk))
+
+    sketch name=FlangeProfile
+        rect name=OuterPlate mode=2p p1=(-$flange_w / 2, 0) p2=($flange_w / 2, $flange_h) fr=@($wall_thk * 0.4)
+        circle name=PilotBore mode=cr c=(0, $flange_h / 2) r=@($pilot_d / 2)
+        circle name=MountBolt mode=cr qty=4 c=($bolt_circle_d / 2 * @CosDeg(45 + ($index - 1) * 90), $flange_h / 2 + $bolt_circle_d / 2 * @SinDeg(45 + ($index - 1) * 90)) r=@($bolt_hole_d / 2)
+    endsketch
+
+    extrude name=FlangeSolid profile=#FlangeProfile distance=$wall_thk mode=add
+endpart
+
+// 2. Twin Gusseted Side Brackets (flanking motor clearance span behind flange)
+part name=SideBracket qty=2
+    .rx = 90
+    .translate = ((0, @If($index == 1, -$inner_span / 2, $inner_span / 2 + $wall_thk), $wall_thk))
+
+    params top_land=@($wall_thk + 6), heel_h=@($wall_thk + 4), r_light=@(@Min($flange_h, $rail_len - $wall_thk) * 0.13)
+
+    sketch name=BracketProfile
+        pline name=GussetWeb closed=true pointlist=[($wall_thk, 0), ($rail_len - 2, 0), ($rail_len - 2, $heel_h), ($wall_thk + $top_land, $flange_h), ($wall_thk, $flange_h)]
+        circle name=LighteningHole mode=cr c=($wall_thk + ($rail_len - $wall_thk) * 0.28, $flange_h * 0.34) r=$r_light
+    endsketch
+
+    extrude name=BracketSolid profile=#BracketProfile distance=$wall_thk mode=add
+endpart
+
+// 3. Twin Slotted Base Rails (Z = 0 .. wall_thk, outward mounting wings)
+part name=BaseRail qty=2 newdef=true
+    params side=@If($index == 1, -1, 1)
+    .translate = ((0, $side * ($inner_span / 2 + $rail_w / 2), 0))
+
+    params slot_y=@($side * ($wall_thk / 2)), slot_fr=@($rail_slot_d * 0.48)
+
+    sketch name=RailProfile
+        rect name=RailBody mode=2p p1=(0, -$rail_w / 2) p2=($rail_len, $rail_w / 2) fr=@($wall_thk * 0.5)
+        rect name=FrontSlot mode=2p p1=($slot_x0, $slot_y - $rail_slot_d / 2) p2=($slot_x1, $slot_y + $rail_slot_d / 2) fr=$slot_fr
+        rect name=RearSlot mode=2p p1=($slot_x2, $slot_y - $rail_slot_d / 2) p2=($slot_x3, $slot_y + $rail_slot_d / 2) fr=$slot_fr
+    endsketch
+
+    extrude name=RailSolid profile=#RailProfile distance=$wall_thk mode=add
+endpart
+
+// 4. Cylindrical Shaft-Coupler Collar (concentric with pilot bore on output side)
+part name=ShaftCoupler
+    .ry = 90
+    .translate = ((-$coupler_gap - $coupler_len, 0, $axis_z))
+
+    sketch name=SleeveProfile
+        circle name=SleeveOD mode=cr c=(0, 0) r=$waist_r
+        circle name=ShaftBore mode=cr c=(0, 0) r=@($shaft_d / 2)
+    endsketch
+    extrude name=SleeveSolid profile=#SleeveProfile distance=$coupler_len mode=add
+
+    sketch name=FrontHubProfile on=@PlaneVor(((0, 0, 1)), (0, 0, 1))
+        circle name=FrontHubOD mode=cr c=(0, 0) r=@($coupler_od / 2)
+        circle name=FrontHubID mode=cr c=(0, 0) r=$collar_ir
+    endsketch
+    extrude name=FrontHub profile=#FrontHubProfile distance=$hub_len mode=add
+
+    sketch name=RearHubProfile on=@PlaneVor(((0, 0, 1)), (0, 0, $coupler_len - 1 - $hub_len))
+        circle name=RearHubOD mode=cr c=(0, 0) r=@($coupler_od / 2)
+        circle name=RearHubID mode=cr c=(0, 0) r=$collar_ir
+    endsketch
+    extrude name=RearHub profile=#RearHubProfile distance=$hub_len mode=add
+
+    sketch name=FrontSetScrew on=@PlaneVor(((0, 1, 0)), (0, -$coupler_od / 2 - 1, 1 + $hub_len / 2))
+        circle name=SetScrew1 mode=cr c=(0, 0) r=1.6
+    endsketch
+    extrude name=FrontSetScrewCut profile=#FrontSetScrew distance=@($coupler_od / 2 + 1) mode=cut
+
+    sketch name=RearSetScrew on=@PlaneVor(((0, 1, 0)), (0, -$coupler_od / 2 - 1, $coupler_len - 1 - $hub_len / 2))
+        circle name=SetScrew2 mode=cr c=(0, 0) r=1.6
+    endsketch
+    extrude name=RearSetScrewCut profile=#RearSetScrew distance=@($coupler_od / 2 + 1) mode=cut
+endpart
