@@ -3,7 +3,7 @@
   "id": "x-2133940358618939628",
   "currentRevision": 1,
   "revisionHash": "868fa82a9c6705e9f7dcb84ed4af77cccefe2e6fb5a1cf0acc47182e67b2df55",
-  "status": "approved",
+  "status": "publishing",
   "reviews": [
     {
       "revision": 1,
@@ -23,6 +23,19 @@
   },
   "galleryApproval": null,
   "publication": {
-    "attempts": []
+    "attempts": [
+      {
+        "traceId": "95ca0c728aad7b8f77f6e4cbadbbaf0a",
+        "id": "b241703bf6e4479ab603cab8b010dbaf",
+        "revision": 1,
+        "revisionHash": "868fa82a9c6705e9f7dcb84ed4af77cccefe2e6fb5a1cf0acc47182e67b2df55",
+        "status": "publishing",
+        "startedAt": "2026-12-20T13:43:44.9535725+00:00",
+        "completedAt": null,
+        "postId": "",
+        "postUrl": "",
+        "error": ""
+      }
+    ]
   }
 }
