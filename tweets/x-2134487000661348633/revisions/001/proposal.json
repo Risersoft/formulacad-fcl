@@ -1,0 +1,75 @@
+{
+  "capabilities": [],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2134487000661348633",
+      "text": "CAD Studio is a native macOS CAD studio where Claude Code or Codex writes parametric build123d scripts for you: describe a part, get a 3MF ready for your slicer, an ISO technical drawing, a print plate, and version history you can compare in 3D.\n\nhttps://t.co/u6u1g96mJ3",
+      "query": "(CadQuery OR build123d OR OpenSCAD) (\u0022sheet metal\u0022 OR drawing OR enclosure)",
+      "retrievedAt": "2026-12-20T19:41:51.3107599+00:00",
+      "createdAt": "2026-12-20T03:12:12+00:00",
+      "likes": 23,
+      "reposts": 2,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "bundled:engineering/fixturepresentation.fcldraw",
+      "sampleReason": "Reuses the bundled FixturePresentation.fcldraw sample directly, which defines an A4 landscape ISO title-block sheet placing both #Assembled and #Exploded associative trimetric views at 0.7 scale.",
+      "name": "ISO Assembled and Exploded Fixture Drawing",
+      "sourceId": "2134487000661348633",
+      "reason": "This recent post (23 likes, 2 reposts, 1 reply) highlights script-driven parametric CAD that produces both 3D parts and ISO technical drawings. It offers stronger engineering specificity than higher-like generic AI repository listicles on X, making it a strong fit for showcasing FormulaCAD\u0027s declarative drawing sheet workflow.",
+      "cadIdea": "Demonstrate how a declarative #Env Draw document generates an ISO A4 landscape sheet containing associative assembled and exploded trimetric wireframe views from a single presentation reference, keeping documentation synchronized with model geometry.",
+      "environment": "Draw"
+    },
+    "hashtags": [],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:engineering/fixturepresentation.fcldraw",
+    "fingerprint": "f1095c4624b1505975880ac632b970c9f8e78d9af6f316a386b1ad5706e6a620",
+    "kind": "bundled",
+    "key": "fixture-presentation-drawing",
+    "file": "engineering/FixturePresentation.fcldraw",
+    "name": "Presentation Snapshot Drawing",
+    "description": "Assembled and exploded associative snapshots on one sheet.",
+    "url": "https://formulacad.com/Sample/View/fixture-presentation-drawing",
+    "imageUrl": "https://formulacad.com/samples/images/fixture-presentation-drawing.png"
+  },
+  "version": 1,
+  "id": "x-2134487000661348633",
+  "revision": 1,
+  "sourceId": "2134487000661348633",
+  "text": "Pair assembled and exploded fixture views on one A4 landscape ISO sheet. Defined in text, both 0.7-scale trimetric views stay associative. Explore the live model. #FormulaCAD #CAD #TechnicalDrawing https://formulacad.com/Sample/View/fixture-presentation-drawing https://x.com/i/web/status/2134487000661348633",
+  "notes": "Existing published sample; review contextual copy and media. Reuses the bundled FixturePresentation.fcldraw sample directly, which defines an A4 landscape ISO title-block sheet placing both #Assembled and #Exploded associative trimetric views at 0.7 scale.",
+  "sample": {
+    "env": null,
+    "name": "Presentation Snapshot Drawing",
+    "description": "Assembled and exploded associative snapshots on one sheet.",
+    "markdown": null,
+    "file": "engineering/FixturePresentation.fcldraw",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2134487000661348633/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2134487000661348633/revisions/001/images/01.png": "2833fb4eba9cd519ab4dcd9961945d50b172bec71fc6df63866632f27fe1ce5d"
+  },
+  "createdAt": "2026-12-20T19:52:47.4345003+00:00"
+}
