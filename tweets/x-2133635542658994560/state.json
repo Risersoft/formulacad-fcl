@@ -3,9 +3,31 @@
   "id": "x-2133635542658994560",
   "currentRevision": 1,
   "revisionHash": "bb18d9382e68e2b8559350fbab27f58f3709e4a0c38daa9e3355878d6be64018",
-  "status": "pendingReview",
-  "reviews": [],
-  "approval": null,
+  "status": "approved",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "bb18d9382e68e2b8559350fbab27f58f3709e4a0c38daa9e3355878d6be64018",
+      "reviewer": "console-owner (batch)",
+      "decision": "accepted",
+      "comment": "Owner approved this reviewed batch.",
+      "reviewedAt": "2026-12-20T13:22:26.0112688+00:00"
+    }
+  ],
+  "approval": {
+    "kind": "human",
+    "revision": 1,
+    "revisionHash": "bb18d9382e68e2b8559350fbab27f58f3709e4a0c38daa9e3355878d6be64018",
+    "approvedBy": "console-owner (batch)",
+    "approvedAt": "2026-12-20T13:25:30.3174634+00:00"
+  },
+  "galleryApproval": {
+    "kind": "human",
+    "revision": 1,
+    "revisionHash": "bb18d9382e68e2b8559350fbab27f58f3709e4a0c38daa9e3355878d6be64018",
+    "approvedBy": "console-owner (batch)",
+    "approvedAt": "2026-12-20T13:25:30.3174634+00:00"
+  },
   "publication": {
     "attempts": []
   }

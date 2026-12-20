@@ -3,9 +3,31 @@
   "id": "gh-freecad-28338",
   "currentRevision": 1,
   "revisionHash": "a7fb06519ad3e59bb23ce3e9d9c2583e49173ffbecbc53468d54a06eb5c2b9fc",
-  "status": "pendingReview",
-  "reviews": [],
-  "approval": null,
+  "status": "approved",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "a7fb06519ad3e59bb23ce3e9d9c2583e49173ffbecbc53468d54a06eb5c2b9fc",
+      "reviewer": "console-owner (batch)",
+      "decision": "accepted",
+      "comment": "Owner approved this reviewed batch.",
+      "reviewedAt": "2026-12-20T13:22:14.8754269+00:00"
+    }
+  ],
+  "approval": {
+    "kind": "human",
+    "revision": 1,
+    "revisionHash": "a7fb06519ad3e59bb23ce3e9d9c2583e49173ffbecbc53468d54a06eb5c2b9fc",
+    "approvedBy": "console-owner (batch)",
+    "approvedAt": "2026-12-20T13:24:37.648046+00:00"
+  },
+  "galleryApproval": {
+    "kind": "human",
+    "revision": 1,
+    "revisionHash": "a7fb06519ad3e59bb23ce3e9d9c2583e49173ffbecbc53468d54a06eb5c2b9fc",
+    "approvedBy": "console-owner (batch)",
+    "approvedAt": "2026-12-20T13:24:37.648046+00:00"
+  },
   "publication": {
     "attempts": []
   }

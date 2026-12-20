@@ -3,9 +3,31 @@
   "id": "gc-d1949feb8932890f70febb35fd3f5db7",
   "currentRevision": 1,
   "revisionHash": "e651531d93b8a0758d719883214ffc696a28d5f717b50adb182ed5c59b5e9af6",
-  "status": "pendingReview",
-  "reviews": [],
-  "approval": null,
+  "status": "approved",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "e651531d93b8a0758d719883214ffc696a28d5f717b50adb182ed5c59b5e9af6",
+      "reviewer": "console-owner (batch)",
+      "decision": "accepted",
+      "comment": "Owner approved this reviewed batch.",
+      "reviewedAt": "2026-12-20T13:22:31.5674207+00:00"
+    }
+  ],
+  "approval": {
+    "kind": "human",
+    "revision": 1,
+    "revisionHash": "e651531d93b8a0758d719883214ffc696a28d5f717b50adb182ed5c59b5e9af6",
+    "approvedBy": "console-owner (batch)",
+    "approvedAt": "2026-12-20T13:25:53.0458944+00:00"
+  },
+  "galleryApproval": {
+    "kind": "human",
+    "revision": 1,
+    "revisionHash": "e651531d93b8a0758d719883214ffc696a28d5f717b50adb182ed5c59b5e9af6",
+    "approvedBy": "console-owner (batch)",
+    "approvedAt": "2026-12-20T13:25:53.0458944+00:00"
+  },
   "publication": {
     "attempts": []
   }

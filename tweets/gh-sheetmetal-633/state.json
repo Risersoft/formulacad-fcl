@@ -3,9 +3,31 @@
   "id": "gh-sheetmetal-633",
   "currentRevision": 1,
   "revisionHash": "42c7a7b5ffdccf3bb1ae204e682c0e3299c1a2ff57507b6fd8e7ee7dae29031e",
-  "status": "pendingReview",
-  "reviews": [],
-  "approval": null,
+  "status": "approved",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "42c7a7b5ffdccf3bb1ae204e682c0e3299c1a2ff57507b6fd8e7ee7dae29031e",
+      "reviewer": "console-owner (batch)",
+      "decision": "accepted",
+      "comment": "Owner approved this reviewed batch.",
+      "reviewedAt": "2026-12-20T13:22:59.3392524+00:00"
+    }
+  ],
+  "approval": {
+    "kind": "human",
+    "revision": 1,
+    "revisionHash": "42c7a7b5ffdccf3bb1ae204e682c0e3299c1a2ff57507b6fd8e7ee7dae29031e",
+    "approvedBy": "console-owner (batch)",
+    "approvedAt": "2026-12-20T13:28:15.6689246+00:00"
+  },
+  "galleryApproval": {
+    "kind": "human",
+    "revision": 1,
+    "revisionHash": "42c7a7b5ffdccf3bb1ae204e682c0e3299c1a2ff57507b6fd8e7ee7dae29031e",
+    "approvedBy": "console-owner (batch)",
+    "approvedAt": "2026-12-20T13:28:15.6689246+00:00"
+  },
   "publication": {
     "attempts": []
   }

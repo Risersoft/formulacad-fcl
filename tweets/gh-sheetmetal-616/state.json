@@ -3,9 +3,31 @@
   "id": "gh-sheetmetal-616",
   "currentRevision": 1,
   "revisionHash": "817feccde869aab9e69930b90ff98d3bc22d5e31192ff051a121956ca5268043",
-  "status": "pendingReview",
-  "reviews": [],
-  "approval": null,
+  "status": "approved",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "817feccde869aab9e69930b90ff98d3bc22d5e31192ff051a121956ca5268043",
+      "reviewer": "console-owner (batch)",
+      "decision": "accepted",
+      "comment": "Owner approved this reviewed batch.",
+      "reviewedAt": "2026-12-20T13:22:37.2589367+00:00"
+    }
+  ],
+  "approval": {
+    "kind": "human",
+    "revision": 1,
+    "revisionHash": "817feccde869aab9e69930b90ff98d3bc22d5e31192ff051a121956ca5268043",
+    "approvedBy": "console-owner (batch)",
+    "approvedAt": "2026-12-20T13:26:14.7403914+00:00"
+  },
+  "galleryApproval": {
+    "kind": "human",
+    "revision": 1,
+    "revisionHash": "817feccde869aab9e69930b90ff98d3bc22d5e31192ff051a121956ca5268043",
+    "approvedBy": "console-owner (batch)",
+    "approvedAt": "2026-12-20T13:26:14.7403914+00:00"
+  },
   "publication": {
     "attempts": []
   }
