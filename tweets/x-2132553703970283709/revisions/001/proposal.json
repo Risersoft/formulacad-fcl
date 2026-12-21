@@ -1,0 +1,82 @@
+{
+  "capabilities": [
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": true,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2132553703970283709",
+      "text": "@MattusiDev \u0026gt; Using OpenSCAD can you create me a moccamaster screw on bracket attachment for my hario v60 based on the following sketch I made? let me know if any measurements are missing that can\u0027t be inferred, and finish it with a rendering so I can see it in action (it should be black and",
+      "query": "(CadQuery OR build123d OR OpenSCAD) (\u0022sheet metal\u0022 OR enclosure OR bracket)",
+      "retrievedAt": "2026-12-21T07:42:00.3939655+00:00",
+      "createdAt": "2026-12-14T19:09:58+00:00",
+      "likes": 6,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "",
+      "sampleReason": "Checked bundled:engineering/bracket.fclpart (a basic 100x30x10 mm plate with one center hole) and bundled:fcl/bracketarray.fclasm (a heavy structural column base with gussets); neither models a curved appliance clamp arm or stepped circular dripper collar, so new Part CAD is warranted.",
+      "name": "Parametric Screw-On Dripper Holder Bracket",
+      "sourceId": "2132553703970283709",
+      "reason": "Among relevant X candidates, this recent post (Dec 14) has the strongest public engagement (6 likes, 1 reply) and asks for a concrete code-first mechanical bracket derived from a sketch rather than generic AI hype (higher-like robotics repo listicles were skipped for lacking a specific CAD problem). It fits FormulaCAD\u0027s Part, Sketch, and Formula capabilities well and helps balance recent Assembly-heavy proposals with a single-part design.",
+      "cadIdea": "Model a single monolithic screw-on dripper bracket in Part using parameterized Sketch profiles and Formulas for dripper ring inner and outer diameters, neck arm projection, wall thickness, and countersunk mounting hole spacing so missing user measurements can be tuned cleanly from top-level parameters.",
+      "environment": "Part"
+    },
+    "hashtags": [
+      {
+        "tag": "#ZooMakeathon",
+        "sourceIds": [
+          "2134305253151719625"
+        ],
+        "lastSeen": "2026-12-21T07:42:01.4478324+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.6698865860577043
+      }
+    ],
+    "previewFailure": "Native CAD preview rendering failed (FormatException)."
+  },
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2132553703970283709",
+  "revision": 1,
+  "sourceId": "2132553703970283709",
+  "text": "Change dripper collar ID, arm reach, or screw spacing, and formulas resize this bracket\u0027s flange, gusset, and countersinks cleanly. Explore the live model! #FormulaCAD #CAD #ParametricCAD https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2132553703970283709 https://x.com/i/web/status/2132553703970283709",
+  "notes": "Automated preparation; independent Codex review pending. Selection: Among relevant X candidates, this recent post (Dec 14) has the strongest public engagement (6 likes, 1 reply) and asks for a concrete code-first mechanical bracket derived from a sketch rather than generic AI hype (higher-like robotics repo listicles were skipped for lacking a specific CAD problem). It fits FormulaCAD\u0027s Part, Sketch, and Formula capabilities well and helps balance recent Assembly-heavy proposals with a single-part design.",
+  "sample": {
+    "env": "Part",
+    "name": "Parametric Screw-On Dripper Holder Bracket",
+    "description": "Model a single monolithic screw-on dripper bracket in Part using parameterized Sketch profiles and Formulas for dripper ring inner and outer diameters, neck arm projection, wall thickness, and countersunk mounting hole spacing so missing user measurements can be tuned cleanly from top-level parameters.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2132553703970283709-r001.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2132553703970283709-r001.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CAD",
+      "ParametricCAD"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [],
+  "sha256": {
+    "Samples/FCL/x-2132553703970283709-r001.fclpart": "60611838543f6264501860a7385ac18a5935b1479a0ab80ca72e7b153f47d346",
+    "Samples/FCL/.formulacad/x-2132553703970283709-r001.fclpart/manifest.json": "4a4d337c1a628f91c081a2f42d013a76eb6c97513777bb4bbc154479fe252385",
+    "Samples/FCL/.formulacad/x-2132553703970283709-r001.fclpart/build.zip": "0352209c92df451fc9b0ef93ce45f5ccd651ca8fbb5fad2571425203ca6c36d9",
+    "Samples/FCL/.formulacad/x-2132553703970283709-r001.fclpart/cache.zip": "8bbdb0d335a9c66b9e7899971fb82dab052c55ec8a7f4e231c83fbbd292a519a"
+  },
+  "createdAt": "2026-12-21T07:48:23.7238541+00:00"
+}
