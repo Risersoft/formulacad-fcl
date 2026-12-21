@@ -3,12 +3,12 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261221-193158-21463e77c9714a90823614a9f753d8d5",
-  "status": "running",
-  "stage": "admission",
+  "status": "failed",
+  "stage": "sample-catalogs",
   "scheduledAt": "2026-12-21T19:31:58.0634536+00:00",
   "startedAt": "2026-12-21T19:31:59.1393582+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-21T19:31:59.239183+00:00",
+  "finishedAt": "2026-12-21T19:32:33.3829197+00:00",
+  "updatedAt": "2026-12-21T19:32:33.4318769+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
@@ -27,7 +27,7 @@
   "geminiCallsDispatched": 0,
   "geminiCostReservedUsd": 0,
   "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
-  "failure": ""
+  "admittedAt": "2026-12-21T19:31:59.4082703+00:00",
+  "admissionDay": "2026-12-22",
+  "failure": "Preparation sample-catalogs failed (InvalidOperationException)."
 }
