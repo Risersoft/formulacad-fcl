@@ -1,0 +1,107 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2134294060504346859",
+      "text": "MEET TEXT-TO-CAD\n\nThis project gives AI coding agents a complete local workflow for designing physical products, not just generating 3D images.\n\nWHAT IT CAN DO:\n\n\u2192 Create mechanical parts and complex assemblies from natural-language instructions.\n\u2192 Generate editable, parametric https://t.co/TPKnDuNh9O",
+      "query": "(\u0022text-to-CAD\u0022 OR \u0022AI CAD\u0022 OR \u0022CAD agent\u0022) (parametric OR mechanical OR assembly)",
+      "retrievedAt": "2026-12-21T13:42:21.1664872+00:00",
+      "createdAt": "2026-12-19T14:25:31+00:00",
+      "likes": 14,
+      "reposts": 3,
+      "replies": 8,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "bundled:fcl/bracketarray.fclasm",
+      "sampleReason": "Reuses the built bundled Assembly sample Bracket Array (bundled:fcl/bracketarray.fclasm), which cleanly pairs top-level parametric variables, formula-positioned bolt holes, a standard structural library child, and arrayed gussets in concise text-based CAD.",
+      "name": "Bracket Array",
+      "sourceId": "2134294060504346859",
+      "reason": "Directly addresses text-to-CAD workflows that output editable, parametric mechanical parts and assemblies rather than static 3D meshes. Within X candidates, it has the highest reply count (8 replies, 14 likes, 3 reposts, 2026-12-19); although two broad repo-listicle posts have higher raw likes (128 and 87), those are generic roundups whereas this post focuses on concrete parametric CAD output.",
+      "cadIdea": "Demonstrate a concise, text-driven structural bracket assembly whose base plate, corner bolt pattern, standard EN.IPE200 column child, and twin gusset plates update cleanly from top-level parameters, proving how declarative formulas keep multi-part assemblies readable and editable.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#RustLang",
+        "sourceIds": [
+          "2133416281688645981"
+        ],
+        "lastSeen": "2026-12-21T13:42:21.6595938+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.8379361432500714
+      },
+      {
+        "tag": "#RustJobs",
+        "sourceIds": [
+          "2133416281688645981"
+        ],
+        "lastSeen": "2026-12-21T13:42:21.6595938+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.8379361432307392
+      },
+      {
+        "tag": "#ZooMakeathon",
+        "sourceIds": [
+          "2134305253151719625"
+        ],
+        "lastSeen": "2026-12-21T13:42:21.6595938+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.6407426035277978
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/bracketarray.fclasm",
+    "fingerprint": "709fc8298f062e439d0f0d32fa9ac0d6be99a0c4b8a5f5ce26c8b154b2df20d0",
+    "kind": "bundled",
+    "key": "bracket-array",
+    "file": "fcl/BracketArray.fclasm",
+    "name": "Bracket Array",
+    "description": "Base plate with gussets and an external library child.",
+    "url": "https://formulacad.com/Sample/View/bracket-array",
+    "imageUrl": "https://formulacad.com/samples/images/bracket-array.png"
+  },
+  "version": 1,
+  "id": "x-2134294060504346859",
+  "revision": 1,
+  "sourceId": "2134294060504346859",
+  "text": "Edit top-level variables in text-based CAD to drive formula-positioned bolt holes, arrayed gussets, and a structural library child in sync. Explore the live model: #FormulaCAD #CAD #ParametricCAD https://formulacad.com/Sample/View/bracket-array https://x.com/i/web/status/2134294060504346859",
+  "notes": "Existing published sample; review contextual copy and media. Reuses the built bundled Assembly sample Bracket Array (bundled:fcl/bracketarray.fclasm), which cleanly pairs top-level parametric variables, formula-positioned bolt holes, a standard structural library child, and arrayed gussets in concise text-based CAD.",
+  "sample": {
+    "env": null,
+    "name": "Bracket Array",
+    "description": "Base plate with gussets and an external library child.",
+    "markdown": null,
+    "file": "fcl/BracketArray.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2134294060504346859/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2134294060504346859/revisions/001/images/01.png": "ccf3ca6776ec31fa57ece785b9b29f14c44328a151a2adfd0955f2870b5a78f4"
+  },
+  "createdAt": "2026-12-21T13:53:52.3072217+00:00"
+}
