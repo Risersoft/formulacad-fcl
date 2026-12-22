@@ -1,0 +1,89 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2135343849094648072",
+      "text": "\u4E3A\u4EC0\u4E48\u522B\u4EBA\u5DF2\u7ECF\u5F00\u59CB\u7528Claude Opus 5.6\u8BBE\u8BA1\u673A\u68B0\u96F6\u4EF6\u3001\u5236\u4F5C\u673A\u5668\u4EBA\u6A21\u578B\uFF0C\u751A\u81F3\u76F4\u63A5\u8F93\u51FA\u6587\u4EF6\u8FDB\u884C3D\u6253\u5370\u4E86\uFF0C\u4F60\u7528\u540C\u4E00\u4E2A\u6A21\u578B\u505A3D\u5EFA\u6A21\uFF0C\u8FD8\u5F97\u81EA\u5DF1\u6253\u5F00Blender\u4E00\u70B9\u70B9\u8C03\u6574\uFF1F\n\n\u5F88\u591A\u4EBA\u53EF\u80FD\u8FD8\u6CA1\u610F\u8BC6\u5230\uFF0CAI\u73B0\u5728\u80FD\u505A\u76843D\u5EFA\u6A21\uFF0C\u5DF2\u7ECF\u4E0D\u5C40\u9650\u4E8E\u6E38\u620F\u548C\u52A8\u753B\u4E86\u3002 https://t.co/IOa3vQDLP8",
+      "query": "\u0022text-based CAD\u0022 OR \u0022code-first CAD\u0022 OR Build123d OR CadQuery",
+      "retrievedAt": "2026-12-22T13:42:58.3018267+00:00",
+      "createdAt": "2026-12-22T11:57:01+00:00",
+      "likes": 6,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "bundled:fcl/impeller.fclasm",
+      "sampleReason": "The bundled impeller sample directly matches code-first mechanical part generation with formula parameters, sketch-based revolution, curved polyline profiles, and radial assembly instancing suitable for direct solid export and 3D printing.",
+      "name": "Parametric Revolved-Hub Impeller",
+      "sourceId": "2135343849094648072",
+      "reason": "Among X posts on text-based and AI CAD, this recent 2026-12-22 post has the strongest relevant engagement (6 likes, 1 reply) after filtering out off-topic 3D rendering repo listicles (65 and 57 likes) and bare-URL posts that lack verifiable engineering detail. It directly highlights shifting from manual Blender mesh tweaking to code-generated mechanical parts ready for 3D printing, where sketch-driven revolved hubs and formula-controlled blade arrays demonstrate true parametric mechanical geometry.",
+      "cadIdea": "Reuse the existing Parametric Revolved-Hub Impeller assembly, which drives fin count (8) and fin thickness (5 mm) from top-level parameters, revolves a 5-segment closed hub profile, and arrays curved extruded fins defined by closed polylines with arc bulges around the hub axis.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#Futureloop",
+        "sourceIds": [
+          "2135289501555818884"
+        ],
+        "lastSeen": "2026-12-22T13:42:59.6171147+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/impeller.fclasm",
+    "fingerprint": "e506eb522ecd7253d47b2f8421d058b4c9f8e0b519cce085a0e15270ec247b32",
+    "kind": "bundled",
+    "key": "impeller",
+    "file": "fcl/impeller.fclasm",
+    "name": "Impeller",
+    "description": "Revolved hub with a radial array of curved fins.",
+    "url": "https://formulacad.com/Sample/View/impeller",
+    "imageUrl": "https://formulacad.com/samples/images/impeller.png"
+  },
+  "version": 1,
+  "id": "x-2135343849094648072",
+  "revision": 1,
+  "sourceId": "2135343849094648072",
+  "text": "Code-first CAD makes part changes fast: tweak formula parameters on a revolved hub with a radial array of curved fins for direct solid export. Explore the live impeller. #FormulaCAD #CAD #3DPrinting https://formulacad.com/Sample/View/impeller https://x.com/i/web/status/2135343849094648072",
+  "notes": "Existing published sample; review contextual copy and media. The bundled impeller sample directly matches code-first mechanical part generation with formula parameters, sketch-based revolution, curved polyline profiles, and radial assembly instancing suitable for direct solid export and 3D printing.",
+  "sample": {
+    "env": null,
+    "name": "Impeller",
+    "description": "Revolved hub with a radial array of curved fins.",
+    "markdown": null,
+    "file": "fcl/impeller.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2135343849094648072/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2135343849094648072/revisions/001/images/01.png": "add83240596c828831141a8167ae733c43e7e17c2c36c7f6b8d765789da2287d"
+  },
+  "createdAt": "2026-12-22T13:54:51.9778346+00:00"
+}
