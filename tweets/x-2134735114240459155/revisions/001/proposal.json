@@ -1,0 +1,73 @@
+{
+  "capabilities": [
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": true,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2134735114240459155",
+      "text": "The best AI CAD/drawing deliverable is one where you cannot tell AI built it.",
+      "query": "(\u0022AI CAD\u0022 OR \u0022code-first CAD\u0022) (\u0022sheet metal\u0022 OR drawing OR enclosure)",
+      "retrievedAt": "2026-12-22T01:42:16.3671737+00:00",
+      "createdAt": "2026-12-20T19:38:07+00:00",
+      "likes": 9,
+      "reposts": 0,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "",
+      "sampleReason": "Inspected bundled drawing and part samples including bundled:engineering/drawingfixture.fclasm, bundled:engineering/bracket.fclpart, bundled:buildings/breakerfoundation.fcldraw, and bundled:buildings/smalloffice.fcldraw; the drawing files cover civil/architectural structures rather than mechanical deliverables, and the engineering fixtures lack sheet-metal bends, reliefs, or enclosure features.",
+      "name": "Parametric Sheet-Metal Electronics Enclosure Base",
+      "sourceId": "2134735114240459155",
+      "reason": "Highest relevant X engagement (9 likes, 2 replies on Dec 20, excluding an opaque bare-link post with 17 likes that lacks verifiable engineering context). The post focuses on making AI-generated and code-first CAD deliverables indistinguishable from production engineering work, which is well demonstrated through sheet-metal and formula capabilities that are currently underrepresented.",
+      "cadIdea": "Create a single-part sheet-metal electronics enclosure base with parametric width, length, flange height, bend radius, and material thickness. Include corner bend reliefs, four folded perimeter walls, mounting tabs with fastener holes, and formula-spaced ventilation slots so dimensional changes regenerate clean, fabrication-ready geometry.",
+      "environment": "Part"
+    },
+    "hashtags": [],
+    "previewFailure": "Native CAD preview rendering failed (FormatException)."
+  },
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2134735114240459155",
+  "revision": 1,
+  "sourceId": "2134735114240459155",
+  "text": "Resize this sheet-metal enclosure base and its corner reliefs, K-factor flanges, and vent slot count recalculate to fit available space. Explore the live model. #FormulaCAD #CAD #SheetMetal https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2134735114240459155 https://x.com/i/web/status/2134735114240459155",
+  "notes": "Automated preparation; independent Codex review pending. Selection: Highest relevant X engagement (9 likes, 2 replies on Dec 20, excluding an opaque bare-link post with 17 likes that lacks verifiable engineering context). The post focuses on making AI-generated and code-first CAD deliverables indistinguishable from production engineering work, which is well demonstrated through sheet-metal and formula capabilities that are currently underrepresented.",
+  "sample": {
+    "env": "Part",
+    "name": "Parametric Sheet-Metal Electronics Enclosure Base",
+    "description": "Create a single-part sheet-metal electronics enclosure base with parametric width, length, flange height, bend radius, and material thickness. Include corner bend reliefs, four folded perimeter walls, mounting tabs with fastener holes, and formula-spaced ventilation slots so dimensional changes regenerate clean, fabrication-ready geometry.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2134735114240459155-r001.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2134735114240459155-r001.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CAD",
+      "SheetMetal"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [],
+  "sha256": {
+    "Samples/FCL/x-2134735114240459155-r001.fclpart": "5deb9dca34dbfd6e40c979b1ed1e0b2a882c2476988fc488bc2f8326b9c70ce4",
+    "Samples/FCL/.formulacad/x-2134735114240459155-r001.fclpart/manifest.json": "d5241b42ebd2cb87ce1f8e8393a9fc1e5059b0c5afd32de71d1e6977a26464ff",
+    "Samples/FCL/.formulacad/x-2134735114240459155-r001.fclpart/build.zip": "66c8b499619f2271527e64c28ed0ff009c5114e04d07f71726f202db2a8b9400",
+    "Samples/FCL/.formulacad/x-2134735114240459155-r001.fclpart/cache.zip": "7b05a8417e509214a33afbeb1b1002868b298407466a4bd7fb86ded293b80637"
+  },
+  "createdAt": "2026-12-22T01:46:20.1859707+00:00"
+}
