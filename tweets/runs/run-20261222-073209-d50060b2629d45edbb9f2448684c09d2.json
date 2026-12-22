@@ -3,31 +3,438 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261222-073209-d50060b2629d45edbb9f2448684c09d2",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-22T07:32:09.3975427+00:00",
   "startedAt": "2026-12-22T07:32:10.4981802+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-22T07:32:10.611506+00:00",
-  "queries": [],
-  "problemSearches": [],
-  "candidates": [],
-  "candidatesRead": 0,
-  "candidatesConsidered": 0,
-  "selectedSourceId": "",
-  "selectionReason": "",
-  "bundledSamplesChecked": 0,
-  "gallerySamplesChecked": 0,
+  "finishedAt": "2026-12-22T07:46:31.6013683+00:00",
+  "updatedAt": "2026-12-22T07:46:31.6514939+00:00",
+  "queries": [
+    "(\u0022text-based CAD\u0022 OR \u0022code-first CAD\u0022 OR CadQuery OR build123d OR OpenSCAD) lang:en -is:retweet",
+    "(\u0022AI CAD\u0022 OR \u0022Zoo CAD\u0022 OR \u0022Zookeeper\u0022 CAD OR \u0022Adam CAD\u0022 OR CADAM) lang:en -is:retweet",
+    "(CadQuery OR build123d OR OpenSCAD OR FreeCAD) (\u0022sheet metal\u0022 OR \u0022engineering drawing\u0022 OR tolerance) -is:retweet"
+  ],
+  "problemSearches": [
+    "tolerance",
+    "GitHub: 5",
+    "Engineering Stack Exchange: 5"
+  ],
+  "candidates": [
+    {
+      "provider": "X",
+      "id": "2135163251285438693",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:43.9366084+00:00",
+      "createdAt": "2026-12-21T23:59:23+00:00",
+      "likes": 529,
+      "reposts": 37,
+      "replies": 22,
+      "quotes": 4,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135004079701275063",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:44.5566485+00:00",
+      "createdAt": "2026-12-21T13:26:53+00:00",
+      "likes": 542,
+      "reposts": 63,
+      "replies": 29,
+      "quotes": 9,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135204538642767965",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:44.5566485+00:00",
+      "createdAt": "2026-12-22T02:43:26+00:00",
+      "likes": 171,
+      "reposts": 10,
+      "replies": 6,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135230767341224148",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:43.9366084+00:00",
+      "createdAt": "2026-12-22T04:27:40+00:00",
+      "likes": 57,
+      "reposts": 48,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135096255714136338",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:43.9366084+00:00",
+      "createdAt": "2026-12-21T19:33:10+00:00",
+      "likes": 75,
+      "reposts": 2,
+      "replies": 9,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135132832888467924",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:44.5566485+00:00",
+      "createdAt": "2026-12-21T21:58:30+00:00",
+      "likes": 55,
+      "reposts": 6,
+      "replies": 7,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135108293542510956",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:44.5566485+00:00",
+      "createdAt": "2026-12-21T20:21:00+00:00",
+      "likes": 35,
+      "reposts": 0,
+      "replies": 4,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135042611526410355",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:43.9366084+00:00",
+      "createdAt": "2026-12-21T16:00:00+00:00",
+      "likes": 37,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135046946934960403",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:43.9366084+00:00",
+      "createdAt": "2026-12-21T16:17:14+00:00",
+      "likes": 16,
+      "reposts": 0,
+      "replies": 7,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135264166793322924",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:45.1508545+00:00",
+      "createdAt": "2026-12-22T06:40:23+00:00",
+      "likes": 6,
+      "reposts": 0,
+      "replies": 4,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135104771040194760",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:43.9366084+00:00",
+      "createdAt": "2026-12-21T20:07:00+00:00",
+      "likes": 16,
+      "reposts": 1,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135113120838463702",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:43.9366084+00:00",
+      "createdAt": "2026-12-21T20:40:11+00:00",
+      "likes": 7,
+      "reposts": 0,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135082173875269745",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:44.5566485+00:00",
+      "createdAt": "2026-12-21T18:37:12+00:00",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135174139719926236",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:44.5566485+00:00",
+      "createdAt": "2026-12-22T00:42:39+00:00",
+      "likes": 2,
+      "reposts": 1,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135160028797739263",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:44.5566485+00:00",
+      "createdAt": "2026-12-21T23:46:34+00:00",
+      "likes": 2,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2133514721420816550",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:45.1508545+00:00",
+      "createdAt": "2026-12-17T10:48:43+00:00",
+      "likes": 17,
+      "reposts": 1,
+      "replies": 3,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135083128263729309",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:43.9366084+00:00",
+      "createdAt": "2026-12-21T18:41:00+00:00",
+      "likes": 2,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135019963693883435",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:43.9366084+00:00",
+      "createdAt": "2026-12-21T14:30:00+00:00",
+      "likes": 2,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2133620897625858545",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:45.1508545+00:00",
+      "createdAt": "2026-12-17T17:50:37+00:00",
+      "likes": 5,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2132870109366821219",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-22T07:42:45.1508545+00:00",
+      "createdAt": "2026-12-15T16:07:15+00:00",
+      "likes": 9,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    }
+  ],
+  "candidatesRead": 66,
+  "candidatesConsidered": 65,
+  "selectedSourceId": "2135096255714136338",
+  "selectionReason": "Strong recent X engagement (75 likes, 9 replies on Dec 21) focused on a concrete mechanical reconstruction and shaft-fit problem rather than generic AI tool announcements that received higher raw likes. Directly showcases multi-component parametric assemblies, revolved sketch profiles, radial ball arrays, and formula-driven shaft-to-bore fit clearances, which are underrepresented compared to recent linkage and clamp proposals.",
+  "bundledSamplesChecked": 72,
+  "gallerySamplesChecked": 51,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
-  "readsReserved": 0,
+  "sampleSelectionReason": "Checked the catalog via context_index and inspected rotary/mechanical samples including turbine.fclasm, impeller.fclasm, and rodcap.fclpart; none model a rolling-element bearing with separated inner/outer races, ball complement, and a mating stepped shaft.",
+  "hashtags": [
+    {
+      "tag": "#opensource",
+      "sourceIds": [
+        "2135028277232484731"
+      ],
+      "lastSeen": "2026-12-22T07:42:43.9366084+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.5323757455349148
+    },
+    {
+      "tag": "#design",
+      "sourceIds": [
+        "2135028277232484731"
+      ],
+      "lastSeen": "2026-12-22T07:42:43.9366084+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.5323757455181943
+    },
+    {
+      "tag": "#makers",
+      "sourceIds": [
+        "2135028277232484731"
+      ],
+      "lastSeen": "2026-12-22T07:42:43.9366084+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.5323757455101976
+    },
+    {
+      "tag": "#Autodesk",
+      "sourceIds": [
+        "2133860997521952831"
+      ],
+      "lastSeen": "2026-12-22T07:42:45.1508545+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Cad",
+      "sourceIds": [
+        "2133860997521952831"
+      ],
+      "lastSeen": "2026-12-22T07:42:45.1508545+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Catia",
+      "sourceIds": [
+        "2133860997521952831"
+      ],
+      "lastSeen": "2026-12-22T07:42:45.1508545+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Fusion360",
+      "sourceIds": [
+        "2133860997521952831"
+      ],
+      "lastSeen": "2026-12-22T07:42:45.1508545+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Mechanicalengineering",
+      "sourceIds": [
+        "2133860997521952831"
+      ],
+      "lastSeen": "2026-12-22T07:42:45.1508545+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#opentwork",
+      "sourceIds": [
+        "2133860997521952831"
+      ],
+      "lastSeen": "2026-12-22T07:42:45.1508545+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Siemens",
+      "sourceIds": [
+        "2133860997521952831"
+      ],
+      "lastSeen": "2026-12-22T07:42:45.1508545+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Solidworks",
+      "sourceIds": [
+        "2133860997521952831"
+      ],
+      "lastSeen": "2026-12-22T07:42:45.1508545+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#AIModeling",
+      "sourceIds": [
+        "2135184287079293186"
+      ],
+      "lastSeen": "2026-12-22T07:42:44.5566485+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#FDMPrinting",
+      "sourceIds": [
+        "2135184287079293186"
+      ],
+      "lastSeen": "2026-12-22T07:42:44.5566485+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#makersmarket",
+      "sourceIds": [
+        "2135184287079293186"
+      ],
+      "lastSeen": "2026-12-22T07:42:44.5566485+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#SparkohAI",
+      "sourceIds": [
+        "2135184287079293186"
+      ],
+      "lastSeen": "2026-12-22T07:42:44.5566485+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "proposalIds": [
+    "x-2135096255714136338"
+  ],
+  "readsReserved": 60,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 14,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 0.489930825,
+  "admittedAt": "2026-12-22T07:32:10.7289251+00:00",
+  "admissionDay": "2026-12-22",
   "failure": ""
 }
