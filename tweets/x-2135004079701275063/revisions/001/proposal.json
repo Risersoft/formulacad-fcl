@@ -1,0 +1,125 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2135004079701275063",
+      "text": "We forked Blender 5.3.1, added an AI agent, Parametric B-Rep CAD, 3D Gaussian Splatting, two-way Unreal/Unity/Godot Live-Link, VRM facial mocap, and 80\u002B built-in studios\u2026\n\nAnd somehow made it 52% smaller and WAY FASTER than stock Blender.\n\nAngelo 3.2 is out \u2014 free \u0026amp; open source: https://t.co/LChOswtuAv https://t.co/Xqk22WvlQ9",
+      "query": "(\u0022AI CAD\u0022 OR \u0022text-to-CAD\u0022 OR \u0022CAD agent\u0022) (parametric OR mechanical)",
+      "retrievedAt": "2026-12-23T19:50:12.5909425+00:00",
+      "createdAt": "2026-12-21T13:26:53+00:00",
+      "likes": 665,
+      "reposts": 72,
+      "replies": 34,
+      "quotes": 12,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "bundled:fcl/jetturbofan.fclasm",
+      "sampleReason": "Reuses the existing bundled Jet Turbofan Stage assembly (bundled:fcl/jetturbofan.fclasm), which directly illustrates B-Rep solid generation from airfoil sketches, radial assembly transforms, and formula-coupled shroud clearances in text form.",
+      "name": "Jet Turbofan Stage",
+      "sourceId": "2135004079701275063",
+      "reason": "Highest engagement in the X pool (665 likes, 72 reposts, 34 replies, 12 quotes) and directly relevant to AI-assisted parametric B-Rep workflows. While the post highlights integrating a B-Rep agent into a historically mesh-focused 3D suite, this example showcases how concise, formula-driven text scripts construct true B-Rep solid assemblies with editable engineering parameters.",
+      "cadIdea": "Demonstrate how a readable parametric script builds a multi-part turbofan stage from NACA 4412 airfoil sketch profiles, a revolved-style spinner assembly, a radially arrayed rotor bank with pitch control, and an outer shroud whose inner radius automatically updates from hub radius, blade span, and tip clearance.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#Maker",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-23T19:50:12.5909425+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.4761604657953206
+      },
+      {
+        "tag": "#aicad",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-23T19:50:12.5909425+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.4761604657332932
+      },
+      {
+        "tag": "#cad",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-23T19:50:12.5909425+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.4761604657301723
+      },
+      {
+        "tag": "#sparkohai",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-23T19:50:12.5909425+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.4761604657275716
+      },
+      {
+        "tag": "#Arko",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-23T19:50:12.5909425+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.4761604657144379
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/jetturbofan.fclasm",
+    "fingerprint": "c481836d56aa937334e4bcafc1bc22b49236c6359bd971a6e86b4b1bd802a296",
+    "kind": "bundled",
+    "key": "jet-turbo-fan",
+    "file": "fcl/JetTurboFan.fclasm",
+    "name": "Jet Turbofan Stage",
+    "description": "Blade array using airfoil profiles.",
+    "url": "https://formulacad.com/Sample/View/jet-turbo-fan",
+    "imageUrl": "https://formulacad.com/samples/images/jetturbofan.png"
+  },
+  "version": 1,
+  "id": "x-2135004079701275063",
+  "revision": 1,
+  "sourceId": "2135004079701275063",
+  "text": "In text-based CAD, you can couple shroud clearances directly to radial blade array transforms and airfoil B-Rep solids. Explore the live Jet Turbofan Stage model. #FormulaCAD #CAD #aicad https://formulacad.com/Sample/View/jet-turbo-fan https://x.com/i/web/status/2135004079701275063",
+  "notes": "Existing published sample; review contextual copy and media. Reuses the existing bundled Jet Turbofan Stage assembly (bundled:fcl/jetturbofan.fclasm), which directly illustrates B-Rep solid generation from airfoil sketches, radial assembly transforms, and formula-coupled shroud clearances in text form.",
+  "sample": {
+    "env": null,
+    "name": "Jet Turbofan Stage",
+    "description": "Blade array using airfoil profiles.",
+    "markdown": null,
+    "file": "fcl/JetTurboFan.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2135004079701275063/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2135004079701275063/revisions/001/images/01.png": "81982d3af9c04b853bf7fd26e98ff92fcdd29c4f7bafbf826f07cbb09b3a9ce6"
+  },
+  "createdAt": "2026-12-23T20:01:51.6792519+00:00"
+}
