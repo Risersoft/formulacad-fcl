@@ -3,7 +3,7 @@
   "id": "gh-freecad-33405",
   "currentRevision": 1,
   "revisionHash": "3df4cda172df31140224a077f72eb1f0a7815baaafab5876ac657aefd3c7ec5f",
-  "status": "approved",
+  "status": "publishing",
   "reviews": [
     {
       "revision": 1,
@@ -29,6 +29,19 @@
     "approvedAt": "2026-12-20T13:25:06.6039877+00:00"
   },
   "publication": {
-    "attempts": []
+    "attempts": [
+      {
+        "traceId": "605f08db559cf5e496a1091e166da2ea",
+        "id": "e8820d92dfd3446fbdd7d7ebf0bc173f",
+        "revision": 1,
+        "revisionHash": "3df4cda172df31140224a077f72eb1f0a7815baaafab5876ac657aefd3c7ec5f",
+        "status": "publishing",
+        "startedAt": "2026-12-23T04:22:45.6212012+00:00",
+        "completedAt": null,
+        "postId": "",
+        "postUrl": "",
+        "error": ""
+      }
+    ]
   }
 }
