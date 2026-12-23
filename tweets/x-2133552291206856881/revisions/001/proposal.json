@@ -1,0 +1,107 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2133552291206856881",
+      "text": "GPT-6.3 Astra\u3092\u4F7F\u3063\u3066\u3001\u30D0\u30A4\u30AF\u306E\u8A2D\u8A08\u306B\u6311\u6226\u3057\u307E\u3057\u305F\u3002\n\nAI\u30683D CAD\u3092\u3069\u3046\u7D44\u307F\u5408\u308F\u305B\u305F\u306E\u304B\u3002\u5B9F\u969B\u306B\u4F7F\u3063\u305F\u30B3\u30FC\u30C9\u306E\u4E00\u90E8\u3068\u3001\u8A2D\u8A08\u5909\u66F4\u3092\u691C\u8A3C\u3057\u305F\u624B\u9806\u3092\u516C\u958B\u3057\u307E\u3059\u3002",
+      "query": "(\u0022AI CAD\u0022 OR CadQuery OR build123d) (\u0022sheet metal\u0022 OR \u0022engineering drawing\u0022 OR DXF)",
+      "retrievedAt": "2026-12-23T01:42:54.2410859+00:00",
+      "createdAt": "2026-12-17T13:18:00+00:00",
+      "likes": 6,
+      "reposts": 1,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "bundled:fcl/cyberbike.fclasm",
+      "sampleReason": "Reuses the bundled Cyber Bike assembly, which already implements a fully parametric track bike in code with wheel_rad, wheelbase, bb_x, bb_y, frame_thk, and bar_width driving sketches, polylines, radial cutouts, and positioned inline parts.",
+      "name": "Cyber Bike Parametric Assembly",
+      "sourceId": "2133552291206856881",
+      "reason": "This post documents pairing AI with code-driven 3D CAD to design a bicycle and verify parametric design changes, which aligns directly with FormulaCAD\u0027s multi-component assembly and parameter-driven sketch workflow. Although two higher-engagement X posts exist (115 and 60 likes), they are generic tool-comparison hype or vague market commentary without a concrete mechanical artifact; this post has solid engagement (6 likes, 1 repost) and centers on an actual engineering iteration loop.",
+      "cadIdea": "Demonstrate how global parameters (wheel radius, wheelbase, bottom-bracket coordinates, frame thickness, and handlebar width) drive a seven-part track bicycle assembly\u2014rear and front spoked wheels, hollowed truss frame, crankset, saddle, handlebar, and dual fork blades\u2014so frame geometry and clearances update consistently across every component.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#RustLang",
+        "sourceIds": [
+          "2133416281688645981"
+        ],
+        "lastSeen": "2026-12-23T01:42:54.7859798+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.741149543506623
+      },
+      {
+        "tag": "#RustJobs",
+        "sourceIds": [
+          "2133416281688645981"
+        ],
+        "lastSeen": "2026-12-23T01:42:54.7859798+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.7411495435032008
+      },
+      {
+        "tag": "#ZooMakeathon",
+        "sourceIds": [
+          "2134305253151719625"
+        ],
+        "lastSeen": "2026-12-23T01:42:54.7859798+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.5213597663403844
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/cyberbike.fclasm",
+    "fingerprint": "dfd3f51c68b7e11caca9088d24e9a824969b0ade943645dc33e104be23d7e1b9",
+    "kind": "bundled",
+    "key": "cyber-bike",
+    "file": "fcl/CyberBike.fclasm",
+    "name": "Cyber Bike",
+    "description": "Stylized track bike assembly with hollow frame.",
+    "url": "https://formulacad.com/Sample/View/cyber-bike",
+    "imageUrl": "https://formulacad.com/samples/images/cyber-bike.png"
+  },
+  "version": 1,
+  "id": "x-2133552291206856881",
+  "revision": 1,
+  "sourceId": "2133552291206856881",
+  "text": "Change wheelbase or wheel radius in code to reshape this stylized track bike. Parametric sketches drive its hollow frame, radial cutouts, and inline parts. Explore the live model. #FormulaCAD #CAD #CodeCAD https://formulacad.com/Sample/View/cyber-bike https://x.com/i/web/status/2133552291206856881",
+  "notes": "Existing published sample; review contextual copy and media. Reuses the bundled Cyber Bike assembly, which already implements a fully parametric track bike in code with wheel_rad, wheelbase, bb_x, bb_y, frame_thk, and bar_width driving sketches, polylines, radial cutouts, and positioned inline parts.",
+  "sample": {
+    "env": null,
+    "name": "Cyber Bike",
+    "description": "Stylized track bike assembly with hollow frame.",
+    "markdown": null,
+    "file": "fcl/CyberBike.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2133552291206856881/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2133552291206856881/revisions/001/images/01.png": "88b3067f9ca25aa96853e29804473cda54991cf59896afb88e419b16ace70192"
+  },
+  "createdAt": "2026-12-23T01:54:26.7297337+00:00"
+}
