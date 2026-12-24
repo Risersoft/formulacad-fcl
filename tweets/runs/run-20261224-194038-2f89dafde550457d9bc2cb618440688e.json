@@ -3,31 +3,366 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261224-194038-2f89dafde550457d9bc2cb618440688e",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-24T19:40:38.1921482+00:00",
   "startedAt": "2026-12-24T19:40:39.2859431+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-24T19:40:39.4003006+00:00",
-  "queries": [],
-  "problemSearches": [],
-  "candidates": [],
-  "candidatesRead": 0,
-  "candidatesConsidered": 0,
-  "selectedSourceId": "",
-  "selectionReason": "",
-  "bundledSamplesChecked": 0,
-  "gallerySamplesChecked": 0,
-  "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
-  "readsReserved": 0,
+  "finishedAt": "2026-12-24T20:03:35.2813262+00:00",
+  "updatedAt": "2026-12-24T20:03:35.3625936+00:00",
+  "queries": [
+    "(\u0022code-first CAD\u0022 OR \u0022text-based CAD\u0022 OR CadQuery OR build123d OR OpenSCAD) (release OR comparison)",
+    "(\u0022AI CAD\u0022 OR \u0022CAD agent\u0022 OR \u0022Zoo CAD\u0022 OR \u0022Zookeeper CAD\u0022 OR \u0022Adam CAD\u0022 OR CADAM) mechanical",
+    "(CadQuery OR build123d OR OpenSCAD OR FreeCAD) (drawing OR dimensioning OR tolerance)"
+  ],
+  "problemSearches": [
+    "tolerance",
+    "GitHub: 5",
+    "Engineering Stack Exchange: 5"
+  ],
+  "candidates": [
+    {
+      "provider": "X",
+      "id": "2136139902773297659",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:29.6082359+00:00",
+      "createdAt": "2026-12-24T16:40:15+00:00",
+      "likes": 72,
+      "reposts": 3,
+      "replies": 16,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135835760083263555",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:29.6082359+00:00",
+      "createdAt": "2026-12-23T20:31:41+00:00",
+      "likes": 49,
+      "reposts": 4,
+      "replies": 9,
+      "quotes": 3,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135370636306637077",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:29.0935825+00:00",
+      "createdAt": "2026-12-22T13:43:27+00:00",
+      "likes": 103,
+      "reposts": 10,
+      "replies": 5,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135698906143142035",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:28.4636782+00:00",
+      "createdAt": "2026-12-23T11:27:53+00:00",
+      "likes": 11,
+      "reposts": 0,
+      "replies": 13,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135264166793322924",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:29.6082359+00:00",
+      "createdAt": "2026-12-22T06:40:23+00:00",
+      "likes": 27,
+      "reposts": 8,
+      "replies": 10,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2133952858215358560",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:29.0935825+00:00",
+      "createdAt": "2026-12-18T15:49:42+00:00",
+      "likes": 81,
+      "reposts": 69,
+      "replies": 6,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135792049349599312",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:29.6082359+00:00",
+      "createdAt": "2026-12-23T17:38:00+00:00",
+      "likes": 8,
+      "reposts": 4,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2134487000661348633",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:29.6082359+00:00",
+      "createdAt": "2026-12-20T03:12:12+00:00",
+      "likes": 33,
+      "reposts": 3,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135213018749513817",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:29.6082359+00:00",
+      "createdAt": "2026-12-22T03:17:08+00:00",
+      "likes": 9,
+      "reposts": 0,
+      "replies": 3,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135757476662505657",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:29.6082359+00:00",
+      "createdAt": "2026-12-23T15:20:37+00:00",
+      "likes": 4,
+      "reposts": 1,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2134672454496997686",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:28.4636782+00:00",
+      "createdAt": "2026-12-20T15:29:08+00:00",
+      "likes": 12,
+      "reposts": 5,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2134919320249528569",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:29.6082359+00:00",
+      "createdAt": "2026-12-21T07:50:05+00:00",
+      "likes": 11,
+      "reposts": 2,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135485572273545706",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:28.4636782+00:00",
+      "createdAt": "2026-12-22T21:20:10+00:00",
+      "likes": 3,
+      "reposts": 1,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2136141984746127443",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:29.6082359+00:00",
+      "createdAt": "2026-12-24T16:48:31+00:00",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2134051487861121202",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:29.0935825+00:00",
+      "createdAt": "2026-12-18T22:21:38+00:00",
+      "likes": 12,
+      "reposts": 0,
+      "replies": 3,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135759049681711544",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:29.6082359+00:00",
+      "createdAt": "2026-12-23T15:26:52+00:00",
+      "likes": 0,
+      "reposts": 1,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135749379474489841",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:29.6082359+00:00",
+      "createdAt": "2026-12-23T14:48:27+00:00",
+      "likes": 0,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135732741262201007",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:29.6082359+00:00",
+      "createdAt": "2026-12-23T13:42:20+00:00",
+      "likes": 2,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2134668042692866355",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:29.0935825+00:00",
+      "createdAt": "2026-12-20T15:11:36+00:00",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135338581304520755",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T19:51:28.4636782+00:00",
+      "createdAt": "2026-12-22T11:36:05+00:00",
+      "likes": 0,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    }
+  ],
+  "candidatesRead": 47,
+  "candidatesConsidered": 43,
+  "selectedSourceId": "2136139902773297659",
+  "selectionReason": "This recent, high-engagement X post (72 likes, 16 replies) highlights growing interest in AI-assisted multi-sheet architectural drawing generation and automated checks. It pairs directly with FormulaCAD\u0027s text-based drawing workflow, where plans, sections, exploded views, and schedules are generated declaratively from a coordinated model.",
+  "bundledSamplesChecked": 72,
+  "gallerySamplesChecked": 51,
+  "sampleIdentity": "bundled:buildings/smalloffice.fcldraw",
+  "sampleSelectionReason": "Reusing Small Office \u2014 Draw directly matches the multi-sheet architectural drawing topic, demonstrating cut plans, sections, exploded views, and schedules across four A3 sheets generated from SmallOffice.fclpres and SmallOffice.fclarch.",
+  "hashtags": [
+    {
+      "tag": "#DeClaude",
+      "sourceIds": [
+        "2135732741262201007"
+      ],
+      "lastSeen": "2026-12-24T19:51:29.6082359+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.7312300229393468
+    },
+    {
+      "tag": "#Maker",
+      "sourceIds": [
+        "2135420104204771661"
+      ],
+      "lastSeen": "2026-12-24T19:51:29.0935825+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.3924188123571418
+    },
+    {
+      "tag": "#aicad",
+      "sourceIds": [
+        "2135420104204771661"
+      ],
+      "lastSeen": "2026-12-24T19:51:29.0935825+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.3924188123535753
+    },
+    {
+      "tag": "#cad",
+      "sourceIds": [
+        "2135420104204771661"
+      ],
+      "lastSeen": "2026-12-24T19:51:29.0935825+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.3924188123516828
+    },
+    {
+      "tag": "#sparkohai",
+      "sourceIds": [
+        "2135420104204771661"
+      ],
+      "lastSeen": "2026-12-24T19:51:29.0935825+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.3924188123508094
+    },
+    {
+      "tag": "#Arko",
+      "sourceIds": [
+        "2135420104204771661"
+      ],
+      "lastSeen": "2026-12-24T19:51:29.0935825+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.3924188123478979
+    },
+    {
+      "tag": "#FreeCAD",
+      "sourceIds": [
+        "2135258622246469779"
+      ],
+      "lastSeen": "2026-12-24T19:51:29.6082359+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.36707979957625303
+    }
+  ],
+  "proposalIds": [
+    "x-2136139902773297659"
+  ],
+  "readsReserved": 60,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 10,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 0.187392225,
+  "admittedAt": "2026-12-24T19:40:39.516525+00:00",
+  "admissionDay": "2026-12-25",
   "failure": ""
 }
