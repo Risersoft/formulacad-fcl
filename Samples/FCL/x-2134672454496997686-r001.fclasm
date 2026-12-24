@@ -1,0 +1,173 @@
+#Env Assembly
+
+// Primary user-adjustable parameters
+param belt_width:number=10 input=true name="Belt Width" group="Belt & Pulley" unit="mm" min=6 max=25 step=1 notes="Nominal timing belt width"
+param pulley_bore:number=5 input=true name="Pulley Bore" group="Belt & Pulley" unit="mm" min=3 max=10 step=1 notes="Nominal pulley axle or bearing bore diameter"
+param slot_travel:number=20 input=true name="Slot Travel" group="Tensioner" unit="mm" min=10 max=40 step=2 notes="Linear adjustment travel along the U-channel slots"
+param print_clearance:number=0.25 input=true name="Print Clearance" group="Printing" unit="mm" min=0.1 max=0.6 step=0.05 notes="Per-side fit clearance between mating 3D-printed parts"
+param tension_fraction:number=0.5 input=true name="Tension Position" group="Tensioner" min=0 max=1 step=0.05 notes="Normalized slider position along slot travel (0=retracted, 1=extended)"
+
+// Derived pulley dimensions
+params bore_hole_r=@($pulley_bore / 2 + $print_clearance)
+params drum_r=@($bore_hole_r + 4.0)
+params flange_r=@($drum_r + 2.5)
+params belt_track_w=@($belt_width + 2 * $print_clearance + 0.5)
+params belt_half_w=@($belt_track_w / 2)
+params flange_bevel=2.0, flange_land=1.6
+params pulley_half_w=@($belt_half_w + $flange_bevel + $flange_land)
+params pulley_w=@(2 * $pulley_half_w)
+
+// Derived sliding tension block dimensions
+params clevis_gap=@($pulley_w + 2 * $print_clearance)
+params half_gap=@($clevis_gap / 2)
+params arm_thk=4.5
+params block_w=@($clevis_gap + 2 * $arm_thk)
+params half_bw=@($block_w / 2)
+params arm_front_x=@($bore_hole_r + 4.5)
+params clevis_back_x=@(-($flange_r + 1.5))
+params rear_body_len=14.0
+params block_rear_x=@($clevis_back_x - $rear_body_len)
+params axle_z=@($flange_r + 2.0)
+params block_h=@($axle_z + $flange_r + 1.0)
+
+// M4 tensioning screw and drop-in hex nut-trap recess
+params tension_screw_d=4.0
+params tension_screw_r=@($tension_screw_d / 2 + $print_clearance)
+params nut_af=7.0, nut_thk=3.2
+params nut_pocket_x=@($nut_thk + 2 * $print_clearance)
+params nut_pocket_y=@($nut_af + 2 * $print_clearance)
+params nut_trap_x=@(($block_rear_x + $clevis_back_x) / 2)
+params nut_trap_bottom_z=@($axle_z - ($nut_af / (2 * @CosDeg(30)) + $print_clearance))
+
+// Derived U-channel mounting bracket dimensions
+params wall_thk=4.0, base_thk=4.5, end_thk=5.0
+params inner_w=@($block_w + 2 * $print_clearance)
+params outer_w=@($inner_w + 2 * $wall_thk)
+params mount_flange_w=10.0, mount_hole_r=2.25
+params block_z0=@($base_thk + $print_clearance)
+params axle_z_world=@($block_z0 + $axle_z)
+params bracket_h=@($block_z0 + $block_h + 1.0)
+params slot_r=$bore_hole_r
+params axle_x_min=@($end_thk + 3.0 - $block_rear_x)
+params axle_x_max=@($axle_x_min + $slot_travel)
+params front_margin=@Max($arm_front_x + 2.0, $bore_hole_r + 6.5)
+params bracket_len=@($axle_x_max + $front_margin)
+params mount_x1=@($end_thk + 9.0)
+params mount_x2=@($bracket_len - 8.0)
+params mount_z1=@(-$mount_flange_w / 2)
+params mount_z2=@($outer_w + $mount_flange_w / 2)
+
+// Assembly operating position along travel axis
+params current_axle_x=@($axle_x_min + $tension_fraction * $slot_travel)
+
+// 1. Slotted U-Channel Mounting Bracket (built in X-Y-Z then rotated upright around X)
+part name=Bracket
+    .rx = 90
+    .translate = ((0, $outer_w / 2, 0))
+
+    sketch name=Wall1Profile
+        rect mode=2p point1=(0, 0) point2=($bracket_len, $bracket_h)
+    endsketch
+    extrude profile=#Wall1Profile distance=$wall_thk mode=add
+
+    sketch name=Wall2Profile on=@PlaneVor(((0,0,1)), (0, 0, $outer_w - $wall_thk))
+        rect mode=2p point1=(0, 0) point2=($bracket_len, $bracket_h)
+    endsketch
+    extrude profile=#Wall2Profile distance=$wall_thk mode=add
+
+    sketch name=BaseFlangeProfile on=@PlaneVor(((0,0,1)), (0, 0, -$mount_flange_w))
+        rect mode=2p point1=(0, 0) point2=($bracket_len, $base_thk)
+    endsketch
+    extrude profile=#BaseFlangeProfile distance=@($outer_w + 2 * $mount_flange_w) mode=add
+
+    sketch name=EndWallProfile on=@PlaneVor(((0,0,1)), (0, 0, $wall_thk - 0.5))
+        rect mode=2p point1=(0, $base_thk - 0.5) point2=($end_thk, $bracket_h)
+    endsketch
+    extrude profile=#EndWallProfile distance=@($inner_w + 1.0) mode=add
+
+    sketch name=SlotCut on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        line mode=2p point1=($axle_x_min, $axle_z_world - $slot_r) point2=($axle_x_max, $axle_z_world - $slot_r)
+        arc mode=3p point1=($axle_x_max, $axle_z_world - $slot_r) point2=($axle_x_max + $slot_r, $axle_z_world) point3=($axle_x_max, $axle_z_world + $slot_r)
+        line mode=2p point1=($axle_x_max, $axle_z_world + $slot_r) point2=($axle_x_min, $axle_z_world + $slot_r)
+        arc mode=3p point1=($axle_x_min, $axle_z_world + $slot_r) point2=($axle_x_min - $slot_r, $axle_z_world) point3=($axle_x_min, $axle_z_world - $slot_r)
+    endsketch
+    extrude profile=#SlotCut distance=@($outer_w + 2) mode=cut
+
+    sketch name=BracketScrewHole on=@PlaneVor(((1,0,0)), (-1, $axle_z_world, $outer_w / 2))
+        circle mode=cr centre=(0,0) radius=$tension_screw_r
+    endsketch
+    extrude profile=#BracketScrewHole distance=@($end_thk + 2) mode=cut
+
+    sketch name=MountHole1A on=@PlaneVor(((0,1,0)), ($mount_x1, -1, $mount_z1))
+        circle mode=cr centre=(0,0) radius=$mount_hole_r
+    endsketch
+    extrude profile=#MountHole1A distance=@($base_thk + 2) mode=cut
+
+    sketch name=MountHole2A on=@PlaneVor(((0,1,0)), ($mount_x2, -1, $mount_z1))
+        circle mode=cr centre=(0,0) radius=$mount_hole_r
+    endsketch
+    extrude profile=#MountHole2A distance=@($base_thk + 2) mode=cut
+
+    sketch name=MountHole1B on=@PlaneVor(((0,1,0)), ($mount_x1, -1, $mount_z2))
+        circle mode=cr centre=(0,0) radius=$mount_hole_r
+    endsketch
+    extrude profile=#MountHole1B distance=@($base_thk + 2) mode=cut
+
+    sketch name=MountHole2B on=@PlaneVor(((0,1,0)), ($mount_x2, -1, $mount_z2))
+        circle mode=cr centre=(0,0) radius=$mount_hole_r
+    endsketch
+    extrude profile=#MountHole2B distance=@($base_thk + 2) mode=cut
+endpart
+
+// 2. Sliding Tension Block with Clevis Yoke and Drop-In Hex Nut Trap
+part name=TensionBlock
+    .translate = (($current_axle_x, 0, $block_z0))
+
+    sketch name=BlockBody
+        polygon pointlist=[
+            ($block_rear_x, -$half_bw),
+            ($arm_front_x, -$half_bw),
+            ($arm_front_x, -$half_gap),
+            ($clevis_back_x, -$half_gap),
+            ($clevis_back_x, $half_gap),
+            ($arm_front_x, $half_gap),
+            ($arm_front_x, $half_bw),
+            ($block_rear_x, $half_bw)
+        ]
+    endsketch
+    extrude profile=#BlockBody distance=$block_h mode=add
+
+    sketch name=NutTrapCut on=@PlaneVor(((0,0,1)), (0, 0, $nut_trap_bottom_z))
+        rect mode=2p point1=($nut_trap_x - $nut_pocket_x / 2, -$nut_pocket_y / 2) point2=($nut_trap_x + $nut_pocket_x / 2, $nut_pocket_y / 2)
+    endsketch
+    extrude profile=#NutTrapCut distance=@($block_h - $nut_trap_bottom_z + 1) mode=cut
+
+    sketch name=BlockAxleHole on=@PlaneVor(((0,1,0)), (0, -$half_bw - 1, $axle_z))
+        circle mode=cr centre=(0,0) radius=$bore_hole_r
+    endsketch
+    extrude profile=#BlockAxleHole distance=@($block_w + 2) mode=cut
+
+    sketch name=BlockScrewHole on=@PlaneVor(((1,0,0)), ($block_rear_x - 1, 0, $axle_z))
+        circle mode=cr centre=(0,0) radius=$tension_screw_r
+    endsketch
+    extrude profile=#BlockScrewHole distance=@($clevis_back_x - $block_rear_x + 2) mode=cut
+endpart
+
+// 3. Flanged Idler Pulley (revolved natively around the Y-axis)
+part name=IdlerPulley
+    .translate = (($current_axle_x, 0, $axle_z_world))
+
+    sketch name=PulleyProfile
+        polygon pointlist=[
+            ($bore_hole_r, -$pulley_half_w),
+            ($flange_r, -$pulley_half_w),
+            ($flange_r, -($belt_half_w + $flange_bevel)),
+            ($drum_r, -$belt_half_w),
+            ($drum_r, $belt_half_w),
+            ($flange_r, $belt_half_w + $flange_bevel),
+            ($flange_r, $pulley_half_w),
+            ($bore_hole_r, $pulley_half_w)
+        ]
+    endsketch
+    revolve profile=#PulleyProfile axis=((0,1,0)) angle=360 mode=add
+endpart
