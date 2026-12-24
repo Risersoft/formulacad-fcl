@@ -3,31 +3,357 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261224-074025-4b874d99d4504c4eaa2acdf51a9952e8",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-24T07:40:25.8073417+00:00",
   "startedAt": "2026-12-24T07:40:26.9840546+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-24T07:40:27.1465935+00:00",
-  "queries": [],
-  "problemSearches": [],
-  "candidates": [],
-  "candidatesRead": 0,
-  "candidatesConsidered": 0,
-  "selectedSourceId": "",
-  "selectionReason": "",
-  "bundledSamplesChecked": 0,
-  "gallerySamplesChecked": 0,
+  "finishedAt": "2026-12-24T07:56:44.6919098+00:00",
+  "updatedAt": "2026-12-24T07:56:44.7622174+00:00",
+  "queries": [
+    "\u0022text-to-CAD\u0022 OR \u0022AI CAD\u0022 mechanical",
+    "(CadQuery OR build123d OR OpenSCAD) (\u0022sheet metal\u0022 OR \u0022engineering drawing\u0022)",
+    "(\u0022Zoo CAD\u0022 OR Zookeeper OR \u0022Adam CAD\u0022 OR CADAM) CAD"
+  ],
+  "problemSearches": [
+    "flange",
+    "GitHub: 5",
+    "Engineering Stack Exchange: 5"
+  ],
+  "candidates": [
+    {
+      "provider": "X",
+      "id": "2135370636306637077",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:12.2704106+00:00",
+      "createdAt": "2026-12-22T13:43:27+00:00",
+      "likes": 103,
+      "reposts": 10,
+      "replies": 5,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135230767341224148",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:12.2704106+00:00",
+      "createdAt": "2026-12-22T04:27:40+00:00",
+      "likes": 73,
+      "reposts": 51,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135096255714136338",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:12.2704106+00:00",
+      "createdAt": "2026-12-21T19:33:10+00:00",
+      "likes": 179,
+      "reposts": 4,
+      "replies": 13,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135042611526410355",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:12.2704106+00:00",
+      "createdAt": "2026-12-21T16:00:00+00:00",
+      "likes": 85,
+      "reposts": 3,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2134555652962054371",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:13.4763503+00:00",
+      "createdAt": "2026-12-20T07:45:00+00:00",
+      "likes": 85,
+      "reposts": 14,
+      "replies": 17,
+      "quotes": 3,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2133952858215358560",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:13.4763503+00:00",
+      "createdAt": "2026-12-18T15:49:42+00:00",
+      "likes": 81,
+      "reposts": 69,
+      "replies": 6,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2133853527344890266",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:13.4763503+00:00",
+      "createdAt": "2026-12-18T09:15:00+00:00",
+      "likes": 60,
+      "reposts": 14,
+      "replies": 4,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2133561374139887699",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:13.4763503+00:00",
+      "createdAt": "2026-12-17T13:54:05+00:00",
+      "likes": 92,
+      "reposts": 5,
+      "replies": 2,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2134294060504346859",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:12.2704106+00:00",
+      "createdAt": "2026-12-19T14:25:31+00:00",
+      "likes": 15,
+      "reposts": 3,
+      "replies": 8,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135308946885767258",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:12.2704106+00:00",
+      "createdAt": "2026-12-22T09:38:19+00:00",
+      "likes": 9,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2133985143836528779",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:12.2704106+00:00",
+      "createdAt": "2026-12-18T17:58:00+00:00",
+      "likes": 14,
+      "reposts": 1,
+      "replies": 4,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2133514721420816550",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:13.4763503+00:00",
+      "createdAt": "2026-12-17T10:48:43+00:00",
+      "likes": 17,
+      "reposts": 1,
+      "replies": 3,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2134051487861121202",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:12.2704106+00:00",
+      "createdAt": "2026-12-18T22:21:38+00:00",
+      "likes": 12,
+      "reposts": 0,
+      "replies": 3,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2135014866343858553",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:13.4763503+00:00",
+      "createdAt": "2026-12-21T14:09:45+00:00",
+      "likes": 0,
+      "reposts": 4,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2134470115496202458",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:13.4763503+00:00",
+      "createdAt": "2026-12-20T02:05:06+00:00",
+      "likes": 0,
+      "reposts": 3,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2134668042692866355",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:12.2704106+00:00",
+      "createdAt": "2026-12-20T15:11:36+00:00",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2133948754759680028",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:12.2704106+00:00",
+      "createdAt": "2026-12-18T15:33:24+00:00",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2133534968873955776",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:12.2704106+00:00",
+      "createdAt": "2026-12-17T12:09:10+00:00",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "X",
+      "id": "2134305253151719625",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:13.4763503+00:00",
+      "createdAt": "2026-12-19T15:10:00+00:00",
+      "likes": 0,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    {
+      "provider": "GitHub Issues",
+      "id": "gh-sheetmetal-635",
+      "text": "",
+      "query": "",
+      "retrievedAt": "2026-12-24T07:51:13.9884592+00:00",
+      "createdAt": "2026-11-06T14:09:04+00:00",
+      "likes": 0,
+      "reposts": 0,
+      "replies": 10,
+      "quotes": 0,
+      "metricsAvailable": true
+    }
+  ],
+  "candidatesRead": 43,
+  "candidatesConsidered": 28,
+  "selectedSourceId": "gh-sheetmetal-326",
+  "selectionReason": "Addresses a concrete sheet-metal panel and 2D drawing verification workflow with strong GitHub Issues engagement (5 comments, the highest issue activity in the batch) from March 2024. Highlights FormulaCAD\u0027s sketch-driven sheet-metal flanges, corner reliefs, and parametric hole patterns that support repeatable flat-pattern and drawing checks without quoting or claiming a fix for the issue.",
+  "bundledSamplesChecked": 72,
+  "gallerySamplesChecked": 51,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
-  "readsReserved": 0,
+  "sampleSelectionReason": "Inspected bundled samples including Bracket.fclpart, DrawingFixture.fclasm, InspectionFixture.fclasm, and Plate.fcl2d; none implement sheet-metal perimeter bends, corner reliefs, or a formed flange panel, so a new parametric sheet-metal Part is needed.",
+  "hashtags": [
+    {
+      "tag": "#ZooMakeathon",
+      "sourceIds": [
+        "2134305253151719625"
+      ],
+      "lastSeen": "2026-12-24T07:51:13.4763503+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.4603215355242802
+    },
+    {
+      "tag": "#Maker",
+      "sourceIds": [
+        "2135420104204771661"
+      ],
+      "lastSeen": "2026-12-24T07:51:12.2704106+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.4282644149860331
+    },
+    {
+      "tag": "#aicad",
+      "sourceIds": [
+        "2135420104204771661"
+      ],
+      "lastSeen": "2026-12-24T07:51:12.2704106+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.4282644149846139
+    },
+    {
+      "tag": "#cad",
+      "sourceIds": [
+        "2135420104204771661"
+      ],
+      "lastSeen": "2026-12-24T07:51:12.2704106+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.4282644149833841
+    },
+    {
+      "tag": "#sparkohai",
+      "sourceIds": [
+        "2135420104204771661"
+      ],
+      "lastSeen": "2026-12-24T07:51:12.2704106+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.42826441497704504
+    },
+    {
+      "tag": "#Arko",
+      "sourceIds": [
+        "2135420104204771661"
+      ],
+      "lastSeen": "2026-12-24T07:51:12.2704106+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.42826441497534207
+    }
+  ],
+  "proposalIds": [
+    "gh-sheetmetal-326"
+  ],
+  "readsReserved": 60,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 19,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 0.701903175,
+  "admittedAt": "2026-12-24T07:40:27.2768308+00:00",
+  "admissionDay": "2026-12-24",
   "failure": ""
 }
