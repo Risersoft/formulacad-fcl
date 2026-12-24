@@ -1,0 +1,139 @@
+{
+  "capabilities": [],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2136139902773297659",
+      "text": "ARCHITECTS NEED TO SEE WHAT CLAUDE JUST DID FOR $25.\n\nClaude Opus 5.6 produced an architectural drawing set for a 4,668 sq ft house in just 4 hours.\n\n\u2192 4 bedrooms\n\u2192 3-car garage\n\u2192 6 architectural drawing sheets\n\u2192 13,747 CAD objects\n\u2192 1,479 automated quality checks\n\nClaude https://t.co/Fb9RZqQkof",
+      "query": "(CadQuery OR build123d OR OpenSCAD OR FreeCAD) (drawing OR dimensioning OR tolerance)",
+      "retrievedAt": "2026-12-24T19:51:29.6082359+00:00",
+      "createdAt": "2026-12-24T16:40:15+00:00",
+      "likes": 72,
+      "reposts": 3,
+      "replies": 16,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "bundled:buildings/smalloffice.fcldraw",
+      "sampleReason": "Reusing Small Office \u2014 Draw directly matches the multi-sheet architectural drawing topic, demonstrating cut plans, sections, exploded views, and schedules across four A3 sheets generated from SmallOffice.fclpres and SmallOffice.fclarch.",
+      "name": "Small Office Multi-Sheet Architectural Drawing Set",
+      "sourceId": "2136139902773297659",
+      "reason": "This recent, high-engagement X post (72 likes, 16 replies) highlights growing interest in AI-assisted multi-sheet architectural drawing generation and automated checks. It pairs directly with FormulaCAD\u0027s text-based drawing workflow, where plans, sections, exploded views, and schedules are generated declaratively from a coordinated model.",
+      "cadIdea": "Showcase how a compact, human- and agent-readable Draw script produces four ISO A3 sheets\u2014an Overview sheet with a horizontal cut plan and front elevation, a cross-section view, an exploded presentation snapshot, and automated room and service route schedules\u2014directly linked to the underlying architectural model.",
+      "environment": "Draw"
+    },
+    "hashtags": [
+      {
+        "tag": "#DeClaude",
+        "sourceIds": [
+          "2135732741262201007"
+        ],
+        "lastSeen": "2026-12-24T19:51:29.6082359+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.7312300229393468
+      },
+      {
+        "tag": "#Maker",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-24T19:51:29.0935825+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.3924188123571418
+      },
+      {
+        "tag": "#aicad",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-24T19:51:29.0935825+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.3924188123535753
+      },
+      {
+        "tag": "#cad",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-24T19:51:29.0935825+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.3924188123516828
+      },
+      {
+        "tag": "#sparkohai",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-24T19:51:29.0935825+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.3924188123508094
+      },
+      {
+        "tag": "#Arko",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-24T19:51:29.0935825+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.3924188123478979
+      },
+      {
+        "tag": "#FreeCAD",
+        "sourceIds": [
+          "2135258622246469779"
+        ],
+        "lastSeen": "2026-12-24T19:51:29.6082359+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.36707979957625303
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:buildings/smalloffice.fcldraw",
+    "fingerprint": "7ffe286e3398b83b5c14fcb45151488b40a75acec9dbdf84f2419e1955e032a8",
+    "kind": "bundled",
+    "key": "building-smalloffice-draw",
+    "file": "buildings/SmallOffice.fcldraw",
+    "name": "Small Office \u2014 Draw",
+    "description": "Cut plan, section, exploded view and schedules",
+    "url": "https://formulacad.com/Sample/View/building-smalloffice-draw",
+    "imageUrl": "https://formulacad.com/samples/images/building-smalloffice-draw.png"
+  },
+  "version": 1,
+  "id": "x-2136139902773297659",
+  "revision": 1,
+  "sourceId": "2136139902773297659",
+  "text": "Generate multi-sheet drawings from text-based CAD. Small Office \u2014 Draw builds four A3 sheets with cut plans, sections, exploded views, and schedules. Explore the live model! #FormulaCAD #CAD #aicad https://formulacad.com/Sample/View/building-smalloffice-draw https://x.com/i/web/status/2136139902773297659",
+  "notes": "Existing published sample; review contextual copy and media. Reusing Small Office \u2014 Draw directly matches the multi-sheet architectural drawing topic, demonstrating cut plans, sections, exploded views, and schedules across four A3 sheets generated from SmallOffice.fclpres and SmallOffice.fclarch.",
+  "sample": {
+    "env": null,
+    "name": "Small Office \u2014 Draw",
+    "description": "Cut plan, section, exploded view and schedules",
+    "markdown": null,
+    "file": "buildings/SmallOffice.fcldraw",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2136139902773297659/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2136139902773297659/revisions/001/images/01.png": "69ab1b9a87469fceb9b25c8496a2a2b75aebfab38a404229dc22200c8e416e4f"
+  },
+  "createdAt": "2026-12-24T20:03:25.4640185+00:00"
+}
