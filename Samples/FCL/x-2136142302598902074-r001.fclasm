@@ -1,0 +1,217 @@
+#Env Assembly
+
+// Link length parameters (mm)
+param base_height:number=60 input=true name="Base Pedestal Height" group="Link Lengths" unit="mm" min=40 max=140 step=5
+param shoulder_height:number=135 input=true name="Waist-to-Shoulder Height" group="Link Lengths" unit="mm" min=125 max=220 step=5
+param upper_arm_length:number=320 input=true name="Upper Arm Length" group="Link Lengths" unit="mm" min=160 max=600 step=10
+param forearm_length:number=260 input=true name="Forearm Length" group="Link Lengths" unit="mm" min=140 max=500 step=10
+param wrist_length:number=26 input=true name="Wrist Flange Length" group="Link Lengths" unit="mm" min=18 max=60 step=2
+
+// Joint angle parameters (deg)
+param waist_angle:number=20 input=true name="J1 Waist Yaw" group="Joint Angles" unit="deg" min=-180 max=180 step=5
+param shoulder_angle:number=25 input=true name="J2 Shoulder Pitch" group="Joint Angles" unit="deg" min=-120 max=120 step=5
+param elbow_angle:number=55 input=true name="J3 Elbow Pitch" group="Joint Angles" unit="deg" min=-135 max=135 step=5
+param wrist_angle:number=30 input=true name="J4 Wrist Roll" group="Joint Angles" unit="deg" min=-180 max=180 step=5
+
+// 1. Bolted Base Pedestal (stationary world frame)
+part name=BasePedestal
+    sketch name=base_flange_sk
+        circle c=(0,0) r=115 mode=cr
+        circle c=(@CosDeg(60*$index)*95, @SinDeg(60*$index)*95) r=7 mode=cr qty=6
+    endsketch
+    extrude profile=#base_flange_sk distance=18 mode=add
+
+    sketch name=base_collar_sk on=@PlaneVor(((0,0,1)), (0,0,16))
+        circle c=(0,0) r=82 mode=cr
+    endsketch
+    extrude profile=#base_collar_sk distance=18 mode=add
+
+    sketch name=base_column_sk on=@PlaneVor(((0,0,1)), (0,0,32))
+        circle c=(0,0) r=68 mode=cr
+    endsketch
+    extrude profile=#base_column_sk distance=@($base_height - 32) mode=add
+endpart
+
+// J1: Waist Yaw (Z-axis) at top of base pedestal
+assembly name=WaistPivot
+    .translate = ((0, 0, $base_height))
+
+    assembly name=WaistJoint
+        .rz = $waist_angle
+
+        // 2. Rotating Waist Turret
+        part name=WaistTurret
+            sketch name=turret_ring_sk
+                circle c=(0,0) r=72 mode=cr
+            endsketch
+            extrude profile=#turret_ring_sk distance=18 mode=add
+
+            sketch name=turret_drum_sk on=@PlaneVor(((0,0,1)), (0,0,16))
+                circle c=(0,0) r=60 mode=cr
+            endsketch
+            extrude profile=#turret_drum_sk distance=56 mode=add
+
+            sketch name=turret_counterweight_sk on=@PlaneVor(((0,0,1)), (0,0,20))
+                rect p1=(-88,-40) p2=(-20,40) fr=10 mode=2p
+            endsketch
+            extrude profile=#turret_counterweight_sk distance=46 mode=add
+
+            sketch name=turret_deck_sk on=@PlaneVor(((0,0,1)), (0,0,70))
+                circle c=(0,0) r=54 mode=cr
+            endsketch
+            extrude profile=#turret_deck_sk distance=6 mode=add
+        endpart
+
+        // 3. Shoulder Clevis (mounted on waist turret, hinge axis at Z=$shoulder_height)
+        part name=ShoulderClevis
+            sketch name=sh_saddle_sk on=@PlaneVor(((0,0,1)), (0,0,76))
+                rect p1=(-42,-46) p2=(42,46) fr=10 mode=2p
+            endsketch
+            extrude profile=#sh_saddle_sk distance=16 mode=add
+
+            sketch name=sh_ear_l_sk on=@PlaneVor(((0,0,1)), (0,0,90))
+                rect p1=(-32,30) p2=(32,46) mode=2p
+            endsketch
+            extrude profile=#sh_ear_l_sk distance=@($shoulder_height - 90) mode=add
+
+            sketch name=sh_ear_r_sk on=@PlaneVor(((0,0,1)), (0,0,90))
+                rect p1=(-32,-46) p2=(32,-30) mode=2p
+            endsketch
+            extrude profile=#sh_ear_r_sk distance=@($shoulder_height - 90) mode=add
+
+            sketch name=sh_boss_l_sk on=@PlaneVor(((0,1,0)), (0, 29.5, $shoulder_height))
+                circle c=(0,0) r=32 mode=cr
+            endsketch
+            extrude profile=#sh_boss_l_sk distance=17 mode=add
+
+            sketch name=sh_boss_r_sk on=@PlaneVor(((0,1,0)), (0, -46.5, $shoulder_height))
+                circle c=(0,0) r=32 mode=cr
+            endsketch
+            extrude profile=#sh_boss_r_sk distance=17 mode=add
+
+            sketch name=sh_pin_sk on=@PlaneVor(((0,1,0)), (0, -50, $shoulder_height))
+                circle c=(0,0) r=14 mode=cr
+            endsketch
+            extrude profile=#sh_pin_sk distance=100 mode=add
+        endpart
+
+        // J2: Shoulder Pitch (Y-axis) at Z=$shoulder_height
+        assembly name=ShoulderPivot
+            .translate = ((0, 0, $shoulder_height))
+
+            assembly name=ShoulderJoint
+                .ry = $shoulder_angle
+
+                // 4. Upper Arm Link
+                part name=UpperArmLink
+                    sketch name=ua_hub_sk on=@PlaneVor(((0,1,0)), (0, -27, 0))
+                        circle c=(0,0) r=30 mode=cr
+                        circle c=(0,0) r=14.5 mode=cr
+                    endsketch
+                    extrude profile=#ua_hub_sk distance=54 mode=add
+
+                    sketch name=ua_beam_sk on=@PlaneVor(((0,0,1)), (0,0,18))
+                        rect p1=(-24,-22) p2=(24,22) fr=6 mode=2p
+                    endsketch
+                    extrude profile=#ua_beam_sk distance=@($upper_arm_length - 58) mode=add
+
+                    sketch name=ua_flange_sk on=@PlaneVor(((0,0,1)), (0, 0, $upper_arm_length - 44))
+                        circle c=(0,0) r=30 mode=cr
+                    endsketch
+                    extrude profile=#ua_flange_sk distance=8 mode=add
+                endpart
+
+                // J3: Elbow Pivot at distal end of upper arm
+                assembly name=ElbowPivot
+                    .translate = ((0, 0, $upper_arm_length))
+
+                    // 5. Elbow Clevis (fixed to upper arm tip, hinge axis at local Z=0)
+                    part name=ElbowClevis
+                        sketch name=el_saddle_sk on=@PlaneVor(((0,0,1)), (0,0,-36))
+                            rect p1=(-28,-33) p2=(28,33) fr=8 mode=2p
+                        endsketch
+                        extrude profile=#el_saddle_sk distance=11 mode=add
+
+                        sketch name=el_ear_l_sk on=@PlaneVor(((0,0,1)), (0,0,-27))
+                            rect p1=(-24,20) p2=(24,33) mode=2p
+                        endsketch
+                        extrude profile=#el_ear_l_sk distance=27 mode=add
+
+                        sketch name=el_ear_r_sk on=@PlaneVor(((0,0,1)), (0,0,-27))
+                            rect p1=(-24,-33) p2=(24,-20) mode=2p
+                        endsketch
+                        extrude profile=#el_ear_r_sk distance=27 mode=add
+
+                        sketch name=el_boss_l_sk on=@PlaneVor(((0,1,0)), (0, 19.5, 0))
+                            circle c=(0,0) r=24 mode=cr
+                        endsketch
+                        extrude profile=#el_boss_l_sk distance=14 mode=add
+
+                        sketch name=el_boss_r_sk on=@PlaneVor(((0,1,0)), (0, -33.5, 0))
+                            circle c=(0,0) r=24 mode=cr
+                        endsketch
+                        extrude profile=#el_boss_r_sk distance=14 mode=add
+
+                        sketch name=el_pin_sk on=@PlaneVor(((0,1,0)), (0, -37, 0))
+                            circle c=(0,0) r=11 mode=cr
+                        endsketch
+                        extrude profile=#el_pin_sk distance=74 mode=add
+                    endpart
+
+                    // J3: Elbow Pitch (Y-axis)
+                    assembly name=ElbowJoint
+                        .ry = $elbow_angle
+
+                        // 6. Forearm Link
+                        part name=ForearmLink
+                            sketch name=fa_hub_sk on=@PlaneVor(((0,1,0)), (0, -17, 0))
+                                circle c=(0,0) r=22 mode=cr
+                                circle c=(0,0) r=11.5 mode=cr
+                            endsketch
+                            extrude profile=#fa_hub_sk distance=34 mode=add
+
+                            sketch name=fa_beam_sk on=@PlaneVor(((0,0,1)), (0,0,14))
+                                rect p1=(-18,-16) p2=(18,16) fr=5 mode=2p
+                            endsketch
+                            extrude profile=#fa_beam_sk distance=@($forearm_length - 30) mode=add
+
+                            sketch name=fa_collar_sk on=@PlaneVor(((0,0,1)), (0, 0, $forearm_length - 20))
+                                circle c=(0,0) r=25 mode=cr
+                            endsketch
+                            extrude profile=#fa_collar_sk distance=20 mode=add
+                        endpart
+
+                        // J4: Wrist Roll (Z-axis) at distal end of forearm
+                        assembly name=WristPivot
+                            .translate = ((0, 0, $forearm_length))
+
+                            assembly name=WristJoint
+                                .rz = $wrist_angle
+
+                                // 7. Wrist Tool Flange
+                                part name=WristToolFlange
+                                    sketch name=wr_neck_sk
+                                        circle c=(0,0) r=18 mode=cr
+                                    endsketch
+                                    extrude profile=#wr_neck_sk distance=12 mode=add
+
+                                    sketch name=wr_flange_sk on=@PlaneVor(((0,0,1)), (0,0,10))
+                                        circle c=(0,0) r=30 mode=cr
+                                        circle c=(0,0) r=8 mode=cr
+                                        circle c=(@CosDeg(45 + 90*$index)*20, @SinDeg(45 + 90*$index)*20) r=3.2 mode=cr qty=4
+                                    endsketch
+                                    extrude profile=#wr_flange_sk distance=@($wrist_length - 10) mode=add
+
+                                    sketch name=wr_key_sk on=@PlaneVor(((0,0,1)), (0,0,12))
+                                        rect p1=(24,-5) p2=(36,5) fr=2 mode=2p
+                                    endsketch
+                                    extrude profile=#wr_key_sk distance=@($wrist_length - 8) mode=add
+                                endpart
+                            endassembly
+                        endassembly
+                    endassembly
+                endassembly
+            endassembly
+        endassembly
+    endassembly
+endassembly
