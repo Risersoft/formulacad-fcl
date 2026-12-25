@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2136227922344034710",
+  "revision": 1,
+  "sourceId": "2136227922344034710",
+  "text": "Turn the crank from 45 to 130 degrees. The angle between coupler and rocker opens from 62.5 to 106.6 degrees. Where do the links meet at right angles? #FormulaCAD #MechanismDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2136227922344034710 https://x.com/i/web/status/2136227922344034710",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Crank-Rocker Four-Bar Transmission Study Assembly",
+    "description": "Crank-rocker assembly with slotted base, offset coupler and rocker scale. Change theta2 to compare poses and read mu_deg for the included angle. Nominal fits, no force analysis.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2136227922344034710-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2136227922344034710-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "MechanismDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2136227922344034710/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2136227922344034710-r001.fclasm": "5ec908a0bc76e4fbd92738d4f6a8170a0090f71907a6709712c0186973da2ff8",
+    "Samples/FCL/.formulacad/x-2136227922344034710-r001.fclasm/manifest.json": "cc02959ea87f60debd3a17f1960d9f4642f765b27e4bb67029cff812bd3f31e6",
+    "Samples/FCL/.formulacad/x-2136227922344034710-r001.fclasm/build.zip": "4f9cb683b1eb4b39b72a2bf656a34d3f3c97f69e2e57e4e91a22393a56662826",
+    "Samples/FCL/.formulacad/x-2136227922344034710-r001.fclasm/cache.zip": "b54490a59e6db68a2b88e1111888390a5db9def450d0868dba7b925daeebd864",
+    "Samples/FCL/.formulacad/x-2136227922344034710-r001.fclasm/thumb.png": "4167fcc474ba1f825b8996635c2928b5ca1885256088ffc00659780d64a17d4b",
+    "tweets/x-2136227922344034710/revisions/001/images/01.png": "4167fcc474ba1f825b8996635c2928b5ca1885256088ffc00659780d64a17d4b"
+  },
+  "createdAt": "2026-12-25T22:01:19.4526546+00:00"
+}
