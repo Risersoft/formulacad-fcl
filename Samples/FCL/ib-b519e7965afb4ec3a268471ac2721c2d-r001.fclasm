@@ -1,0 +1,563 @@
+#Env Assembly
+
+// --- Core Parametric Inputs ---
+param screw_dia:number=16 input=true name="Ball Screw Diameter" group="Drive" unit="mm" min=12 max=32 step=2
+param screw_pitch:number=5 input=true name="Ball Screw Lead / Pitch" group="Drive" unit="mm" min=4 max=20 step=1
+param rail_span:number=110 input=true name="Rail Centerline Span" group="Guideways" unit="mm" min=90 max=220 step=5
+param stroke_len:number=250 input=true name="Usable Stroke Length" group="Travel" unit="mm" min=80 max=600 step=10
+param carriage_pos:number=0.35 input=true name="Carriage Normalized Position (0-1)" group="Travel" unit="" min=0 max=1 step=0.05
+
+// --- Guideway & Runner Block Proportions ---
+params rail_wid=@Clamp(@Round($screw_dia * 1.0, 0), 15, 28)
+params rail_ht=@($rail_wid * 0.95)
+params block_len=@($rail_wid * 3.4)
+params block_wid=@($rail_wid * 2.4)
+params block_ht=@($rail_wid * 1.85)
+params rail_clr=4
+
+// --- Ball Nut & Stepped Shaft Proportions ---
+params nut_body_r=@($screw_dia * 0.875)
+params nut_flange_r=@($screw_dia * 1.4)
+params nut_flange_thk=@($screw_dia * 0.6)
+params nut_body_len=@($screw_dia * 2.2)
+params nut_bolt_r=@(($nut_body_r + $nut_flange_r) / 2)
+params screw_stub_dia=@($screw_dia * 0.625)
+params screw_fixed_dia=@($screw_dia * 0.75)
+params screw_float_dia=@($screw_dia * 0.625)
+
+// --- Effective Span Guard (prevents runner-block / nut-flange clash) ---
+params eff_rail_span=@Max($rail_span, $block_wid + $nut_flange_r * 2 + 10)
+
+// --- Jaw Coupling & Servo Motor Bracket Proportions ---
+params cpl_od=@Max(26, @Round($screw_dia * 1.85, 0))
+params cpl_id=$screw_stub_dia
+params cpl_len=35
+params bkt_wall_thk=12
+params bkt_floor_thk=6
+params bkt_bay_len=@($cpl_len + 16)
+params bkt_len=@($bkt_wall_thk * 2 + $bkt_bay_len)
+params bkt_wid=@($cpl_od + 36)
+params cpl_x0=@($bkt_wall_thk + 8)
+
+// --- Z Stackup (Z=0 at base plate bottom) ---
+params base_thk=18
+params datum_z=@($base_thk + 2)
+params block_top_z=@($datum_z + $block_ht)
+params screw_z=@Max($datum_z + $rail_ht + 4, @Max($base_thk + 4 + $nut_flange_r, $datum_z + $bkt_floor_thk + 4 + $cpl_od / 2))
+params bkt_top_z=@($screw_z + $cpl_od / 2 + 12)
+
+// --- Carriage Envelope ---
+params block_pitch_x=@($block_len + 22)
+params carriage_len=@($block_pitch_x + $block_len + 12)
+params carriage_wid=@($eff_rail_span + $block_wid + 12)
+params carriage_arch_z=@Max($block_top_z + 6, $screw_z + $nut_body_r + 3)
+params carriage_deck_thk=12
+params carriage_top_z=@($carriage_arch_z + $carriage_deck_thk)
+params bulkhead_thk=14
+
+// --- X-Axis Stations & Travel Kinematics ---
+params fixed_blk_len=@Max(28, $screw_dia * 1.8)
+params float_blk_len=@Max(24, $screw_dia * 1.5)
+params fixed_x_start=@($bkt_len + 4)
+params fixed_x_end=@($fixed_x_start + $fixed_blk_len)
+params end_clear=12
+params carriage_x_min=@($fixed_x_end + $end_clear + $carriage_len / 2)
+params carriage_x_max=@($carriage_x_min + $stroke_len)
+params travel_mm=@($carriage_pos * $stroke_len)
+params carriage_x=@($carriage_x_min + $travel_mm)
+params screw_rot_deg=@($travel_mm / $screw_pitch * 360)
+
+params float_x_start=@($carriage_x_max + $carriage_len / 2 + $end_clear)
+params float_x_end=@($float_x_start + $float_blk_len)
+params base_len=@($float_x_end + 12)
+params base_wid=@($eff_rail_span + $rail_wid + 48)
+params rail_x_start=$fixed_x_start
+params rail_len=@($float_x_end - $fixed_x_start)
+
+// --- Pillow Block Sizing ---
+params pb_bore_r=@($screw_fixed_dia / 2 + 6)
+params pb_wid=@Min($eff_rail_span - $rail_wid - 12, @Max(48, $screw_dia * 3.2))
+params pb_tower_w=@($pb_bore_r * 2 + 16)
+params pb_top_z=@($screw_z + $pb_bore_r + 9)
+
+// --- Base Plate Slotting Parameters ---
+params slot_y=@($eff_rail_span / 2 + $rail_wid / 2 + 12)
+params slot_w=8
+params slot_l=22
+params slot_fr=3.6
+params slot_count=@Max(3, @Floor(($base_len - 30) / 70))
+params slot_pitch=@(($base_len - 40) / ($slot_count - 1))
+params slot_x0=@(20 - $slot_l / 2)
+
+params cslot_zone_start=@($fixed_x_end + 16)
+params cslot_zone_end=@($float_x_start - 16)
+params cslot_zone_len=@($cslot_zone_end - $cslot_zone_start)
+params cslot_count=@Max(2, @Floor($cslot_zone_len / 75))
+params cslot_pitch=@($cslot_zone_len / $cslot_count)
+params cslot_l=@($cslot_pitch - 18)
+params cslot_x0=@($cslot_zone_start + ($cslot_pitch - $cslot_l) / 2)
+params cslot_w=@Min(24, $pb_wid * 0.45)
+params cslot_fr=@($cslot_w * 0.45)
+
+// --- Shaft Axial Coordinates ---
+params shaft_x0=@($cpl_x0 + $cpl_len - 11)
+params shaft_stub_len=@($fixed_x_start - $shaft_x0)
+
+// ============================================================
+// 1. Slotted Anodized Base Plate
+// ============================================================
+part name=BasePlate
+    bom
+        params descrip="Slotted CNC Base Plate"
+        params material="Anodized 6061-T6 Aluminum (Dark Slate)"
+        params density=2700
+        params length=$base_len
+        params width=$base_wid
+        params thk=$datum_z
+    endbom
+
+    sketch name=BaseMainSketch
+        rect mode=plw point1=(0, -$base_wid/2) length=$base_len width=$base_wid
+        rect mode=plw point1=($slot_x0 + ($index - 1) * $slot_pitch, -$slot_y - $slot_w/2) length=$slot_l width=$slot_w filletradius=$slot_fr qty=$slot_count
+        rect mode=plw point1=($slot_x0 + ($index - 1) * $slot_pitch, $slot_y - $slot_w/2) length=$slot_l width=$slot_w filletradius=$slot_fr qty=$slot_count
+        rect mode=plw point1=($cslot_x0 + ($index - 1) * $cslot_pitch, -$cslot_w/2) length=$cslot_l width=$cslot_w filletradius=$cslot_fr qty=$cslot_count
+    endsketch
+    extrude profile=#BaseMainSketch distance=$base_thk mode=add
+
+    sketch name=LeftRailPad on=@PlaneVor(((0,0,1)), (0,0,$base_thk - 0.5))
+        rect mode=plw point1=($rail_x_start, -$eff_rail_span/2 - ($rail_wid + 4)/2) length=$rail_len width=@($rail_wid + 4)
+    endsketch
+    extrude profile=#LeftRailPad distance=2.5 mode=add
+
+    sketch name=RightRailPad on=@PlaneVor(((0,0,1)), (0,0,$base_thk - 0.5))
+        rect mode=plw point1=($rail_x_start, $eff_rail_span/2 - ($rail_wid + 4)/2) length=$rail_len width=@($rail_wid + 4)
+    endsketch
+    extrude profile=#RightRailPad distance=2.5 mode=add
+
+    sketch name=MotorBktPad on=@PlaneVor(((0,0,1)), (0,0,$base_thk - 0.5))
+        rect mode=plw point1=(0, -$bkt_wid/2) length=$bkt_len width=$bkt_wid
+    endsketch
+    extrude profile=#MotorBktPad distance=2.5 mode=add
+
+    sketch name=FixedPad on=@PlaneVor(((0,0,1)), (0,0,$base_thk - 0.5))
+        rect mode=plw point1=($fixed_x_start, -$pb_wid/2) length=$fixed_blk_len width=$pb_wid
+    endsketch
+    extrude profile=#FixedPad distance=2.5 mode=add
+
+    sketch name=FloatPad on=@PlaneVor(((0,0,1)), (0,0,$base_thk - 0.5))
+        rect mode=plw point1=($float_x_start, -$pb_wid/2) length=$float_blk_len width=$pb_wid
+    endsketch
+    extrude profile=#FloatPad distance=2.5 mode=add
+endpart
+
+// ============================================================
+// 2. Twin Profiled Linear Guideway Rails (Steel)
+// ============================================================
+part name=LinearRail qty=2
+    .ry = 90
+    .translate = (($rail_x_start, ($index * 2 - 3) * $eff_rail_span / 2, $datum_z))
+
+    bom
+        params descrip="Profiled Linear Guideway Rail"
+        params material="Hardened 52100 Bearing Steel"
+        params density=7850
+        params length=$rail_len
+        params width=$rail_wid
+        params thk=$rail_ht
+    endbom
+
+    params hw=@($rail_wid / 2)
+    params nw=@($hw * 0.68)
+    params cw=@($hw * 0.84)
+    params h1=@($rail_ht * 0.30)
+    params h2=@($rail_ht * 0.42)
+    params h3=@($rail_ht * 0.60)
+    params h4=@($rail_ht * 0.72)
+    params h5=@($rail_ht * 0.90)
+
+    sketch name=RailSection
+        polygon pointlist=[(0,-$hw),(0,$hw),(-$h1,$hw),(-$h2,$nw),(-$h3,$nw),(-$h4,$hw),(-$h5,$hw),(-$rail_ht,$cw),(-$rail_ht,-$cw),(-$h5,-$hw),(-$h4,-$hw),(-$h3,-$nw),(-$h2,-$nw),(-$h1,-$hw)]
+    endsketch
+    extrude profile=#RailSection distance=$rail_len mode=add
+endpart
+
+// ============================================================
+// 3. Four Flanged Runner Blocks
+// ============================================================
+part name=RunnerBlock qty=4
+    .ry = 90
+    .translate = (($carriage_x + (@Mod($index - 1, 2) * 2 - 1) * $block_pitch_x / 2 - $block_len / 2, (@Floor(($index - 1) / 2) * 2 - 1) * $eff_rail_span / 2, $datum_z))
+
+    bom
+        params descrip="Flanged Linear Runner Block"
+        params material="Alloy Bearing Steel / Polymer End Seals"
+        params density=7800
+        params length=$block_len
+        params width=$block_wid
+        params thk=$block_ht
+    endbom
+
+    params bw=@($block_wid / 2)
+    params leg_w=@($rail_wid * 0.90)
+    params rw_clr=@($rail_wid / 2 + 0.5)
+    params rh_clr=@($rail_ht + 1.0)
+    params flange_bot=@($rail_ht + 2.5)
+
+    sketch name=RunnerSection
+        polygon pointlist=[(-$rail_clr,-$leg_w),(-$rail_clr,-$rw_clr),(-$rh_clr,-$rw_clr),(-$rh_clr,$rw_clr),(-$rail_clr,$rw_clr),(-$rail_clr,$leg_w),(-$flange_bot,$leg_w),(-$flange_bot,$bw),(-$block_ht,$bw),(-$block_ht,-$bw),(-$flange_bot,-$bw),(-$flange_bot,-$leg_w)]
+    endsketch
+    extrude profile=#RunnerSection distance=$block_len mode=add
+endpart
+
+// ============================================================
+// 4. Servo Motor Bracket
+// ============================================================
+part name=ServoMotorBracket
+    .ry = 90
+    .translate = ((0, 0, 0))
+
+    bom
+        params descrip="Servo Motor End Bracket"
+        params material="Anodized 6061-T6 Aluminum"
+        params density=2700
+        params length=$bkt_len
+        params width=$bkt_wid
+    endbom
+
+    params side_w=10
+    params pilot_r=@($cpl_id / 2 + 4)
+    params motor_bolt_r=@($cpl_od / 2 + 5)
+
+    sketch name=BktFloor
+        rect mode=plw point1=(-($datum_z + $bkt_floor_thk), -$bkt_wid/2) length=$bkt_floor_thk width=$bkt_wid
+    endsketch
+    extrude profile=#BktFloor distance=$bkt_len mode=add
+
+    sketch name=BktRearWall
+        rect mode=plw point1=(-$bkt_top_z, -$bkt_wid/2) length=@($bkt_top_z - ($datum_z + $bkt_floor_thk - 0.5)) width=$bkt_wid
+        circle mode=cr centre=(-$screw_z, 0) radius=$pilot_r
+        circle mode=cr centre=(-$screw_z + @CosDeg(45 + ($index - 1) * 90) * $motor_bolt_r, @SinDeg(45 + ($index - 1) * 90) * $motor_bolt_r) radius=2.6 qty=4
+    endsketch
+    extrude profile=#BktRearWall distance=$bkt_wall_thk mode=add
+
+    sketch name=BktLeftWall on=@PlaneVor(((0,0,1)), (0,0,$bkt_wall_thk - 0.5))
+        rect mode=plw point1=(-($bkt_top_z - 8), -$bkt_wid/2) length=@(($bkt_top_z - 8) - ($datum_z + $bkt_floor_thk - 0.5)) width=$side_w
+    endsketch
+    extrude profile=#BktLeftWall distance=@($bkt_bay_len + 1.0) mode=add
+
+    sketch name=BktRightWall on=@PlaneVor(((0,0,1)), (0,0,$bkt_wall_thk - 0.5))
+        rect mode=plw point1=(-($bkt_top_z - 8), $bkt_wid/2 - $side_w) length=@(($bkt_top_z - 8) - ($datum_z + $bkt_floor_thk - 0.5)) width=$side_w
+    endsketch
+    extrude profile=#BktRightWall distance=@($bkt_bay_len + 1.0) mode=add
+
+    sketch name=BktFrontWall on=@PlaneVor(((0,0,1)), (0,0,$bkt_len - $bkt_wall_thk))
+        rect mode=plw point1=(-$bkt_top_z, -$bkt_wid/2) length=@($bkt_top_z - ($datum_z + $bkt_floor_thk - 0.5)) width=$bkt_wid
+        circle mode=cr centre=(-$screw_z, 0) radius=@($screw_stub_dia / 2 + 5)
+    endsketch
+    extrude profile=#BktFrontWall distance=$bkt_wall_thk mode=add
+endpart
+
+// ============================================================
+// 5. Motor Input Shaft Stub (coupled to drive jaw hub)
+// ============================================================
+part name=MotorInputShaft
+    .rz = $screw_rot_deg
+    .ry = 90
+    .translate = ((-8, 0, $screw_z))
+
+    bom
+        params descrip="Servo Input Shaft Stub"
+        params material="Hardened Alloy Steel"
+        params density=7850
+        params length=39
+        params width=$cpl_id
+    endbom
+
+    sketch name=InputStubProfile
+        circle mode=cr centre=(0,0) radius=@($cpl_id / 2)
+    endsketch
+    extrude profile=#InputStubProfile distance=39 mode=add
+endpart
+
+// ============================================================
+// 6. Three-Piece Jaw Coupling (Drive Hub, Spider, Driven Hub)
+// ============================================================
+part name=JawCouplingDriveHub
+    .ry = 90
+    .rx = $screw_rot_deg
+    .translate = (($cpl_x0, 0, $screw_z))
+
+    bom
+        params descrip="Jaw Coupling Drive Hub"
+        params material="Machined 7075 Aluminum"
+        params density=2810
+        params length=22.5
+        params width=$cpl_od
+    endbom
+
+    sketch name=DriveHubBase
+        circle mode=cr centre=(0,0) radius=@($cpl_od / 2)
+        circle mode=cr centre=(0,0) radius=@($cpl_id / 2)
+    endsketch
+    extrude profile=#DriveHubBase distance=12 mode=add
+
+    sketch name=DriveHubJaws on=@PlaneVor(((0,0,1)), (0,0,11.5))
+        polygon qty=3 pointlist=[@Polar($cpl_id/2 + 4.0, ($index - 1) * 120 - 17), @Polar($cpl_od/2, ($index - 1) * 120 - 17), @Polar($cpl_od/2, ($index - 1) * 120 + 17), @Polar($cpl_id/2 + 4.0, ($index - 1) * 120 + 17)]
+    endsketch
+    extrude profile=#DriveHubJaws distance=11 mode=add
+endpart
+
+part name=JawCouplingSpider
+    .ry = 90
+    .rx = $screw_rot_deg
+    .translate = (($cpl_x0 + 12.5, 0, $screw_z))
+
+    bom
+        params descrip="Jaw Coupling Elastomer Spider"
+        params material="Polyurethane Elastomer (98A)"
+        params density=1200
+        params length=10
+        params width=$cpl_od
+    endbom
+
+    sketch name=SpiderRing
+        circle mode=cr centre=(0,0) radius=@($cpl_id / 2 + 3.5)
+        circle mode=cr centre=(0,0) radius=@($cpl_id / 2 + 1.0)
+    endsketch
+    extrude profile=#SpiderRing distance=10 mode=add
+
+    sketch name=SpiderLobes
+        polygon qty=6 pointlist=[@Polar($cpl_id/2 + 3.0, 30 + ($index - 1) * 60 - 11), @Polar($cpl_od/2 - 0.3, 30 + ($index - 1) * 60 - 11), @Polar($cpl_od/2 - 0.3, 30 + ($index - 1) * 60 + 11), @Polar($cpl_id/2 + 3.0, 30 + ($index - 1) * 60 + 11)]
+    endsketch
+    extrude profile=#SpiderLobes distance=10 mode=add
+endpart
+
+part name=JawCouplingDrivenHub
+    .ry = -90
+    .rx = $screw_rot_deg
+    .translate = (($cpl_x0 + $cpl_len, 0, $screw_z))
+
+    bom
+        params descrip="Jaw Coupling Driven Hub"
+        params material="Machined 7075 Aluminum"
+        params density=2810
+        params length=22.5
+        params width=$cpl_od
+    endbom
+
+    sketch name=DrivenHubBase
+        circle mode=cr centre=(0,0) radius=@($cpl_od / 2)
+        circle mode=cr centre=(0,0) radius=@($cpl_id / 2)
+    endsketch
+    extrude profile=#DrivenHubBase distance=12 mode=add
+
+    sketch name=DrivenHubJaws on=@PlaneVor(((0,0,1)), (0,0,11.5))
+        polygon qty=3 pointlist=[@Polar($cpl_id/2 + 4.0, ($index - 1) * 120 - 17), @Polar($cpl_od/2, ($index - 1) * 120 - 17), @Polar($cpl_od/2, ($index - 1) * 120 + 17), @Polar($cpl_id/2 + 4.0, ($index - 1) * 120 + 17)]
+    endsketch
+    extrude profile=#DrivenHubJaws distance=11 mode=add
+endpart
+
+// ============================================================
+// 7. Fixed & Floating Bearing Pillow Blocks
+// ============================================================
+part name=FixedPillowBlock
+    .ry = 90
+    .translate = (($fixed_x_start, 0, 0))
+
+    bom
+        params descrip="Fixed Bearing Pillow Block (Angular Contact)"
+        params material="Black Oxide Carbon Steel"
+        params density=7850
+        params length=$fixed_blk_len
+        params width=$pb_wid
+    endbom
+
+    params pb_fixed_bore_r=@($screw_fixed_dia / 2 + 0.3)
+
+    sketch name=FixedBase
+        rect mode=plw point1=(-($datum_z + 9), -$pb_wid/2) length=9 width=$pb_wid
+    endsketch
+    extrude profile=#FixedBase distance=$fixed_blk_len mode=add
+
+    sketch name=FixedTower
+        rect mode=plw point1=(-$pb_top_z, -$pb_tower_w/2) length=@($pb_top_z - ($datum_z + 8)) width=$pb_tower_w
+        circle mode=cr centre=(-$screw_z, 0) radius=$pb_fixed_bore_r
+    endsketch
+    extrude profile=#FixedTower distance=$fixed_blk_len mode=add
+
+    sketch name=FixedCap on=@PlaneVor(((0,0,1)), (0,0,$fixed_blk_len - 0.5))
+        circle mode=cr centre=(-$screw_z, 0) radius=@($pb_fixed_bore_r + 5)
+        circle mode=cr centre=(-$screw_z, 0) radius=$pb_fixed_bore_r
+    endsketch
+    extrude profile=#FixedCap distance=3.5 mode=add
+endpart
+
+part name=FloatingPillowBlock
+    .ry = 90
+    .translate = (($float_x_start, 0, 0))
+
+    bom
+        params descrip="Floating Bearing Pillow Block (Deep Groove)"
+        params material="Black Oxide Carbon Steel"
+        params density=7850
+        params length=$float_blk_len
+        params width=$pb_wid
+    endbom
+
+    params pb_float_bore_r=@($screw_float_dia / 2 + 0.3)
+
+    sketch name=FloatBase
+        rect mode=plw point1=(-($datum_z + 9), -$pb_wid/2) length=9 width=$pb_wid
+    endsketch
+    extrude profile=#FloatBase distance=$float_blk_len mode=add
+
+    sketch name=FloatTower
+        rect mode=plw point1=(-$pb_top_z, -$pb_tower_w/2) length=@($pb_top_z - ($datum_z + 8)) width=$pb_tower_w
+        circle mode=cr centre=(-$screw_z, 0) radius=$pb_float_bore_r
+    endsketch
+    extrude profile=#FloatTower distance=$float_blk_len mode=add
+
+    sketch name=FloatCap on=@PlaneVor(((0,0,1)), (0,0,$float_blk_len - 0.5))
+        circle mode=cr centre=(-$screw_z, 0) radius=@($pb_float_bore_r + 4.5)
+        circle mode=cr centre=(-$screw_z, 0) radius=$pb_float_bore_r
+    endsketch
+    extrude profile=#FloatCap distance=3.0 mode=add
+endpart
+
+// ============================================================
+// 8. Stepped Ball-Screw Shaft
+// ============================================================
+part name=BallScrewShaft
+    .rz = $screw_rot_deg
+    .ry = 90
+    .translate = (($shaft_x0, 0, $screw_z))
+
+    bom
+        params descrip="Stepped Precision Ball-Screw Shaft"
+        params material="Hardened Alloy Steel (CF53)"
+        params density=7850
+        params length=@($float_x_end - $shaft_x0 + 3)
+        params width=$screw_dia
+    endbom
+
+    params z1=$shaft_stub_len
+    params z2=@($z1 + $fixed_blk_len)
+    params z3=@($z2 + 6)
+    params z4=@($z3 + 4)
+    params z5=@($float_x_start - $shaft_x0)
+    params z6=@($float_x_end - $shaft_x0 + 3)
+
+    sketch name=ShaftStub
+        circle mode=cr centre=(0,0) radius=@($screw_stub_dia / 2)
+    endsketch
+    extrude profile=#ShaftStub distance=$z1 mode=add
+
+    sketch name=ShaftFixedJournal on=@PlaneVor(((0,0,1)), (0,0,$z1 - 0.5))
+        circle mode=cr centre=(0,0) radius=@($screw_fixed_dia / 2)
+    endsketch
+    extrude profile=#ShaftFixedJournal distance=@($z2 - $z1 + 0.5) mode=add
+
+    sketch name=ShaftLockCollar on=@PlaneVor(((0,0,1)), (0,0,$z2 - 0.5))
+        circle mode=cr centre=(0,0) radius=@($screw_fixed_dia * 0.72)
+    endsketch
+    extrude profile=#ShaftLockCollar distance=@($z3 - $z2 + 0.5) mode=add
+
+    sketch name=ShaftReliefNeck on=@PlaneVor(((0,0,1)), (0,0,$z3 - 0.5))
+        circle mode=cr centre=(0,0) radius=@($screw_dia * 0.41)
+    endsketch
+    extrude profile=#ShaftReliefNeck distance=@($z4 - $z3 + 0.5) mode=add
+
+    sketch name=ShaftThreadZone on=@PlaneVor(((0,0,1)), (0,0,$z4 - 0.5))
+        circle mode=cr centre=(0,0) radius=@($screw_dia / 2)
+    endsketch
+    extrude profile=#ShaftThreadZone distance=@($z5 - $z4 + 0.5) mode=add
+
+    sketch name=ShaftFloatJournal on=@PlaneVor(((0,0,1)), (0,0,$z5 - 0.5))
+        circle mode=cr centre=(0,0) radius=@($screw_float_dia / 2)
+    endsketch
+    extrude profile=#ShaftFloatJournal distance=@($z6 - $z5 + 0.5) mode=add
+endpart
+
+// ============================================================
+// 9. Flanged Ball Nut (Brass / Bronze)
+// ============================================================
+part name=FlangedBallNut
+    .ry = 90
+    .translate = (($carriage_x - $bulkhead_thk / 2 - $nut_flange_thk, 0, $screw_z))
+
+    bom
+        params descrip="Flanged Ball Nut"
+        params material="Machined Brass / Bronze Ball Nut"
+        params density=8500
+        params length=@($nut_flange_thk + $nut_body_len)
+        params width=@($nut_flange_r * 2)
+    endbom
+
+    params nut_bore_r=@($screw_dia / 2 + 0.4)
+
+    sketch name=NutFlangeSketch
+        circle mode=cr centre=(0,0) radius=$nut_flange_r
+        circle mode=cr centre=(0,0) radius=$nut_bore_r
+        circle mode=cr centre=(@CosDeg(45 + ($index - 1) * 90) * $nut_bolt_r, @SinDeg(45 + ($index - 1) * 90) * $nut_bolt_r) radius=2.6 qty=4
+    endsketch
+    extrude profile=#NutFlangeSketch distance=$nut_flange_thk mode=add
+
+    sketch name=NutBodySketch on=@PlaneVor(((0,0,1)), (0,0,$nut_flange_thk - 0.5))
+        circle mode=cr centre=(0,0) radius=$nut_body_r
+        circle mode=cr centre=(0,0) radius=$nut_bore_r
+    endsketch
+    extrude profile=#NutBodySketch distance=@($nut_body_len + 0.5) mode=add
+endpart
+
+// ============================================================
+// 10. Machined Carriage Saddle (Windowed Frame exposing Ball Nut)
+// ============================================================
+part name=MachinedCarriage
+    .ry = 90
+    .translate = (($carriage_x, 0, 0))
+
+    bom
+        params descrip="Machined Linear Slide Carriage"
+        params material="Natural Machined 6061-T6 Aluminum"
+        params density=2700
+        params length=$carriage_len
+        params width=$carriage_wid
+    endbom
+
+    params cw=@($carriage_wid / 2)
+    params foot_in=@($eff_rail_span / 2 - $block_wid / 2 - 2)
+    params slot_y_car=@($eff_rail_span / 2)
+    params slot_z_car=@($carriage_top_z - 3.5)
+    params tie_len=18
+    params bay_z0=@(-$carriage_len / 2 + $tie_len)
+    params bay_z1=@($carriage_len / 2 - $tie_len)
+    params bh_half_w=@Min($foot_in - 2, $nut_flange_r + 6)
+    params bh_bot_z=@($screw_z - $nut_flange_r - 2)
+
+    sketch name=CarriageRearTie on=@PlaneVor(((0,0,1)), (0,0,$bay_z1 - 0.5))
+        polygon pointlist=[(-$block_top_z,-$cw),(-$block_top_z,-$foot_in),(-$carriage_arch_z,-$foot_in),(-$carriage_arch_z,$foot_in),(-$block_top_z,$foot_in),(-$block_top_z,$cw),(-$carriage_top_z,$cw),(-$carriage_top_z,$slot_y_car+5),(-$slot_z_car,$slot_y_car+5),(-$slot_z_car,$slot_y_car-5),(-$carriage_top_z,$slot_y_car-5),(-$carriage_top_z,-$slot_y_car+5),(-$slot_z_car,-$slot_y_car+5),(-$slot_z_car,-$slot_y_car-5),(-$carriage_top_z,-$slot_y_car-5),(-$carriage_top_z,-$cw)]
+    endsketch
+    extrude profile=#CarriageRearTie distance=@($tie_len + 0.5) mode=add
+
+    sketch name=CarriageLeftWing on=@PlaneVor(((0,0,1)), (0,0,-$carriage_len / 2))
+        polygon pointlist=[(-$block_top_z,-$cw),(-$block_top_z,-$foot_in),(-$carriage_top_z,-$foot_in),(-$carriage_top_z,-$slot_y_car+5),(-$slot_z_car,-$slot_y_car+5),(-$slot_z_car,-$slot_y_car-5),(-$carriage_top_z,-$slot_y_car-5),(-$carriage_top_z,-$cw)]
+    endsketch
+    extrude profile=#CarriageLeftWing distance=@($bay_z1 + $carriage_len / 2) mode=add
+
+    sketch name=CarriageRightWing on=@PlaneVor(((0,0,1)), (0,0,-$carriage_len / 2))
+        polygon pointlist=[(-$block_top_z,$foot_in),(-$block_top_z,$cw),(-$carriage_top_z,$cw),(-$carriage_top_z,$slot_y_car+5),(-$slot_z_car,$slot_y_car+5),(-$slot_z_car,$slot_y_car-5),(-$carriage_top_z,$slot_y_car-5),(-$carriage_top_z,$foot_in)]
+    endsketch
+    extrude profile=#CarriageRightWing distance=@($bay_z1 + $carriage_len / 2) mode=add
+
+    sketch name=CarriageFrontTie on=@PlaneVor(((0,0,1)), (0,0,-$carriage_len / 2))
+        polygon pointlist=[(-$block_top_z,-$cw),(-$block_top_z,-$foot_in),(-$carriage_arch_z,-$foot_in),(-$carriage_arch_z,$foot_in),(-$block_top_z,$foot_in),(-$block_top_z,$cw),(-$carriage_top_z,$cw),(-$carriage_top_z,$slot_y_car+5),(-$slot_z_car,$slot_y_car+5),(-$slot_z_car,$slot_y_car-5),(-$carriage_top_z,$slot_y_car-5),(-$carriage_top_z,-$slot_y_car+5),(-$slot_z_car,-$slot_y_car+5),(-$slot_z_car,-$slot_y_car-5),(-$carriage_top_z,-$slot_y_car-5),(-$carriage_top_z,-$cw)]
+    endsketch
+    extrude profile=#CarriageFrontTie distance=@($tie_len + 0.5) mode=add
+
+    sketch name=CarriageNutBulkhead on=@PlaneVor(((0,0,1)), (0,0,-$bulkhead_thk / 2))
+        polygon pointlist=[(-($carriage_top_z - 2),-($foot_in + 1.0)),(-($carriage_top_z - 2),$foot_in + 1.0),(-$carriage_arch_z,$foot_in + 1.0),(-$carriage_arch_z,$bh_half_w),(-$bh_bot_z,$bh_half_w),(-$bh_bot_z,-$bh_half_w),(-$carriage_arch_z,-$bh_half_w),(-$carriage_arch_z,-($foot_in + 1.0))]
+        circle mode=cr centre=(-$screw_z, 0) radius=@($nut_body_r + 0.5)
+        circle mode=cr centre=(-$screw_z + @CosDeg(45 + ($index - 1) * 90) * $nut_bolt_r, @SinDeg(45 + ($index - 1) * 90) * $nut_bolt_r) radius=2.6 qty=4
+    endsketch
+    extrude profile=#CarriageNutBulkhead distance=$bulkhead_thk mode=add
+endpart
