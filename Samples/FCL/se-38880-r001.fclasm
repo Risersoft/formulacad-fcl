@@ -1,0 +1,561 @@
+#Env Assembly
+
+// ============================================================================
+// WORKBENCH CABINET ASSEMBLY — GEOMETRIC LAYOUT & CLEARANCE STUDY
+// ============================================================================
+
+param compact_cfg:bool=false input=true name="Compact 900x550 Config" group="Configuration" notes="false = 1200x650x860 Std (12.7mm slide gap, 260/80mm ext); true = 900x550x860 Compact (16mm slide gap, 200/80mm ext)"
+
+// --- 1. Global Envelope & Configuration-Driven Dimensions (mm) ---
+params H=860, top_thk=38, overhang=25
+params top_w=@If($compact_cfg, 900, 1200)
+params top_d=@If($compact_cfg, 550, 650)
+params slide_gap=@If($compact_cfg, 16, 12.7)
+params ext_top=@If($compact_cfg, 200, 260)
+params ext_bot=80
+
+params top_z0=@($H - $top_thk)
+params frame_w=@($top_w - 2 * $overhang)
+params frame_d=@($top_d - 2 * $overhang)
+
+// --- 2. Tubular Steel Frame & Adjustable Leveling Pads ---
+params leg_size=40, leg_wall=3, pad_h=25, pad_disc_h=10, pad_stem_h=15
+params leg_h=@($top_z0 - $pad_h)
+params leg_cx=@($frame_w / 2 - $leg_size / 2)
+params leg_cy=@($frame_d / 2 - $leg_size / 2)
+params top_rail_h=40, stretcher_h=30, stretcher_z=160
+params rail_x_len=@($frame_w - 2 * $leg_size)
+params rail_y_len=@($frame_d - 2 * $leg_size)
+
+// --- 3. Worktop Mounting Flanges & Bolts (Outward Under Overhang) ---
+params flange_thk=3, flange_r=2, flange_horiz_w=24, flange_vert_l=28, flange_len=84
+params flange_pitch_y=@If($compact_cfg, 145, 190)
+params flange_hole_x=14, flange_hole_dy=22
+params flange_z=@($top_z0 - $flange_thk)
+
+// --- 4. Folded Dark-Slate Cabinet Shell & Rear Stiffener Gussets ---
+params shell_thk=2, shell_bend_r=3, cab_leg_gap=2, cab_front_inset=5
+params cab_w=@($frame_w - 2 * $leg_size - 2 * $cab_leg_gap)
+params cab_d=@($frame_d - 2 * $cab_front_inset)
+params shell_z0=360
+params shell_z_top=@($top_z0 - $top_rail_h)
+params shell_h=@($shell_z_top - $shell_z0)
+params cab_inner_w=@($cab_w - 2 * $shell_thk)
+params shell_base_w=$cab_w
+params rear_base_w=@($cab_inner_w - 1)
+params rear_panel_h=@($shell_h - 4)
+params gusset_thk=2, gusset_r=3, gusset_leg=120
+
+// --- 5. Stacked Drawers (140 mm Top, 260 mm Bottom) & Telescoping Slides ---
+params face_h_top=140, face_h_bot=260, face_thk=18, face_reveal=3
+params face_w=@($cab_inner_w - 2 * $face_reveal)
+params face_z_bot=@($shell_z0 + $shell_thk + 8)
+params face_z_top=@($face_z_bot + $face_h_bot + 6)
+params face_y0=@(-$cab_d / 2)
+
+params box_thk=2, box_bend_r=3, box_relief=@($box_bend_r + $box_thk + 3)
+params box_w=@($cab_inner_w - 2 * $slide_gap)
+params box_d=@($cab_d - 70)
+params box_base_w=$box_w
+params box_base_d=$box_d
+params box_h_top=112, box_h_bot=210
+params box_y0=@($face_y0 + $face_thk)
+params box_z_top=@($face_z_top + 10)
+params box_z_bot=@($face_z_bot + 16)
+
+params handle_len=160, handle_r=6, handle_standoff=24, handle_post_x=64
+
+params rail_thk=1.5, rail_r=1.5
+params outer_rail_h=36, outer_flange_len=6
+params inner_rail_h=24, inner_flange_len=@If($compact_cfg, 7.5, 4.5)
+params slide_len=@($cab_d - 60)
+params inner_rail_len=@($box_d - 20)
+params slide_y0=@($face_y0 + 15)
+params inner_y0=@($box_y0 + 8)
+params rail_hole_pitch=60
+params outer_hole_qty=@Floor(($slide_len - 40) / $rail_hole_pitch)
+params inner_hole_qty=@Floor(($inner_rail_len - 40) / $rail_hole_pitch)
+params rail_z_top=@($box_z_top + $box_h_top / 2)
+params rail_z_bot=@($box_z_bot + $box_h_bot / 2)
+
+// ============================================================================
+// GROUP 1: TUBULAR STEEL LEG FRAME & ADJUSTABLE LEVELING PADS
+// ============================================================================
+
+part name=Leg qty=4
+    .translate = ((@If(@Or(@Eq($index, 1, 0), @Eq($index, 3, 0)), -$leg_cx, $leg_cx), @If(@Or(@Eq($index, 1, 0), @Eq($index, 2, 0)), -$leg_cy, $leg_cy), $pad_h))
+    sketch name=LegSec
+        rect mode=2p p1=(-$leg_size/2, -$leg_size/2) p2=($leg_size/2, $leg_size/2) fr=2
+        rect mode=2p p1=(-($leg_size/2 - $leg_wall), -($leg_size/2 - $leg_wall)) p2=($leg_size/2 - $leg_wall, $leg_size/2 - $leg_wall)
+    endsketch
+    extrude name=LegTube profile=#LegSec distance=$leg_h mode=add
+    tag name=LegFinish sel=faces.top color="dimgray"
+endpart
+
+part name=LevelingPad qty=4
+    .translate = ((@If(@Or(@Eq($index, 1, 0), @Eq($index, 3, 0)), -$leg_cx, $leg_cx), @If(@Or(@Eq($index, 1, 0), @Eq($index, 2, 0)), -$leg_cy, $leg_cy), 0))
+    sketch name=PadBase
+        circle mode=cr c=(0,0) r=22
+    endsketch
+    extrude name=PadFoot profile=#PadBase distance=$pad_disc_h mode=add
+    sketch name=PadStem on=@PlaneVor(@Vector(0,0,1), @Point(0, 0, $pad_disc_h - 2))
+        circle mode=cr c=(0,0) r=6
+    endsketch
+    extrude name=PadThread profile=#PadStem distance=@($pad_stem_h + 2) mode=add
+    sketch name=PadNut on=@PlaneVor(@Vector(0,0,1), @Point(0, 0, $pad_disc_h + 4))
+        polygon pointlist=[(11,0),(5.5,9.526),(-5.5,9.526),(-11,0),(-5.5,-9.526),(5.5,-9.526)]
+    endsketch
+    extrude name=PadLocknut profile=#PadNut distance=5 mode=add
+    tag name=PadFinish sel=faces.top color="black"
+endpart
+
+part name=TopRailX qty=2
+    .translate = ((0, @If(@Eq($index, 1, 0), -$leg_cy, $leg_cy), @($top_z0 - $top_rail_h)))
+    sketch name=TopRailXSk
+        rect mode=2p p1=(-$rail_x_len/2, -$leg_size/2) p2=($rail_x_len/2, $leg_size/2)
+    endsketch
+    extrude name=TopRailXBody profile=#TopRailXSk distance=$top_rail_h mode=add
+    tag name=TopRailXFinish sel=faces.top color="dimgray"
+endpart
+
+part name=TopRailY qty=2
+    .translate = ((@If(@Eq($index, 1, 0), -$leg_cx, $leg_cx), 0, @($top_z0 - $top_rail_h)))
+    sketch name=TopRailYSk
+        rect mode=2p p1=(-$leg_size/2, -$rail_y_len/2) p2=($leg_size/2, $rail_y_len/2)
+    endsketch
+    extrude name=TopRailYBody profile=#TopRailYSk distance=$top_rail_h mode=add
+    tag name=TopRailYFinish sel=faces.top color="dimgray"
+endpart
+
+part name=LowerStretcherY qty=2
+    .translate = ((@If(@Eq($index, 1, 0), -$leg_cx, $leg_cx), 0, $stretcher_z))
+    sketch name=StretcherYSk
+        rect mode=2p p1=(-$leg_size/2, -$rail_y_len/2) p2=($leg_size/2, $rail_y_len/2)
+    endsketch
+    extrude name=StretcherYBody profile=#StretcherYSk distance=$stretcher_h mode=add
+    tag name=StretcherYFinish sel=faces.top color="dimgray"
+endpart
+
+part name=LowerStretcherX
+    .translate = ((0, $leg_cy, $stretcher_z))
+    sketch name=StretcherXSk
+        rect mode=2p p1=(-$rail_x_len/2, -$leg_size/2) p2=($rail_x_len/2, $leg_size/2)
+    endsketch
+    extrude name=StretcherXBody profile=#StretcherXSk distance=$stretcher_h mode=add
+    tag name=StretcherXFinish sel=faces.top color="dimgray"
+endpart
+
+// ============================================================================
+// GROUP 2: BEECH-TONE WORKTOP & WOOD-TO-STEEL MOUNTING FLANGES / BOLTS
+// ============================================================================
+
+part name=Worktop
+    .translate = ((0, 0, $top_z0))
+    sketch name=WorktopSk
+        rect mode=2p p1=(-$top_w/2, -$top_d/2) p2=($top_w/2, $top_d/2) fr=4
+    endsketch
+    extrude name=WorktopBody profile=#WorktopSk distance=$top_thk mode=add
+    tag name=BeechTop sel=faces.top color="burlywood"
+endpart
+
+part name=WorktopMountFlangeL qty=3
+    .rz = 180
+    .translate = ((-$frame_w/2, ($index - 2) * $flange_pitch_y, $flange_z))
+    sketch name=FlangeBaseSkL
+        rect mode=2p p1=(0, -$flange_len/2) p2=($flange_horiz_w, $flange_len/2)
+    endsketch
+    sheetmetal name=FlangeBaseL profile=#FlangeBaseSkL thickness=$flange_thk density=7850
+    flange name=FlangeLegL parent=#FlangeBaseL edge="faces.top[0].edges.left[0]" angle=90 direction="down" radius=$flange_r length=$flange_vert_l
+    sketch name=FlangeHole1SkL
+        circle mode=cr c=($flange_hole_x, -$flange_hole_dy) r=4.2
+    endsketch
+    extrude name=FlangeCut1L profile=#FlangeHole1SkL mode=cut distance=@(-$flange_thk) panel=#FlangeBaseL
+    sketch name=FlangeHole2SkL
+        circle mode=cr c=($flange_hole_x, $flange_hole_dy) r=4.2
+    endsketch
+    extrude name=FlangeCut2L profile=#FlangeHole2SkL mode=cut distance=@(-$flange_thk) panel=#FlangeBaseL
+    tag name=FlangeColorL sel=faces.top color="slategray"
+endpart
+
+part name=WorktopMountFlangeR qty=3
+    .translate = (($frame_w/2, ($index - 2) * $flange_pitch_y, $flange_z))
+    sketch name=FlangeBaseSkR
+        rect mode=2p p1=(0, -$flange_len/2) p2=($flange_horiz_w, $flange_len/2)
+    endsketch
+    sheetmetal name=FlangeBaseR profile=#FlangeBaseSkR thickness=$flange_thk density=7850
+    flange name=FlangeLegR parent=#FlangeBaseR edge="faces.top[0].edges.left[0]" angle=90 direction="down" radius=$flange_r length=$flange_vert_l
+    sketch name=FlangeHole1SkR
+        circle mode=cr c=($flange_hole_x, -$flange_hole_dy) r=4.2
+    endsketch
+    extrude name=FlangeCut1R profile=#FlangeHole1SkR mode=cut distance=@(-$flange_thk) panel=#FlangeBaseR
+    sketch name=FlangeHole2SkR
+        circle mode=cr c=($flange_hole_x, $flange_hole_dy) r=4.2
+    endsketch
+    extrude name=FlangeCut2R profile=#FlangeHole2SkR mode=cut distance=@(-$flange_thk) panel=#FlangeBaseR
+    tag name=FlangeColorR sel=faces.top color="slategray"
+endpart
+
+part name=WorktopBoltL qty=6
+    .translate = ((@(-$frame_w/2 - $flange_hole_x), (@Ceiling($index / 2) - 2) * $flange_pitch_y + @If(@IsOdd($index), -1, 1) * $flange_hole_dy, @($flange_z - 7)))
+    sketch name=BoltHeadSkL
+        polygon pointlist=[(7.5,0),(3.75,6.495),(-3.75,6.495),(-7.5,0),(-3.75,-6.495),(3.75,-6.495)]
+    endsketch
+    extrude name=BoltHeadL profile=#BoltHeadSkL distance=5 mode=add
+    sketch name=BoltWasherSkL on=@PlaneVor(@Vector(0,0,1), @Point(0, 0, 4))
+        circle mode=cr c=(0,0) r=8.5
+    endsketch
+    extrude name=BoltWasherL profile=#BoltWasherSkL distance=3 mode=add
+    sketch name=BoltShankSkL on=@PlaneVor(@Vector(0,0,1), @Point(0, 0, 5))
+        circle mode=cr c=(0,0) r=3.8
+    endsketch
+    extrude name=BoltShankL profile=#BoltShankSkL distance=24 mode=add
+    tag name=BoltFinishL sel=faces.top color="silver"
+endpart
+
+part name=WorktopBoltR qty=6
+    .translate = (($frame_w/2 + $flange_hole_x, (@Ceiling($index / 2) - 2) * $flange_pitch_y + @If(@IsOdd($index), -1, 1) * $flange_hole_dy, @($flange_z - 7)))
+    sketch name=BoltHeadSkR
+        polygon pointlist=[(7.5,0),(3.75,6.495),(-3.75,6.495),(-7.5,0),(-3.75,-6.495),(3.75,-6.495)]
+    endsketch
+    extrude name=BoltHeadR profile=#BoltHeadSkR distance=5 mode=add
+    sketch name=BoltWasherSkR on=@PlaneVor(@Vector(0,0,1), @Point(0, 0, 4))
+        circle mode=cr c=(0,0) r=8.5
+    endsketch
+    extrude name=BoltWasherR profile=#BoltWasherSkR distance=3 mode=add
+    sketch name=BoltShankSkR on=@PlaneVor(@Vector(0,0,1), @Point(0, 0, 5))
+        circle mode=cr c=(0,0) r=3.8
+    endsketch
+    extrude name=BoltShankR profile=#BoltShankSkR distance=24 mode=add
+    tag name=BoltFinishR sel=faces.top color="silver"
+endpart
+
+// ============================================================================
+// GROUP 3: DARK-SLATE FOLDED STEEL CABINET SHELL & REAR STIFFENER GUSSETS
+// ============================================================================
+
+part name=CabinetShellWrap
+    .translate = ((0, 0, $shell_z0))
+    sketch name=ShellBaseSk
+        rect mode=2p p1=(-$shell_base_w/2, -$cab_d/2) p2=($shell_base_w/2, $cab_d/2)
+    endsketch
+    sheetmetal name=ShellBottom profile=#ShellBaseSk thickness=$shell_thk density=7850
+    flange name=ShellWallL parent=#ShellBottom edge="faces.top[0].edges.left[0]" angle=90 direction="up" radius=$shell_bend_r length=@($shell_h - $shell_bend_r - $shell_thk)
+    flange name=ShellWallR parent=#ShellBottom edge="faces.top[0].edges.right[0]" angle=90 direction="up" radius=$shell_bend_r length=@($shell_h - $shell_bend_r - $shell_thk)
+    tag name=ShellFinish sel=faces.top color="darkslategray"
+endpart
+
+part name=CabinetRearPanel
+    .rx = 90
+    .translate = ((0, $cab_d/2, @($shell_z0 + $shell_thk + 1)))
+    sketch name=RearBaseSk
+        rect mode=2p p1=(-$rear_base_w/2, 0) p2=($rear_base_w/2, $rear_panel_h)
+    endsketch
+    sheetmetal name=RearBase profile=#RearBaseSk thickness=$shell_thk density=7850
+    flange name=RearReturnL parent=#RearBase edge="faces.top[0].edges.left[0]" angle=90 direction="up" radius=$shell_bend_r length=35
+    flange name=RearReturnR parent=#RearBase edge="faces.top[0].edges.right[0]" angle=90 direction="up" radius=$shell_bend_r length=35
+    tag name=RearFinish sel=faces.top color="darkslategray"
+endpart
+
+part name=RearGussetL
+    .rx = 90
+    .translate = ((@(-$cab_inner_w/2 + 0.5), @($cab_d/2 - $shell_thk - 0.5), @($shell_z_top - $gusset_leg - 6)))
+    sketch name=GussetSkL
+        pline pointlist=[(0,0),($gusset_leg,0),($gusset_leg,25),(25,$gusset_leg),(0,$gusset_leg)] closed=true
+    endsketch
+    sheetmetal name=GussetBaseL profile=#GussetSkL thickness=$gusset_thk density=7850
+    flange name=GussetFlangeL parent=#GussetBaseL edge="faces.top[0].edges.left[0]" angle=90 direction="up" radius=$gusset_r length=32
+    sketch name=GussetHoleSkL
+        circle mode=cr c=(42, 42) r=14
+    endsketch
+    extrude name=GussetCutL profile=#GussetHoleSkL mode=cut distance=@(-$gusset_thk) panel=#GussetBaseL
+    tag name=GussetFinishL sel=faces.top color="darkslategray"
+endpart
+
+part name=RearGussetR
+    .rx = 90
+    .translate = (($cab_inner_w/2 - 0.5, @($cab_d/2 - $shell_thk - 0.5), @($shell_z_top - $gusset_leg - 6)))
+    sketch name=GussetSkR
+        pline pointlist=[(0,0),(0,$gusset_leg),(-25,$gusset_leg),(-$gusset_leg,25),(-$gusset_leg,0)] closed=true
+    endsketch
+    sheetmetal name=GussetBaseR profile=#GussetSkR thickness=$gusset_thk density=7850
+    flange name=GussetFlangeR parent=#GussetBaseR edge="faces.top[0].edges.right[0]" angle=90 direction="up" radius=$gusset_r length=32
+    sketch name=GussetHoleSkR
+        circle mode=cr c=(-42, 42) r=14
+    endsketch
+    extrude name=GussetCutR profile=#GussetHoleSkR mode=cut distance=@(-$gusset_thk) panel=#GussetBaseR
+    tag name=GussetFinishR sel=faces.top color="darkslategray"
+endpart
+
+// ============================================================================
+// GROUP 4: UPPER DRAWER (140 MM FACE, EXTENDED BY $ext_top = 260 / 200 MM)
+// ============================================================================
+
+part name=DrawerFaceTop
+    .rx = 90
+    .translate = ((0, @($face_y0 + $face_thk - $ext_top), $face_z_top))
+    sketch name=FaceTopSk
+        rect mode=2p p1=(-$face_w/2, 0) p2=($face_w/2, $face_h_top) fr=3
+    endsketch
+    extrude name=FaceTopBody profile=#FaceTopSk distance=$face_thk mode=add
+    tag name=FaceTopFinish sel=faces.top color="lightslategray"
+endpart
+
+part name=DrawerBoxTop
+    .translate = ((0, @($box_y0 + $box_d/2 - $ext_top), $box_z_top))
+    sketch name=BoxTopBaseSk
+        pline pointlist=[(-($box_base_w/2 - $box_relief), -$box_base_d/2),($box_base_w/2 - $box_relief, -$box_base_d/2),($box_base_w/2 - $box_relief, -($box_base_d/2 - $box_relief)),($box_base_w/2, -($box_base_d/2 - $box_relief)),($box_base_w/2, $box_base_d/2 - $box_relief),($box_base_w/2 - $box_relief, $box_base_d/2 - $box_relief),($box_base_w/2 - $box_relief, $box_base_d/2),(-($box_base_w/2 - $box_relief), $box_base_d/2),(-($box_base_w/2 - $box_relief), $box_base_d/2 - $box_relief),(-$box_base_w/2, $box_base_d/2 - $box_relief),(-$box_base_w/2, -($box_base_d/2 - $box_relief)),(-($box_base_w/2 - $box_relief), -($box_base_d/2 - $box_relief))] closed=true
+    endsketch
+    sheetmetal name=BoxTopBase profile=#BoxTopBaseSk thickness=$box_thk density=7850
+    flange name=BoxTopWallL parent=#BoxTopBase edge="faces.top[0].edges.left[0]" angle=90 direction="up" radius=$box_bend_r length=@($box_h_top - $box_bend_r - $box_thk)
+    flange name=BoxTopWallR parent=#BoxTopBase edge="faces.top[0].edges.right[0]" angle=90 direction="up" radius=$box_bend_r length=@($box_h_top - $box_bend_r - $box_thk)
+    flange name=BoxTopWallF parent=#BoxTopBase edge="faces.top[0].edges.front[0]" angle=90 direction="up" radius=$box_bend_r length=@($box_h_top - $box_bend_r - $box_thk)
+    flange name=BoxTopWallB parent=#BoxTopBase edge="faces.top[0].edges.back[0]" angle=90 direction="up" radius=$box_bend_r length=@($box_h_top - $box_bend_r - $box_thk)
+    tag name=BoxTopFinish sel=faces.top color="gainsboro"
+endpart
+
+part name=HandleTop
+    .rx = 90
+    .translate = ((0, @($face_y0 - $ext_top), @($face_z_top + $face_h_top / 2)))
+    sketch name=HandleTopPostL
+        circle mode=cr c=(-$handle_post_x, 0) r=5
+    endsketch
+    extrude name=HandleTopStandoffL profile=#HandleTopPostL distance=$handle_standoff mode=add
+    sketch name=HandleTopPostR
+        circle mode=cr c=($handle_post_x, 0) r=5
+    endsketch
+    extrude name=HandleTopStandoffR profile=#HandleTopPostR distance=$handle_standoff mode=add
+    sketch name=HandleTopBarSk on=@PlaneVor(@Vector(1,0,0), @Point(-$handle_len/2, 0, $handle_standoff))
+        circle mode=cr c=(0,0) r=$handle_r
+    endsketch
+    extrude name=HandleTopBar profile=#HandleTopBarSk distance=$handle_len mode=add
+    tag name=HandleTopFinish sel=faces.top color="silver"
+endpart
+
+part name=OuterSlideRailTopL
+    .ry = 90
+    .translate = ((@(-$cab_inner_w/2), $slide_y0, $rail_z_top))
+    sketch name=OuterTopWebSkL
+        rect mode=2p p1=(-$outer_rail_h/2, 0) p2=($outer_rail_h/2, $slide_len)
+    endsketch
+    sheetmetal name=OuterTopWebL profile=#OuterTopWebSkL thickness=$rail_thk density=7850
+    flange name=OuterTopLip1L parent=#OuterTopWebL edge="faces.top[0].edges.left[0]" angle=90 direction="up" radius=$rail_r length=$outer_flange_len
+    flange name=OuterTopLip2L parent=#OuterTopWebL edge="faces.top[0].edges.right[0]" angle=90 direction="up" radius=$rail_r length=$outer_flange_len
+    sketch name=OuterTopHolesSkL
+        circle mode=cr c=(0, $index * $rail_hole_pitch) r=2.8 qty=$outer_hole_qty
+    endsketch
+    extrude name=OuterTopCutL profile=#OuterTopHolesSkL mode=cut distance=@(-$rail_thk) panel=#OuterTopWebL
+    tag name=OuterTopFinishL sel=faces.top color="silver"
+endpart
+
+part name=OuterSlideRailTopR
+    .ry = -90
+    .translate = (($cab_inner_w/2, $slide_y0, $rail_z_top))
+    sketch name=OuterTopWebSkR
+        rect mode=2p p1=(-$outer_rail_h/2, 0) p2=($outer_rail_h/2, $slide_len)
+    endsketch
+    sheetmetal name=OuterTopWebR profile=#OuterTopWebSkR thickness=$rail_thk density=7850
+    flange name=OuterTopLip1R parent=#OuterTopWebR edge="faces.top[0].edges.left[0]" angle=90 direction="up" radius=$rail_r length=$outer_flange_len
+    flange name=OuterTopLip2R parent=#OuterTopWebR edge="faces.top[0].edges.right[0]" angle=90 direction="up" radius=$rail_r length=$outer_flange_len
+    sketch name=OuterTopHolesSkR
+        circle mode=cr c=(0, $index * $rail_hole_pitch) r=2.8 qty=$outer_hole_qty
+    endsketch
+    extrude name=OuterTopCutR profile=#OuterTopHolesSkR mode=cut distance=@(-$rail_thk) panel=#OuterTopWebR
+    tag name=OuterTopFinishR sel=faces.top color="silver"
+endpart
+
+part name=InnerSlideRailTopL
+    .ry = -90
+    .translate = ((@(-$box_w/2), @($inner_y0 - $ext_top), $rail_z_top))
+    sketch name=InnerTopWebSkL
+        rect mode=2p p1=(-$inner_rail_h/2, 0) p2=($inner_rail_h/2, $inner_rail_len)
+    endsketch
+    sheetmetal name=InnerTopWebL profile=#InnerTopWebSkL thickness=$rail_thk density=7850
+    flange name=InnerTopLip1L parent=#InnerTopWebL edge="faces.top[0].edges.left[0]" angle=90 direction="up" radius=$rail_r length=$inner_flange_len
+    flange name=InnerTopLip2L parent=#InnerTopWebL edge="faces.top[0].edges.right[0]" angle=90 direction="up" radius=$rail_r length=$inner_flange_len
+    sketch name=InnerTopHolesSkL
+        circle mode=cr c=(0, $index * $rail_hole_pitch) r=2.5 qty=$inner_hole_qty
+    endsketch
+    extrude name=InnerTopCutL profile=#InnerTopHolesSkL mode=cut distance=@(-$rail_thk) panel=#InnerTopWebL
+    tag name=InnerTopFinishL sel=faces.top color="steelblue"
+endpart
+
+part name=InnerSlideRailTopR
+    .ry = 90
+    .translate = (($box_w/2, @($inner_y0 - $ext_top), $rail_z_top))
+    sketch name=InnerTopWebSkR
+        rect mode=2p p1=(-$inner_rail_h/2, 0) p2=($inner_rail_h/2, $inner_rail_len)
+    endsketch
+    sheetmetal name=InnerTopWebR profile=#InnerTopWebSkR thickness=$rail_thk density=7850
+    flange name=InnerTopLip1R parent=#InnerTopWebR edge="faces.top[0].edges.left[0]" angle=90 direction="up" radius=$rail_r length=$inner_flange_len
+    flange name=InnerTopLip2R parent=#InnerTopWebR edge="faces.top[0].edges.right[0]" angle=90 direction="up" radius=$rail_r length=$inner_flange_len
+    sketch name=InnerTopHolesSkR
+        circle mode=cr c=(0, $index * $rail_hole_pitch) r=2.5 qty=$inner_hole_qty
+    endsketch
+    extrude name=InnerTopCutR profile=#InnerTopHolesSkR mode=cut distance=@(-$rail_thk) panel=#InnerTopWebR
+    tag name=InnerTopFinishR sel=faces.top color="steelblue"
+endpart
+
+part name=OuterPinStopTop qty=2
+    .rz = @If(@Eq($index, 1, 0), 0, 180)
+    .translate = ((@If(@Eq($index, 1, 0), -($cab_inner_w/2 - $rail_thk - 1.75), $cab_inner_w/2 - $rail_thk - 1.75), @($slide_y0 + 16), @($rail_z_top - 5)))
+    sketch name=OuterStopBlockSkTop
+        rect mode=2p p1=(-1.75, -6) p2=(1.75, 6)
+    endsketch
+    extrude name=OuterStopBodyTop profile=#OuterStopBlockSkTop distance=10 mode=add
+    sketch name=OuterStopPinSkTop on=@PlaneVor(@Vector(1, 0, 0), @Point(0, 0, 7))
+        circle mode=cr c=(0,0) r=2
+    endsketch
+    extrude name=OuterStopPinTop profile=#OuterStopPinSkTop distance=3.75 mode=add
+    tag name=OuterStopFinishTop sel=faces.top color="orange"
+endpart
+
+part name=InnerPinStopTop qty=2
+    .rz = @If(@Eq($index, 1, 0), 0, 180)
+    .translate = ((@If(@Eq($index, 1, 0), -($box_w/2 + $rail_thk + 1.75), $box_w/2 + $rail_thk + 1.75), @($inner_y0 - $ext_top + $inner_rail_len - 16), @($rail_z_top - 5)))
+    sketch name=InnerStopBlockSkTop
+        rect mode=2p p1=(-1.75, -6) p2=(1.75, 6)
+    endsketch
+    extrude name=InnerStopBodyTop profile=#InnerStopBlockSkTop distance=10 mode=add
+    sketch name=InnerStopPinSkTop on=@PlaneVor(@Vector(-1, 0, 0), @Point(0, 0, 3))
+        circle mode=cr c=(0,0) r=2
+    endsketch
+    extrude name=InnerStopPinTop profile=#InnerStopPinSkTop distance=3.75 mode=add
+    tag name=InnerStopFinishTop sel=faces.top color="crimson"
+endpart
+
+// ============================================================================
+// GROUP 5: LOWER DRAWER (260 MM FACE, EXTENDED BY $ext_bot = 80 MM)
+// ============================================================================
+
+part name=DrawerFaceBot
+    .rx = 90
+    .translate = ((0, @($face_y0 + $face_thk - $ext_bot), $face_z_bot))
+    sketch name=FaceBotSk
+        rect mode=2p p1=(-$face_w/2, 0) p2=($face_w/2, $face_h_bot) fr=3
+    endsketch
+    extrude name=FaceBotBody profile=#FaceBotSk distance=$face_thk mode=add
+    tag name=FaceBotFinish sel=faces.top color="lightslategray"
+endpart
+
+part name=DrawerBoxBot
+    .translate = ((0, @($box_y0 + $box_d/2 - $ext_bot), $box_z_bot))
+    sketch name=BoxBotBaseSk
+        pline pointlist=[(-($box_base_w/2 - $box_relief), -$box_base_d/2),($box_base_w/2 - $box_relief, -$box_base_d/2),($box_base_w/2 - $box_relief, -($box_base_d/2 - $box_relief)),($box_base_w/2, -($box_base_d/2 - $box_relief)),($box_base_w/2, $box_base_d/2 - $box_relief),($box_base_w/2 - $box_relief, $box_base_d/2 - $box_relief),($box_base_w/2 - $box_relief, $box_base_d/2),(-($box_base_w/2 - $box_relief), $box_base_d/2),(-($box_base_w/2 - $box_relief), $box_base_d/2 - $box_relief),(-$box_base_w/2, $box_base_d/2 - $box_relief),(-$box_base_w/2, -($box_base_d/2 - $box_relief)),(-($box_base_w/2 - $box_relief), -($box_base_d/2 - $box_relief))] closed=true
+    endsketch
+    sheetmetal name=BoxBotBase profile=#BoxBotBaseSk thickness=$box_thk density=7850
+    flange name=BoxBotWallL parent=#BoxBotBase edge="faces.top[0].edges.left[0]" angle=90 direction="up" radius=$box_bend_r length=@($box_h_bot - $box_bend_r - $box_thk)
+    flange name=BoxBotWallR parent=#BoxBotBase edge="faces.top[0].edges.right[0]" angle=90 direction="up" radius=$box_bend_r length=@($box_h_bot - $box_bend_r - $box_thk)
+    flange name=BoxBotWallF parent=#BoxBotBase edge="faces.top[0].edges.front[0]" angle=90 direction="up" radius=$box_bend_r length=@($box_h_bot - $box_bend_r - $box_thk)
+    flange name=BoxBotWallB parent=#BoxBotBase edge="faces.top[0].edges.back[0]" angle=90 direction="up" radius=$box_bend_r length=@($box_h_bot - $box_bend_r - $box_thk)
+    tag name=BoxBotFinish sel=faces.top color="gainsboro"
+endpart
+
+part name=HandleBot
+    .rx = 90
+    .translate = ((0, @($face_y0 - $ext_bot), @($face_z_bot + $face_h_bot / 2)))
+    sketch name=HandleBotPostL
+        circle mode=cr c=(-$handle_post_x, 0) r=5
+    endsketch
+    extrude name=HandleBotStandoffL profile=#HandleBotPostL distance=$handle_standoff mode=add
+    sketch name=HandleBotPostR
+        circle mode=cr c=($handle_post_x, 0) r=5
+    endsketch
+    extrude name=HandleBotStandoffR profile=#HandleBotPostR distance=$handle_standoff mode=add
+    sketch name=HandleBotBarSk on=@PlaneVor(@Vector(1,0,0), @Point(-$handle_len/2, 0, $handle_standoff))
+        circle mode=cr c=(0,0) r=$handle_r
+    endsketch
+    extrude name=HandleBotBar profile=#HandleBotBarSk distance=$handle_len mode=add
+    tag name=HandleBotFinish sel=faces.top color="silver"
+endpart
+
+part name=OuterSlideRailBotL
+    .ry = 90
+    .translate = ((@(-$cab_inner_w/2), $slide_y0, $rail_z_bot))
+    sketch name=OuterBotWebSkL
+        rect mode=2p p1=(-$outer_rail_h/2, 0) p2=($outer_rail_h/2, $slide_len)
+    endsketch
+    sheetmetal name=OuterBotWebL profile=#OuterBotWebSkL thickness=$rail_thk density=7850
+    flange name=OuterBotLip1L parent=#OuterBotWebL edge="faces.top[0].edges.left[0]" angle=90 direction="up" radius=$rail_r length=$outer_flange_len
+    flange name=OuterBotLip2L parent=#OuterBotWebL edge="faces.top[0].edges.right[0]" angle=90 direction="up" radius=$rail_r length=$outer_flange_len
+    sketch name=OuterBotHolesSkL
+        circle mode=cr c=(0, $index * $rail_hole_pitch) r=2.8 qty=$outer_hole_qty
+    endsketch
+    extrude name=OuterBotCutL profile=#OuterBotHolesSkL mode=cut distance=@(-$rail_thk) panel=#OuterBotWebL
+    tag name=OuterBotFinishL sel=faces.top color="silver"
+endpart
+
+part name=OuterSlideRailBotR
+    .ry = -90
+    .translate = (($cab_inner_w/2, $slide_y0, $rail_z_bot))
+    sketch name=OuterBotWebSkR
+        rect mode=2p p1=(-$outer_rail_h/2, 0) p2=($outer_rail_h/2, $slide_len)
+    endsketch
+    sheetmetal name=OuterBotWebR profile=#OuterBotWebSkR thickness=$rail_thk density=7850
+    flange name=OuterBotLip1R parent=#OuterBotWebR edge="faces.top[0].edges.left[0]" angle=90 direction="up" radius=$rail_r length=$outer_flange_len
+    flange name=OuterBotLip2R parent=#OuterBotWebR edge="faces.top[0].edges.right[0]" angle=90 direction="up" radius=$rail_r length=$outer_flange_len
+    sketch name=OuterBotHolesSkR
+        circle mode=cr c=(0, $index * $rail_hole_pitch) r=2.8 qty=$outer_hole_qty
+    endsketch
+    extrude name=OuterBotCutR profile=#OuterBotHolesSkR mode=cut distance=@(-$rail_thk) panel=#OuterBotWebR
+    tag name=OuterBotFinishR sel=faces.top color="silver"
+endpart
+
+part name=InnerSlideRailBotL
+    .ry = -90
+    .translate = ((@(-$box_w/2), @($inner_y0 - $ext_bot), $rail_z_bot))
+    sketch name=InnerBotWebSkL
+        rect mode=2p p1=(-$inner_rail_h/2, 0) p2=($inner_rail_h/2, $inner_rail_len)
+    endsketch
+    sheetmetal name=InnerBotWebL profile=#InnerBotWebSkL thickness=$rail_thk density=7850
+    flange name=InnerBotLip1L parent=#InnerBotWebL edge="faces.top[0].edges.left[0]" angle=90 direction="up" radius=$rail_r length=$inner_flange_len
+    flange name=InnerBotLip2L parent=#InnerBotWebL edge="faces.top[0].edges.right[0]" angle=90 direction="up" radius=$rail_r length=$inner_flange_len
+    sketch name=InnerBotHolesSkL
+        circle mode=cr c=(0, $index * $rail_hole_pitch) r=2.5 qty=$inner_hole_qty
+    endsketch
+    extrude name=InnerBotCutL profile=#InnerBotHolesSkL mode=cut distance=@(-$rail_thk) panel=#InnerBotWebL
+    tag name=InnerBotFinishL sel=faces.top color="steelblue"
+endpart
+
+part name=InnerSlideRailBotR
+    .ry = 90
+    .translate = (($box_w/2, @($inner_y0 - $ext_bot), $rail_z_bot))
+    sketch name=InnerBotWebSkR
+        rect mode=2p p1=(-$inner_rail_h/2, 0) p2=($inner_rail_h/2, $inner_rail_len)
+    endsketch
+    sheetmetal name=InnerBotWebR profile=#InnerBotWebSkR thickness=$rail_thk density=7850
+    flange name=InnerBotLip1R parent=#InnerBotWebR edge="faces.top[0].edges.left[0]" angle=90 direction="up" radius=$rail_r length=$inner_flange_len
+    flange name=InnerBotLip2R parent=#InnerBotWebR edge="faces.top[0].edges.right[0]" angle=90 direction="up" radius=$rail_r length=$inner_flange_len
+    sketch name=InnerBotHolesSkR
+        circle mode=cr c=(0, $index * $rail_hole_pitch) r=2.5 qty=$inner_hole_qty
+    endsketch
+    extrude name=InnerBotCutR profile=#InnerBotHolesSkR mode=cut distance=@(-$rail_thk) panel=#InnerBotWebR
+    tag name=InnerBotFinishR sel=faces.top color="steelblue"
+endpart
+
+part name=OuterPinStopBot qty=2
+    .rz = @If(@Eq($index, 1, 0), 0, 180)
+    .translate = ((@If(@Eq($index, 1, 0), -($cab_inner_w/2 - $rail_thk - 1.75), $cab_inner_w/2 - $rail_thk - 1.75), @($slide_y0 + 16), @($rail_z_bot - 5)))
+    sketch name=OuterStopBlockSkBot
+        rect mode=2p p1=(-1.75, -6) p2=(1.75, 6)
+    endsketch
+    extrude name=OuterStopBodyBot profile=#OuterStopBlockSkBot distance=10 mode=add
+    sketch name=OuterStopPinSkBot on=@PlaneVor(@Vector(1, 0, 0), @Point(0, 0, 7))
+        circle mode=cr c=(0,0) r=2
+    endsketch
+    extrude name=OuterStopPinBot profile=#OuterStopPinSkBot distance=3.75 mode=add
+    tag name=OuterStopFinishBot sel=faces.top color="orange"
+endpart
+
+part name=InnerPinStopBot qty=2
+    .rz = @If(@Eq($index, 1, 0), 0, 180)
+    .translate = ((@If(@Eq($index, 1, 0), -($box_w/2 + $rail_thk + 1.75), $box_w/2 + $rail_thk + 1.75), @($inner_y0 - $ext_bot + $inner_rail_len - 16), @($rail_z_bot - 5)))
+    sketch name=InnerStopBlockSkBot
+        rect mode=2p p1=(-1.75, -6) p2=(1.75, 6)
+    endsketch
+    extrude name=InnerStopBodyBot profile=#InnerStopBlockSkBot distance=10 mode=add
+    sketch name=InnerStopPinSkBot on=@PlaneVor(@Vector(-1, 0, 0), @Point(0, 0, 3))
+        circle mode=cr c=(0,0) r=2
+    endsketch
+    extrude name=InnerStopPinBot profile=#InnerStopPinSkBot distance=3.75 mode=add
+    tag name=InnerStopFinishBot sel=faces.top color="crimson"
+endpart
