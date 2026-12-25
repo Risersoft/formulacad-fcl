@@ -1,0 +1,627 @@
+#Env Assembly
+
+// ============================================================================
+// Cutaway Electric Quarter-Turn Actuator on ISO-5211 Flanged Ball Valve
+// ============================================================================
+
+param valve_angle:number=30 input=true name="Valve Angle (0=Open, 90=Closed)" group="Actuation" unit="deg" min=0 max=90 step=5
+param valve_bore:number=50 input=true name="Valve Bore Diameter" group="Valve" unit="mm" min=40 max=70 step=5
+param gear_ratio:number=20 input=true name="Worm Gear Ratio" group="Actuation" min=10 max=40 step=2
+param flange_pcd:number=140 input=true name="Flange Bolt Circle (PCD)" group="Valve" unit="mm" min=125 max=220 step=5
+
+// --- Valve & Flange Derived Parameters ---
+params ball_r=@($valve_bore * 0.80)
+params body_r=@($ball_r + 9)
+params neck_r=@($valve_bore * 0.5 + 8)
+params valve_len=@($valve_bore * 3.4 + 40)
+params flange_od=@($flange_pcd + 40)
+params flange_r=@($flange_od * 0.5)
+params flange_thk=@($valve_bore * 0.14 + 10)
+params rf_r=@($valve_bore * 0.5 + 10)
+params bolt_r=@($flange_pcd * 0.5)
+params bolt_qty=@If($flange_pcd >= 160, 8, 4)
+params half_bolts=@($bolt_qty / 2)
+params bolt_rad=@($valve_bore * 0.055 + 3.5)
+
+params seat_x_lip=@Sqrt($ball_r * $ball_r - 0.25 * $valve_bore * $valve_bore)
+params seat_x_back=@(0.98 * $ball_r)
+params seat_r_out=@($ball_r + 3)
+params seat_r_in=@($valve_bore * 0.50)
+
+// --- Stem & ISO-5211 Interface Parameters ---
+params stem_r=@($valve_bore * 0.18 + 3)
+params stem_slot_w=@($stem_r * 0.9)
+params iso_pcd=@($valve_bore * 1.1 + 15)
+params iso_pad_r=@($iso_pcd * 0.5 + 18)
+params iso_pad_z=@($body_r + 16)
+params bkt_flange_thk=10
+params bkt_h=@($valve_bore * 0.7 + 45)
+params housing_base_z=@($iso_pad_z + $bkt_h)
+
+// --- Splined Sleeve & Gear Stage Parameters ---
+params sleeve_r=@($stem_r + 6)
+params spline_mod=@(2 * $sleeve_r / 12)
+params sector_pitch_r=@($valve_bore * 0.65 + $gear_ratio * 0.8)
+params gear_mod=@(2 * $sector_pitch_r / $gear_ratio)
+params sector_od_r=@($sector_pitch_r + $gear_mod)
+params sector_thk=@($gear_mod * 2.8 + 4)
+params sector_hub_r=@($sleeve_r + $spline_mod + 6)
+
+// --- Worm & Kinematics Parameters ---
+params worm_pitch_r=@($gear_mod * 2.2 + 8)
+params worm_thread_r=@($gear_mod * 0.85)
+params worm_core_r=@($worm_pitch_r - 0.70 * $gear_mod)
+params worm_od_r=@($worm_pitch_r + $worm_thread_r)
+params worm_y=@($sector_pitch_r + $worm_pitch_r + 0.35 * $gear_mod)
+params worm_turns=@If($gear_mod < 6, 6, 5)
+params worm_len=@($worm_turns * @Pi() * $gear_mod)
+params rot_worm=@($valve_angle * $gear_ratio)
+
+// --- Housing, Motor, Handwheel & Dome Envelope ---
+params wall_thk=8
+params z_gear=@($housing_base_z + $wall_thk + $worm_od_r + 4)
+params housing_top_z=@($z_gear + $worm_od_r + 3 + $wall_thk)
+params housing_hx=@(@Max($sector_od_r + 14, $worm_len * 0.5 + 10) + $wall_thk)
+params housing_py=@($worm_y + $worm_od_r + 8 + $wall_thk)
+params housing_ny_tmp=20
+
+params motor_r=@($worm_od_r + 5)
+params motor_flange_r=@($worm_od_r + 10)
+params motor_len=@($valve_bore * 1.4 + 64)
+params fin_h=5.5
+params fin_pitch=@(($motor_len - 48) / 6)
+
+params handwheel_x=@($housing_hx + 28)
+params hw_r=@($worm_od_r + 36)
+params hw_hub_r=@($worm_core_r + 4)
+
+params dome_r=@($sleeve_r + $spline_mod + 11)
+params dome_h=34
+
+params sky_x=@($housing_hx - $wall_thk - 5)
+params sky_y=@($housing_py - $wall_thk - 5)
+params boss_r=@($dome_r + 5)
+
+// ============================================================================
+// 1. Cutaway Flanged Ball Valve Body
+// ============================================================================
+part name=ValveBody
+    sketch name=PipeNeck on=@PlaneVor(((1,0,0)), (-$valve_len / 2, 0, 0))
+        circle mode=cr centre=(0,0) radius=$neck_r
+    endsketch
+    extrude profile=#PipeNeck distance=$valve_len mode=add
+
+    sketch name=BodyChamber on=@PlaneVor(((1,0,0)), (-$ball_r - 12, 0, 0))
+        circle mode=cr centre=(0,0) radius=$body_r
+    endsketch
+    extrude profile=#BodyChamber distance=@(2 * $ball_r + 24) mode=add
+
+    sketch name=FlangeIn on=@PlaneVor(((1,0,0)), (-$valve_len / 2, 0, 0))
+        circle mode=cr centre=(0,0) radius=$flange_r
+    endsketch
+    extrude profile=#FlangeIn distance=$flange_thk mode=add
+
+    sketch name=FlangeInRF on=@PlaneVor(((1,0,0)), (-$valve_len / 2 - 2, 0, 0))
+        circle mode=cr centre=(0,0) radius=$rf_r
+    endsketch
+    extrude profile=#FlangeInRF distance=4 mode=add
+
+    sketch name=FlangeOut on=@PlaneVor(((1,0,0)), ($valve_len / 2 - $flange_thk, 0, 0))
+        circle mode=cr centre=(0,0) radius=$flange_r
+    endsketch
+    extrude profile=#FlangeOut distance=$flange_thk mode=add
+
+    sketch name=FlangeOutRF on=@PlaneVor(((1,0,0)), ($valve_len / 2 - 2, 0, 0))
+        circle mode=cr centre=(0,0) radius=$rf_r
+    endsketch
+    extrude profile=#FlangeOutRF distance=4 mode=add
+
+    sketch name=IsoNeck on=@PlaneVor(((0,0,1)), (0, 0, $body_r * 0.65))
+        circle mode=cr centre=(0,0) radius=$iso_pad_r
+    endsketch
+    extrude profile=#IsoNeck distance=@($iso_pad_z - $body_r * 0.65) mode=add
+
+    sketch name=PipeBore on=@PlaneVor(((1,0,0)), (-$valve_len / 2 - 5, 0, 0))
+        circle mode=cr centre=(0,0) radius=@($valve_bore * 0.5)
+    endsketch
+    extrude profile=#PipeBore distance=@($valve_len + 10) mode=cut
+
+    sketch name=BallChamber on=@PlaneVor(((1,0,0)), (-$seat_x_back, 0, 0))
+        circle mode=cr centre=(0,0) radius=$seat_r_out
+    endsketch
+    extrude profile=#BallChamber distance=@(2 * $seat_x_back) mode=cut
+
+    sketch name=StemBore on=@PlaneVor(((0,0,1)), (0, 0, $ball_r * 0.9))
+        circle mode=cr centre=(0,0) radius=@($stem_r + 1.5)
+    endsketch
+    extrude profile=#StemBore distance=@($iso_pad_z - $ball_r * 0.9 + 5) mode=cut
+
+    sketch name=StemCollarCounterbore on=@PlaneVor(((0,0,1)), (0, 0, $iso_pad_z - 8))
+        circle mode=cr centre=(0,0) radius=@($stem_r + 5)
+    endsketch
+    extrude profile=#StemCollarCounterbore distance=10 mode=cut
+
+    sketch name=FlangeInBoltHoles on=@PlaneVor(((1,0,0)), (-$valve_len / 2 - 2, 0, 0))
+        circle mode=cr centre=(-$bolt_r * @SinDeg(-90 + ($index - 0.5) * 180 / $half_bolts), $bolt_r * @CosDeg(-90 + ($index - 0.5) * 180 / $half_bolts)) radius=@($bolt_rad + 0.8) qty=$half_bolts
+    endsketch
+    extrude profile=#FlangeInBoltHoles distance=@($flange_thk + 4) mode=cut
+
+    sketch name=FlangeOutBoltHoles on=@PlaneVor(((1,0,0)), ($valve_len / 2 - $flange_thk - 2, 0, 0))
+        circle mode=cr centre=(-$bolt_r * @SinDeg(-90 + ($index - 0.5) * 180 / $half_bolts), $bolt_r * @CosDeg(-90 + ($index - 0.5) * 180 / $half_bolts)) radius=@($bolt_rad + 0.8) qty=$half_bolts
+    endsketch
+    extrude profile=#FlangeOutBoltHoles distance=@($flange_thk + 4) mode=cut
+
+    sketch name=BodyCutaway on=@PlaneVor(((0,0,1)), (0, 0, -$flange_r - 20))
+        rect mode=2p point1=(-$valve_len / 2 - 10, -$flange_r - 20) point2=($valve_len / 2 + 10, 0)
+    endsketch
+    extrude profile=#BodyCutaway distance=@($flange_r + @Max($flange_r, $iso_pad_z) + 40) mode=cut
+
+    tag name=vb_top sel=faces.top[0] color="teal"
+    tag name=vb_front sel=faces.front[0] color="lightseagreen"
+    tag name=vb_back sel=faces.back[0] color="teal"
+    tag name=vb_left sel=faces.left[0] color="teal"
+    tag name=vb_right sel=faces.right[0] color="teal"
+    tag name=vb_bot sel=faces.bottom[0] color="teal"
+endpart
+
+// ============================================================================
+// 2. Flange Stud Bolts & Heads (Retained +Y Half, Driven by flange_pcd)
+// ============================================================================
+part name=InletFlangeBolts qty=$half_bolts
+    .ry = 90
+    .translate = ((-$valve_len / 2 - 8, $bolt_r * @CosDeg(-90 + ($index - 0.5) * 180 / $half_bolts), $bolt_r * @SinDeg(-90 + ($index - 0.5) * 180 / $half_bolts)))
+
+    sketch name=BoltProf
+        circle mode=cr centre=(0,0) radius=$bolt_rad
+    endsketch
+    extrude profile=#BoltProf distance=@($flange_thk + 16) mode=add
+
+    sketch name=BoltHead on=@PlaneVor(((0,0,1)), (0, 0, $flange_thk + 8))
+        circle mode=cr centre=(0,0) radius=@($bolt_rad * 1.65)
+    endsketch
+    extrude profile=#BoltHead distance=6 mode=add
+
+    tag name=ib_top sel=faces.top[0] color="dimgray"
+    tag name=ib_front sel=faces.front[0] color="dimgray"
+    tag name=ib_back sel=faces.back[0] color="dimgray"
+endpart
+
+part name=OutletFlangeBolts qty=$half_bolts
+    .ry = 90
+    .translate = (($valve_len / 2 - $flange_thk - 8, $bolt_r * @CosDeg(-90 + ($index - 0.5) * 180 / $half_bolts), $bolt_r * @SinDeg(-90 + ($index - 0.5) * 180 / $half_bolts)))
+
+    sketch name=BoltProf
+        circle mode=cr centre=(0,0) radius=$bolt_rad
+    endsketch
+    extrude profile=#BoltProf distance=@($flange_thk + 16) mode=add
+
+    sketch name=BoltHead on=@PlaneVor(((0,0,1)), (0, 0, $flange_thk + 8))
+        circle mode=cr centre=(0,0) radius=@($bolt_rad * 1.65)
+    endsketch
+    extrude profile=#BoltHead distance=6 mode=add
+
+    tag name=ob_top sel=faces.top[0] color="dimgray"
+    tag name=ob_front sel=faces.front[0] color="dimgray"
+    tag name=ob_back sel=faces.back[0] color="dimgray"
+endpart
+
+// ============================================================================
+// 3. Internal PTFE Valve Seats (Flush in BallChamber, Sectioned at Y=0)
+// ============================================================================
+part name=PTFESeats
+    sketch name=SeatInlet
+        pline closed=true pointlist=[(-$seat_x_lip, $seat_r_in), (-$seat_x_back + 3, $ball_r * 0.72), (-$seat_x_back + 3, $seat_r_out), (-$seat_x_back, $seat_r_out), (-$seat_x_back, $seat_r_in)]
+    endsketch
+    revolve profile=#SeatInlet axis=((1,0,0)) angle=360 mode=add
+
+    sketch name=SeatOutlet
+        pline closed=true pointlist=[($seat_x_lip, $seat_r_in), ($seat_x_back, $seat_r_in), ($seat_x_back, $seat_r_out), ($seat_x_back - 3, $seat_r_out), ($seat_x_back - 3, $ball_r * 0.72)]
+    endsketch
+    revolve profile=#SeatOutlet axis=((1,0,0)) angle=360 mode=add
+
+    sketch name=SeatCut on=@PlaneVor(((0,0,1)), (0, 0, -$seat_r_out - 10))
+        rect mode=2p point1=(-$seat_x_back - 10, -$seat_r_out - 10) point2=($seat_x_back + 10, 0)
+    endsketch
+    extrude profile=#SeatCut distance=@(2 * $seat_r_out + 20) mode=cut
+
+    tag name=ptfe_top sel=faces.top[0] color="white"
+    tag name=ptfe_front sel=faces.front[0] color="whitesmoke"
+    tag name=ptfe_back sel=faces.back[0] color="white"
+    tag name=ptfe_left sel=faces.left[0] color="white"
+    tag name=ptfe_right sel=faces.right[0] color="white"
+    tag name=ptfe_bot sel=faces.bottom[0] color="white"
+endpart
+
+// ============================================================================
+// 4. Internal Ported Ball (Turns Synchronously with valve_angle)
+// ============================================================================
+part name=PortedBall
+    .rz = $valve_angle
+
+    sphere radius=$ball_r
+
+    sketch name=BallBore on=@PlaneVor(((1,0,0)), (-$ball_r - 5, 0, 0))
+        circle mode=cr centre=(0,0) radius=@($valve_bore * 0.5)
+    endsketch
+    extrude profile=#BallBore distance=@(2 * $ball_r + 10) mode=cut
+
+    sketch name=StemSlot on=@PlaneVor(((0,0,1)), (0, 0, $ball_r * 0.84))
+        rect mode=2p point1=(-$stem_r - 2, -$stem_slot_w * 0.5) point2=($stem_r + 2, $stem_slot_w * 0.5)
+    endsketch
+    extrude profile=#StemSlot distance=@($ball_r * 0.25) mode=cut
+
+    tag name=ball_top sel=faces.top[0] color="lightsteelblue"
+    tag name=ball_front sel=faces.front[0] color="lightsteelblue"
+    tag name=ball_back sel=faces.back[0] color="lightsteelblue"
+    tag name=ball_left sel=faces.left[0] color="lightsteelblue"
+    tag name=ball_right sel=faces.right[0] color="lightsteelblue"
+    tag name=ball_bot sel=faces.bottom[0] color="lightsteelblue"
+endpart
+
+// ============================================================================
+// 5. Valve Drive Stem
+// ============================================================================
+part name=ValveStem
+    .rz = $valve_angle
+
+    sketch name=StemTang on=@PlaneVor(((0,0,1)), (0, 0, $ball_r * 0.85))
+        rect mode=2p point1=(-$stem_r, -$stem_slot_w * 0.48) point2=($stem_r, $stem_slot_w * 0.48)
+    endsketch
+    extrude profile=#StemTang distance=@($ball_r * 0.20) mode=add
+
+    sketch name=StemCollar on=@PlaneVor(((0,0,1)), (0, 0, $iso_pad_z - 7))
+        circle mode=cr centre=(0,0) radius=@($stem_r + 3.5)
+    endsketch
+    extrude profile=#StemCollar distance=6 mode=add
+
+    sketch name=StemShaft on=@PlaneVor(((0,0,1)), (0, 0, $ball_r * 0.98))
+        circle mode=cr centre=(0,0) radius=$stem_r
+    endsketch
+    extrude profile=#StemShaft distance=@($z_gear + $sector_thk * 0.5 - $ball_r * 0.98) mode=add
+
+    tag name=vs_top sel=faces.top[0] color="steelblue"
+    tag name=vs_front sel=faces.front[0] color="steelblue"
+    tag name=vs_back sel=faces.back[0] color="steelblue"
+endpart
+
+// ============================================================================
+// 6. ISO-5211 Open-Yoke Mounting Bracket & 4-Bolt Pattern
+// ============================================================================
+part name=ISO5211Bracket
+    sketch name=BktBot on=@PlaneVor(((0,0,1)), (0, 0, $iso_pad_z))
+        circle mode=cr centre=(0,0) radius=$iso_pad_r
+    endsketch
+    extrude profile=#BktBot distance=$bkt_flange_thk mode=add
+
+    sketch name=BktLegs on=@PlaneVor(((0,0,1)), (0, 0, $iso_pad_z + $bkt_flange_thk - 1))
+        rect mode=2p point1=(-$iso_pad_r * 0.92, -$iso_pad_r * 0.42) point2=(-$iso_pad_r * 0.65, $iso_pad_r * 0.42)
+        rect mode=2p point1=($iso_pad_r * 0.65, -$iso_pad_r * 0.42) point2=($iso_pad_r * 0.92, $iso_pad_r * 0.42)
+    endsketch
+    extrude profile=#BktLegs distance=@($bkt_h - 2 * $bkt_flange_thk + 2) mode=add
+
+    sketch name=BktTop on=@PlaneVor(((0,0,1)), (0, 0, $housing_base_z - $bkt_flange_thk))
+        circle mode=cr centre=(0,0) radius=$iso_pad_r
+    endsketch
+    extrude profile=#BktTop distance=$bkt_flange_thk mode=add
+
+    sketch name=BktBotStemHole on=@PlaneVor(((0,0,1)), (0, 0, $iso_pad_z - 2))
+        circle mode=cr centre=(0,0) radius=@($stem_r + 2)
+    endsketch
+    extrude profile=#BktBotStemHole distance=@($bkt_flange_thk + 4) mode=cut
+
+    sketch name=BktTopSleeveHole on=@PlaneVor(((0,0,1)), (0, 0, $housing_base_z - $bkt_flange_thk - 2))
+        circle mode=cr centre=(0,0) radius=@($sleeve_r + $spline_mod + 2)
+    endsketch
+    extrude profile=#BktTopSleeveHole distance=@($bkt_flange_thk + 4) mode=cut
+
+    tag name=iso_top sel=faces.top[0] color="darkcyan"
+    tag name=iso_front sel=faces.front[0] color="darkcyan"
+    tag name=iso_back sel=faces.back[0] color="darkcyan"
+    tag name=iso_left sel=faces.left[0] color="darkcyan"
+    tag name=iso_right sel=faces.right[0] color="darkcyan"
+    tag name=iso_bot sel=faces.bottom[0] color="darkcyan"
+endpart
+
+part name=ISOBoltsBottom qty=4
+    .translate = (($iso_pcd * 0.5 * @CosDeg(45 + ($index - 1) * 90), $iso_pcd * 0.5 * @SinDeg(45 + ($index - 1) * 90), $iso_pad_z + $bkt_flange_thk))
+
+    sketch name=CapBolt
+        circle mode=cr centre=(0,0) radius=6
+    endsketch
+    extrude profile=#CapBolt distance=8 mode=add
+
+    tag name=ibb_top sel=faces.top[0] color="dimgray"
+    tag name=ibb_front sel=faces.front[0] color="dimgray"
+endpart
+
+part name=ISOBoltsTop qty=4
+    .translate = (($iso_pcd * 0.5 * @CosDeg(45 + ($index - 1) * 90), $iso_pcd * 0.5 * @SinDeg(45 + ($index - 1) * 90), $housing_base_z - $bkt_flange_thk - 8))
+
+    sketch name=CapBolt
+        circle mode=cr centre=(0,0) radius=6
+    endsketch
+    extrude profile=#CapBolt distance=8 mode=add
+
+    tag name=ibt_bot sel=faces.bottom[0] color="dimgray"
+    tag name=ibt_front sel=faces.front[0] color="dimgray"
+endpart
+
+// ============================================================================
+// 7. Sectioned Aluminum Gear Housing (Open-Top Cutaway Over Worm & Sector Mesh)
+// ============================================================================
+part name=GearHousing
+    sketch name=HsgOuter on=@PlaneVor(((0,0,1)), (0, 0, $housing_base_z))
+        rect mode=2p point1=(-$housing_hx, -$housing_ny_tmp) point2=($housing_hx, $housing_py) filletradius=8
+    endsketch
+    extrude profile=#HsgOuter distance=@($housing_top_z - $housing_base_z) mode=add
+
+    sketch name=HsgCavity on=@PlaneVor(((0,0,1)), (0, 0, $housing_base_z + $wall_thk))
+        rect mode=2p point1=(-$housing_hx + $wall_thk, -$housing_ny_tmp - 5) point2=($housing_hx - $wall_thk, $housing_py - $wall_thk) filletradius=4
+    endsketch
+    extrude profile=#HsgCavity distance=@($housing_top_z - $housing_base_z - 2 * $wall_thk) mode=cut
+
+    sketch name=SleeveBore on=@PlaneVor(((0,0,1)), (0, 0, $housing_base_z - 2))
+        circle mode=cr centre=(0,0) radius=@($sleeve_r + $spline_mod + 1.5)
+    endsketch
+    extrude profile=#SleeveBore distance=@($housing_top_z - $housing_base_z + 4) mode=cut
+
+    sketch name=WormShaftBore on=@PlaneVor(((1,0,0)), (-$housing_hx - 5, $worm_y, $z_gear))
+        circle mode=cr centre=(0,0) radius=@($worm_core_r * 0.72 + 1.5)
+    endsketch
+    extrude profile=#WormShaftBore distance=@(2 * $housing_hx + 10) mode=cut
+
+    sketch name=HsgCutaway on=@PlaneVor(((0,0,1)), (0, 0, $housing_base_z - 5))
+        rect mode=2p point1=(-$housing_hx - 10, -$housing_ny_tmp - 10) point2=($housing_hx + 10, 0)
+    endsketch
+    extrude profile=#HsgCutaway distance=@($housing_top_z - $housing_base_z + 10) mode=cut
+
+    sketch name=HsgWormSkylight on=@PlaneVor(((0,0,1)), (0, 0, $housing_top_z - $wall_thk - 2))
+        rect mode=2p point1=(-$sky_x, $boss_r + 2) point2=($sky_x, $sky_y)
+    endsketch
+    extrude profile=#HsgWormSkylight distance=@($wall_thk + 7) mode=cut
+
+    tag name=gh_top sel=faces.top[0] color="silver"
+    tag name=gh_front sel=faces.front[0] color="gainsboro"
+    tag name=gh_back sel=faces.back[0] color="silver"
+    tag name=gh_left sel=faces.left[0] color="silver"
+    tag name=gh_right sel=faces.right[0] color="silver"
+    tag name=gh_bot sel=faces.bottom[0] color="silver"
+endpart
+
+// ============================================================================
+// 8. Splined Output Sleeve
+// ============================================================================
+part name=SplinedSleeve
+    .rz = $valve_angle
+
+    sketch name=SplineOuter on=@PlaneVor(((0,0,1)), (0, 0, $housing_base_z - $bkt_flange_thk))
+        polygon pointlist=@GearProfile(12, $spline_mod, 20, false)
+    endsketch
+    extrude profile=#SplineOuter distance=@($housing_top_z + 18 - ($housing_base_z - $bkt_flange_thk)) mode=add
+
+    sketch name=SplineBore on=@PlaneVor(((0,0,1)), (0, 0, $housing_base_z - $bkt_flange_thk - 2))
+        circle mode=cr centre=(0,0) radius=@($stem_r + 0.5)
+    endsketch
+    extrude profile=#SplineBore distance=@($housing_top_z + 22 - ($housing_base_z - $bkt_flange_thk)) mode=cut
+
+    tag name=ss_top sel=faces.top[0] color="royalblue"
+    tag name=ss_front sel=faces.front[0] color="royalblue"
+    tag name=ss_back sel=faces.back[0] color="royalblue"
+    tag name=ss_left sel=faces.left[0] color="royalblue"
+    tag name=ss_right sel=faces.right[0] color="royalblue"
+endpart
+
+// ============================================================================
+// 9. Worm-and-Sector Reduction Stage
+// ============================================================================
+part name=SectorGear
+    .rz = $valve_angle
+    .translate = ((0, 0, $z_gear))
+
+    sketch name=SectorBlank on=@PlaneVor(((0,0,1)), (0, 0, -$sector_thk * 0.5))
+        polygon pointlist=@GearProfile($gear_ratio, $gear_mod, 20, false)
+    endsketch
+    extrude profile=#SectorBlank distance=$sector_thk mode=add
+
+    sketch name=SectorCutWedge on=@PlaneVor(((0,0,1)), (0, 0, -$sector_thk * 0.5 - 2))
+        pline closed=true pointlist=[(($sector_hub_r - 2) * @CosDeg(115), ($sector_hub_r - 2) * @SinDeg(115)), (($sector_od_r + 20) * @CosDeg(115), ($sector_od_r + 20) * @SinDeg(115)), (($sector_od_r + 20) * @CosDeg(155), ($sector_od_r + 20) * @SinDeg(155)), (($sector_od_r + 20) * @CosDeg(195), ($sector_od_r + 20) * @SinDeg(195)), (($sector_od_r + 20) * @CosDeg(235), ($sector_od_r + 20) * @SinDeg(235)), (($sector_od_r + 20) * @CosDeg(275), ($sector_od_r + 20) * @SinDeg(275)), (($sector_od_r + 20) * @CosDeg(315), ($sector_od_r + 20) * @SinDeg(315)), (($sector_od_r + 20) * @CosDeg(335), ($sector_od_r + 20) * @SinDeg(335)), (($sector_hub_r - 2) * @CosDeg(335), ($sector_hub_r - 2) * @SinDeg(335)), (($sector_hub_r - 2) * @CosDeg(295), ($sector_hub_r - 2) * @SinDeg(295)), (($sector_hub_r - 2) * @CosDeg(255), ($sector_hub_r - 2) * @SinDeg(255)), (($sector_hub_r - 2) * @CosDeg(215), ($sector_hub_r - 2) * @SinDeg(215)), (($sector_hub_r - 2) * @CosDeg(175), ($sector_hub_r - 2) * @SinDeg(175)), (($sector_hub_r - 2) * @CosDeg(135), ($sector_hub_r - 2) * @SinDeg(135))]
+    endsketch
+    extrude profile=#SectorCutWedge distance=@($sector_thk + 4) mode=cut
+
+    sketch name=SectorHub on=@PlaneVor(((0,0,1)), (0, 0, -$sector_thk * 0.5))
+        circle mode=cr centre=(0,0) radius=$sector_hub_r
+    endsketch
+    extrude profile=#SectorHub distance=$sector_thk mode=add
+
+    sketch name=SectorBore on=@PlaneVor(((0,0,1)), (0, 0, -$sector_thk * 0.5 - 2))
+        circle mode=cr centre=(0,0) radius=@($sleeve_r + $spline_mod * 0.9)
+    endsketch
+    extrude profile=#SectorBore distance=@($sector_thk + 4) mode=cut
+
+    tag name=sg_top sel=faces.top[0] color="darkorange"
+    tag name=sg_front sel=faces.front[0] color="darkorange"
+    tag name=sg_back sel=faces.back[0] color="darkorange"
+    tag name=sg_left sel=faces.left[0] color="darkorange"
+    tag name=sg_right sel=faces.right[0] color="darkorange"
+    tag name=sg_bot sel=faces.bottom[0] color="darkorange"
+endpart
+
+part name=WormShaft
+    .rz = $rot_worm
+    .ry = 90
+    .translate = ((0, $worm_y, $z_gear))
+
+    sketch name=ShaftEnd on=@PlaneVor(((0,0,1)), (0, 0, -$housing_hx - 15))
+        circle mode=cr centre=(0,0) radius=@($worm_core_r * 0.72)
+    endsketch
+    extrude profile=#ShaftEnd distance=@($housing_hx + 15 + $handwheel_x + 12) mode=add
+
+    sketch name=WormCore on=@PlaneVor(((0,0,1)), (0, 0, -$worm_len * 0.5 - 2))
+        circle mode=cr centre=(0,0) radius=$worm_core_r
+    endsketch
+    extrude profile=#WormCore distance=@($worm_len + 4) mode=add
+
+    tag name=ws_top sel=faces.top[0] color="slategray"
+    tag name=ws_front sel=faces.front[0] color="slategray"
+    tag name=ws_back sel=faces.back[0] color="slategray"
+endpart
+
+part name=WormThread
+    .translate = ((0, 0, -$worm_len * 0.5))
+    .rz = $rot_worm
+    .ry = 90
+    .translate = ((0, $worm_y, $z_gear))
+
+    curve name=WormHelix
+        helix radius=$worm_pitch_r height=$worm_len turns=$worm_turns
+    endcurve
+
+    sketch name=WormProf on=@CurvePlane(#WormHelix)
+        circle mode=cr centre=(0,0) radius=$worm_thread_r
+    endsketch
+
+    sweep name=WormCoil profile=#WormProf path=#WormHelix solid=true
+
+    tag name=wt_top sel=faces.top[0] color="gold"
+    tag name=wt_front sel=faces.front[0] color="gold"
+    tag name=wt_back sel=faces.back[0] color="gold"
+    tag name=wt_left sel=faces.left[0] color="gold"
+    tag name=wt_right sel=faces.right[0] color="gold"
+    tag name=wt_bot sel=faces.bottom[0] color="gold"
+endpart
+
+// ============================================================================
+// 10. Electric Drive Motor with Annular Cooling Fins & Terminal Box
+// ============================================================================
+part name=ElectricMotor
+    .rz = 90
+    .translate = ((-$housing_hx, $worm_y, $z_gear))
+
+    sketch name=MotorRevProf
+        pline closed=true pointlist=[(0, 0), ($motor_flange_r, 0), ($motor_flange_r, 8), ($motor_r, 8), ($motor_r, 32), ($motor_r + $fin_h, 32), ($motor_r + $fin_h, 35.5), ($motor_r, 35.5), ($motor_r, 32 + $fin_pitch), ($motor_r + $fin_h, 32 + $fin_pitch), ($motor_r + $fin_h, 35.5 + $fin_pitch), ($motor_r, 35.5 + $fin_pitch), ($motor_r, 32 + 2 * $fin_pitch), ($motor_r + $fin_h, 32 + 2 * $fin_pitch), ($motor_r + $fin_h, 35.5 + 2 * $fin_pitch), ($motor_r, 35.5 + 2 * $fin_pitch), ($motor_r, 32 + 3 * $fin_pitch), ($motor_r + $fin_h, 32 + 3 * $fin_pitch), ($motor_r + $fin_h, 35.5 + 3 * $fin_pitch), ($motor_r, 35.5 + 3 * $fin_pitch), ($motor_r, 32 + 4 * $fin_pitch), ($motor_r + $fin_h, 32 + 4 * $fin_pitch), ($motor_r + $fin_h, 35.5 + 4 * $fin_pitch), ($motor_r, 35.5 + 4 * $fin_pitch), ($motor_r, 32 + 5 * $fin_pitch), ($motor_r + $fin_h, 32 + 5 * $fin_pitch), ($motor_r + $fin_h, 35.5 + 5 * $fin_pitch), ($motor_r, 35.5 + 5 * $fin_pitch), ($motor_r, $motor_len - 12), ($motor_r * 0.78, $motor_len), (0, $motor_len)]
+    endsketch
+    revolve profile=#MotorRevProf axis=((0,1,0)) angle=360 mode=add
+
+    sketch name=TerminalBox on=@PlaneVor(((0,0,1)), (0, 0, $motor_r - 2))
+        rect mode=2p point1=(-14, 14) point2=(14, 34)
+    endsketch
+    extrude profile=#TerminalBox distance=16 mode=add
+
+    tag name=em_top sel=faces.top[0] color="dodgerblue"
+    tag name=em_front sel=faces.front[0] color="dodgerblue"
+    tag name=em_back sel=faces.back[0] color="dodgerblue"
+    tag name=em_left sel=faces.left[0] color="dodgerblue"
+    tag name=em_right sel=faces.right[0] color="dodgerblue"
+    tag name=em_bot sel=faces.bottom[0] color="dodgerblue"
+endpart
+
+// ============================================================================
+// 11. Manual Override Handwheel & Crank Knob
+// ============================================================================
+part name=ManualHandwheel
+    .rz = $rot_worm
+    .ry = 90
+    .translate = (($handwheel_x, $worm_y, $z_gear))
+
+    sketch name=HwHub
+        circle mode=cr centre=(0,0) radius=$hw_hub_r
+    endsketch
+    extrude profile=#HwHub distance=22 mode=add
+
+    sketch name=HwSpokes on=@PlaneVor(((0,0,1)), (0, 0, 8))
+        pline closed=true pointlist=[@Rotate(($hw_hub_r - 2, -5), 0), @Rotate(($hw_r - 6, -5), 0), @Rotate(($hw_r - 6, 5), 0), @Rotate(($hw_hub_r - 2, 5), 0)]
+        pline closed=true pointlist=[@Rotate(($hw_hub_r - 2, -5), 120), @Rotate(($hw_r - 6, -5), 120), @Rotate(($hw_r - 6, 5), 120), @Rotate(($hw_hub_r - 2, 5), 120)]
+        pline closed=true pointlist=[@Rotate(($hw_hub_r - 2, -5), 240), @Rotate(($hw_r - 6, -5), 240), @Rotate(($hw_r - 6, 5), 240), @Rotate(($hw_hub_r - 2, 5), 240)]
+    endsketch
+    extrude profile=#HwSpokes distance=8 mode=add
+
+    sketch name=HwRim on=@PlaneVor(((0,0,1)), (0, 0, 6))
+        circle mode=cr centre=(0,0) radius=$hw_r
+        circle mode=cr centre=(0,0) radius=@($hw_r - 10)
+    endsketch
+    extrude profile=#HwRim distance=12 mode=add
+
+    tag name=hw_top sel=faces.top[0] color="crimson"
+    tag name=hw_front sel=faces.front[0] color="crimson"
+    tag name=hw_back sel=faces.back[0] color="crimson"
+    tag name=hw_left sel=faces.left[0] color="crimson"
+    tag name=hw_right sel=faces.right[0] color="crimson"
+    tag name=hw_bot sel=faces.bottom[0] color="crimson"
+endpart
+
+part name=HandwheelKnob
+    .rz = $rot_worm
+    .ry = 90
+    .translate = (($handwheel_x, $worm_y, $z_gear))
+
+    sketch name=KnobBase on=@PlaneVor(((0,0,1)), (0, 0, 18))
+        circle mode=cr centre=($hw_r - 5, 0) radius=5
+    endsketch
+    extrude profile=#KnobBase distance=28 mode=add
+
+    tag name=hk_top sel=faces.top[0] color="yellow"
+    tag name=hk_front sel=faces.front[0] color="yellow"
+    tag name=hk_back sel=faces.back[0] color="yellow"
+endpart
+
+// ============================================================================
+// 12. Top Visual Position Indicator Dome & Synchronized Rotor
+// ============================================================================
+part name=IndicatorDomeHousing
+    sketch name=DomeBezel on=@PlaneVor(((0,0,1)), (0, 0, $housing_top_z))
+        circle mode=cr centre=(0,0) radius=@($dome_r + 3)
+    endsketch
+    extrude profile=#DomeBezel distance=7 mode=add
+
+    sketch name=DomeShroud on=@PlaneVor(((0,0,1)), (0, 0, $housing_top_z + 5))
+        circle mode=cr centre=(0,0) radius=$dome_r
+    endsketch
+    extrude profile=#DomeShroud distance=@($dome_h - 5) mode=add
+
+    sketch name=DomeCavity on=@PlaneVor(((0,0,1)), (0, 0, $housing_top_z + 6))
+        circle mode=cr centre=(0,0) radius=@($dome_r - 4.5)
+    endsketch
+    extrude profile=#DomeCavity distance=@($dome_h - 10) mode=cut
+
+    sketch name=DomeTopWindow on=@PlaneVor(((0,0,1)), (0, 0, $housing_top_z + $dome_h - 6))
+        circle mode=cr centre=(0,0) radius=@($dome_r - 8)
+    endsketch
+    extrude profile=#DomeTopWindow distance=10 mode=cut
+
+    sketch name=DomeShaftHole on=@PlaneVor(((0,0,1)), (0, 0, $housing_top_z - 2))
+        circle mode=cr centre=(0,0) radius=@($sleeve_r + $spline_mod + 1)
+    endsketch
+    extrude profile=#DomeShaftHole distance=10 mode=cut
+
+    sketch name=DomeCutaway on=@PlaneVor(((0,0,1)), (0, 0, $housing_top_z - 2))
+        rect mode=2p point1=(-$dome_r - 10, -$dome_r - 10) point2=($dome_r + 10, 0)
+    endsketch
+    extrude profile=#DomeCutaway distance=@($dome_h + 10) mode=cut
+
+    tag name=idh_top sel=faces.top[0] color="darkslategray"
+    tag name=idh_front sel=faces.front[0] color="gray"
+    tag name=idh_back sel=faces.back[0] color="darkslategray"
+    tag name=idh_left sel=faces.left[0] color="darkslategray"
+    tag name=idh_right sel=faces.right[0] color="darkslategray"
+endpart
+
+part name=IndicatorRotor
+    .rz = $valve_angle
+
+    sketch name=RotorCollar on=@PlaneVor(((0,0,1)), (0, 0, $housing_top_z + 7))
+        circle mode=cr centre=(0,0) radius=@($sleeve_r + $spline_mod + 3)
+    endsketch
+    extrude profile=#RotorCollar distance=16 mode=add
+
+    sketch name=RotorArrow on=@PlaneVor(((0,0,1)), (0, 0, $housing_top_z + $dome_h - 13))
+        pline closed=true pointlist=[(-($dome_r - 10), -6.5), ($dome_r - 15, -6.5), ($dome_r - 15, -10.5), ($dome_r - 9, 0), ($dome_r - 15, 10.5), ($dome_r - 15, 6.5), (-($dome_r - 10), 6.5)]
+    endsketch
+    extrude profile=#RotorArrow distance=12 mode=add
+
+    tag name=ir_top sel=faces.top[0] color="limegreen"
+    tag name=ir_front sel=faces.front[0] color="limegreen"
+    tag name=ir_back sel=faces.back[0] color="limegreen"
+    tag name=ir_left sel=faces.left[0] color="limegreen"
+    tag name=ir_right sel=faces.right[0] color="limegreen"
+endpart
+
