@@ -1,0 +1,52 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "ib-fdb78618799b11974bd26eb332d1d23c",
+  "revision": 1,
+  "sourceId": "ib-heavy-engineering/pneumatic-actuators-and-control-valves",
+  "text": "Watch both ends of the valve stem. As the plug rises from 10 to 20 mm of lift, the return springs above it shorten by 10 mm. Try the stroke control in the cutaway. #FormulaCAD #ControlValves #Pneumatics https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/ib-fdb78618799b11974bd26eb332d1d23c https://indiabuild.wiki/heavy-engineering/pneumatic-actuators-and-control-valves",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cutaway Pneumatic Diaphragm Valve Actuator Assembly",
+    "description": "Sectioned pneumatic valve concept with a 50 mm bore and 20 mm stroke. Local rebuilds at half and full travel show plug lift and spring compression. Simplified flow passages and diaphragm, without fluid or force analysis.",
+    "markdown": null,
+    "file": "Samples/FCL/ib-fdb78618799b11974bd26eb332d1d23c-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/ib-fdb78618799b11974bd26eb332d1d23c-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "ControlValves",
+      "Pneumatics"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/ib-fdb78618799b11974bd26eb332d1d23c/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/ib-fdb78618799b11974bd26eb332d1d23c-r001.fclasm": "27230c199ca517d60e50bb29aeeea8211e1198a52d920329ef136f92b47d6965",
+    "Samples/FCL/.formulacad/ib-fdb78618799b11974bd26eb332d1d23c-r001.fclasm/manifest.json": "66f3dafcc50fb64afb77b139951e85833a2d2164055697f6be6ed1c452d8c680",
+    "Samples/FCL/.formulacad/ib-fdb78618799b11974bd26eb332d1d23c-r001.fclasm/build.zip": "16fcab8d29dbd8b5eae0cd3e72f1c1d99a816309689c108ea51119cd8025f71b",
+    "Samples/FCL/.formulacad/ib-fdb78618799b11974bd26eb332d1d23c-r001.fclasm/cache.zip": "bcb473535d1c562c30c0dd9e0690f27ec0c61c7ad97e868a2653fda5c3a89c82",
+    "Samples/FCL/.formulacad/ib-fdb78618799b11974bd26eb332d1d23c-r001.fclasm/thumb.png": "ae8a9f39bd68797b01de5f42cb9c80ddcfc9cf12621b22a16ca323b1d4266509",
+    "tweets/ib-fdb78618799b11974bd26eb332d1d23c/revisions/001/images/01.png": "ae8a9f39bd68797b01de5f42cb9c80ddcfc9cf12621b22a16ca323b1d4266509"
+  },
+  "createdAt": "2026-12-25T07:31:50.3839271+00:00"
+}
