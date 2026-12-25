@@ -1,0 +1,52 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "bw-7c7aa86bca1c8a2aa38ae11efbd47693",
+  "revision": 1,
+  "sourceId": "bw-item/gear-pump",
+  "text": "Give both gears four more teeth. At module 3, their centres move from 42 to 54 mm apart. Open this pump cutaway to see how the casing follows them. #FormulaCAD #GearPump #MachineDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/bw-7c7aa86bca1c8a2aa38ae11efbd47693 https://bomwiki.com/item/gear-pump",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cutaway External Spur Gear Pump Assembly",
+    "description": "Sectioned spur gear pump with linked gear centres, housing bores and shaft supports. Checked 14 and 18 teeth at module 3. Concept geometry without hydraulic or tooth contact analysis.",
+    "markdown": null,
+    "file": "Samples/FCL/bw-7c7aa86bca1c8a2aa38ae11efbd47693-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/bw-7c7aa86bca1c8a2aa38ae11efbd47693-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "GearPump",
+      "MachineDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/bw-7c7aa86bca1c8a2aa38ae11efbd47693/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/bw-7c7aa86bca1c8a2aa38ae11efbd47693-r001.fclasm": "8d7e4139e551612b3aef78bbccc6a0b8b06d41132661d3af39a2df43eda83444",
+    "Samples/FCL/.formulacad/bw-7c7aa86bca1c8a2aa38ae11efbd47693-r001.fclasm/manifest.json": "adc5c34095a80dc66283e22c90b7ea00b6ee0c7488781eca1d19eeb7f5a02205",
+    "Samples/FCL/.formulacad/bw-7c7aa86bca1c8a2aa38ae11efbd47693-r001.fclasm/build.zip": "0ece2c21e34ea68b191bad935501ab6c87cdbf903556e9cb0a130f9878b815f4",
+    "Samples/FCL/.formulacad/bw-7c7aa86bca1c8a2aa38ae11efbd47693-r001.fclasm/cache.zip": "e8a6df4e679dafb578a7dde16911e3150240ac9ccb3414e854eafd0e49570e79",
+    "Samples/FCL/.formulacad/bw-7c7aa86bca1c8a2aa38ae11efbd47693-r001.fclasm/thumb.png": "9d1c3caff74dc269a014b8184b811627fa42a509d03bfd5010fad4f10dcdc99c",
+    "tweets/bw-7c7aa86bca1c8a2aa38ae11efbd47693/revisions/001/images/01.png": "9d1c3caff74dc269a014b8184b811627fa42a509d03bfd5010fad4f10dcdc99c"
+  },
+  "createdAt": "2026-12-25T07:35:03.4705988+00:00"
+}
