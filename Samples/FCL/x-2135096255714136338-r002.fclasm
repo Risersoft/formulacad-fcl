@@ -1,0 +1,95 @@
+#Env Assembly
+
+// Exposed parametric inputs (default: standard 6207 deep-groove ball bearing + clearance shaft fit)
+param bore:number=35 input=true name="Bearing Bore (d)" group="Bearing" unit="mm" min=10 max=120 step=1 order=1 notes="Nominal bearing bore diameter; must remain smaller than OD."
+param od:number=72 input=true name="Bearing Outer Diameter (D)" group="Bearing" unit="mm" min=26 max=220 step=1 order=2 notes="Nominal bearing outer diameter; must exceed bore."
+param width:number=17 input=true name="Bearing Width (B)" group="Bearing" unit="mm" min=8 max=60 step=1 order=3 notes="Axial width of inner and outer rings."
+param ball_count:number=9 input=true name="Ball Count (Z)" group="Bearing" min=5 max=16 step=1 order=4 notes="Number of spherical rolling elements on the pitch circle."
+param radial_clearance:number=0.02 input=true name="Shaft Radial Fit Clearance" group="Shaft Fit" unit="mm" min=0 max=0.25 step=0.005 order=5 notes="Radial clearance between bearing bore and mating shaft journal."
+
+// Derived bearing geometry formulas
+params r_bore=@($bore / 2), r_od=@($od / 2)
+params h_rad=@($r_od - $r_bore), r_pitch=@(($r_bore + $r_od) / 2)
+params ball_dia=@Min(0.60 * $h_rad, 0.72 * $width)
+params ball_r=@($ball_dia / 2), r_groove=@(1.04 * $ball_r)
+params z_mid=@($width / 2)
+params r_inner_od=@($r_pitch - 0.50 * $ball_r), r_outer_id=@($r_pitch + 0.50 * $ball_r)
+params r_inner_bottom=@($r_pitch - $r_groove), r_outer_top=@($r_pitch + $r_groove)
+params dz_groove=@Sqrt($r_groove * $r_groove - (0.50 * $ball_r) * (0.50 * $ball_r))
+params chamfer_s=@Min(1.1, @Min(0.25 * ($r_inner_bottom - $r_bore), 0.25 * ($z_mid - $dz_groove)))
+
+// Derived mating shaft journal and locating shoulder formulas
+params r_journal=@($r_bore - $radial_clearance)
+params r_shoulder=@(($r_bore + $r_inner_od) / 2)
+params r_nose=@(0.82 * $r_journal)
+params r_shaft_fillet=@(0.5 * $chamfer_s)
+params shaft_chamfer=@Min(1.0, 0.25 * ($r_journal - $r_nose))
+params z_shaft_back=@(-1.5 * $width), z_journal_end=@(1.15 * $width), z_shaft_front=@(2.5 * $width)
+
+// 1. Revolved inner raceway ring (seated from Z = 0 to Z = width)
+part name=InnerRing
+    .rx = 90
+
+    sketch name=InnerRingProfile
+        line mode=2p p1=($r_bore + $chamfer_s, 0) p2=($r_inner_od - $chamfer_s, 0)
+        line mode=2p p1=($r_inner_od - $chamfer_s, 0) p2=($r_inner_od, $chamfer_s)
+        line mode=2p p1=($r_inner_od, $chamfer_s) p2=($r_inner_od, $z_mid - $dz_groove)
+        arc mode=3p p1=($r_inner_od, $z_mid - $dz_groove) p2=($r_inner_bottom, $z_mid) p3=($r_inner_od, $z_mid + $dz_groove)
+        line mode=2p p1=($r_inner_od, $z_mid + $dz_groove) p2=($r_inner_od, $width - $chamfer_s)
+        line mode=2p p1=($r_inner_od, $width - $chamfer_s) p2=($r_inner_od - $chamfer_s, $width)
+        line mode=2p p1=($r_inner_od - $chamfer_s, $width) p2=($r_bore + $chamfer_s, $width)
+        line mode=2p p1=($r_bore + $chamfer_s, $width) p2=($r_bore, $width - $chamfer_s)
+        line mode=2p p1=($r_bore, $width - $chamfer_s) p2=($r_bore, $chamfer_s)
+        line mode=2p p1=($r_bore, $chamfer_s) p2=($r_bore + $chamfer_s, 0)
+    endsketch
+
+    revolve profile=#InnerRingProfile axis=((0,1,0)) angle=360 mode=add
+endpart
+
+// 2. Revolved outer raceway ring (seated from Z = 0 to Z = width)
+part name=OuterRing
+    .rx = 90
+
+    sketch name=OuterRingProfile
+        line mode=2p p1=($r_outer_id + $chamfer_s, 0) p2=($r_od - $chamfer_s, 0)
+        line mode=2p p1=($r_od - $chamfer_s, 0) p2=($r_od, $chamfer_s)
+        line mode=2p p1=($r_od, $chamfer_s) p2=($r_od, $width - $chamfer_s)
+        line mode=2p p1=($r_od, $width - $chamfer_s) p2=($r_od - $chamfer_s, $width)
+        line mode=2p p1=($r_od - $chamfer_s, $width) p2=($r_outer_id + $chamfer_s, $width)
+        line mode=2p p1=($r_outer_id + $chamfer_s, $width) p2=($r_outer_id, $width - $chamfer_s)
+        line mode=2p p1=($r_outer_id, $width - $chamfer_s) p2=($r_outer_id, $z_mid + $dz_groove)
+        arc mode=3p p1=($r_outer_id, $z_mid + $dz_groove) p2=($r_outer_top, $z_mid) p3=($r_outer_id, $z_mid - $dz_groove)
+        line mode=2p p1=($r_outer_id, $z_mid - $dz_groove) p2=($r_outer_id, $chamfer_s)
+        line mode=2p p1=($r_outer_id, $chamfer_s) p2=($r_outer_id + $chamfer_s, 0)
+    endsketch
+
+    revolve profile=#OuterRingProfile axis=((0,1,0)) angle=360 mode=add
+endpart
+
+// 3. Radial array of spherical rolling elements on pitch circle
+part name=Ball qty=$ball_count
+    .translate = (( $r_pitch * @CosDeg(($index - 1) * 360 / $ball_count), $r_pitch * @SinDeg(($index - 1) * 360 / $ball_count), $z_mid ))
+
+    sphere r=$ball_r
+endpart
+
+// 4. Mating stepped shaft with locating shoulder at Z = 0
+part name=SteppedShaft
+    .rx = 90
+
+    sketch name=ShaftProfile
+        line mode=2p p1=(0, $z_shaft_back) p2=($r_shoulder - $shaft_chamfer, $z_shaft_back)
+        line mode=2p p1=($r_shoulder - $shaft_chamfer, $z_shaft_back) p2=($r_shoulder, $z_shaft_back + $shaft_chamfer)
+        line mode=2p p1=($r_shoulder, $z_shaft_back + $shaft_chamfer) p2=($r_shoulder, 0)
+        line mode=2p p1=($r_shoulder, 0) p2=($r_journal + $r_shaft_fillet, 0)
+        arc mode=3p p1=($r_journal + $r_shaft_fillet, 0) p2=($r_journal + $r_shaft_fillet * (1 - @CosDeg(45)), $r_shaft_fillet * (1 - @SinDeg(45))) p3=($r_journal, $r_shaft_fillet)
+        line mode=2p p1=($r_journal, $r_shaft_fillet) p2=($r_journal, $z_journal_end)
+        line mode=2p p1=($r_journal, $z_journal_end) p2=($r_nose, $z_journal_end)
+        line mode=2p p1=($r_nose, $z_journal_end) p2=($r_nose, $z_shaft_front - $shaft_chamfer)
+        line mode=2p p1=($r_nose, $z_shaft_front - $shaft_chamfer) p2=($r_nose - $shaft_chamfer, $z_shaft_front)
+        line mode=2p p1=($r_nose - $shaft_chamfer, $z_shaft_front) p2=(0, $z_shaft_front)
+        line mode=2p p1=(0, $z_shaft_front) p2=(0, $z_shaft_back)
+    endsketch
+
+    revolve profile=#ShaftProfile axis=((0,1,0)) angle=360 mode=add
+endpart
