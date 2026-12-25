@@ -1,0 +1,224 @@
+#Env Assembly
+// Rotary indexing stage. The exploded platen exposes a sectioned race and reduction gear.
+// Layout only. Worm, raceways and servo internals are simplified envelopes.
+param table_d:number=280 input=true name="Platen diameter" group="Layout" unit="mm" min=240 max=360 step=20
+param index_deg:number=15 input=true name="Table angle" group="Motion" unit="deg" min=0 max=180 step=5
+param lift:number=75 input=true name="Explode platen (zero seats it)" group="Display" unit="mm" min=0 max=140 step=5
+param stations:number=8 input=true name="Fixture hole count" group="Layout" min=8 max=12 step=4
+params r=@($table_d/2), gear_r=@($r - 32), mod_gear=@($gear_r/20)
+params bolt_r=@($r - 22), race_r=@($r - 48), worm_y=@(-$gear_r - $mod_gear - 12.5), deck_z=@(86 + $lift)
+params body_w=@($r + 22), base_y=@($r + 40), shaft_len=@(2 * $r + 20)
+params motor_turn=@(-40 * $index_deg)
+
+part name=Bed
+    .translate = ((0,0,0))
+    sketch name=BedProfile
+        rect mode=2p p1=(-$body_w,-$base_y) p2=($body_w,$body_w) fr=12
+        circle mode=cr c=(0, 0) r=36 
+        circle mode=cr c=(-1 * ($body_w-18), -1 * ($body_w-18)) r=7 
+        circle mode=cr c=(-1 * ($body_w-18), 1 * ($body_w-18)) r=7 
+        circle mode=cr c=(1 * ($body_w-18), -1 * ($body_w-18)) r=7 
+        circle mode=cr c=(1 * ($body_w-18), 1 * ($body_w-18)) r=7 
+    endsketch
+    extrude profile=#BedProfile distance=16 mode=add
+endpart
+
+part name=FixedRace
+    .translate = ((0,0,16))
+    sketch name=Race
+        circle mode=cr c=(0, 0) r=@($race_r+17) 
+        circle mode=cr c=(0, 0) r=@($race_r-17) 
+    endsketch
+    extrude profile=#Race distance=12 mode=add
+endpart
+
+part name=Roller qty=20
+    .translate = (($race_r * @CosDeg(($index - 1) * 360 / 20 + 0),$race_r * @SinDeg(($index - 1) * 360 / 20 + 0),28))
+    sketch name=RollerProfile
+        circle mode=cr c=(0, 0) r=9 
+        circle mode=cr c=(0, 0) r=3 
+    endsketch
+    extrude profile=#RollerProfile distance=16 mode=add
+endpart
+
+part name=UpperRace
+    .rz = $index_deg
+    .translate = ((0,0,44))
+    sketch name=Track
+        circle mode=cr c=(0, 0) r=@($race_r+17) 
+        circle mode=cr c=(0, 0) r=@($race_r-17) 
+    endsketch
+    extrude profile=#Track distance=10 mode=add
+endpart
+
+part name=TableHub
+    .rz = $index_deg
+    .translate = ((0,0,16))
+    sketch name=Hub
+        circle mode=cr c=(0, 0) r=35 
+        circle mode=cr c=(0, 0) r=25 
+    endsketch
+    extrude profile=#Hub distance=70 mode=add
+endpart
+
+part name=DrivenGear
+    .rz = $index_deg
+    .translate = ((0,0,54))
+    sketch name=GearTeeth
+        pline pointlist=@GearProfile(40, $mod_gear, 20, false) closed=true
+    endsketch
+    extrude profile=#GearTeeth distance=20 mode=add
+    sketch name=Spokes on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        circle mode=cr c=(0, 0) r=35 
+        circle mode=cr c=($gear_r * 0.65 * @CosDeg(($index - 1) * 360 / 8 + 0), $gear_r * 0.65 * @SinDeg(($index - 1) * 360 / 8 + 0)) r=14 qty=8
+    endsketch
+    extrude profile=#Spokes distance=22 mode=cut
+endpart
+
+part name=Platen
+    .rz = $index_deg
+    .translate = ((0,0,$deck_z))
+    sketch name=Disc
+        circle mode=cr c=(0, 0) r=$r 
+        circle mode=cr c=(0, 0) r=25 
+        circle mode=cr c=($bolt_r * @CosDeg(($index - 1) * 360 / $stations + 0), $bolt_r * @SinDeg(($index - 1) * 360 / $stations + 0)) r=6 qty=$stations
+    endsketch
+    extrude profile=#Disc distance=23 mode=add
+    sketch name=Tracks on=@PlaneVor(((0,0,1)), (0, 0, 15))
+        rect mode=2p p1=(-$r - 2,-1 * $r * 0.34 - 5) p2=($r + 2,-1 * $r * 0.34 + 5)
+        rect mode=2p p1=(-$r - 2,1 * $r * 0.34 - 5) p2=($r + 2,1 * $r * 0.34 + 5)
+    endsketch
+    extrude profile=#Tracks distance=10 mode=cut
+    sketch name=Pilot on=@PlaneVor(((0,0,1)), (0, 0, 19))
+        circle mode=cr c=(0, 0) r=39 
+    endsketch
+    extrude profile=#Pilot distance=5 mode=cut
+endpart
+
+part name=RaceShield
+    .translate = ((0,0,16))
+    sketch name=GuardRing
+        circle mode=cr c=(0, 0) r=@($race_r + 22) 
+        circle mode=cr c=(0, 0) r=@($race_r + 18) 
+    endsketch
+    extrude profile=#GuardRing distance=36 mode=add
+    sketch name=Section on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        rect mode=2p p1=(-$r,-$r) p2=($r,0)
+    endsketch
+    extrude profile=#Section distance=38 mode=cut
+endpart
+
+part name=DriveShaft
+    .ry = 90
+    .translate = ((-$r - 10,$worm_y,64))
+    sketch name=Shaft
+        circle mode=cr c=(0, 0) r=10 
+    endsketch
+    extrude profile=#Shaft distance=$shaft_len mode=add
+endpart
+
+part name=WormCore
+    .ry = 90
+    .translate = ((-40,$worm_y,64))
+    sketch name=Core
+        circle mode=cr c=(0, 0) r=12 
+        circle mode=cr c=(0, 0) r=10 
+    endsketch
+    extrude profile=#Core distance=80 mode=add
+endpart
+
+part name=Thread
+    .rz = $motor_turn
+    .ry = 90
+    .translate = ((-38,$worm_y,64))
+    curve name=WormPath
+        helix radius=13 height=76 turns=@(76 / (3.14159 * $mod_gear))
+    endcurve
+    sketch name=ThreadProfile on=@CurvePlane(#WormPath)
+        circle mode=cr centre=(0,0) radius=1.5
+    endsketch
+    sweep name=Helix profile=#ThreadProfile path=#WormPath solid=true
+endpart
+
+part name=BearingPost qty=2
+    .ry = 90
+    .translate = ((($index * 2 - 3) * ($r - 26) - 10,$worm_y,64))
+    sketch name=Support
+        rect mode=2p p1=(-18,-18) p2=(48,18) fr=4
+        circle mode=cr c=(0, 0) r=11 
+    endsketch
+    extrude profile=#Support distance=20 mode=add
+endpart
+
+part name=JawHub
+    .ry = 90
+    .translate = ((-$r - 46,$worm_y,64))
+    sketch name=Jaw
+        circle mode=cr c=(0, 0) r=21 
+        circle mode=cr c=(0, 0) r=8 
+        circle mode=cr c=(15 * @CosDeg(($index - 1) * 360 / 6 + 0), 15 * @SinDeg(($index - 1) * 360 / 6 + 0)) r=3 qty=6
+    endsketch
+    extrude profile=#Jaw distance=36 mode=add
+endpart
+
+part name=ServoHousing
+    .ry = 90
+    .translate = ((-$r - 144,$worm_y,64))
+    sketch name=ServoShell
+        circle mode=cr c=(0, 0) r=42 
+        circle mode=cr c=(0, 0) r=33 
+    endsketch
+    extrude profile=#ServoShell distance=98 mode=add
+    sketch name=Expose on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        rect mode=2p p1=(-48,-48) p2=(0,48)
+    endsketch
+    extrude profile=#Expose distance=101 mode=cut
+endpart
+
+part name=ServoRotor
+    .ry = 90
+    .translate = ((-$r - 140,$worm_y,64))
+    sketch name=Rotor
+        circle mode=cr c=(0, 0) r=24 
+    endsketch
+    extrude profile=#Rotor distance=82 mode=add
+endpart
+
+part name=DriveSpigot
+    .ry = 90
+    .translate = ((-$r - 58,$worm_y,64))
+    sketch name=Spigot
+        circle mode=cr c=(0, 0) r=8 
+    endsketch
+    extrude profile=#Spigot distance=48 mode=add
+endpart
+
+part name=EncoderCap
+    .ry = 90
+    .translate = ((-$r - 150,$worm_y,64))
+    sketch name=Encoder
+        circle mode=cr c=(0, 0) r=40 
+        circle mode=cr c=(0, 0) r=9 
+        circle mode=cr c=(30 * @CosDeg(($index - 1) * 360 / 12 + 0), 30 * @SinDeg(($index - 1) * 360 / 12 + 0)) r=3 qty=12
+    endsketch
+    extrude profile=#Encoder distance=6 mode=add
+endpart
+
+part name=ServoBracket
+    .translate = ((-$r - 64,$worm_y,16))
+    sketch name=Plate
+        rect mode=2p p1=(-68,-46) p2=(12,46) fr=4
+    endsketch
+    extrude profile=#Plate distance=6 mode=add
+endpart
+
+part name=MotorExtension
+    .translate = ((-$body_w,$worm_y,0))
+    sketch name=Tab
+        rect mode=2p p1=(-134,-49) p2=(0,49)
+        circle mode=cr c=(-120, -35) r=5 
+        circle mode=cr c=(-120, 35) r=5 
+    endsketch
+    extrude profile=#Tab distance=16 mode=add
+endpart
+

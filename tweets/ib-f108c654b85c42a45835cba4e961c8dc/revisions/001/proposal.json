@@ -1,0 +1,52 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "ib-f108c654b85c42a45835cba4e961c8dc",
+  "revision": 1,
+  "sourceId": "ib-robotics-automation/actuation-and-servo-control-systems",
+  "text": "Lift the platen 75 mm to see the 40-tooth drive beneath it. Seat it again and change the index angle. Which parts turn with the table? #FormulaCAD #MachineDesign #Automation https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/ib-f108c654b85c42a45835cba4e961c8dc https://indiabuild.wiki/robotics-automation/actuation-and-servo-control-systems",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cutaway Servo Rotary Indexing Table Assembly",
+    "description": "Servo indexing table layout with a 280 mm slotted platen, sectioned race and simplified 40-tooth drive. Compared 75 mm lift and seated views. Illustrative drive geometry without gear contact or positioning accuracy analysis.",
+    "markdown": null,
+    "file": "Samples/FCL/ib-f108c654b85c42a45835cba4e961c8dc-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/ib-f108c654b85c42a45835cba4e961c8dc-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "MachineDesign",
+      "Automation"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/ib-f108c654b85c42a45835cba4e961c8dc/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/ib-f108c654b85c42a45835cba4e961c8dc-r001.fclasm": "1c62690cfc23cacf974dc3398efa20a510e8086c9ed5c0d073e123422672b338",
+    "Samples/FCL/.formulacad/ib-f108c654b85c42a45835cba4e961c8dc-r001.fclasm/manifest.json": "dcb9251d1ee81ef441dec709b4edda69519c12bec4af951f6930ba2ca450bac5",
+    "Samples/FCL/.formulacad/ib-f108c654b85c42a45835cba4e961c8dc-r001.fclasm/build.zip": "2594275b7271d05452c341b39d38f6c72dfa2fcd80b9828b8a4d5a4c6ebfb253",
+    "Samples/FCL/.formulacad/ib-f108c654b85c42a45835cba4e961c8dc-r001.fclasm/cache.zip": "09aee3e7f6b0e564769d01cb30fb1264c65f7e65063da24c1dd8cc938b157422",
+    "Samples/FCL/.formulacad/ib-f108c654b85c42a45835cba4e961c8dc-r001.fclasm/thumb.png": "937bb9ed010366b6b5319f72a8819e1c07c9abb3ef0b083abcfcdb282408ccd2",
+    "tweets/ib-f108c654b85c42a45835cba4e961c8dc/revisions/001/images/01.png": "937bb9ed010366b6b5319f72a8819e1c07c9abb3ef0b083abcfcdb282408ccd2"
+  },
+  "createdAt": "2026-12-25T08:43:06.1728912+00:00"
+}
