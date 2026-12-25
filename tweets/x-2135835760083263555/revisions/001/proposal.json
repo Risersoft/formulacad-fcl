@@ -1,0 +1,106 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas"
+  ],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2135835760083263555",
+      "text": "Building hardware is now easy https://t.co/tpBx6oMoLQ",
+      "query": "(\u0022code-first CAD\u0022 OR \u0022text-based CAD\u0022 OR Build123d OR CadQuery) assembly",
+      "retrievedAt": "2026-12-25T01:51:24.569983+00:00",
+      "createdAt": "2026-12-23T20:31:41+00:00",
+      "likes": 50,
+      "reposts": 4,
+      "replies": 9,
+      "quotes": 3,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "bundled:fcl/engine.fclasm",
+      "sampleReason": "Reuses bundled:fcl/engine.fclasm, which directly demonstrates code-first multi-component mechanical hardware design in ~35 lines using nested assembly arrays, polar rotation formulas, and per-index cooling-fin offsets.",
+      "name": "Radial Engine",
+      "sourceId": "2135835760083263555",
+      "reason": "This X post has the strongest public engagement among directly relevant code-first CAD assembly candidates (50 likes, 4 reposts, 9 replies, 3 quotes) and was posted recently (2026-12-23). Reusing a multi-component radial engine assembly demonstrates how FormulaCAD expresses hierarchical mechanical assemblies, repeated polar instances, and formula-driven part spacing in concise text.",
+      "cadIdea": "Showcase the existing Radial Engine assembly where a single central crankcase and a 7-arm radial assembly array parametrically position 7 cylinders and 105 cooling fins using bore, stroke, cylinder count, and fin spacing formulas. Viewers can inspect how changing one parameter updates the entire multi-part hardware layout cleanly.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2134090125969858719"
+        ],
+        "lastSeen": "2026-12-25T01:51:24.569983+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#FormulaCAD",
+        "sourceIds": [
+          "2134090125969858719"
+        ],
+        "lastSeen": "2026-12-25T01:51:24.569983+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#MechanicalDesign",
+        "sourceIds": [
+          "2134090125969858719"
+        ],
+        "lastSeen": "2026-12-25T01:51:24.569983+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/engine.fclasm",
+    "fingerprint": "fe8babcdee0b176877102c822ad6b9626c474f514320192d4497db7575e9f74a",
+    "kind": "bundled",
+    "key": "engine",
+    "file": "fcl/engine.fclasm",
+    "name": "Radial Engine",
+    "description": "Radial engine with repeated cylinders.",
+    "url": "https://formulacad.com/Sample/View/engine",
+    "imageUrl": "https://formulacad.com/samples/images/engine.png"
+  },
+  "version": 1,
+  "id": "x-2135835760083263555",
+  "revision": 1,
+  "sourceId": "2135835760083263555",
+  "text": "Code-first CAD lays out radial engine cylinders in ~35 lines via nested assembly arrays, polar rotation, and per-index cooling-fin offsets. Explore the live model. #FormulaCAD #CAD #MechanicalDesign https://formulacad.com/Sample/View/engine https://x.com/i/web/status/2135835760083263555",
+  "notes": "Existing published sample; review contextual copy and media. Reuses bundled:fcl/engine.fclasm, which directly demonstrates code-first multi-component mechanical hardware design in ~35 lines using nested assembly arrays, polar rotation formulas, and per-index cooling-fin offsets.",
+  "sample": {
+    "env": null,
+    "name": "Radial Engine",
+    "description": "Radial engine with repeated cylinders.",
+    "markdown": null,
+    "file": "fcl/engine.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2135835760083263555/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2135835760083263555/revisions/001/images/01.png": "1bc3856b2c29f6da1f8574bd074c7506e595b5b4a2d97ffdd677c06c8a43d3a1"
+  },
+  "createdAt": "2026-12-25T02:02:54.2676059+00:00"
+}
