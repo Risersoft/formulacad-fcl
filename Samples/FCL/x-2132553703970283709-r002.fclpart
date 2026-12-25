@@ -1,0 +1,75 @@
+#Env Part
+
+param dripper_id:number=16 input=true name="Dripper Ring ID" group="Dripper Ring" unit="mm" min=6 max=40 step=0.5 notes="Inner diameter of the dripper collar"
+param wall_thk:number=4 input=true name="Wall Thickness" group="Structure" unit="mm" min=2 max=12 step=0.5 notes="Nominal radial wall and structural thickness"
+param ring_height:number=14 input=true name="Dripper Ring Height" group="Dripper Ring" unit="mm" min=6 max=40 step=1 notes="Axial height of the dripper collar"
+
+param neck_projection:number=35 input=true name="Neck Arm Projection" group="Neck Arm" unit="mm" min=18 max=120 step=1 notes="Distance from back mounting face (X=0) to dripper center"
+param neck_width:number=12 input=true name="Neck Arm Width" group="Neck Arm" unit="mm" min=6 max=35 step=1 notes="Transverse width of the horizontal neck arm"
+
+param hole_spacing:number=36 input=true name="Mounting Hole Spacing" group="Mounting" unit="mm" min=16 max=120 step=1 notes="Center-to-center spacing of countersunk mounting holes"
+param hole_dia:number=4.5 input=true name="Screw Hole Diameter" group="Mounting" unit="mm" min=2.5 max=10 step=0.25 notes="Through-bore diameter for mounting screws"
+param csink_dia:number=9 input=true name="Countersink Diameter" group="Mounting" unit="mm" min=5 max=20 step=0.5 notes="Outer countersink diameter on front flange face"
+param csink_angle:number=90 input=true name="Countersink Angle" group="Mounting" unit="deg" min=60 max=120 step=5 notes="Included cone angle of the countersink"
+param hole_edge_margin:number=4.5 input=true name="Hole Edge Margin" group="Mounting" unit="mm" min=2.5 max=15 step=0.5 notes="Minimum edge clearance around countersunk holes"
+
+params dripper_od=@($dripper_id + 2 * $wall_thk)
+params ring_ir=@($dripper_id / 2)
+params ring_or=@($dripper_od / 2)
+params arm_thk=@($wall_thk * 1.25)
+params csink_depth=@(($csink_dia - $hole_dia) / (2 * @TanDeg($csink_angle / 2)))
+params flange_thk=@Max($wall_thk, $csink_depth + 1.5)
+params flange_width=@($hole_spacing + $csink_dia + 2 * $hole_edge_margin)
+params flange_corner_r=@Min(4, $hole_edge_margin)
+params gusset_thk=$wall_thk
+params gusset_height=@Max($wall_thk * 3, $csink_dia + 2 * $hole_edge_margin)
+params hole_z=@(-$csink_dia / 2 - $hole_edge_margin)
+params flange_z_min=@Min(-$gusset_height, $hole_z - $csink_dia / 2 - $hole_edge_margin)
+params flange_z_max=@Max($arm_thk, $ring_height)
+params gusset_x_end=@Max($flange_thk + 4, $neck_projection - $ring_or)
+
+sketch name=FlangeSketch
+  rect mode=2p p1=(-$flange_z_max, -$flange_width / 2) p2=(-$flange_z_min, $flange_width / 2) filletradius=$flange_corner_r
+endsketch
+
+extrude name=FlangeBody profile=#FlangeSketch distance=$flange_thk mode=new .ry=90
+
+sketch name=ArmSketch
+  rect mode=2p p1=($flange_thk - 1, -$neck_width / 2) p2=($neck_projection, $neck_width / 2)
+endsketch
+
+extrude name=ArmBody profile=#ArmSketch distance=$arm_thk mode=new
+
+sketch name=GussetSketch
+  polygon pointlist=[($flange_thk - 1, -$gusset_height + 2), ($flange_thk - 1, 1), ($gusset_x_end, 1), ($flange_thk, -$gusset_height + 2)]
+endsketch
+
+extrude name=GussetBody profile=#GussetSketch distance=$gusset_thk mode=new .rx=90 .translate=@Vector(0, $gusset_thk / 2, 0)
+
+sketch name=RingOuterSketch
+  circle mode=cr c=($neck_projection, 0) r=$ring_or
+endsketch
+
+extrude name=RingOuterBody profile=#RingOuterSketch distance=$ring_height mode=new
+
+sketch name=BoreSketch
+  circle mode=cr c=($neck_projection, 0) r=$ring_ir
+endsketch
+
+extrude name=BoreBody profile=#BoreSketch distance=@($ring_height + 2) mode=new .translate=@Vector(0, 0, -1)
+
+cylinder name=Hole1 radius=@($hole_dia / 2) height=@($flange_thk + 2) .ry=90 .translate=@Vector(-1, -$hole_spacing / 2, $hole_z)
+cone name=Csink1 radius=@($hole_dia / 2) topradius=@($csink_dia / 2 + @TanDeg($csink_angle / 2)) height=@($csink_depth + 1) .ry=90 .translate=@Vector($flange_thk - $csink_depth, -$hole_spacing / 2, $hole_z)
+
+cylinder name=Hole2 radius=@($hole_dia / 2) height=@($flange_thk + 2) .ry=90 .translate=@Vector(-1, $hole_spacing / 2, $hole_z)
+cone name=Csink2 radius=@($hole_dia / 2) topradius=@($csink_dia / 2 + @TanDeg($csink_angle / 2)) height=@($csink_depth + 1) .ry=90 .translate=@Vector($flange_thk - $csink_depth, $hole_spacing / 2, $hole_z)
+
+union name=BracketStep1 part1=FlangeBody part2=ArmBody
+union name=BracketStep2 part1=BracketStep1 part2=GussetBody
+union name=BracketSolid part1=BracketStep2 part2=RingOuterBody
+
+subtract name=BracketWithBore part1=BracketSolid part2=BoreBody
+subtract name=BracketCut1 part1=BracketWithBore part2=Hole1
+subtract name=BracketCut2 part1=BracketCut1 part2=Csink1
+subtract name=BracketCut3 part1=BracketCut2 part2=Hole2
+subtract name=DripperBracket part1=BracketCut3 part2=Csink2
