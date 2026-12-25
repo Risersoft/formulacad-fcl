@@ -1,0 +1,460 @@
+#Env Assembly
+
+// ============================================================================
+// Cutaway U-Trough Screw Conveyor Assembly
+// Coordinate system: Z-UP, longitudinal conveyor axis along +X (0..trough_length)
+// ============================================================================
+
+param trough_length:number=2400 input=true name="Trough Length" group="Envelope" unit="mm" min=1400 max=4200 step=100
+param screw_dia:number=300 input=true name="Screw Outer Diameter" group="Auger" unit="mm" min=160 max=500 step=20
+param flight_pitch:number=250 input=true name="Flight Pitch" group="Auger" unit="mm" min=120 max=450 step=10
+param rotation_angle:number=30 input=true name="Shaft Rotation Angle" group="Kinematics" unit="deg" min=0 max=360 step=15
+param radial_clearance:number=10 input=true name="Trough Radial Clearance" group="Clearances" unit="mm" min=5 max=25 step=1
+
+// --- Rotor & Flight Geometry ---
+params shaft_od=@Max(60, @Round($screw_dia * 0.30, 0)), shaft_wall=8
+params shaft_id=@($shaft_od - 2 * $shaft_wall)
+params flight_thk=6, shaft_embed=2
+params flight_r_in=@($shaft_od / 2 - $shaft_embed)
+params flight_r_out=@($screw_dia / 2)
+params flight_r_mid=@(($flight_r_in + $flight_r_out) / 2)
+params flight_blade_h=@($flight_r_out - $flight_r_in)
+
+// --- U-Trough Envelope & Coupled Radial Clearance ---
+params trough_wall=6, trough_headspace=40, trough_flange_w=40
+params trough_ir=@($screw_dia / 2 + $radial_clearance)
+params trough_or=@($trough_ir + $trough_wall)
+params trough_top_z=@($screw_dia / 2 + $trough_headspace)
+params trough_outer_w=@($trough_or + $trough_flange_w)
+params trough_x_top=@(-$trough_top_z)
+params trough_x_fl_bot=@(-($trough_top_z - $trough_wall))
+
+// --- Cutaway Geometry (front -Y wall cut 30 deg below horizontal) ---
+params cut_s=@SinDeg(30), cut_c=@CosDeg(30)
+params cut_mid_s=@SinDeg(15), cut_mid_c=@CosDeg(15)
+
+// --- End Flanges, Shaft Seals & Gearbox Mount ---
+params end_flange_thk=14, bolt_circle_r=@($trough_or + $trough_flange_w / 2)
+params seal_body_r=@($shaft_od / 2 + 20), seal_flange_r=@($shaft_od / 2 + 42), seal_len=46
+params gearbox_offset=110, gearbox_flange_thk=18, gearbox_half=@Max(120, $shaft_od * 1.4)
+params gb_bolt_off=@($gearbox_half - 24)
+params drive_ext_len=@($end_flange_thk + $gearbox_offset + $gearbox_flange_thk + 85)
+params tail_ext_len=@($end_flange_thk + $seal_len + 35)
+params shaft_total_len=@($drive_ext_len + $trough_length + $tail_ext_len)
+params key_w=@Max(14, @Round($shaft_od * 0.22, 0))
+
+// --- Bolt Pattern Coordinates (8 perimeter bolts on U-flange) ---
+params bolt_z1=@($trough_top_z - 22), bolt_y1=$bolt_circle_r
+params bolt_z2=@($trough_top_z * 0.40), bolt_y2=$bolt_circle_r
+params bolt_z3=@(-$bolt_circle_r * @SinDeg(30)), bolt_y3=@($bolt_circle_r * @CosDeg(30))
+params bolt_z4=@(-$bolt_circle_r * @SinDeg(65)), bolt_y4=@($bolt_circle_r * @CosDeg(65))
+params bolt_z5=$bolt_z4, bolt_y5=@(-$bolt_y4)
+params bolt_z6=$bolt_z3, bolt_y6=@(-$bolt_y3)
+params bolt_z7=$bolt_z2, bolt_y7=@(-$bolt_y2)
+params bolt_z8=$bolt_z1, bolt_y8=@(-$bolt_y1)
+params hex_r=12, hex_dx=6, hex_dy=@(12 * @SinDeg(60))
+
+// --- Inlet Hopper, Discharge Chute & Axial Span Zoning ---
+params inlet_dia_in=@($trough_ir * 1.35)
+params inlet_dia_out=@($inlet_dia_in + 12)
+params inlet_flange_x=@($inlet_dia_out + 70), inlet_flange_y=@($trough_outer_w * 2)
+params inlet_x=@(80 + $inlet_flange_x / 2)
+params drive_full_len=@($inlet_x + $inlet_flange_x / 2 + 45)
+
+params discharge_r=@Min(120, $trough_ir * 0.50)
+params discharge_box_half=@($discharge_r + 30)
+params discharge_x=@($trough_length - 80 - $discharge_box_half)
+params tail_full_start=@($discharge_x - $discharge_box_half - 45)
+params tail_full_len=@($trough_length - $tail_full_start)
+params discharge_local_x=@($discharge_x - $tail_full_start)
+params cutaway_len=@($tail_full_start - $drive_full_len)
+
+// --- Hanger Bearing & Flight Section Spacing ---
+params hanger_x=@($trough_length / 2), hanger_gap=120, hanger_housing_len=64
+params end_flight_clear=35
+params flight_span=@($trough_length / 2 - $end_flight_clear - $hanger_gap / 2)
+params flight_turns_per_sec=@($flight_span / $flight_pitch)
+params flight1_x=$end_flight_clear
+params flight2_x=@($trough_length / 2 + $hanger_gap / 2)
+params flight_step_x=@($flight2_x - $flight1_x)
+
+// --- Support Saddle Parameters (base clears below discharge flange) ---
+params saddle1_x=$inlet_x, saddle2_x=@($tail_full_start - 15)
+params saddle_thk=50, saddle_base_x=@($trough_or + 155), saddle_foot_w=@($trough_or + 35)
+params saddle_arc_x=@($trough_or * @CosDeg(45)), saddle_arc_y=@($trough_or * @SinDeg(45))
+
+// ============================================================================
+// 1. ROTOR ASSEMBLY (Tubular Drive Shaft, Drive Key, Helical Auger Flights)
+// ============================================================================
+
+part name=CentralDriveShaft
+    .ry = 90
+    .translate = ((-$drive_ext_len, 0, 0))
+
+    sketch name=ShaftTubeProf
+        circle mode=cr centre=(0,0) radius=@($shaft_od / 2)
+        circle mode=cr centre=(0,0) radius=@($shaft_id / 2)
+    endsketch
+
+    extrude profile=#ShaftTubeProf distance=$shaft_total_len mode=add
+endpart
+
+part name=DriveShaftKey
+    .rz = $rotation_angle
+    .ry = 90
+    .translate = ((-$drive_ext_len + 10, 0, 0))
+
+    sketch name=KeyProf
+        rect mode=2p p1=($shaft_od / 2 - 3, -$key_w / 2) p2=($shaft_od / 2 + 5, $key_w / 2)
+    endsketch
+
+    extrude profile=#KeyProf distance=65 mode=add
+endpart
+
+part name=AugerFlights qty=2
+    .rz = $rotation_angle
+    .ry = 90
+    .translate = (($flight1_x + ($index - 1) * $flight_step_x, 0, 0))
+
+    curve name=FlightHelix
+        helix radius=$flight_r_mid height=$flight_span turns=$flight_turns_per_sec handed="right"
+    endcurve
+
+    sketch name=FlightBladeProf on=@CurvePlane(#FlightHelix)
+        rect mode=2p p1=(-$flight_thk / 2, -$flight_blade_h / 2) p2=($flight_thk / 2, $flight_blade_h / 2)
+    endsketch
+
+    sweep name=HelixFlight profile=#FlightBladeProf path=#FlightHelix solid=true
+endpart
+
+// ============================================================================
+// 2. CUTAWAY U-TROUGH HOUSING & SUPPORTS
+// ============================================================================
+
+part name=UTroughDriveEnd
+    .ry = 90
+
+    sketch name=UTroughDriveProf
+        line mode=2p p1=($trough_x_top, $trough_ir) p2=($trough_x_top, $trough_outer_w)
+        line mode=2p p1=($trough_x_top, $trough_outer_w) p2=($trough_x_fl_bot, $trough_outer_w)
+        line mode=2p p1=($trough_x_fl_bot, $trough_outer_w) p2=($trough_x_fl_bot, $trough_or)
+        line mode=2p p1=($trough_x_fl_bot, $trough_or) p2=(0, $trough_or)
+        arc mode=3p p1=(0, $trough_or) p2=($trough_or, 0) p3=(0, -$trough_or)
+        line mode=2p p1=(0, -$trough_or) p2=($trough_x_fl_bot, -$trough_or)
+        line mode=2p p1=($trough_x_fl_bot, -$trough_or) p2=($trough_x_fl_bot, -$trough_outer_w)
+        line mode=2p p1=($trough_x_fl_bot, -$trough_outer_w) p2=($trough_x_top, -$trough_outer_w)
+        line mode=2p p1=($trough_x_top, -$trough_outer_w) p2=($trough_x_top, -$trough_ir)
+        line mode=2p p1=($trough_x_top, -$trough_ir) p2=(0, -$trough_ir)
+        arc mode=3p p1=(0, -$trough_ir) p2=($trough_ir, 0) p3=(0, $trough_ir)
+        line mode=2p p1=(0, $trough_ir) p2=($trough_x_top, $trough_ir)
+    endsketch
+
+    extrude profile=#UTroughDriveProf distance=$drive_full_len mode=add
+endpart
+
+part name=UTroughCutaway
+    .ry = 90
+    .translate = (($drive_full_len, 0, 0))
+
+    sketch name=UTroughCutProf
+        line mode=2p p1=($trough_x_top, $trough_ir) p2=($trough_x_top, $trough_outer_w)
+        line mode=2p p1=($trough_x_top, $trough_outer_w) p2=($trough_x_fl_bot, $trough_outer_w)
+        line mode=2p p1=($trough_x_fl_bot, $trough_outer_w) p2=($trough_x_fl_bot, $trough_or)
+        line mode=2p p1=($trough_x_fl_bot, $trough_or) p2=(0, $trough_or)
+        arc mode=3p p1=(0, $trough_or) p2=($trough_or * $cut_mid_c, $trough_or * $cut_mid_s) p3=($trough_or * $cut_s, -$trough_or * $cut_c)
+        line mode=2p p1=($trough_or * $cut_s, -$trough_or * $cut_c) p2=($trough_ir * $cut_s, -$trough_ir * $cut_c)
+        arc mode=3p p1=($trough_ir * $cut_s, -$trough_ir * $cut_c) p2=($trough_ir * $cut_mid_c, $trough_ir * $cut_mid_s) p3=(0, $trough_ir)
+        line mode=2p p1=(0, $trough_ir) p2=($trough_x_top, $trough_ir)
+    endsketch
+
+    extrude profile=#UTroughCutProf distance=$cutaway_len mode=add
+endpart
+
+part name=UTroughTailEnd
+    .ry = 90
+    .translate = (($tail_full_start, 0, 0))
+
+    sketch name=UTroughTailProf
+        line mode=2p p1=($trough_x_top, $trough_ir) p2=($trough_x_top, $trough_outer_w)
+        line mode=2p p1=($trough_x_top, $trough_outer_w) p2=($trough_x_fl_bot, $trough_outer_w)
+        line mode=2p p1=($trough_x_fl_bot, $trough_outer_w) p2=($trough_x_fl_bot, $trough_or)
+        line mode=2p p1=($trough_x_fl_bot, $trough_or) p2=(0, $trough_or)
+        arc mode=3p p1=(0, $trough_or) p2=($trough_or, 0) p3=(0, -$trough_or)
+        line mode=2p p1=(0, -$trough_or) p2=($trough_x_fl_bot, -$trough_or)
+        line mode=2p p1=($trough_x_fl_bot, -$trough_or) p2=($trough_x_fl_bot, -$trough_outer_w)
+        line mode=2p p1=($trough_x_fl_bot, -$trough_outer_w) p2=($trough_x_top, -$trough_outer_w)
+        line mode=2p p1=($trough_x_top, -$trough_outer_w) p2=($trough_x_top, -$trough_ir)
+        line mode=2p p1=($trough_x_top, -$trough_ir) p2=(0, -$trough_ir)
+        arc mode=3p p1=(0, -$trough_ir) p2=($trough_ir, 0) p3=(0, $trough_ir)
+        line mode=2p p1=(0, $trough_ir) p2=($trough_x_top, $trough_ir)
+    endsketch
+
+    extrude profile=#UTroughTailProf distance=$tail_full_len mode=add
+
+    sketch name=DischargePortCut on=@PlaneVor(((-1,0,0)), ($trough_or + 5, 0, $discharge_local_x))
+        circle mode=cr centre=(0,0) radius=$discharge_r
+    endsketch
+
+    extrude profile=#DischargePortCut distance=@($trough_wall + 55) mode=cut
+endpart
+
+part name=TroughWeldFlanges qty=2
+    .ry = 90
+    .translate = ((($index - 1) * ($trough_length - $end_flange_thk), 0, 0))
+
+    sketch name=WeldFlangeProf
+        line mode=2p p1=($trough_x_fl_bot, $trough_or) p2=($trough_x_fl_bot, $trough_outer_w)
+        line mode=2p p1=($trough_x_fl_bot, $trough_outer_w) p2=(0, $trough_outer_w)
+        arc mode=3p p1=(0, $trough_outer_w) p2=($trough_outer_w, 0) p3=(0, -$trough_outer_w)
+        line mode=2p p1=(0, -$trough_outer_w) p2=($trough_x_fl_bot, -$trough_outer_w)
+        line mode=2p p1=($trough_x_fl_bot, -$trough_outer_w) p2=($trough_x_fl_bot, -$trough_or)
+        line mode=2p p1=($trough_x_fl_bot, -$trough_or) p2=(0, -$trough_or)
+        arc mode=3p p1=(0, -$trough_or) p2=($trough_or, 0) p3=(0, $trough_or)
+        line mode=2p p1=(0, $trough_or) p2=($trough_x_fl_bot, $trough_or)
+        circle mode=cr centre=(-$bolt_z1, $bolt_y1) radius=8
+        circle mode=cr centre=(-$bolt_z2, $bolt_y2) radius=8
+        circle mode=cr centre=(-$bolt_z3, $bolt_y3) radius=8
+        circle mode=cr centre=(-$bolt_z4, $bolt_y4) radius=8
+        circle mode=cr centre=(-$bolt_z5, $bolt_y5) radius=8
+        circle mode=cr centre=(-$bolt_z6, $bolt_y6) radius=8
+        circle mode=cr centre=(-$bolt_z7, $bolt_y7) radius=8
+        circle mode=cr centre=(-$bolt_z8, $bolt_y8) radius=8
+    endsketch
+
+    extrude profile=#WeldFlangeProf distance=$end_flange_thk mode=add
+endpart
+
+part name=TroughSupportSaddles qty=2
+    .ry = 90
+    .translate = ((@CHOOSE($index, $saddle1_x, $saddle2_x) - $saddle_thk / 2, 0, 0))
+
+    sketch name=SaddleProf
+        arc mode=3p p1=($saddle_arc_x, -$saddle_arc_y) p2=($trough_or, 0) p3=($saddle_arc_x, $saddle_arc_y)
+        line mode=2p p1=($saddle_arc_x, $saddle_arc_y) p2=($saddle_base_x - 14, $saddle_foot_w)
+        line mode=2p p1=($saddle_base_x - 14, $saddle_foot_w) p2=($saddle_base_x, $saddle_foot_w)
+        line mode=2p p1=($saddle_base_x, $saddle_foot_w) p2=($saddle_base_x, -$saddle_foot_w)
+        line mode=2p p1=($saddle_base_x, -$saddle_foot_w) p2=($saddle_base_x - 14, -$saddle_foot_w)
+        line mode=2p p1=($saddle_base_x - 14, -$saddle_foot_w) p2=($saddle_arc_x, -$saddle_arc_y)
+    endsketch
+
+    extrude profile=#SaddleProf distance=$saddle_thk mode=add
+endpart
+
+// ============================================================================
+// 3. BOLTED FLANGED END PLATES, PERIMETER BOLTS & SHAFT SEALS
+// ============================================================================
+
+part name=BoltedEndPlates qty=2
+    .ry = 90
+    .translate = ((-$end_flange_thk + ($index - 1) * ($trough_length + $end_flange_thk), 0, 0))
+
+    sketch name=EndPlateProf
+        line mode=2p p1=($trough_x_top, -$trough_outer_w) p2=($trough_x_top, $trough_outer_w)
+        line mode=2p p1=($trough_x_top, $trough_outer_w) p2=(0, $trough_outer_w)
+        arc mode=3p p1=(0, $trough_outer_w) p2=($trough_outer_w, 0) p3=(0, -$trough_outer_w)
+        line mode=2p p1=(0, -$trough_outer_w) p2=($trough_x_top, -$trough_outer_w)
+        circle mode=cr centre=(0,0) radius=@($shaft_od / 2 + 12)
+        circle mode=cr centre=(-$bolt_z1, $bolt_y1) radius=8
+        circle mode=cr centre=(-$bolt_z2, $bolt_y2) radius=8
+        circle mode=cr centre=(-$bolt_z3, $bolt_y3) radius=8
+        circle mode=cr centre=(-$bolt_z4, $bolt_y4) radius=8
+        circle mode=cr centre=(-$bolt_z5, $bolt_y5) radius=8
+        circle mode=cr centre=(-$bolt_z6, $bolt_y6) radius=8
+        circle mode=cr centre=(-$bolt_z7, $bolt_y7) radius=8
+        circle mode=cr centre=(-$bolt_z8, $bolt_y8) radius=8
+    endsketch
+
+    extrude profile=#EndPlateProf distance=$end_flange_thk mode=add
+endpart
+
+part name=DriveEndBolts qty=8
+    .ry = 90
+    .translate = ((-$end_flange_thk - 10, @CHOOSE($index, $bolt_y1, $bolt_y2, $bolt_y3, $bolt_y4, $bolt_y5, $bolt_y6, $bolt_y7, $bolt_y8), @CHOOSE($index, $bolt_z1, $bolt_z2, $bolt_z3, $bolt_z4, $bolt_z5, $bolt_z6, $bolt_z7, $bolt_z8)))
+
+    sketch name=DriveBoltHead
+        pline closed=true pointlist=[($hex_r,0), ($hex_dx,$hex_dy), (-$hex_dx,$hex_dy), (-$hex_r,0), (-$hex_dx,-$hex_dy), ($hex_dx,-$hex_dy)]
+    endsketch
+    extrude profile=#DriveBoltHead distance=10 mode=add
+
+    sketch name=DriveBoltShank on=@PlaneVor(((0,0,1)), (0,0,10))
+        circle mode=cr centre=(0,0) radius=7.5
+    endsketch
+    extrude profile=#DriveBoltShank distance=@(2 * $end_flange_thk + 8) mode=add
+endpart
+
+part name=TailEndBolts qty=8
+    .ry = -90
+    .translate = (($trough_length + $end_flange_thk + 10, @CHOOSE($index, $bolt_y1, $bolt_y2, $bolt_y3, $bolt_y4, $bolt_y5, $bolt_y6, $bolt_y7, $bolt_y8), @CHOOSE($index, $bolt_z1, $bolt_z2, $bolt_z3, $bolt_z4, $bolt_z5, $bolt_z6, $bolt_z7, $bolt_z8)))
+
+    sketch name=TailBoltHead
+        pline closed=true pointlist=[($hex_r,0), ($hex_dx,$hex_dy), (-$hex_dx,$hex_dy), (-$hex_r,0), (-$hex_dx,-$hex_dy), ($hex_dx,-$hex_dy)]
+    endsketch
+    extrude profile=#TailBoltHead distance=10 mode=add
+
+    sketch name=TailBoltShank on=@PlaneVor(((0,0,1)), (0,0,10))
+        circle mode=cr centre=(0,0) radius=7.5
+    endsketch
+    extrude profile=#TailBoltShank distance=@(2 * $end_flange_thk + 8) mode=add
+endpart
+
+part name=ShaftSeals qty=2
+    .ry = @(-90 + ($index - 1) * 180)
+    .translate = ((@CHOOSE($index, -$end_flange_thk, $trough_length + $end_flange_thk), 0, 0))
+
+    sketch name=SealFlangeProf
+        circle mode=cr centre=(0,0) radius=$seal_flange_r
+        circle mode=cr centre=(0,0) radius=@($shaft_od / 2 + 1)
+        circle mode=cr centre=(@($seal_body_r + 12), 0) radius=5
+        circle mode=cr centre=(-@($seal_body_r + 12), 0) radius=5
+        circle mode=cr centre=(0, @($seal_body_r + 12)) radius=5
+        circle mode=cr centre=(0, -@($seal_body_r + 12)) radius=5
+    endsketch
+    extrude profile=#SealFlangeProf distance=12 mode=add
+
+    sketch name=SealBarrelProf on=@PlaneVor(((0,0,1)), (0,0,12))
+        circle mode=cr centre=(0,0) radius=$seal_body_r
+        circle mode=cr centre=(0,0) radius=@($shaft_od / 2 + 1)
+    endsketch
+    extrude profile=#SealBarrelProf distance=@($seal_len - 12) mode=add
+
+    sketch name=SealGlandRing on=@PlaneVor(((0,0,1)), (0,0,$seal_len - 10))
+        circle mode=cr centre=(0,0) radius=@($seal_body_r + 8)
+        circle mode=cr centre=(0,0) radius=@($shaft_od / 2 + 1)
+    endsketch
+    extrude profile=#SealGlandRing distance=10 mode=add
+endpart
+
+// ============================================================================
+// 4. DRIVE-END GEARBOX MOUNTING FLANGE & LANTERN SPACER
+// ============================================================================
+
+part name=GearboxLanternSpacer
+    .ry = -90
+    .translate = ((-$end_flange_thk, 0, 0))
+
+    sketch name=LanternPlatesProf
+        rect mode=2p p1=(-$gearbox_half * 0.65, $seal_flange_r + 12) p2=($gearbox_half * 0.65, $seal_flange_r + 28)
+        rect mode=2p p1=(-$gearbox_half * 0.65, -($seal_flange_r + 28)) p2=($gearbox_half * 0.65, -($seal_flange_r + 12))
+    endsketch
+    extrude profile=#LanternPlatesProf distance=$gearbox_offset mode=add
+endpart
+
+part name=GearboxMountingFlange
+    .ry = -90
+    .translate = ((-$end_flange_thk - $gearbox_offset, 0, 0))
+
+    sketch name=GearboxPlateProf
+        rect mode=2p p1=(-$gearbox_half, -$gearbox_half) p2=($gearbox_half, $gearbox_half) filletradius=18
+        circle mode=cr centre=(0,0) radius=@($shaft_od / 2 + 18)
+        circle mode=cr centre=($gb_bolt_off, $gb_bolt_off) radius=8
+        circle mode=cr centre=(-$gb_bolt_off, $gb_bolt_off) radius=8
+        circle mode=cr centre=(-$gb_bolt_off, -$gb_bolt_off) radius=8
+        circle mode=cr centre=($gb_bolt_off, -$gb_bolt_off) radius=8
+    endsketch
+    extrude profile=#GearboxPlateProf distance=$gearbox_flange_thk mode=add
+
+    sketch name=GearboxPilotRing on=@PlaneVor(((0,0,1)), (0, 0, $gearbox_flange_thk))
+        circle mode=cr centre=(0,0) radius=@($shaft_od / 2 + 34)
+        circle mode=cr centre=(0,0) radius=@($shaft_od / 2 + 18)
+    endsketch
+    extrude profile=#GearboxPilotRing distance=8 mode=add
+endpart
+
+// ============================================================================
+// 5. INTERMEDIATE HANGER BEARING BRACKET & BUSHING
+// ============================================================================
+
+part name=HangerBearingBracket
+    .ry = 90
+    .translate = (($hanger_x - $hanger_housing_len / 2, 0, 0))
+
+    sketch name=HangerHousingProf
+        circle mode=cr centre=(0,0) radius=@($shaft_od / 2 + 18)
+        circle mode=cr centre=(0,0) radius=@($shaft_od / 2 + 6)
+    endsketch
+    extrude profile=#HangerHousingProf distance=$hanger_housing_len mode=add
+
+    sketch name=HangerDropArmProf on=@PlaneVor(((0,0,1)), (0, 0, ($hanger_housing_len - 18) / 2))
+        rect mode=2p p1=(-$trough_top_z, -24) p2=(-($shaft_od / 2 + 14), 24)
+    endsketch
+    extrude profile=#HangerDropArmProf distance=18 mode=add
+
+    sketch name=HangerCrossbarProf on=@PlaneVor(((0,0,1)), (0, 0, ($hanger_housing_len - 50) / 2))
+        rect mode=2p p1=(-($trough_top_z + 16), -$trough_outer_w) p2=(-$trough_top_z, $trough_outer_w)
+    endsketch
+    extrude profile=#HangerCrossbarProf distance=50 mode=add
+endpart
+
+part name=HangerBearingBushing
+    .ry = 90
+    .translate = (($hanger_x - ($hanger_housing_len + 8) / 2, 0, 0))
+
+    sketch name=HangerBushingProf
+        circle mode=cr centre=(0,0) radius=@($shaft_od / 2 + 6)
+        circle mode=cr centre=(0,0) radius=@($shaft_od / 2 + 1)
+    endsketch
+    extrude profile=#HangerBushingProf distance=@($hanger_housing_len + 8) mode=add
+endpart
+
+// ============================================================================
+// 6. TOP INLET HOPPER & BOTTOM DISCHARGE CHUTE
+// ============================================================================
+
+part name=InletBaseFlange
+    .translate = (($inlet_x, 0, $trough_top_z))
+
+    sketch name=InletBaseProf
+        rect mode=2p p1=(-$inlet_flange_x / 2, -$inlet_flange_y / 2) p2=($inlet_flange_x / 2, $inlet_flange_y / 2) filletradius=8
+        circle mode=cr centre=(0,0) radius=@($inlet_dia_in / 2)
+        circle mode=cr centre=($inlet_flange_x / 2 - 22, $bolt_circle_r) radius=7
+        circle mode=cr centre=(-$inlet_flange_x / 2 + 22, $bolt_circle_r) radius=7
+        circle mode=cr centre=(-$inlet_flange_x / 2 + 22, -$bolt_circle_r) radius=7
+        circle mode=cr centre=($inlet_flange_x / 2 - 22, -$bolt_circle_r) radius=7
+    endsketch
+    extrude profile=#InletBaseProf distance=12 mode=add
+endpart
+
+part name=TopInletHopper
+    .rx = 90
+    .translate = (($inlet_x, 0, $trough_top_z + 12))
+
+    params r_in=@($inlet_dia_in / 2), r_out=@($inlet_dia_out / 2)
+    params h_throat=35, h_cone=180
+    params r_top_in=@($inlet_dia_in / 2 + 105), r_top_out=@($inlet_dia_in / 2 + 111)
+    params r_rim=@($inlet_dia_in / 2 + 145), t_rim=10
+
+    sketch name=HopperWallProf
+        pline closed=true pointlist=[($r_in,0), ($r_out,0), ($r_out,$h_throat), ($r_top_out,$h_cone - $t_rim), ($r_rim,$h_cone - $t_rim), ($r_rim,$h_cone), ($r_top_in,$h_cone), ($r_in,$h_throat)]
+    endsketch
+
+    revolve profile=#HopperWallProf axis=((0,1,0)) angle=360 mode=add
+endpart
+
+part name=BottomDischargeChute
+    .translate = (($discharge_x, 0, 0))
+
+    params z_bot=@(-($trough_or + 140))
+    params chute_h=@($trough_or + 140 - $trough_ir + 2)
+    params r_chute_out=@($discharge_r + 8), r_fl_out=@($discharge_r + 42), r_fl_bolt=@($discharge_r + 25)
+
+    sketch name=DischargeBarrelProf on=@PlaneVor(((0,0,1)), (0, 0, $z_bot))
+        circle mode=cr centre=(0,0) radius=$r_chute_out
+        circle mode=cr centre=(0,0) radius=$discharge_r
+    endsketch
+    extrude profile=#DischargeBarrelProf distance=$chute_h mode=add
+
+    sketch name=DischargeSaddleCut on=@PlaneVor(((1,0,0)), (-($discharge_r + 20), 0, 0))
+        circle mode=cr centre=(0,0) radius=$trough_ir
+    endsketch
+    extrude profile=#DischargeSaddleCut distance=@(2 * ($discharge_r + 20)) mode=cut
+
+    sketch name=DischargeFlangeProf on=@PlaneVor(((0,0,1)), (0, 0, $z_bot))
+        circle mode=cr centre=(0,0) radius=$r_fl_out
+        circle mode=cr centre=(0,0) radius=$discharge_r
+        circle mode=cr centre=($r_fl_bolt, 0) radius=7
+        circle mode=cr centre=(-$r_fl_bolt, 0) radius=7
+        circle mode=cr centre=(0, $r_fl_bolt) radius=7
+        circle mode=cr centre=(0, -$r_fl_bolt) radius=7
+    endsketch
+    extrude profile=#DischargeFlangeProf distance=12 mode=add
+endpart

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "bw-4aee5635ab518881ecba95608309a2f1",
+  "revision": 1,
+  "sourceId": "bw-item/screw-conveyor",
+  "text": "Why is there a gap in the helix? A hanger bearing supports the shaft between the flights. Change the pitch from 250 to 180 mm and watch more turns fit on each side. #FormulaCAD #BulkHandling https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/bw-4aee5635ab518881ecba95608309a2f1 https://bomwiki.com/item/screw-conveyor",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cutaway Helical Screw Conveyor Assembly",
+    "description": "Cutaway of a 2.4 m screw conveyor with two helical flight sections and a central hanger. Compared 250 and 180 mm pitch at fixed trough length. Layout only, without material flow or capacity calculations.",
+    "markdown": null,
+    "file": "Samples/FCL/bw-4aee5635ab518881ecba95608309a2f1-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/bw-4aee5635ab518881ecba95608309a2f1-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "BulkHandling"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/bw-4aee5635ab518881ecba95608309a2f1/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/bw-4aee5635ab518881ecba95608309a2f1-r001.fclasm": "395e0a52aa024ec429f83ea72043f376423f587426ef838b273ac536f5da35f7",
+    "Samples/FCL/.formulacad/bw-4aee5635ab518881ecba95608309a2f1-r001.fclasm/manifest.json": "4e99b0b059884ed0aa515949b5736c68bfdbb2edb8f6cb22720cd080a979d8e2",
+    "Samples/FCL/.formulacad/bw-4aee5635ab518881ecba95608309a2f1-r001.fclasm/build.zip": "54e67237b194548a7281e3f172d4efa632bbb3722cc95f54a08e62a9e9c77917",
+    "Samples/FCL/.formulacad/bw-4aee5635ab518881ecba95608309a2f1-r001.fclasm/cache.zip": "b44c00d85101573675f94a5ab2fc8d914a9399b4d8d587f00b5bf70d45ecd366",
+    "Samples/FCL/.formulacad/bw-4aee5635ab518881ecba95608309a2f1-r001.fclasm/thumb.png": "4d1065bc5a4eb95fd8b39530ea4f606bd8acd7d86d8cea5942353b616c03569a",
+    "tweets/bw-4aee5635ab518881ecba95608309a2f1/revisions/001/images/01.png": "4d1065bc5a4eb95fd8b39530ea4f606bd8acd7d86d8cea5942353b616c03569a"
+  },
+  "createdAt": "2026-12-25T08:00:29.3059232+00:00"
+}
