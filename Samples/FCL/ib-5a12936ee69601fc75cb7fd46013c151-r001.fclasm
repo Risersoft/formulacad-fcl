@@ -1,0 +1,473 @@
+#Env Assembly
+
+// Cutaway Water-Lubricated Bearing & Mechanical Face-Seal Housing Assembly
+// Self-contained parametric Assembly FCL (no external components or references)
+
+param display_gap:number=180 input=true name="Explode sleeve (0 for assembled)" group="Section View" unit="mm" min=0 max=400 step=10
+param shaft_od:number=80mm input=true name="Shaft Sleeve Journal OD" group="Bearing Sizing" unit="mm" min=40 max=200 step=5 notes="Outer diameter of the rotating stainless sleeve bearing journal"
+param stave_count:number=12 input=true name="Full-Circle Stave Count" group="Bearing Sizing" min=8 max=24 step=1 notes="Total elastomer bearing staves around 360 deg"
+param groove_depth:number=5mm input=true name="Lubrication Groove Depth" group="Bearing Sizing" unit="mm" min=2 max=12 step=0.5 notes="Radial depth of axial lubrication flutes between staves"
+param housing_len:number=220mm input=true name="Housing Overall Length" group="Housing Envelope" unit="mm" min=140 max=450 step=10 notes="Total axial length of the bronze bearing housing"
+param radial_clr:number=0.35mm input=true name="Bearing Radial Clearance" group="Clearances" unit="mm" min=0.15 max=1.5 step=0.05 notes="Radial running clearance between shaft sleeve OD and stave inner bore"
+param gland_shaft_clr:number=1.5mm input=true name="Gland Bore Radial Clearance" group="Clearances" unit="mm" min=0.5 max=5 step=0.25 notes="Radial running clearance between seal gland bore and upper stepped sleeve"
+param liner_backing_thk:number=5mm input=true name="Liner Backing Thickness" group="Bearing Sizing" unit="mm" min=3 max=12 step=0.5 notes="Radial thickness of elastomer backing behind lubrication groove root"
+param housing_wall_thk:number=14mm input=true name="Housing Wall Thickness" group="Housing Envelope" unit="mm" min=8 max=30 step=1 notes="Minimum radial bronze wall thickness outside bearing bore"
+param cutaway_deg:number=135 input=true name="Cutaway Sector Angle" group="Section View" unit="deg" min=90 max=150 step=15 notes="Removed front sector centered on -45 deg to expose fluted staves and seal"
+
+// Shared interface dimensions and clearances
+params olap=0.2, liner_fit_clr=0.05, gland_spigot_clr=0.25, seal_film_gap=0.02
+params cut_start_deg=@(-45 - $cutaway_deg / 2)
+params cut_end_deg=@(-45 + $cutaway_deg / 2)
+params retained_start_deg=$cut_end_deg
+params shaft_r=@($shaft_od / 2)
+params bearing_bore_r=@($shaft_r + $radial_clr)
+params groove_root_r=@($bearing_bore_r + $groove_depth)
+params housing_bore_r=@($groove_root_r + $liner_backing_thk)
+params housing_od_r=@($housing_bore_r + $housing_wall_thk)
+params housing_od=@(2 * $housing_od_r)
+
+// Fluted stave angular allocation (centered in retained arc, avoids overlap across all stave counts)
+params stave_pitch_deg=@(360 / $stave_count)
+params groove_ang_raw=@(($groove_depth * 1.4 / ($bearing_bore_r * @Pi())) * 180)
+params groove_root_ang=@Clamp($groove_ang_raw, 0.18 * $stave_pitch_deg, 0.45 * $stave_pitch_deg)
+params stave_root_ang=@($stave_pitch_deg - $groove_root_ang)
+params stave_face_ang=@($stave_root_ang * 0.78)
+params visible_stave_count=@Floor($stave_count * (360 - $cutaway_deg) / 360)
+params stave_start_deg=@($retained_start_deg + ((360 - $cutaway_deg) - $visible_stave_count * $stave_pitch_deg) / 2)
+
+// Axial stack-up linked to housing_len
+params flange_thk=18, retainer_lip_h=12, seal_chamber_h=46, stave_top_clr=8
+params stave_len=@($housing_len - $retainer_lip_h - $seal_chamber_h - $stave_top_clr)
+params retainer_bore_r=@($bearing_bore_r + 0.4 * $groove_depth)
+
+// Base mounting flange dimensions (4 retained bolts of a 6-bolt 60-deg circle at 45, 105, 165, 225 deg)
+params visible_flange_bolts=4, flange_bolt_d=14, flange_bolt_hole_r=7.5
+params flange_bolt_r=@($housing_od_r + 19)
+params flange_od_r=@($flange_bolt_r + 17)
+params flange_od=@(2 * $flange_od_r)
+
+// Upper seal register and bolted gland flange dimensions (4 retained bolts at 45, 105, 165, 225 deg)
+params seal_register_r=@($housing_bore_r + 6)
+params gland_collar_h=26, gland_spigot_len=16, gland_flange_thk=18
+params gland_total_h=@($gland_spigot_len + $gland_flange_thk)
+params gland_spigot_r=@($seal_register_r - $gland_spigot_clr)
+params visible_gland_bolts=4, gland_bolt_d=10, gland_bolt_hole_r=5.5, gland_bolt_tap_r=4.25
+params gland_bolt_r=@($seal_register_r + 16)
+params gland_flange_r=@($gland_bolt_r + 14)
+params gland_flange_od=@(2 * $gland_flange_r)
+params gland_hole_depth=18, gland_thread_engage=14
+
+// Stepped shaft sleeve & mechanical face-seal interface dimensions
+params shaft_bot_ext=35, shaft_top_ext=35
+params sleeve_core_bore_r=@Max(12, $shaft_r - 12)
+params runner_r=@($shaft_r + 4.5)
+params sleeve_upper_r=@($shaft_r - 3)
+params gland_bore_r=@($sleeve_upper_r + $gland_shaft_clr)
+params seat_cbore_r=@($shaft_r + 4.0)
+params seat_cbore_h=9.0
+params seal_face_z=@($housing_len - $gland_spigot_len - 2)
+params rot_seal_h=6
+params runner_z0=@($housing_len - $seal_chamber_h + 6)
+params runner_z1=@($seal_face_z - $rot_seal_h)
+
+// O-ring clearance groove geometry
+params oring_groove_w=5.0, oring_groove_d=3.0, face_oring_d=2.5
+params face_oring_r=@(($gland_spigot_r + $gland_bolt_r - $gland_bolt_hole_r) / 2)
+params oring_cs_r=1.8
+params housing_cut_r=@($flange_od)
+params gland_cut_r=@($gland_flange_od)
+
+// ==========================================================================
+// 1. BRONZE CUTAWAY BEARING HOUSING WITH MOUNTING FLANGE
+// ==========================================================================
+part name=BronzeHousing
+    bom
+        params descrip="Cutaway Bronze Bearing Housing", material="C93200 Bearing Bronze", density=8800, length=$housing_len
+    endbom
+
+    sketch name=FlangeSk
+        circle mode=cr c=(0,0) r=$flange_od_r
+        circle mode=cr c=(0,0) r=$housing_bore_r
+        circle mode=cr c=@Polar($flange_bolt_r, 45) r=$flange_bolt_hole_r
+        circle mode=cr c=@Polar($flange_bolt_r, 105) r=$flange_bolt_hole_r
+        circle mode=cr c=@Polar($flange_bolt_r, 165) r=$flange_bolt_hole_r
+        circle mode=cr c=@Polar($flange_bolt_r, 225) r=$flange_bolt_hole_r
+    endsketch
+    extrude profile=#FlangeSk distance=$flange_thk mode=add
+
+    sketch name=ShellSk on=@PlaneVdi(((0,0,1)), @($flange_thk - $olap))
+        circle mode=cr c=(0,0) r=$housing_od_r
+        circle mode=cr c=(0,0) r=$housing_bore_r
+    endsketch
+    extrude profile=#ShellSk distance=@($housing_len - $flange_thk + $olap) mode=add
+
+    sketch name=GlandCollarSk on=@PlaneVdi(((0,0,1)), @($housing_len - $gland_collar_h))
+        circle mode=cr c=(0,0) r=$gland_flange_r
+        circle mode=cr c=(0,0) r=$housing_bore_r
+    endsketch
+    extrude profile=#GlandCollarSk distance=$gland_collar_h mode=add
+
+    sketch name=RetainerLipSk
+        circle mode=cr c=(0,0) r=@($housing_bore_r + 1.0)
+        circle mode=cr c=(0,0) r=$retainer_bore_r
+    endsketch
+    extrude profile=#RetainerLipSk distance=$retainer_lip_h mode=add
+
+    sketch name=SealChamberCutSk on=@PlaneVdi(((0,0,1)), @($housing_len - $seal_chamber_h))
+        circle mode=cr c=(0,0) r=$seal_register_r
+        circle mode=cr c=(0,0) r=@($housing_bore_r - 2)
+    endsketch
+    extrude profile=#SealChamberCutSk distance=@($seal_chamber_h + 1) mode=cut
+
+    sketch name=GlandTapCutSk on=@PlaneVdi(((0,0,1)), @($housing_len - $gland_hole_depth))
+        circle mode=cr c=@Polar($gland_bolt_r, 45) r=$gland_bolt_tap_r
+        circle mode=cr c=@Polar($gland_bolt_r, 105) r=$gland_bolt_tap_r
+        circle mode=cr c=@Polar($gland_bolt_r, 165) r=$gland_bolt_tap_r
+        circle mode=cr c=@Polar($gland_bolt_r, 225) r=$gland_bolt_tap_r
+    endsketch
+    extrude profile=#GlandTapCutSk distance=@($gland_hole_depth + 1) mode=cut
+
+    sketch name=HousingCutSk on=@PlaneVdi(((0,0,1)), -2)
+        pline closed=true
+            pointlist=[
+                (0, 0),
+                @Polar($housing_cut_r * 2, $cut_start_deg),
+                @Polar($housing_cut_r * 3, $cut_start_deg + $cutaway_deg / 3),
+                @Polar($housing_cut_r * 3, $cut_start_deg + 2 * $cutaway_deg / 3),
+                @Polar($housing_cut_r * 2, $cut_end_deg)
+            ]
+    endsketch
+    extrude profile=#HousingCutSk distance=@($housing_len + 4) mode=cut
+endpart
+
+// ==========================================================================
+// 2. DARK ELASTOMER BACKING LINER & RADIALLY ARRAYED FLUTED BEARING STAVES
+// ==========================================================================
+part name=ElastomerLiner
+    .translate = ((0, 0, $retainer_lip_h))
+    bom
+        params descrip="Elastomer Bearing Backing Liner", material="NBR 80A Dark Elastomer", density=1250, length=$stave_len
+    endbom
+
+    sketch name=LinerSk
+        circle mode=cr c=(0,0) r=@($housing_bore_r - $liner_fit_clr)
+        circle mode=cr c=(0,0) r=$groove_root_r
+    endsketch
+    extrude profile=#LinerSk distance=$stave_len mode=add
+
+    sketch name=LinerCutSk on=@PlaneVdi(((0,0,1)), -1)
+        pline closed=true
+            pointlist=[
+                (0, 0),
+                @Polar($housing_bore_r * 2, $cut_start_deg),
+                @Polar($housing_bore_r * 3, $cut_start_deg + $cutaway_deg / 3),
+                @Polar($housing_bore_r * 3, $cut_start_deg + 2 * $cutaway_deg / 3),
+                @Polar($housing_bore_r * 2, $cut_end_deg)
+            ]
+    endsketch
+    extrude profile=#LinerCutSk distance=@($stave_len + 2) mode=cut
+endpart
+
+part name=BearingStave qty=$visible_stave_count
+    .translate = ((0, 0, $retainer_lip_h))
+    .rz = @($stave_start_deg + ($index - 0.5) * $stave_pitch_deg)
+    bom
+        params descrip="Longitudinal Fluted Elastomer Bearing Stave", material="NBR 80A Dark Elastomer", density=1250, length=$stave_len
+    endbom
+
+    sketch name=StaveSk
+        pline closed=true
+            pointlist=[
+                @Polar($bearing_bore_r, -$stave_face_ang / 2),
+                @Polar($bearing_bore_r, -$stave_face_ang / 4),
+                @Polar($bearing_bore_r, 0),
+                @Polar($bearing_bore_r, $stave_face_ang / 4),
+                @Polar($bearing_bore_r, $stave_face_ang / 2),
+                @Polar($groove_root_r + 0.1, $stave_root_ang / 2),
+                @Polar($groove_root_r + 0.1, $stave_root_ang / 4),
+                @Polar($groove_root_r + 0.1, 0),
+                @Polar($groove_root_r + 0.1, -$stave_root_ang / 4),
+                @Polar($groove_root_r + 0.1, -$stave_root_ang / 2)
+            ]
+    endsketch
+    extrude profile=#StaveSk distance=$stave_len mode=add
+endpart
+
+// ==========================================================================
+// 3. STEPPED ROTATING STAINLESS STEEL SHAFT SLEEVE
+// ==========================================================================
+part name=StainlessShaftSleeve
+    .translate = (($display_gap, 0, -$shaft_bot_ext))
+    bom
+        params descrip="Stepped Rotating Shaft Sleeve", material="316L Polished Stainless Steel", density=8000, length=@($shaft_bot_ext + $housing_len + $gland_total_h + $shaft_top_ext)
+    endbom
+
+    sketch name=JournalSk
+        circle mode=cr c=(0,0) r=$shaft_r
+        circle mode=cr c=(0,0) r=$sleeve_core_bore_r
+    endsketch
+    extrude profile=#JournalSk distance=@($shaft_bot_ext + $runner_z0) mode=add
+
+    sketch name=RunnerCollarSk on=@PlaneVdi(((0,0,1)), @($shaft_bot_ext + $runner_z0 - $olap))
+        circle mode=cr c=(0,0) r=$runner_r
+        circle mode=cr c=(0,0) r=$sleeve_core_bore_r
+    endsketch
+    extrude profile=#RunnerCollarSk distance=@($runner_z1 - $runner_z0 + $olap) mode=add
+
+    sketch name=UpperNeckSk on=@PlaneVdi(((0,0,1)), @($shaft_bot_ext + $runner_z1 - $olap))
+        circle mode=cr c=(0,0) r=$sleeve_upper_r
+        circle mode=cr c=(0,0) r=$sleeve_core_bore_r
+    endsketch
+    extrude profile=#UpperNeckSk distance=@($housing_len + $gland_total_h + $shaft_top_ext - $runner_z1 + $olap) mode=add
+
+    sketch name=DriveCollarSk on=@PlaneVdi(((0,0,1)), @($shaft_bot_ext + $housing_len + $gland_total_h + $shaft_top_ext - 18))
+        circle mode=cr c=(0,0) r=@($sleeve_upper_r + 2.5)
+        circle mode=cr c=(0,0) r=$sleeve_core_bore_r
+    endsketch
+    extrude profile=#DriveCollarSk distance=10 mode=add
+endpart
+
+// ==========================================================================
+// 4. MECHANICAL FACE-SEAL RINGS & BOLTED GLAND RING WITH O-RING GROOVES
+// ==========================================================================
+part name=RotatingSealFace
+    .translate = (($display_gap, 0, $runner_z1))
+    bom
+        params descrip="Rotating Mechanical Face-Seal Ring", material="Silicon Carbide (SiC)", density=3100, length=@($rot_seal_h - $seal_film_gap)
+    endbom
+
+    sketch name=RotSealSk
+        circle mode=cr c=(0,0) r=@($runner_r - 0.5)
+        circle mode=cr c=(0,0) r=@($sleeve_upper_r + 0.1)
+    endsketch
+    extrude profile=#RotSealSk distance=@($rot_seal_h - $seal_film_gap) mode=add
+
+    sketch name=RotSealCutSk on=@PlaneVdi(((0,0,1)), -1)
+        pline closed=true
+            pointlist=[
+                (0, 0),
+                @Polar($runner_r * 2, $cut_start_deg),
+                @Polar($runner_r * 3, $cut_start_deg + $cutaway_deg / 3),
+                @Polar($runner_r * 3, $cut_start_deg + 2 * $cutaway_deg / 3),
+                @Polar($runner_r * 2, $cut_end_deg)
+            ]
+    endsketch
+    extrude profile=#RotSealCutSk distance=@($rot_seal_h + 2) mode=cut
+endpart
+
+part name=StaticSealSeat
+    .translate = ((0, 0, $seal_face_z))
+    bom
+        params descrip="Stationary Mechanical Face-Seal Seat", material="Carbon-Graphite", density=1850, length=@($housing_len - $gland_spigot_len + $seat_cbore_h - $seal_face_z)
+    endbom
+
+    sketch name=StatSealSk
+        circle mode=cr c=(0,0) r=@($seat_cbore_r - 0.1)
+        circle mode=cr c=(0,0) r=$gland_bore_r
+    endsketch
+    extrude profile=#StatSealSk distance=@($housing_len - $gland_spigot_len + $seat_cbore_h - $seal_face_z) mode=add
+
+    sketch name=StatSealCutSk on=@PlaneVdi(((0,0,1)), -1)
+        pline closed=true
+            pointlist=[
+                (0, 0),
+                @Polar($seat_cbore_r * 2, $cut_start_deg),
+                @Polar($seat_cbore_r * 3, $cut_start_deg + $cutaway_deg / 3),
+                @Polar($seat_cbore_r * 3, $cut_start_deg + 2 * $cutaway_deg / 3),
+                @Polar($seat_cbore_r * 2, $cut_end_deg)
+            ]
+    endsketch
+    extrude profile=#StatSealCutSk distance=@($seat_cbore_h + 4) mode=cut
+endpart
+
+part name=SealGlandRing
+    .translate = ((0, 0, $housing_len - $gland_spigot_len))
+    bom
+        params descrip="Bolted Mechanical Face-Seal Gland Ring", material="C93200 Bearing Bronze", density=8800, length=$gland_total_h
+    endbom
+
+    sketch name=GlandSpigotSk
+        circle mode=cr c=(0,0) r=$gland_spigot_r
+        circle mode=cr c=(0,0) r=$gland_bore_r
+    endsketch
+    extrude profile=#GlandSpigotSk distance=@($gland_spigot_len + $olap) mode=add
+
+    sketch name=GlandFlangeSk on=@PlaneVdi(((0,0,1)), $gland_spigot_len)
+        circle mode=cr c=(0,0) r=$gland_flange_r
+        circle mode=cr c=(0,0) r=$gland_bore_r
+    endsketch
+    extrude profile=#GlandFlangeSk distance=$gland_flange_thk mode=add
+
+    sketch name=GlandBoltHoleCutSk on=@PlaneVdi(((0,0,1)), @($gland_spigot_len - 0.5))
+        circle mode=cr c=@Polar($gland_bolt_r, 45) r=$gland_bolt_hole_r
+        circle mode=cr c=@Polar($gland_bolt_r, 105) r=$gland_bolt_hole_r
+        circle mode=cr c=@Polar($gland_bolt_r, 165) r=$gland_bolt_hole_r
+        circle mode=cr c=@Polar($gland_bolt_r, 225) r=$gland_bolt_hole_r
+    endsketch
+    extrude profile=#GlandBoltHoleCutSk distance=@($gland_flange_thk + 1) mode=cut
+
+    sketch name=SeatCboreCutSk on=@PlaneVdi(((0,0,1)), -0.5)
+        circle mode=cr c=(0,0) r=$seat_cbore_r
+        circle mode=cr c=(0,0) r=@($gland_bore_r - 1)
+    endsketch
+    extrude profile=#SeatCboreCutSk distance=@($seat_cbore_h + 0.5) mode=cut
+
+    sketch name=SpigotORingGrooveSk on=@PlaneVdi(((0,0,1)), 4.0)
+        circle mode=cr c=(0,0) r=@($gland_spigot_r + 1)
+        circle mode=cr c=(0,0) r=@($gland_spigot_r - $oring_groove_d)
+    endsketch
+    extrude profile=#SpigotORingGrooveSk distance=$oring_groove_w mode=cut
+
+    sketch name=BoreORingGrooveSk on=@PlaneVdi(((0,0,1)), @($gland_spigot_len + 4.0))
+        circle mode=cr c=(0,0) r=@($gland_bore_r + $oring_groove_d)
+        circle mode=cr c=(0,0) r=@($gland_bore_r - 1)
+    endsketch
+    extrude profile=#BoreORingGrooveSk distance=$oring_groove_w mode=cut
+
+    sketch name=FaceORingGrooveSk on=@PlaneVdi(((0,0,1)), @($gland_spigot_len - 0.5))
+        circle mode=cr c=(0,0) r=@($face_oring_r + $oring_groove_w / 2)
+        circle mode=cr c=(0,0) r=@($face_oring_r - $oring_groove_w / 2)
+    endsketch
+    extrude profile=#FaceORingGrooveSk distance=@($face_oring_d + 0.5) mode=cut
+
+    sketch name=GlandCutSk on=@PlaneVdi(((0,0,1)), -2)
+        pline closed=true
+            pointlist=[
+                (0, 0),
+                @Polar($gland_cut_r * 2, $cut_start_deg),
+                @Polar($gland_cut_r * 3, $cut_start_deg + $cutaway_deg / 3),
+                @Polar($gland_cut_r * 3, $cut_start_deg + 2 * $cutaway_deg / 3),
+                @Polar($gland_cut_r * 2, $cut_end_deg)
+            ]
+    endsketch
+    extrude profile=#GlandCutSk distance=@($gland_total_h + 4) mode=cut
+endpart
+
+part name=ORingSpigotOD
+    .translate = ((0, 0, $housing_len - $gland_spigot_len + 4.7))
+    bom
+        params descrip="Gland Spigot Static O-Ring", material="FKM Viton Dark Elastomer", density=1800
+    endbom
+
+    sketch name=ORingSpigotSk
+        circle mode=cr c=(0,0) r=@($gland_spigot_r + 0.1)
+        circle mode=cr c=(0,0) r=@($gland_spigot_r - $oring_groove_d + 0.3)
+    endsketch
+    extrude profile=#ORingSpigotSk distance=@(2 * $oring_cs_r) mode=add
+
+    sketch name=ORingSpigotCutSk on=@PlaneVdi(((0,0,1)), -1)
+        pline closed=true
+            pointlist=[
+                (0, 0),
+                @Polar($gland_cut_r * 2, $cut_start_deg),
+                @Polar($gland_cut_r * 3, $cut_start_deg + $cutaway_deg / 3),
+                @Polar($gland_cut_r * 3, $cut_start_deg + 2 * $cutaway_deg / 3),
+                @Polar($gland_cut_r * 2, $cut_end_deg)
+            ]
+    endsketch
+    extrude profile=#ORingSpigotCutSk distance=@(2 * $oring_cs_r + 2) mode=cut
+endpart
+
+part name=ORingGlandBore
+    .translate = ((0, 0, $housing_len + 4.7))
+    bom
+        params descrip="Gland Bore Secondary O-Ring", material="FKM Viton Dark Elastomer", density=1800
+    endbom
+
+    sketch name=ORingBoreSk
+        circle mode=cr c=(0,0) r=@($gland_bore_r + $oring_groove_d - 0.3)
+        circle mode=cr c=(0,0) r=@($gland_bore_r - 0.1)
+    endsketch
+    extrude profile=#ORingBoreSk distance=@(2 * $oring_cs_r) mode=add
+
+    sketch name=ORingBoreCutSk on=@PlaneVdi(((0,0,1)), -1)
+        pline closed=true
+            pointlist=[
+                (0, 0),
+                @Polar($gland_cut_r * 2, $cut_start_deg),
+                @Polar($gland_cut_r * 3, $cut_start_deg + $cutaway_deg / 3),
+                @Polar($gland_cut_r * 3, $cut_start_deg + 2 * $cutaway_deg / 3),
+                @Polar($gland_cut_r * 2, $cut_end_deg)
+            ]
+    endsketch
+    extrude profile=#ORingBoreCutSk distance=@(2 * $oring_cs_r + 2) mode=cut
+endpart
+
+part name=ORingGlandFace
+    .translate = ((0, 0, $housing_len + 0.1))
+    bom
+        params descrip="Gland Flange Face Static O-Ring", material="FKM Viton Dark Elastomer", density=1800
+    endbom
+
+    sketch name=ORingFaceSk
+        circle mode=cr c=(0,0) r=@($face_oring_r + $oring_cs_r)
+        circle mode=cr c=(0,0) r=@($face_oring_r - $oring_cs_r)
+    endsketch
+    extrude profile=#ORingFaceSk distance=@($face_oring_d - 0.2) mode=add
+
+    sketch name=ORingFaceCutSk on=@PlaneVdi(((0,0,1)), -1)
+        pline closed=true
+            pointlist=[
+                (0, 0),
+                @Polar($gland_cut_r * 2, $cut_start_deg),
+                @Polar($gland_cut_r * 3, $cut_start_deg + $cutaway_deg / 3),
+                @Polar($gland_cut_r * 3, $cut_start_deg + 2 * $cutaway_deg / 3),
+                @Polar($gland_cut_r * 2, $cut_end_deg)
+            ]
+    endsketch
+    extrude profile=#ORingFaceCutSk distance=@($face_oring_d + 2) mode=cut
+endpart
+
+// ==========================================================================
+// 5. MOUNTING FLANGE & SEAL GLAND HEX-HEAD FASTENERS
+// ==========================================================================
+part name=FlangeBolt qty=$visible_flange_bolts
+    .translate = (($flange_bolt_r * @CosDeg(45 + 60 * ($index - 1)), $flange_bolt_r * @SinDeg(45 + 60 * ($index - 1)), $flange_thk))
+    bom
+        params descrip="M14 Hex Mounting Flange Bolt", material="A4-80 Stainless Steel", density=8000
+    endbom
+
+    sketch name=FlangeBoltHeadSk
+        pline closed=true
+            pointlist=[
+                @Polar(12, 0),
+                @Polar(12, 60),
+                @Polar(12, 120),
+                @Polar(12, 180),
+                @Polar(12, 240),
+                @Polar(12, 300)
+            ]
+    endsketch
+    extrude profile=#FlangeBoltHeadSk distance=9 mode=add
+
+    sketch name=FlangeBoltShankSk on=@PlaneVdi(((0,0,1)), -$flange_thk)
+        circle mode=cr c=(0,0) r=@($flange_bolt_d / 2)
+    endsketch
+    extrude profile=#FlangeBoltShankSk distance=@($flange_thk + 0.5) mode=add
+endpart
+
+part name=GlandBolt qty=$visible_gland_bolts
+    .translate = (($gland_bolt_r * @CosDeg(45 + 60 * ($index - 1)), $gland_bolt_r * @SinDeg(45 + 60 * ($index - 1)), $housing_len + $gland_flange_thk))
+    bom
+        params descrip="M10 Hex Seal Gland Cap Bolt", material="A4-80 Stainless Steel", density=8000
+    endbom
+
+    sketch name=GlandBoltHeadSk
+        pline closed=true
+            pointlist=[
+                @Polar(9, 0),
+                @Polar(9, 60),
+                @Polar(9, 120),
+                @Polar(9, 180),
+                @Polar(9, 240),
+                @Polar(9, 300)
+            ]
+    endsketch
+    extrude profile=#GlandBoltHeadSk distance=7 mode=add
+
+    sketch name=GlandBoltShankSk on=@PlaneVdi(((0,0,1)), @(-$gland_flange_thk - $gland_thread_engage))
+        circle mode=cr c=(0,0) r=@($gland_bolt_d / 2)
+    endsketch
+    extrude profile=#GlandBoltShankSk distance=@($gland_flange_thk + $gland_thread_engage + 0.5) mode=add
+endpart
+

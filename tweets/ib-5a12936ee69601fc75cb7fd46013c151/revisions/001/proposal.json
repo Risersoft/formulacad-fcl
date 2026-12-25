@@ -1,0 +1,52 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "ib-5a12936ee69601fc75cb7fd46013c151",
+  "revision": 1,
+  "sourceId": "ib-power-energy/water-lubricated-bearing-and-seal-technology",
+  "text": "The shaft hides the most interesting part of this bearing. Slide the sleeve aside to see the long grooves between the staves. Set the offset to zero to put it back. #FormulaCAD #Bearings #MachineDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/ib-5a12936ee69601fc75cb7fd46013c151 https://indiabuild.wiki/power-energy/water-lubricated-bearing-and-seal-technology",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cutaway Fluted Shaft Bearing and Seal Housing Assembly",
+    "description": "Water-lubricated bearing concept with an 80 mm sleeve, fluted liner and face seal. Set the sleeve offset to 0 for the assembled view or 180 mm for the exploded view. Layout study only, without seal or lubrication analysis.",
+    "markdown": null,
+    "file": "Samples/FCL/ib-5a12936ee69601fc75cb7fd46013c151-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/ib-5a12936ee69601fc75cb7fd46013c151-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Bearings",
+      "MachineDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/ib-5a12936ee69601fc75cb7fd46013c151/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/ib-5a12936ee69601fc75cb7fd46013c151-r001.fclasm": "2af5cc06a9b64295068776dd4c7e3a5e885ead3dd69cf1780a6739ee84e82a21",
+    "Samples/FCL/.formulacad/ib-5a12936ee69601fc75cb7fd46013c151-r001.fclasm/manifest.json": "41dacd8b5a6629b5dd5abca6945d3b979698c4d9ecf495840a80960024f17aee",
+    "Samples/FCL/.formulacad/ib-5a12936ee69601fc75cb7fd46013c151-r001.fclasm/build.zip": "1ad2f8c298d020e14c27387d3a22fe2f93ec57e04ffd19e00e4b03d09431df9e",
+    "Samples/FCL/.formulacad/ib-5a12936ee69601fc75cb7fd46013c151-r001.fclasm/cache.zip": "6c1f23d0ab77019ff797da83dab8fc28f17d776797a9202f7d1179178ca6ee4e",
+    "Samples/FCL/.formulacad/ib-5a12936ee69601fc75cb7fd46013c151-r001.fclasm/thumb.png": "7f73cef0e6cca17b0bee58397257db26e3ce8a5b67bf869ee8da8f3cf09498a6",
+    "tweets/ib-5a12936ee69601fc75cb7fd46013c151/revisions/001/images/01.png": "7f73cef0e6cca17b0bee58397257db26e3ce8a5b67bf869ee8da8f3cf09498a6"
+  },
+  "createdAt": "2026-12-25T07:55:39.4489537+00:00"
+}
