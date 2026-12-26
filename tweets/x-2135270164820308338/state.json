@@ -3,8 +3,17 @@
   "id": "x-2135270164820308338",
   "currentRevision": 2,
   "revisionHash": "481510325702ae77df6eaa17807d7e1ee1837fda03f8f01efdf6152418778da6",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "481510325702ae77df6eaa17807d7e1ee1837fda03f8f01efdf6152418778da6",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the split shoulders, seat clearance and four and six prong configurations. Visual study only.",
+      "reviewedAt": "2026-12-26T05:25:10.8494241+00:00"
+    }
+  ],
   "approval": null,
   "galleryRevision": {
     "revision": 2,
