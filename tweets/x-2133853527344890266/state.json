@@ -3,8 +3,17 @@
   "id": "x-2133853527344890266",
   "currentRevision": 2,
   "revisionHash": "84844608ebc0e7b5162efc282da5e14a60d8311d0bfcb370f1c85149c6abb907",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "84844608ebc0e7b5162efc282da5e14a60d8311d0bfcb370f1c85149c6abb907",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the live drone model, motor arms, camera linkage and corrected caption against the bundled example.",
+      "reviewedAt": "2026-12-26T05:07:34.360088+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
