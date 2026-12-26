@@ -3,8 +3,17 @@
   "id": "x-2136142302598902074",
   "currentRevision": 3,
   "revisionHash": "b50085d7ab07d1a5be43a868d87527df1c3000396f4a00b6baff099105883954",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 3,
+      "revisionHash": "b50085d7ab07d1a5be43a868d87527df1c3000396f4a00b6baff099105883954",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the four joint parameters and shoulder poses at 25 and 40 degrees. No dynamic or load analysis.",
+      "reviewedAt": "2026-12-26T05:23:10.5899549+00:00"
+    }
+  ],
   "approval": null,
   "galleryRevision": {
     "revision": 3,
