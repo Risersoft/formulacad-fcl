@@ -1,11 +1,15 @@
 {
   "version": 1,
   "id": "gh-sheetmetal-326",
-  "currentRevision": 1,
-  "revisionHash": "f8b192ece2edbc92248725210399e935e30ed92391d46852953e52922bcfa29a",
+  "currentRevision": 2,
+  "revisionHash": "e73271ac9003d7034998aa9a3baac70d0415f5ba11652d1c565fe18d5b259f6a",
   "status": "pendingReview",
   "reviews": [],
   "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "e73271ac9003d7034998aa9a3baac70d0415f5ba11652d1c565fe18d5b259f6a"
+  },
   "galleryApproval": null,
   "publication": {
     "attempts": []

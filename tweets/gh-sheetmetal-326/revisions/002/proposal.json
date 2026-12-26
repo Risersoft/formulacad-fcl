@@ -1,0 +1,132 @@
+{
+  "capabilities": [
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "GitHub Issues",
+      "id": "gh-sheetmetal-326",
+      "text": "",
+      "query": "",
+      "retrievedAt": "0001-01-01T05:30:00+05:30",
+      "createdAt": null,
+      "likes": 0,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": false
+    },
+    "selection": {
+      "sampleIdentity": "",
+      "sampleReason": "Inspected bundled samples including Bracket.fclpart, DrawingFixture.fclasm, InspectionFixture.fclasm, and Plate.fcl2d; none implement sheet-metal perimeter bends, corner reliefs, or a formed flange panel, so a new parametric sheet-metal Part is needed.",
+      "name": "Parametric Sheet-Metal Perimeter Flange Panel",
+      "sourceId": "gh-sheetmetal-326",
+      "reason": "Addresses a concrete sheet-metal panel and 2D drawing verification workflow with strong GitHub Issues engagement (5 comments, the highest issue activity in the batch) from March 2024. Highlights FormulaCAD\u0027s sketch-driven sheet-metal flanges, corner reliefs, and parametric hole patterns that support repeatable flat-pattern and drawing checks without quoting or claiming a fix for the issue.",
+      "cadIdea": "Model a single-piece sheet-metal cover panel in Part using parametric width, height, sheet thickness, flange depth, and inside bend radius formulas. Add four perimeter return flanges with mitered corner reliefs and a formula-spaced mounting-hole array along the flange lips so wall-panel dimensions and drawing-ready geometry update cleanly together.",
+      "environment": "Part"
+    },
+    "hashtags": [
+      {
+        "tag": "#ZooMakeathon",
+        "sourceIds": [
+          "2134305253151719625"
+        ],
+        "lastSeen": "2026-12-24T13:21:13.4763503+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.4603215355242802
+      },
+      {
+        "tag": "#Maker",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-24T13:21:12.2704106+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.4282644149860331
+      },
+      {
+        "tag": "#aicad",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-24T13:21:12.2704106+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.4282644149846139
+      },
+      {
+        "tag": "#cad",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-24T13:21:12.2704106+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.4282644149833841
+      },
+      {
+        "tag": "#sparkohai",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-24T13:21:12.2704106+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.42826441497704504
+      },
+      {
+        "tag": "#Arko",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-24T13:21:12.2704106+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.42826441497534207
+      }
+    ],
+    "previewFailure": "Native CAD preview rendering failed (FormatException)."
+  },
+  "existingSample": null,
+  "version": 1,
+  "id": "gh-sheetmetal-326",
+  "revision": 2,
+  "sourceId": "gh-sheetmetal-326",
+  "text": "Change panel size, thickness, or bend radius and watch mitered corner reliefs, four 90\u00B0 flanges, and mounting-hole spacing recalculate together. Explore the live model! #FormulaCAD #CAD #SheetMetal https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gh-sheetmetal-326 https://github.com/shaise/FreeCAD_SheetMetal/issues/326",
+  "notes": "Automated preparation; independent Codex review pending. Selection: Addresses a concrete sheet-metal panel and 2D drawing verification workflow with strong GitHub Issues engagement (5 comments, the highest issue activity in the batch) from March 2024. Highlights FormulaCAD\u0027s sketch-driven sheet-metal flanges, corner reliefs, and parametric hole patterns that support repeatable flat-pattern and drawing checks without quoting or claiming a fix for the issue.",
+  "sample": {
+    "env": "Part",
+    "name": "Parametric Sheet-Metal Perimeter Flange Panel",
+    "description": "Sheet-metal panel with four return flanges and mounting holes. Change the panel dimensions to see how the hole spacing adapts. Illustrative geometry only.",
+    "markdown": null,
+    "file": "Samples/FCL/gh-sheetmetal-326-r002.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gh-sheetmetal-326-r002.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CAD",
+      "SheetMetal"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gh-sheetmetal-326/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gh-sheetmetal-326-r002.fclpart": "595b25f96e089ae7979fe37ff98619371718b8f5d9570e96f446f5b0c24fa5f1",
+    "Samples/FCL/.formulacad/gh-sheetmetal-326-r002.fclpart/manifest.json": "efd7a290f34bebb51db9a45884c4d2e164c7170ed9902b906622b767e99925fb",
+    "Samples/FCL/.formulacad/gh-sheetmetal-326-r002.fclpart/build.zip": "96edccc98f40b08acc65e8f83160ee922e2c1f572f237e52c79f6821ed4d83b6",
+    "Samples/FCL/.formulacad/gh-sheetmetal-326-r002.fclpart/cache.zip": "e7427117b5d13b174e52c4976b10f943eb991b5d68e514bfbf92c1169f8bf209",
+    "Samples/FCL/.formulacad/gh-sheetmetal-326-r002.fclpart/thumb.png": "1985f06c6d44aaa0b44527d6f07c58ee2a6d3aab27fc88b295538fd1e83aec60",
+    "tweets/gh-sheetmetal-326/revisions/002/images/01.png": "1985f06c6d44aaa0b44527d6f07c58ee2a6d3aab27fc88b295538fd1e83aec60"
+  },
+  "createdAt": "2026-12-26T05:06:14.0116567+00:00"
+}
