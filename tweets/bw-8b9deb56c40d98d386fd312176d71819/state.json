@@ -3,8 +3,17 @@
   "id": "bw-8b9deb56c40d98d386fd312176d71819",
   "currentRevision": 2,
   "revisionHash": "84a0583dae91f1ddd398de78dd3ad547715d6a712b1378ae1c68f417757f44f2",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "84a0583dae91f1ddd398de78dd3ad547715d6a712b1378ae1c68f417757f44f2",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the 920 and 760 mm cabinets, service panel positions and fan layout. No airflow or thermal rating.",
+      "reviewedAt": "2026-12-26T05:24:48.5799265+00:00"
+    }
+  ],
   "approval": null,
   "galleryRevision": {
     "revision": 2,
