@@ -1,0 +1,150 @@
+#Env Assembly
+
+// Independent User Parameters
+param pin_d:number=16 input=true name="Pin Diameter" group="Pin & Bore" unit="mm" min=8 max=28 step=1
+param radial_clear:number=0.25 input=true name="Pin Radial Clearance" group="Pin & Bore" unit="mm" min=0.05 max=1.5 step=0.05
+param lug_r:number=24 input=true name="Lug Outer Radius" group="Clevis & Tang" unit="mm" min=14 max=45 step=1
+param plate_t:number=14 input=true name="Plate Thickness" group="Clevis & Tang" unit="mm" min=6 max=28 step=1
+param ear_clear:number=1.5 input=true name="Axial Ear Clearance" group="Clevis & Tang" unit="mm" min=0.25 max=6 step=0.25
+param tang_ext:number=65 input=true name="Tang Extension" group="Clevis & Tang" unit="mm" min=40 max=120 step=5
+param articulation_ang:number=25 input=true name="Articulation Angle" group="Kinematics" unit="deg" min=-75 max=75 step=5
+
+// Derived Mating & Clearance Dimensions
+params pin_r=@($pin_d * 0.5), bore_r=@($pin_d * 0.5 + $radial_clear)
+params eff_lug_r=@Max($lug_r, $bore_r + 4)
+params ear_t=@($plate_t * 0.75)
+params gap_width=@($plate_t + 2 * $ear_clear)
+params clevis_total_h=@($gap_width + 2 * $ear_t)
+params clevis_half_h=@($clevis_total_h * 0.5)
+params throat_gap=@(4 + 2 * $ear_clear)
+params clevis_throat_x=@($eff_lug_r + $throat_gap)
+params clevis_len=@($clevis_throat_x + $tang_ext)
+params tongue_len=@($eff_lug_r + $tang_ext)
+
+// Stepped Pin & Retaining Collar Dimensions
+params head_flange=@Max(4, $pin_d * 0.25)
+params head_r=@($pin_r + $head_flange)
+params head_t=@Max(5, $pin_d * 0.35)
+params pin_step_r=@($pin_r * 0.75)
+params main_pin_len=@($clevis_total_h + $ear_clear)
+params collar_w=@Max(6, $pin_d * 0.4)
+params collar_wall=@Max(5, $pin_d * 0.3)
+params collar_od_r=@($pin_step_r + $collar_wall)
+params collar_bore_r=@($pin_step_r + $radial_clear)
+params pin_tip_ext=4
+params step_pin_len=@($collar_w + $pin_tip_ext)
+
+// 1. Forked Double-Tang Clevis Plate (extends in -X, centered about Z=0)
+part name=ClevisPlate material="Steel" color="#4682B4"
+    .translate = ((0, 0, -$clevis_half_h))
+
+    bom
+        params material="Dark Blue Oxide Steel", descrip="Forked Double-Tang Clevis Plate"
+    endbom
+
+    sketch name=ClevisBlank
+        arc mode=3p p1=(0, $eff_lug_r) p2=($eff_lug_r, 0) p3=(0, -$eff_lug_r)
+        line mode=2p p1=(0, -$eff_lug_r) p2=(-$clevis_len, -$eff_lug_r)
+        line mode=2p p1=(-$clevis_len, -$eff_lug_r) p2=(-$clevis_len, $eff_lug_r)
+        line mode=2p p1=(-$clevis_len, $eff_lug_r) p2=(0, $eff_lug_r)
+        circle mode=cr c=(0, 0) r=$bore_r
+    endsketch
+
+    extrude name=ClevisSolid profile=#ClevisBlank distance=$clevis_total_h mode=add
+
+    sketch name=ThroatCut on=@PlaneVor(((0, 0, 1)), (0, 0, $ear_t))
+        rect mode=2p p1=(-$clevis_throat_x, -$eff_lug_r - 5) p2=($eff_lug_r + 5, $eff_lug_r + 5)
+    endsketch
+
+    extrude name=ClevisSlot profile=#ThroatCut distance=$gap_width mode=cut
+
+    tag name=ClevisTop sel=faces.top[0] color="steelblue"
+    tag name=ClevisThroatTop sel=faces.top[1] color="steelblue"
+    tag name=ClevisBot sel=faces.bottom[0] color="steelblue"
+    tag name=ClevisThroatBot sel=faces.bottom[1] color="steelblue"
+    tag name=ClevisLeft sel=faces.left[0] color="steelblue"
+    tag name=ClevisRight0 sel=faces.right[0] color="steelblue"
+    tag name=ClevisRight1 sel=faces.right[1] color="steelblue"
+    tag name=ClevisFront sel=faces.front[0] color="steelblue"
+    tag name=ClevisBack sel=faces.back[0] color="steelblue"
+endpart
+
+// 2. Interlocking Single-Tang Tongue Plate (pivots about Z pin axis)
+part name=TonguePlate material="StainlessSteel" color="#C0C0C0"
+    .rz = $articulation_ang
+    .translate = ((0, 0, -$plate_t * 0.5))
+
+    bom
+        params material="Brushed Stainless Steel", descrip="Interlocking Single-Tang Tongue Plate"
+    endbom
+
+    sketch name=TongueProfile
+        arc mode=3p p1=(0, $eff_lug_r) p2=(-$eff_lug_r, 0) p3=(0, -$eff_lug_r)
+        line mode=2p p1=(0, -$eff_lug_r) p2=($tongue_len, -$eff_lug_r)
+        line mode=2p p1=($tongue_len, -$eff_lug_r) p2=($tongue_len, $eff_lug_r)
+        line mode=2p p1=($tongue_len, $eff_lug_r) p2=(0, $eff_lug_r)
+        circle mode=cr c=(0, 0) r=$bore_r
+    endsketch
+
+    extrude name=TongueSolid profile=#TongueProfile distance=$plate_t mode=add
+
+    tag name=TongueTop sel=faces.top[0] color="silver"
+    tag name=TongueBot sel=faces.bottom[0] color="silver"
+    tag name=TongueLeft sel=faces.left[0] color="silver"
+    tag name=TongueRight sel=faces.right[0] color="silver"
+    tag name=TongueFront sel=faces.front[0] color="silver"
+    tag name=TongueBack sel=faces.back[0] color="silver"
+endpart
+
+// 3. Stepped Hinge Pin (head seated at bottom clevis face, stepped shoulder above top ear)
+part name=HingePin material="Brass" color="#FFD700"
+    .translate = ((0, 0, -$clevis_half_h - $head_t))
+
+    bom
+        params material="Hardened Brass", descrip="Stepped Hinge Pin"
+    endbom
+
+    sketch name=PinHeadSketch
+        circle mode=cr c=(0, 0) r=$head_r
+    endsketch
+    extrude name=PinHead profile=#PinHeadSketch distance=$head_t mode=add
+
+    sketch name=PinMainSketch on=@PlaneVor(((0, 0, 1)), (0, 0, $head_t - 1))
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude name=PinMain profile=#PinMainSketch distance=@($main_pin_len + 1) mode=add
+
+    sketch name=PinStepSketch on=@PlaneVor(((0, 0, 1)), (0, 0, $head_t + $main_pin_len - 1))
+        circle mode=cr c=(0, 0) r=$pin_step_r
+    endsketch
+    extrude name=PinStep profile=#PinStepSketch distance=@($step_pin_len + 1) mode=add
+
+    tag name=PinFace0 sel=faces.top[0] color="gold"
+    tag name=PinFace1 sel=faces.top[1] color="gold"
+    tag name=PinFace2 sel=faces.top[2] color="gold"
+    tag name=PinFace3 sel=faces.top[3] color="gold"
+    tag name=PinFace4 sel=faces.top[4] color="gold"
+    tag name=PinFace5 sel=faces.top[5] color="gold"
+    tag name=PinFace6 sel=faces.top[6] color="gold"
+endpart
+
+// 4. Retaining End Collar (seated against stepped pin shoulder along +Z)
+part name=RetainingCollar material="Copper" color="#FFA500"
+    .translate = ((0, 0, $clevis_half_h + $ear_clear))
+
+    bom
+        params material="Anodized Copper", descrip="Retaining End Collar"
+    endbom
+
+    sketch name=CollarSketch
+        circle mode=cr c=(0, 0) r=$collar_od_r
+        circle mode=cr c=(0, 0) r=$collar_bore_r
+    endsketch
+
+    extrude name=CollarSolid profile=#CollarSketch distance=$collar_w mode=add
+
+    tag name=CollarFace0 sel=faces.top[0] color="orange"
+    tag name=CollarFace1 sel=faces.top[1] color="orange"
+    tag name=CollarFace2 sel=faces.top[2] color="orange"
+    tag name=CollarFace3 sel=faces.top[3] color="orange"
+endpart

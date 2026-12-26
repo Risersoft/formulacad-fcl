@@ -1,0 +1,325 @@
+#Env Assembly
+
+// Compact Tabletop Four-Bar Crank-Rocker Linkage (Static Geometric Pose Study)
+// Overall footprint: 240 x 130 x 61.5 mm
+// Primary configuration: theta2 = 45 deg, L1 = 140 mm (mu = 62.5 deg)
+// Second configuration:  theta2 = 165 deg, L1 = 150 mm (mu = 129.7 deg)
+
+param L1:number=140 input=true name="Ground Spacing (L1)" group="Linkage" unit="mm" min=130 max=155 step=5
+param L2:number=42 input=true name="Crank Length (L2)" group="Linkage" unit="mm" min=30 max=55 step=1
+param L3:number=125 input=true name="Coupler Length (L3)" group="Linkage" unit="mm" min=105 max=145 step=1
+param L4:number=85 input=true name="Rocker Length (L4)" group="Linkage" unit="mm" min=70 max=105 step=1
+param theta2:number=45 input=true name="Crank Input Angle (theta2)" group="Pose" unit="deg" min=0 max=360 step=5
+
+// Shared footprint, Z-plane stack, and ground anchor coordinates
+params base_len=240, base_wid=130, base_thk=10, L1_nom=140
+params O2_x=-62, O2_y=-32
+params boss_h=14, link_thk=8, plane_gap=2
+params Z_boss=$base_thk
+params Z_plane1=@($base_thk + $boss_h)
+params Z_plane2=@($Z_plane1 + $link_thk + $plane_gap)
+
+// Closed-form four-bar loop-closure kinematics (open assembly mode)
+params O4_x=@($O2_x + $L1), O4_y=$O2_y
+params Ax=@($O2_x + $L2 * @CosDeg($theta2))
+params Ay=@($O2_y + $L2 * @SinDeg($theta2))
+params dx_AO4=@($O4_x - $Ax), dy_AO4=@($O4_y - $Ay)
+params diag_d=@Sqrt($dx_AO4 * $dx_AO4 + $dy_AO4 * $dy_AO4)
+params phi_deg=@ATan2Deg($dy_AO4, $dx_AO4)
+params cos_alpha=@Clamp(($L3 * $L3 + $diag_d * $diag_d - $L4 * $L4) / (2 * $L3 * $diag_d), -0.999999, 0.999999)
+params alpha_deg=@ACosDeg($cos_alpha)
+params theta3=@($phi_deg + $alpha_deg)
+params Bx=@($Ax + $L3 * @CosDeg($theta3))
+params By=@($Ay + $L3 * @SinDeg($theta3))
+params theta4=@ATan2Deg($By - $O4_y, $Bx - $O4_x)
+params cos_mu=@Clamp(($L3 * $L3 + $L4 * $L4 - $diag_d * $diag_d) / (2 * $L3 * $L4), -0.999999, 0.999999)
+params mu_deg=@ACosDeg($cos_mu)
+
+// Shared interface radii and 60-degree indicator arc geometry
+params pin_r=4, bushing_r=6.5
+params arc_r_in=44, arc_r_mid=52, arc_r_out=58
+params arc_a0=79, arc_a1=139
+params arc_bulge=@TanDeg(15), arc_bulge_neg=@(-$arc_bulge)
+
+// ============================================================
+// GROUP 1: BASE & GROUND FRAME (Matte Slate-Gray)
+// ============================================================
+
+// Material: Matte Slate-Gray Anodized 6061-T6 Aluminum
+part name=BasePlate material="AnodizedAluminium" color="#455465"
+    sketch name=BaseSketch
+        rect name=outer_plate mode=2p p1=(-120, -65) p2=(120, 65) filletradius=8
+        circle name=mount_L mode=cr c=(-108, -53 + ($index - 1) * 106) r=3.2 qty=2
+        circle name=mount_R mode=cr c=(108, -53 + ($index - 1) * 106) r=3.2 qty=2
+        rect name=rear_slot mode=2p p1=(-80, 42) p2=(80, 50) filletradius=3.5
+        rect name=front_slot mode=2p p1=(-35, -55) p2=(45, -47) filletradius=3.5
+        circle name=o2_bore mode=cr c=($O2_x, $O2_y) r=$pin_r
+        rect name=o4_adj_slot mode=2p p1=($O2_x + 128, $O2_y - $pin_r) p2=($O2_x + 158, $O2_y + $pin_r) filletradius=3.5
+    endsketch
+    extrude profile=#BaseSketch distance=$base_thk mode=add
+endpart
+
+// Material: Matte Slate-Gray Anodized Aluminum / Black-Oxide Steel Bosses (qty=2 at O2 and O4)
+part name=GroundBoss material="Steel" color="#333942" qty=2
+    .translate = (($O2_x + ($index - 1) * $L1, $O2_y, $Z_boss))
+
+    sketch name=BossFlange
+        circle mode=cr c=(0, 0) r=14
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#BossFlange distance=4 mode=add
+
+    sketch name=BossRiser
+        circle mode=cr c=(0, 0) r=10
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#BossRiser distance=$boss_h mode=add
+endpart
+
+// Material: Matte Slate-Gray / Contrasting Engraved Arc (centered at nominal L1=140 mm O4)
+part name=SweepArcIndicator material="PowderCoated" color="#D99731"
+    .translate = (($O2_x + $L1_nom, $O2_y, $Z_boss))
+
+    sketch name=ArcStepLower
+        pline closed=true pointlist=[($arc_r_in * @CosDeg($arc_a0), $arc_r_in * @SinDeg($arc_a0)), ($arc_r_out * @CosDeg($arc_a0), $arc_r_out * @SinDeg($arc_a0)), ($arc_r_out * @CosDeg($arc_a1), $arc_r_out * @SinDeg($arc_a1)), ($arc_r_in * @CosDeg($arc_a1), $arc_r_in * @SinDeg($arc_a1))] bulgelist=[0, $arc_bulge, 0, $arc_bulge_neg]
+    endsketch
+    extrude profile=#ArcStepLower distance=3 mode=add
+
+    sketch name=ArcStepUpper
+        pline closed=true pointlist=[($arc_r_mid * @CosDeg($arc_a0), $arc_r_mid * @SinDeg($arc_a0)), ($arc_r_out * @CosDeg($arc_a0), $arc_r_out * @SinDeg($arc_a0)), ($arc_r_out * @CosDeg($arc_a1), $arc_r_out * @SinDeg($arc_a1)), ($arc_r_mid * @CosDeg($arc_a1), $arc_r_mid * @SinDeg($arc_a1))] bulgelist=[0, $arc_bulge, 0, $arc_bulge_neg]
+    endsketch
+    extrude profile=#ArcStepUpper distance=5.5 mode=add
+endpart
+
+part name=SweepArcTick material="PowderCoated" color="#D99731" qty=3
+    .rz = @($arc_a0 + ($index - 1) * 30)
+    .translate = (($O2_x + $L1_nom, $O2_y, $Z_boss))
+
+    sketch name=TickProfile
+        rect mode=2p p1=($arc_r_in, -1.2) p2=($arc_r_out + 1, 1.2)
+    endsketch
+    extrude profile=#TickProfile distance=7.5 mode=add
+endpart
+
+// ============================================================
+// GROUP 2: INPUT CRANK SUB-ASSEMBLY (C360 Brass + Steel Key)
+// ============================================================
+
+// Material: C360 Free-Machining Brass Crank Arm (Plane 1: Z = 24..32 mm)
+part name=CrankArm material="Brass"
+    .rz = $theta2
+    .translate = (($O2_x, $O2_y, $Z_plane1))
+
+    sketch name=CrankBody
+        rect mode=2p p1=(-10, -10) p2=($L2 + 10, 10) filletradius=9.5
+        circle mode=cr c=(0, 0) r=$pin_r
+        circle mode=cr c=($L2, 0) r=$pin_r
+    endsketch
+    extrude profile=#CrankBody distance=$link_thk mode=add
+endpart
+
+// Material: C360 Free-Machining Brass Keyed Hub (Z = 32..44 mm)
+part name=CrankKeyedHub material="Brass"
+    .rz = $theta2
+    .translate = (($O2_x, $O2_y, $Z_plane1 + $link_thk))
+
+    sketch name=HubRing
+        circle mode=cr c=(0, 0) r=8.5
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#HubRing distance=12 mode=add
+
+    sketch name=KeywayCut on=@PlaneVor(((0, 0, 1)), (0, 0, 2))
+        rect mode=2p p1=(2.5, -1.25) p2=(6.0, 1.25)
+    endsketch
+    extrude profile=#KeywayCut distance=11 mode=cut
+endpart
+
+// Material: Hardened Steel Drive Key (Z = 34..46 mm)
+part name=CrankKey material="Steel"
+    .rz = $theta2
+    .translate = (($O2_x, $O2_y, $Z_plane2))
+
+    sketch name=KeyProfile
+        rect mode=2p p1=(3.2, -1.2) p2=(5.8, 1.2)
+    endsketch
+    extrude profile=#KeyProfile distance=12 mode=add
+endpart
+
+// Material: C360 Free-Machining Brass Knurled Thumb Knob (Z = 44..58 mm)
+part name=CrankThumbKnob material="Brass"
+    .rz = $theta2
+    .translate = (($O2_x, $O2_y, $Z_plane2 + 10))
+
+    sketch name=KnobCore
+        circle mode=cr c=(0, 0) r=12
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#KnobCore distance=12 mode=add
+
+    sketch name=KnobCap
+        circle mode=cr c=(0, 0) r=10.5
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#KnobCap distance=14 mode=add
+
+    sketch name=KnobKeywayCut on=@PlaneVor(((0, 0, 1)), (0, 0, -0.5))
+        rect mode=2p p1=(2.5, -1.25) p2=(6.0, 1.25)
+    endsketch
+    extrude profile=#KnobKeywayCut distance=3 mode=cut
+
+    sketch name=KnobKnurl on=@PlaneVor(((0, 0, 1)), (0, 0, 1.5))
+        circle mode=cr c=(12 * @CosDeg(($index - 1) * 20), 12 * @SinDeg(($index - 1) * 20)) r=1.0 qty=18
+    endsketch
+    extrude profile=#KnobKnurl distance=9 mode=add
+endpart
+
+// ============================================================
+// GROUP 3: SLOTTED COUPLER & BUSHINGS (Brushed Al + Bronze)
+// ============================================================
+
+// Material: Brushed 6061-T6 Aluminum (Plane 2: Z = 34..42 mm)
+part name=CouplerLink material="Aluminium"
+    .rz = $theta3
+    .translate = (($Ax, $Ay, $Z_plane2))
+
+    sketch name=CouplerBody
+        rect mode=2p p1=(-11, -11) p2=($L3 + 11, 11) filletradius=10.5
+        circle mode=cr c=(0, 0) r=$bushing_r
+        circle mode=cr c=($L3, 0) r=$bushing_r
+        rect mode=2p p1=(18, -4) p2=($L3 - 18, 4) filletradius=3.5
+    endsketch
+    extrude profile=#CouplerBody distance=$link_thk mode=add
+endpart
+
+// Material: SAE 660 Bearing Bronze Pressed Flanged Bushings (qty=2 at A and B)
+part name=CouplerBushing material="Bronze" qty=2
+    .translate = (($Ax + ($index - 1) * ($Bx - $Ax), $Ay + ($index - 1) * ($By - $Ay), $Z_plane2))
+
+    sketch name=BushingSleeve
+        circle mode=cr c=(0, 0) r=$bushing_r
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#BushingSleeve distance=9 mode=add
+
+    sketch name=BushingFlange on=@PlaneVor(((0, 0, 1)), (0, 0, 8))
+        circle mode=cr c=(0, 0) r=8.2
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#BushingFlange distance=1 mode=add
+endpart
+
+// ============================================================
+// GROUP 4: OSCILLATING ROCKER ARM (Anodized-Blue Aluminum)
+// ============================================================
+
+// Material: Anodized-Blue 6061-T6 Aluminum Rocker Arm (Plane 1: Z = 24..32 mm)
+part name=RockerArm material="AnodizedAluminium" color="#2468AE"
+    .rz = $theta4
+    .translate = (($O4_x, $O4_y, $Z_plane1))
+
+    sketch name=RockerBody
+        rect mode=2p p1=(-10, -10) p2=($L4 + 10, 10) filletradius=9.5
+        circle mode=cr c=(0, 0) r=$pin_r
+        circle mode=cr c=($L4, 0) r=$pin_r
+    endsketch
+    extrude profile=#RockerBody distance=$link_thk mode=add
+endpart
+
+// Material: Anodized-Blue 6061-T6 Aluminum Sweep Pointer Tab (Z = 20..24 mm)
+part name=RockerPointer material="AnodizedAluminium" color="#2468AE"
+    .rz = $theta4
+    .translate = (($O4_x, $O4_y, $Z_plane1 - 4))
+
+    sketch name=PointerBody
+        rect mode=2p p1=(49, -1.5) p2=(55, 1.5)
+    endsketch
+    extrude profile=#PointerBody distance=4 mode=add
+endpart
+
+// ============================================================
+// GROUP 5: STEEL SHOULDERED PIVOT PINS & RETAINING COLLARS
+// ============================================================
+
+// Material: Hardened 4140 Steel Ground Pivot Pin at O2 (Z = 4..61.5 mm)
+part name=GroundPinO2 material="Steel"
+    .translate = (($O2_x, $O2_y, 4))
+
+    sketch name=PinO2Shaft
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#PinO2Shaft distance=56 mode=add
+
+    sketch name=PinO2Head on=@PlaneVor(((0, 0, 1)), (0, 0, 56))
+        circle mode=cr c=(0, 0) r=5.5
+    endsketch
+    extrude profile=#PinO2Head distance=1.5 mode=add
+endpart
+
+// Material: Black-Oxide Steel Retaining Collar at O2 (Z = 58..60 mm)
+part name=RetainingCollarO2 material="Steel" color="#333942"
+    .translate = (($O2_x, $O2_y, 58))
+
+    sketch name=CollarO2
+        circle mode=cr c=(0, 0) r=7.5
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#CollarO2 distance=2 mode=add
+endpart
+
+// Material: Hardened 4140 Steel Ground Pivot Pin at O4 (Z = 4..37.5 mm)
+part name=GroundPinO4 material="Steel"
+    .translate = (($O4_x, $O4_y, 4))
+
+    sketch name=PinO4Shaft
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#PinO4Shaft distance=30.5 mode=add
+
+    sketch name=PinO4Head on=@PlaneVor(((0, 0, 1)), (0, 0, 30.5))
+        circle mode=cr c=(0, 0) r=5.5
+    endsketch
+    extrude profile=#PinO4Head distance=3 mode=add
+endpart
+
+// Material: Black-Oxide Steel Retaining Collar at O4 (Z = 32..34.5 mm)
+part name=RetainingCollarO4 material="Steel" color="#333942"
+    .translate = (($O4_x, $O4_y, $Z_plane1 + $link_thk))
+
+    sketch name=CollarO4
+        circle mode=cr c=(0, 0) r=7.5
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#CollarO4 distance=2.5 mode=add
+endpart
+
+// Material: Hardened 4140 Steel Shouldered Floating Pins (qty=2 at A and B, Z = 21..47.5 mm)
+part name=FloatingPin material="Steel" qty=2
+    .translate = (($Ax + ($index - 1) * ($Bx - $Ax), $Ay + ($index - 1) * ($By - $Ay), 21))
+
+    sketch name=PinLowerHead
+        circle mode=cr c=(0, 0) r=6.5
+    endsketch
+    extrude profile=#PinLowerHead distance=3 mode=add
+
+    sketch name=PinJournal
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#PinJournal distance=26.5 mode=add
+
+    sketch name=PinMidShoulder on=@PlaneVor(((0, 0, 1)), (0, 0, 11))
+        circle mode=cr c=(0, 0) r=6.0
+    endsketch
+    extrude profile=#PinMidShoulder distance=2 mode=add
+endpart
+
+// Material: Black-Oxide Steel Retaining Collars (qty=2 at A and B, Z = 43..45.5 mm)
+part name=FloatingRetainingCollar material="Steel" color="#333942" qty=2
+    .translate = (($Ax + ($index - 1) * ($Bx - $Ax), $Ay + ($index - 1) * ($By - $Ay), $Z_plane2 + 9))
+
+    sketch name=FloatCollar
+        circle mode=cr c=(0, 0) r=7.0
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#FloatCollar distance=2.5 mode=add
+endpart

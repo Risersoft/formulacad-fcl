@@ -1,0 +1,83 @@
+#Env Assembly
+
+param lens_d:number=56 input=true name="Lens Diameter" group="Lenses" unit="mm" min=30 max=100 step=2
+param lens_h:number=38 input=true name="Lens Height" group="Lenses" unit="mm" min=20 max=80 step=2
+param post_h:number=120 input=true name="Post Height" group="Mounting" unit="mm" min=40 max=300 step=10
+
+params foot_h=8, collar_h=12, base_h=12, ring_h=4, cap_h=10
+params post_d=@($lens_d * 0.36)
+params collar_d=@($post_d + 12)
+params foot_d=@($lens_d + 24)
+params bolt_r=@($foot_d * 0.38)
+params bolt_hole_r=3.2
+params ring_d=@($lens_d + 3)
+
+params z_post_base=@($foot_h + $collar_h)
+params z_tower_base=@($z_post_base + $post_h)
+params z_lens1=@($z_tower_base + $base_h)
+params z_lens2=@($z_lens1 + $lens_h + $ring_h)
+params z_lens3=@($z_lens2 + $lens_h + $ring_h)
+params z_cap=@($z_lens3 + $lens_h)
+
+part name=MountingFoot material="ABS" color="#24282E"
+    sketch name=FlangeProfile
+        circle name=FlangeOuter c=(0,0) r=@($foot_d / 2) mode=cr
+        circle name=MountHole qty=4 c=($bolt_r * @CosDeg($index * 90 - 45), $bolt_r * @SinDeg($index * 90 - 45)) r=$bolt_hole_r mode=cr
+    endsketch
+
+    extrude profile=#FlangeProfile distance=$foot_h mode=add
+
+    sketch name=CollarProfile on=@PlaneVor(((0,0,1)), (0,0,$foot_h - 1))
+        circle name=CollarOuter c=(0,0) r=@($collar_d / 2) mode=cr
+    endsketch
+
+    extrude profile=#CollarProfile distance=@($collar_h + 1) mode=add
+endpart
+
+part name=Post material="Aluminium"
+    .translate = ((0, 0, $z_post_base - 2))
+
+    cylinder name=Stem radius=@($post_d / 2) height=@($post_h + 4)
+endpart
+
+part name=BaseHousing material="ABS" color="#24282E"
+    .translate = ((0, 0, $z_tower_base))
+
+    cylinder name=BaseBody radius=@($ring_d / 2) height=$base_h
+endpart
+
+part name=LensGreen material="Polycarbonate" color="#22A84D"
+    .translate = ((0, 0, $z_lens1))
+
+    cylinder name=GreenBody radius=@($lens_d / 2) height=$lens_h
+endpart
+
+part name=SeparatorRing qty=2 material="ABS" color="#24282E"
+    .translate = ((0, 0, $z_lens1 + $index * $lens_h + ($index - 1) * $ring_h))
+
+    cylinder name=RingBody radius=@($ring_d / 2) height=$ring_h
+endpart
+
+part name=LensAmber material="Polycarbonate" color="#F0A500"
+    .translate = ((0, 0, $z_lens2))
+
+    cylinder name=AmberBody radius=@($lens_d / 2) height=$lens_h
+endpart
+
+part name=LensRed material="Polycarbonate" color="#D62828"
+    .translate = ((0, 0, $z_lens3))
+
+    cylinder name=RedBody radius=@($lens_d / 2) height=$lens_h
+endpart
+
+part name=TopCap material="ABS" color="#24282E"
+    .translate = ((0, 0, $z_cap))
+
+    sketch name=CapProfile
+        circle name=CapOutline c=(0,0) r=@($ring_d / 2) mode=cr
+    endsketch
+
+    extrude profile=#CapProfile distance=$cap_h mode=add
+
+    fillet3d edge="edges.top[0]" radius=4
+endpart

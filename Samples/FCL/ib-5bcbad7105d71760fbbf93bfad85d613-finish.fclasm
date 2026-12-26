@@ -1,0 +1,580 @@
+#Env Assembly
+
+// ============================================================================
+// Cutaway Crawler Track Undercarriage Module (Parametric Packaging Concept)
+// Config 1 (config_mode=1): 1600 L x 460 W x 480 H mm, 1200 WB, 260 shoe, 5 rollers, 28 shoes
+// Config 2 (config_mode=2): 1560 WB, 340 shoe, 7 rollers, +45 mm fork travel, 34 shoes
+// Layout and packaging geometry only; no structural, wear, or tractive claims.
+// ============================================================================
+
+param config_mode:number=1 input=true name="Configuration (1=Standard, 2=Extended)" group="Configuration" min=1 max=2 step=1
+
+// Shared configuration parameters
+params wheelbase=@Choose($config_mode, 1200, 1560)
+params shoe_width=@Choose($config_mode, 260, 340)
+params bottom_roller_count=@Choose($config_mode, 5, 7)
+params fork_ext=@Choose($config_mode, 0, 45)
+
+// Core envelope and interface datums (Z=0 ground plane, X=0 sprocket center, Y=0 track centerline)
+params Z_main=280
+params R_tread=160
+params R_loop=174
+params Z_bot_rail=40
+params Z_bot_loop=26
+params Z_roller=105
+params Z_carrier=403
+
+// Frame & roller layout derived from shared inputs
+params roller_x_start=240
+params roller_x_end=@($wheelbase - 240)
+params roller_pitch=@(($roller_x_end - $roller_x_start) / ($bottom_roller_count - 1))
+
+params idler_x=@($wheelbase + $fork_ext)
+params frame_start_x=195
+params frame_end_x=@($wheelbase - 210)
+params frame_len=@($frame_end_x - $frame_start_x)
+
+params carrier_x_start=@($frame_start_x + 0.25 * $frame_len)
+params carrier_pitch=@(0.50 * $frame_len)
+
+params spring_start_x=375
+params rod_start_x=480
+params rod_end_x=@($idler_x - 240)
+params rod_len=@($rod_end_x - $rod_start_x)
+
+// Exact 6-segment G1-tangent perimeter loop at rail-to-plate pivot (R_loop=174, Z_bot_loop=26)
+params L1=@($roller_x_end - $roller_x_start)
+params dz_loop=@($Z_main - $Z_bot_loop)
+
+params D_r=@Sqrt($roller_x_start * $roller_x_start + $dz_loop * $dz_loop)
+params L6=@Sqrt($D_r * $D_r - $R_loop * $R_loop)
+params alpha_r=@(@ATan2Deg($dz_loop, $roller_x_start) - @ATan2Deg($R_loop, $L6))
+params phi_r_end=@(270 - $alpha_r)
+params L5=@($R_loop * @DegToRad($phi_r_end - 90))
+
+params dx_f=@($idler_x - $roller_x_end)
+params D_f=@Sqrt($dx_f * $dx_f + $dz_loop * $dz_loop)
+params L2=@Sqrt($D_f * $D_f - $R_loop * $R_loop)
+params alpha_f=@(@ATan2Deg($dz_loop, $dx_f) - @ATan2Deg($R_loop, $L2))
+params phi_f_start=@(-90 + $alpha_f)
+params L3=@($R_loop * @DegToRad(90 - $phi_f_start))
+
+params L4=$idler_x
+
+params s1=$L1
+params s2=@($s1 + $L2)
+params s3=@($s2 + $L3)
+params s4=@($s3 + $L4)
+params s5=@($s4 + $L5)
+params L_total=@($s5 + $L6)
+
+params shoe_count=@Round($L_total / 125.5, 0)
+params shoe_pitch=@($L_total / $shoe_count)
+
+// ----------------------------------------------------------------------------
+// 1. UPPER-AND-LOWER BOX-SECTION TRACK FRAME (Safety-Yellow Fabricated Steel)
+//    Near-side (-Y) outer web cut away between X=305 and front guide collar.
+// ----------------------------------------------------------------------------
+
+part name=FrameLowerBottomPlate material="PowderCoated" color="#DF9C23"
+    .translate = (($frame_start_x, 0, 184))
+    sketch name=P1
+        rect mode=2p p1=(0, -78) p2=($frame_len, 78)
+    endsketch
+    extrude profile=#P1 distance=14 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+part name=FrameLowerTopPlate material="PowderCoated" color="#DF9C23"
+    .translate = (($frame_start_x, 0, 210))
+    sketch name=P1
+        rect mode=2p p1=(0, -78) p2=($frame_len, 78)
+    endsketch
+    extrude profile=#P1 distance=12 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+part name=FrameUpperBottomPlate material="PowderCoated" color="#DF9C23"
+    .translate = (($frame_start_x, 0, 328))
+    sketch name=P1
+        rect mode=2p p1=(0, -78) p2=($frame_len, 78)
+    endsketch
+    extrude profile=#P1 distance=10 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+part name=FrameUpperTopPlate material="PowderCoated" color="#DF9C23"
+    .translate = (($frame_start_x, 0, 348))
+    sketch name=P1
+        rect mode=2p p1=(0, -78) p2=($frame_len, 78)
+    endsketch
+    extrude profile=#P1 distance=8 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+part name=FrameFarWeb material="PowderCoated" color="#DF9C23"
+    .translate = (($frame_start_x, 0, 184))
+    sketch name=P1
+        rect mode=2p p1=(0, 64) p2=($frame_len, 78)
+    endsketch
+    extrude profile=#P1 distance=172 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+part name=FrameFarSkirt material="PowderCoated" color="#DF9C23"
+    .translate = (($frame_start_x, 0, 92))
+    sketch name=P1
+        rect mode=2p p1=(0, 64) p2=($frame_len, 78)
+    endsketch
+    extrude profile=#P1 distance=92 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+part name=FrameNearStubRear material="PowderCoated" color="#DF9C23"
+    .translate = (($frame_start_x, 0, 184))
+    sketch name=P1
+        rect mode=2p p1=(0, -78) p2=(110, -64)
+    endsketch
+    extrude profile=#P1 distance=172 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+part name=FrameNearStubFront material="PowderCoated" color="#DF9C23"
+    .translate = (($frame_end_x - 85, 0, 184))
+    sketch name=P1
+        rect mode=2p p1=(0, -78) p2=(85, -64)
+    endsketch
+    extrude profile=#P1 distance=172 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+part name=FrameBulkheadRear material="PowderCoated" color="#DF9C23"
+    .translate = (($frame_start_x, 0, 184))
+    sketch name=P1
+        rect mode=2p p1=(0, -64) p2=(24, 64)
+    endsketch
+    extrude profile=#P1 distance=172 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+part name=FrameBulkheadSpring material="PowderCoated" color="#DF9C23"
+    .translate = ((350, 0, 222))
+    sketch name=P1
+        rect mode=2p p1=(0, -64) p2=(25, 64)
+    endsketch
+    extrude profile=#P1 distance=106 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+// Profiled far-side rear arm with r=68 bore matching SteppedSplineHub journal
+part name=FrameRearArmFar material="PowderCoated" color="#DF9C23"
+    .rx = -90
+    .translate = ((0, 64, $Z_main))
+    sketch name=ArmProf
+        pline closed=true pointlist=[(-82, -74), (210, -74), (210, 74), (-82, 74), (-105, 40), (-105, -40)]
+        circle mode=cr c=(0, 0) r=68
+    endsketch
+    extrude profile=#ArmProf distance=16 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+part name=NearRollerLug material="PowderCoated" color="#DF9C23" qty=$bottom_roller_count
+    .translate = (($roller_x_start + ($index - 1) * $roller_pitch, 0, 88))
+    sketch name=P1
+        rect mode=2p p1=(-17, -78) p2=(17, -64)
+    endsketch
+    extrude profile=#P1 distance=96 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+part name=CarrierBracketNear material="PowderCoated" color="#DF9C23" qty=2
+    .translate = (($carrier_x_start + ($index - 1) * $carrier_pitch, 0, 356))
+    sketch name=P1
+        rect mode=2p p1=(-20, -76) p2=(20, -62)
+    endsketch
+    extrude profile=#P1 distance=62 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+part name=CarrierBracketFar material="PowderCoated" color="#DF9C23" qty=2
+    .translate = (($carrier_x_start + ($index - 1) * $carrier_pitch, 0, 356))
+    sketch name=P1
+        rect mode=2p p1=(-20, 62) p2=(20, 76)
+    endsketch
+    extrude profile=#P1 distance=62 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+// ----------------------------------------------------------------------------
+// 2. INTERNAL SPRING-POCKET HOUSING, RECOIL SPRING, TENSIONER ROD & SLIDING FORK
+// ----------------------------------------------------------------------------
+
+part name=SpringPocketHousing material="PowderCoated" color="#DF9C23"
+    .rx = -120
+    .translate = (($spring_start_x, 0, $Z_main))
+    sketch name=SleeveWall
+        rect mode=2p p1=(0, 37) p2=(260, 46)
+    endsketch
+    revolve profile=#SleeveWall axis=((1, 0, 0)) angle=240 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+part name=RecoilSpring material="Steel"
+    .ry = 90
+    .translate = (($spring_start_x + 10, 0, $Z_main))
+    curve name=SpringHelix
+        helix radius=28 height=240 turns=7
+    endcurve
+    sketch name=WireSec on=@CurvePlane(#SpringHelix)
+        circle mode=cr centre=(0, 0) radius=6
+    endsketch
+    sweep name=SpringCoil profile=#WireSec path=#SpringHelix solid=true
+    tag name=T1 sel=faces.top color="silver"
+    tag name=T2 sel=faces.front color="silver"
+    tag name=T3 sel=faces.back color="silver"
+    tag name=T4 sel=faces.bottom color="silver"
+endpart
+
+part name=TensionerRod material="Steel"
+    .ry = 90
+    .translate = (($rod_start_x, 0, $Z_main))
+    cylinder r=17 h=$rod_len
+    tag name=T1 sel=faces.top color="silver"
+    tag name=T2 sel=faces.front color="silver"
+    tag name=T3 sel=faces.back color="silver"
+    tag name=T4 sel=faces.left color="silver"
+    tag name=T5 sel=faces.right color="silver"
+    tag name=T6 sel=faces.bottom color="silver"
+endpart
+
+part name=SpringRetainerCollar material="Steel"
+    .ry = 90
+    .translate = (($spring_start_x + 250, 0, $Z_main))
+    sketch name=CollarProf
+        circle mode=cr c=(0, 0) r=35
+        circle mode=cr c=(0, 0) r=17
+    endsketch
+    extrude profile=#CollarProf distance=22 mode=add
+    tag name=T1 sel=faces.top color="silver"
+    tag name=T2 sel=faces.front color="silver"
+    tag name=T3 sel=faces.back color="silver"
+    tag name=T4 sel=faces.bottom color="silver"
+endpart
+
+part name=TensionerLocknut material="StainlessSteel"
+    .ry = 90
+    .translate = (($spring_start_x + 272, 0, $Z_main))
+    sketch name=NutProf
+        polygon pointlist=[(-26, -15), (0, -30), (26, -15), (26, 15), (0, 30), (-26, 15)]
+        circle mode=cr c=(0, 0) r=17
+    endsketch
+    extrude profile=#NutProf distance=18 mode=add
+    tag name=T1 sel=faces.top color="silver"
+    tag name=T2 sel=faces.front color="silver"
+    tag name=T3 sel=faces.back color="silver"
+    tag name=T4 sel=faces.bottom color="silver"
+endpart
+
+part name=SlidingForkGuide material="PowderCoated" color="#DF9C23"
+    .translate = (($idler_x, 0, 250))
+    sketch name=Shank
+        rect mode=2p p1=(-360, -62) p2=(-165, 62)
+    endsketch
+    extrude profile=#Shank distance=60 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+part name=SlidingForkArmNear material="PowderCoated" color="#DF9C23"
+    .translate = (($idler_x, 0, 254))
+    sketch name=ArmN
+        rect mode=2p p1=(-167, -64) p2=(30, -48)
+    endsketch
+    extrude profile=#ArmN distance=52 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+part name=SlidingForkArmFar material="PowderCoated" color="#DF9C23"
+    .translate = (($idler_x, 0, 254))
+    sketch name=ArmF
+        rect mode=2p p1=(-167, 48) p2=(30, 64)
+    endsketch
+    extrude profile=#ArmF distance=52 mode=add
+    tag name=T1 sel=faces.top color="gold"
+    tag name=T2 sel=faces.front color="gold"
+    tag name=T3 sel=faces.back color="gold"
+    tag name=T4 sel=faces.left color="gold"
+    tag name=T5 sel=faces.right color="gold"
+    tag name=T6 sel=faces.bottom color="gold"
+endpart
+
+// ----------------------------------------------------------------------------
+// 3. 14-TOOTH REAR DRIVE SPROCKET & STEPPED SPLINE HUB
+// ----------------------------------------------------------------------------
+
+part name=DriveSprocket material="Steel" color="#464B52"
+    .rx = -90
+    .translate = ((0, -20, $Z_main))
+    sketch name=SprocketProf
+        polygon pointlist=@GearProfile(14, 21.5, 20, false)
+        circle mode=cr c=(0, 0) r=68
+    endsketch
+    extrude profile=#SprocketProf distance=40 mode=add
+    tag name=T1 sel=faces.top color="dimgray"
+    tag name=T2 sel=faces.front color="dimgray"
+    tag name=T3 sel=faces.back color="dimgray"
+    tag name=T4 sel=faces.left color="dimgray"
+    tag name=T5 sel=faces.right color="dimgray"
+    tag name=T6 sel=faces.bottom color="dimgray"
+endpart
+
+part name=SteppedSplineHub material="Steel"
+    .rz = 90
+    .translate = ((0, 0, $Z_main))
+    sketch name=HubProf
+        pline closed=true pointlist=[(-28, 25), (-28, 68), (20, 68), (20, 105), (45, 105), (45, 68), (110, 68), (110, 96), (215, 96), (215, 112), (265, 112), (265, 25)]
+    endsketch
+    revolve profile=#HubProf axis=((1, 0, 0)) angle=360 mode=add
+    tag name=T1 sel=faces.top color="silver"
+    tag name=T2 sel=faces.front color="silver"
+    tag name=T3 sel=faces.back color="silver"
+    tag name=T4 sel=faces.left color="silver"
+    tag name=T5 sel=faces.right color="silver"
+    tag name=T6 sel=faces.bottom color="silver"
+endpart
+
+part name=SplineOutputShaft material="Steel"
+    .rx = -90
+    .translate = ((0, 265, $Z_main))
+    sketch name=SplineProf
+        polygon pointlist=@GearProfile(16, 7, 20, false)
+    endsketch
+    extrude profile=#SplineProf distance=65 mode=add
+    tag name=T1 sel=faces.top color="silver"
+    tag name=T2 sel=faces.front color="silver"
+    tag name=T3 sel=faces.back color="silver"
+    tag name=T4 sel=faces.left color="silver"
+    tag name=T5 sel=faces.right color="silver"
+    tag name=T6 sel=faces.bottom color="silver"
+endpart
+
+// ----------------------------------------------------------------------------
+// 4. 340 MM FRONT IDLER WHEEL & PINNED AXLE
+// ----------------------------------------------------------------------------
+
+part name=FrontIdlerWheel material="CastIron" color="#464B52"
+    .rz = 90
+    .translate = (($idler_x, 0, $Z_main))
+    sketch name=IdlerProf
+        pline closed=true pointlist=[(-48, 22), (-48, 65), (-32, 65), (-32, 132), (-46, 132), (-46, 160), (-15, 160), (-15, 170), (15, 170), (15, 160), (46, 160), (46, 132), (32, 132), (32, 65), (48, 65), (48, 22)]
+    endsketch
+    revolve profile=#IdlerProf axis=((1, 0, 0)) angle=360 mode=add
+    tag name=T1 sel=faces.top color="dimgray"
+    tag name=T2 sel=faces.front color="dimgray"
+    tag name=T3 sel=faces.back color="dimgray"
+    tag name=T4 sel=faces.left color="dimgray"
+    tag name=T5 sel=faces.right color="dimgray"
+    tag name=T6 sel=faces.bottom color="dimgray"
+endpart
+
+part name=IdlerAxle material="Steel"
+    .rx = -90
+    .translate = (($idler_x, -74, $Z_main))
+    cylinder r=22 h=148
+    tag name=T1 sel=faces.top color="silver"
+    tag name=T2 sel=faces.front color="silver"
+    tag name=T3 sel=faces.back color="silver"
+    tag name=T4 sel=faces.left color="silver"
+    tag name=T5 sel=faces.right color="silver"
+    tag name=T6 sel=faces.bottom color="silver"
+endpart
+
+// ----------------------------------------------------------------------------
+// 5. BOTTOM TRACK ROLLERS (130 MM) ON PINNED AXLES & TOP CARRIER ROLLERS
+// ----------------------------------------------------------------------------
+
+part name=BottomRoller material="CastIron" color="#464B52" qty=$bottom_roller_count
+    .rz = 90
+    .translate = (($roller_x_start + ($index - 1) * $roller_pitch, 0, $Z_roller))
+    sketch name=BRProf
+        pline closed=true pointlist=[(-50, 15), (-50, 36), (-46, 36), (-46, 65), (-15, 65), (-15, 74), (15, 74), (15, 65), (46, 65), (46, 36), (50, 36), (50, 15)]
+    endsketch
+    revolve profile=#BRProf axis=((1, 0, 0)) angle=360 mode=add
+    tag name=T1 sel=faces.top color="dimgray"
+    tag name=T2 sel=faces.front color="dimgray"
+    tag name=T3 sel=faces.back color="dimgray"
+    tag name=T4 sel=faces.left color="dimgray"
+    tag name=T5 sel=faces.right color="dimgray"
+    tag name=T6 sel=faces.bottom color="dimgray"
+endpart
+
+part name=BottomRollerAxle material="Steel" qty=$bottom_roller_count
+    .rx = -90
+    .translate = (($roller_x_start + ($index - 1) * $roller_pitch, -92, $Z_roller))
+    cylinder r=15 h=178
+    tag name=T1 sel=faces.top color="silver"
+    tag name=T2 sel=faces.front color="silver"
+    tag name=T3 sel=faces.back color="silver"
+    tag name=T4 sel=faces.left color="silver"
+    tag name=T5 sel=faces.right color="silver"
+    tag name=T6 sel=faces.bottom color="silver"
+endpart
+
+part name=BottomRollerCrossPin material="Steel" qty=$bottom_roller_count
+    .translate = (($roller_x_start + ($index - 1) * $roller_pitch, -85, $Z_roller - 24))
+    cylinder r=4 h=48
+    tag name=T1 sel=faces.top color="silver"
+    tag name=T2 sel=faces.front color="silver"
+    tag name=T3 sel=faces.back color="silver"
+    tag name=T4 sel=faces.bottom color="silver"
+endpart
+
+part name=CarrierRoller material="CastIron" color="#464B52" qty=2
+    .rz = 90
+    .translate = (($carrier_x_start + ($index - 1) * $carrier_pitch, 0, $Z_carrier))
+    sketch name=CRProf
+        pline closed=true pointlist=[(-48, 12), (-48, 25), (-44, 25), (-44, 37), (-14, 37), (-14, 44), (14, 44), (14, 37), (44, 37), (44, 25), (48, 25), (48, 12)]
+    endsketch
+    revolve profile=#CRProf axis=((1, 0, 0)) angle=360 mode=add
+    tag name=T1 sel=faces.top color="dimgray"
+    tag name=T2 sel=faces.front color="dimgray"
+    tag name=T3 sel=faces.back color="dimgray"
+    tag name=T4 sel=faces.left color="dimgray"
+    tag name=T5 sel=faces.right color="dimgray"
+    tag name=T6 sel=faces.bottom color="dimgray"
+endpart
+
+part name=CarrierRollerAxle material="Steel" qty=2
+    .rx = -90
+    .translate = (($carrier_x_start + ($index - 1) * $carrier_pitch, -82, $Z_carrier))
+    cylinder r=12 h=164
+    tag name=T1 sel=faces.top color="silver"
+    tag name=T2 sel=faces.front color="silver"
+    tag name=T3 sel=faces.back color="silver"
+    tag name=T4 sel=faces.left color="silver"
+    tag name=T5 sel=faces.right color="silver"
+    tag name=T6 sel=faces.bottom color="silver"
+endpart
+
+// ----------------------------------------------------------------------------
+// 6. CONTINUOUS PERIMETER LOOP OF GROUSERED TRACK SHOES (28 in Config 1, 34 in Config 2)
+// ----------------------------------------------------------------------------
+
+part name=TrackShoe material="CastIron" color="#464B52" qty=$shoe_count
+    .ry = @If(($index - 1) * $shoe_pitch < $s1, 0, @If(($index - 1) * $shoe_pitch < $s2, -$alpha_f, @If(($index - 1) * $shoe_pitch < $s3, -($phi_f_start + @RadToDeg((($index - 1) * $shoe_pitch - $s2) / $R_loop) + 90), @If(($index - 1) * $shoe_pitch < $s4, -180, @If(($index - 1) * $shoe_pitch < $s5, -(90 + @RadToDeg((($index - 1) * $shoe_pitch - $s4) / $R_loop) + 90), $alpha_r)))))
+    .translate = ((@If(($index - 1) * $shoe_pitch < $s1, $roller_x_start + ($index - 1) * $shoe_pitch, @If(($index - 1) * $shoe_pitch < $s2, $roller_x_end + (($index - 1) * $shoe_pitch - $s1) * @CosDeg($alpha_f), @If(($index - 1) * $shoe_pitch < $s3, $idler_x + $R_loop * @CosDeg($phi_f_start + @RadToDeg((($index - 1) * $shoe_pitch - $s2) / $R_loop)), @If(($index - 1) * $shoe_pitch < $s4, $idler_x - (($index - 1) * $shoe_pitch - $s3), @If(($index - 1) * $shoe_pitch < $s5, $R_loop * @CosDeg(90 + @RadToDeg((($index - 1) * $shoe_pitch - $s4) / $R_loop)), $R_loop * @CosDeg($phi_r_end) + (($index - 1) * $shoe_pitch - $s5) * @CosDeg(-$alpha_r)))))), 0, @If(($index - 1) * $shoe_pitch < $s1, $Z_bot_loop, @If(($index - 1) * $shoe_pitch < $s2, $Z_bot_loop + (($index - 1) * $shoe_pitch - $s1) * @SinDeg($alpha_f), @If(($index - 1) * $shoe_pitch < $s3, $Z_main + $R_loop * @SinDeg($phi_f_start + @RadToDeg((($index - 1) * $shoe_pitch - $s2) / $R_loop)), @If(($index - 1) * $shoe_pitch < $s4, $Z_main + $R_loop, @If(($index - 1) * $shoe_pitch < $s5, $Z_main + $R_loop * @SinDeg(90 + @RadToDeg((($index - 1) * $shoe_pitch - $s4) / $R_loop)), $Z_main + $R_loop * @SinDeg($phi_r_end) + (($index - 1) * $shoe_pitch - $s5) * @SinDeg(-$alpha_r))))))))
+    sketch name=ShoePlate on=@PlaneVor(((0, 0, 1)), @Point(0, 0, -12))
+        rect mode=2p p1=(-60, -$shoe_width / 2) p2=(60, $shoe_width / 2)
+    endsketch
+    extrude profile=#ShoePlate distance=12 mode=add
+    sketch name=GrouserRear on=@PlaneVor(((0, 0, 1)), @Point(0, 0, -26))
+        rect mode=2p p1=(-35, -$shoe_width / 2) p2=(-19, $shoe_width / 2)
+    endsketch
+    extrude profile=#GrouserRear distance=14 mode=add
+    sketch name=GrouserFront on=@PlaneVor(((0, 0, 1)), @Point(0, 0, -26))
+        rect mode=2p p1=(19, -$shoe_width / 2) p2=(35, $shoe_width / 2)
+    endsketch
+    extrude profile=#GrouserFront distance=14 mode=add
+    sketch name=RailNear on=@PlaneVor(((0, 0, 1)), @Point(0, 0, 0))
+        rect mode=2p p1=(-50, -44) p2=(50, -24)
+    endsketch
+    extrude profile=#RailNear distance=14 mode=add
+    sketch name=RailFar on=@PlaneVor(((0, 0, 1)), @Point(0, 0, 0))
+        rect mode=2p p1=(-50, 24) p2=(50, 44)
+    endsketch
+    extrude profile=#RailFar distance=14 mode=add
+    sketch name=DriveCrossbar on=@PlaneVor(((0, 0, 1)), @Point(0, 0, 0))
+        rect mode=2p p1=(-11, -24) p2=(11, 24)
+    endsketch
+    extrude profile=#DriveCrossbar distance=14 mode=add
+    tag name=T1 sel=faces.top color="dimgray"
+    tag name=T2 sel=faces.front color="dimgray"
+    tag name=T3 sel=faces.back color="dimgray"
+    tag name=T4 sel=faces.left color="dimgray"
+    tag name=T5 sel=faces.right color="dimgray"
+    tag name=T6 sel=faces.bottom color="dimgray"
+endpart

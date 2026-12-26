@@ -1,0 +1,92 @@
+#Env Assembly
+
+// Asymmetric double-hoop cabochon pendant
+
+param outer_hoop_dia:number=36 input=true name="Outer Hoop Diameter" group="Hoops" unit="mm" min=24 max=70 step=1
+param inner_hoop_dia:number=20 input=true name="Inner Hoop Diameter" group="Hoops" unit="mm" min=12 max=45 step=1
+param hoop_wire_dia:number=2.8 input=true name="Hoop Wire Diameter" group="Hoops" unit="mm" min=1.6 max=5.0 step=0.2
+param offset_angle:number=155 input=true name="Inner Hoop Angle" group="Hoops" unit="deg" min=115 max=205 step=5
+
+param stone_dia:number=8.0 input=true name="Cabochon Diameter" group="Stone & Bezel" unit="mm" min=4.0 max=16.0 step=0.5
+param bezel_wall:number=1.0 input=true name="Bezel Wall Thickness" group="Stone & Bezel" unit="mm" min=0.6 max=2.0 step=0.1
+
+param loop_id:number=4.0 input=true name="Suspension Loop Bore" group="Bail" unit="mm" min=2.5 max=8.0 step=0.5
+
+params wire_r=@($hoop_wire_dia / 2)
+params outer_r=@($outer_hoop_dia / 2 - $wire_r)
+params inner_wire_r=@($wire_r * 0.85)
+params inner_dia_eff=@Min($inner_hoop_dia, $outer_hoop_dia - 2 * $hoop_wire_dia)
+params inner_r=@($inner_dia_eff / 2 - $inner_wire_r)
+params nest_dist=@Max(0, $outer_r - $inner_r - 0.35 * $wire_r)
+params inner_cx=@($nest_dist * @CosDeg($offset_angle))
+params inner_cz=@($nest_dist * @SinDeg($offset_angle))
+
+params stone_r=@($stone_dia / 2)
+params bezel_outer_r=@($stone_r + $bezel_wall)
+params bezel_base_thk=1.0
+params bezel_lip=@($stone_r * 0.52)
+params bezel_height=@($bezel_base_thk + $bezel_lip)
+params bezel_offset_y=@($wire_r * 0.8)
+
+params loop_wire_r=@($wire_r * 0.65)
+params loop_r=@($loop_id / 2 + $loop_wire_r)
+params loop_cz=@($outer_r + 0.35 * $wire_r + $loop_r)
+
+part name=OuterHoop material="Gold"
+    sketch name=WireSection
+        circle mode=cr centre=($outer_r, 0) radius=$wire_r
+    endsketch
+
+    revolve name=HoopSolid profile=#WireSection axis=((0,1,0)) angle=360 mode=Add
+endpart
+
+part name=InnerHoop material="WhiteGold"
+    .translate = (($inner_cx, 0, $inner_cz))
+
+    sketch name=InnerWireSection
+        circle mode=cr centre=($inner_r, 0) radius=$inner_wire_r
+    endsketch
+
+    revolve name=InnerHoopSolid profile=#InnerWireSection axis=((0,1,0)) angle=360 mode=Add
+endpart
+
+part name=SuspensionLoop material="Gold"
+    .translate = ((0, 0, $loop_cz))
+
+    sketch name=LoopSection
+        circle mode=cr centre=(0, $loop_r) radius=$loop_wire_r
+    endsketch
+
+    revolve name=LoopSolid profile=#LoopSection axis=((1,0,0)) angle=360 mode=Add
+endpart
+
+part name=Bezel material="Gold"
+    .rx = 90
+    .translate = ((0, $bezel_offset_y, -$outer_r))
+
+    sketch name=BezelBaseProfile
+        circle mode=cr centre=(0, 0) radius=$bezel_outer_r
+    endsketch
+
+    extrude name=BezelBase profile=#BezelBaseProfile distance=$bezel_base_thk mode=Add
+
+    sketch name=BezelWallProfile
+        circle mode=cr centre=(0, 0) radius=$bezel_outer_r
+        circle mode=cr centre=(0, 0) radius=$stone_r
+    endsketch
+
+    extrude name=BezelWall profile=#BezelWallProfile distance=$bezel_height mode=Add
+endpart
+
+part name=Cabochon material="Turquoise"
+    .rx = 90
+    .translate = ((0, $bezel_offset_y - $bezel_base_thk, -$outer_r))
+
+    sketch name=StoneCutSketch on=@PlaneVor(((0, 0, 1)), (0, 0, -1.5 * $stone_r))
+        rect mode=2p p1=(-1.5 * $stone_r, -1.5 * $stone_r) p2=(1.5 * $stone_r, 1.5 * $stone_r)
+    endsketch
+
+    sphere name=StoneSphere radius=$stone_r
+
+    extrude name=TrimBottom profile=#StoneCutSketch distance=@(1.5 * $stone_r) mode=cut
+endpart

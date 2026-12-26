@@ -1,0 +1,53 @@
+#Env Assembly
+
+param width:number=1100mm input=true name="Width" group="Dimensions" unit="mm" min=700 max=1800 step=50 notes="Overall console table width along X"
+param height:number=780mm input=true name="Height" group="Dimensions" unit="mm" min=650 max=950 step=10 notes="Overall height from floor to top surface"
+
+params depth=300mm, top_thk=24mm, shelf_thk=18mm, gap_h=14mm
+params tube_w=25mm, tube_t=25mm, frame_inset=75mm, overhang_y=10mm
+params standoff_r=10mm, standoff_inset_y=55mm, top_fillet=6mm, frame_outer_r=4mm
+
+params frame_depth=@($depth - 2 * $overhang_y)
+params frame_height=@($height - $top_thk - $gap_h)
+params shelf_len=@($width - 2 * $frame_inset)
+params shelf_depth=@($frame_depth - 2 * $tube_t)
+params standoff_x=@($width/2 - $frame_inset - $tube_w/2)
+params standoff_y=@($frame_depth/2 - $standoff_inset_y)
+
+part name=SledFrame qty=2 material="PowderCoated" color="#26292E"
+    .ry = -90
+    .translate = ((($index * 2 - 3) * ($width/2 - $frame_inset - $tube_w/2) + $tube_w/2, 0, 0))
+
+    sketch name=FrameProfile
+        rect mode=2p point1=(0, -$frame_depth/2) point2=($frame_height, $frame_depth/2) filletradius=$frame_outer_r
+        rect mode=2p point1=($tube_t, -$frame_depth/2 + $tube_t) point2=($frame_height - $tube_t, $frame_depth/2 - $tube_t)
+    endsketch
+
+    extrude profile=#FrameProfile distance=$tube_w mode=add
+endpart
+
+part name=Standoff qty=4 material="StainlessSteel"
+    .translate = (((@Mod($index - 1, 2) * 2 - 1) * $standoff_x, (@Floor(($index - 1) / 2) * 2 - 1) * $standoff_y, $frame_height))
+
+    cylinder radius=$standoff_r height=$gap_h
+endpart
+
+part name=LowerShelf material="Walnut"
+    .translate = ((0, 0, $tube_t))
+
+    sketch name=ShelfProfile
+        rect mode=2p point1=(-$shelf_len/2, -$shelf_depth/2) point2=($shelf_len/2, $shelf_depth/2)
+    endsketch
+
+    extrude profile=#ShelfProfile distance=$shelf_thk mode=add
+endpart
+
+part name=FloatingTop material="Walnut"
+    .translate = ((0, 0, $height - $top_thk))
+
+    sketch name=TopProfile
+        rect mode=2p point1=(-$width/2, -$depth/2) point2=($width/2, $depth/2) filletradius=$top_fillet
+    endsketch
+
+    extrude profile=#TopProfile distance=$top_thk mode=add
+endpart

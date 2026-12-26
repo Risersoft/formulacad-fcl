@@ -1,0 +1,401 @@
+#Env Assembly
+
+// ============================================================================
+// Cathedral Split-Shank Solitaire Ring (Self-Contained Parametric Assembly)
+// Coordinate system: Z-UP; Finger axis along Y; Ring bore centered at (0,0,0)
+// ============================================================================
+
+param config_preset:number=1 input=true name="Configuration Preset" group="Configuration" min=1 max=2 step=1 notes="1 = 17.3 mm ID / 6.5 mm stone / 4 prongs; 2 = 19.8 mm ID / 8.2 mm stone / 6 prongs"
+param prong_tilt_deg:number=18 input=true name="Prong Rise Angle" group="Setting" unit="deg" min=12 max=24 step=1 notes="Outward prong rise angle from gallery collar to bezel seat"
+param band_thk:number=2.4 input=true name="Band Radial Thickness" group="Shank" unit="mm" min=1.8 max=3.5 step=0.1
+param band_fillet:number=0.50 input=true name="Comfort-Fit Edge Radius" group="Shank" unit="mm" min=0.2 max=0.8 step=0.05
+
+// Configuration-driven primary inputs
+params inner_dia=@Choose($config_preset, 17.3, 19.8)
+params stone_dia=@Choose($config_preset, 6.5, 8.2)
+params prong_count=@Choose($config_preset, 4, 6)
+params band_wid=@Choose($config_preset, 2.4, 3.0)
+params culet_clearance=@Choose($config_preset, 2.3025, 2.55)
+
+// Shared interface dimensions
+params R_in=@($inner_dia / 2)
+params R_mid=@($R_in + $band_thk / 2)
+params stone_rad=@($stone_dia / 2)
+
+// Gemstone proportions (Config 1 overall height = 14.950 - (-11.050) = 26.000 mm)
+params pavilion_h=@(0.43 * $stone_dia)
+params girdle_h=@(0.025 * $stone_dia)
+params crown_h=@(0.16 * $stone_dia)
+params z_culet=@($R_in + $culet_clearance)
+params z_girdle_bot=@($z_culet + $pavilion_h)
+params z_girdle_top=@($z_girdle_bot + $girdle_h)
+params z_table=@($z_girdle_top + $crown_h)
+params z_shank_bot=@(-($R_in + $band_thk))
+params overall_height=@($z_table - $z_shank_bot)
+
+// Stepped gallery collar & upper notched seat bezel interface dimensions
+params z_collar_base=@($R_in + 0.90)
+params collar_h1=0.80
+params collar_h2=0.70
+params z_collar_step=@($z_collar_base + $collar_h1)
+params z_collar_top=@($z_collar_step + $collar_h2 - 0.05)
+params collar_ir=@(0.54 * $stone_rad)
+params r_prong_girdle=@($stone_rad + 0.22)
+params r_prong_collar=@($r_prong_girdle - ($z_girdle_top - ($z_collar_step + 0.10)) * @TanDeg($prong_tilt_deg))
+params collar_step2_or=@($r_prong_collar + 0.48)
+params collar_or=@($collar_step2_or + 0.45)
+
+// Upper notched seat bezel & bearing shoulder (open under-gallery below)
+params bezel_sub_h=0.65
+params bezel_lip_h=@($girdle_h + 0.16)
+params z_bezel_bot=@($z_girdle_bot - $bezel_sub_h)
+params bearing_ir=@(0.82 * $stone_rad)
+params girdle_clr=0.04
+params seat_ir=@($stone_rad + $girdle_clr)
+params bezel_or=@($stone_rad + 0.48)
+params notch_r=0.42
+params notch_center_r=@($stone_rad + 0.36)
+
+// Cathedral shoulder interface dimensions
+params sh_y_root=@($band_wid / 4)
+params sh_y_end=@(0.40 * $collar_or)
+params sh_y_peak=@($sh_y_end + @Choose($config_preset, 0.55, 0.65))
+params sh_r_end=@($collar_or - 0.35)
+params sh_x_end=@Sqrt($sh_r_end * $sh_r_end - $sh_y_end * $sh_y_end)
+params sh_z_end=@($z_collar_base + 0.42)
+
+// ============================================================================
+// Functional Group 1: 18k Rose-Gold-Tone Split-Shank Band
+// ============================================================================
+assembly name=RoseGold_SplitShank
+
+    part name=Lower_Comfort_Shank_18kRoseGold material="RoseGold"
+        .ry = 40
+
+        sketch name=BandProfile
+            rect mode=plw p1=($R_in, -$band_wid/2) l=$band_thk w=$band_wid fr=$band_fillet
+        endsketch
+
+        revolve name=LowerShankArc profile=#BandProfile axis=((0,1,0)) angle=100 mode=add
+    endpart
+
+    part name=Cathedral_Shoulder_PosY_18kRoseGold material="RoseGold" qty=2
+        .rz = @(($index - 1) * 180)
+
+        params ux0=@CosDeg(-45), uz0=@SinDeg(-45)
+        params ux1=@CosDeg(-22), uz1=@SinDeg(-22)
+        params ux2=@CosDeg(2),   uz2=@SinDeg(2)
+        params ux3=@CosDeg(25),  uz3=@SinDeg(25)
+        params ux4=@CosDeg(48),  uz4=@SinDeg(48)
+        params ux5=@CosDeg(65),  uz5=@SinDeg(65)
+        params ux6=@CosDeg(75),  uz6=@SinDeg(75)
+
+        params cx0=@($R_mid * $ux0), cz0=@($R_mid * $uz0), cy0=$sh_y_root
+        params cx1=@($R_mid * $ux1), cz1=@($R_mid * $uz1), cy1=@($sh_y_root + 0.25 * ($sh_y_peak - $sh_y_root))
+        params cx2=@(($R_mid + 0.15) * $ux2), cz2=@(($R_mid + 0.15) * $uz2), cy2=@($sh_y_root + 0.62 * ($sh_y_peak - $sh_y_root))
+        params cx3=@(($R_mid + 0.75) * $ux3), cz3=@(($R_mid + 0.75) * $uz3), cy3=$sh_y_peak
+        params cx4=@(@Lerp($cx3, $sh_x_end, 0.35) + 0.45), cy4=@Lerp($sh_y_peak, $sh_y_end, 0.32), cz4=@(@Lerp($cz3, $sh_z_end, 0.40) + 0.20)
+        params cx5=@(@Lerp($cx3, $sh_x_end, 0.70) + 0.20), cy5=@Lerp($sh_y_peak, $sh_y_end, 0.68), cz5=@(@Lerp($cz3, $sh_z_end, 0.74) + 0.12)
+        params cx6=$sh_x_end, cy6=$sh_y_end, cz6=$sh_z_end
+
+        params a0=@($band_thk / 2 - 0.06), b0=@($band_wid / 4 - 0.02)
+        params a1=1.05, b1=@Choose($config_preset, 0.56, 0.68)
+        params a2=0.94, b2=@Choose($config_preset, 0.55, 0.63)
+        params a3=0.84, b3=@Choose($config_preset, 0.54, 0.58)
+        params a4=0.72, b4=@Choose($config_preset, 0.52, 0.54)
+        params a5=0.56, b5=@Choose($config_preset, 0.48, 0.50)
+        params a6=0.38, b6=@Choose($config_preset, 0.44, 0.46)
+        params k=0.707107
+
+        curve name=sec0
+            pline closed=true pointlist=[($cx0+$a0*$ux0,$cy0,$cz0+$a0*$uz0),($cx0+$k*$a0*$ux0,$cy0+$k*$b0,$cz0+$k*$a0*$uz0),($cx0,$cy0+$b0,$cz0),($cx0-$k*$a0*$ux0,$cy0+$k*$b0,$cz0-$k*$a0*$uz0),($cx0-$a0*$ux0,$cy0,$cz0-$a0*$uz0),($cx0-$k*$a0*$ux0,$cy0-$k*$b0,$cz0-$k*$a0*$uz0),($cx0,$cy0-$b0,$cz0),($cx0+$k*$a0*$ux0,$cy0-$k*$b0,$cz0+$k*$a0*$uz0)]
+        endcurve
+
+        curve name=sec1
+            pline closed=true pointlist=[($cx1+$a1*$ux1,$cy1,$cz1+$a1*$uz1),($cx1+$k*$a1*$ux1,$cy1+$k*$b1,$cz1+$k*$a1*$uz1),($cx1,$cy1+$b1,$cz1),($cx1-$k*$a1*$ux1,$cy1+$k*$b1,$cz1-$k*$a1*$uz1),($cx1-$a1*$ux1,$cy1,$cz1-$a1*$uz1),($cx1-$k*$a1*$ux1,$cy1-$k*$b1,$cz1-$k*$a1*$uz1),($cx1,$cy1-$b1,$cz1),($cx1+$k*$a1*$ux1,$cy1-$k*$b1,$cz1+$k*$a1*$uz1)]
+        endcurve
+
+        curve name=sec2
+            pline closed=true pointlist=[($cx2+$a2*$ux2,$cy2,$cz2+$a2*$uz2),($cx2+$k*$a2*$ux2,$cy2+$k*$b2,$cz2+$k*$a2*$uz2),($cx2,$cy2+$b2,$cz2),($cx2-$k*$a2*$ux2,$cy2+$k*$b2,$cz2-$k*$a2*$uz2),($cx2-$a2*$ux2,$cy2,$cz2-$a2*$uz2),($cx2-$k*$a2*$ux2,$cy2-$k*$b2,$cz2-$k*$a2*$uz2),($cx2,$cy2-$b2,$cz2),($cx2+$k*$a2*$ux2,$cy2-$k*$b2,$cz2+$k*$a2*$uz2)]
+        endcurve
+
+        curve name=sec3
+            pline closed=true pointlist=[($cx3+$a3*$ux3,$cy3,$cz3+$a3*$uz3),($cx3+$k*$a3*$ux3,$cy3+$k*$b3,$cz3+$k*$a3*$uz3),($cx3,$cy3+$b3,$cz3),($cx3-$k*$a3*$ux3,$cy3+$k*$b3,$cz3-$k*$a3*$uz3),($cx3-$a3*$ux3,$cy3,$cz3-$a3*$uz3),($cx3-$k*$a3*$ux3,$cy3-$k*$b3,$cz3-$k*$a3*$uz3),($cx3,$cy3-$b3,$cz3),($cx3+$k*$a3*$ux3,$cy3-$k*$b3,$cz3+$k*$a3*$uz3)]
+        endcurve
+
+        curve name=sec4
+            pline closed=true pointlist=[($cx4+$a4*$ux4,$cy4,$cz4+$a4*$uz4),($cx4+$k*$a4*$ux4,$cy4+$k*$b4,$cz4+$k*$a4*$uz4),($cx4,$cy4+$b4,$cz4),($cx4-$k*$a4*$ux4,$cy4+$k*$b4,$cz4-$k*$a4*$uz4),($cx4-$a4*$ux4,$cy4,$cz4-$a4*$uz4),($cx4-$k*$a4*$ux4,$cy4-$k*$b4,$cz4-$k*$a4*$uz4),($cx4,$cy4-$b4,$cz4),($cx4+$k*$a4*$ux4,$cy4-$k*$b4,$cz4+$k*$a4*$uz4)]
+        endcurve
+
+        curve name=sec5
+            pline closed=true pointlist=[($cx5+$a5*$ux5,$cy5,$cz5+$a5*$uz5),($cx5+$k*$a5*$ux5,$cy5+$k*$b5,$cz5+$k*$a5*$uz5),($cx5,$cy5+$b5,$cz5),($cx5-$k*$a5*$ux5,$cy5+$k*$b5,$cz5-$k*$a5*$uz5),($cx5-$a5*$ux5,$cy5,$cz5-$a5*$uz5),($cx5-$k*$a5*$ux5,$cy5-$k*$b5,$cz5-$k*$a5*$uz5),($cx5,$cy5-$b5,$cz5),($cx5+$k*$a5*$ux5,$cy5-$k*$b5,$cz5+$k*$a5*$uz5)]
+        endcurve
+
+        curve name=sec6
+            pline closed=true pointlist=[($cx6+$a6*$ux6,$cy6,$cz6+$a6*$uz6),($cx6+$k*$a6*$ux6,$cy6+$k*$b6,$cz6+$k*$a6*$uz6),($cx6,$cy6+$b6,$cz6),($cx6-$k*$a6*$ux6,$cy6+$k*$b6,$cz6-$k*$a6*$uz6),($cx6-$a6*$ux6,$cy6,$cz6-$a6*$uz6),($cx6-$k*$a6*$ux6,$cy6-$k*$b6,$cz6-$k*$a6*$uz6),($cx6,$cy6-$b6,$cz6),($cx6+$k*$a6*$ux6,$cy6-$k*$b6,$cz6+$k*$a6*$uz6)]
+        endcurve
+
+        loft name=ShoulderLoftPosY sections=[#sec0,#sec1,#sec2,#sec3,#sec4,#sec5,#sec6] solid=true
+    endpart
+
+    part name=Cathedral_Shoulder_NegY_18kRoseGold material="RoseGold" qty=2
+        .rz = @(($index - 1) * 180)
+
+        params ux0=@CosDeg(-45), uz0=@SinDeg(-45)
+        params ux1=@CosDeg(-22), uz1=@SinDeg(-22)
+        params ux2=@CosDeg(2),   uz2=@SinDeg(2)
+        params ux3=@CosDeg(25),  uz3=@SinDeg(25)
+        params ux4=@CosDeg(48),  uz4=@SinDeg(48)
+        params ux5=@CosDeg(65),  uz5=@SinDeg(65)
+        params ux6=@CosDeg(75),  uz6=@SinDeg(75)
+
+        params cx0=@($R_mid * $ux0), cz0=@($R_mid * $uz0), cy0=@(-$sh_y_root)
+        params cx1=@($R_mid * $ux1), cz1=@($R_mid * $uz1), cy1=@(-($sh_y_root + 0.25 * ($sh_y_peak - $sh_y_root)))
+        params cx2=@(($R_mid + 0.15) * $ux2), cz2=@(($R_mid + 0.15) * $uz2), cy2=@(-($sh_y_root + 0.62 * ($sh_y_peak - $sh_y_root)))
+        params cx3=@(($R_mid + 0.75) * $ux3), cz3=@(($R_mid + 0.75) * $uz3), cy3=@(-$sh_y_peak)
+        params cx4=@(@Lerp($cx3, $sh_x_end, 0.35) + 0.45), cy4=@(-@Lerp($sh_y_peak, $sh_y_end, 0.32)), cz4=@(@Lerp($cz3, $sh_z_end, 0.40) + 0.20)
+        params cx5=@(@Lerp($cx3, $sh_x_end, 0.70) + 0.20), cy5=@(-@Lerp($sh_y_peak, $sh_y_end, 0.68)), cz5=@(@Lerp($cz3, $sh_z_end, 0.74) + 0.12)
+        params cx6=$sh_x_end, cy6=@(-$sh_y_end), cz6=$sh_z_end
+
+        params a0=@($band_thk / 2 - 0.06), b0=@($band_wid / 4 - 0.02)
+        params a1=1.05, b1=@Choose($config_preset, 0.56, 0.68)
+        params a2=0.94, b2=@Choose($config_preset, 0.55, 0.63)
+        params a3=0.84, b3=@Choose($config_preset, 0.54, 0.58)
+        params a4=0.72, b4=@Choose($config_preset, 0.52, 0.54)
+        params a5=0.56, b5=@Choose($config_preset, 0.48, 0.50)
+        params a6=0.38, b6=@Choose($config_preset, 0.44, 0.46)
+        params k=0.707107
+
+        curve name=sec0
+            pline closed=true pointlist=[($cx0+$a0*$ux0,$cy0,$cz0+$a0*$uz0),($cx0+$k*$a0*$ux0,$cy0+$k*$b0,$cz0+$k*$a0*$uz0),($cx0,$cy0+$b0,$cz0),($cx0-$k*$a0*$ux0,$cy0+$k*$b0,$cz0-$k*$a0*$uz0),($cx0-$a0*$ux0,$cy0,$cz0-$a0*$uz0),($cx0-$k*$a0*$ux0,$cy0-$k*$b0,$cz0-$k*$a0*$uz0),($cx0,$cy0-$b0,$cz0),($cx0+$k*$a0*$ux0,$cy0-$k*$b0,$cz0+$k*$a0*$uz0)]
+        endcurve
+
+        curve name=sec1
+            pline closed=true pointlist=[($cx1+$a1*$ux1,$cy1,$cz1+$a1*$uz1),($cx1+$k*$a1*$ux1,$cy1+$k*$b1,$cz1+$k*$a1*$uz1),($cx1,$cy1+$b1,$cz1),($cx1-$k*$a1*$ux1,$cy1+$k*$b1,$cz1-$k*$a1*$uz1),($cx1-$a1*$ux1,$cy1,$cz1-$a1*$uz1),($cx1-$k*$a1*$ux1,$cy1-$k*$b1,$cz1-$k*$a1*$uz1),($cx1,$cy1-$b1,$cz1),($cx1+$k*$a1*$ux1,$cy1-$k*$b1,$cz1+$k*$a1*$uz1)]
+        endcurve
+
+        curve name=sec2
+            pline closed=true pointlist=[($cx2+$a2*$ux2,$cy2,$cz2+$a2*$uz2),($cx2+$k*$a2*$ux2,$cy2+$k*$b2,$cz2+$k*$a2*$uz2),($cx2,$cy2+$b2,$cz2),($cx2-$k*$a2*$ux2,$cy2+$k*$b2,$cz2-$k*$a2*$uz2),($cx2-$a2*$ux2,$cy2,$cz2-$a2*$uz2),($cx2-$k*$a2*$ux2,$cy2-$k*$b2,$cz2-$k*$a2*$uz2),($cx2,$cy2-$b2,$cz2),($cx2+$k*$a2*$ux2,$cy2-$k*$b2,$cz2+$k*$a2*$uz2)]
+        endcurve
+
+        curve name=sec3
+            pline closed=true pointlist=[($cx3+$a3*$ux3,$cy3,$cz3+$a3*$uz3),($cx3+$k*$a3*$ux3,$cy3+$k*$b3,$cz3+$k*$a3*$uz3),($cx3,$cy3+$b3,$cz3),($cx3-$k*$a3*$ux3,$cy3+$k*$b3,$cz3-$k*$a3*$uz3),($cx3-$a3*$ux3,$cy3,$cz3-$a3*$uz3),($cx3-$k*$a3*$ux3,$cy3-$k*$b3,$cz3-$k*$a3*$uz3),($cx3,$cy3-$b3,$cz3),($cx3+$k*$a3*$ux3,$cy3-$k*$b3,$cz3+$k*$a3*$uz3)]
+        endcurve
+
+        curve name=sec4
+            pline closed=true pointlist=[($cx4+$a4*$ux4,$cy4,$cz4+$a4*$uz4),($cx4+$k*$a4*$ux4,$cy4+$k*$b4,$cz4+$k*$a4*$uz4),($cx4,$cy4+$b4,$cz4),($cx4-$k*$a4*$ux4,$cy4+$k*$b4,$cz4-$k*$a4*$uz4),($cx4-$a4*$ux4,$cy4,$cz4-$a4*$uz4),($cx4-$k*$a4*$ux4,$cy4-$k*$b4,$cz4-$k*$a4*$uz4),($cx4,$cy4-$b4,$cz4),($cx4+$k*$a4*$ux4,$cy4-$k*$b4,$cz4+$k*$a4*$uz4)]
+        endcurve
+
+        curve name=sec5
+            pline closed=true pointlist=[($cx5+$a5*$ux5,$cy5,$cz5+$a5*$uz5),($cx5+$k*$a5*$ux5,$cy5+$k*$b5,$cz5+$k*$a5*$uz5),($cx5,$cy5+$b5,$cz5),($cx5-$k*$a5*$ux5,$cy5+$k*$b5,$cz5-$k*$a5*$uz5),($cx5-$a5*$ux5,$cy5,$cz5-$a5*$uz5),($cx5-$k*$a5*$ux5,$cy5-$k*$b5,$cz5-$k*$a5*$uz5),($cx5,$cy5-$b5,$cz5),($cx5+$k*$a5*$ux5,$cy5-$k*$b5,$cz5+$k*$a5*$uz5)]
+        endcurve
+
+        curve name=sec6
+            pline closed=true pointlist=[($cx6+$a6*$ux6,$cy6,$cz6+$a6*$uz6),($cx6+$k*$a6*$ux6,$cy6+$k*$b6,$cz6+$k*$a6*$uz6),($cx6,$cy6+$b6,$cz6),($cx6-$k*$a6*$ux6,$cy6+$k*$b6,$cz6-$k*$a6*$uz6),($cx6-$a6*$ux6,$cy6,$cz6-$a6*$uz6),($cx6-$k*$a6*$ux6,$cy6-$k*$b6,$cz6-$k*$a6*$uz6),($cx6,$cy6-$b6,$cz6),($cx6+$k*$a6*$ux6,$cy6-$k*$b6,$cz6+$k*$a6*$uz6)]
+        endcurve
+
+        loft name=ShoulderLoftNegY sections=[#sec0,#sec1,#sec2,#sec3,#sec4,#sec5,#sec6] solid=true
+    endpart
+
+endassembly
+
+// ============================================================================
+// Functional Group 2: Platinum-Tone Stepped Gallery Collar, Notched Bezel & Claw Prongs
+// ============================================================================
+assembly name=Platinum_Setting_Basket
+
+    part name=Gallery_Collar_Platinum material="Platinum"
+
+        sketch name=CollarStep1Sk on=@PlaneVor(((0,0,1)), (0,0,$z_collar_base))
+            circle mode=cr c=(0,0) r=$collar_or
+            circle mode=cr c=(0,0) r=$collar_ir
+        endsketch
+        extrude name=CollarStep1 profile=#CollarStep1Sk distance=$collar_h1 mode=add
+
+        sketch name=CollarStep2Sk on=@PlaneVor(((0,0,1)), (0,0,$z_collar_step - 0.05))
+            circle mode=cr c=(0,0) r=$collar_step2_or
+            circle mode=cr c=(0,0) r=$collar_ir
+        endsketch
+        extrude name=CollarStep2 profile=#CollarStep2Sk distance=$collar_h2 mode=add
+
+    endpart
+
+    part name=Notched_Seat_Bezel_Platinum material="Platinum"
+
+        sketch name=BezelSeatSk on=@PlaneVor(((0,0,1)), (0,0,$z_bezel_bot))
+            circle mode=cr c=(0,0) r=$bezel_or
+            circle mode=cr c=(0,0) r=$bearing_ir
+        endsketch
+        extrude name=BezelSeat profile=#BezelSeatSk distance=$bezel_sub_h mode=add
+
+        sketch name=BezelRimSk on=@PlaneVor(((0,0,1)), (0,0,$z_girdle_bot - 0.04))
+            circle mode=cr c=(0,0) r=$bezel_or
+            circle mode=cr c=(0,0) r=$seat_ir
+        endsketch
+        extrude name=BezelRim profile=#BezelRimSk distance=@($bezel_lip_h + 0.04) mode=add
+
+        sketch name=BezelNotchSk on=@PlaneVor(((0,0,1)), (0,0,$z_bezel_bot - 0.05))
+            circle mode=cr qty=$prong_count c=($notch_center_r * @CosDeg(($index - 0.5) * 360 / $prong_count), $notch_center_r * @SinDeg(($index - 0.5) * 360 / $prong_count)) r=$notch_r
+        endsketch
+        extrude name=BezelNotches profile=#BezelNotchSk distance=@($bezel_sub_h + $bezel_lip_h + 0.25) mode=cut
+
+    endpart
+
+    part name=Claw_Prong_Platinum material="Platinum" qty=$prong_count
+        .rz = @(($index - 0.5) * 360 / $prong_count)
+
+        params z_p0=@($z_collar_step - 0.15)
+        params z_p1=@($z_bezel_bot + 0.20)
+        params z_p2=$z_girdle_top
+        params z_p3=@($z_girdle_top + 0.38 * $crown_h)
+        params z_p4=@($z_girdle_top + 0.65 * $crown_h)
+
+        params r_p2=$r_prong_girdle
+        params r_p1=@($r_p2 - ($z_p2 - $z_p1) * @TanDeg($prong_tilt_deg))
+        params r_p0=@($r_p2 - ($z_p2 - $z_p0) * @TanDeg($prong_tilt_deg))
+        params r_p3=@($stone_rad + 0.04)
+        params r_p4=@($stone_rad - 0.32)
+
+        params rad_p0=@Choose($config_preset, 0.44, 0.46)
+        params rad_p2=@Choose($config_preset, 0.41, 0.43)
+
+        curve name=psec0
+            circle mode=cr c=($r_p0, 0, $z_p0) r=$rad_p0 normal=((@SinDeg($prong_tilt_deg), 0, @CosDeg($prong_tilt_deg)))
+        endcurve
+
+        curve name=psec1
+            circle mode=cr c=($r_p1, 0, $z_p1) r=0.42 normal=((@SinDeg($prong_tilt_deg), 0, @CosDeg($prong_tilt_deg)))
+        endcurve
+
+        curve name=psec2
+            circle mode=cr c=($r_p2, 0, $z_p2) r=$rad_p2 normal=((0.18, 0, 0.98))
+        endcurve
+
+        curve name=psec3
+            circle mode=cr c=($r_p3, 0, $z_p3) r=0.30 normal=((-0.45, 0, 0.89))
+        endcurve
+
+        curve name=psec4
+            circle mode=cr c=($r_p4, 0, $z_p4) r=0.12 normal=((-0.75, 0, 0.66))
+        endcurve
+
+        loft name=ProngClaw sections=[#psec0,#psec1,#psec2,#psec3,#psec4] solid=true
+    endpart
+
+endassembly
+
+// ============================================================================
+// Functional Group 3: Faceted 8-Sided Brilliant-Style Center Gemstone
+// ============================================================================
+assembly name=Center_Gemstone
+
+    part name=Gemstone_Faceted material="Diamond"
+
+        params r_culet=0.14
+        params r_table=@(0.56 * $stone_rad)
+        params r_ap=@($stone_rad * @CosDeg(22.5))
+        params r_tab_ap=@($r_table * @CosDeg(22.5))
+        params r_cul_ap=@($r_culet * @CosDeg(22.5))
+
+        // Base 8-sided octagonal prism from culet to table
+        sketch name=GemBlankSk on=@PlaneVor(((0,0,1)), (0,0,$z_culet))
+            polygon pointlist=[($stone_rad*@CosDeg(0),$stone_rad*@SinDeg(0)),($stone_rad*@CosDeg(45),$stone_rad*@SinDeg(45)),($stone_rad*@CosDeg(90),$stone_rad*@SinDeg(90)),($stone_rad*@CosDeg(135),$stone_rad*@SinDeg(135)),($stone_rad*@CosDeg(180),$stone_rad*@SinDeg(180)),($stone_rad*@CosDeg(225),$stone_rad*@SinDeg(225)),($stone_rad*@CosDeg(270),$stone_rad*@SinDeg(270)),($stone_rad*@CosDeg(315),$stone_rad*@SinDeg(315))]
+        endsketch
+        extrude name=GemBlank profile=#GemBlankSk distance=@($z_table - $z_culet) mode=add
+
+        // Planar facet outward normals for crown and pavilion
+        params dr_c=@($r_ap - $r_tab_ap)
+        params len_c=@Sqrt($dr_c * $dr_c + $crown_h * $crown_h)
+        params nr_c=@($crown_h / $len_c)
+        params nz_c=@($dr_c / $len_c)
+
+        params dr_p=@($r_ap - $r_cul_ap)
+        params len_p=@Sqrt($dr_p * $dr_p + $pavilion_h * $pavilion_h)
+        params nr_p=@($pavilion_h / $len_p)
+        params nz_p=@(-$dr_p / $len_p)
+
+        // 8 Crown facets
+        sketch name=CrownSk0 on=@PlaneVor((($nr_c*@CosDeg(22.5),$nr_c*@SinDeg(22.5),$nz_c)), ($r_ap*@CosDeg(22.5),$r_ap*@SinDeg(22.5),$z_girdle_top))
+            rect mode=plw p1=(-14,-14) l=28 w=28
+        endsketch
+        extrude name=CrownCut0 profile=#CrownSk0 distance=12 mode=cut
+
+        sketch name=CrownSk1 on=@PlaneVor((($nr_c*@CosDeg(67.5),$nr_c*@SinDeg(67.5),$nz_c)), ($r_ap*@CosDeg(67.5),$r_ap*@SinDeg(67.5),$z_girdle_top))
+            rect mode=plw p1=(-14,-14) l=28 w=28
+        endsketch
+        extrude name=CrownCut1 profile=#CrownSk1 distance=12 mode=cut
+
+        sketch name=CrownSk2 on=@PlaneVor((($nr_c*@CosDeg(112.5),$nr_c*@SinDeg(112.5),$nz_c)), ($r_ap*@CosDeg(112.5),$r_ap*@SinDeg(112.5),$z_girdle_top))
+            rect mode=plw p1=(-14,-14) l=28 w=28
+        endsketch
+        extrude name=CrownCut2 profile=#CrownSk2 distance=12 mode=cut
+
+        sketch name=CrownSk3 on=@PlaneVor((($nr_c*@CosDeg(157.5),$nr_c*@SinDeg(157.5),$nz_c)), ($r_ap*@CosDeg(157.5),$r_ap*@SinDeg(157.5),$z_girdle_top))
+            rect mode=plw p1=(-14,-14) l=28 w=28
+        endsketch
+        extrude name=CrownCut3 profile=#CrownSk3 distance=12 mode=cut
+
+        sketch name=CrownSk4 on=@PlaneVor((($nr_c*@CosDeg(202.5),$nr_c*@SinDeg(202.5),$nz_c)), ($r_ap*@CosDeg(202.5),$r_ap*@SinDeg(202.5),$z_girdle_top))
+            rect mode=plw p1=(-14,-14) l=28 w=28
+        endsketch
+        extrude name=CrownCut4 profile=#CrownSk4 distance=12 mode=cut
+
+        sketch name=CrownSk5 on=@PlaneVor((($nr_c*@CosDeg(247.5),$nr_c*@SinDeg(247.5),$nz_c)), ($r_ap*@CosDeg(247.5),$r_ap*@SinDeg(247.5),$z_girdle_top))
+            rect mode=plw p1=(-14,-14) l=28 w=28
+        endsketch
+        extrude name=CrownCut5 profile=#CrownSk5 distance=12 mode=cut
+
+        sketch name=CrownSk6 on=@PlaneVor((($nr_c*@CosDeg(292.5),$nr_c*@SinDeg(292.5),$nz_c)), ($r_ap*@CosDeg(292.5),$r_ap*@SinDeg(292.5),$z_girdle_top))
+            rect mode=plw p1=(-14,-14) l=28 w=28
+        endsketch
+        extrude name=CrownCut6 profile=#CrownSk6 distance=12 mode=cut
+
+        sketch name=CrownSk7 on=@PlaneVor((($nr_c*@CosDeg(337.5),$nr_c*@SinDeg(337.5),$nz_c)), ($r_ap*@CosDeg(337.5),$r_ap*@SinDeg(337.5),$z_girdle_top))
+            rect mode=plw p1=(-14,-14) l=28 w=28
+        endsketch
+        extrude name=CrownCut7 profile=#CrownSk7 distance=12 mode=cut
+
+        // 8 Pavilion facets
+        sketch name=PavSk0 on=@PlaneVor((($nr_p*@CosDeg(22.5),$nr_p*@SinDeg(22.5),$nz_p)), ($r_ap*@CosDeg(22.5),$r_ap*@SinDeg(22.5),$z_girdle_bot))
+            rect mode=plw p1=(-14,-14) l=28 w=28
+        endsketch
+        extrude name=PavCut0 profile=#PavSk0 distance=12 mode=cut
+
+        sketch name=PavSk1 on=@PlaneVor((($nr_p*@CosDeg(67.5),$nr_p*@SinDeg(67.5),$nz_p)), ($r_ap*@CosDeg(67.5),$r_ap*@SinDeg(67.5),$z_girdle_bot))
+            rect mode=plw p1=(-14,-14) l=28 w=28
+        endsketch
+        extrude name=PavCut1 profile=#PavSk1 distance=12 mode=cut
+
+        sketch name=PavSk2 on=@PlaneVor((($nr_p*@CosDeg(112.5),$nr_p*@SinDeg(112.5),$nz_p)), ($r_ap*@CosDeg(112.5),$r_ap*@SinDeg(112.5),$z_girdle_bot))
+            rect mode=plw p1=(-14,-14) l=28 w=28
+        endsketch
+        extrude name=PavCut2 profile=#PavSk2 distance=12 mode=cut
+
+        sketch name=PavSk3 on=@PlaneVor((($nr_p*@CosDeg(157.5),$nr_p*@SinDeg(157.5),$nz_p)), ($r_ap*@CosDeg(157.5),$r_ap*@SinDeg(157.5),$z_girdle_bot))
+            rect mode=plw p1=(-14,-14) l=28 w=28
+        endsketch
+        extrude name=PavCut3 profile=#PavSk3 distance=12 mode=cut
+
+        sketch name=PavSk4 on=@PlaneVor((($nr_p*@CosDeg(202.5),$nr_p*@SinDeg(202.5),$nz_p)), ($r_ap*@CosDeg(202.5),$r_ap*@SinDeg(202.5),$z_girdle_bot))
+            rect mode=plw p1=(-14,-14) l=28 w=28
+        endsketch
+        extrude name=PavCut4 profile=#PavSk4 distance=12 mode=cut
+
+        sketch name=PavSk5 on=@PlaneVor((($nr_p*@CosDeg(247.5),$nr_p*@SinDeg(247.5),$nz_p)), ($r_ap*@CosDeg(247.5),$r_ap*@SinDeg(247.5),$z_girdle_bot))
+            rect mode=plw p1=(-14,-14) l=28 w=28
+        endsketch
+        extrude name=PavCut5 profile=#PavSk5 distance=12 mode=cut
+
+        sketch name=PavSk6 on=@PlaneVor((($nr_p*@CosDeg(292.5),$nr_p*@SinDeg(292.5),$nz_p)), ($r_ap*@CosDeg(292.5),$r_ap*@SinDeg(292.5),$z_girdle_bot))
+            rect mode=plw p1=(-14,-14) l=28 w=28
+        endsketch
+        extrude name=PavCut6 profile=#PavSk6 distance=12 mode=cut
+
+        sketch name=PavSk7 on=@PlaneVor((($nr_p*@CosDeg(337.5),$nr_p*@SinDeg(337.5),$nz_p)), ($r_ap*@CosDeg(337.5),$r_ap*@SinDeg(337.5),$z_girdle_bot))
+            rect mode=plw p1=(-14,-14) l=28 w=28
+        endsketch
+        extrude name=PavCut7 profile=#PavSk7 distance=12 mode=cut
+
+    endpart
+
+endassembly

@@ -1,0 +1,276 @@
+#Env Assembly
+
+param bore:number=84 input=true name="Cylinder Bore" group="Primary Dimensions" unit="mm" min=70 max=120 step=1
+param stroke:number=88 input=true name="Crank Stroke" group="Primary Dimensions" unit="mm" min=60 max=120 step=1
+param pin_dia:number=22 input=true name="Wrist-Pin Diameter" group="Primary Dimensions" unit="mm" min=16 max=28 step=1
+param rod_len:number=145 input=true name="Rod Center-to-Center Length" group="Primary Dimensions" unit="mm" min=120 max=220 step=1
+param crank_angle:number=0 input=true name="Crank Angle" group="Kinematics" unit="deg" min=-180 max=180 step=5
+
+// Slider-crank kinematics and shared interface dimensions
+params r_crank=@($stroke / 2)
+params x_c=@($r_crank * @SinDeg($crank_angle))
+params z_c=@($r_crank * @CosDeg($crank_angle))
+params rod_dz=@Sqrt($rod_len * $rod_len - $x_c * $x_c)
+params z_p=@($z_c + $rod_dz)
+params rod_tilt=@ATan2Deg(-$x_c, $rod_dz)
+
+params r_piston=@($bore / 2)
+params pin_r=@($pin_dia / 2)
+params small_end_w=@($bore * 0.28)
+params crank_r=@($bore * 0.28)
+params big_end_outer_r=@($crank_r + 11.0)
+params big_end_w=@($bore * 0.33)
+params bolt_x=@($big_end_outer_r + 9.0)
+params bolt_flange_x=@($bolt_x + 11.0)
+params bolt_pad_h=13.0
+
+// 1. Revolved and pocketed piston with ring grooves and pin bosses
+part name=Piston material="Aluminium" color="#C0C0C0"
+    params pin_y=@($pin_dia * 0.95)
+    params boss_r=@($pin_dia * 0.72)
+    params oil_y0=@($pin_y + $boss_r + 1.5)
+    params oil_y1=@($oil_y0 + 3.5)
+    params ring2_y0=@($oil_y1 + 3.0)
+    params ring2_y1=@($ring2_y0 + 2.0)
+    params ring1_y0=@($ring2_y1 + 3.0)
+    params ring1_y1=@($ring1_y0 + 2.0)
+    params piston_h=@($ring1_y1 + 5.0)
+    params crown_dish_r=@($r_piston * 0.62)
+    params crown_dish_y=@($piston_h - 2.5)
+    params crown_under_y=@($piston_h - 9.0)
+    params r_in_ring=@($r_piston - 8.0)
+    params r_in_skirt=@($r_piston - 5.5)
+    params ring_belt_under_y=@($oil_y0 - 1.5)
+    params boss_inner_z=@($small_end_w / 2 + 1.5)
+    params boss_outer_z=@($r_piston * 0.78)
+    params boss_embed_z=@($r_piston * 0.89)
+    params pocket_x=@($boss_r + 4.0)
+    params pocket_y_top=@($oil_y0 - 1.0)
+
+    .translate = ((0, -$pin_y, 0))
+    .rx = 90
+    .translate = ((0, 0, $z_p))
+
+    sketch name=PistonSection
+        pline closed=true pointlist=[($r_in_skirt, 0), ($r_piston, 0), ($r_piston, $oil_y0), ($r_piston - 4.0, $oil_y0), ($r_piston - 4.0, $oil_y1), ($r_piston, $oil_y1), ($r_piston, $ring2_y0), ($r_piston - 3.5, $ring2_y0), ($r_piston - 3.5, $ring2_y1), ($r_piston, $ring2_y1), ($r_piston, $ring1_y0), ($r_piston - 3.5, $ring1_y0), ($r_piston - 3.5, $ring1_y1), ($r_piston, $ring1_y1), ($r_piston, $piston_h), ($crown_dish_r + 2.0, $piston_h), ($crown_dish_r, $crown_dish_y), (0, $crown_dish_y), (0, $crown_under_y), ($r_in_ring, $crown_under_y), ($r_in_ring, $ring_belt_under_y), ($r_in_skirt, $ring_belt_under_y)]
+    endsketch
+    revolve profile=#PistonSection axis=((0,1,0)) angle=360 mode=add
+
+    sketch name=BossPos on=@PlaneVor(((0,0,1)), (0, 0, $boss_inner_z))
+        circle c=(0, $pin_y) r=$boss_r mode=cr
+    endsketch
+    extrude profile=#BossPos distance=@($boss_embed_z - $boss_inner_z) mode=add
+
+    sketch name=BossNeg on=@PlaneVor(((0,0,1)), (0, 0, -$boss_inner_z))
+        circle c=(0, $pin_y) r=$boss_r mode=cr
+    endsketch
+    extrude profile=#BossNeg distance=@(-($boss_embed_z - $boss_inner_z)) mode=add
+
+    sketch name=PocketPos on=@PlaneVor(((0,0,1)), (0, 0, $boss_outer_z))
+        rect p1=(-$pocket_x, -1) p2=($pocket_x, $pocket_y_top) fr=4 mode=2p
+    endsketch
+    extrude profile=#PocketPos distance=@($r_piston * 0.4) mode=cut
+
+    sketch name=PocketNeg on=@PlaneVor(((0,0,1)), (0, 0, -$boss_outer_z))
+        rect p1=(-$pocket_x, -1) p2=($pocket_x, $pocket_y_top) fr=4 mode=2p
+    endsketch
+    extrude profile=#PocketNeg distance=@(-$r_piston * 0.4) mode=cut
+
+    sketch name=PinBoreCut on=@PlaneVor(((0,0,1)), (0, 0, -$r_piston - 5))
+        circle c=(0, $pin_y) r=$pin_r mode=cr
+    endsketch
+    extrude profile=#PinBoreCut distance=@($bore + 10) mode=cut
+
+    bom
+        params material="Aluminum_6061"
+    endbom
+    tag name=PistonTop sel=faces.top color="silver"
+    tag name=PistonBot sel=faces.bottom color="silver"
+    tag name=PistonLeft sel=faces.left color="silver"
+    tag name=PistonRight sel=faces.right color="silver"
+    tag name=PistonFront sel=faces.front color="silver"
+    tag name=PistonBack sel=faces.back color="silver"
+endpart
+
+// 2. Hollow cylindrical wrist pin
+part name=WristPin material="StainlessSteel" color="#FFD700"
+    params pin_len=@($r_piston * 1.66)
+    params pin_ir=@($pin_r * 0.62)
+
+    .translate = ((0, 0, -$pin_len / 2))
+    .rx = 90
+    .translate = ((0, 0, $z_p))
+
+    sketch name=PinProfile
+        circle c=(0,0) r=$pin_r mode=cr
+        circle c=(0,0) r=$pin_ir mode=cr
+    endsketch
+    extrude profile=#PinProfile distance=$pin_len mode=add
+
+    bom
+        params material="CaseHardened_Steel"
+    endbom
+    tag name=PinTop sel=faces.top color="gold"
+    tag name=PinBot sel=faces.bottom color="gold"
+    tag name=PinLeft sel=faces.left color="gold"
+    tag name=PinRight sel=faces.right color="gold"
+    tag name=PinFront sel=faces.front color="gold"
+    tag name=PinBack sel=faces.back color="gold"
+endpart
+
+// 3. Connecting rod with I-beam shank and upper big-end saddle
+part name=ConnectingRod material="Steel" color="#4682B4"
+    params small_end_outer_r=@($pin_r + 7.5)
+    params shank_z=@($bore * 0.21)
+    params web_thk=@($shank_z * 0.34)
+    params shank_x_bot=@($big_end_outer_r * 0.44)
+    params shank_x_top=@($small_end_outer_r * 0.56)
+    params shank_y_bot=@($crank_r * 0.70)
+    params shank_y_top=@($rod_len - $pin_r * 0.60)
+    params pkt_y0=@($big_end_outer_r + 4.0)
+    params pkt_y1=@($rod_len - $small_end_outer_r - 4.0)
+    params pkt_c=5.0
+    params t0=@(($pkt_y0 - $shank_y_bot) / ($shank_y_top - $shank_y_bot))
+    params t1=@(($pkt_y1 - $shank_y_bot) / ($shank_y_top - $shank_y_bot))
+    params w0=@($shank_x_bot + ($shank_x_top - $shank_x_bot) * $t0 - 4.2)
+    params w1=@($shank_x_bot + ($shank_x_top - $shank_x_bot) * $t1 - 4.2)
+    params w0_tip=@($w0 * 0.45)
+    params w1_tip=@($w1 * 0.45)
+
+    .rx = 90
+    .ry = $rod_tilt
+    .translate = (($x_c, 0, $z_c))
+
+    sketch name=BigEndHub on=@PlaneVor(((0,0,1)), (0, 0, -$big_end_w / 2))
+        circle c=(0,0) r=$big_end_outer_r mode=cr
+    endsketch
+    extrude profile=#BigEndHub distance=$big_end_w mode=add
+
+    sketch name=RodBoltFlange on=@PlaneVor(((0,0,1)), (0, 0, -$big_end_w / 2))
+        rect p1=(-$bolt_flange_x, -3) p2=($bolt_flange_x, $bolt_pad_h) fr=3 mode=2p
+    endsketch
+    extrude profile=#RodBoltFlange distance=$big_end_w mode=add
+
+    sketch name=ShankProfile on=@PlaneVor(((0,0,1)), (0, 0, -$shank_z / 2))
+        pline closed=true pointlist=[(-$shank_x_bot, $shank_y_bot), ($shank_x_bot, $shank_y_bot), ($shank_x_top, $shank_y_top), (-$shank_x_top, $shank_y_top)]
+    endsketch
+    extrude profile=#ShankProfile distance=$shank_z mode=add
+
+    sketch name=SmallEndHub on=@PlaneVor(((0,0,1)), (0, 0, -$small_end_w / 2))
+        circle c=(0, $rod_len) r=$small_end_outer_r mode=cr
+    endsketch
+    extrude profile=#SmallEndHub distance=$small_end_w mode=add
+
+    sketch name=RodSplitCut on=@PlaneVor(((0,0,1)), (0, 0, -$big_end_w / 2 - 2))
+        rect p1=(-$bolt_flange_x - 5, -$big_end_outer_r - 10) p2=($bolt_flange_x + 5, 0) mode=2p
+    endsketch
+    extrude profile=#RodSplitCut distance=@($big_end_w + 4) mode=cut
+
+    sketch name=RodBigBore on=@PlaneVor(((0,0,1)), (0, 0, -$big_end_w / 2 - 2))
+        circle c=(0,0) r=$crank_r mode=cr
+    endsketch
+    extrude profile=#RodBigBore distance=@($big_end_w + 4) mode=cut
+
+    sketch name=RodSmallBore on=@PlaneVor(((0,0,1)), (0, 0, -$small_end_w / 2 - 2))
+        circle c=(0, $rod_len) r=$pin_r mode=cr
+    endsketch
+    extrude profile=#RodSmallBore distance=@($small_end_w + 4) mode=cut
+
+    sketch name=ShankPocketPos on=@PlaneVor(((0,0,1)), (0, 0, $web_thk / 2))
+        pline closed=true pointlist=[(-$w0_tip, $pkt_y0), ($w0_tip, $pkt_y0), ($w0, $pkt_y0 + $pkt_c), ($w1, $pkt_y1 - $pkt_c), ($w1_tip, $pkt_y1), (-$w1_tip, $pkt_y1), (-$w1, $pkt_y1 - $pkt_c), (-$w0, $pkt_y0 + $pkt_c)]
+    endsketch
+    extrude profile=#ShankPocketPos distance=$shank_z mode=cut
+
+    sketch name=ShankPocketNeg on=@PlaneVor(((0,0,1)), (0, 0, -$web_thk / 2))
+        pline closed=true pointlist=[(-$w0_tip, $pkt_y0), ($w0_tip, $pkt_y0), ($w0, $pkt_y0 + $pkt_c), ($w1, $pkt_y1 - $pkt_c), ($w1_tip, $pkt_y1), (-$w1_tip, $pkt_y1), (-$w1, $pkt_y1 - $pkt_c), (-$w0, $pkt_y0 + $pkt_c)]
+    endsketch
+    extrude profile=#ShankPocketNeg distance=@(-$shank_z) mode=cut
+
+    bom
+        params material="Forged_Steel_4340"
+    endbom
+    tag name=RodTop sel=faces.top color="steelblue"
+    tag name=RodBot sel=faces.bottom color="steelblue"
+    tag name=RodLeft sel=faces.left color="steelblue"
+    tag name=RodRight sel=faces.right color="steelblue"
+    tag name=RodFront sel=faces.front color="steelblue"
+    tag name=RodBack sel=faces.back color="steelblue"
+endpart
+
+// 4. Split big-end bearing cap
+part name=BearingCap material="Bronze" color="#FFA500"
+    .rx = 90
+    .ry = $rod_tilt
+    .translate = (($x_c, 0, $z_c))
+
+    sketch name=CapOuter on=@PlaneVor(((0,0,1)), (0, 0, -$big_end_w / 2))
+        circle c=(0,0) r=$big_end_outer_r mode=cr
+    endsketch
+    extrude profile=#CapOuter distance=$big_end_w mode=add
+
+    sketch name=CapFlange on=@PlaneVor(((0,0,1)), (0, 0, -$big_end_w / 2))
+        rect p1=(-$bolt_flange_x, -$bolt_pad_h) p2=($bolt_flange_x, 3) fr=3 mode=2p
+    endsketch
+    extrude profile=#CapFlange distance=$big_end_w mode=add
+
+    sketch name=CapRib on=@PlaneVor(((0,0,1)), (0, 0, -$big_end_w * 0.25))
+        rect p1=(-9, -$big_end_outer_r - 5) p2=(9, -$crank_r * 0.8) fr=3 mode=2p
+    endsketch
+    extrude profile=#CapRib distance=@($big_end_w * 0.5) mode=add
+
+    sketch name=CapSplitCut on=@PlaneVor(((0,0,1)), (0, 0, -$big_end_w / 2 - 2))
+        rect p1=(-$bolt_flange_x - 5, 0) p2=($bolt_flange_x + 5, $big_end_outer_r + 10) mode=2p
+    endsketch
+    extrude profile=#CapSplitCut distance=@($big_end_w + 4) mode=cut
+
+    sketch name=CapBoreCut on=@PlaneVor(((0,0,1)), (0, 0, -$big_end_w / 2 - 2))
+        circle c=(0,0) r=$crank_r mode=cr
+    endsketch
+    extrude profile=#CapBoreCut distance=@($big_end_w + 4) mode=cut
+
+    bom
+        params material="Bronze_Bearing_Cap"
+    endbom
+    tag name=CapTop sel=faces.top color="orange"
+    tag name=CapBot sel=faces.bottom color="orange"
+    tag name=CapLeft sel=faces.left color="orange"
+    tag name=CapRight sel=faces.right color="orange"
+    tag name=CapFront sel=faces.front color="orange"
+    tag name=CapBack sel=faces.back color="orange"
+endpart
+
+// 5. Big-end cap clamping bolts
+part name=CapBolt material="Steel" color="#FF0000" qty=2
+    params bolt_hex_r=8.0
+    params bolt_collar_r=8.5
+    params bolt_shank_r=4.5
+
+    .translate = (( ($index * 2 - 3) * $bolt_x, 0, -$bolt_pad_h - 10 ))
+    .ry = $rod_tilt
+    .translate = (($x_c, 0, $z_c))
+
+    sketch name=BoltHead
+        polygon pointlist=[@Polar($bolt_hex_r, 0), @Polar($bolt_hex_r, 60), @Polar($bolt_hex_r, 120), @Polar($bolt_hex_r, 180), @Polar($bolt_hex_r, 240), @Polar($bolt_hex_r, 300)]
+    endsketch
+    extrude profile=#BoltHead distance=8 mode=add
+
+    sketch name=BoltCollar on=@PlaneVor(((0,0,1)), (0, 0, 8))
+        circle c=(0,0) r=$bolt_collar_r mode=cr
+    endsketch
+    extrude profile=#BoltCollar distance=2 mode=add
+
+    sketch name=BoltShank on=@PlaneVor(((0,0,1)), (0, 0, 10))
+        circle c=(0,0) r=$bolt_shank_r mode=cr
+    endsketch
+    extrude profile=#BoltShank distance=33 mode=add
+
+    bom
+        params material="Alloy_Steel_Bolt"
+    endbom
+    tag name=BoltTop sel=faces.top color="red"
+    tag name=BoltBot sel=faces.bottom color="red"
+    tag name=BoltLeft sel=faces.left color="red"
+    tag name=BoltRight sel=faces.right color="red"
+    tag name=BoltFront sel=faces.front color="red"
+    tag name=BoltBack sel=faces.back color="red"
+endpart

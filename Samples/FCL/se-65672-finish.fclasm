@@ -1,0 +1,74 @@
+#Env Assembly
+// Nominal geometry only. Reference surfaces touch at gap = 0.
+param gap:number=3 input=true name="Probe to disk gap" min=0 max=8 unit="mm"
+param probe_d:number=2 input=true name="Probe diameter" min=1 max=2.5 unit="mm"
+param disc_d:number=3.1 input=true name="Disk diameter" min=3 max=5 unit="mm"
+part name=Foot material="PowderCoated" color="#3B4853"
+ .translate = ((0,0,0))
+ sketch name=FootProfile
+ rect mode=2p p1=(-20,-12) p2=(20,12) filletradius=3
+ circle mode=cr c=(-15,7) r=1.8
+ circle mode=cr c=(15,7) r=1.8
+ circle mode=cr c=(-15,-7) r=1.8
+ circle mode=cr c=(15,-7) r=1.8
+ endsketch
+ extrude name=FootSolid profile=#FootProfile distance=4 mode=add
+endpart
+part name=Pedestal material="Aluminium"
+ .translate = ((0,0,4))
+ sketch name=PedestalProfile
+ circle mode=cr c=(0,0) r=6
+ endsketch
+ extrude name=PedestalSolid profile=#PedestalProfile distance=6 mode=add
+endpart
+part name=Target material="Steel"
+ .translate = ((0,0,10))
+ sketch name=TargetProfile
+ circle mode=cr c=(0,0) r=@($disc_d/2)
+ endsketch
+ extrude name=TargetSolid profile=#TargetProfile distance=2 mode=add
+endpart
+part name=LeftPost material="Aluminium"
+ .translate = ((0,0,4))
+ sketch name=LeftPostProfile
+ circle mode=cr c=(-12,0) r=2
+ endsketch
+ extrude name=LeftPostSolid profile=#LeftPostProfile distance=22 mode=add
+endpart
+part name=RightPost material="Aluminium"
+ .translate = ((0,0,4))
+ sketch name=RightPostProfile
+ circle mode=cr c=(12,0) r=2
+ endsketch
+ extrude name=RightPostSolid profile=#RightPostProfile distance=22 mode=add
+endpart
+part name=Bridge material="Aluminium"
+ .translate = ((0,0,26))
+ sketch name=BridgeProfile
+ rect mode=2p p1=(-16,-4) p2=(16,4) filletradius=3
+ circle mode=cr c=(0,0) r=3
+ endsketch
+ extrude name=BridgeSolid profile=#BridgeProfile distance=4 mode=add
+endpart
+part name=Bushing material="Bronze"
+ .translate = ((0,0,26))
+ sketch name=BushingProfile
+ circle mode=cr c=(0,0) r=3
+ circle mode=cr c=(0,0) r=@($probe_d/2+0.05)
+ endsketch
+ extrude name=BushingSolid profile=#BushingProfile distance=8 mode=add
+endpart
+part name=Stylus material="StainlessSteel"
+ .translate = ((0,0,$gap+12))
+ sketch name=StylusProfile
+ circle mode=cr c=(0,0) r=@($probe_d/2)
+ endsketch
+ extrude name=StylusSolid profile=#StylusProfile distance=28 mode=add
+endpart
+part name=Knob material="Rubber"
+ .translate = ((0,0,$gap+40))
+ sketch name=KnobProfile
+ circle mode=cr c=(0,0) r=4
+ endsketch
+ extrude name=KnobSolid profile=#KnobProfile distance=6 mode=add
+endpart

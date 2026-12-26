@@ -1,0 +1,61 @@
+#Env Assembly
+// Two mirrored nut halves sliding apart on a plate. Thread and return spring omitted.
+param gap:number=8 input=true name="Split gap" min=0 max=24 unit="mm"
+param rod_d:number=16 input=true name="Rod diameter" min=12 max=20 unit="mm"
+part name=Base material="PowderCoated" color="#3B4853"
+ .translate = ((0,0,0))
+ sketch name=BaseProfile
+ rect mode=2p p1=(-58,-30) p2=(58,30) filletradius=5
+ circle mode=cr c=(0,0) r=13
+ circle mode=cr c=(-47,-13) r=3
+ circle mode=cr c=(-47,13) r=3
+ circle mode=cr c=(47,-13) r=3
+ circle mode=cr c=(47,13) r=3
+ endsketch
+ extrude name=BaseSolid profile=#BaseProfile distance=8 mode=add
+endpart
+part name=LeadScrew material="Steel"
+ .translate = ((0,0,-12))
+ sketch name=LeadScrewProfile
+ circle mode=cr c=(0,0) r=@($rod_d/2)
+ endsketch
+ extrude name=LeadScrewSolid profile=#LeadScrewProfile distance=84 mode=add
+endpart
+part name=Half1 material="Bronze"
+ .rz = 0
+ .translate = (($gap*-1/2,0,8))
+ sketch name=Jaw
+  rect mode=2p p1=(-29,-19) p2=(0,19) filletradius=2
+ endsketch
+ extrude profile=#Jaw distance=25 mode=add
+ sketch name=Opening
+  circle mode=cr c=(0,0) r=@($rod_d/2+0.2)
+ endsketch
+ extrude mode=cut profile=#Opening distance=25
+endpart
+part name=Half2 material="Bronze"
+ .rz = 180
+ .translate = (($gap*1/2,0,8))
+ sketch name=Jaw
+  rect mode=2p p1=(-29,-19) p2=(0,19) filletradius=2
+ endsketch
+ extrude profile=#Jaw distance=25 mode=add
+ sketch name=Opening
+  circle mode=cr c=(0,0) r=@($rod_d/2+0.2)
+ endsketch
+ extrude mode=cut profile=#Opening distance=25
+endpart
+part name=GuideFront material="StainlessSteel"
+ .translate = ((0,0,8))
+ sketch name=GuideFrontProfile
+ rect mode=2p p1=(-53,-25) p2=(53,-19.3) filletradius=2
+ endsketch
+ extrude name=GuideFrontSolid profile=#GuideFrontProfile distance=9 mode=add
+endpart
+part name=GuideBack material="StainlessSteel"
+ .translate = ((0,0,8))
+ sketch name=GuideBackProfile
+ rect mode=2p p1=(-53,19.3) p2=(53,25) filletradius=2
+ endsketch
+ extrude name=GuideBackSolid profile=#GuideBackProfile distance=9 mode=add
+endpart

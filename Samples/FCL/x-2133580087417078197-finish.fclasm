@@ -1,0 +1,181 @@
+#Env Assembly
+
+// Interactive concept parameters
+param channel_width:number=14 input=true name="Channel Width" group="Stapler" unit="mm" min=10 max=24 step=0.5
+param sheet_thk:number=1.5 input=true name="Sheet Thickness" group="Stapler" unit="mm" min=0.8 max=3.0 step=0.1
+param hinge_offset:number=18 input=true name="Hinge Offset" group="Stapler" unit="mm" min=14 max=35 step=0.5
+param jaw_angle:number=16 input=true name="Jaw Opening Angle" group="Stapler" unit="deg" min=0 max=30 step=1
+
+// Derived geometric & clearance formulas
+params bend_r=$sheet_thk
+params side_clr=0.8
+params base_len=138
+params anvil_x=120
+params hinge_x=10
+params pin_r=2.5
+
+// Nested sheetmetal width stack (inside to outside)
+params mag_web_w=@($channel_width - 2 * $bend_r)
+params mag_web_half=@($mag_web_w / 2)
+params mag_outside_w=@($channel_width + 2 * $sheet_thk)
+
+params striker_inside_w=@($mag_outside_w + 2 * $side_clr)
+params striker_web_w=@($striker_inside_w - 2 * $bend_r)
+params striker_web_half=@($striker_web_w / 2)
+params striker_outside_w=@($striker_inside_w + 2 * $sheet_thk)
+
+params base_inside_w=@($striker_outside_w + 2 * $side_clr)
+params base_web_w=@($base_inside_w - 2 * $bend_r)
+params base_web_half=@($base_web_w / 2)
+params base_outside_w=@($base_inside_w + 2 * $sheet_thk)
+params base_front_w=@($base_web_w - 2)
+params base_front_half=@($base_front_w / 2)
+
+// Longitudinal & vertical layout
+params base_ear_len=@($hinge_offset + $pin_r + 3.5 - $sheet_thk - $bend_r)
+params anvil_half_w=@Min(4.5, $base_front_half - 2.5)
+
+params mag_x0=16
+params mag_len=104
+params mag_z0=@($sheet_thk + 3.0)
+params mag_wall_len=6.0
+params eject_x=@($anvil_x - 4.0 - $mag_x0)
+params eject_half_w=@Min(1.5, $mag_web_half * 0.4)
+
+params striker_rear_ext=6.0
+params striker_front_len=@($anvil_x - $hinge_x + 12.0)
+params striker_web_z_rel=@($pin_r + 2.5)
+params striker_wall_bottom_z=@Min($hinge_offset - $pin_r - 3.5, $mag_z0 + $sheet_thk + 2.5)
+params striker_wall_len=@($hinge_offset + $striker_web_z_rel - $bend_r - $striker_wall_bottom_z)
+
+params ret_tongue_w=@($mag_web_w - 0.8)
+params ret_tongue_half=@($ret_tongue_w / 2)
+params ret_x0=26
+params ret_len=46
+params ret_z0=@($mag_z0 + $sheet_thk)
+params ret_boss_h=@Min($bend_r + $mag_wall_len + 2.5, $hinge_offset + $striker_web_z_rel - $ret_z0 - 1.5)
+params ret_guide_h=@Min($bend_r + $mag_wall_len - 0.5, $ret_boss_h - 1.0)
+
+params pin_len=@($base_outside_w + 2.0)
+
+// 1. Formed Base Plate with Anvil Recess
+part name=BasePlate material="PowderCoated" color="#3B4853"
+    bom
+        params descrip="Formed Base Plate (Dark Charcoal Steel)"
+        params material="Cold-Rolled Steel - Charcoal Matte"
+        params thk=$sheet_thk
+        params remark="Color cue: Dark Charcoal"
+    endbom
+
+    sketch name=BaseBlankSketch
+        polygon pointlist=[
+            (0, -$base_web_half),
+            (32, -$base_web_half),
+            (32, -$base_front_half),
+            ($base_len, -$base_front_half),
+            ($base_len, $base_front_half),
+            (32, $base_front_half),
+            (32, $base_web_half),
+            (0, $base_web_half)
+        ]
+    endsketch
+
+    sheetmetal name=BaseWeb profile=#BaseBlankSketch thickness=$sheet_thk
+
+    flange name=BaseBackEar parent=#BaseWeb edge="faces.top[0].edges.back[0]" direction=up angle=90 length=$base_ear_len radius=$bend_r
+    flange name=BaseFrontEar parent=#BaseWeb edge="faces.top[0].edges.front[0]" direction=up angle=90 length=$base_ear_len radius=$bend_r
+
+    sketch name=AnvilCutSketch
+        rect mode=2p p1=($anvil_x - 7, -$anvil_half_w) p2=($anvil_x + 7, $anvil_half_w)
+    endsketch
+
+    extrude name=AnvilRecess profile=#AnvilCutSketch panel=#BaseWeb distance=@(-$sheet_thk) mode=cut
+endpart
+
+// 2. U-Channel Staple Magazine Tray
+part name=MagazineTray material="StainlessSteel"
+    .translate = (( $mag_x0, 0, $mag_z0 ))
+
+    bom
+        params descrip="U-Channel Staple Magazine Tray (Brushed Stainless)"
+        params material="Stainless Steel 304 - Bright Silver"
+        params thk=$sheet_thk
+        params remark="Color cue: Bright Silver"
+    endbom
+
+    sketch name=MagBlankSketch
+        rect mode=2p p1=(0, -$mag_web_half) p2=($mag_len, $mag_web_half)
+    endsketch
+
+    sheetmetal name=MagWeb profile=#MagBlankSketch thickness=$sheet_thk
+
+    flange name=MagBackWall parent=#MagWeb edge="faces.top[0].edges.back[0]" direction=up angle=90 length=$mag_wall_len radius=$bend_r
+    flange name=MagFrontWall parent=#MagWeb edge="faces.top[0].edges.front[0]" direction=up angle=90 length=$mag_wall_len radius=$bend_r
+
+    sketch name=EjectCutSketch
+        rect mode=2p p1=($eject_x - 2, -$eject_half_w) p2=($eject_x + 2, $eject_half_w)
+    endsketch
+
+    extrude name=StapleEjectSlot profile=#EjectCutSketch panel=#MagWeb distance=@(-$sheet_thk) mode=cut
+endpart
+
+// 3. Pivoted Top Striker Housing
+part name=StrikerHousing material="Steel" color="#28599C"
+    .translate = (( 0, 0, $striker_web_z_rel ))
+    .ry = @(-$jaw_angle)
+    .translate = (( $hinge_x, 0, $hinge_offset ))
+
+    bom
+        params descrip="Pivoted Top Striker Housing (Cobalt Blue Powder Coat)"
+        params material="Formed Steel - Cobalt Blue"
+        params thk=$sheet_thk
+        params remark="Color cue: Cobalt Blue"
+    endbom
+
+    sketch name=StrikerBlankSketch
+        rect mode=2p p1=(-$striker_rear_ext, -$striker_web_half) p2=($striker_front_len, $striker_web_half)
+    endsketch
+
+    sheetmetal name=StrikerWeb profile=#StrikerBlankSketch thickness=$sheet_thk
+
+    flange name=StrikerBackWall parent=#StrikerWeb edge="faces.top[0].edges.back[0]" direction=down angle=90 length=$striker_wall_len radius=$bend_r
+    flange name=StrikerFrontWall parent=#StrikerWeb edge="faces.top[0].edges.front[0]" direction=down angle=90 length=$striker_wall_len radius=$bend_r
+endpart
+
+// 4. Spring-Retainer Block
+part name=SpringRetainer material="MattePaint" color="#ED802B"
+    .translate = (( $ret_x0, 0, $ret_z0 ))
+
+    bom
+        params descrip="Spring-Retainer Block (Safety Orange Polymer)"
+        params material="Acetal POM - Safety Orange"
+        params remark="Color cue: Safety Orange"
+    endbom
+
+    sketch name=RetainerGuideSketch
+        rect mode=2p p1=(0, -$ret_tongue_half) p2=($ret_len, $ret_tongue_half)
+    endsketch
+
+    extrude name=RetainerGuide profile=#RetainerGuideSketch distance=$ret_guide_h mode=add
+
+    sketch name=RetainerBossSketch
+        rect mode=2p p1=(10, -$ret_tongue_half) p2=(26, $ret_tongue_half)
+    endsketch
+
+    extrude name=RetainerBoss profile=#RetainerBossSketch distance=$ret_boss_h mode=add
+endpart
+
+// 5. Cylindrical Hinge Pin
+part name=HingePin material="Brass"
+    .rx = -90
+    .translate = (( $hinge_x, -$pin_len / 2, $hinge_offset ))
+
+    bom
+        params descrip="Cylindrical Hinge Pin (Polished Brass)"
+        params material="Brass C360 - Gold"
+        params length=$pin_len
+        params remark="Color cue: Polished Brass"
+    endbom
+
+    cylinder name=PinBody radius=$pin_r height=$pin_len
+endpart

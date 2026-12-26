@@ -1,0 +1,203 @@
+#Env Assembly
+
+// Interactive kinematic inputs
+param theta:number=35 input=true name="Crank Angle (theta)" group="Kinematics" unit="deg" min=0 max=360 step=5 notes="Crank rotation angle in degrees; drives pin position and yoke displacement."
+param crank_radius:number=45 input=true name="Crank Radius (R)" group="Kinematics" unit="mm" min=20 max=60 step=5 notes="Eccentricity radius R of the drive pin from the crank axis."
+param pin_radius:number=8 input=true name="Drive Pin Radius" group="Kinematics" unit="mm" min=5 max=12 step=1 notes="Radius of the eccentric drive pin."
+
+// Direct Scotch Yoke kinematic formulas: x = R * cos(theta), y = R * sin(theta)
+params pin_x=@($crank_radius * @CosDeg($theta))
+params pin_y=@($crank_radius * @SinDeg($theta))
+params yoke_x=$pin_x
+
+// Vertical Z stack-up dimensions (mm)
+params base_thk=12, crank_gap=3, disc_thk=12, yoke_thk=16
+params disc_z=@($base_thk + $crank_gap)
+params disc_top_z=@($disc_z + $disc_thk)
+params yoke_z=@($disc_top_z + $crank_gap)
+params pin_h=@($crank_gap + $yoke_thk + 6)
+
+// Crank disc, shaft, and bearing collar dimensions
+params disc_margin=20
+params disc_radius=@($crank_radius + $disc_margin)
+params shaft_r=6, bearing_r=16, bore_r=6.2
+params cweight_x=@(-$disc_radius * 0.55), cweight_r=@($disc_radius * 0.20)
+params bal_x=@(-$disc_radius * 0.35), bal_y=@($disc_radius * 0.38), bal_r=@($disc_radius * 0.11)
+
+// Reciprocating yoke and vertical slot dimensions
+params slot_clr=0.5
+params slot_w=@(2 * ($pin_radius + $slot_clr))
+params slot_fr=@($pin_radius * 0.75)
+params slot_h=@(2 * $crank_radius + 2 * $pin_radius + 2 * $slot_fr + 8)
+params yoke_wall_x=14, yoke_wall_y=14
+params yoke_head_w=@($slot_w + 2 * $yoke_wall_x)
+params yoke_head_h=@($slot_h + 2 * $yoke_wall_y)
+params yoke_hx=@($yoke_head_w / 2)
+params yoke_hy=@($yoke_head_h / 2)
+
+// Slider stem and parallel linear guide rails
+params stem_wid=28
+params stem_hy=@($stem_wid / 2)
+params rail_gap=0.5, rail_wid=20, rail_len=130
+params rail_h=@($yoke_z + $yoke_thk + 2 - $base_thk)
+params rail_x_start=@($disc_radius + 30)
+params rail_cx=@($rail_x_start + $rail_len / 2)
+params rail_cy=@($stem_hy + $rail_gap + $rail_wid / 2)
+params stem_len=@($rail_x_start - $yoke_hx + $crank_radius + 55)
+params stem_end_x=@($yoke_hx + $stem_len)
+
+// Slotted base plate envelope and slot coordinates
+params base_x_min=@(-($disc_radius + 25))
+params base_x_max=@($rail_x_start + $rail_len + 35)
+params base_half_y=@($yoke_hy + 22)
+params base_slot_x1=@($rail_x_start + 5)
+params base_slot_x2=@($base_x_max - 15)
+params base_slot_hy=10
+params mnt_y_in=@($base_half_y - 19)
+params mnt_y_out=@($base_half_y - 9)
+
+// 1. Slotted base plate
+part name=BasePlate material="CastIron" color="#D0D7DE"
+    bom
+        params descrip="Slotted Base Plate"
+        params material="Cast Iron"
+    endbom
+
+    sketch name=BaseProfile
+        rect mode=2p p1=($base_x_min, -$base_half_y) p2=($base_x_max, $base_half_y) fr=6
+        rect mode=2p p1=($base_slot_x1, -$base_slot_hy) p2=($base_slot_x2, $base_slot_hy) fr=6
+        rect mode=2p p1=($base_x_min + 18, $mnt_y_in) p2=($base_x_min + 58, $mnt_y_out) fr=4
+        rect mode=2p p1=($base_x_min + 18, -$mnt_y_out) p2=($base_x_min + 58, -$mnt_y_in) fr=4
+        rect mode=2p p1=($base_x_max - 58, $mnt_y_in) p2=($base_x_max - 18, $mnt_y_out) fr=4
+        rect mode=2p p1=($base_x_max - 58, -$mnt_y_out) p2=($base_x_max - 18, -$mnt_y_in) fr=4
+    endsketch
+
+    extrude profile=#BaseProfile distance=$base_thk mode=add
+
+    tag name=TopFace sel=faces.top[0] color="#D0D7DE"
+    tag name=BotFace sel=faces.bottom[0] color="#D0D7DE"
+    tag name=FrontFace sel=faces.front[0] color="#D0D7DE"
+    tag name=BackFace sel=faces.back[0] color="#D0D7DE"
+    tag name=LeftFace sel=faces.left[0] color="#D0D7DE"
+    tag name=RightFace sel=faces.right[0] color="#D0D7DE"
+endpart
+
+// 2. Stationary crank bearing collar and central pivot shaft
+part name=CrankBearing material="Brass" color="#F4D03F"
+    .translate = ((0, 0, $base_thk))
+
+    bom
+        params descrip="Crank Bearing Collar"
+        params material="Brass"
+    endbom
+
+    sketch name=BearingProfile
+        circle mode=cr centre=(0, 0) radius=$bearing_r
+        circle mode=cr centre=(0, 0) radius=$bore_r
+    endsketch
+
+    extrude profile=#BearingProfile distance=$crank_gap mode=add
+
+    tag name=TopFace sel=faces.top[0] color="#F4D03F"
+    tag name=BotFace sel=faces.bottom[0] color="#F4D03F"
+endpart
+
+part name=CrankShaft material="Steel" color="#F4D03F"
+    .translate = ((0, 0, $base_thk))
+
+    bom
+        params descrip="Crank Pivot Shaft"
+        params material="Hardened Steel"
+    endbom
+
+    cylinder radius=$shaft_r height=@($crank_gap + $disc_thk)
+
+    tag name=TopFace sel=faces.top[0] color="#F4D03F"
+    tag name=BotFace sel=faces.bottom[0] color="#F4D03F"
+endpart
+
+// 3. Parallel linear guide rails
+part name=GuideRail material="AnodizedAluminium" color="#2E86DE" qty=2
+    .translate = (($rail_cx, ($index * 2 - 3) * $rail_cy, $base_thk))
+
+    bom
+        params descrip="Linear Guide Rail"
+        params material="Anodized Blue Aluminum"
+    endbom
+
+    sketch name=RailProfile
+        rect mode=2p p1=(-$rail_len / 2, -$rail_wid / 2) p2=($rail_len / 2, $rail_wid / 2) fr=2
+    endsketch
+
+    extrude profile=#RailProfile distance=$rail_h mode=add
+
+    tag name=TopFace sel=faces.top[0] color="#2E86DE"
+    tag name=BotFace sel=faces.bottom[0] color="#2E86DE"
+    tag name=FrontFace sel=faces.front[0] color="#2E86DE"
+    tag name=BackFace sel=faces.back[0] color="#2E86DE"
+    tag name=LeftFace sel=faces.left[0] color="#2E86DE"
+    tag name=RightFace sel=faces.right[0] color="#2E86DE"
+endpart
+
+// 4. Rotating crank disc (with counterweight/balance holes to show rotation)
+part name=CrankDisc material="Bronze" color="#FF8C00"
+    .translate = ((0, 0, $disc_z))
+    .rz = $theta
+
+    bom
+        params descrip="Rotating Crank Disc"
+        params material="Bronze"
+    endbom
+
+    sketch name=DiscProfile
+        circle mode=cr centre=(0, 0) radius=$disc_radius
+        circle mode=cr centre=(0, 0) radius=$bore_r
+        circle mode=cr centre=($cweight_x, 0) radius=$cweight_r
+        circle mode=cr centre=($bal_x, $bal_y) radius=$bal_r
+        circle mode=cr centre=($bal_x, -$bal_y) radius=$bal_r
+    endsketch
+
+    extrude profile=#DiscProfile distance=$disc_thk mode=add
+
+    tag name=TopFace sel=faces.top[0] color="#FF8C00"
+    tag name=BotFace sel=faces.bottom[0] color="#FF8C00"
+endpart
+
+// 5. Eccentric drive pin at (R * cos(theta), R * sin(theta))
+part name=DrivePin material="Steel" color="#E74C3C"
+    .translate = (($pin_x, $pin_y, $disc_top_z))
+
+    bom
+        params descrip="Eccentric Drive Pin"
+        params material="Red Oxide Steel"
+    endbom
+
+    cylinder radius=$pin_radius height=$pin_h
+
+    tag name=TopFace sel=faces.top[0] color="#E74C3C"
+    tag name=BotFace sel=faces.bottom[0] color="#E74C3C"
+endpart
+
+// 6. Slotted reciprocating yoke translating horizontally by x = R * cos(theta)
+part name=ReciprocatingYoke material="Aluminium" color="#2ECC71"
+    .translate = (($yoke_x, 0, $yoke_z))
+
+    bom
+        params descrip="Slotted Reciprocating Yoke"
+        params material="Aluminum"
+    endbom
+
+    sketch name=YokeProfile
+        pline closed=true pointlist=[(-$yoke_hx, -$yoke_hy), ($yoke_hx, -$yoke_hy), ($yoke_hx, -$stem_hy), ($stem_end_x, -$stem_hy), ($stem_end_x, $stem_hy), ($yoke_hx, $stem_hy), ($yoke_hx, $yoke_hy), (-$yoke_hx, $yoke_hy)]
+        rect mode=2p p1=(-$slot_w / 2, -$slot_h / 2) p2=($slot_w / 2, $slot_h / 2) fr=$slot_fr
+    endsketch
+
+    extrude profile=#YokeProfile distance=$yoke_thk mode=add
+
+    tag name=TopFace sel=faces.top[0] color="#2ECC71"
+    tag name=BotFace sel=faces.bottom[0] color="#2ECC71"
+    tag name=FrontFace sel=faces.front[0] color="#2ECC71"
+    tag name=BackFace sel=faces.back[0] color="#2ECC71"
+    tag name=LeftFace sel=faces.left[0] color="#2ECC71"
+    tag name=RightFace sel=faces.right[0] color="#2ECC71"
+endpart

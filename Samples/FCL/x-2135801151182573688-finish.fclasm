@@ -1,0 +1,385 @@
+#Env Assembly
+
+// ============================================================================
+// Closed-Loop V-Guide Pallet Shuttle Track Assembly (Self-Contained Concept)
+// Config 1: straight_len = 800 mm, curve_r = 200 mm, 3 carriages
+// Config 2: straight_len = 600 mm, curve_r = 240 mm, 4 carriages
+// ============================================================================
+
+param config_id:number=1 input=true name="Configuration (1=800/R200/3C, 2=600/R240/4C)" group="Configuration" min=1 max=2 step=1
+param rail_h:number=16 input=true name="Rail Height" group="Rail" unit="mm" min=12 max=24 step=2
+param rail_flat_w:number=16 input=true name="Rail Flat Width" group="Rail" unit="mm" min=12 max=24 step=2
+param stanchion_h:number=35 input=true name="Stanchion Height" group="Structure" unit="mm" min=25 max=60 step=5
+param base_thk:number=15 input=true name="Base Plate Thickness" group="Structure" unit="mm" min=10 max=25 step=1
+param carr_len:number=140 input=true name="Carriage Length" group="Carriage" unit="mm" min=120 max=180 step=5
+param carr_wid:number=110 input=true name="Carriage Width" group="Carriage" unit="mm" min=90 max=140 step=5
+param carr_thk:number=14 input=true name="Carriage Thickness" group="Carriage" unit="mm" min=10 max=22 step=2
+param roller_od:number=36 input=true name="V-Roller OD" group="Roller" unit="mm" min=28 max=44 step=2
+
+// Configuration-driven track parameters
+params straight_len=@If(@Eq(@Round($config_id,0),1,0),800,600)
+params curve_r=@If(@Eq(@Round($config_id,0),1,0),200,240)
+params carriage_count=@If(@Eq(@Round($config_id,0),1,0),3,4)
+params half_straight=@($straight_len/2)
+
+// Rail & Z-stack shared interface parameters
+params rail_half_h=@($rail_h/2)
+params rail_flat_half_w=@($rail_flat_w/2)
+params rail_apex_trunc=0.5
+params rail_apex_half_w=@($rail_flat_half_w+$rail_half_h-$rail_apex_trunc)
+params rail_z_bot=@($base_thk+$stanchion_h)
+params rail_z_mid=@($rail_z_bot+$rail_half_h)
+
+// Base plate & stanchion shared geometry
+params base_margin=22
+params base_r=@($curve_r+$base_margin)
+params base_cut_r=@($curve_r-85)
+params st_straight_x=@($half_straight*0.5)
+
+// Roller, hub, pin, carriage & dowel shared interface parameters
+params roller_r_od=@($roller_od/2)
+params roller_groove_depth=@($rail_half_h-1.5)
+params roller_r_root=@($roller_r_od-$roller_groove_depth)
+params roller_dy=@($rail_flat_half_w+$rail_half_h+$roller_r_root)
+params roller_hub_r=@($roller_r_root-2.0)
+params pin_r=5.0
+params roller_span_x=64
+params roller_dx=@($roller_span_x/2)
+params carr_z_bot_local=@($rail_half_h+4)
+params carr_z_top_local=@($carr_z_bot_local+$carr_thk)
+params dowel_dx=@($carr_len/2-18)
+params dowel_dy=@($carr_wid/2-17)
+
+// Curved-end carriage center radius (splits chordal sagitta across inner/outer rollers)
+params carr_curve_r=@Sqrt($curve_r*$curve_r-$roller_dx*$roller_dx)
+
+// Carriage placement coordinates for Config 1 (3 carriages) and Config 2 (4 carriages)
+params c1_x=@If(@Eq(@Round($config_id,0),1,0),-120,0)
+params c1_y=$curve_r
+params c1_rot=0
+
+params c2_x=@If(@Eq(@Round($config_id,0),1,0),120,0)
+params c2_y=@(-$curve_r)
+params c2_rot=180
+
+params c3_deg=-35
+params c3_x=@($half_straight+$carr_curve_r*@CosDeg($c3_deg))
+params c3_y=@($carr_curve_r*@SinDeg($c3_deg))
+params c3_rot=@($c3_deg+90)
+
+params c4_deg=145
+params c4_x=@(-$half_straight+$carr_curve_r*@CosDeg($c4_deg))
+params c4_y=@($carr_curve_r*@SinDeg($c4_deg))
+params c4_rot=@($c4_deg+90)
+
+// Partial cutaway protective skirt shared clearance parameters
+params carr_max_r=@Sqrt(($carr_len/2)*($carr_len/2)+($carr_curve_r+$carr_wid/2)*($carr_curve_r+$carr_wid/2))
+params skirt_in_r=@($carr_max_r+6)
+params skirt_wall=6
+params skirt_out_r=@($skirt_in_r+$skirt_wall)
+params skirt_flange_in_r=@($curve_r+14)
+params skirt_lip_in_r=@($skirt_in_r-16)
+params skirt_h=@($stanchion_h+$rail_half_h+$carr_z_top_local+8)
+
+// ============================================================================
+// 1. Anodized Dark-Gray Aluminum Base Plate (Oval Ring-Deck)
+// ============================================================================
+part name=BasePlate material="AnodizedAluminium" color="#696969"
+    sketch name=BaseRect
+        rect mode=plw point1=(-$half_straight,-$base_r) length=$straight_len width=@(2*$base_r)
+    endsketch
+    extrude profile=#BaseRect distance=$base_thk mode=Add
+
+    sketch name=BaseEndR
+        circle mode=cr centre=($half_straight,0) radius=$base_r
+    endsketch
+    extrude profile=#BaseEndR distance=$base_thk mode=Add
+
+    sketch name=BaseEndL
+        circle mode=cr centre=(-$half_straight,0) radius=$base_r
+    endsketch
+    extrude profile=#BaseEndL distance=$base_thk mode=Add
+
+    sketch name=CutRect on=@PlaneVor(((0,0,1)),(0,0,-1))
+        rect mode=plw point1=(-$half_straight,-$base_cut_r) length=$straight_len width=@(2*$base_cut_r)
+    endsketch
+    extrude profile=#CutRect distance=@($base_thk+2) mode=cut
+
+    sketch name=CutEndR on=@PlaneVor(((0,0,1)),(0,0,-1))
+        circle mode=cr centre=($half_straight,0) radius=$base_cut_r
+    endsketch
+    extrude profile=#CutEndR distance=@($base_thk+2) mode=cut
+
+    sketch name=CutEndL on=@PlaneVor(((0,0,1)),(0,0,-1))
+        circle mode=cr centre=(-$half_straight,0) radius=$base_cut_r
+    endsketch
+    extrude profile=#CutEndL distance=@($base_thk+2) mode=cut
+
+    tag name=BaseTop sel=faces.top color="dimgray"
+    tag name=BaseBot sel=faces.bottom color="dimgray"
+
+    bom
+        params descrip="Track Base Plate (Oval Ring-Deck)", material="6061-T6 Aluminum, Dark-Gray Anodized", density=2700
+    endbom
+endpart
+
+// ============================================================================
+// 2. 10 Machined Mounting Stanchions (4 on Straight Spans, 6 on Curved Ends)
+// ============================================================================
+part name=Stanchion material="Aluminium" color="#C0C0C0" qty=10
+    .rz = @CHOOSE($index, 0, 0, 0, 0, 30, 90, 150, 210, 270, 330)
+    .translate = ((
+        @CHOOSE($index, -$st_straight_x, $st_straight_x, -$st_straight_x, $st_straight_x, $half_straight+$curve_r*@CosDeg(-60), $half_straight+$curve_r, $half_straight+$curve_r*@CosDeg(60), -$half_straight+$curve_r*@CosDeg(120), -$half_straight-$curve_r, -$half_straight+$curve_r*@CosDeg(240)),
+        @CHOOSE($index, $curve_r, $curve_r, -$curve_r, -$curve_r, $curve_r*@SinDeg(-60), 0, $curve_r*@SinDeg(60), $curve_r*@SinDeg(120), 0, $curve_r*@SinDeg(240)),
+        $base_thk
+    ))
+
+    sketch name=StanFoot
+        rect mode=plw point1=(-17,-13) length=34 width=26 filletradius=4
+    endsketch
+    extrude profile=#StanFoot distance=8 mode=Add
+
+    sketch name=StanCol on=@PlaneVor(((0,0,1)),(0,0,8))
+        rect mode=plw point1=(-11,-7) length=22 width=14 filletradius=2
+    endsketch
+    extrude profile=#StanCol distance=@($stanchion_h-8) mode=Add
+
+    tag name=StanTop sel=faces.top color="silver"
+    tag name=StanFront sel=faces.front color="silver"
+
+    bom
+        params descrip="Machined Rail Mounting Stanchion", material="6061-T6 Aluminum, Clear Anodized", density=2700
+    endbom
+endpart
+
+// ============================================================================
+// 3. Closed-Loop Steel Double-V Guide Rails (2 Straight + 2 Semicircular Ends)
+// ============================================================================
+part name=StraightRail material="StainlessSteel" color="#B0C4DE" qty=2
+    .ry = 90
+    .translate = ((-$half_straight, @If(@Eq($index,1,0),$curve_r,-$curve_r), $rail_z_mid))
+
+    sketch name=StraightRailSec
+        polygon pointlist=[
+            (-$rail_half_h,-$rail_flat_half_w),
+            (-$rail_apex_trunc,-$rail_apex_half_w),
+            ($rail_apex_trunc,-$rail_apex_half_w),
+            ($rail_half_h,-$rail_flat_half_w),
+            ($rail_half_h,$rail_flat_half_w),
+            ($rail_apex_trunc,$rail_apex_half_w),
+            (-$rail_apex_trunc,$rail_apex_half_w),
+            (-$rail_half_h,$rail_flat_half_w)
+        ]
+    endsketch
+    extrude profile=#StraightRailSec distance=$straight_len mode=Add
+
+    tag name=StrRailTop sel=faces.top color="lightsteelblue"
+    tag name=StrRailFront sel=faces.front color="slategray"
+
+    bom
+        params descrip="Straight Double-V Guide Rail", material="Hardened Bearing Steel", density=7850
+    endbom
+endpart
+
+part name=CurvedRail material="StainlessSteel" color="#B0C4DE" qty=2
+    .rx = 90
+    .rz = @If(@Eq($index,1,0),-90,90)
+    .translate = ((@If(@Eq($index,1,0),$half_straight,-$half_straight), 0, $rail_z_mid))
+
+    sketch name=CurvedRailSec
+        polygon pointlist=[
+            ($curve_r-$rail_flat_half_w,-$rail_half_h),
+            ($curve_r+$rail_flat_half_w,-$rail_half_h),
+            ($curve_r+$rail_apex_half_w,-$rail_apex_trunc),
+            ($curve_r+$rail_apex_half_w,$rail_apex_trunc),
+            ($curve_r+$rail_flat_half_w,$rail_half_h),
+            ($curve_r-$rail_flat_half_w,$rail_half_h),
+            ($curve_r-$rail_apex_half_w,$rail_apex_trunc),
+            ($curve_r-$rail_apex_half_w,-$rail_apex_trunc)
+        ]
+    endsketch
+    revolve profile=#CurvedRailSec angle=180 axis=((0,1,0)) mode=Add
+
+    tag name=CurvRailTop sel=faces.top color="lightsteelblue"
+    tag name=CurvRailFront sel=faces.front color="slategray"
+
+    bom
+        params descrip="Semicircular Double-V Guide Rail (180 deg)", material="Hardened Bearing Steel", density=7850
+    endbom
+endpart
+
+// ============================================================================
+// 4. Blue-Anodized Pallet Carriages with 4 Brass-Hub V-Rollers & Dowels
+// ============================================================================
+assembly name=PalletCarriage qty=$carriage_count
+    .rz = @CHOOSE($index, $c1_rot, $c2_rot, $c3_rot, $c4_rot)
+    .translate = ((
+        @CHOOSE($index, $c1_x, $c2_x, $c3_x, $c4_x),
+        @CHOOSE($index, $c1_y, $c2_y, $c3_y, $c4_y),
+        $rail_z_mid
+    ))
+
+    part name=CarriagePlate material="AnodizedAluminium" color="#1E90FF"
+        sketch name=PlateSketch on=@PlaneVor(((0,0,1)),(0,0,$carr_z_bot_local))
+            rect mode=plw point1=(-$carr_len/2,-$carr_wid/2) length=$carr_len width=$carr_wid filletradius=6
+            rect mode=plw point1=(-22,-12) length=44 width=24 filletradius=4
+        endsketch
+        extrude profile=#PlateSketch distance=$carr_thk mode=Add
+
+        tag name=CarrTop sel=faces.top color="dodgerblue"
+        tag name=CarrFront sel=faces.front color="dodgerblue"
+        tag name=CarrRight sel=faces.right color="dodgerblue"
+
+        bom
+            params descrip="140x110 mm Pallet Carriage Plate", material="6061-T6 Aluminum, Blue Anodized", density=2700
+        endbom
+    endpart
+
+    part name=V_RollerTyre material="Rubber" color="#C0C0C0" qty=4
+        .rx = 90
+        .translate = ((
+            @CHOOSE($index, $roller_dx, -$roller_dx, $roller_dx, -$roller_dx),
+            @CHOOSE($index, $roller_dy, $roller_dy, -$roller_dy, -$roller_dy),
+            0
+        ))
+
+        sketch name=RollerSec
+            polygon pointlist=[
+                ($roller_hub_r,-$rail_half_h),
+                ($roller_r_od,-$rail_half_h),
+                ($roller_r_od,-$roller_groove_depth),
+                ($roller_r_root,0),
+                ($roller_r_od,$roller_groove_depth),
+                ($roller_r_od,$rail_half_h),
+                ($roller_hub_r,$rail_half_h)
+            ]
+        endsketch
+        revolve profile=#RollerSec angle=360 axis=((0,1,0)) mode=Add
+
+        tag name=RollerTop sel=faces.top color="silver"
+
+        bom
+            params descrip="90-deg V-Groove Guide Roller Tyre", material="Hardened Bearing Steel", density=7850
+        endbom
+    endpart
+
+    part name=BrassHub material="Brass" qty=4
+        .rx = 90
+        .translate = ((
+            @CHOOSE($index, $roller_dx, -$roller_dx, $roller_dx, -$roller_dx),
+            @CHOOSE($index, $roller_dy, $roller_dy, -$roller_dy, -$roller_dy),
+            0
+        ))
+
+        sketch name=HubSec
+            polygon pointlist=[
+                ($pin_r,-$rail_half_h-0.5),
+                ($roller_hub_r,-$rail_half_h-0.5),
+                ($roller_hub_r,$rail_half_h),
+                ($roller_hub_r+2.0,$rail_half_h),
+                ($roller_hub_r+2.0,$carr_z_bot_local),
+                ($pin_r,$carr_z_bot_local)
+            ]
+        endsketch
+        revolve profile=#HubSec angle=360 axis=((0,1,0)) mode=Add
+
+        tag name=HubTop sel=faces.top color="goldenrod"
+        tag name=HubFront sel=faces.front color="goldenrod"
+
+        bom
+            params descrip="Stepped Roller Bearing Hub & Standoff", material="C36000 Free-Machining Brass", density=8500
+        endbom
+    endpart
+
+    part name=ShoulderPin material="StainlessSteel" color="#696969" qty=4
+        .translate = ((
+            @CHOOSE($index, $roller_dx, -$roller_dx, $roller_dx, -$roller_dx),
+            @CHOOSE($index, $roller_dy, $roller_dy, -$roller_dy, -$roller_dy),
+            0
+        ))
+
+        sketch name=PinHead on=@PlaneVor(((0,0,1)),(0,0,-$rail_half_h-3.0))
+            circle mode=cr centre=(0,0) radius=@($pin_r+2.5)
+        endsketch
+        extrude profile=#PinHead distance=2.5 mode=Add
+
+        sketch name=PinShaft on=@PlaneVor(((0,0,1)),(0,0,-$rail_half_h-0.5))
+            circle mode=cr centre=(0,0) radius=$pin_r
+        endsketch
+        extrude profile=#PinShaft distance=@($carr_z_top_local+$rail_half_h+0.5) mode=Add
+
+        tag name=PinTop sel=faces.top color="dimgray"
+
+        bom
+            params descrip="Roller Shoulder Pin", material="Alloy Steel", density=7850
+        endbom
+    endpart
+
+    part name=LocatorDowel material="StainlessSteel" color="#C0C0C0" qty=4
+        .translate = ((
+            @CHOOSE($index, $dowel_dx, -$dowel_dx, $dowel_dx, -$dowel_dx),
+            @CHOOSE($index, $dowel_dy, $dowel_dy, -$dowel_dy, -$dowel_dy),
+            0
+        ))
+
+        sketch name=DowelBase on=@PlaneVor(((0,0,1)),(0,0,$carr_z_top_local))
+            circle mode=cr centre=(0,0) radius=6
+        endsketch
+        extrude profile=#DowelBase distance=2 mode=Add
+
+        sketch name=DowelPin on=@PlaneVor(((0,0,1)),(0,0,$carr_z_top_local+2))
+            circle mode=cr centre=(0,0) radius=4
+        endsketch
+        extrude profile=#DowelPin distance=12 mode=Add
+        chamfer3d edge="edges.top[0]" distance=1.2
+
+        tag name=DowelTop sel=faces.top color="silver"
+
+        bom
+            params descrip="Workpiece Locator Dowel Pin", material="Hardened Stainless Steel", density=7900
+        endbom
+    endpart
+endassembly
+
+// ============================================================================
+// 5. Partial Cutaway Protective Skirt Over +X Curved End
+//    Full-height hood (-5 deg to +90 deg); cutaway curb (-90 deg to -5 deg)
+// ============================================================================
+part name=ProtectiveSkirt material="PowderCoated" color="#FFA500"
+    .rx = 90
+    .rz = -5
+    .translate = (($half_straight, 0, $base_thk))
+
+    sketch name=SkirtHoodSec
+        polygon pointlist=[
+            ($skirt_flange_in_r,0),
+            ($skirt_out_r,0),
+            ($skirt_out_r,$skirt_h),
+            ($skirt_lip_in_r,$skirt_h),
+            ($skirt_lip_in_r,$skirt_h-6),
+            ($skirt_in_r,$skirt_h-6),
+            ($skirt_in_r,6),
+            ($skirt_flange_in_r,6)
+        ]
+    endsketch
+    revolve profile=#SkirtHoodSec angle=95 axis=((0,1,0)) mode=Add
+
+    sketch name=SkirtCurbSec
+        polygon pointlist=[
+            ($skirt_flange_in_r,0),
+            ($skirt_out_r,0),
+            ($skirt_out_r,14),
+            ($skirt_in_r,14),
+            ($skirt_in_r,6),
+            ($skirt_flange_in_r,6)
+        ]
+    endsketch
+    revolve profile=#SkirtCurbSec angle=85 axis=((0,-1,0)) mode=Add
+
+    tag name=SkirtTop sel=faces.top color="orange"
+    tag name=SkirtFront sel=faces.front color="orange"
+
+    bom
+        params descrip="Partial Cutaway Curved End Protective Skirt", material="5052 Aluminum, Safety-Orange Powder Coat", density=2680
+    endbom
+endpart

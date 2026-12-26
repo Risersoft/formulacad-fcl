@@ -1,0 +1,235 @@
+#Env Assembly
+
+param cam_angle:number=60 input=true name="Cam Rotation Angle" group="Kinematics" unit="deg" min=0 max=360 step=15
+param cam_lift:number=16 input=true name="Cam Total Lift" group="Cam Lift Law" unit="mm" min=6 max=24 step=2
+param cam_skew:number=0.20 input=true name="Cam Asymmetry (Skew)" group="Cam Lift Law" min=-0.30 max=0.30 step=0.05
+param pivot_ratio:number=1.25 input=true name="Lever Pivot Ratio" group="Lever Mechanism" min=0.80 max=1.60 step=0.05
+param spring_free_len:number=82 input=true name="Spring Free Length" group="Compression Spring" unit="mm" min=55 max=105 step=1
+
+params base_thk=14, frame_thk=14, frame_h=128
+params cam_r_base=24, cam_arm=65, cam_z=72, cam_thk=14
+params roller_r=9, pin_r=4, pivot_pin_r=5
+params lever_h=16, lever_thk=8
+params spring_seat_h=6, spring_cap_h=5, spring_mean_r=12, spring_wire_r=2.2, spring_turns=5.5, spring_y=20
+params cam_front_y=20, lever_front_y=30, wall_back_y=52
+
+params cam_x=@(-$cam_arm), pivot_x=0
+params pivot_z=@($cam_z + $cam_r_base + $roller_r)
+params spring_arm=@($cam_arm * $pivot_ratio)
+params spring_x=@($pivot_x + $spring_arm)
+params frame_xmin=-150, frame_xmax=@($cam_arm * 1.60 + 62)
+
+params s_cam=@SinDeg($cam_angle), c_cam=@CosDeg($cam_angle)
+params cam_r_cur=@($cam_r_base + $cam_lift * 0.5 * (1 - $c_cam) * (1 + $cam_skew * $s_cam))
+params cam_dr_cur=@($cam_lift * 0.5 * ($s_cam * (1 + $cam_skew * $s_cam) + (1 - $c_cam) * $cam_skew * $c_cam))
+params slope_ratio=@($cam_dr_cur / $cam_r_cur)
+params sec_arg=@(1 + $slope_ratio * $slope_ratio)
+params sec_val=@Sqrt($sec_arg)
+params roller_z=@($cam_z + $cam_r_cur + $roller_r * $sec_val)
+
+params sin_phi_raw=@(($roller_z - $pivot_z) / $cam_arm)
+params sin_phi=@Clamp($sin_phi_raw, -0.8, 0.8)
+params lever_phi=@ASinDeg($sin_phi)
+params cos_phi=@CosDeg($lever_phi)
+params roller_x=@($pivot_x - $cam_arm * $cos_phi)
+
+params spring_pin_x=@($pivot_x + $spring_arm * $cos_phi)
+params spring_pin_z=@($pivot_z - $spring_arm * $sin_phi)
+params spring_z0=@($base_thk + $spring_seat_h)
+params spring_avail_h=@($spring_pin_z - $lever_h / 2 - $spring_cap_h - $spring_z0)
+params spring_h_clamped=@Min($spring_free_len, $spring_avail_h)
+params spring_h=@Max(30, $spring_h_clamped)
+params spring_deflection=@Max(0, $spring_free_len - $spring_avail_h)
+
+part name=BasePlate material="PowderCoated" color="#2F4F4F"
+    sketch name=BaseSketch
+        rect mode=plw point1=($frame_xmin, -12) length=@($frame_xmax - $frame_xmin) width=70 filletradius=6
+        rect mode=plw point1=(-138, -6) length=24 width=10 filletradius=4
+        rect mode=plw point1=($frame_xmax - 34, -6) length=24 width=10 filletradius=4
+    endsketch
+    extrude profile=#BaseSketch distance=$base_thk mode=add
+    tag name=BaseTop sel=faces.top color="darkslategray"
+    tag name=BaseBottom sel=faces.bottom color="darkslategray"
+    tag name=BaseFront sel=faces.front color="darkslategray"
+    tag name=BaseBack sel=faces.back color="darkslategray"
+    tag name=BaseLeft sel=faces.left color="darkslategray"
+    tag name=BaseRight sel=faces.right color="darkslategray"
+endpart
+
+part name=FrameWall material="PowderCoated" color="#778899"
+    .rx = 90
+    .translate = ((0, $wall_back_y, $base_thk))
+
+    sketch name=WallSketch
+        rect mode=plw point1=($frame_xmin, 0) length=@($frame_xmax - $frame_xmin) width=$frame_h
+        rect mode=plw point1=($spring_x - 7, 14) length=14 width=92 filletradius=6
+    endsketch
+    extrude profile=#WallSketch distance=$frame_thk mode=add
+    tag name=WallTop sel=faces.top color="lightslategray"
+    tag name=WallBottom sel=faces.bottom color="lightslategray"
+    tag name=WallFront sel=faces.front color="lightslategray"
+    tag name=WallBack sel=faces.back color="lightslategray"
+    tag name=WallLeft sel=faces.left color="lightslategray"
+    tag name=WallRight sel=faces.right color="lightslategray"
+endpart
+
+part name=CamShaft material="Steel" color="#C0C0C0"
+    .rx = -90
+    .translate = (($cam_x, 3, $cam_z))
+    cylinder radius=$pivot_pin_r height=50
+    tag name=CamShaftF0 sel=faces[0] color="silver"
+    tag name=CamShaftF1 sel=faces[1] color="silver"
+    tag name=CamShaftF2 sel=faces[2] color="silver"
+endpart
+
+part name=PivotPin material="Steel" color="#C0C0C0"
+    .rx = -90
+    .translate = (($pivot_x, 20, $pivot_z))
+    cylinder radius=$pivot_pin_r height=33
+    tag name=PivotPinF0 sel=faces[0] color="silver"
+    tag name=PivotPinF1 sel=faces[1] color="silver"
+    tag name=PivotPinF2 sel=faces[2] color="silver"
+endpart
+
+part name=SpringSeat material="Aluminium" color="#008080"
+    .translate = (($spring_x, $spring_y, $base_thk))
+    cylinder radius=@($spring_mean_r + $spring_wire_r + 2.5) height=$spring_seat_h
+    tag name=SeatF0 sel=faces[0] color="teal"
+    tag name=SeatF1 sel=faces[1] color="teal"
+    tag name=SeatF2 sel=faces[2] color="teal"
+endpart
+
+part name=SpringGuideRod material="StainlessSteel" color="#C0C0C0"
+    .translate = (($spring_x, $spring_y, $spring_z0))
+    cylinder radius=5.5 height=26
+    tag name=GuideF0 sel=faces[0] color="silver"
+    tag name=GuideF1 sel=faces[1] color="silver"
+    tag name=GuideF2 sel=faces[2] color="silver"
+endpart
+
+part name=VariableCamLobe material="Steel" color="#DC143C"
+    .rz = @(90 - $cam_angle)
+    .rx = 90
+    .translate = (($cam_x, $cam_front_y, $cam_z))
+
+    params r0=@($cam_r_base)
+    params r15=@($cam_r_base + $cam_lift * 0.5 * (1 - 0.965926) * (1 + $cam_skew * 0.258819))
+    params r30=@($cam_r_base + $cam_lift * 0.5 * (1 - 0.866025) * (1 + $cam_skew * 0.500000))
+    params r45=@($cam_r_base + $cam_lift * 0.5 * (1 - 0.707107) * (1 + $cam_skew * 0.707107))
+    params r60=@($cam_r_base + $cam_lift * 0.5 * (1 - 0.500000) * (1 + $cam_skew * 0.866025))
+    params r75=@($cam_r_base + $cam_lift * 0.5 * (1 - 0.258819) * (1 + $cam_skew * 0.965926))
+    params r90=@($cam_r_base + $cam_lift * 0.5 * (1 - 0.000000) * (1 + $cam_skew * 1.000000))
+    params r105=@($cam_r_base + $cam_lift * 0.5 * (1 + 0.258819) * (1 + $cam_skew * 0.965926))
+    params r120=@($cam_r_base + $cam_lift * 0.5 * (1 + 0.500000) * (1 + $cam_skew * 0.866025))
+    params r135=@($cam_r_base + $cam_lift * 0.5 * (1 + 0.707107) * (1 + $cam_skew * 0.707107))
+    params r150=@($cam_r_base + $cam_lift * 0.5 * (1 + 0.866025) * (1 + $cam_skew * 0.500000))
+    params r165=@($cam_r_base + $cam_lift * 0.5 * (1 + 0.965926) * (1 + $cam_skew * 0.258819))
+    params r180=@($cam_r_base + $cam_lift)
+    params r195=@($cam_r_base + $cam_lift * 0.5 * (1 + 0.965926) * (1 - $cam_skew * 0.258819))
+    params r210=@($cam_r_base + $cam_lift * 0.5 * (1 + 0.866025) * (1 - $cam_skew * 0.500000))
+    params r225=@($cam_r_base + $cam_lift * 0.5 * (1 + 0.707107) * (1 - $cam_skew * 0.707107))
+    params r240=@($cam_r_base + $cam_lift * 0.5 * (1 + 0.500000) * (1 - $cam_skew * 0.866025))
+    params r255=@($cam_r_base + $cam_lift * 0.5 * (1 + 0.258819) * (1 - $cam_skew * 0.965926))
+    params r270=@($cam_r_base + $cam_lift * 0.5 * (1 - 0.000000) * (1 - $cam_skew * 1.000000))
+    params r285=@($cam_r_base + $cam_lift * 0.5 * (1 - 0.258819) * (1 - $cam_skew * 0.965926))
+    params r300=@($cam_r_base + $cam_lift * 0.5 * (1 - 0.500000) * (1 - $cam_skew * 0.866025))
+    params r315=@($cam_r_base + $cam_lift * 0.5 * (1 - 0.707107) * (1 - $cam_skew * 0.707107))
+    params r330=@($cam_r_base + $cam_lift * 0.5 * (1 - 0.866025) * (1 - $cam_skew * 0.500000))
+    params r345=@($cam_r_base + $cam_lift * 0.5 * (1 - 0.965926) * (1 - $cam_skew * 0.258819))
+
+    sketch name=CamProfile
+        pline closed=true pointlist=[
+            @Polar($r0, 0), @Polar($r15, 15), @Polar($r30, 30), @Polar($r45, 45),
+            @Polar($r60, 60), @Polar($r75, 75), @Polar($r90, 90), @Polar($r105, 105),
+            @Polar($r120, 120), @Polar($r135, 135), @Polar($r150, 150), @Polar($r165, 165),
+            @Polar($r180, 180), @Polar($r195, 195), @Polar($r210, 210), @Polar($r225, 225),
+            @Polar($r240, 240), @Polar($r255, 255), @Polar($r270, 270), @Polar($r285, 285),
+            @Polar($r300, 300), @Polar($r315, 315), @Polar($r330, 330), @Polar($r345, 345)
+        ]
+        circle mode=cr centre=(0, 0) radius=$pivot_pin_r
+    endsketch
+    extrude profile=#CamProfile distance=$cam_thk mode=add
+    tag name=CamTop sel=faces.top color="crimson"
+    tag name=CamBottom sel=faces.bottom color="crimson"
+    tag name=CamFront sel=faces.front color="crimson"
+    tag name=CamBack sel=faces.back color="crimson"
+    tag name=CamLeft sel=faces.left color="crimson"
+    tag name=CamRight sel=faces.right color="crimson"
+endpart
+
+part name=FollowerLever material="PowderCoated" color="#4169E1"
+    .rz = @(-$lever_phi)
+    .rx = 90
+    .translate = (($pivot_x, $lever_front_y, $pivot_z))
+
+    sketch name=LeverProfile
+        rect mode=plw point1=(-$cam_arm - 10, -$lever_h / 2) length=@($cam_arm + $spring_arm + 20) width=$lever_h filletradius=6
+        circle mode=cr centre=(0, 0) radius=$pivot_pin_r
+        circle mode=cr centre=(-$cam_arm, 0) radius=$pin_r
+    endsketch
+    extrude profile=#LeverProfile distance=$lever_thk mode=add
+    tag name=LeverTop sel=faces.top color="royalblue"
+    tag name=LeverBottom sel=faces.bottom color="royalblue"
+    tag name=LeverFront sel=faces.front color="royalblue"
+    tag name=LeverBack sel=faces.back color="royalblue"
+    tag name=LeverLeft sel=faces.left color="royalblue"
+    tag name=LeverRight sel=faces.right color="royalblue"
+endpart
+
+part name=RollerWheel material="Steel" color="#FFD700"
+    .rx = 90
+    .translate = (($roller_x, $cam_front_y, $roller_z))
+
+    sketch name=RollerSketch
+        circle mode=cr centre=(0, 0) radius=$roller_r
+        circle mode=cr centre=(0, 0) radius=$pin_r
+    endsketch
+    extrude profile=#RollerSketch distance=$cam_thk mode=add
+    tag name=RollerF0 sel=faces[0] color="gold"
+    tag name=RollerF1 sel=faces[1] color="gold"
+    tag name=RollerF2 sel=faces[2] color="gold"
+    tag name=RollerF3 sel=faces[3] color="gold"
+endpart
+
+part name=RollerPin material="StainlessSteel" color="#C0C0C0"
+    .rx = -90
+    .translate = (($roller_x, 4, $roller_z))
+    cylinder radius=$pin_r height=28
+    tag name=RollerPinF0 sel=faces[0] color="silver"
+    tag name=RollerPinF1 sel=faces[1] color="silver"
+    tag name=RollerPinF2 sel=faces[2] color="silver"
+endpart
+
+part name=HelicalSpring material="StainlessSteel" color="#FF8C00"
+    .translate = (($spring_x, $spring_y, $spring_z0))
+
+    curve name=SpringPath
+        helix radius=$spring_mean_r height=$spring_h turns=$spring_turns
+    endcurve
+
+    sketch name=WireProfile on=@CurvePlane(#SpringPath)
+        circle mode=cr centre=(0, 0) radius=$spring_wire_r
+    endsketch
+
+    sweep name=SpringCoil profile=#WireProfile path=#SpringPath solid=true
+    tag name=SpringF0 sel=faces[0] color="darkorange"
+    tag name=SpringF1 sel=faces[1] color="darkorange"
+    tag name=SpringF2 sel=faces[2] color="darkorange"
+endpart
+
+part name=SpringTopCap material="Steel" color="#008080"
+    .translate = (($spring_x, $spring_y, $spring_z0 + $spring_h))
+    cylinder radius=@($spring_mean_r + $spring_wire_r + 2) height=$spring_cap_h
+    tag name=CapF0 sel=faces[0] color="teal"
+    tag name=CapF1 sel=faces[1] color="teal"
+    tag name=CapF2 sel=faces[2] color="teal"
+endpart
+
+part name=SpringGuidePin material="StainlessSteel" color="#C0C0C0"
+    .rx = -90
+    .translate = (($spring_x, $spring_y + 14, $spring_z0 + $spring_h + $spring_cap_h / 2))
+    cylinder radius=3.5 height=20
+    tag name=GuidePinF0 sel=faces[0] color="silver"
+    tag name=GuidePinF1 sel=faces[1] color="silver"
+    tag name=GuidePinF2 sel=faces[2] color="silver"
+endpart

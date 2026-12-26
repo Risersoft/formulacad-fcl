@@ -1,0 +1,681 @@
+#Env Assembly
+
+// ============================================================================
+// Parametric Cutaway Positive-Displacement External Gear Pump
+// Coordinate System: Z-UP; shaft axes along Y (drive nose toward -Y),
+//                    gear centers stacked along Z (+/- center_dist/2),
+//                    suction (-X) and discharge (+X) ports along X.
+// ============================================================================
+
+// --- Primary Coupled User Inputs ---
+param z_teeth:number=14 input=true name="Gear Tooth Count" group="Gear Geometry" min=10 max=24 step=1
+param mod:number=3.0 input=true name="Gear Module" group="Gear Geometry" unit="mm" min=2.5 max=5.0 step=0.5
+param face_width:number=24 input=true name="Gear Face Width" group="Gear Geometry" unit="mm" min=14 max=45 step=2
+param tip_clearance:number=0.20 input=true name="Radial Tip Clearance" group="Clearances" unit="mm" min=0.08 max=0.60 step=0.02
+param drive_angle:number=0 input=true name="Drive Rotation" group="Kinematics" unit="deg" min=0 max=60 step=5
+
+// --- Derived Gear, Clearance & Housing Parameters ---
+params pa_deg=20
+params center_dist=@($mod * $z_teeth)
+params pitch_rad=@($center_dist / 2)
+params tip_rad=@($mod * ($z_teeth / 2 + 1))
+params root_rad=@($mod * ($z_teeth / 2 - 1.25))
+params bore_rad=@($tip_rad + $tip_clearance)
+params axial_clearance=0.08
+params cavity_width=@($face_width + 2 * $axial_clearance)
+
+// --- Shaft, Keyway, Bushing & Packing Parameters ---
+params shaft_dia=@Round(@($center_dist * 0.38), 1)
+params shaft_rad=@($shaft_dia / 2)
+params nose_dia=@($shaft_dia - 1.5)
+params nose_rad=@($nose_dia / 2)
+params key_w=@Round(@($shaft_dia * 0.30), 1)
+params key_h=$key_w
+params bushing_wall=@Max(2.0, @Round(@($mod * 0.9), 1))
+params bushing_or=@($shaft_rad + $bushing_wall)
+params cover_thk=@Max(12, @Round(@($mod * 5.0), 1))
+params bushing_len_rear=@($cover_thk * 0.80)
+params bushing_len_drive=@($cover_thk * 0.45)
+params packing_len=@($cover_thk * 0.28)
+params seal_sleeve_len=@($cover_thk - $bushing_len_drive - $packing_len)
+
+// --- Seal Gland & Shaft Length Parameters ---
+params seal_or=@($bushing_or + 2.5)
+params gland_proj=8.0
+params seal_flange_r=@($seal_or + 3.5)
+params seal_flange_bolt_r=@($seal_or + 6.0)
+params shaft_nose_len=26.0
+params z_gear_start=@($bushing_len_rear + $axial_clearance)
+params z_gear_end=@($z_gear_start + $face_width)
+params z_seal_end=@($bushing_len_rear + $cavity_width + $cover_thk + $gland_proj + 3.0)
+params z_nose_end=@($z_seal_end + $shaft_nose_len)
+params nose_key_len=@($shaft_nose_len - 5.0)
+
+// --- Casing Wall, Blind Bolt/Dowel Holes, Mounting Base & Ports ---
+params wall_thk=@Max(12, @Round(@($mod * 5.0), 1))
+params bolt_circle_r=@($bore_rad + $wall_thk * 0.55)
+params casing_half_w=@($bolt_circle_r + $wall_thk * 0.65)
+params casing_half_h=@($center_dist / 2 + $bolt_circle_r + $wall_thk * 0.65)
+params casing_corner_r=@Round(@($wall_thk * 0.9), 1)
+params bolt_hole_r=@Max(2.5, @Round(@($mod * 1.1), 1))
+params bolt_shank_r=@($bolt_hole_r - 0.3)
+params bolt_head_r=@($bolt_hole_r + 1.8)
+params bolt_head_h=5.5
+params casing_hole_depth=@($cavity_width * 0.38)
+params bolt_casing_engage=@($cavity_width * 0.34)
+params dowel_r=@Max(2.5, @Round(@($mod * 1.0), 1))
+params dowel_x=@($bolt_circle_r * @CosDeg(30))
+params dowel_y=@($center_dist / 2 + $bolt_circle_r * @SinDeg(30))
+params dowel_depth_cover=@($cover_thk * 0.6)
+params dowel_depth_casing=@($cavity_width * 0.32)
+params dowel_len=@($dowel_depth_cover + $dowel_depth_casing)
+
+params foot_ext=13.0
+params foot_thk=8.0
+params foot_bolt_x=@($casing_half_w + $foot_ext * 0.52)
+params foot_bolt_y=@($cavity_width * 0.28)
+
+params port_neck_r=@Min(@($cavity_width / 2 - 0.4), @($cavity_width * 0.48))
+params port_bore_r=@($port_neck_r * 0.62)
+params flange_r=@($port_neck_r + 13.0)
+params flange_thk=@Max(8, @Round(@($mod * 3.0), 1))
+params port_neck_len=@Max(16, @Round(@($mod * 7.0), 1))
+params port_end_x=@($casing_half_w + $port_neck_len)
+params flange_bolt_bc=@($port_neck_r + 7.5)
+params flange_bolt_hole_r=@Max(2.2, @Round(@($mod * 0.85), 1))
+
+// --- Kinematic Mesh Phase ---
+params idler_mesh_offset=@If(@Eq(@Mod($z_teeth, 2), 0, 0.001), 180 / $z_teeth, 0)
+params idler_angle=@($idler_mesh_offset - $drive_angle)
+
+// ============================================================================
+// 1. Cast-Iron Sectioned Figure-Eight Pump Casing with Intact Base & Ports
+// ============================================================================
+part name=PumpCasing material="CastIron" color="#696969"
+    .rx = 90
+
+    sketch name=CasingBodySk on=@PlaneVor(((0,0,1)), (0, 0, -$cavity_width/2))
+        rect mode=2p p1=(-$casing_half_w, -$casing_half_h) p2=($casing_half_w, $casing_half_h) fr=$casing_corner_r
+    endsketch
+    extrude profile=#CasingBodySk distance=$cavity_width mode=add
+
+    sketch name=CasingFeetSk on=@PlaneVor(((0,0,1)), (0, 0, -$cavity_width/2))
+        rect mode=2p p1=(-$casing_half_w - $foot_ext, -$casing_half_h - $foot_thk) p2=($casing_half_w + $foot_ext, -$casing_half_h + $casing_corner_r * 0.5) fr=3
+    endsketch
+    extrude profile=#CasingFeetSk distance=$cavity_width mode=add
+
+    sketch name=FootHolesSk on=@PlaneVor(((0,1,0)), (0, -$casing_half_h + $casing_corner_r * 0.5 + 1, 0))
+        circle mode=cr c=(-$foot_bolt_x, -$foot_bolt_y) r=3.2
+        circle mode=cr c=(-$foot_bolt_x, $foot_bolt_y) r=3.2
+        circle mode=cr c=($foot_bolt_x, -$foot_bolt_y) r=3.2
+        circle mode=cr c=($foot_bolt_x, $foot_bolt_y) r=3.2
+    endsketch
+    extrude profile=#FootHolesSk distance=@($foot_thk + $casing_corner_r * 0.5 + 2) mode=cut
+
+    sketch name=TopBoreSk on=@PlaneVor(((0,0,1)), (0, 0, -$cavity_width/2 - 1))
+        circle mode=cr c=(0, $center_dist/2) r=$bore_rad
+    endsketch
+    extrude profile=#TopBoreSk distance=@($cavity_width + 2) mode=cut
+
+    sketch name=BotBoreSk on=@PlaneVor(((0,0,1)), (0, 0, -$cavity_width/2 - 1))
+        circle mode=cr c=(0, -$center_dist/2) r=$bore_rad
+    endsketch
+    extrude profile=#BotBoreSk distance=@($cavity_width + 2) mode=cut
+
+    sketch name=SuctionNeckSk on=@PlaneVor(((-1,0,0)), (-$casing_half_w + 4, 0, 0))
+        circle mode=cr c=(0,0) r=$port_neck_r
+    endsketch
+    extrude profile=#SuctionNeckSk distance=@($port_neck_len + 4) mode=add
+
+    sketch name=SuctionFlangeSk on=@PlaneVor(((-1,0,0)), (-$port_end_x + $flange_thk, 0, 0))
+        circle mode=cr c=(0,0) r=$flange_r
+        circle mode=cr c=($flange_bolt_bc * @CosDeg(45 + ($index - 1) * 90), $flange_bolt_bc * @SinDeg(45 + ($index - 1) * 90)) r=$flange_bolt_hole_r qty=4
+    endsketch
+    extrude profile=#SuctionFlangeSk distance=$flange_thk mode=add
+
+    sketch name=DischNeckSk on=@PlaneVor(((1,0,0)), ($casing_half_w - 4, 0, 0))
+        circle mode=cr c=(0,0) r=$port_neck_r
+    endsketch
+    extrude profile=#DischNeckSk distance=@($port_neck_len + 4) mode=add
+
+    sketch name=DischFlangeSk on=@PlaneVor(((1,0,0)), ($port_end_x - $flange_thk, 0, 0))
+        circle mode=cr c=(0,0) r=$flange_r
+        circle mode=cr c=($flange_bolt_bc * @CosDeg(45 + ($index - 1) * 90), $flange_bolt_bc * @SinDeg(45 + ($index - 1) * 90)) r=$flange_bolt_hole_r qty=4
+    endsketch
+    extrude profile=#DischFlangeSk distance=$flange_thk mode=add
+
+    sketch name=PortBoreSk on=@PlaneVor(((1,0,0)), (-$port_end_x - 2, 0, 0))
+        circle mode=cr c=(0,0) r=$port_bore_r
+    endsketch
+    extrude profile=#PortBoreSk distance=@(2 * $port_end_x + 4) mode=cut
+
+    sketch name=CasingFrontBlindHolesSk on=@PlaneVor(((0,0,1)), (0, 0, $cavity_width/2 - $casing_hole_depth))
+        circle mode=cr c=($bolt_circle_r * @CosDeg(($index - 1) * 60), $center_dist/2 + $bolt_circle_r * @SinDeg(($index - 1) * 60)) r=$bolt_shank_r qty=4
+        circle mode=cr c=($bolt_circle_r * @CosDeg(180 + ($index - 1) * 60), -$center_dist/2 + $bolt_circle_r * @SinDeg(180 + ($index - 1) * 60)) r=$bolt_shank_r qty=4
+        circle mode=cr c=(-$dowel_x * @If(@Eq($index, 1, 0.001), 1, -1), $dowel_y * @If(@Eq($index, 1, 0.001), 1, -1)) r=$dowel_r qty=2
+    endsketch
+    extrude profile=#CasingFrontBlindHolesSk distance=@($casing_hole_depth + 0.5) mode=cut
+
+    sketch name=CasingRearBlindHolesSk on=@PlaneVor(((0,0,1)), (0, 0, -$cavity_width/2 - 0.5))
+        circle mode=cr c=($bolt_circle_r * @CosDeg(($index - 1) * 60), $center_dist/2 + $bolt_circle_r * @SinDeg(($index - 1) * 60)) r=$bolt_shank_r qty=4
+        circle mode=cr c=($bolt_circle_r * @CosDeg(180 + ($index - 1) * 60), -$center_dist/2 + $bolt_circle_r * @SinDeg(180 + ($index - 1) * 60)) r=$bolt_shank_r qty=4
+        circle mode=cr c=(-$dowel_x * @If(@Eq($index, 1, 0.001), 1, -1), $dowel_y * @If(@Eq($index, 1, 0.001), 1, -1)) r=$dowel_r qty=2
+    endsketch
+    extrude profile=#CasingRearBlindHolesSk distance=@($casing_hole_depth + 0.5) mode=cut
+
+    sketch name=CasingCutawaySk on=@PlaneVor(((0,0,1)), (0, 0, 0))
+        rect mode=2p p1=(0, -$casing_half_h) p2=($port_end_x + 10, $casing_half_h + 15)
+    endsketch
+    extrude profile=#CasingCutawaySk distance=@($cavity_width/2 + 10) mode=cut
+
+    bom
+        params material="Cast Iron EN-GJL-250", descrip="Sectioned Figure-Eight Pump Casing"
+    endbom
+    tag name=CasingTop sel=faces.top color="dimgray"
+    tag name=CasingFront sel=faces.front color="dimgray"
+    tag name=CasingRight sel=faces.right color="dimgray"
+    tag name=CasingLeft sel=faces.left color="dimgray"
+endpart
+
+// ============================================================================
+// 2. Hardened Steel Meshed Spur Gears (Unsectioned for Cutaway Clarity)
+// ============================================================================
+part name=DriveGear material="Steel" color="#B0C4DE"
+    .rz = $drive_angle
+    .rx = 90
+    .translate = ((0, $face_width/2, $center_dist/2))
+
+    sketch name=DriveGearOuterSk
+        pline pointlist=@GearProfile($z_teeth, $mod, $pa_deg, false) closed=true
+    endsketch
+    extrude profile=#DriveGearOuterSk distance=$face_width mode=add
+
+    sketch name=DriveGearBoreSk on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        circle mode=cr c=(0,0) r=$shaft_rad
+    endsketch
+    extrude profile=#DriveGearBoreSk distance=@($face_width + 2) mode=cut
+
+    sketch name=DriveGearKeywaySk on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        rect mode=2p p1=($shaft_rad - 1, -$key_w/2) p2=($shaft_rad + $key_h/2 + 0.15, $key_w/2)
+    endsketch
+    extrude profile=#DriveGearKeywaySk distance=@($face_width + 2) mode=cut
+
+    bom
+        params material="Hardened Alloy Steel 8620", descrip="Drive Spur Gear"
+    endbom
+    tag name=DriveGearTop sel=faces.top color="lightsteelblue"
+    tag name=DriveGearFront sel=faces.front color="lightsteelblue"
+    tag name=DriveGearRight sel=faces.right color="lightsteelblue"
+endpart
+
+part name=IdlerGear material="Steel" color="#B0C4DE"
+    .rz = $idler_angle
+    .rx = 90
+    .translate = ((0, $face_width/2, -$center_dist/2))
+
+    sketch name=IdlerGearOuterSk
+        pline pointlist=@GearProfile($z_teeth, $mod, $pa_deg, false) closed=true
+    endsketch
+    extrude profile=#IdlerGearOuterSk distance=$face_width mode=add
+
+    sketch name=IdlerGearBoreSk on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        circle mode=cr c=(0,0) r=$shaft_rad
+    endsketch
+    extrude profile=#IdlerGearBoreSk distance=@($face_width + 2) mode=cut
+
+    bom
+        params material="Hardened Alloy Steel 8620", descrip="Idler Spur Gear"
+    endbom
+    tag name=IdlerGearTop sel=faces.top color="lightsteelblue"
+    tag name=IdlerGearFront sel=faces.front color="lightsteelblue"
+    tag name=IdlerGearRight sel=faces.right color="lightsteelblue"
+endpart
+
+// ============================================================================
+// 3. Keyed Drive Shaft, Drive Keys & Idler Shaft (Hardened Steel)
+// ============================================================================
+part name=DriveShaft material="Steel" color="#C0C0C0"
+    .rz = $drive_angle
+    .rx = 90
+    .translate = ((0, $cavity_width/2 + $bushing_len_rear, $center_dist/2))
+
+    sketch name=DriveShaftMainSk
+        circle mode=cr c=(0,0) r=$shaft_rad
+    endsketch
+    extrude profile=#DriveShaftMainSk distance=$z_seal_end mode=add
+
+    sketch name=DriveShaftNoseSk on=@PlaneVor(((0,0,1)), (0, 0, $z_seal_end - 2))
+        circle mode=cr c=(0,0) r=$nose_rad
+    endsketch
+    extrude profile=#DriveShaftNoseSk distance=@($shaft_nose_len + 2) mode=add
+
+    sketch name=ShaftGearKeywaySk on=@PlaneVor(((0,0,1)), (0, 0, $z_gear_start))
+        rect mode=2p p1=($shaft_rad - $key_h/2, -$key_w/2) p2=($shaft_rad + 2, $key_w/2)
+    endsketch
+    extrude profile=#ShaftGearKeywaySk distance=$face_width mode=cut
+
+    sketch name=ShaftNoseKeywaySk on=@PlaneVor(((0,0,1)), (0, 0, $z_seal_end + 3))
+        rect mode=2p p1=($nose_rad - $key_h/2, -$key_w/2) p2=($nose_rad + 2, $key_w/2)
+    endsketch
+    extrude profile=#ShaftNoseKeywaySk distance=$nose_key_len mode=cut
+
+    bom
+        params material="Hardened Alloy Steel 4140", descrip="Keyed Drive Shaft"
+    endbom
+    tag name=DriveShaftFront sel=faces.front color="silver"
+    tag name=DriveShaftTop sel=faces.top color="silver"
+    tag name=DriveShaftRight sel=faces.right color="silver"
+endpart
+
+part name=GearKey material="Steel" color="#4682B4"
+    .rz = $drive_angle
+    .rx = 90
+    .translate = ((0, $face_width/2, $center_dist/2))
+
+    sketch name=GearKeySk
+        rect mode=2p p1=($shaft_rad - $key_h/2, -$key_w/2) p2=($shaft_rad + $key_h/2, $key_w/2)
+    endsketch
+    extrude profile=#GearKeySk distance=$face_width mode=add
+
+    bom
+        params material="Hardened Tool Steel", descrip="Drive Gear Parallel Key"
+    endbom
+    tag name=GearKeyTop sel=faces.top color="steelblue"
+    tag name=GearKeyRight sel=faces.right color="steelblue"
+endpart
+
+part name=CouplingKey material="Steel" color="#4682B4"
+    .rz = $drive_angle
+    .rx = 90
+    .translate = ((0, $cavity_width/2 + $bushing_len_rear - ($z_seal_end + 3), $center_dist/2))
+
+    sketch name=CouplingKeySk
+        rect mode=2p p1=($nose_rad - $key_h/2, -$key_w/2) p2=($nose_rad + $key_h/2, $key_w/2)
+    endsketch
+    extrude profile=#CouplingKeySk distance=$nose_key_len mode=add
+
+    bom
+        params material="Hardened Tool Steel", descrip="Drive Nose Coupling Key"
+    endbom
+    tag name=CouplingKeyTop sel=faces.top color="steelblue"
+    tag name=CouplingKeyRight sel=faces.right color="steelblue"
+endpart
+
+part name=IdlerShaft material="Steel" color="#C0C0C0"
+    .rx = 90
+    .translate = ((0, $cavity_width/2 + $bushing_len_rear, -$center_dist/2))
+
+    sketch name=IdlerShaftSk
+        circle mode=cr c=(0,0) r=$shaft_rad
+    endsketch
+    extrude profile=#IdlerShaftSk distance=@($cavity_width + 2 * $bushing_len_rear) mode=add
+
+    bom
+        params material="Hardened Alloy Steel 4140", descrip="Idler Shaft"
+    endbom
+    tag name=IdlerShaftTop sel=faces.top color="silver"
+    tag name=IdlerShaftRight sel=faces.right color="silver"
+endpart
+
+// ============================================================================
+// 4. Bronze Bushings, Packing Rings & Sectioned Shaft Seal Gland
+// ============================================================================
+part name=RearDriveBushing material="Bronze" color="#DAA520"
+    .rx = 90
+    .translate = ((0, $cavity_width/2 + $bushing_len_rear, $center_dist/2))
+
+    sketch name=RearDriveBushSk
+        circle mode=cr c=(0,0) r=$bushing_or
+        circle mode=cr c=(0,0) r=@($shaft_rad + 0.03)
+    endsketch
+    extrude profile=#RearDriveBushSk distance=$bushing_len_rear mode=add
+
+    bom
+        params material="Bearing Bronze SAE 660", descrip="Rear Drive Journal Bushing"
+    endbom
+    tag name=RDBushTop sel=faces.top color="goldenrod"
+    tag name=RDBushFront sel=faces.front color="goldenrod"
+endpart
+
+part name=RearIdlerBushing material="Bronze" color="#DAA520"
+    .rx = 90
+    .translate = ((0, $cavity_width/2 + $bushing_len_rear, -$center_dist/2))
+
+    sketch name=RearIdlerBushSk
+        circle mode=cr c=(0,0) r=$bushing_or
+        circle mode=cr c=(0,0) r=@($shaft_rad + 0.03)
+    endsketch
+    extrude profile=#RearIdlerBushSk distance=$bushing_len_rear mode=add
+
+    bom
+        params material="Bearing Bronze SAE 660", descrip="Rear Idler Journal Bushing"
+    endbom
+    tag name=RIBushTop sel=faces.top color="goldenrod"
+    tag name=RIBushFront sel=faces.front color="goldenrod"
+endpart
+
+part name=FrontDriveBushing material="Bronze" color="#DAA520"
+    .rx = 90
+    .translate = ((0, -$cavity_width/2, $center_dist/2))
+
+    sketch name=FrontDriveBushSk
+        circle mode=cr c=(0,0) r=$bushing_or
+        circle mode=cr c=(0,0) r=@($shaft_rad + 0.03)
+    endsketch
+    extrude profile=#FrontDriveBushSk distance=$bushing_len_drive mode=add
+
+    sketch name=FrontDriveBushCutSk on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        rect mode=2p p1=(0, -$bushing_or - 2) p2=($bushing_or + 2, $bushing_or + 2)
+    endsketch
+    extrude profile=#FrontDriveBushCutSk distance=@($bushing_len_drive + 2) mode=cut
+
+    bom
+        params material="Bearing Bronze SAE 660", descrip="Front Drive Journal Bushing (Sectioned)"
+    endbom
+    tag name=FDBushTop sel=faces.top color="goldenrod"
+    tag name=FDBushRight sel=faces.right color="goldenrod"
+    tag name=FDBushFront sel=faces.front color="goldenrod"
+endpart
+
+part name=FrontIdlerBushing material="Bronze" color="#DAA520"
+    .rx = 90
+    .translate = ((0, -$cavity_width/2, -$center_dist/2))
+
+    sketch name=FrontIdlerBushSk
+        circle mode=cr c=(0,0) r=$bushing_or
+        circle mode=cr c=(0,0) r=@($shaft_rad + 0.03)
+    endsketch
+    extrude profile=#FrontIdlerBushSk distance=$bushing_len_rear mode=add
+
+    sketch name=FrontIdlerBushCutSk on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        rect mode=2p p1=(0, -$bushing_or - 2) p2=($bushing_or + 2, $bushing_or + 2)
+    endsketch
+    extrude profile=#FrontIdlerBushCutSk distance=@($bushing_len_rear + 2) mode=cut
+
+    bom
+        params material="Bearing Bronze SAE 660", descrip="Front Idler Journal Bushing (Sectioned)"
+    endbom
+    tag name=FIBushTop sel=faces.top color="goldenrod"
+    tag name=FIBushRight sel=faces.right color="goldenrod"
+    tag name=FIBushFront sel=faces.front color="goldenrod"
+endpart
+
+part name=SealPacking material="Rubber" color="#000000"
+    .rx = 90
+    .translate = ((0, -($cavity_width/2 + $bushing_len_drive), $center_dist/2))
+
+    sketch name=SealPackRing1Sk
+        circle mode=cr c=(0,0) r=@($seal_or - 0.05)
+        circle mode=cr c=(0,0) r=@($shaft_rad + 0.05)
+    endsketch
+    extrude profile=#SealPackRing1Sk distance=@($packing_len * 0.45) mode=add
+
+    sketch name=SealPackRing2Sk on=@PlaneVor(((0,0,1)), (0, 0, $packing_len * 0.52))
+        circle mode=cr c=(0,0) r=@($seal_or - 0.05)
+        circle mode=cr c=(0,0) r=@($shaft_rad + 0.05)
+    endsketch
+    extrude profile=#SealPackRing2Sk distance=@($packing_len * 0.45) mode=add
+
+    sketch name=SealPackCutSk on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        rect mode=2p p1=(0, -$seal_or - 2) p2=($seal_or + 2, $seal_or + 2)
+    endsketch
+    extrude profile=#SealPackCutSk distance=@($packing_len + 2) mode=cut
+
+    bom
+        params material="PTFE-Graphite Braided Packing", descrip="Stuffing Box Packing Rings (Sectioned)"
+    endbom
+    tag name=SealPackRight sel=faces.right color="black"
+endpart
+
+part name=ShaftSealGland material="Bronze" color="#DAA520"
+    .rx = 90
+    .translate = ((0, -($cavity_width/2 + $bushing_len_drive + $packing_len), $center_dist/2))
+
+    sketch name=SealSleeveSk
+        circle mode=cr c=(0,0) r=@($seal_or - 0.08)
+        circle mode=cr c=(0,0) r=@($shaft_rad + 0.15)
+    endsketch
+    extrude profile=#SealSleeveSk distance=$seal_sleeve_len mode=add
+
+    sketch name=SealFlangePlateSk on=@PlaneVor(((0,0,1)), (0, 0, $seal_sleeve_len - 0.5))
+        rect mode=2p p1=(-$seal_flange_bolt_r - 4.5, -$seal_flange_r * 0.72) p2=($seal_flange_bolt_r + 4.5, $seal_flange_r * 0.72) fr=@($seal_flange_r * 0.65)
+        circle mode=cr c=(0,0) r=@($shaft_rad + 0.15)
+        circle mode=cr c=(-$seal_flange_bolt_r, 0) r=2.4
+    endsketch
+    extrude profile=#SealFlangePlateSk distance=@($gland_proj + 0.5) mode=add
+
+    sketch name=SealCutSk on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        rect mode=2p p1=(0, -$seal_flange_r - 4) p2=($seal_flange_bolt_r + 6, $seal_flange_r + 4)
+    endsketch
+    extrude profile=#SealCutSk distance=@($seal_sleeve_len + $gland_proj + 2) mode=cut
+
+    bom
+        params material="Bearing Bronze SAE 660", descrip="Bolted Shaft Seal Gland Follower (Sectioned)"
+    endbom
+    tag name=SealTop sel=faces.top color="goldenrod"
+    tag name=SealRight sel=faces.right color="goldenrod"
+    tag name=SealFront sel=faces.front color="goldenrod"
+endpart
+
+// ============================================================================
+// 5. Cast-Iron Front (Sectioned) and Rear (Full) End Covers
+// ============================================================================
+part name=RearCover material="CastIron" color="#2F4F4F"
+    .rx = 90
+    .translate = ((0, $cavity_width/2 + $cover_thk, 0))
+
+    sketch name=RearCoverBodySk
+        rect mode=2p p1=(-$casing_half_w, -$casing_half_h) p2=($casing_half_w, $casing_half_h) fr=$casing_corner_r
+    endsketch
+    extrude profile=#RearCoverBodySk distance=$cover_thk mode=add
+
+    sketch name=RearBushingPocketsSk on=@PlaneVor(((0,0,1)), (0, 0, $cover_thk - $bushing_len_rear))
+        circle mode=cr c=(0, $center_dist/2) r=$bushing_or
+        circle mode=cr c=(0, -$center_dist/2) r=$bushing_or
+    endsketch
+    extrude profile=#RearBushingPocketsSk distance=@($bushing_len_rear + 1) mode=cut
+
+    sketch name=RearDowelHolesSk on=@PlaneVor(((0,0,1)), (0, 0, $cover_thk - $dowel_depth_cover))
+        circle mode=cr c=(-$dowel_x * @If(@Eq($index, 1, 0.001), 1, -1), $dowel_y * @If(@Eq($index, 1, 0.001), 1, -1)) r=$dowel_r qty=2
+    endsketch
+    extrude profile=#RearDowelHolesSk distance=@($dowel_depth_cover + 1) mode=cut
+
+    sketch name=RearBoltHolesSk on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        circle mode=cr c=($bolt_circle_r * @CosDeg(($index - 1) * 60), $center_dist/2 + $bolt_circle_r * @SinDeg(($index - 1) * 60)) r=$bolt_hole_r qty=4
+        circle mode=cr c=($bolt_circle_r * @CosDeg(180 + ($index - 1) * 60), -$center_dist/2 + $bolt_circle_r * @SinDeg(180 + ($index - 1) * 60)) r=$bolt_hole_r qty=4
+    endsketch
+    extrude profile=#RearBoltHolesSk distance=@($cover_thk + 2) mode=cut
+
+    bom
+        params material="Cast Iron EN-GJL-250", descrip="Rear End Cover"
+    endbom
+    tag name=RearCoverTop sel=faces.top color="darkslategray"
+    tag name=RearCoverBack sel=faces.back color="darkslategray"
+    tag name=RearCoverRight sel=faces.right color="darkslategray"
+endpart
+
+part name=FrontCover material="CastIron" color="#2F4F4F"
+    .rx = 90
+    .translate = ((0, -$cavity_width/2, 0))
+
+    sketch name=FrontCoverBodySk
+        rect mode=2p p1=(-$casing_half_w, -$casing_half_h) p2=($casing_half_w, $casing_half_h) fr=$casing_corner_r
+    endsketch
+    extrude profile=#FrontCoverBodySk distance=$cover_thk mode=add
+
+    sketch name=FrontIdlerPocketSk on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        circle mode=cr c=(0, -$center_dist/2) r=$bushing_or
+    endsketch
+    extrude profile=#FrontIdlerPocketSk distance=@($bushing_len_rear + 1) mode=cut
+
+    sketch name=FrontDriveBushBoreSk on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        circle mode=cr c=(0, $center_dist/2) r=$bushing_or
+    endsketch
+    extrude profile=#FrontDriveBushBoreSk distance=@($bushing_len_drive + 1) mode=cut
+
+    sketch name=FrontSealCounterboreSk on=@PlaneVor(((0,0,1)), (0, 0, $bushing_len_drive))
+        circle mode=cr c=(0, $center_dist/2) r=$seal_or
+    endsketch
+    extrude profile=#FrontSealCounterboreSk distance=@($cover_thk - $bushing_len_drive + 1) mode=cut
+
+    sketch name=FrontDowelHoleSk on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        circle mode=cr c=(-$dowel_x, $dowel_y) r=$dowel_r
+    endsketch
+    extrude profile=#FrontDowelHoleSk distance=@($dowel_depth_cover + 1) mode=cut
+
+    sketch name=FrontGlandTapSk on=@PlaneVor(((0,0,1)), (0, 0, $cover_thk * 0.25))
+        circle mode=cr c=(-$seal_flange_bolt_r, $center_dist/2) r=2.1
+    endsketch
+    extrude profile=#FrontGlandTapSk distance=@($cover_thk * 0.75 + 1) mode=cut
+
+    sketch name=FrontBoltHolesSk on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        circle mode=cr c=($bolt_circle_r * @CosDeg(120 + ($index - 1) * 60), $center_dist/2 + $bolt_circle_r * @SinDeg(120 + ($index - 1) * 60)) r=$bolt_hole_r qty=2
+        circle mode=cr c=($bolt_circle_r * @CosDeg(180 + ($index - 1) * 60), -$center_dist/2 + $bolt_circle_r * @SinDeg(180 + ($index - 1) * 60)) r=$bolt_hole_r qty=2
+    endsketch
+    extrude profile=#FrontBoltHolesSk distance=@($cover_thk + 2) mode=cut
+
+    sketch name=FrontCoverCutSk on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        rect mode=2p p1=(0, -$casing_half_h - 5) p2=($casing_half_w + 5, $casing_half_h + 5)
+    endsketch
+    extrude profile=#FrontCoverCutSk distance=@($cover_thk + 2) mode=cut
+
+    bom
+        params material="Cast Iron EN-GJL-250", descrip="Front End Cover with Stuffing Box (Sectioned)"
+    endbom
+    tag name=FrontCoverTop sel=faces.top color="darkslategray"
+    tag name=FrontCoverFront sel=faces.front color="darkslategray"
+    tag name=FrontCoverRight sel=faces.right color="darkslategray"
+endpart
+
+// ============================================================================
+// 6. Alignment Dowels, Cover Bolts & Seal Gland Stud
+// ============================================================================
+part name=RearDowel material="Steel" color="#C0C0C0" qty=2
+    .rx = 90
+    .translate = ((-$dowel_x * @If(@Eq($index, 1, 0.001), 1, -1), $cavity_width/2 + $dowel_depth_cover, $dowel_y * @If(@Eq($index, 1, 0.001), 1, -1)))
+
+    sketch name=RearDowelSk
+        circle mode=cr c=(0,0) r=$dowel_r
+    endsketch
+    extrude profile=#RearDowelSk distance=$dowel_len mode=add
+
+    bom
+        params material="Hardened Dowel Steel", descrip="Rear Cover Alignment Dowel"
+    endbom
+    tag name=RearDowelTop sel=faces.top color="silver"
+endpart
+
+part name=FrontDowel material="Steel" color="#C0C0C0"
+    .rx = -90
+    .translate = ((-$dowel_x, -($cavity_width/2 + $dowel_depth_cover), $dowel_y))
+
+    sketch name=FrontDowelSk
+        circle mode=cr c=(0,0) r=$dowel_r
+    endsketch
+    extrude profile=#FrontDowelSk distance=$dowel_len mode=add
+
+    bom
+        params material="Hardened Dowel Steel", descrip="Front Cover Alignment Dowel"
+    endbom
+    tag name=FrontDowelTop sel=faces.top color="silver"
+endpart
+
+part name=RearTopBolt material="Steel" color="#708090" qty=4
+    .rx = 90
+    .translate = (($bolt_circle_r * @CosDeg(($index - 1) * 60), $cavity_width/2 + $cover_thk + $bolt_head_h, $center_dist/2 + $bolt_circle_r * @SinDeg(($index - 1) * 60)))
+
+    sketch name=RearTopHeadSk
+        circle mode=cr c=(0,0) r=$bolt_head_r
+    endsketch
+    extrude profile=#RearTopHeadSk distance=$bolt_head_h mode=add
+
+    sketch name=RearTopShankSk on=@PlaneVor(((0,0,1)), (0, 0, $bolt_head_h - 0.5))
+        circle mode=cr c=(0,0) r=$bolt_shank_r
+    endsketch
+    extrude profile=#RearTopShankSk distance=@($cover_thk + $bolt_casing_engage + 0.5) mode=add
+
+    bom
+        params material="Alloy Steel Class 12.9", descrip="Rear Cover Upper Cap Screw"
+    endbom
+    tag name=RTBoltBack sel=faces.back color="slategray"
+endpart
+
+part name=RearBotBolt material="Steel" color="#708090" qty=4
+    .rx = 90
+    .translate = (($bolt_circle_r * @CosDeg(180 + ($index - 1) * 60), $cavity_width/2 + $cover_thk + $bolt_head_h, -$center_dist/2 + $bolt_circle_r * @SinDeg(180 + ($index - 1) * 60)))
+
+    sketch name=RearBotHeadSk
+        circle mode=cr c=(0,0) r=$bolt_head_r
+    endsketch
+    extrude profile=#RearBotHeadSk distance=$bolt_head_h mode=add
+
+    sketch name=RearBotShankSk on=@PlaneVor(((0,0,1)), (0, 0, $bolt_head_h - 0.5))
+        circle mode=cr c=(0,0) r=$bolt_shank_r
+    endsketch
+    extrude profile=#RearBotShankSk distance=@($cover_thk + $bolt_casing_engage + 0.5) mode=add
+
+    bom
+        params material="Alloy Steel Class 12.9", descrip="Rear Cover Lower Cap Screw"
+    endbom
+    tag name=RBBoltBack sel=faces.back color="slategray"
+endpart
+
+part name=FrontTopBolt material="Steel" color="#708090" qty=2
+    .rx = -90
+    .translate = (($bolt_circle_r * @CosDeg(120 + ($index - 1) * 60), -($cavity_width/2 + $cover_thk + $bolt_head_h), $center_dist/2 + $bolt_circle_r * @SinDeg(120 + ($index - 1) * 60)))
+
+    sketch name=FrontTopHeadSk
+        circle mode=cr c=(0,0) r=$bolt_head_r
+    endsketch
+    extrude profile=#FrontTopHeadSk distance=$bolt_head_h mode=add
+
+    sketch name=FrontTopShankSk on=@PlaneVor(((0,0,1)), (0, 0, $bolt_head_h - 0.5))
+        circle mode=cr c=(0,0) r=$bolt_shank_r
+    endsketch
+    extrude profile=#FrontTopShankSk distance=@($cover_thk + $bolt_casing_engage + 0.5) mode=add
+
+    bom
+        params material="Alloy Steel Class 12.9", descrip="Front Cover Upper Cap Screw"
+    endbom
+    tag name=FTBoltFront sel=faces.front color="slategray"
+endpart
+
+part name=FrontBotBolt material="Steel" color="#708090" qty=2
+    .rx = -90
+    .translate = (($bolt_circle_r * @CosDeg(180 + ($index - 1) * 60), -($cavity_width/2 + $cover_thk + $bolt_head_h), -$center_dist/2 + $bolt_circle_r * @SinDeg(180 + ($index - 1) * 60)))
+
+    sketch name=FrontBotHeadSk
+        circle mode=cr c=(0,0) r=$bolt_head_r
+    endsketch
+    extrude profile=#FrontBotHeadSk distance=$bolt_head_h mode=add
+
+    sketch name=FrontBotShankSk on=@PlaneVor(((0,0,1)), (0, 0, $bolt_head_h - 0.5))
+        circle mode=cr c=(0,0) r=$bolt_shank_r
+    endsketch
+    extrude profile=#FrontBotShankSk distance=@($cover_thk + $bolt_casing_engage + 0.5) mode=add
+
+    bom
+        params material="Alloy Steel Class 12.9", descrip="Front Cover Lower Cap Screw"
+    endbom
+    tag name=FBBoltFront sel=faces.front color="slategray"
+endpart
+
+part name=GlandBolt material="StainlessSteel" color="#708090"
+    .rx = -90
+    .translate = ((-$seal_flange_bolt_r, -($cavity_width/2 + $cover_thk + $gland_proj + 4.0), $center_dist/2))
+
+    sketch name=GlandBoltHeadSk
+        circle mode=cr c=(0,0) r=3.8
+    endsketch
+    extrude profile=#GlandBoltHeadSk distance=4.0 mode=add
+
+    sketch name=GlandBoltShankSk on=@PlaneVor(((0,0,1)), (0, 0, 3.5))
+        circle mode=cr c=(0,0) r=2.1
+    endsketch
+    extrude profile=#GlandBoltShankSk distance=@($gland_proj + $cover_thk * 0.70 + 0.5) mode=add
+
+    bom
+        params material="Stainless Steel A2", descrip="Seal Gland Follower Bolt"
+    endbom
+    tag name=GlandBoltFront sel=faces.front color="slategray"
+endpart

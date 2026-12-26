@@ -1,0 +1,219 @@
+#Env Assembly
+
+// User-editable cabinet inputs
+param width:number=320 input=true name="Cabinet Width" group="Dimensions" unit="mm" min=200 max=600 step=10
+param height:number=420 input=true name="Cabinet Height" group="Dimensions" unit="mm" min=250 max=800 step=10
+param depth:number=180 input=true name="Cabinet Depth" group="Dimensions" unit="mm" min=100 max=400 step=10
+param wall_thk:number=2.5 input=true name="Wall Thickness" group="Sheet Metal" unit="mm" min=1.5 max=4.0 step=0.5
+param door_angle:number=0 input=true name="Door Opening Angle" group="Kinematics" unit="deg" min=0 max=110 step=5
+
+// Shared sheet-metal and packaging parameters
+params bend_r=$wall_thk
+params lip_w=16
+params door_inset=2.5, door_gap=2.0, door_flange_len=8.0
+
+// Enclosure shell derived dimensions (Z-UP assembly: X=width, Y=depth front-to-back, Z=height)
+params body_base_w=@($width - 2 * ($bend_r + $wall_thk))
+params body_base_h=@($height - 2 * ($bend_r + $wall_thk))
+params body_wall_len=@($depth - $wall_thk - ($bend_r + $wall_thk))
+
+// Door derived dimensions
+params door_outer_w=@($width - 2 * $door_inset)
+params door_outer_h=@($height - 2 * $door_inset)
+params door_base_w=@($door_outer_w - 2 * ($bend_r + $wall_thk))
+params door_base_h=@($door_outer_h - 2 * ($bend_r + $wall_thk))
+params door_rear_y=@(-$door_gap)
+params door_front_y=@(-($door_gap + $wall_thk + $bend_r + $door_flange_len))
+
+// Rear mounting bosses
+params boss_dia=22, boss_hole_d=9, boss_h=10, boss_inset=28
+
+// Twin-knuckle hinge interface
+params hinge_leaf_thk=2.5, hinge_h=44, knuckle_seg_h=14, door_knuckle_h=15
+params pin_r=2.25, knuckle_or=4.5, bore_r=2.4
+params hinge_z_offset=65
+params pivot_x=@(-$knuckle_or)
+params pivot_y=@(-($door_gap + $wall_thk + $bend_r + $door_flange_len / 2))
+
+// Quarter-turn latch interface (linked to door rotation state)
+params latch_x=@($width - $lip_w - 16), latch_z=@($height / 2)
+params latch_cut_r=11.0
+params cam_turn=@If($door_angle > 0, 90, 0)
+
+// ============================================================
+// 1. Flanged Enclosure Body, Return Lip & Rear Mounting Bosses
+// ============================================================
+assembly name=EnclosureBody
+
+    part name=EnclosureShell material="PowderCoated" color="#D4DDE0"
+        .rx = 90
+        .translate = (($bend_r + $wall_thk, $depth, $bend_r + $wall_thk))
+
+        sketch name=BodyBaseSketch
+            rect mode=2p p1=(0, 0) p2=($body_base_w, $body_base_h)
+        endsketch
+
+        sheetmetal name=BodyBase profile=#BodyBaseSketch thickness=$wall_thk
+
+        flange name=LeftWall parent=#BodyBase edge="faces.top[0].edges.left[0]" direction="up" angle=90 radius=$bend_r length=$body_wall_len
+        flange name=RightWall parent=#BodyBase edge="faces.top[0].edges.right[0]" direction="up" angle=90 radius=$bend_r length=$body_wall_len
+        flange name=BottomWall parent=#BodyBase edge="faces.top[0].edges.front[0]" direction="up" angle=90 radius=$bend_r length=$body_wall_len
+        flange name=TopWall parent=#BodyBase edge="faces.top[0].edges.back[0]" direction="up" angle=90 radius=$bend_r length=$body_wall_len
+    endpart
+
+    part name=ReturnLipBezel material="PowderCoated" color="#D4DDE0"
+        .rx = 90
+        .translate = ((0, $wall_thk, 0))
+
+        sketch name=BezelOuterSketch
+            rect mode=2p p1=(0, 0) p2=($width, $height)
+        endsketch
+
+        sheetmetal name=BezelBase profile=#BezelOuterSketch thickness=$wall_thk
+
+        sketch name=BezelCutSketch
+            rect mode=2p p1=($lip_w, $lip_w) p2=($width - $lip_w, $height - $lip_w)
+        endsketch
+
+        extrude name=BezelOpening profile=#BezelCutSketch distance=@(-$wall_thk) mode=cut panel=#BezelBase
+    endpart
+
+    part name=RearBoss material="Steel" qty=4
+        .rx = -90
+        .translate = (($boss_inset + @Mod($index - 1, 2) * ($width - 2 * $boss_inset), $depth, @If($index <= 2, $boss_inset, $height - $boss_inset)))
+
+        sketch name=BossProfile
+            circle mode=cr c=(0, 0) r=@($boss_dia / 2)
+            circle mode=cr c=(0, 0) r=@($boss_hole_d / 2)
+        endsketch
+
+        extrude name=BossBody profile=#BossProfile distance=$boss_h mode=add
+    endpart
+
+endassembly
+
+// ============================================================
+// 2. Stationary Hinge Leaves & Pivot Pins (Twin Stations)
+// ============================================================
+assembly name=HingeStationary
+
+    part name=BodyHingeLeaf material="StainlessSteel" qty=2
+        .translate = ((0, 0, (2 - $index) * $hinge_z_offset + ($index - 1) * ($height - $hinge_z_offset) - $hinge_h / 2))
+
+        sketch name=BodyLeafPlateSketch
+            rect mode=2p p1=(-$hinge_leaf_thk, 0) p2=(0, 28)
+        endsketch
+        extrude name=BodyLeafPlate profile=#BodyLeafPlateSketch distance=$hinge_h mode=add
+
+        sketch name=LowerArmSketch
+            rect mode=2p p1=(-2.0, $pivot_y) p2=(0, 2.0)
+        endsketch
+        extrude name=LowerKnuckleArm profile=#LowerArmSketch distance=$knuckle_seg_h mode=add
+
+        sketch name=LowerKnuckleSketch
+            circle mode=cr c=($pivot_x, $pivot_y) r=$knuckle_or
+            circle mode=cr c=($pivot_x, $pivot_y) r=$bore_r
+        endsketch
+        extrude name=LowerKnuckle profile=#LowerKnuckleSketch distance=$knuckle_seg_h mode=add
+
+        sketch name=UpperArmSketch on=@PlaneVor(((0, 0, 1)), (0, 0, $hinge_h - $knuckle_seg_h))
+            rect mode=2p p1=(-2.0, $pivot_y) p2=(0, 2.0)
+        endsketch
+        extrude name=UpperKnuckleArm profile=#UpperArmSketch distance=$knuckle_seg_h mode=add
+
+        sketch name=UpperKnuckleSketch on=@PlaneVor(((0, 0, 1)), (0, 0, $hinge_h - $knuckle_seg_h))
+            circle mode=cr c=($pivot_x, $pivot_y) r=$knuckle_or
+            circle mode=cr c=($pivot_x, $pivot_y) r=$bore_r
+        endsketch
+        extrude name=UpperKnuckle profile=#UpperKnuckleSketch distance=$knuckle_seg_h mode=add
+    endpart
+
+    part name=HingePivotPin material="StainlessSteel" qty=2
+        .translate = (($pivot_x, $pivot_y, (2 - $index) * $hinge_z_offset + ($index - 1) * ($height - $hinge_z_offset) - $hinge_h / 2 - 2))
+        cylinder name=PinShaft r=$pin_r h=@($hinge_h + 4)
+    endpart
+
+endassembly
+
+// ============================================================
+// 3. Swing Door, Door Hinge Leaves & Linked Quarter-Turn Latch
+// ============================================================
+assembly name=DoorAssembly
+    .rz = @(-$door_angle)
+    .translate = (($pivot_x, $pivot_y, 0))
+
+    part name=SwingDoor material="PowderCoated" color="#D4DDE0"
+        .rx = -90
+        .translate = (($door_inset + $bend_r + $wall_thk - $pivot_x, $door_front_y - $pivot_y, $door_inset + $bend_r + $wall_thk + $door_base_h))
+
+        sketch name=DoorBaseSketch
+            rect mode=2p p1=(0, 0) p2=($door_base_w, $door_base_h)
+        endsketch
+
+        sheetmetal name=DoorBase profile=#DoorBaseSketch thickness=$wall_thk
+
+        flange name=DoorLeftFlange parent=#DoorBase edge="faces.top[0].edges.left[0]" direction="up" angle=90 radius=$bend_r length=$door_flange_len
+        flange name=DoorRightFlange parent=#DoorBase edge="faces.top[0].edges.right[0]" direction="up" angle=90 radius=$bend_r length=$door_flange_len
+        flange name=DoorTopFlange parent=#DoorBase edge="faces.top[0].edges.front[0]" direction="up" angle=90 radius=$bend_r length=$door_flange_len
+        flange name=DoorBottomFlange parent=#DoorBase edge="faces.top[0].edges.back[0]" direction="up" angle=90 radius=$bend_r length=$door_flange_len
+
+        sketch name=LatchCutSketch
+            circle mode=cr c=($latch_x - ($door_inset + $bend_r + $wall_thk), $door_inset + $bend_r + $wall_thk + $door_base_h - $latch_z) r=$latch_cut_r
+        endsketch
+
+        extrude name=LatchCutout profile=#LatchCutSketch distance=@(-$wall_thk) mode=cut panel=#DoorBase
+    endpart
+
+    part name=DoorHingeLeaf material="StainlessSteel" qty=2
+        .translate = ((0, 0, (2 - $index) * $hinge_z_offset + ($index - 1) * ($height - $hinge_z_offset) - $hinge_h / 2))
+
+        sketch name=DoorLeafPlateSketch on=@PlaneVor(((0, 0, 1)), (0, 0, 7))
+            rect mode=2p p1=($door_inset - $pivot_x - $hinge_leaf_thk, $door_front_y - $pivot_y + 0.5) p2=($door_inset - $pivot_x, $door_rear_y - $pivot_y - 0.5)
+        endsketch
+        extrude name=DoorLeafPlate profile=#DoorLeafPlateSketch distance=30 mode=add
+
+        sketch name=CenterArmSketch on=@PlaneVor(((0, 0, 1)), (0, 0, 14.5))
+            rect mode=2p p1=(2.5, -2.5) p2=(5.5, 0.5)
+        endsketch
+        extrude name=CenterKnuckleArm profile=#CenterArmSketch distance=$door_knuckle_h mode=add
+
+        sketch name=CenterKnuckleSketch on=@PlaneVor(((0, 0, 1)), (0, 0, 14.5))
+            circle mode=cr c=(0, 0) r=$knuckle_or
+            circle mode=cr c=(0, 0) r=$bore_r
+        endsketch
+        extrude name=CenterKnuckle profile=#CenterKnuckleSketch distance=$door_knuckle_h mode=add
+    endpart
+
+    assembly name=QuarterTurnLatch
+        .translate = (($latch_x - $pivot_x, $door_front_y - $pivot_y, $latch_z))
+
+        part name=LatchBezel material="PowderCoated" color="#3B4853"
+            .rx = -90
+            .translate = ((0, -3.0, 0))
+            cylinder name=BezelCap r=14.0 h=3.0
+        endpart
+
+        part name=LatchBarrel material="Brass"
+            .rx = -90
+            cylinder name=BarrelBody r=10.8 h=16.0
+        endpart
+
+        part name=LatchCamShaft material="StainlessSteel"
+            .rx = -90
+            .translate = ((0, 15.0, 0))
+            cylinder name=DriveShaft r=5.0 h=8.0
+        endpart
+
+        part name=LatchCamBlade material="Steel"
+            .rx = -90
+            .ry = $cam_turn
+            .translate = ((0, 18.5, 0))
+
+            sketch name=CamSketch
+                rect mode=2p p1=(-8, -8) p2=(26, 8) filletradius=6
+            endsketch
+            extrude name=CamArm profile=#CamSketch distance=3.0 mode=add
+        endpart
+    endassembly
+
+endassembly

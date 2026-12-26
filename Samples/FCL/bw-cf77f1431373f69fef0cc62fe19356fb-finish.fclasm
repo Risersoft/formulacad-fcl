@@ -1,0 +1,553 @@
+#Env Assembly
+
+// --- Master Coupled Inputs ---
+param bowl_dia:number=320 input=true name="Bowl Inner Diameter" group="Rotor" unit="mm" min=240 max=440 step=20
+param cone_angle:number=10 input=true name="Beach Cone Angle" group="Rotor" unit="deg" min=6 max=16 step=1
+param scroll_clearance:number=5 input=true name="Scroll Radial Clearance" group="Scroll" unit="mm" min=2 max=15 step=1
+param flight_pitch:number=95 input=true name="Scroll Flight Pitch" group="Scroll" unit="mm" min=65 max=140 step=5
+param pedestal_margin:number=110 input=true name="End Bearing Overhang" group="Frame" unit="mm" min=90 max=180 step=10
+
+// --- Derived Coupled Rotor, Scroll & Frame Dimensions ---
+params R_bowl=@($bowl_dia / 2), bowl_wall=12
+params R_cone_end=@($R_bowl * 0.56)
+params cyl_len=@($bowl_dia * 1.35)
+params cone_len=@(($R_bowl - $R_cone_end) / @TanDeg($cone_angle))
+params rotor_len=@($cyl_len + $cone_len)
+params pedestal_span=@($rotor_len + 2 * $pedestal_margin)
+params x_ped_left=@(-$cyl_len - $pedestal_margin)
+params x_ped_right=@($cone_len + $pedestal_margin)
+
+params casing_gap=28, casing_wall=10, casing_end_gap=40
+params R_casing_in=@($R_bowl + $bowl_wall + $casing_gap)
+params R_casing_out=@($R_casing_in + $casing_wall)
+params skid_h=100
+params shaft_z=@($R_casing_out + $skid_h + 110)
+
+params R_trunnion=38, R_trunnion_bore=25, bearing_r=68
+params R_feed_od=15, R_feed_id=10, R_hub_bore=21
+
+params flight_depth=@($R_bowl * 0.20)
+params r_wire=@($flight_depth * 0.18)
+params band_step=@(($flight_depth - $r_wire) / 4)
+params x_scroll_start=@(-$cyl_len + 24)
+params x_scroll_end=@($cone_len - 22)
+params scroll_len=@($x_scroll_end - $x_scroll_start)
+params num_turns=@Floor($scroll_len / $flight_pitch)
+
+params x_sheave=@($x_ped_left - 85)
+params x_feed_bracket=@($x_ped_right + 90)
+params x_feed_end=@($x_ped_right + 145)
+params x_skid_left=@($x_sheave - 65)
+params x_skid_right=@($x_ped_right + 140)
+params skid_half_w=@($R_casing_out + 55)
+params chute_half_w=@($R_bowl * 0.52)
+
+params drive_offset_y=@($R_casing_out + 125)
+params motor_z=@($skid_h + 95)
+params R_sheave_driven=@($R_bowl * 0.65)
+params R_sheave_drive=@($R_sheave_driven * 0.55)
+
+// --- 1. Structural Skid ---
+part name=StructuralSkid material="PowderCoated" color="#3B4853"
+    sketch name=BedFrame
+        pline closed=true pointlist=[($x_skid_left,-$drive_offset_y-95),($x_ped_left+130,-$drive_offset_y-95),($x_ped_left+130,-$skid_half_w),($x_skid_right,-$skid_half_w),($x_skid_right,$skid_half_w),($x_skid_left,$skid_half_w)]
+        rect mode=2p p1=($x_ped_left+55,-$skid_half_w+48) p2=($x_ped_right-55,$skid_half_w-48)
+        circle mode=cr c=($x_skid_left+26,$skid_half_w-24) r=11
+        circle mode=cr c=($x_skid_right-26,$skid_half_w-24) r=11
+        circle mode=cr c=($x_skid_left+26,-$drive_offset_y-71) r=11
+        circle mode=cr c=($x_skid_right-26,-$skid_half_w+24) r=11
+    endsketch
+    extrude profile=#BedFrame distance=$skid_h mode=add
+endpart
+
+// --- 2. Twin Pillow-Block Bearing Pedestals ---
+part name=PedestalStand material="PowderCoated" color="#3B4853" qty=2
+    .translate = (($x_ped_left + ($index - 1) * $pedestal_span, 0, $skid_h))
+
+    sketch name=ped_base
+        rect mode=2p p1=(-52, -$skid_half_w) p2=(52, $skid_half_w)
+    endsketch
+    extrude profile=#ped_base distance=18 mode=new
+
+    sketch name=ped_col
+        rect mode=2p p1=(-34, -$bearing_r * 0.80) p2=(34, $bearing_r * 0.80)
+    endsketch
+    extrude profile=#ped_col distance=@($shaft_z - $skid_h - 42) mode=add
+endpart
+
+part name=PillowBlockHousing material="PowderCoated" color="#285A80" qty=2
+    .translate = (($x_ped_left + ($index - 1) * $pedestal_span, 0, $shaft_z))
+
+    sketch name=pb_prof
+        line mode=2p p1=(-40, $R_trunnion) p2=(-40, $bearing_r)
+        line mode=2p p1=(-40, $bearing_r) p2=(-20, $bearing_r)
+        line mode=2p p1=(-20, $bearing_r) p2=(-20, $bearing_r + 8)
+        line mode=2p p1=(-20, $bearing_r + 8) p2=(20, $bearing_r + 8)
+        line mode=2p p1=(20, $bearing_r + 8) p2=(20, $bearing_r)
+        line mode=2p p1=(20, $bearing_r) p2=(40, $bearing_r)
+        line mode=2p p1=(40, $bearing_r) p2=(40, $R_trunnion)
+        line mode=2p p1=(40, $R_trunnion) p2=(-40, $R_trunnion)
+    endsketch
+    revolve profile=#pb_prof axis=((1,0,0)) angle=360 mode=new
+endpart
+
+// --- 3. Cutaway Outer Stationary Casing & Discharge Chutes ---
+part name=CutawayCasing material="PowderCoated" color="#D4DDE0"
+    .translate = ((0, 0, $shaft_z))
+
+    params x_cas_l=@(-$cyl_len - $casing_end_gap), x_cas_r=@($cone_len + $casing_end_gap)
+    params R_cas_bore=@($R_trunnion + 8)
+    params R_baf_cyl=@($R_bowl + $bowl_wall + 8)
+    params R_baf_cone=@($R_cone_end + $bowl_wall + 8)
+
+    sketch name=cas_prof
+        line mode=2p p1=($x_cas_l, $R_cas_bore) p2=($x_cas_l, $R_casing_out)
+        line mode=2p p1=($x_cas_l, $R_casing_out) p2=($x_cas_r, $R_casing_out)
+        line mode=2p p1=($x_cas_r, $R_casing_out) p2=($x_cas_r, $R_cas_bore)
+        line mode=2p p1=($x_cas_r, $R_cas_bore) p2=($x_cas_r - $casing_wall, $R_cas_bore)
+        line mode=2p p1=($x_cas_r - $casing_wall, $R_cas_bore) p2=($x_cas_r - $casing_wall, $R_casing_in)
+        line mode=2p p1=($x_cas_r - $casing_wall, $R_casing_in) p2=($cone_len + 8, $R_casing_in)
+        line mode=2p p1=($cone_len + 8, $R_casing_in) p2=($cone_len + 8, $R_baf_cone)
+        line mode=2p p1=($cone_len + 8, $R_baf_cone) p2=($cone_len + 2, $R_baf_cone)
+        line mode=2p p1=($cone_len + 2, $R_baf_cone) p2=($cone_len + 2, $R_casing_in)
+        line mode=2p p1=($cone_len + 2, $R_casing_in) p2=(-$cyl_len - 2, $R_casing_in)
+        line mode=2p p1=(-$cyl_len - 2, $R_casing_in) p2=(-$cyl_len - 2, $R_baf_cyl)
+        line mode=2p p1=(-$cyl_len - 2, $R_baf_cyl) p2=(-$cyl_len - 8, $R_baf_cyl)
+        line mode=2p p1=(-$cyl_len - 8, $R_baf_cyl) p2=(-$cyl_len - 8, $R_casing_in)
+        line mode=2p p1=(-$cyl_len - 8, $R_casing_in) p2=($x_cas_l + $casing_wall, $R_casing_in)
+        line mode=2p p1=($x_cas_l + $casing_wall, $R_casing_in) p2=($x_cas_l + $casing_wall, $R_cas_bore)
+        line mode=2p p1=($x_cas_l + $casing_wall, $R_cas_bore) p2=($x_cas_l, $R_cas_bore)
+    endsketch
+    revolve profile=#cas_prof axis=((1,0,0)) angle=360 mode=new
+
+    sketch name=cas_cut_win
+        rect mode=2p p1=($x_cas_l + 18, -($R_casing_out + 20)) p2=($x_cas_r - 18, 0)
+    endsketch
+    extrude profile=#cas_cut_win distance=@($R_casing_out + 20) mode=cut
+endpart
+
+part name=CentrateChute material="StainlessSteel"
+    .translate = ((-$cyl_len - 20, 0, $skid_h - 45))
+    params chute_h=@($shaft_z - $R_casing_in + 8 - ($skid_h - 45))
+
+    sketch name=cent_duct
+        rect mode=2p p1=(-20, -$chute_half_w) p2=(20, $chute_half_w)
+        rect mode=2p p1=(-14, -$chute_half_w + 6) p2=(14, $chute_half_w - 6)
+    endsketch
+    extrude profile=#cent_duct distance=$chute_h mode=new
+
+    sketch name=cent_flange
+        rect mode=2p p1=(-34, -$chute_half_w - 14) p2=(34, $chute_half_w + 14)
+        rect mode=2p p1=(-14, -$chute_half_w + 6) p2=(14, $chute_half_w - 6)
+    endsketch
+    extrude profile=#cent_flange distance=12 mode=add
+endpart
+
+part name=SolidsChute material="StainlessSteel"
+    .translate = (($cone_len + 20, 0, $skid_h - 45))
+    params chute_h=@($shaft_z - $R_casing_in + 8 - ($skid_h - 45))
+
+    sketch name=sol_duct
+        rect mode=2p p1=(-20, -$chute_half_w) p2=(20, $chute_half_w)
+        rect mode=2p p1=(-14, -$chute_half_w + 6) p2=(14, $chute_half_w - 6)
+    endsketch
+    extrude profile=#sol_duct distance=$chute_h mode=new
+
+    sketch name=sol_flange
+        rect mode=2p p1=(-34, -$chute_half_w - 14) p2=(34, $chute_half_w + 14)
+        rect mode=2p p1=(-14, -$chute_half_w + 6) p2=(14, $chute_half_w - 6)
+    endsketch
+    extrude profile=#sol_flange distance=12 mode=add
+endpart
+
+// --- 4. Cutaway Rotating Cylindrical-Conical Bowl ---
+part name=RotatingBowl material="StainlessSteel"
+    .translate = ((0, 0, $shaft_z))
+
+    params x_left_trun=@($x_sheave - 35), x_right_trun=@($x_ped_right + 55)
+
+    sketch name=bowl_prof
+        line mode=2p p1=($x_left_trun, $R_trunnion) p2=(-$cyl_len - $bowl_wall, $R_trunnion)
+        line mode=2p p1=(-$cyl_len - $bowl_wall, $R_trunnion) p2=(-$cyl_len - $bowl_wall, $R_bowl + $bowl_wall)
+        line mode=2p p1=(-$cyl_len - $bowl_wall, $R_bowl + $bowl_wall) p2=(0, $R_bowl + $bowl_wall)
+        line mode=2p p1=(0, $R_bowl + $bowl_wall) p2=($cone_len, $R_cone_end + $bowl_wall)
+        line mode=2p p1=($cone_len, $R_cone_end + $bowl_wall) p2=($cone_len + $bowl_wall, $R_cone_end + $bowl_wall)
+        line mode=2p p1=($cone_len + $bowl_wall, $R_cone_end + $bowl_wall) p2=($cone_len + $bowl_wall, $R_trunnion)
+        line mode=2p p1=($cone_len + $bowl_wall, $R_trunnion) p2=($x_right_trun, $R_trunnion)
+        line mode=2p p1=($x_right_trun, $R_trunnion) p2=($x_right_trun, $R_trunnion_bore)
+        line mode=2p p1=($x_right_trun, $R_trunnion_bore) p2=($cone_len, $R_trunnion_bore)
+        line mode=2p p1=($cone_len, $R_trunnion_bore) p2=($cone_len, $R_cone_end)
+        line mode=2p p1=($cone_len, $R_cone_end) p2=(0, $R_bowl)
+        line mode=2p p1=(0, $R_bowl) p2=(-$cyl_len, $R_bowl)
+        line mode=2p p1=(-$cyl_len, $R_bowl) p2=(-$cyl_len, $R_trunnion_bore)
+        line mode=2p p1=(-$cyl_len, $R_trunnion_bore) p2=($x_left_trun, $R_trunnion_bore)
+        line mode=2p p1=($x_left_trun, $R_trunnion_bore) p2=($x_left_trun, $R_trunnion)
+    endsketch
+    revolve profile=#bowl_prof axis=((1,0,0)) angle=360 mode=new
+
+    sketch name=bowl_cut_win
+        rect mode=2p p1=(-$cyl_len + 18, -($R_bowl + $bowl_wall + 20)) p2=($cone_len - 18, 0)
+    endsketch
+    extrude profile=#bowl_cut_win distance=@($R_bowl + $bowl_wall + 20) mode=cut
+endpart
+
+// --- 5. Coaxial Helical Scroll Conveyor & Tapered Flights ---
+part name=ScrollHub material="Steel"
+    .translate = ((0, 0, $shaft_z))
+
+    params x_h0=@($x_scroll_start - 6), x_h1=@($x_scroll_end + 4)
+    params r_h0=@($R_bowl - $scroll_clearance - $flight_depth)
+    params r_h1=@($R_bowl - $x_h1 * @TanDeg($cone_angle) - $scroll_clearance - $flight_depth)
+
+    sketch name=hub_prof
+        line mode=2p p1=(-$cyl_len - 10, 19) p2=($x_h0, 19)
+        line mode=2p p1=($x_h0, 19) p2=($x_h0, $r_h0)
+        line mode=2p p1=($x_h0, $r_h0) p2=(0, $r_h0)
+        line mode=2p p1=(0, $r_h0) p2=($x_h1, $r_h1)
+        line mode=2p p1=($x_h1, $r_h1) p2=($x_h1, $R_hub_bore)
+        line mode=2p p1=($x_h1, $R_hub_bore) p2=(-75, $R_hub_bore)
+        line mode=2p p1=(-75, $R_hub_bore) p2=(-75, 14)
+        line mode=2p p1=(-75, 14) p2=(-$cyl_len - 10, 14)
+        line mode=2p p1=(-$cyl_len - 10, 14) p2=(-$cyl_len - 10, 19)
+    endsketch
+    revolve profile=#hub_prof axis=((1,0,0)) angle=360 mode=new
+
+    sketch name=hub_feed_win
+        rect mode=2p p1=(-65, -($r_h0 + 10)) p2=(15, 0)
+    endsketch
+    extrude profile=#hub_feed_win distance=@($r_h0 + 10) mode=cut
+endpart
+
+part name=ScrollFlightBand1 material="StainlessSteel" qty=$num_turns newdef=true
+    .translate = ((0, 0, $shaft_z))
+    params band_off=$r_wire
+    params x0=@($x_scroll_start + ($index - 1) * $flight_pitch), ps=@($flight_pitch / 12)
+    params x00=$x0, x01=@($x0+$ps), x02=@($x0+2*$ps), x03=@($x0+3*$ps), x04=@($x0+4*$ps), x05=@($x0+5*$ps), x06=@($x0+6*$ps), x07=@($x0+7*$ps), x08=@($x0+8*$ps), x09=@($x0+9*$ps), x10=@($x0+10*$ps), x11=@($x0+11*$ps), x12=@($x0+12*$ps)
+    params r00=@($R_bowl - @Max(0,$x00)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r01=@($R_bowl - @Max(0,$x01)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r02=@($R_bowl - @Max(0,$x02)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r03=@($R_bowl - @Max(0,$x03)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r04=@($R_bowl - @Max(0,$x04)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r05=@($R_bowl - @Max(0,$x05)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r06=@($R_bowl - @Max(0,$x06)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r07=@($R_bowl - @Max(0,$x07)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r08=@($R_bowl - @Max(0,$x08)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r09=@($R_bowl - @Max(0,$x09)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r10=@($R_bowl - @Max(0,$x10)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r11=@($R_bowl - @Max(0,$x11)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r12=@($R_bowl - @Max(0,$x12)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params y01=@($r01*@CosDeg(30)), z01=@($r01*@SinDeg(30)), y02=@($r02*@CosDeg(60)), z02=@($r02*@SinDeg(60))
+    params y04=@($r04*@CosDeg(120)), z04=@($r04*@SinDeg(120)), y05=@($r05*@CosDeg(150)), z05=@($r05*@SinDeg(150))
+    params y07=@($r07*@CosDeg(210)), z07=@($r07*@SinDeg(210)), y08=@($r08*@CosDeg(240)), z08=@($r08*@SinDeg(240))
+    params y10=@($r10*@CosDeg(300)), z10=@($r10*@SinDeg(300)), y11=@($r11*@CosDeg(330)), z11=@($r11*@SinDeg(330))
+    params dz_tan=@(2 * @Pi() * $r00)
+
+    curve name=path1
+        spline pointlist=[($x00,$r00,0), ($x01,$y01,$z01), ($x02,$y02,$z02), ($x03,0,$r03), ($x04,$y04,$z04), ($x05,$y05,$z05), ($x06,-$r06,0), ($x07,$y07,$z07), ($x08,$y08,$z08), ($x09,0,-$r09), ($x10,$y10,$z10), ($x11,$y11,$z11), ($x12,$r12,0)]
+    endcurve
+    sketch name=prof1 on=@PlaneVor((($flight_pitch, 0, $dz_tan)), ($x00, $r00, 0))
+        circle mode=cr centre=(0,0) radius=$r_wire
+    endsketch
+    sweep name=flight1 profile=#prof1 path=#path1 solid=true
+endpart
+
+part name=ScrollFlightBand2 material="StainlessSteel" qty=$num_turns newdef=true
+    .translate = ((0, 0, $shaft_z))
+    params band_off=@($r_wire + $band_step)
+    params x0=@($x_scroll_start + ($index - 1) * $flight_pitch), ps=@($flight_pitch / 12)
+    params x00=$x0, x01=@($x0+$ps), x02=@($x0+2*$ps), x03=@($x0+3*$ps), x04=@($x0+4*$ps), x05=@($x0+5*$ps), x06=@($x0+6*$ps), x07=@($x0+7*$ps), x08=@($x0+8*$ps), x09=@($x0+9*$ps), x10=@($x0+10*$ps), x11=@($x0+11*$ps), x12=@($x0+12*$ps)
+    params r00=@($R_bowl - @Max(0,$x00)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r01=@($R_bowl - @Max(0,$x01)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r02=@($R_bowl - @Max(0,$x02)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r03=@($R_bowl - @Max(0,$x03)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r04=@($R_bowl - @Max(0,$x04)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r05=@($R_bowl - @Max(0,$x05)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r06=@($R_bowl - @Max(0,$x06)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r07=@($R_bowl - @Max(0,$x07)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r08=@($R_bowl - @Max(0,$x08)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r09=@($R_bowl - @Max(0,$x09)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r10=@($R_bowl - @Max(0,$x10)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r11=@($R_bowl - @Max(0,$x11)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r12=@($R_bowl - @Max(0,$x12)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params y01=@($r01*@CosDeg(30)), z01=@($r01*@SinDeg(30)), y02=@($r02*@CosDeg(60)), z02=@($r02*@SinDeg(60))
+    params y04=@($r04*@CosDeg(120)), z04=@($r04*@SinDeg(120)), y05=@($r05*@CosDeg(150)), z05=@($r05*@SinDeg(150))
+    params y07=@($r07*@CosDeg(210)), z07=@($r07*@SinDeg(210)), y08=@($r08*@CosDeg(240)), z08=@($r08*@SinDeg(240))
+    params y10=@($r10*@CosDeg(300)), z10=@($r10*@SinDeg(300)), y11=@($r11*@CosDeg(330)), z11=@($r11*@SinDeg(330))
+    params dz_tan=@(2 * @Pi() * $r00)
+
+    curve name=path2
+        spline pointlist=[($x00,$r00,0), ($x01,$y01,$z01), ($x02,$y02,$z02), ($x03,0,$r03), ($x04,$y04,$z04), ($x05,$y05,$z05), ($x06,-$r06,0), ($x07,$y07,$z07), ($x08,$y08,$z08), ($x09,0,-$r09), ($x10,$y10,$z10), ($x11,$y11,$z11), ($x12,$r12,0)]
+    endcurve
+    sketch name=prof2 on=@PlaneVor((($flight_pitch, 0, $dz_tan)), ($x00, $r00, 0))
+        circle mode=cr centre=(0,0) radius=$r_wire
+    endsketch
+    sweep name=flight2 profile=#prof2 path=#path2 solid=true
+endpart
+
+part name=ScrollFlightBand3 material="StainlessSteel" qty=$num_turns newdef=true
+    .translate = ((0, 0, $shaft_z))
+    params band_off=@($r_wire + 2 * $band_step)
+    params x0=@($x_scroll_start + ($index - 1) * $flight_pitch), ps=@($flight_pitch / 12)
+    params x00=$x0, x01=@($x0+$ps), x02=@($x0+2*$ps), x03=@($x0+3*$ps), x04=@($x0+4*$ps), x05=@($x0+5*$ps), x06=@($x0+6*$ps), x07=@($x0+7*$ps), x08=@($x0+8*$ps), x09=@($x0+9*$ps), x10=@($x0+10*$ps), x11=@($x0+11*$ps), x12=@($x0+12*$ps)
+    params r00=@($R_bowl - @Max(0,$x00)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r01=@($R_bowl - @Max(0,$x01)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r02=@($R_bowl - @Max(0,$x02)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r03=@($R_bowl - @Max(0,$x03)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r04=@($R_bowl - @Max(0,$x04)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r05=@($R_bowl - @Max(0,$x05)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r06=@($R_bowl - @Max(0,$x06)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r07=@($R_bowl - @Max(0,$x07)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r08=@($R_bowl - @Max(0,$x08)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r09=@($R_bowl - @Max(0,$x09)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r10=@($R_bowl - @Max(0,$x10)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r11=@($R_bowl - @Max(0,$x11)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r12=@($R_bowl - @Max(0,$x12)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params y01=@($r01*@CosDeg(30)), z01=@($r01*@SinDeg(30)), y02=@($r02*@CosDeg(60)), z02=@($r02*@SinDeg(60))
+    params y04=@($r04*@CosDeg(120)), z04=@($r04*@SinDeg(120)), y05=@($r05*@CosDeg(150)), z05=@($r05*@SinDeg(150))
+    params y07=@($r07*@CosDeg(210)), z07=@($r07*@SinDeg(210)), y08=@($r08*@CosDeg(240)), z08=@($r08*@SinDeg(240))
+    params y10=@($r10*@CosDeg(300)), z10=@($r10*@SinDeg(300)), y11=@($r11*@CosDeg(330)), z11=@($r11*@SinDeg(330))
+    params dz_tan=@(2 * @Pi() * $r00)
+
+    curve name=path3
+        spline pointlist=[($x00,$r00,0), ($x01,$y01,$z01), ($x02,$y02,$z02), ($x03,0,$r03), ($x04,$y04,$z04), ($x05,$y05,$z05), ($x06,-$r06,0), ($x07,$y07,$z07), ($x08,$y08,$z08), ($x09,0,-$r09), ($x10,$y10,$z10), ($x11,$y11,$z11), ($x12,$r12,0)]
+    endcurve
+    sketch name=prof3 on=@PlaneVor((($flight_pitch, 0, $dz_tan)), ($x00, $r00, 0))
+        circle mode=cr centre=(0,0) radius=$r_wire
+    endsketch
+    sweep name=flight3 profile=#prof3 path=#path3 solid=true
+endpart
+
+part name=ScrollFlightBand4 material="StainlessSteel" qty=$num_turns newdef=true
+    .translate = ((0, 0, $shaft_z))
+    params band_off=@($r_wire + 3 * $band_step)
+    params x0=@($x_scroll_start + ($index - 1) * $flight_pitch), ps=@($flight_pitch / 12)
+    params x00=$x0, x01=@($x0+$ps), x02=@($x0+2*$ps), x03=@($x0+3*$ps), x04=@($x0+4*$ps), x05=@($x0+5*$ps), x06=@($x0+6*$ps), x07=@($x0+7*$ps), x08=@($x0+8*$ps), x09=@($x0+9*$ps), x10=@($x0+10*$ps), x11=@($x0+11*$ps), x12=@($x0+12*$ps)
+    params r00=@($R_bowl - @Max(0,$x00)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r01=@($R_bowl - @Max(0,$x01)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r02=@($R_bowl - @Max(0,$x02)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r03=@($R_bowl - @Max(0,$x03)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r04=@($R_bowl - @Max(0,$x04)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r05=@($R_bowl - @Max(0,$x05)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r06=@($R_bowl - @Max(0,$x06)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r07=@($R_bowl - @Max(0,$x07)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r08=@($R_bowl - @Max(0,$x08)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r09=@($R_bowl - @Max(0,$x09)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r10=@($R_bowl - @Max(0,$x10)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r11=@($R_bowl - @Max(0,$x11)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r12=@($R_bowl - @Max(0,$x12)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params y01=@($r01*@CosDeg(30)), z01=@($r01*@SinDeg(30)), y02=@($r02*@CosDeg(60)), z02=@($r02*@SinDeg(60))
+    params y04=@($r04*@CosDeg(120)), z04=@($r04*@SinDeg(120)), y05=@($r05*@CosDeg(150)), z05=@($r05*@SinDeg(150))
+    params y07=@($r07*@CosDeg(210)), z07=@($r07*@SinDeg(210)), y08=@($r08*@CosDeg(240)), z08=@($r08*@SinDeg(240))
+    params y10=@($r10*@CosDeg(300)), z10=@($r10*@SinDeg(300)), y11=@($r11*@CosDeg(330)), z11=@($r11*@SinDeg(330))
+    params dz_tan=@(2 * @Pi() * $r00)
+
+    curve name=path4
+        spline pointlist=[($x00,$r00,0), ($x01,$y01,$z01), ($x02,$y02,$z02), ($x03,0,$r03), ($x04,$y04,$z04), ($x05,$y05,$z05), ($x06,-$r06,0), ($x07,$y07,$z07), ($x08,$y08,$z08), ($x09,0,-$r09), ($x10,$y10,$z10), ($x11,$y11,$z11), ($x12,$r12,0)]
+    endcurve
+    sketch name=prof4 on=@PlaneVor((($flight_pitch, 0, $dz_tan)), ($x00, $r00, 0))
+        circle mode=cr centre=(0,0) radius=$r_wire
+    endsketch
+    sweep name=flight4 profile=#prof4 path=#path4 solid=true
+endpart
+
+part name=ScrollFlightBand5 material="StainlessSteel" qty=$num_turns newdef=true
+    .translate = ((0, 0, $shaft_z))
+    params band_off=$flight_depth
+    params x0=@($x_scroll_start + ($index - 1) * $flight_pitch), ps=@($flight_pitch / 12)
+    params x00=$x0, x01=@($x0+$ps), x02=@($x0+2*$ps), x03=@($x0+3*$ps), x04=@($x0+4*$ps), x05=@($x0+5*$ps), x06=@($x0+6*$ps), x07=@($x0+7*$ps), x08=@($x0+8*$ps), x09=@($x0+9*$ps), x10=@($x0+10*$ps), x11=@($x0+11*$ps), x12=@($x0+12*$ps)
+    params r00=@($R_bowl - @Max(0,$x00)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r01=@($R_bowl - @Max(0,$x01)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r02=@($R_bowl - @Max(0,$x02)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r03=@($R_bowl - @Max(0,$x03)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r04=@($R_bowl - @Max(0,$x04)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r05=@($R_bowl - @Max(0,$x05)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r06=@($R_bowl - @Max(0,$x06)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r07=@($R_bowl - @Max(0,$x07)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r08=@($R_bowl - @Max(0,$x08)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r09=@($R_bowl - @Max(0,$x09)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r10=@($R_bowl - @Max(0,$x10)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r11=@($R_bowl - @Max(0,$x11)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params r12=@($R_bowl - @Max(0,$x12)*@TanDeg($cone_angle) - $scroll_clearance - $band_off)
+    params y01=@($r01*@CosDeg(30)), z01=@($r01*@SinDeg(30)), y02=@($r02*@CosDeg(60)), z02=@($r02*@SinDeg(60))
+    params y04=@($r04*@CosDeg(120)), z04=@($r04*@SinDeg(120)), y05=@($r05*@CosDeg(150)), z05=@($r05*@SinDeg(150))
+    params y07=@($r07*@CosDeg(210)), z07=@($r07*@SinDeg(210)), y08=@($r08*@CosDeg(240)), z08=@($r08*@SinDeg(240))
+    params y10=@($r10*@CosDeg(300)), z10=@($r10*@SinDeg(300)), y11=@($r11*@CosDeg(330)), z11=@($r11*@SinDeg(330))
+    params dz_tan=@(2 * @Pi() * $r00)
+
+    curve name=path5
+        spline pointlist=[($x00,$r00,0), ($x01,$y01,$z01), ($x02,$y02,$z02), ($x03,0,$r03), ($x04,$y04,$z04), ($x05,$y05,$z05), ($x06,-$r06,0), ($x07,$y07,$z07), ($x08,$y08,$z08), ($x09,0,-$r09), ($x10,$y10,$z10), ($x11,$y11,$z11), ($x12,$r12,0)]
+    endcurve
+    sketch name=prof5 on=@PlaneVor((($flight_pitch, 0, $dz_tan)), ($x00, $r00, 0))
+        circle mode=cr centre=(0,0) radius=$r_wire
+    endsketch
+    sweep name=flight5 profile=#prof5 path=#path5 solid=true
+endpart
+
+// --- 6. Stationary Central Feed Tube & Support Stanchion ---
+part name=CentralFeedTube material="StainlessSteel"
+    .translate = ((0, 0, $shaft_z))
+
+    sketch name=feed_prof
+        line mode=2p p1=(-55, $R_feed_id) p2=(-55, $R_feed_od)
+        line mode=2p p1=(-55, $R_feed_od) p2=($x_feed_end - 14, $R_feed_od)
+        line mode=2p p1=($x_feed_end - 14, $R_feed_od) p2=($x_feed_end - 14, 44)
+        line mode=2p p1=($x_feed_end - 14, 44) p2=($x_feed_end, 44)
+        line mode=2p p1=($x_feed_end, 44) p2=($x_feed_end, $R_feed_id)
+        line mode=2p p1=($x_feed_end, $R_feed_id) p2=(-55, $R_feed_id)
+    endsketch
+    revolve profile=#feed_prof axis=((1,0,0)) angle=360 mode=new
+endpart
+
+part name=FeedSupportPost material="PowderCoated" color="#3B4853"
+    .translate = (($x_feed_bracket, 0, $skid_h))
+
+    sketch name=feed_post
+        rect mode=2p p1=(-16, -24) p2=(16, 24)
+    endsketch
+    extrude profile=#feed_post distance=@($shaft_z - $skid_h - $R_feed_od - 4) mode=new
+endpart
+
+part name=FeedSupportCollar material="PowderCoated" color="#3B4853"
+    .translate = (($x_feed_bracket, 0, $shaft_z))
+
+    sketch name=feed_collar
+        rect mode=2p p1=(-16, $R_feed_od) p2=(16, $R_feed_od + 14)
+    endsketch
+    revolve profile=#feed_collar axis=((1,0,0)) angle=360 mode=new
+endpart
+
+// --- 7. Dual V-Belt Drive Sheaves, Motor & V-Belts ---
+part name=BowlSheave material="Steel"
+    .translate = (($x_sheave, 0, $shaft_z))
+
+    sketch name=bs_prof
+        line mode=2p p1=(-24, $R_trunnion) p2=(-24, $R_sheave_driven)
+        line mode=2p p1=(-24, $R_sheave_driven) p2=(-17, $R_sheave_driven)
+        line mode=2p p1=(-17, $R_sheave_driven) p2=(-14, $R_sheave_driven - 10)
+        line mode=2p p1=(-14, $R_sheave_driven - 10) p2=(-8, $R_sheave_driven - 10)
+        line mode=2p p1=(-8, $R_sheave_driven - 10) p2=(-5, $R_sheave_driven)
+        line mode=2p p1=(-5, $R_sheave_driven) p2=(5, $R_sheave_driven)
+        line mode=2p p1=(5, $R_sheave_driven) p2=(8, $R_sheave_driven - 10)
+        line mode=2p p1=(8, $R_sheave_driven - 10) p2=(14, $R_sheave_driven - 10)
+        line mode=2p p1=(14, $R_sheave_driven - 10) p2=(17, $R_sheave_driven)
+        line mode=2p p1=(17, $R_sheave_driven) p2=(24, $R_sheave_driven)
+        line mode=2p p1=(24, $R_sheave_driven) p2=(24, $R_trunnion)
+        line mode=2p p1=(24, $R_trunnion) p2=(-24, $R_trunnion)
+    endsketch
+    revolve profile=#bs_prof axis=((1,0,0)) angle=360 mode=new
+
+    tag name=BowlSheaveLeft sel=faces.left color="orange"
+    tag name=BowlSheaveRight sel=faces.right color="orange"
+    tag name=BowlSheaveTop sel=faces.top color="orange"
+endpart
+
+part name=MotorMountBase material="PowderCoated" color="#3B4853"
+    .translate = (($x_sheave + 125, -$drive_offset_y, $skid_h))
+
+    sketch name=mot_base
+        rect mode=2p p1=(-65, -60) p2=(65, 60)
+    endsketch
+    extrude profile=#mot_base distance=@($motor_z - $skid_h - 55) mode=new
+endpart
+
+part name=DriveMotor material="PowderCoated" color="#285A80"
+    .translate = (($x_sheave + 125, -$drive_offset_y, $motor_z))
+
+    sketch name=mot_prof
+        line mode=2p p1=(-158, 1) p2=(-158, 18)
+        line mode=2p p1=(-158, 18) p2=(-85, 18)
+        line mode=2p p1=(-85, 18) p2=(-85, 68)
+        line mode=2p p1=(-85, 68) p2=(-75, 78)
+        line mode=2p p1=(-75, 78) p2=(75, 78)
+        line mode=2p p1=(75, 78) p2=(85, 68)
+        line mode=2p p1=(85, 68) p2=(85, 1)
+        line mode=2p p1=(85, 1) p2=(-158, 1)
+    endsketch
+    revolve profile=#mot_prof axis=((1,0,0)) angle=360 mode=new
+endpart
+
+part name=MotorSheave material="Steel"
+    .translate = (($x_sheave, -$drive_offset_y, $motor_z))
+
+    sketch name=ms_prof
+        line mode=2p p1=(-24, 18) p2=(-24, $R_sheave_drive)
+        line mode=2p p1=(-24, $R_sheave_drive) p2=(-17, $R_sheave_drive)
+        line mode=2p p1=(-17, $R_sheave_drive) p2=(-14, $R_sheave_drive - 10)
+        line mode=2p p1=(-14, $R_sheave_drive - 10) p2=(-8, $R_sheave_drive - 10)
+        line mode=2p p1=(-8, $R_sheave_drive - 10) p2=(-5, $R_sheave_drive)
+        line mode=2p p1=(-5, $R_sheave_drive) p2=(5, $R_sheave_drive)
+        line mode=2p p1=(5, $R_sheave_drive) p2=(8, $R_sheave_drive - 10)
+        line mode=2p p1=(8, $R_sheave_drive - 10) p2=(14, $R_sheave_drive - 10)
+        line mode=2p p1=(14, $R_sheave_drive - 10) p2=(17, $R_sheave_drive)
+        line mode=2p p1=(17, $R_sheave_drive) p2=(24, $R_sheave_drive)
+        line mode=2p p1=(24, $R_sheave_drive) p2=(24, 18)
+        line mode=2p p1=(24, 18) p2=(-24, 18)
+    endsketch
+    revolve profile=#ms_prof axis=((1,0,0)) angle=360 mode=new
+
+    tag name=MotorSheaveLeft sel=faces.left color="blue"
+    tag name=MotorSheaveRight sel=faces.right color="blue"
+    tag name=MotorSheaveTop sel=faces.top color="blue"
+endpart
+
+part name=DriveBelts material="Rubber" qty=2
+    .ry = 90
+    .translate = (($x_sheave - 15 + ($index - 1) * 22, 0, 0))
+
+    params Rp1=@($R_sheave_driven - 5), Rp2=@($R_sheave_drive - 5)
+    params dy=@(-$drive_offset_y), dz=@($motor_z - $shaft_z)
+    params C_belt=@Sqrt($dy * $dy + $dz * $dz)
+    params alpha=@ATan2Deg($dz, $dy)
+    params beta=@ACosDeg(($Rp1 - $Rp2) / $C_belt)
+
+    params a10=@($alpha - $beta), a11=@($alpha + 180 + (180 - $beta) * 0.5), a12=@($alpha + 180), a13=@($alpha + 180 - (180 - $beta) * 0.5), a14=@($alpha + $beta)
+    params a20=@($alpha + $beta), a21=@($alpha + $beta * 0.5), a22=$alpha, a23=@($alpha - $beta * 0.5), a24=@($alpha - $beta)
+
+    params Ro1=@($Rp1 + 4), Ro2=@($Rp2 + 4), Ri1=@($Rp1 - 4), Ri2=@($Rp2 - 4)
+    params ox10=@(-($shaft_z + $Ro1 * @SinDeg($a10))), oy10=@($Ro1 * @CosDeg($a10))
+    params ox11=@(-($shaft_z + $Ro1 * @SinDeg($a11))), oy11=@($Ro1 * @CosDeg($a11))
+    params ox12=@(-($shaft_z + $Ro1 * @SinDeg($a12))), oy12=@($Ro1 * @CosDeg($a12))
+    params ox13=@(-($shaft_z + $Ro1 * @SinDeg($a13))), oy13=@($Ro1 * @CosDeg($a13))
+    params ox14=@(-($shaft_z + $Ro1 * @SinDeg($a14))), oy14=@($Ro1 * @CosDeg($a14))
+    params ox20=@(-($motor_z + $Ro2 * @SinDeg($a20))), oy20=@(-$drive_offset_y + $Ro2 * @CosDeg($a20))
+    params ox21=@(-($motor_z + $Ro2 * @SinDeg($a21))), oy21=@(-$drive_offset_y + $Ro2 * @CosDeg($a21))
+    params ox22=@(-($motor_z + $Ro2 * @SinDeg($a22))), oy22=@(-$drive_offset_y + $Ro2 * @CosDeg($a22))
+    params ox23=@(-($motor_z + $Ro2 * @SinDeg($a23))), oy23=@(-$drive_offset_y + $Ro2 * @CosDeg($a23))
+    params ox24=@(-($motor_z + $Ro2 * @SinDeg($a24))), oy24=@(-$drive_offset_y + $Ro2 * @CosDeg($a24))
+
+    params ix10=@(-($shaft_z + $Ri1 * @SinDeg($a10))), iy10=@($Ri1 * @CosDeg($a10))
+    params ix11=@(-($shaft_z + $Ri1 * @SinDeg($a11))), iy11=@($Ri1 * @CosDeg($a11))
+    params ix12=@(-($shaft_z + $Ri1 * @SinDeg($a12))), iy12=@($Ri1 * @CosDeg($a12))
+    params ix13=@(-($shaft_z + $Ri1 * @SinDeg($a13))), iy13=@($Ri1 * @CosDeg($a13))
+    params ix14=@(-($shaft_z + $Ri1 * @SinDeg($a14))), iy14=@($Ri1 * @CosDeg($a14))
+    params ix20=@(-($motor_z + $Ri2 * @SinDeg($a20))), iy20=@(-$drive_offset_y + $Ri2 * @CosDeg($a20))
+    params ix21=@(-($motor_z + $Ri2 * @SinDeg($a21))), iy21=@(-$drive_offset_y + $Ri2 * @CosDeg($a21))
+    params ix22=@(-($motor_z + $Ri2 * @SinDeg($a22))), iy22=@(-$drive_offset_y + $Ri2 * @CosDeg($a22))
+    params ix23=@(-($motor_z + $Ri2 * @SinDeg($a23))), iy23=@(-$drive_offset_y + $Ri2 * @CosDeg($a23))
+    params ix24=@(-($motor_z + $Ri2 * @SinDeg($a24))), iy24=@(-$drive_offset_y + $Ri2 * @CosDeg($a24))
+
+    sketch name=belt_prof
+        line mode=2p p1=($ox10, $oy10) p2=($ox11, $oy11)
+        line mode=2p p1=($ox11, $oy11) p2=($ox12, $oy12)
+        line mode=2p p1=($ox12, $oy12) p2=($ox13, $oy13)
+        line mode=2p p1=($ox13, $oy13) p2=($ox14, $oy14)
+        line mode=2p p1=($ox14, $oy14) p2=($ox20, $oy20)
+        line mode=2p p1=($ox20, $oy20) p2=($ox21, $oy21)
+        line mode=2p p1=($ox21, $oy21) p2=($ox22, $oy22)
+        line mode=2p p1=($ox22, $oy22) p2=($ox23, $oy23)
+        line mode=2p p1=($ox23, $oy23) p2=($ox24, $oy24)
+        line mode=2p p1=($ox24, $oy24) p2=($ox10, $oy10)
+        line mode=2p p1=($ix10, $iy10) p2=($ix11, $iy11)
+        line mode=2p p1=($ix11, $iy11) p2=($ix12, $iy12)
+        line mode=2p p1=($ix12, $iy12) p2=($ix13, $iy13)
+        line mode=2p p1=($ix13, $iy13) p2=($ix14, $iy14)
+        line mode=2p p1=($ix14, $iy14) p2=($ix20, $iy20)
+        line mode=2p p1=($ix20, $iy20) p2=($ix21, $iy21)
+        line mode=2p p1=($ix21, $iy21) p2=($ix22, $iy22)
+        line mode=2p p1=($ix22, $iy22) p2=($ix23, $iy23)
+        line mode=2p p1=($ix23, $iy23) p2=($ix24, $iy24)
+        line mode=2p p1=($ix24, $iy24) p2=($ix10, $iy10)
+    endsketch
+    extrude profile=#belt_prof distance=8 mode=new
+endpart
+

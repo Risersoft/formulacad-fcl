@@ -1,0 +1,702 @@
+#Env Assembly
+
+// --- Linked User Inputs ---
+param port_bore:number=50 input=true name="Nominal Port Bore" group="Valve" unit="mm" min=25 max=125 step=5
+param flange_bcd:number=125 input=true name="Flange Bolt Circle" group="Valve" unit="mm" min=85 max=250 step=5
+param spring_count:number=6 input=true name="Return Spring Count" group="Actuator" unit="ea" min=3 max=12 step=1
+param stroke_pct:number=50 input=true name="Valve Stroke" group="Operation" unit="%" min=0 max=100 step=5
+
+// --- Derived Valve & Flange Dimensions ---
+params eff_bcd=@Max($flange_bcd, $port_bore + 48)
+params flange_od=@($eff_bcd + 40)
+params flange_thk=@($port_bore * 0.24 + 8)
+params bolt_hole_r=@Max(6, $eff_bcd * 0.072)
+params face_to_face=@($port_bore * 4.6)
+params pipe_outer_r=@($port_bore * 0.5 + @Max(7, $port_bore * 0.16))
+
+// --- Seat, Plug & Bowl Dimensions ---
+params seat_bore_r=@($port_bore * 0.42)
+params seat_outer_r=@($seat_bore_r + @Max(8, $port_bore * 0.18))
+params seat_h=@Max(14, $port_bore * 0.32)
+params bowl_inner_r=@($seat_outer_r + $port_bore * 0.55)
+params wall_thk=@Max(8, $port_bore * 0.18)
+params bowl_outer_r=@($bowl_inner_r + $wall_thk)
+params bowl_z_in=@Max(38, $port_bore * 1.15)
+params bowl_z_out=@($bowl_z_in + $wall_thk)
+params neck_inner_r=@($seat_outer_r + 4)
+params neck_outer_r=@($neck_inner_r + $wall_thk)
+params bonnet_flg_r=@($bowl_outer_r + 14)
+params bonnet_bcd=@($bowl_outer_r + 4)
+params bonnet_flg_bot_z=@($bowl_z_in * 0.85 + $wall_thk + 4)
+params bonnet_z_face=@($bonnet_flg_bot_z + 14)
+
+// --- Stem, Bonnet, Packing & Yoke Elevations ---
+params max_stroke=@($port_bore * 0.40)
+params plug_lift=@($max_stroke * $stroke_pct / 100)
+params stem_r=@Max(6, $port_bore * 0.14)
+params bonnet_flg_top_z=@($bonnet_z_face + 14)
+params pack_bot_z=@($bonnet_flg_top_z + 24)
+params pack_ring_h=7
+params pack_top_z=@($pack_bot_z + 4 * $pack_ring_h)
+params bonnet_top_z=@($pack_top_z + 20)
+params gland_flg_bot_z=@($bonnet_top_z + 4)
+params gland_flg_top_z=@($gland_flg_bot_z + 8)
+
+params yoke_bot_z=@($bonnet_top_z)
+params yoke_h=@($max_stroke * 2.5 + 70)
+params yoke_top_z=@($yoke_bot_z + $yoke_h)
+params yoke_span=@Max(110, $eff_bcd * 0.95)
+params z_coupling_0=@($gland_flg_top_z + 44)
+
+// --- Diaphragm Actuator & Spring Dimensions ---
+params act_inner_r=@Max(95, $port_bore * 1.85 + 20)
+params act_wall=5
+params act_flange_r=@($act_inner_r + 22)
+params act_lower_depth=@($max_stroke + 24)
+params z_case_floor=@($yoke_top_z + 12)
+params z_case_split=@($z_case_floor + $act_lower_depth)
+params z_plate_0=@($z_case_floor + 14)
+params z_plate=@($z_plate_0 + $plug_lift)
+
+params spring_turns=5
+params wire_r=@If($port_bore < 40, 1.5, 1.8)
+params spring_pcd_r=@($act_inner_r * 0.54)
+params spring_coil_r=@Min(10.5, $spring_pcd_r * 0.19)
+params spring_h_0=@($max_stroke + 36)
+params z_spring_top=@($z_plate_0 + $spring_h_0)
+params spring_h=@($spring_h_0 - $plug_lift - 2 * $wire_r)
+params plate_r=@($act_inner_r * 0.80)
+
+// ============================================================
+// 1. SECTIONED GLOBE VALVE BODY (Z-UP, Y >= 0 cutaway)
+// ============================================================
+part name=ValveBody material="PowderCoated" color="#285A80"
+    // Outer stepped cast bowl, neck & bonnet flange (continuous solid overlap)
+    sketch name=BodyLowerFoot on=@PlaneVor(((0,0,1)), (0, 0, -$bowl_z_out - 6))
+        circle mode=cr centre=(0,0) radius=@($bowl_outer_r * 0.72)
+    endsketch
+    extrude profile=#BodyLowerFoot distance=10 mode=add
+
+    sketch name=BodyMainBowl on=@PlaneVor(((0,0,1)), (0, 0, -$bowl_z_out))
+        circle mode=cr centre=(0,0) radius=$bowl_outer_r
+    endsketch
+    extrude profile=#BodyMainBowl distance=@($bowl_z_out + $bowl_z_in * 0.82) mode=add
+
+    sketch name=BodyUpperNeck on=@PlaneVor(((0,0,1)), (0, 0, $bowl_z_in * 0.70))
+        circle mode=cr centre=(0,0) radius=$neck_outer_r
+    endsketch
+    extrude profile=#BodyUpperNeck distance=@($bonnet_flg_bot_z - $bowl_z_in * 0.70 + 2) mode=add
+
+    sketch name=BodyBonnetFlange on=@PlaneVor(((0,0,1)), (0, 0, $bonnet_flg_bot_z))
+        circle mode=cr centre=(0,0) radius=$bonnet_flg_r
+        circle mode=cr centre=($bonnet_bcd * @CosDeg(22.5), $bonnet_bcd * @SinDeg(22.5)) radius=5.5
+        circle mode=cr centre=($bonnet_bcd * @CosDeg(67.5), $bonnet_bcd * @SinDeg(67.5)) radius=5.5
+        circle mode=cr centre=($bonnet_bcd * @CosDeg(112.5), $bonnet_bcd * @SinDeg(112.5)) radius=5.5
+        circle mode=cr centre=($bonnet_bcd * @CosDeg(157.5), $bonnet_bcd * @SinDeg(157.5)) radius=5.5
+    endsketch
+    extrude profile=#BodyBonnetFlange distance=14 mode=add
+
+    // Inlet and outlet solid pipe necks overlapping bowl wall cleanly
+    sketch name=PipeNeckIn on=@PlaneVor(((1,0,0)), (-$face_to_face * 0.5 + $flange_thk - 2, 0, 0))
+        circle mode=cr centre=(0,0) radius=$pipe_outer_r
+    endsketch
+    extrude profile=#PipeNeckIn distance=@($face_to_face * 0.5 - $flange_thk + 2 - $bowl_inner_r + 6) mode=add
+
+    sketch name=PipeNeckOut on=@PlaneVor(((1,0,0)), ($bowl_inner_r - 6, 0, 0))
+        circle mode=cr centre=(0,0) radius=$pipe_outer_r
+    endsketch
+    extrude profile=#PipeNeckOut distance=@($face_to_face * 0.5 - $flange_thk + 2 - $bowl_inner_r + 6) mode=add
+
+    // Hollow bowl cavity leaving solid top shoulder & bottom wall, plus upper bonnet bore
+    sketch name=BowlCavityCut on=@PlaneVor(((0,0,1)), (0, 0, -$bowl_z_in))
+        circle mode=cr centre=(0,0) radius=$bowl_inner_r
+    endsketch
+    extrude profile=#BowlCavityCut distance=@($bowl_z_in * 1.72) mode=cut
+
+    sketch name=NeckBoreCut on=@PlaneVor(((0,0,1)), (0, 0, $bowl_z_in * 0.68))
+        circle mode=cr centre=(0,0) radius=$neck_inner_r
+    endsketch
+    extrude profile=#NeckBoreCut distance=@($bonnet_z_face - $bowl_z_in * 0.68 + 2) mode=cut
+
+    // Open inlet and outlet ports cleanly into lower and upper plenums
+    sketch name=InletPortCut on=@PlaneVor(((1,0,0)), (-$face_to_face * 0.5 + $flange_thk - 4, 0, 0))
+        circle mode=cr centre=(0,0) radius=@($port_bore * 0.5)
+    endsketch
+    extrude profile=#InletPortCut distance=@($face_to_face * 0.5 - $flange_thk + 4 - $bowl_inner_r + 14) mode=cut
+
+    sketch name=OutletPortCut on=@PlaneVor(((1,0,0)), ($bowl_inner_r - 14, 0, 0))
+        circle mode=cr centre=(0,0) radius=@($port_bore * 0.5)
+    endsketch
+    extrude profile=#OutletPortCut distance=@($face_to_face * 0.5 - $flange_thk + 4 - $bowl_inner_r + 14) mode=cut
+
+    // Internal dividing bridge web strictly within outer bowl radius (r <= 0.988 * bowl_outer_r)
+    sketch name=BridgeInletShelf1 on=@PlaneVor(((0,0,1)), (0, 0, $port_bore * 0.5 + 1))
+        rect mode=2p p1=(-$bowl_outer_r * 0.92, -$bowl_outer_r * 0.36) p2=(-$seat_outer_r, $bowl_outer_r * 0.36)
+    endsketch
+    extrude profile=#BridgeInletShelf1 distance=8 mode=add
+
+    sketch name=BridgeInletShelf2 on=@PlaneVor(((0,0,1)), (0, 0, $port_bore * 0.5 + 1))
+        rect mode=2p p1=(-$bowl_outer_r * 0.81, -$bowl_outer_r * 0.56) p2=(-$seat_outer_r, $bowl_outer_r * 0.56)
+    endsketch
+    extrude profile=#BridgeInletShelf2 distance=8 mode=add
+
+    sketch name=BridgeInletWall on=@PlaneVor(((0,0,1)), (0, 0, -$seat_h * 0.5))
+        rect mode=2p p1=(-$bowl_outer_r * 0.62, -$bowl_outer_r * 0.76) p2=(-$seat_outer_r + 1, $bowl_outer_r * 0.76)
+    endsketch
+    extrude profile=#BridgeInletWall distance=@($port_bore * 0.5 + 2 + $seat_h * 0.5) mode=add
+
+    sketch name=BridgeSeatBoss on=@PlaneVor(((0,0,1)), (0, 0, -$seat_h * 0.5))
+        circle mode=cr centre=(0,0) radius=@($seat_outer_r + 8)
+    endsketch
+    extrude profile=#BridgeSeatBoss distance=$seat_h mode=add
+
+    sketch name=BridgeBackWeb on=@PlaneVor(((0,0,1)), (0, 0, -$seat_h * 0.5))
+        rect mode=2p p1=(-$seat_outer_r - 2, $seat_outer_r - 2) p2=($seat_outer_r + 2, $bowl_outer_r * 0.88)
+    endsketch
+    extrude profile=#BridgeBackWeb distance=$seat_h mode=add
+
+    sketch name=BridgeOutletWall on=@PlaneVor(((0,0,1)), (0, 0, -$port_bore * 0.5 - 2))
+        rect mode=2p p1=($seat_outer_r - 1, -$bowl_outer_r * 0.76) p2=($bowl_outer_r * 0.62, $bowl_outer_r * 0.76)
+    endsketch
+    extrude profile=#BridgeOutletWall distance=@($port_bore * 0.5 + 2 + $seat_h * 0.5) mode=add
+
+    sketch name=BridgeOutletShelf1 on=@PlaneVor(((0,0,1)), (0, 0, -$port_bore * 0.5 - 9))
+        rect mode=2p p1=($seat_outer_r, -$bowl_outer_r * 0.36) p2=($bowl_outer_r * 0.92, $bowl_outer_r * 0.36)
+    endsketch
+    extrude profile=#BridgeOutletShelf1 distance=8 mode=add
+
+    sketch name=BridgeOutletShelf2 on=@PlaneVor(((0,0,1)), (0, 0, -$port_bore * 0.5 - 9))
+        rect mode=2p p1=($seat_outer_r, -$bowl_outer_r * 0.56) p2=($bowl_outer_r * 0.81, $bowl_outer_r * 0.56)
+    endsketch
+    extrude profile=#BridgeOutletShelf2 distance=8 mode=add
+
+    // Machine central seat pocket through bridge boss
+    sketch name=SeatPocketCut on=@PlaneVor(((0,0,1)), (0, 0, -$seat_h * 0.5 - 2))
+        circle mode=cr centre=(0,0) radius=$seat_outer_r
+    endsketch
+    extrude profile=#SeatPocketCut distance=@($seat_h + 4) mode=cut
+
+    // Isometric cutaway: remove Y < 0
+    sketch name=BodySectionCut on=@PlaneVor(((0,0,1)), (0, 0, -$bowl_z_out - 10))
+        rect mode=2p p1=(-$face_to_face, -$bonnet_flg_r - 20) p2=($face_to_face, 0)
+    endsketch
+    extrude profile=#BodySectionCut distance=@($bonnet_z_face + $bowl_z_out + 16) mode=cut
+endpart
+
+// ============================================================
+// 2. END FLANGES & BOLTS (Y >= 0 cutaway)
+// ============================================================
+part name=InletFlange material="PowderCoated" color="#285A80"
+    .ry = 90
+    .translate = ((-$face_to_face * 0.5, 0, 0))
+
+    sketch name=InletFlgProf
+        circle mode=cr centre=(0,0) radius=@($flange_od * 0.5)
+        circle mode=cr centre=(0,0) radius=@($port_bore * 0.5)
+        circle mode=cr centre=($eff_bcd * 0.5 * @CosDeg(22.5), $eff_bcd * 0.5 * @SinDeg(22.5)) radius=$bolt_hole_r
+        circle mode=cr centre=($eff_bcd * 0.5 * @CosDeg(67.5), $eff_bcd * 0.5 * @SinDeg(67.5)) radius=$bolt_hole_r
+        circle mode=cr centre=($eff_bcd * 0.5 * @CosDeg(112.5), $eff_bcd * 0.5 * @SinDeg(112.5)) radius=$bolt_hole_r
+        circle mode=cr centre=($eff_bcd * 0.5 * @CosDeg(157.5), $eff_bcd * 0.5 * @SinDeg(157.5)) radius=$bolt_hole_r
+    endsketch
+    extrude profile=#InletFlgProf distance=$flange_thk mode=add
+
+    sketch name=InletFlgSection on=@PlaneVor(((0,0,1)), (0, 0, -2))
+        rect mode=2p p1=(-$flange_od, -$flange_od) p2=($flange_od, 0)
+    endsketch
+    extrude profile=#InletFlgSection distance=@($flange_thk + 4) mode=cut
+endpart
+
+part name=OutletFlange material="PowderCoated" color="#285A80"
+    .ry = 90
+    .translate = (($face_to_face * 0.5 - $flange_thk, 0, 0))
+
+    sketch name=OutletFlgProf
+        circle mode=cr centre=(0,0) radius=@($flange_od * 0.5)
+        circle mode=cr centre=(0,0) radius=@($port_bore * 0.5)
+        circle mode=cr centre=($eff_bcd * 0.5 * @CosDeg(22.5), $eff_bcd * 0.5 * @SinDeg(22.5)) radius=$bolt_hole_r
+        circle mode=cr centre=($eff_bcd * 0.5 * @CosDeg(67.5), $eff_bcd * 0.5 * @SinDeg(67.5)) radius=$bolt_hole_r
+        circle mode=cr centre=($eff_bcd * 0.5 * @CosDeg(112.5), $eff_bcd * 0.5 * @SinDeg(112.5)) radius=$bolt_hole_r
+        circle mode=cr centre=($eff_bcd * 0.5 * @CosDeg(157.5), $eff_bcd * 0.5 * @SinDeg(157.5)) radius=$bolt_hole_r
+    endsketch
+    extrude profile=#OutletFlgProf distance=$flange_thk mode=add
+
+    sketch name=OutletFlgSection on=@PlaneVor(((0,0,1)), (0, 0, -2))
+        rect mode=2p p1=(-$flange_od, -$flange_od) p2=($flange_od, 0)
+    endsketch
+    extrude profile=#OutletFlgSection distance=@($flange_thk + 4) mode=cut
+endpart
+
+part name=InletBolt material="StainlessSteel" qty=4
+    .ry = 90
+    .translate = ((-$face_to_face * 0.5 - 6, $eff_bcd * 0.5 * @SinDeg(($index - 0.5) * 45), -$eff_bcd * 0.5 * @CosDeg(($index - 0.5) * 45)))
+
+    sketch name=InletBoltHead
+        circle mode=cr centre=(0,0) radius=@($bolt_hole_r * 1.45)
+    endsketch
+    extrude profile=#InletBoltHead distance=6 mode=add
+
+    sketch name=InletBoltShank on=@PlaneVor(((0,0,1)), (0, 0, 4))
+        circle mode=cr centre=(0,0) radius=@($bolt_hole_r * 0.85)
+    endsketch
+    extrude profile=#InletBoltShank distance=@($flange_thk + 12) mode=add
+
+    sketch name=InletBoltNut on=@PlaneVor(((0,0,1)), (0, 0, $flange_thk + 6))
+        circle mode=cr centre=(0,0) radius=@($bolt_hole_r * 1.45)
+    endsketch
+    extrude profile=#InletBoltNut distance=6 mode=add
+endpart
+
+part name=OutletBolt material="StainlessSteel" qty=4
+    .ry = 90
+    .translate = (($face_to_face * 0.5 - $flange_thk - 10, $eff_bcd * 0.5 * @SinDeg(($index - 0.5) * 45), -$eff_bcd * 0.5 * @CosDeg(($index - 0.5) * 45)))
+
+    sketch name=OutletBoltNut
+        circle mode=cr centre=(0,0) radius=@($bolt_hole_r * 1.45)
+    endsketch
+    extrude profile=#OutletBoltNut distance=6 mode=add
+
+    sketch name=OutletBoltShank on=@PlaneVor(((0,0,1)), (0, 0, 4))
+        circle mode=cr centre=(0,0) radius=@($bolt_hole_r * 0.85)
+    endsketch
+    extrude profile=#OutletBoltShank distance=@($flange_thk + 12) mode=add
+
+    sketch name=OutletBoltHead on=@PlaneVor(((0,0,1)), (0, 0, $flange_thk + 10))
+        circle mode=cr centre=(0,0) radius=@($bolt_hole_r * 1.45)
+    endsketch
+    extrude profile=#OutletBoltHead distance=6 mode=add
+endpart
+
+// ============================================================
+// 3. SEAT RING (Y >= 0 cutaway) & CONTOURED PLUG
+// ============================================================
+part name=SeatRing material="StainlessSteel"
+    sketch name=SeatBody on=@PlaneVor(((0,0,1)), (0, 0, -$seat_h * 0.5))
+        circle mode=cr centre=(0,0) radius=$seat_outer_r
+        circle mode=cr centre=(0,0) radius=$seat_bore_r
+    endsketch
+    extrude profile=#SeatBody distance=@($seat_h * 0.72) mode=add
+
+    sketch name=SeatShoulder on=@PlaneVor(((0,0,1)), (0, 0, $seat_h * 0.15))
+        circle mode=cr centre=(0,0) radius=@($seat_outer_r + 3)
+        circle mode=cr centre=(0,0) radius=@($seat_bore_r + 2)
+    endsketch
+    extrude profile=#SeatShoulder distance=@($seat_h * 0.35) mode=add
+
+    sketch name=SeatSectionCut on=@PlaneVor(((0,0,1)), (0, 0, -$seat_h * 0.5 - 2))
+        rect mode=2p p1=(-$seat_outer_r - 10, -$seat_outer_r - 10) p2=($seat_outer_r + 10, 0)
+    endsketch
+    extrude profile=#SeatSectionCut distance=@($seat_h + 4) mode=cut
+endpart
+
+assy name=ValvePlug
+    .translate = ((0, 0, $plug_lift))
+
+    part name=PlugNose material="StainlessSteel"
+        .translate = ((0, 0, -$max_stroke * 0.45))
+        cone radius=@($stem_r * 0.55) topradius=@($seat_bore_r * 0.55) height=@($seat_h * 0.45)
+    endpart
+
+    part name=PlugThroat material="StainlessSteel"
+        .translate = ((0, 0, -$max_stroke * 0.45 + $seat_h * 0.45 - 1))
+        cone radius=@($seat_bore_r * 0.55) topradius=@($seat_bore_r * 0.85) height=@($seat_h * 0.40 + 1)
+    endpart
+
+    part name=PlugBevel material="StainlessSteel"
+        .translate = ((0, 0, -$max_stroke * 0.45 + $seat_h * 0.85 - 1))
+        cone radius=@($seat_bore_r * 0.85) topradius=@($seat_bore_r + 4.5) height=@($seat_h * 0.35 + 4)
+    endpart
+
+    part name=PlugHead material="StainlessSteel"
+        .translate = ((0, 0, -$max_stroke * 0.45 + $seat_h * 1.20 + 2))
+        cylinder radius=@($seat_bore_r + 4.5) height=7
+    endpart
+
+    part name=PlugHub material="StainlessSteel"
+        .translate = ((0, 0, -$max_stroke * 0.45 + $seat_h * 1.20 + 8))
+        cone radius=@($seat_bore_r + 4.5) topradius=@($stem_r + 5) height=6
+    endpart
+
+    part name=PlugCollar material="StainlessSteel"
+        .translate = ((0, 0, -$max_stroke * 0.45 + $seat_h * 1.20 + 13))
+        cylinder radius=@($stem_r + 5) height=7
+    endpart
+endassembly
+
+// ============================================================
+// 4. BOLTED BONNET, PACKING GLAND & FASTENERS
+// ============================================================
+part name=Bonnet material="PowderCoated" color="#285A80"
+    sketch name=BonnetFlgProf on=@PlaneVor(((0,0,1)), (0, 0, $bonnet_z_face))
+        circle mode=cr centre=(0,0) radius=$bonnet_flg_r
+        circle mode=cr centre=(0,0) radius=$neck_inner_r
+        circle mode=cr centre=($bonnet_bcd * @CosDeg(22.5), $bonnet_bcd * @SinDeg(22.5)) radius=5.5
+        circle mode=cr centre=($bonnet_bcd * @CosDeg(67.5), $bonnet_bcd * @SinDeg(67.5)) radius=5.5
+        circle mode=cr centre=($bonnet_bcd * @CosDeg(112.5), $bonnet_bcd * @SinDeg(112.5)) radius=5.5
+        circle mode=cr centre=($bonnet_bcd * @CosDeg(157.5), $bonnet_bcd * @SinDeg(157.5)) radius=5.5
+    endsketch
+    extrude profile=#BonnetFlgProf distance=14 mode=add
+
+    sketch name=BonnetLowerNeck on=@PlaneVor(((0,0,1)), (0, 0, $bonnet_flg_top_z - 2))
+        circle mode=cr centre=(0,0) radius=@($stem_r + 22)
+        circle mode=cr centre=(0,0) radius=@($stem_r + 1.5)
+    endsketch
+    extrude profile=#BonnetLowerNeck distance=26 mode=add
+
+    sketch name=StuffingBox on=@PlaneVor(((0,0,1)), (0, 0, $pack_bot_z - 2))
+        circle mode=cr centre=(0,0) radius=@($stem_r + 22)
+        circle mode=cr centre=(0,0) radius=@($stem_r + 8.5)
+    endsketch
+    extrude profile=#StuffingBox distance=@($bonnet_top_z - $pack_bot_z + 2) mode=add
+
+    sketch name=BonnetYokeCollar on=@PlaneVor(((0,0,1)), (0, 0, $bonnet_top_z - 12))
+        circle mode=cr centre=(0,0) radius=@($stem_r + 28)
+        circle mode=cr centre=(0,0) radius=@($stem_r + 20)
+    endsketch
+    extrude profile=#BonnetYokeCollar distance=12 mode=add
+
+    sketch name=BonnetSection on=@PlaneVor(((0,0,1)), (0, 0, $bonnet_z_face - 2))
+        rect mode=2p p1=(-$bonnet_flg_r - 10, -$bonnet_flg_r - 10) p2=($bonnet_flg_r + 10, 0)
+    endsketch
+    extrude profile=#BonnetSection distance=@($bonnet_top_z - $bonnet_z_face + 4) mode=cut
+endpart
+
+part name=BonnetBolt material="StainlessSteel" qty=4
+    .translate = (($bonnet_bcd * @CosDeg(($index - 0.5) * 45), $bonnet_bcd * @SinDeg(($index - 0.5) * 45), $bonnet_flg_bot_z - 6))
+
+    sketch name=BonnetNut
+        circle mode=cr centre=(0,0) radius=8
+    endsketch
+    extrude profile=#BonnetNut distance=6 mode=add
+
+    sketch name=BonnetStud on=@PlaneVor(((0,0,1)), (0, 0, 4))
+        circle mode=cr centre=(0,0) radius=5
+    endsketch
+    extrude profile=#BonnetStud distance=32 mode=add
+
+    sketch name=BonnetBoltHead on=@PlaneVor(((0,0,1)), (0, 0, 34))
+        circle mode=cr centre=(0,0) radius=8
+    endsketch
+    extrude profile=#BonnetBoltHead distance=6 mode=add
+endpart
+
+part name=PackingSet material="Rubber" qty=4
+    .translate = ((0, 0, $pack_bot_z + ($index - 1) * $pack_ring_h))
+
+    sketch name=PackRingProf
+        circle mode=cr centre=(0,0) radius=@($stem_r + 8.2)
+        circle mode=cr centre=(0,0) radius=@($stem_r + 0.4)
+    endsketch
+    extrude profile=#PackRingProf distance=@($pack_ring_h - 0.6) mode=add
+
+    sketch name=PackRingSection on=@PlaneVor(((0,0,1)), (0, 0, -2))
+        rect mode=2p p1=(-$stem_r - 12, -$stem_r - 12) p2=($stem_r + 12, 0)
+    endsketch
+    extrude profile=#PackRingSection distance=@($pack_ring_h + 4) mode=cut
+endpart
+
+part name=GlandFollower material="StainlessSteel"
+    sketch name=GlandSleeve on=@PlaneVor(((0,0,1)), (0, 0, $pack_top_z))
+        circle mode=cr centre=(0,0) radius=@($stem_r + 8.0)
+        circle mode=cr centre=(0,0) radius=@($stem_r + 0.5)
+    endsketch
+    extrude profile=#GlandSleeve distance=@($gland_flg_bot_z - $pack_top_z + 2) mode=add
+
+    sketch name=GlandFlgProf on=@PlaneVor(((0,0,1)), (0, 0, $gland_flg_bot_z))
+        circle mode=cr centre=(0,0) radius=@($stem_r + 22)
+        circle mode=cr centre=(0,0) radius=@($stem_r + 0.5)
+    endsketch
+    extrude profile=#GlandFlgProf distance=8 mode=add
+
+    sketch name=GlandSection on=@PlaneVor(((0,0,1)), (0, 0, $pack_top_z - 2))
+        rect mode=2p p1=(-$stem_r - 26, -$stem_r - 26) p2=($stem_r + 26, 0)
+    endsketch
+    extrude profile=#GlandSection distance=@($gland_flg_top_z - $pack_top_z + 4) mode=cut
+endpart
+
+part name=GlandStud material="StainlessSteel" qty=2
+    .translate = ((($index * 2 - 3) * ($stem_r + 15), $stem_r * 0.7, $bonnet_top_z))
+
+    sketch name=GlandStudShank
+        circle mode=cr centre=(0,0) radius=3
+    endsketch
+    extrude profile=#GlandStudShank distance=18 mode=add
+
+    sketch name=GlandStudNut on=@PlaneVor(((0,0,1)), (0, 0, 12))
+        circle mode=cr centre=(0,0) radius=5
+    endsketch
+    extrude profile=#GlandStudNut distance=5 mode=add
+endpart
+
+// ============================================================
+// 5. TWIN-POST YOKE FRAME & TRAVEL SCALE
+// ============================================================
+part name=YokeFrame material="PowderCoated" color="#285A80"
+    sketch name=YokeBaseRing on=@PlaneVor(((0,0,1)), (0, 0, $yoke_bot_z))
+        circle mode=cr centre=(0,0) radius=@($stem_r + 36)
+        circle mode=cr centre=(0,0) radius=@($stem_r + 27)
+    endsketch
+    extrude profile=#YokeBaseRing distance=12 mode=add
+
+    sketch name=YokeBaseCut on=@PlaneVor(((0,0,1)), (0, 0, $yoke_bot_z - 1))
+        rect mode=2p p1=(-$stem_r - 40, -$stem_r - 40) p2=($stem_r + 40, 0)
+    endsketch
+    extrude profile=#YokeBaseCut distance=14 mode=cut
+
+    sketch name=YokeLeftArm on=@PlaneVor(((0,0,1)), (0, 0, $yoke_bot_z))
+        rect mode=2p p1=(-$yoke_span * 0.5 - 12, -11) p2=(-$stem_r - 28, 11) fr=4
+    endsketch
+    extrude profile=#YokeLeftArm distance=12 mode=add
+
+    sketch name=YokeRightArm on=@PlaneVor(((0,0,1)), (0, 0, $yoke_bot_z))
+        rect mode=2p p1=($stem_r + 28, -11) p2=($yoke_span * 0.5 + 12, 11) fr=4
+    endsketch
+    extrude profile=#YokeRightArm distance=12 mode=add
+
+    // Posts cleanly inset inside YokeLeftArm/YokeRightArm & YokeUpperPad (no coplanar faces)
+    sketch name=YokeLeftPost on=@PlaneVor(((0,0,1)), (0, 0, $yoke_bot_z + 10))
+        rect mode=2p p1=(-$yoke_span * 0.5 - 9, -8) p2=(-$yoke_span * 0.5 + 9, 8)
+    endsketch
+    extrude profile=#YokeLeftPost distance=@($yoke_h - 20) mode=add
+
+    sketch name=YokeRightPost on=@PlaneVor(((0,0,1)), (0, 0, $yoke_bot_z + 10))
+        rect mode=2p p1=($yoke_span * 0.5 - 9, -8) p2=($yoke_span * 0.5 + 9, 8)
+    endsketch
+    extrude profile=#YokeRightPost distance=@($yoke_h - 20) mode=add
+
+    sketch name=YokeUpperPad on=@PlaneVor(((0,0,1)), (0, 0, $yoke_top_z - 12))
+        rect mode=2p p1=(-$yoke_span * 0.5 - 12, -11) p2=($yoke_span * 0.5 + 12, 11) fr=4
+    endsketch
+    extrude profile=#YokeUpperPad distance=12 mode=add
+
+    sketch name=YokeUpperFlange on=@PlaneVor(((0,0,1)), (0, 0, $yoke_top_z - 4))
+        circle mode=cr centre=(0,0) radius=46
+    endsketch
+    extrude profile=#YokeUpperFlange distance=16 mode=add
+
+    sketch name=YokeStemBoreCut on=@PlaneVor(((0,0,1)), (0, 0, $yoke_top_z - 14))
+        circle mode=cr centre=(0,0) radius=@($stem_r + 12)
+    endsketch
+    extrude profile=#YokeStemBoreCut distance=28 mode=cut
+
+    sketch name=ScalePlate on=@PlaneVor(((0,0,1)), (0, 0, $z_coupling_0 - 6))
+        rect mode=2p p1=($yoke_span * 0.5 - 13, -3) p2=($yoke_span * 0.5 - 7, 3)
+    endsketch
+    extrude profile=#ScalePlate distance=@($max_stroke + 12) mode=add
+endpart
+
+// ============================================================
+// 6. MOVING STEMS & COUPLING POINTER
+// ============================================================
+part name=ValveStem material="StainlessSteel"
+    .translate = ((0, 0, $plug_lift))
+
+    sketch name=LowerStemProf on=@PlaneVor(((0,0,1)), (0, 0, $seat_h * 0.5 + 10))
+        circle mode=cr centre=(0,0) radius=$stem_r
+    endsketch
+    extrude profile=#LowerStemProf distance=@($z_coupling_0 - ($seat_h * 0.5 + 10)) mode=add
+endpart
+
+part name=StemCoupling material="Brass"
+    .translate = ((0, 0, $plug_lift))
+
+    sketch name=CouplingBody on=@PlaneVor(((0,0,1)), (0, 0, $z_coupling_0 - 12))
+        circle mode=cr centre=(0,0) radius=@($stem_r + 7)
+    endsketch
+    extrude profile=#CouplingBody distance=24 mode=add
+
+    sketch name=TravelPointer on=@PlaneVor(((0,0,1)), (0, 0, $z_coupling_0 - 2))
+        rect mode=2p p1=($stem_r + 5, -2.5) p2=($yoke_span * 0.5 - 14, 2.5)
+    endsketch
+    extrude profile=#TravelPointer distance=4 mode=add
+endpart
+
+part name=ActuatorStem material="StainlessSteel"
+    .translate = ((0, 0, $plug_lift))
+
+    sketch name=UpperStemProf on=@PlaneVor(((0,0,1)), (0, 0, $z_coupling_0))
+        circle mode=cr centre=(0,0) radius=@($stem_r * 1.15)
+    endsketch
+    extrude profile=#UpperStemProf distance=@($z_plate_0 + 18 - $z_coupling_0) mode=add
+
+    sketch name=StemLockNut on=@PlaneVor(((0,0,1)), (0, 0, $z_plate_0 + 8))
+        circle mode=cr centre=(0,0) radius=@($stem_r * 2.2)
+    endsketch
+    extrude profile=#StemLockNut distance=10 mode=add
+endpart
+
+// ============================================================
+// 7. CUTAWAY DIAPHRAGM ACTUATOR CASES, PLATE & SPRINGS
+// ============================================================
+part name=LowerActuatorCase material="PowderCoated" color="#3B4853"
+    // Hub collar sitting on yoke upper flange
+    sketch name=LowerHub on=@PlaneVor(((0,0,1)), (0, 0, $z_case_floor - 10))
+        circle mode=cr centre=(0,0) radius=26
+        circle mode=cr centre=(0,0) radius=@($stem_r + 2)
+    endsketch
+    extrude profile=#LowerHub distance=15 mode=add
+
+    // Lower case floor disk
+    sketch name=LowerFloor on=@PlaneVor(((0,0,1)), (0, 0, $z_case_floor))
+        circle mode=cr centre=(0,0) radius=@($act_inner_r - 12)
+        circle mode=cr centre=(0,0) radius=@($stem_r + 2)
+    endsketch
+    extrude profile=#LowerFloor distance=$act_wall mode=add
+
+    // Stepped lower bowl wall rising to split flange
+    sketch name=LowerStep1 on=@PlaneVor(((0,0,1)), (0, 0, $z_case_floor + 3))
+        circle mode=cr centre=(0,0) radius=@($act_inner_r - 2)
+        circle mode=cr centre=(0,0) radius=@($act_inner_r - 14)
+    endsketch
+    extrude profile=#LowerStep1 distance=@($act_lower_depth * 0.45) mode=add
+
+    sketch name=LowerWall on=@PlaneVor(((0,0,1)), (0, 0, $z_case_floor + $act_lower_depth * 0.40))
+        circle mode=cr centre=(0,0) radius=@($act_inner_r + $act_wall)
+        circle mode=cr centre=(0,0) radius=@($act_inner_r - 4)
+    endsketch
+    extrude profile=#LowerWall distance=@($act_lower_depth * 0.60 - 2) mode=add
+
+    // Lower split clamp flange
+    sketch name=LowerFlange on=@PlaneVor(((0,0,1)), (0, 0, $z_case_split - 6))
+        circle mode=cr centre=(0,0) radius=$act_flange_r
+        circle mode=cr centre=(0,0) radius=$act_inner_r
+    endsketch
+    extrude profile=#LowerFlange distance=4.5 mode=add
+
+    // Isometric cutaway: remove Y < 0
+    sketch name=LowerCaseSection on=@PlaneVor(((0,0,1)), (0, 0, $z_case_floor - 12))
+        rect mode=2p p1=(-$act_flange_r - 10, -$act_flange_r - 10) p2=($act_flange_r + 10, 0)
+    endsketch
+    extrude profile=#LowerCaseSection distance=@($act_lower_depth + 16) mode=cut
+endpart
+
+part name=UpperActuatorCase material="PowderCoated" color="#3B4853"
+    // Upper split clamp flange
+    sketch name=UpperFlange on=@PlaneVor(((0,0,1)), (0, 0, $z_case_split + 1.5))
+        circle mode=cr centre=(0,0) radius=$act_flange_r
+        circle mode=cr centre=(0,0) radius=$act_inner_r
+    endsketch
+    extrude profile=#UpperFlange distance=4.5 mode=add
+
+    // Stepped upper spring dome with continuous overlapping shoulder
+    sketch name=UpperWall1 on=@PlaneVor(((0,0,1)), (0, 0, $z_case_split + 5))
+        circle mode=cr centre=(0,0) radius=@($act_inner_r + $act_wall)
+        circle mode=cr centre=(0,0) radius=@($act_inner_r - 2)
+    endsketch
+    extrude profile=#UpperWall1 distance=@(($z_spring_top - $z_case_split) * 0.55) mode=add
+
+    sketch name=UpperShoulder on=@PlaneVor(((0,0,1)), (0, 0, $z_case_split + ($z_spring_top - $z_case_split) * 0.50))
+        circle mode=cr centre=(0,0) radius=@($act_inner_r + $act_wall)
+        circle mode=cr centre=(0,0) radius=@($act_inner_r * 0.80)
+    endsketch
+    extrude profile=#UpperShoulder distance=$act_wall mode=add
+
+    sketch name=UpperWall2 on=@PlaneVor(((0,0,1)), (0, 0, $z_case_split + ($z_spring_top - $z_case_split) * 0.50 + 3))
+        circle mode=cr centre=(0,0) radius=@($act_inner_r * 0.90)
+        circle mode=cr centre=(0,0) radius=@($act_inner_r * 0.80)
+    endsketch
+    extrude profile=#UpperWall2 distance=@(($z_spring_top - $z_case_split) * 0.50) mode=add
+
+    // Top spring-retaining roof & air-port boss
+    sketch name=UpperRoof on=@PlaneVor(((0,0,1)), (0, 0, $z_spring_top))
+        circle mode=cr centre=(0,0) radius=@($act_inner_r * 0.90)
+    endsketch
+    extrude profile=#UpperRoof distance=$act_wall mode=add
+
+    sketch name=UpperBoss on=@PlaneVor(((0,0,1)), (0, 0, $z_spring_top + $act_wall - 2))
+        circle mode=cr centre=(0,0) radius=22
+    endsketch
+    extrude profile=#UpperBoss distance=14 mode=add
+
+    // Isometric cutaway: remove Y < 0
+    sketch name=UpperCaseSection on=@PlaneVor(((0,0,1)), (0, 0, $z_case_split))
+        rect mode=2p p1=(-$act_flange_r - 10, -$act_flange_r - 10) p2=($act_flange_r + 10, 0)
+    endsketch
+    extrude profile=#UpperCaseSection distance=@($z_spring_top - $z_case_split + $act_wall + 16) mode=cut
+endpart
+
+part name=CaseClampBolt material="StainlessSteel" qty=7
+    .translate = ((($act_inner_r + 12) * @CosDeg(15 + ($index - 1) * 25), ($act_inner_r + 12) * @SinDeg(15 + ($index - 1) * 25), $z_case_split - 10))
+
+    sketch name=CaseNut
+        circle mode=cr centre=(0,0) radius=6
+    endsketch
+    extrude profile=#CaseNut distance=4 mode=add
+
+    sketch name=CaseBoltShank on=@PlaneVor(((0,0,1)), (0, 0, 2))
+        circle mode=cr centre=(0,0) radius=3.5
+    endsketch
+    extrude profile=#CaseBoltShank distance=16 mode=add
+
+    sketch name=CaseBoltHead on=@PlaneVor(((0,0,1)), (0, 0, 16))
+        circle mode=cr centre=(0,0) radius=6
+    endsketch
+    extrude profile=#CaseBoltHead distance=4 mode=add
+endpart
+
+part name=DiaphragmMembrane material="Rubber"
+    // Outer clamped flange bead
+    sketch name=DiaphBead on=@PlaneVor(((0,0,1)), (0, 0, $z_case_split - 1.5))
+        circle mode=cr centre=(0,0) radius=@($act_flange_r - 2)
+        circle mode=cr centre=(0,0) radius=@($plate_r + 8)
+    endsketch
+    extrude profile=#DiaphBead distance=3 mode=add
+
+    // Adaptive rolling convolution bridging split flange down to moving plate
+    sketch name=DiaphConv on=@PlaneVor(((0,0,1)), (0, 0, $z_plate - 2.5))
+        circle mode=cr centre=(0,0) radius=@($plate_r + 10)
+        circle mode=cr centre=(0,0) radius=@($plate_r + 5)
+    endsketch
+    extrude profile=#DiaphConv distance=@($z_case_split - $z_plate + 4) mode=add
+
+    // Inner diaphragm web clamped beneath diaphragm plate
+    sketch name=DiaphCenter on=@PlaneVor(((0,0,1)), (0, 0, $z_plate - 2.5))
+        circle mode=cr centre=(0,0) radius=@($plate_r + 7)
+        circle mode=cr centre=(0,0) radius=@($stem_r * 1.3)
+    endsketch
+    extrude profile=#DiaphCenter distance=2.5 mode=add
+
+    // Isometric cutaway: remove Y < 0
+    sketch name=DiaphSection on=@PlaneVor(((0,0,1)), (0, 0, $z_plate - 5))
+        rect mode=2p p1=(-$act_flange_r - 10, -$act_flange_r - 10) p2=($act_flange_r + 10, 0)
+    endsketch
+    extrude profile=#DiaphSection distance=@($z_case_split - $z_plate + 10) mode=cut
+endpart
+
+part name=DiaphragmPlate material="StainlessSteel"
+    .translate = ((0, 0, $z_plate))
+
+    sketch name=PlateDisk
+        circle mode=cr centre=(0,0) radius=$plate_r
+    endsketch
+    extrude profile=#PlateDisk distance=5 mode=add
+
+    sketch name=PlateHub on=@PlaneVor(((0,0,1)), (0, 0, 3))
+        circle mode=cr centre=(0,0) radius=24
+    endsketch
+    extrude profile=#PlateHub distance=7 mode=add
+
+    sketch name=PlateRim on=@PlaneVor(((0,0,1)), (0, 0, 3))
+        circle mode=cr centre=(0,0) radius=$plate_r
+        circle mode=cr centre=(0,0) radius=@($plate_r - 5)
+    endsketch
+    extrude profile=#PlateRim distance=4 mode=add
+
+    sketch name=PlateSection on=@PlaneVor(((0,0,1)), (0, 0, -2))
+        rect mode=2p p1=(-$plate_r - 10, -$plate_r - 10) p2=($plate_r + 10, 0)
+    endsketch
+    extrude profile=#PlateSection distance=14 mode=cut
+endpart
+
+part name=ReturnSpring material="StainlessSteel" qty=$spring_count newdef=true
+    .translate = (($spring_pcd_r * @CosDeg(($index - 1) * 360 / $spring_count), $spring_pcd_r * @SinDeg(($index - 1) * 360 / $spring_count), $z_plate + $wire_r))
+
+    curve name=SpringPath
+        helix radius=$spring_coil_r height=$spring_h turns=$spring_turns
+    endcurve
+
+    sketch name=WireProfile on=@CurvePlane(#SpringPath)
+        circle mode=cr centre=(0,0) radius=$wire_r
+    endsketch
+
+    sweep name=Coil profile=#WireProfile path=#SpringPath solid=true
+endpart

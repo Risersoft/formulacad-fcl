@@ -1,0 +1,84 @@
+#Env Assembly
+
+// User-editable parameters (mm)
+param tall_cup_od:number=74 input=true name="Tall Cup Diameter" group="Cup Sizes" unit="mm" min=50 max=96 step=2
+param tall_cup_h:number=108 input=true name="Tall Cup Height" group="Cup Sizes" unit="mm" min=76 max=150 step=2
+param short_cup_od:number=66 input=true name="Short Cup Diameter" group="Cup Sizes" unit="mm" min=46 max=90 step=2
+param short_cup_h:number=70 input=true name="Short Cup Height" group="Cup Sizes" unit="mm" min=46 max=100 step=2
+param cup_wall:number=3.5 input=true name="Cup Wall Thickness" group="Cup Sizes" unit="mm" min=2 max=6 step=0.5
+
+param tray_len:number=86 input=true name="Clip Tray Length" group="Clip Tray" unit="mm" min=60 max=120 step=2
+param tray_wid:number=74 input=true name="Clip Tray Width" group="Clip Tray" unit="mm" min=50 max=96 step=2
+param tray_h:number=20 input=true name="Clip Tray Height" group="Clip Tray" unit="mm" min=12 max=32 step=1
+
+param gap:number=12 input=true name="Component Gap" group="Base & Layout" unit="mm" min=6 max=24 step=2
+param margin:number=14 input=true name="Base Margin" group="Base & Layout" unit="mm" min=8 max=24 step=1
+param base_thk:number=14 input=true name="Base Thickness" group="Base & Layout" unit="mm" min=8 max=24 step=1
+
+// Secondary dimensions and derived layout
+params cup_floor=5, tray_wall=3, tray_floor=4, tray_corner_r=12, base_corner_r=20
+params items_span=@($tall_cup_od + $gap + $short_cup_od + $gap + $tray_len)
+params base_len=@($items_span + 2 * $margin)
+params max_item_y=@Max($tall_cup_od, $short_cup_od, $tray_wid)
+params base_wid=@($max_item_y + 2 * $margin)
+params x_start=@(-$items_span / 2)
+params tall_cup_x=@($x_start + $tall_cup_od / 2)
+params short_cup_x=@($x_start + $tall_cup_od + $gap + $short_cup_od / 2)
+params tray_x=@($x_start + $tall_cup_od + $gap + $short_cup_od + $gap + $tray_len / 2)
+
+// Rounded rectangular hardwood base
+part name=Base material="Walnut"
+    sketch name=base_profile
+        rect mode=plw point1=(-$base_len/2, -$base_wid/2) length=$base_len width=$base_wid filletradius=$base_corner_r
+    endsketch
+
+    extrude name=base_solid profile=#base_profile distance=$base_thk mode=add
+endpart
+
+// Tall open pen cup (slate anodized aluminium)
+part name=TallCup material="AnodizedAluminium" color="#3D4E60"
+    .translate = (($tall_cup_x, 0, $base_thk))
+
+    sketch name=tall_wall_sk
+        circle mode=cr c=(0,0) r=@($tall_cup_od / 2)
+        circle mode=cr c=(0,0) r=@($tall_cup_od / 2 - $cup_wall)
+    endsketch
+    extrude name=tall_wall profile=#tall_wall_sk distance=$tall_cup_h mode=add
+
+    sketch name=tall_floor_sk
+        circle mode=cr c=(0,0) r=@($tall_cup_od / 2 - $cup_wall / 2)
+    endsketch
+    extrude name=tall_floor profile=#tall_floor_sk distance=$cup_floor mode=add
+endpart
+
+// Short open pen cup (warm matte-satin ceramic)
+part name=ShortCup material="Ceramic" color="#E8E4DC"
+    .translate = (($short_cup_x, 0, $base_thk))
+
+    sketch name=short_wall_sk
+        circle mode=cr c=(0,0) r=@($short_cup_od / 2)
+        circle mode=cr c=(0,0) r=@($short_cup_od / 2 - $cup_wall)
+    endsketch
+    extrude name=short_wall profile=#short_wall_sk distance=$short_cup_h mode=add
+
+    sketch name=short_floor_sk
+        circle mode=cr c=(0,0) r=@($short_cup_od / 2 - $cup_wall / 2)
+    endsketch
+    extrude name=short_floor profile=#short_floor_sk distance=$cup_floor mode=add
+endpart
+
+// Shallow clip tray (brushed brass)
+part name=ClipTray material="Brass"
+    .translate = (($tray_x, 0, $base_thk))
+
+    sketch name=tray_wall_sk
+        rect mode=plw point1=(-$tray_len/2, -$tray_wid/2) length=$tray_len width=$tray_wid filletradius=$tray_corner_r
+        rect mode=plw point1=(-$tray_len/2 + $tray_wall, -$tray_wid/2 + $tray_wall) length=@($tray_len - 2 * $tray_wall) width=@($tray_wid - 2 * $tray_wall) filletradius=@($tray_corner_r - $tray_wall)
+    endsketch
+    extrude name=tray_wall_solid profile=#tray_wall_sk distance=$tray_h mode=add
+
+    sketch name=tray_floor_sk
+        rect mode=plw point1=(-$tray_len/2 + $tray_wall/2, -$tray_wid/2 + $tray_wall/2) length=@($tray_len - $tray_wall) width=@($tray_wid - $tray_wall) filletradius=@($tray_corner_r - $tray_wall/2)
+    endsketch
+    extrude name=tray_floor_solid profile=#tray_floor_sk distance=$tray_floor mode=add
+endpart

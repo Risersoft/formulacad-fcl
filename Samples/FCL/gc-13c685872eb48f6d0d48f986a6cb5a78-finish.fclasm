@@ -1,0 +1,184 @@
+#Env Assembly
+
+param clamping_reach:number=65 input=true name="Clamping Reach (mm)" group="Kinematics" unit="mm" min=35 max=120 step=1
+param arm_length:number=85 input=true name="Arm Length (mm)" group="Kinematics" unit="mm" min=55 max=150 step=1
+param stroke_angle:number=0 input=true name="Open Stroke Angle (deg)" group="Kinematics" unit="deg" min=0 max=65 step=1
+param base_height:number=44 input=true name="Pivot A Height (mm)" group="Frame" unit="mm" min=36 max=60 step=1
+param handle_length:number=110 input=true name="Handle Length (mm)" group="Ergonomics" unit="mm" min=80 max=150 step=5
+
+// Clamped spindle reach stays within arm length
+params reach_eff:number=@Clamp($clamping_reach, 25, $arm_length - 10)
+
+// Base fixed pivots (XZ midplane, Y=0)
+params Ax:number=0, Az:number=$base_height
+params Bx:number=-18, Bz:number=14
+params L_AC:number=14
+params H_AB:number=@($Az - $Bz)
+
+// Link lengths sized so B-D-C closes cleanly and HandleBar clears PinC for all inputs
+params L_BD:number=@(0.42 * $H_AB)
+params L_DC:number=@(0.65 * $H_AB)
+
+// Arm link pivot C position in XZ
+params Cx:number=@($Ax - $L_AC * @CosDeg($stroke_angle))
+params Cz:number=@($Az - $L_AC * @SinDeg($stroke_angle))
+
+// Closed-form 4-bar triangle solve for handle pivot D
+params dx_BC:number=@($Cx - $Bx)
+params dz_BC:number=@($Cz - $Bz)
+params d_BC:number=@Sqrt($dx_BC*$dx_BC + $dz_BC*$dz_BC)
+params phi_BC:number=@ATan2Deg($dz_BC, $dx_BC)
+params cos_alpha:number=@Clamp(($L_BD*$L_BD + $d_BC*$d_BC - $L_DC*$L_DC) / (2 * $L_BD * $d_BC), -1, 1)
+params alpha:number=@ACosDeg($cos_alpha)
+params handle_angle:number=@($phi_BC + $alpha)
+
+// Moving handle-link pivot D and connecting link angle
+params Dx:number=@($Bx + $L_BD * @CosDeg($handle_angle))
+params Dz:number=@($Bz + $L_BD * @SinDeg($handle_angle))
+params link_angle:number=@ATan2Deg($Cz - $Dz, $Cx - $Dx)
+
+// 1. Flanged U-Base Bracket
+part name=BaseFlange material="PowderCoated" color="#285A80"
+    sketch name=FlangeSk
+        rect p1=(-36, -31) p2=(16, 31) fr=4 mode=2p
+        circle c=(8, 23.5) r=3.25 mode=cr
+        circle c=(8, -23.5) r=3.25 mode=cr
+        circle c=(-28, 23.5) r=3.25 mode=cr
+        circle c=(-28, -23.5) r=3.25 mode=cr
+    endsketch
+    extrude profile=#FlangeSk distance=4 mode=add
+endpart
+
+part name=BaseSideWall material="PowderCoated" color="#285A80" qty=2
+    .rx = 90
+    .translate = ((0, ($index*2 - 3)*15.25 + 1.5, 0))
+
+    sketch name=WallSk
+        polygon pointlist=[(-25, 4), (8, 4), (8, $Az + 7), (-7, $Az + 7), (-25, $Bz + 7)] fr=3
+        circle c=(0, $Az) r=3.05 mode=cr
+        circle c=($Bx, $Bz) r=3.05 mode=cr
+    endsketch
+    extrude profile=#WallSk distance=3 mode=add
+endpart
+
+// 2. Pivoting Clamping Arm (twin side bars + central spindle mounting block)
+part name=ArmSideBar material="Steel" qty=2
+    .rx = 90
+    .translate = ((0, 2, 0))
+    .ry = @(-$stroke_angle)
+    .translate = (($Ax, ($index*2 - 3)*6.75, $Az))
+
+    sketch name=ArmSk
+        rect p1=(-20, -6) p2=($arm_length, 6) fr=5 mode=2p
+        circle c=(0, 0) r=3.05 mode=cr
+        circle c=(-$L_AC, 0) r=2.55 mode=cr
+    endsketch
+    extrude profile=#ArmSk distance=4 mode=add
+endpart
+
+part name=ArmSpindleBlock material="Steel"
+    .translate = ((0, 0, -6))
+    .ry = @(-$stroke_angle)
+    .translate = (($Ax, 0, $Az))
+
+    sketch name=BlockSk
+        rect p1=($reach_eff - 8, -4.75) p2=($reach_eff + 8, 4.75) mode=2p
+        circle c=($reach_eff, 0) r=3.1 mode=cr
+    endsketch
+    extrude profile=#BlockSk distance=12 mode=add
+endpart
+
+// 3. Ergonomic Handle Lever (steel tang + contoured grip sleeve)
+part name=HandleBar material="Steel"
+    .rx = 90
+    .translate = ((0, 3, 0))
+    .ry = @(-$handle_angle)
+    .translate = (($Bx, 0, $Bz))
+
+    sketch name=HandleSk
+        rect p1=(-6, -5.5) p2=($handle_length, 5.5) fr=4 mode=2p
+        circle c=(0, 0) r=3.05 mode=cr
+        circle c=($L_BD, 0) r=2.55 mode=cr
+    endsketch
+    extrude profile=#HandleSk distance=6 mode=add
+endpart
+
+part name=HandleGrip material="Rubber"
+    .rx = 90
+    .translate = ((0, 7, 0))
+    .ry = @(-$handle_angle)
+    .translate = (($Bx, 0, $Bz))
+
+    sketch name=GripSk
+        rect p1=(0.45*$handle_length, -9.5) p2=($handle_length + 6, 9.5) fr=6 mode=2p
+    endsketch
+    extrude profile=#GripSk distance=14 mode=add
+endpart
+
+// 4. Twin Connecting Link Bars
+part name=LinkBar material="PowderCoated" color="#D99731" qty=2
+    .rx = 90
+    .translate = ((0, 1.5, 0))
+    .ry = @(-$link_angle)
+    .translate = (($Dx, ($index*2 - 3)*11.75, $Dz))
+
+    sketch name=LinkSk
+        rect p1=(-5, -5) p2=($L_DC + 5, 5) fr=4.5 mode=2p
+        circle c=(0, 0) r=2.55 mode=cr
+        circle c=($L_DC, 0) r=2.55 mode=cr
+    endsketch
+    extrude profile=#LinkSk distance=3 mode=add
+endpart
+
+// 5. Pivot Pins
+part name=PinA material="Steel"
+    .rx = 90
+    .translate = (($Ax, 19.5, $Az))
+    cylinder r=2.95 h=39
+endpart
+
+part name=PinB material="Steel"
+    .rx = 90
+    .translate = (($Bx, 19.5, $Bz))
+    cylinder r=2.95 h=39
+endpart
+
+part name=PinC material="Steel"
+    .rx = 90
+    .translate = (($Cx, 13.5, $Cz))
+    cylinder r=2.45 h=27
+endpart
+
+part name=PinD material="Steel"
+    .rx = 90
+    .translate = (($Dx, 13.5, $Dz))
+    cylinder r=2.45 h=27
+endpart
+
+// 6. Threaded Rubber-Tipped Spindle (simplified smooth shank + hex jam nuts + rubber pad)
+part name=SpindleShaft material="Steel"
+    .translate = (($reach_eff, 0, 6 - $Az))
+    .ry = @(-$stroke_angle)
+    .translate = (($Ax, 0, $Az))
+    cylinder r=3 h=@($Az + 16)
+endpart
+
+part name=SpindleNut material="StainlessSteel" qty=2
+    .translate = (($reach_eff, 0, ($index - 1)*17 - 11))
+    .ry = @(-$stroke_angle)
+    .translate = (($Ax, 0, $Az))
+
+    params hex_r:number=5.5
+    sketch name=NutSk
+        polygon pointlist=[($hex_r, 0), ($hex_r*0.5, $hex_r*0.866), (-$hex_r*0.5, $hex_r*0.866), (-$hex_r, 0), (-$hex_r*0.5, -$hex_r*0.866), ($hex_r*0.5, -$hex_r*0.866)]
+        circle c=(0, 0) r=3.05 mode=cr
+    endsketch
+    extrude profile=#NutSk distance=5 mode=add
+endpart
+
+part name=RubberTip material="Rubber"
+    .translate = (($reach_eff, 0, 0 - $Az))
+    .ry = @(-$stroke_angle)
+    .translate = (($Ax, 0, $Az))
+    cone r=8.5 tr=5.5 h=12
+endpart

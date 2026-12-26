@@ -1,0 +1,81 @@
+#Env Assembly
+
+param working_width:number=400 input=true name="Working Width" group="Conveyor" unit="mm" min=200 max=1000 step=25
+param roller_spacing:number=120 input=true name="Roller Spacing" group="Conveyor" unit="mm" min=75 max=250 step=5
+
+params roller_count=6, roller_dia=50, axle_dia=12, roller_gap=4
+params roller_protrusion=10, rail_height=90, rail_flange=35, rail_thk=6
+params leg_size=35, foot_dia=56, foot_h=16, brace_z=220, conveyor_height=750
+params end_margin=60, leg_inset=85
+
+params conveyor_len=@(2 * $end_margin + ($roller_count - 1) * $roller_spacing)
+params roller_len=@($working_width - 2 * $roller_gap)
+params axle_len=@($working_width + 2 * $rail_thk)
+params roller_z=@($conveyor_height - $roller_dia / 2)
+params rail_z=@($conveyor_height - $roller_protrusion - $rail_height)
+params leg_height=@($rail_z - $foot_h)
+
+part name=SideRail qty=2 material="PowderCoated" color="#285A8E"
+    .ry = 90
+    .rz = @(($index - 1) * 180)
+    .translate = ((($index - 1) * $conveyor_len, (3 - 2 * $index) * $working_width / 2, $rail_z))
+
+    sketch name=rail_profile
+        pline closed=true pointlist=[
+            (0, 0),
+            (0, $rail_flange),
+            (-$rail_thk, $rail_flange),
+            (-$rail_thk, $rail_thk),
+            (-$rail_height + $rail_thk, $rail_thk),
+            (-$rail_height + $rail_thk, $rail_flange),
+            (-$rail_height, $rail_flange),
+            (-$rail_height, 0)
+        ]
+    endsketch
+
+    extrude profile=#rail_profile distance=$conveyor_len mode=add
+endpart
+
+part name=Roller qty=$roller_count material="GalvanizedSteel"
+    .rx = -90
+    .translate = (($end_margin + ($index - 1) * $roller_spacing, -$roller_len / 2, $roller_z))
+
+    cylinder radius=@($roller_dia / 2) height=$roller_len
+endpart
+
+part name=RollerAxle qty=$roller_count material="StainlessSteel"
+    .rx = -90
+    .translate = (($end_margin + ($index - 1) * $roller_spacing, -$axle_len / 2, $roller_z))
+
+    cylinder radius=@($axle_dia / 2) height=$axle_len
+endpart
+
+assembly name=SupportStand qty=2
+    .translate = (($leg_inset + ($index - 1) * ($conveyor_len - 2 * $leg_inset), 0, 0))
+
+    part name=Leg qty=2 material="PowderCoated" color="#3B4248"
+        .translate = ((0, (3 - 2 * $index) * ($working_width + $rail_flange) / 2, $foot_h))
+
+        sketch name=leg_sec
+            rect mode=2p p1=(-$leg_size / 2, -$leg_size / 2) p2=($leg_size / 2, $leg_size / 2)
+        endsketch
+
+        extrude profile=#leg_sec distance=$leg_height mode=add
+    endpart
+
+    part name=Foot qty=2 material="Rubber"
+        .translate = ((0, (3 - 2 * $index) * ($working_width + $rail_flange) / 2, 0))
+
+        cylinder radius=@($foot_dia / 2) height=$foot_h
+    endpart
+
+    part name=CrossBrace material="PowderCoated" color="#3B4248"
+        .translate = ((0, -$working_width / 2, $brace_z))
+
+        sketch name=brace_sec
+            rect mode=2p p1=(-$leg_size / 2, 0) p2=($leg_size / 2, $working_width)
+        endsketch
+
+        extrude profile=#brace_sec distance=$leg_size mode=add
+    endpart
+endassembly

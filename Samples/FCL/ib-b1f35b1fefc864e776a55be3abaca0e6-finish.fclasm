@@ -1,0 +1,212 @@
+#Env Assembly
+// Wheel head packaging study. Guard and work rest are illustrative only.
+// No verified containment, speed, balancing, spindle loads or operating clearance.
+param wheel_d:number=250 input=true name="Wheel diameter" group="Wheel" unit="mm" min=200 max=350 step=10
+param wheel_w:number=34 input=true name="Wheel thickness" group="Wheel" unit="mm" min=24 max=60 step=2
+param gap:number=5 input=true name="Illustrative rest gap" group="Rest" unit="mm" min=2 max=15 step=1
+param shell_gap:number=18 input=true name="Hood offset" group="Hood" unit="mm" min=12 max=28 step=2
+param lid_raise:number=50 input=true name="Lift folded cover" group="Hood" unit="mm" min=0 max=100 step=5
+params wr=@($wheel_d / 2), hood_r=@($wr + $shell_gap), hood_w=@($wheel_w + 66)
+params z=@($hood_r + 55), z_top=@($z + $hood_r), rest_y=@(-$wr - $gap), wheel_x=40
+params xc=@($wheel_x + $wheel_w/2), shaft_len=@(300 + $wheel_w)
+params rear_y=@($hood_r-18), lower_z=@($z - $hood_r + 12)
+
+part name=MachineBed material="CastIron"
+    .translate = ((0,0,0))
+    sketch name=Outline
+        rect mode=2p p1=(-241,-$hood_r - 98) p2=($wheel_w + 115,$hood_r + 24) fr=14
+        circle mode=cr c=(-207, -$hood_r - 74) r=8 
+        circle mode=cr c=(-207, $hood_r + 6) r=8 
+        circle mode=cr c=(88, -$hood_r - 74) r=8 
+        circle mode=cr c=(88, $hood_r + 6) r=8 
+    endsketch
+    extrude profile=#Outline distance=20 mode=add
+endpart
+
+part name=Riser material="PowderCoated" color="#3B4853"
+    .translate = ((-115,0,20))
+    sketch name=Foot
+        rect mode=2p p1=(-98,-72) p2=(98,72) fr=8
+        circle mode=cr c=(55 * @CosDeg(($index - 1) * 360 / 4 + 45), 55 * @SinDeg(($index - 1) * 360 / 4 + 45)) r=6 qty=4
+    endsketch
+    extrude profile=#Foot distance=12 mode=add
+    sketch name=Column on=@PlaneVor(((0,0,1)), (0, 0, 12))
+        rect mode=2p p1=(-86,-40) p2=(86,40) fr=6
+    endsketch
+    extrude profile=#Column distance=@($z - 32 - 70) mode=add
+    sketch name=Saddle on=@PlaneVor(((0,0,1)), (0, 0, @($z - 32 - 70)))
+        rect mode=2p p1=(-91,-56) p2=(91,56) fr=5
+    endsketch
+    extrude profile=#Saddle distance=12 mode=add
+endpart
+
+part name=Cartridge material="PowderCoated" color="#285A80"
+    .ry = 90
+    .translate = ((-206,0,$z))
+    sketch name=Tube
+        circle mode=cr c=(0, 0) r=58 
+        circle mode=cr c=(0, 0) r=46 
+    endsketch
+    extrude profile=#Tube distance=188 mode=add
+    sketch name=ViewPort on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        rect mode=2p p1=(-80,-75) p2=(0,0)
+    endsketch
+    extrude profile=#ViewPort distance=190 mode=cut
+endpart
+
+part name=RearBearing material="Steel" qty=2
+    .ry = 90
+    .translate = ((-196 + ($index-1)*138,0,$z))
+    sketch name=Race
+        circle mode=cr c=(0, 0) r=46 
+        circle mode=cr c=(0, 0) r=36 
+    endsketch
+    extrude profile=#Race distance=23 mode=add
+    sketch name=OuterRelief on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        rect mode=2p p1=(-65,-60) p2=(0,0)
+    endsketch
+    extrude profile=#OuterRelief distance=25 mode=cut
+endpart
+
+part name=InnerRace material="Steel" qty=2
+    .ry = 90
+    .translate = ((-196 + ($index-1)*138,0,$z))
+    sketch name=Inner
+        circle mode=cr c=(0, 0) r=26 
+        circle mode=cr c=(0, 0) r=18 
+    endsketch
+    extrude profile=#Inner distance=23 mode=add
+endpart
+
+part name=BearingBackRoller material="StainlessSteel" qty=14
+    .ry = 90
+    .translate = ((-195,31 * @CosDeg(($index-1)*360/14),$z + 31 * @SinDeg(($index-1)*360/14)))
+    cylinder name=Roller radius=4.9 height=21
+endpart
+
+part name=BearingFrontRoller material="StainlessSteel" qty=14
+    .ry = 90
+    .translate = ((-57,31 * @CosDeg(($index-1)*360/14),$z + 31 * @SinDeg(($index-1)*360/14)))
+    cylinder name=Roller radius=4.9 height=21
+endpart
+
+part name=Spindle material="Steel"
+    .ry = 90
+    .translate = ((-212,0,$z))
+    sketch name=Shaft
+        circle mode=cr c=(0, 0) r=18 
+    endsketch
+    extrude profile=#Shaft distance=$shaft_len mode=add
+endpart
+
+part name=BearingRetainer material="StainlessSteel"
+    .ry = 90
+    .translate = ((-18,0,$z))
+    sketch name=Plate
+        circle mode=cr c=(0, 0) r=56 
+        circle mode=cr c=(0, 0) r=19 
+        circle mode=cr c=(47 * @CosDeg(($index - 1) * 360 / 6 + 0), 47 * @SinDeg(($index - 1) * 360 / 6 + 0)) r=4 qty=6
+    endsketch
+    extrude profile=#Plate distance=10 mode=add
+endpart
+
+part name=Wheel material="Ceramic"
+    .ry = 90
+    .translate = ((40,0,$z))
+    sketch name=Abrasive
+        circle mode=cr c=(0, 0) r=$wr 
+        circle mode=cr c=(0, 0) r=25 
+    endsketch
+    extrude profile=#Abrasive distance=$wheel_w mode=add
+endpart
+
+part name=Arbor material="Steel"
+    .ry = 90
+    .translate = ((40,0,$z))
+    sketch name=ArborSleeve
+        circle mode=cr c=(0, 0) r=25 
+        circle mode=cr c=(0, 0) r=18 
+    endsketch
+    extrude profile=#ArborSleeve distance=$wheel_w mode=add
+endpart
+
+part name=InsideCollar material="Steel"
+    .ry = 90
+    .translate = ((24,0,$z))
+    sketch name=Clamp
+        circle mode=cr c=(0, 0) r=52 
+        circle mode=cr c=(0, 0) r=18 
+    endsketch
+    extrude profile=#Clamp distance=16 mode=add
+endpart
+
+part name=OuterCollar material="Steel"
+    .ry = 90
+    .translate = ((40 + $wheel_w,0,$z))
+    sketch name=ClampOuter
+        circle mode=cr c=(0, 0) r=52 
+        circle mode=cr c=(0, 0) r=18 
+        circle mode=cr c=(41 * @CosDeg(($index - 1) * 360 / 6 + 0), 41 * @SinDeg(($index - 1) * 360 / 6 + 0)) r=4 qty=6
+    endsketch
+    extrude profile=#ClampOuter distance=16 mode=add
+endpart
+
+part name=Nut material="Steel"
+    .ry = 90
+    .translate = ((56 + $wheel_w,0,$z))
+    sketch name=Retain
+        circle mode=cr c=(0, 0) r=29 
+        circle mode=cr c=(0, 0) r=18 
+        circle mode=cr c=(24 * @CosDeg(($index - 1) * 360 / 4 + 0), 24 * @SinDeg(($index - 1) * 360 / 4 + 0)) r=2.5 qty=4
+    endsketch
+    extrude profile=#Retain distance=19 mode=add
+endpart
+
+part name=ShieldBack material="PowderCoated" color="#D99731"
+    .ry = 90
+    .translate = ((9,0,$z))
+    sketch name=BackPlate
+        circle mode=cr c=(0, 0) r=$hood_r 
+        circle mode=cr c=(0, 0) r=58 
+    endsketch
+    extrude profile=#BackPlate distance=4 mode=add
+    sketch name=Window on=@PlaneVor(((0,0,1)), (0, 0, -1))
+        rect mode=2p p1=(0,-$hood_r-5) p2=($hood_r+5,0)
+    endsketch
+    extrude profile=#Window distance=6 mode=cut
+endpart
+
+part name=FoldedHood material="PowderCoated" color="#D99731"
+    .translate = (($xc,0,$z_top + $lid_raise))
+    sketch name=Web
+        rect mode=2p p1=(-$hood_w/2,-$hood_r) p2=($hood_w/2,$hood_r)
+    endsketch
+    sheetmetal name=Cover profile=#Web thickness=3 density=7850
+    flange name=FrontLip parent=#Cover edge="faces.top[0].edges.front[0]" angle=90 direction="down" length=40 radius=5
+    flange name=RearLip parent=#Cover edge="faces.top[0].edges.back[0]" angle=90 direction="down" length=40 radius=5
+endpart
+
+part name=Rest material="StainlessSteel"
+    .translate = (($xc,$rest_y,$z-10))
+    sketch name=RestPad
+        rect mode=2p p1=(-$hood_w/2,-62) p2=($hood_w/2,0) fr=4
+        rect mode=2p p1=(-26,-52) p2=(-16,-24) fr=4
+        rect mode=2p p1=(16,-52) p2=(26,-24) fr=4
+    endsketch
+    extrude profile=#RestPad distance=10 mode=add
+endpart
+
+part name=Stand material="PowderCoated" color="#3B4853"
+    .translate = (($xc,$rest_y - 34,20))
+    sketch name=FootPlate
+        rect mode=2p p1=(-40,-26) p2=(40,26) fr=4
+        circle mode=cr c=(-28, 0) r=5 
+        circle mode=cr c=(28, 0) r=5 
+    endsketch
+    extrude profile=#FootPlate distance=10 mode=add
+    sketch name=Vertical on=@PlaneVor(((0,0,1)), (0, 0, 10))
+        rect mode=2p p1=(-15,-15) p2=(15,15) fr=3
+    endsketch
+    extrude profile=#Vertical distance=@($z-40) mode=add
+endpart
+

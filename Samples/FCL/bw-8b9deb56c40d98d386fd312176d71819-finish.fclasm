@@ -1,0 +1,525 @@
+#Env Assembly
+
+param config_idx:number=1 input=true name="Configuration (1=920 Open, 2=760 Closed)" group="Configuration" min=1 max=2 step=1
+param sm_thk:number=1.5 input=true name="Sheet Thickness (mm)" group="Sheet Metal" unit="mm" min=1.0 max=3.0 step=0.5
+param sm_rad:number=2.0 input=true name="Inside Bend Radius (mm)" group="Sheet Metal" unit="mm" min=1.0 max=5.0 step=0.5
+param rotor_od:number=240 input=true name="Blower Rotor OD (mm)" group="Blower" unit="mm" min=200 max=260 step=10
+param blade_qty:number=12 input=true name="Rotor Blade Count" group="Blower" min=8 max=16 step=2
+
+// Configuration-driven envelope and interface parameters
+params cab_len=@Choose($config_idx, 920, 760)
+params cab_wid=@Choose($config_idx, 560, 460)
+params cab_ht=@Choose($config_idx, 480, 400)
+params collar_size=@Choose($config_idx, 320, 250)
+params damper_deg=@Choose($config_idx, 25, 70)
+params door_shift=@Choose($config_idx, 180, 0)
+params door_angle=@Choose($config_idx, 20, 0)
+
+// Shared sheet-metal and duct interface constants
+params notch=6
+params flange_w=20
+params collar_len=50
+params collar_flange=24
+params door_depth=18
+params door_w=@($cab_len - 20)
+params door_h=@($cab_ht - 20)
+
+// Shared internal zone stations along X (inlet X=0 to outlet X=cab_len)
+params damper_x0=28
+params damper_depth=80
+params damper_x=@($damper_x0 + $damper_depth / 2)
+params damper_frame_size=@($collar_size + 36)
+params blade_chord=@($collar_size / 4 - 2)
+params blade_span=@($collar_size - 6)
+
+params filt_x0=@Choose($config_idx, 134, 122)
+params filt_depth=@Choose($config_idx, 145, 110)
+params filt_y0=28
+params filt_span_y=@($cab_wid - 56)
+params filt_z0=34
+params filt_h_half=@(($cab_ht - 68) / 2)
+params filt_z_mid=@($cab_ht / 2)
+params filt_slant=@Sqrt($filt_h_half * $filt_h_half + $filt_depth * $filt_depth)
+params filt_tilt_deg=@ATan2Deg($filt_depth, $filt_h_half)
+
+params coil_x0=@Choose($config_idx, 315, 268)
+params coil_row_pitch=@Choose($config_idx, 22, 18)
+params coil_rows=6
+params coil_tiers=8
+params coil_fin_qty=@Choose($config_idx, 18, 14)
+params coil_fin_depth=@(($coil_rows - 1) * $coil_row_pitch + 24)
+params coil_fin_ht=@($cab_ht - 84)
+params coil_z_bot=@($cab_ht / 2 - $coil_fin_ht / 2)
+params tube_od=10
+params tube_y0=42
+params tube_y1=@($cab_wid - 48)
+params tube_len=@($tube_y1 - $tube_y0)
+params tube_pitch_z=@(($coil_fin_ht - 24) / ($coil_tiers - 1))
+params coil_z0=@($coil_z_bot + 12)
+params fin_pitch_y=@(($tube_len - 16) / ($coil_fin_qty - 1))
+
+// Top-exiting copper manifold stub coordinates
+params stub_y=@($cab_wid - 36)
+params stub_x_sup=$coil_x0
+params stub_x_ret=@($coil_x0 + 5 * $coil_row_pitch)
+params stub_od=28
+params stub_hole_r=@($stub_od / 2 + 3)
+params stub_z_top=@($cab_ht + 65)
+
+// Centrifugal blower station and clearances
+params fan_x=@($cab_len - 185)
+params fan_y=@($cab_wid / 2)
+params fan_z=@($cab_ht / 2 - 45)
+params scroll_wid=@Choose($config_idx, 220, 185)
+params snout_x=@($cab_len - $sm_thk - $fan_x)
+params rotor_r=@($rotor_od / 2)
+params eye_r=85
+params blade_w=@($scroll_wid - 28)
+params shaft_r=12.5
+params bearing_off=@($scroll_wid / 2 + 42)
+params shaft_len=@($scroll_wid + 150)
+
+bom
+    params desc="Horizontal Hydronic Air Handler Module", mat="Galvanized Steel / Copper / Aluminum"
+endbom
+
+assembly name=CabinetCasing
+
+    // 1. Bottom Drain Pan (native sheetmetal + 4 upward flanges)
+    part name=BottomDrainPan material="GalvanizedSteel"
+        sketch name=PanBaseSk
+            pline closed=true pointlist=[($notch, 0), ($cab_len - $notch, 0), ($cab_len - $notch, $notch), ($cab_len, $notch), ($cab_len, $cab_wid - $notch), ($cab_len - $notch, $cab_wid - $notch), ($cab_len - $notch, $cab_wid), ($notch, $cab_wid), ($notch, $cab_wid - $notch), (0, $cab_wid - $notch), (0, $notch), ($notch, $notch)]
+        endsketch
+        sheetmetal name=PanBase profile=#PanBaseSk thickness=$sm_thk density=7850
+        flange name=PanBackFlange parent=#PanBase edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=$flange_w radius=$sm_rad kfactor=0.5
+        flange name=PanLeftFlange parent=#PanBase edge="faces.top[0].edges.left[0]" direction="up" angle=90 length=$flange_w radius=$sm_rad kfactor=0.5
+        flange name=PanRightFlange parent=#PanBase edge="faces.top[0].edges.right[0]" direction="up" angle=90 length=$flange_w radius=$sm_rad kfactor=0.5
+        flange name=PanFrontSill parent=#PanBase edge="faces.top[0].edges.front[0]" direction="up" angle=90 length=10 radius=$sm_rad kfactor=0.5
+        tag name=PanTopFinish sel=faces.top[0] color="silver"
+        tag name=PanBotFinish sel=faces.bottom[0] color="silver"
+    endpart
+
+    // 2. Top Roof Panel (native sheetmetal + 4 downward flanges + 2 manifold stub cutouts)
+    part name=TopRoofPanel material="PowderCoated" color="#D4DDE0"
+        .translate = ((0, 0, $cab_ht - $sm_thk))
+        sketch name=RoofBaseSk
+            pline closed=true pointlist=[($notch, 0), ($cab_len - $notch, 0), ($cab_len - $notch, $notch), ($cab_len, $notch), ($cab_len, $cab_wid - $notch), ($cab_len - $notch, $cab_wid - $notch), ($cab_len - $notch, $cab_wid), ($notch, $cab_wid), ($notch, $cab_wid - $notch), (0, $cab_wid - $notch), (0, $notch), ($notch, $notch)]
+        endsketch
+        sheetmetal name=RoofBase profile=#RoofBaseSk thickness=$sm_thk density=7850
+        flange name=RoofBackFlange parent=#RoofBase edge="faces.top[0].edges.back[0]" direction="down" angle=90 length=$flange_w radius=$sm_rad kfactor=0.5
+        flange name=RoofLeftFlange parent=#RoofBase edge="faces.top[0].edges.left[0]" direction="down" angle=90 length=$flange_w radius=$sm_rad kfactor=0.5
+        flange name=RoofRightFlange parent=#RoofBase edge="faces.top[0].edges.right[0]" direction="down" angle=90 length=$flange_w radius=$sm_rad kfactor=0.5
+        flange name=RoofFrontDrip parent=#RoofBase edge="faces.top[0].edges.front[0]" direction="down" angle=90 length=10 radius=$sm_rad kfactor=0.5
+        sketch name=SupStubCutSk
+            circle mode=cr centre=($stub_x_sup, $stub_y) radius=$stub_hole_r
+        endsketch
+        extrude profile=#SupStubCutSk distance=@(-$sm_thk) mode=cut panel=#RoofBase
+        sketch name=RetStubCutSk
+            circle mode=cr centre=($stub_x_ret, $stub_y) radius=$stub_hole_r
+        endsketch
+        extrude profile=#RetStubCutSk distance=@(-$sm_thk) mode=cut panel=#RoofBase
+        tag name=RoofTopFinish sel=faces.top[0] color="silver"
+    endpart
+
+    // 3. Back Service Wall (slip-fit inside pan/roof back flanges)
+    part name=BackServiceWall material="PowderCoated" color="#D4DDE0"
+        .rx = 90
+        .translate = (($sm_thk, $cab_wid - $sm_thk, $sm_thk))
+        params bw=@($cab_len - 2 * $sm_thk)
+        params bh=@($cab_ht - 2 * $sm_thk)
+        sketch name=BackWallSk
+            pline closed=true pointlist=[($notch, 0), ($bw - $notch, 0), ($bw - $notch, $notch), ($bw, $notch), ($bw, $bh - $notch), ($bw - $notch, $bh - $notch), ($bw - $notch, $bh), ($notch, $bh), ($notch, $bh - $notch), (0, $bh - $notch), (0, $notch), ($notch, $notch)]
+        endsketch
+        sheetmetal name=BackWallBase profile=#BackWallSk thickness=$sm_thk density=7850
+        flange name=BackBotFlange parent=#BackWallBase edge="faces.top[0].edges.front[0]" direction="up" angle=90 length=16 radius=$sm_rad kfactor=0.5
+        flange name=BackTopFlange parent=#BackWallBase edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=16 radius=$sm_rad kfactor=0.5
+        flange name=BackLeftFlange parent=#BackWallBase edge="faces.top[0].edges.left[0]" direction="up" angle=90 length=16 radius=$sm_rad kfactor=0.5
+        flange name=BackRightFlange parent=#BackWallBase edge="faces.top[0].edges.right[0]" direction="up" angle=90 length=16 radius=$sm_rad kfactor=0.5
+        tag name=BackInnerFinish sel=faces.top[0] color="silver"
+        tag name=BackOuterFinish sel=faces.bottom[0] color="silver"
+    endpart
+
+    // 4. Inlet End Bulkhead (native sheetmetal + 4 inward flanges + rectangular duct cutout)
+    part name=InletEndBulkhead material="PowderCoated" color="#D4DDE0"
+        .rx = 90
+        .rz = 90
+        .translate = (($sm_thk, $sm_thk, $sm_thk))
+        params ew=@($cab_wid - 2 * $sm_thk)
+        params eh=@($cab_ht - 2 * $sm_thk)
+        sketch name=InletBulkSk
+            pline closed=true pointlist=[($notch, 0), ($ew - $notch, 0), ($ew - $notch, $notch), ($ew, $notch), ($ew, $eh - $notch), ($ew - $notch, $eh - $notch), ($ew - $notch, $eh), ($notch, $eh), ($notch, $eh - $notch), (0, $eh - $notch), (0, $notch), ($notch, $notch)]
+        endsketch
+        sheetmetal name=InletBulkBase profile=#InletBulkSk thickness=$sm_thk density=7850
+        flange name=InletBotFlange parent=#InletBulkBase edge="faces.top[0].edges.front[0]" direction="up" angle=90 length=16 radius=$sm_rad kfactor=0.5
+        flange name=InletTopFlange parent=#InletBulkBase edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=16 radius=$sm_rad kfactor=0.5
+        flange name=InletFrontFlange parent=#InletBulkBase edge="faces.top[0].edges.left[0]" direction="up" angle=90 length=16 radius=$sm_rad kfactor=0.5
+        flange name=InletBackFlange parent=#InletBulkBase edge="faces.top[0].edges.right[0]" direction="up" angle=90 length=16 radius=$sm_rad kfactor=0.5
+        sketch name=InletCutSk
+            rect mode=plw point1=($ew / 2 - $collar_size / 2, $eh / 2 - $collar_size / 2) length=$collar_size width=$collar_size
+        endsketch
+        extrude profile=#InletCutSk distance=@(-$sm_thk) mode=cut panel=#InletBulkBase
+        tag name=InletOuterFinish sel=faces.bottom[0] color="silver"
+    endpart
+
+    // 5. Outlet End Bulkhead (native sheetmetal + 4 inward flanges + rectangular duct cutout)
+    part name=OutletEndBulkhead material="PowderCoated" color="#D4DDE0"
+        .rx = 90
+        .rz = -90
+        .translate = (($cab_len - $sm_thk, $cab_wid - $sm_thk, $sm_thk))
+        params ow=@($cab_wid - 2 * $sm_thk)
+        params oh=@($cab_ht - 2 * $sm_thk)
+        sketch name=OutletBulkSk
+            pline closed=true pointlist=[($notch, 0), ($ow - $notch, 0), ($ow - $notch, $notch), ($ow, $notch), ($ow, $oh - $notch), ($ow - $notch, $oh - $notch), ($ow - $notch, $oh), ($notch, $oh), ($notch, $oh - $notch), (0, $oh - $notch), (0, $notch), ($notch, $notch)]
+        endsketch
+        sheetmetal name=OutletBulkBase profile=#OutletBulkSk thickness=$sm_thk density=7850
+        flange name=OutletBotFlange parent=#OutletBulkBase edge="faces.top[0].edges.front[0]" direction="up" angle=90 length=16 radius=$sm_rad kfactor=0.5
+        flange name=OutletTopFlange parent=#OutletBulkBase edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=16 radius=$sm_rad kfactor=0.5
+        flange name=OutletFrontFlange parent=#OutletBulkBase edge="faces.top[0].edges.right[0]" direction="up" angle=90 length=16 radius=$sm_rad kfactor=0.5
+        flange name=OutletBackFlange parent=#OutletBulkBase edge="faces.top[0].edges.left[0]" direction="up" angle=90 length=16 radius=$sm_rad kfactor=0.5
+        sketch name=OutletCutSk
+            rect mode=plw point1=($ow / 2 - $collar_size / 2, $oh / 2 - $collar_size / 2) length=$collar_size width=$collar_size
+        endsketch
+        extrude profile=#OutletCutSk distance=@(-$sm_thk) mode=cut panel=#OutletBulkBase
+        tag name=OutletOuterFinish sel=faces.bottom[0] color="silver"
+    endpart
+
+    // 6. Inlet Flanged Duct Collar
+    part name=InletDuctCollar material="GalvanizedSteel"
+        .ry = -90
+        .translate = ((0, $cab_wid / 2, $cab_ht / 2))
+        sketch name=InletCollarSleeveSk
+            rect mode=2p point1=(-$collar_size / 2 - $sm_thk, -$collar_size / 2 - $sm_thk) point2=($collar_size / 2 + $sm_thk, $collar_size / 2 + $sm_thk)
+            rect mode=2p point1=(-$collar_size / 2, -$collar_size / 2) point2=($collar_size / 2, $collar_size / 2)
+        endsketch
+        extrude profile=#InletCollarSleeveSk distance=$collar_len mode=add
+        sketch name=InletCollarFlangeSk
+            rect mode=2p point1=(-$collar_size / 2 - $collar_flange, -$collar_size / 2 - $collar_flange) point2=($collar_size / 2 + $collar_flange, $collar_size / 2 + $collar_flange)
+            rect mode=2p point1=(-$collar_size / 2, -$collar_size / 2) point2=($collar_size / 2, $collar_size / 2)
+        endsketch
+        extrude profile=#InletCollarFlangeSk distance=3 mode=add
+        sketch name=InletOuterFlangeSk on=@PlaneVdi(((0, 0, 1)), $collar_len - 3)
+            rect mode=2p point1=(-$collar_size / 2 - $collar_flange, -$collar_size / 2 - $collar_flange) point2=($collar_size / 2 + $collar_flange, $collar_size / 2 + $collar_flange)
+            rect mode=2p point1=(-$collar_size / 2, -$collar_size / 2) point2=($collar_size / 2, $collar_size / 2)
+        endsketch
+        extrude profile=#InletOuterFlangeSk distance=3 mode=add
+        tag name=InletCollarFinish sel=faces.top[0] color="silver"
+    endpart
+
+    // 7. Outlet Flanged Duct Collar
+    part name=OutletDuctCollar material="GalvanizedSteel"
+        .ry = 90
+        .translate = (($cab_len, $cab_wid / 2, $cab_ht / 2))
+        sketch name=OutletCollarSleeveSk
+            rect mode=2p point1=(-$collar_size / 2 - $sm_thk, -$collar_size / 2 - $sm_thk) point2=($collar_size / 2 + $sm_thk, $collar_size / 2 + $sm_thk)
+            rect mode=2p point1=(-$collar_size / 2, -$collar_size / 2) point2=($collar_size / 2, $collar_size / 2)
+        endsketch
+        extrude profile=#OutletCollarSleeveSk distance=$collar_len mode=add
+        sketch name=OutletCollarFlangeSk
+            rect mode=2p point1=(-$collar_size / 2 - $collar_flange, -$collar_size / 2 - $collar_flange) point2=($collar_size / 2 + $collar_flange, $collar_size / 2 + $collar_flange)
+            rect mode=2p point1=(-$collar_size / 2, -$collar_size / 2) point2=($collar_size / 2, $collar_size / 2)
+        endsketch
+        extrude profile=#OutletCollarFlangeSk distance=3 mode=add
+        sketch name=OutletOuterFlangeSk on=@PlaneVdi(((0, 0, 1)), $collar_len - 3)
+            rect mode=2p point1=(-$collar_size / 2 - $collar_flange, -$collar_size / 2 - $collar_flange) point2=($collar_size / 2 + $collar_flange, $collar_size / 2 + $collar_flange)
+            rect mode=2p point1=(-$collar_size / 2, -$collar_size / 2) point2=($collar_size / 2, $collar_size / 2)
+        endsketch
+        extrude profile=#OutletOuterFlangeSk distance=3 mode=add
+        tag name=OutletCollarFinish sel=faces.top[0] color="silver"
+    endpart
+
+    // 8. Removable Insulated Access Door (shifted 180 mm forward & angled open in Config 1; flush closed at 0 mm in Config 2)
+    assembly name=AccessDoorAssembly
+        .rz = @(-$door_angle)
+        .translate = ((10, -$door_shift, 10))
+
+        part name=DoorOuterSkin material="PowderCoated" color="#D4DDE0"
+            .rx = 90
+            .rz = 180
+            .translate = (($door_w, -$door_depth, 0))
+            sketch name=DoorSkinSk
+                pline closed=true pointlist=[($notch, 0), ($door_w - $notch, 0), ($door_w - $notch, $notch), ($door_w, $notch), ($door_w, $door_h - $notch), ($door_w - $notch, $door_h - $notch), ($door_w - $notch, $door_h), ($notch, $door_h), ($notch, $door_h - $notch), (0, $door_h - $notch), (0, $notch), ($notch, $notch)]
+            endsketch
+            sheetmetal name=DoorBase profile=#DoorSkinSk thickness=$sm_thk density=7850
+            flange name=DoorBotFlange parent=#DoorBase edge="faces.top[0].edges.front[0]" direction="up" angle=90 length=18 radius=$sm_rad kfactor=0.5
+            flange name=DoorTopFlange parent=#DoorBase edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=18 radius=$sm_rad kfactor=0.5
+            flange name=DoorLeftFlange parent=#DoorBase edge="faces.top[0].edges.left[0]" direction="up" angle=90 length=18 radius=$sm_rad kfactor=0.5
+            flange name=DoorRightFlange parent=#DoorBase edge="faces.top[0].edges.right[0]" direction="up" angle=90 length=18 radius=$sm_rad kfactor=0.5
+            tag name=DoorFrontFinish sel=faces.bottom[0] color="silver"
+        endpart
+
+        part name=DoorInsulationCore material="MattePaint" color="#E3D5AA"
+            .translate = ((10, -$door_depth + $sm_thk, 10))
+            box length=@($door_w - 20) width=20 height=@($door_h - 20)
+            tag name=InsulFinish sel=faces.back[0] color="lightgray"
+        endpart
+
+        part name=DoorLatchHandle material="Rubber" qty=2
+            .translate = (($index * ($door_w / 3), -32, $door_h / 2 - 25))
+            box length=16 width=14 height=50
+            tag name=HandleFinish sel=faces.front[0] color="dimgray"
+        endpart
+    endassembly
+
+endassembly
+
+assembly name=InletDamper
+
+    part name=DamperFrame material="GalvanizedSteel"
+        .ry = 90
+        .translate = (($damper_x0, $cab_wid / 2, $cab_ht / 2))
+        sketch name=DamperFrameSk
+            rect mode=2p point1=(-$damper_frame_size / 2, -$damper_frame_size / 2) point2=($damper_frame_size / 2, $damper_frame_size / 2)
+            rect mode=2p point1=(-$collar_size / 2, -$collar_size / 2) point2=($collar_size / 2, $collar_size / 2)
+        endsketch
+        extrude profile=#DamperFrameSk distance=$damper_depth mode=add
+        tag name=DamperFrameFinish sel=faces.top[0] color="dimgray"
+    endpart
+
+    // 4 opposed blades rotated +damper_deg and -damper_deg symmetrically
+    part name=DamperBlade material="Aluminium" qty=4 newdef=true
+        .ry = @If(@Eq(@Mod($index, 2), 1, 0), $damper_deg, -$damper_deg)
+        .translate = (($damper_x, $cab_wid / 2, $cab_ht / 2 - $collar_size / 2 + ($index - 0.5) * ($collar_size / 4)))
+        sketch name=BladeSk
+            rect mode=2p point1=(-$blade_chord / 2, -$blade_span / 2) point2=($blade_chord / 2, $blade_span / 2)
+        endsketch
+        extrude profile=#BladeSk distance=3 mode=add
+        tag name=BladeFinish sel=faces.top[0] color="lightgray"
+    endpart
+
+    part name=DamperShaftPin material="StainlessSteel" qty=4
+        .rx = -90
+        .translate = (($damper_x, $cab_wid / 2 - $collar_size / 2 - 8, $cab_ht / 2 - $collar_size / 2 + ($index - 0.5) * ($collar_size / 4)))
+        cylinder radius=4 height=@($collar_size + 16)
+        tag name=PinFinish sel=faces[0] color="dimgray"
+    endpart
+
+endassembly
+
+assembly name=VBankFilter
+
+    // Upper and lower frame rails in XZ
+    part name=FilterTopBottomRail material="Steel" qty=2
+        .translate = (($filt_x0 - 14, $filt_y0, $filt_z0 + ($index - 1) * (2 * $filt_h_half - 16)))
+        box length=36 width=$filt_span_y height=16
+        tag name=FiltRailFinish sel=faces.front[0] color="silver"
+    endpart
+
+    part name=FilterApexNoseBar material="Steel"
+        .translate = (($filt_x0 + $filt_depth - 12, $filt_y0, $filt_z_mid - 12))
+        box length=24 width=$filt_span_y height=24
+        tag name=ApexFinish sel=faces.front[0] color="silver"
+    endpart
+
+    // Upper angled filter cell (sloping from top-inlet down-right to mid-apex)
+    assembly name=UpperFilterCell
+        .ry = @(-$filt_tilt_deg)
+        .translate = (($filt_x0, $filt_y0, $filt_z_mid + $filt_h_half))
+
+        part name=UpperCellFrame material="Aluminium"
+            sketch name=UCFSk
+                rect mode=2p point1=(-12, 0) point2=(12, $filt_span_y)
+                rect mode=2p point1=(-8, 14) point2=(8, $filt_span_y - 14)
+            endsketch
+            extrude profile=#UCFSk distance=@(-$filt_slant) mode=add
+            tag name=UCFFinish sel=faces.front[0] color="silver"
+        endpart
+
+        part name=UpperPleatRib material="MattePaint" color="#E3D5AA" qty=14
+            .translate = ((-8, 18, -14 - ($index - 1) * (($filt_slant - 28) / 13)))
+            box length=16 width=@($filt_span_y - 36) height=5
+            tag name=UPleatFinish sel=faces.front[0] color="lightgray"
+        endpart
+    endassembly
+
+    // Lower angled filter cell (sloping from bottom-inlet up-right to mid-apex)
+    assembly name=LowerFilterCell
+        .ry = $filt_tilt_deg
+        .translate = (($filt_x0, $filt_y0, $filt_z_mid - $filt_h_half))
+
+        part name=LowerCellFrame material="Aluminium"
+            sketch name=LCFSk
+                rect mode=2p point1=(-12, 0) point2=(12, $filt_span_y)
+                rect mode=2p point1=(-8, 14) point2=(8, $filt_span_y - 14)
+            endsketch
+            extrude profile=#LCFSk distance=$filt_slant mode=add
+            tag name=LCFFinish sel=faces.front[0] color="silver"
+        endpart
+
+        part name=LowerPleatRib material="MattePaint" color="#E3D5AA" qty=14
+            .translate = ((-8, 18, 14 + ($index - 1) * (($filt_slant - 28) / 13)))
+            box length=16 width=@($filt_span_y - 36) height=5
+            tag name=LPleatFinish sel=faces.front[0] color="lightgray"
+        endpart
+    endassembly
+
+endassembly
+
+assembly name=HydronicCoilPack
+
+    // Front & back galvanized tube sheets
+    part name=CoilTubeSheet material="Aluminium" qty=2
+        .translate = (($coil_x0 - 12, $tube_y0 + ($index - 1) * ($tube_len - 3), $coil_z_bot))
+        box length=$coil_fin_depth width=3 height=$coil_fin_ht
+        tag name=TubeSheetFinish sel=faces.front[0] color="silver"
+    endpart
+
+    // Brushed-aluminum fin plates spaced along Y
+    part name=AluminumFinPlate material="Aluminium" qty=$coil_fin_qty
+        .translate = (($coil_x0 - 12, $tube_y0 + 8 + ($index - 1) * $fin_pitch_y, $coil_z_bot + 4))
+        box length=$coil_fin_depth width=1.2 height=@($coil_fin_ht - 8)
+        tag name=FinFinishFront sel=faces.front[0] color="lightgray"
+        tag name=FinFinishBack sel=faces.back[0] color="lightgray"
+    endpart
+
+    // 6 rows x 8 tiers = 48 copper tubes running across airstream (along Y)
+    part name=CopperTube material="Copper" qty=48
+        .rx = -90
+        .translate = (($coil_x0 + @Floor(($index - 1) / 8) * $coil_row_pitch, $tube_y0 - 6, $coil_z0 + @Mod($index - 1, 8) * $tube_pitch_z))
+        cylinder radius=@($tube_od / 2) height=@($tube_len + 18)
+        tag name=TubeFinish sel=faces[0] color="sienna"
+    endpart
+
+    // Front copper return U-bends connecting adjacent rows across 8 tiers
+    part name=CopperReturnLoop material="Copper" qty=24
+        .translate = (($coil_x0 + 2 * @Floor(($index - 1) / 8) * $coil_row_pitch, $tube_y0 - 6, $coil_z0 + @Mod($index - 1, 8) * $tube_pitch_z))
+        sketch name=UBendSk on=@PlaneVor(((0, 0, 1)), (0, 0, 0))
+            pline closed=true pointlist=[(-4, 0), (-4, -10), (0, -14), ($coil_row_pitch, -14), ($coil_row_pitch + 4, -10), ($coil_row_pitch + 4, 0)]
+        endsketch
+        extrude profile=#UBendSk distance=8 mode=add
+        tag name=UBendFinish sel=faces.front[0] color="sienna"
+    endpart
+
+    // Back-side copper manifold distribution bars bridging all 6 rows to supply/return headers
+    part name=BackManifoldLink material="Copper" qty=8
+        .translate = (($coil_x0 - 4, $stub_y - 5, $coil_z0 + ($index - 1) * $tube_pitch_z - 4))
+        box length=@(5 * $coil_row_pitch + 8) width=10 height=8
+        tag name=ManifoldLinkFinish sel=faces.front[0] color="sienna"
+    endpart
+
+    // Vertical supply copper header + stub exiting TopRoofPanel
+    part name=SupplyCopperHeader material="Copper"
+        .translate = (($stub_x_sup, $stub_y, $coil_z_bot))
+        cylinder radius=@($stub_od / 2) height=@($stub_z_top - $coil_z_bot)
+        tag name=SupHdrWall sel=faces[0] color="sienna"
+        tag name=SupHdrTop sel=faces.top[0] color="sienna"
+    endpart
+
+    part name=SupplyStubFlange material="StainlessSteel"
+        .translate = (($stub_x_sup, $stub_y, $cab_ht))
+        cylinder radius=@($stub_od / 2 + 8) height=4
+        tag name=SupFlgFinish sel=faces.top[0] color="sienna"
+    endpart
+
+    // Vertical return copper header + stub exiting TopRoofPanel
+    part name=ReturnCopperHeader material="Copper"
+        .translate = (($stub_x_ret, $stub_y, $coil_z_bot))
+        cylinder radius=@($stub_od / 2) height=@($stub_z_top - $coil_z_bot)
+        tag name=RetHdrWall sel=faces[0] color="sienna"
+        tag name=RetHdrTop sel=faces.top[0] color="sienna"
+    endpart
+
+    part name=ReturnStubFlange material="StainlessSteel"
+        .translate = (($stub_x_ret, $stub_y, $cab_ht))
+        cylinder radius=@($stub_od / 2 + 8) height=4
+        tag name=RetFlgFinish sel=faces.top[0] color="sienna"
+    endpart
+
+endassembly
+
+assembly name=BlowerAssembly
+
+    // Dark-charcoal volute scroll wrapper (open top-horizontal discharge into outlet collar)
+    part name=ScrollWrapper material="GalvanizedSteel"
+        .rx = 90
+        .translate = (($fan_x, $fan_y + $scroll_wid / 2, $fan_z))
+        sketch name=ScrollWrapSk
+            pline closed=true pointlist=[($snout_x, 20), (132, 20), (134, 0), (98, -98), (0, -142), (-104, -104), (-150, 0), (-110, 110), (0, 162), ($snout_x, 162), ($snout_x, 166), (0, 166), (-113, 113), (-154, 0), (-107, -107), (0, -146), (101, -101), (138, 0), (136, 16), ($snout_x, 16)]
+        endsketch
+        extrude profile=#ScrollWrapSk distance=$scroll_wid mode=add
+        tag name=ScrollFinish sel=faces.top[0] color="dimgray"
+    endpart
+
+    // Front and back scroll side plates with 170 mm circular suction eyes
+    part name=ScrollSidePlate material="GalvanizedSteel" qty=2
+        .rx = 90
+        .translate = (($fan_x, $fan_y - $scroll_wid / 2 + 2.5 + ($index - 1) * ($scroll_wid - 2.5), $fan_z))
+        sketch name=SidePlateSk
+            pline closed=true pointlist=[($snout_x, 16), (136, 16), (138, 0), (101, -101), (0, -146), (-107, -107), (-154, 0), (-113, 113), (0, 166), ($snout_x, 166)]
+            circle mode=cr centre=(0, 0) radius=$eye_r
+        endsketch
+        extrude profile=#SidePlateSk distance=2.5 mode=add
+        tag name=SidePlateFront sel=faces.top[0] color="dimgray"
+        tag name=SidePlateBack sel=faces.bottom[0] color="dimgray"
+    endpart
+
+    // 240 mm OD 12-blade centrifugal rotor
+    assembly name=BlowerRotor
+        .rx = 90
+        .translate = (($fan_x, $fan_y + $blade_w / 2, $fan_z))
+
+        part name=RotorBackplate material="PowderCoated" color="#285A80"
+            sketch name=BackplateSk
+                circle mode=cr centre=(0, 0) radius=$rotor_r
+                circle mode=cr centre=(0, 0) radius=$shaft_r
+            endsketch
+            extrude profile=#BackplateSk distance=3 mode=add
+            tag name=BackplateFinish sel=faces.top[0] color="dimgray"
+        endpart
+
+        part name=RotorFrontShroud material="PowderCoated" color="#285A80"
+            .translate = ((0, 0, $blade_w - 3))
+            sketch name=ShroudSk
+                circle mode=cr centre=(0, 0) radius=$rotor_r
+                circle mode=cr centre=(0, 0) radius=@($eye_r - 3)
+            endsketch
+            extrude profile=#ShroudSk distance=3 mode=add
+            tag name=ShroudFinish sel=faces.top[0] color="dimgray"
+        endpart
+
+        part name=RotorHub material="PowderCoated" color="#285A80"
+            .translate = ((0, 0, $blade_w / 2 - 18))
+            cylinder radius=28 height=36
+            tag name=HubFinish sel=faces[0] color="dimgray"
+        endpart
+
+        part name=RotorBlade material="PowderCoated" color="#285A80" qty=$blade_qty
+            .translate = ((0, 0, 3))
+            .rz = @(($index - 1) * (360 / $blade_qty))
+            sketch name=BladeProfSk
+                pline closed=true pointlist=[($eye_r - 2, -2), ($rotor_r - 2, 18), ($rotor_r - 2, 21), ($eye_r - 2, 1)]
+            endsketch
+            extrude profile=#BladeProfSk distance=@($blade_w - 6) mode=add
+            tag name=RotorBladeFinish sel=faces.top[0] color="lightgray"
+        endpart
+    endassembly
+
+    // Main blower shaft spanning both side pillow blocks
+    part name=BlowerShaft material="StainlessSteel"
+        .rx = -90
+        .translate = (($fan_x, $fan_y - $shaft_len / 2, $fan_z))
+        cylinder radius=$shaft_r height=$shaft_len
+        tag name=ShaftFinish sel=faces[0] color="silver"
+    endpart
+
+    // Drive sheave on back side of shaft
+    part name=DriveSheave material="Steel"
+        .rx = -90
+        .translate = (($fan_x, $fan_y + $bearing_off + 20, $fan_z))
+        cylinder radius=55 height=18
+        tag name=SheaveFinish sel=faces[0] color="dimgray"
+    endpart
+
+    // Twin pillow-block bearings and floor support pedestals
+    part name=PillowBlock material="PowderCoated" color="#285A80" qty=2
+        .translate = (($fan_x - 24, $fan_y - $bearing_off + ($index - 1) * (2 * $bearing_off - 28), $fan_z - 28))
+        box length=48 width=28 height=52
+        tag name=PillowFinish sel=faces.front[0] color="dimgray"
+    endpart
+
+    part name=BearingPedestal material="PowderCoated" color="#3B4853" qty=2
+        .translate = (($fan_x - 30, $fan_y - $bearing_off - 4 + ($index - 1) * (2 * $bearing_off - 28), $sm_thk))
+        box length=60 width=36 height=@($fan_z - 28 - $sm_thk)
+        tag name=PedestalFinish sel=faces.front[0] color="silver"
+    endpart
+
+endassembly

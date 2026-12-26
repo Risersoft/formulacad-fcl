@@ -1,0 +1,329 @@
+#Env Assembly
+
+// --- Top-Level Configurable Inputs ---
+param conveyor_w:number=500 input=true name="Conveyor Width" group="Conveyor" unit="mm" min=300 max=1000 step=50 notes="Clear inside width between side frame webs"
+param module_len:number=1200 input=true name="Module Length" group="Conveyor" unit="mm" min=800 max=2400 step=100 notes="Target conveyor module length"
+param roller_d:number=60 input=true name="Roller Diameter" group="Rollers" unit="mm" min=40 max=90 step=5 notes="Crowned roller nominal outer diameter"
+param roller_pitch:number=120 input=true name="Roller Pitch" group="Rollers" unit="mm" min=80 max=180 step=5 notes="Nominal roller center spacing"
+param frame_h:number=140 input=true name="Frame Web Height" group="Frame" unit="mm" min=120 max=220 step=10 notes="Side frame C-channel web height"
+param frame_flange_w:number=45 input=true name="Frame Flange Width" group="Frame" unit="mm" min=30 max=70 step=5 notes="Side frame C-channel flange width"
+param frame_thk:number=3 input=true name="Frame Thickness" group="Frame" unit="mm" min=2 max=6 step=0.5 notes="Sheet-metal thickness for frames and cross-ties"
+param guard_gap:number=12 input=true name="Chain Guard Clearance" group="Drive" unit="mm" min=8 max=25 step=1 notes="Service clearance inside drive-chain guard cover"
+
+// --- Coupled Engineering Formulas ---
+params roller_r = @($roller_d / 2)
+params roller_crown = 1.5
+params roller_edge_r = @($roller_r - $roller_crown)
+params shaft_r = 10
+params eff_pitch = @Max($roller_pitch, $roller_d + 10)
+params roller_end_offset = @($roller_r + 20)
+params roller_count = @Max(3, @Floor(($module_len - 2 * $roller_end_offset) / $eff_pitch) + 1)
+params actual_frame_len = @(($roller_count - 1) * $eff_pitch + 2 * $roller_end_offset)
+params roller_z = @($frame_h - @Max(28, $roller_d * 0.35))
+params roller_clearance = 6
+params roller_len = @($conveyor_w - 2 * $roller_clearance)
+params roller_half_len = @($roller_len / 2)
+params bend_r = @($frame_thk * 1.5)
+params flange_straight = @($frame_flange_w - $frame_thk - $bend_r)
+
+params spacer_count = @Max(2, @Floor($actual_frame_len / 550) + 1)
+params spacer_end_offset = 50
+params spacer_span_x = @($actual_frame_len - 2 * $spacer_end_offset)
+params tie_w = 40
+params tie_flange_h = 20
+params tie_straight = @($tie_flange_h - $frame_thk - $bend_r)
+params tie_z = 28
+
+params bearing_w = 18
+params bearing_flange_t = 6
+params bearing_boss_len = @($bearing_w - $bearing_flange_t)
+
+params sprocket_r = @Min(22, $roller_r - 4)
+params motor_sprocket_r = 22
+params sprocket_w = 8
+params sprocket_offset_y = @($conveyor_w / 2 + $frame_flange_w + $guard_gap + 8)
+params motor_x = @($roller_end_offset + $eff_pitch)
+params motor_z = -52
+params bracket_w = 70
+params bracket_top_z = @Min(35, $roller_z - $roller_r - 10)
+params bracket_bot_z = -75
+params bracket_h = @($bracket_top_z - $bracket_bot_z)
+
+params guard_thk = 1.5
+params guard_bend_r = @($guard_thk * 1.5)
+params guard_inner_y = @($conveyor_w / 2 + $frame_flange_w + 2)
+params guard_outer_y = @($sprocket_offset_y + $sprocket_w / 2 + $guard_gap)
+params guard_depth = @($guard_outer_y - $guard_inner_y)
+params guard_flange_len = @($guard_depth - $guard_thk - $guard_bend_r)
+params guard_x_start = @($roller_end_offset - $sprocket_r - $guard_gap)
+params guard_x_end = @($actual_frame_len - $roller_end_offset + $sprocket_r + $guard_gap)
+params guard_z_top = @($roller_z + $sprocket_r + $guard_gap)
+params guard_skirt_h = @(2 * $sprocket_r + 2 * $guard_gap)
+
+params drop_w = @(2 * ($motor_sprocket_r + $guard_gap + 6))
+params drop_x0 = @($motor_x - $drop_w / 2)
+params drop_z_bot = @($motor_z - $motor_sprocket_r - $guard_gap)
+params drop_z_top = @($roller_z - $sprocket_r - $guard_gap - $guard_bend_r - $guard_thk - 0.5)
+params drop_h = @($drop_z_top - $drop_z_bot)
+
+// --- 1. Structural Side Frames (Folded C-Channels, inner webs at Y = +/-conveyor_w/2) ---
+part name=LeftDriveSideFrame material="PowderCoated" color="#285A80"
+    .rx = 90
+    .translate = ((0, -$conveyor_w / 2 - $frame_thk, 0))
+
+    sketch name=WebSketch
+        rect mode=2p p1=(0, 0) p2=($actual_frame_len, $frame_h)
+    endsketch
+
+    sheetmetal name=FrameWeb profile=#WebSketch thickness=$frame_thk density=7850
+
+    flange name=TopFlange parent=#FrameWeb edge="faces.top[0].edges.front[0]" angle=90 direction="up" length=$flange_straight radius=$bend_r
+    flange name=BotFlange parent=#FrameWeb edge="faces.top[0].edges.back[0]" angle=90 direction="up" length=$flange_straight radius=$bend_r
+
+    sketch name=ShaftHoles
+        circle mode=cr c=($roller_end_offset + ($index - 1) * $eff_pitch, $roller_z) r=$shaft_r qty=$roller_count
+    endsketch
+
+    extrude name=CutShaftHoles profile=#ShaftHoles distance=@(-$frame_thk) mode=cut panel=#FrameWeb
+
+    bom
+        params descrip="Drive-Side C-Channel Frame", material="Galvanized Mild Steel", thk=$frame_thk
+    endbom
+endpart
+
+part name=RightIdlerSideFrame material="PowderCoated" color="#285A80"
+    .rx = 90
+    .rz = 180
+    .translate = (($actual_frame_len, $conveyor_w / 2 + $frame_thk, 0))
+
+    sketch name=WebSketch
+        rect mode=2p p1=(0, 0) p2=($actual_frame_len, $frame_h)
+    endsketch
+
+    sheetmetal name=FrameWeb profile=#WebSketch thickness=$frame_thk density=7850
+
+    flange name=TopFlange parent=#FrameWeb edge="faces.top[0].edges.front[0]" angle=90 direction="up" length=$flange_straight radius=$bend_r
+    flange name=BotFlange parent=#FrameWeb edge="faces.top[0].edges.back[0]" angle=90 direction="up" length=$flange_straight radius=$bend_r
+
+    sketch name=ShaftHoles
+        circle mode=cr c=($roller_end_offset + ($index - 1) * $eff_pitch, $roller_z) r=$shaft_r qty=$roller_count
+    endsketch
+
+    extrude name=CutShaftHoles profile=#ShaftHoles distance=@(-$frame_thk) mode=cut panel=#FrameWeb
+
+    bom
+        params descrip="Idler-Side C-Channel Frame", material="Galvanized Mild Steel", thk=$frame_thk
+    endbom
+endpart
+
+// --- 2. Flanged Cross-Tie Spacers ---
+part name=CrossTie material="MildSteel" qty=$spacer_count
+    .rz = 90
+    .translate = (($spacer_end_offset + ($index - 1) * $spacer_span_x / ($spacer_count - 1), -$conveyor_w / 2, $tie_z))
+
+    sketch name=TieWebSketch
+        rect mode=2p p1=(0, -$tie_w / 2) p2=($conveyor_w, $tie_w / 2)
+    endsketch
+
+    sheetmetal name=TieWeb profile=#TieWebSketch thickness=$frame_thk density=7850
+
+    flange name=FrontFlange parent=#TieWeb edge="faces.top[0].edges.front[0]" angle=90 direction="down" length=$tie_straight radius=$bend_r
+    flange name=BackFlange parent=#TieWeb edge="faces.top[0].edges.back[0]" angle=90 direction="down" length=$tie_straight radius=$bend_r
+
+    bom
+        params descrip="Flanged Cross-Tie Spacer", material="Galvanized Mild Steel", thk=$frame_thk
+    endbom
+endpart
+
+// --- 3. Crowned Carrier Rollers, Stub Shafts, End Bearings & Sprockets ---
+part name=CarrierRoller material="GalvanizedSteel" qty=$roller_count
+    .translate = (($roller_end_offset + ($index - 1) * $eff_pitch, 0, $roller_z))
+
+    sketch name=RollerProfile
+        line name=L1 mode=2p p1=($shaft_r, -$roller_half_len) p2=($roller_edge_r, -$roller_half_len)
+        arc name=A1 mode=3p p1=($roller_edge_r, -$roller_half_len) p2=($roller_r, 0) p3=($roller_edge_r, $roller_half_len)
+        line name=L2 mode=2p p1=($roller_edge_r, $roller_half_len) p2=($shaft_r, $roller_half_len)
+        line name=L3 mode=2p p1=($shaft_r, $roller_half_len) p2=($shaft_r, -$roller_half_len)
+    endsketch
+
+    revolve name=RollerBody profile=#RollerProfile axis=((0, 1, 0)) angle=360 mode=Add
+
+    bom
+        params descrip="Crowned Carrier Roller Tube", material="Precision Steel Tube", length=$roller_len
+    endbom
+endpart
+
+part name=DriveStubShaft material="StainlessSteel" qty=$roller_count
+    .rx = 90
+    .translate = (($roller_end_offset + ($index - 1) * $eff_pitch, -$roller_half_len + 30, $roller_z))
+
+    cylinder name=Shaft radius=$shaft_r height=@(($sprocket_offset_y + 7) - ($roller_half_len - 30))
+endpart
+
+part name=IdlerStubShaft material="StainlessSteel" qty=$roller_count
+    .rx = -90
+    .translate = (($roller_end_offset + ($index - 1) * $eff_pitch, $roller_half_len - 30, $roller_z))
+
+    cylinder name=Shaft radius=$shaft_r height=@(30 + $roller_clearance + $frame_thk + $bearing_w + 2)
+endpart
+
+part name=DriveBearing material="Steel" qty=$roller_count
+    .rx = 90
+    .translate = (($roller_end_offset + ($index - 1) * $eff_pitch, -$conveyor_w / 2 - $frame_thk, $roller_z))
+
+    sketch name=FlangeBase
+        rect mode=2p p1=(-20, -18) p2=(20, 18) filletradius=8
+        circle mode=cr c=(0, 0) r=$shaft_r
+    endsketch
+
+    extrude name=BearingFlange profile=#FlangeBase distance=$bearing_flange_t mode=Add
+
+    sketch name=BearingNose on=@PlaneVor(((0, 0, 1)), (0, 0, $bearing_flange_t))
+        circle mode=cr c=(0, 0) r=@($shaft_r + 6)
+        circle mode=cr c=(0, 0) r=$shaft_r
+    endsketch
+
+    extrude name=BearingBoss profile=#BearingNose distance=$bearing_boss_len mode=Add
+endpart
+
+part name=IdlerBearing material="Steel" qty=$roller_count
+    .rx = -90
+    .translate = (($roller_end_offset + ($index - 1) * $eff_pitch, $conveyor_w / 2 + $frame_thk, $roller_z))
+
+    sketch name=FlangeBase
+        rect mode=2p p1=(-20, -18) p2=(20, 18) filletradius=8
+        circle mode=cr c=(0, 0) r=$shaft_r
+    endsketch
+
+    extrude name=BearingFlange profile=#FlangeBase distance=$bearing_flange_t mode=Add
+
+    sketch name=BearingNose on=@PlaneVor(((0, 0, 1)), (0, 0, $bearing_flange_t))
+        circle mode=cr c=(0, 0) r=@($shaft_r + 6)
+        circle mode=cr c=(0, 0) r=$shaft_r
+    endsketch
+
+    extrude name=BearingBoss profile=#BearingNose distance=$bearing_boss_len mode=Add
+endpart
+
+part name=RollerSprocket material="Steel" qty=$roller_count
+    .rx = 90
+    .translate = (($roller_end_offset + ($index - 1) * $eff_pitch, -$sprocket_offset_y + $sprocket_w / 2, $roller_z))
+
+    cylinder name=SprocketDisk radius=$sprocket_r height=$sprocket_w
+endpart
+
+// --- 4. Side-Mounted Gearmotor Bracket, Gearmotor & Drive Chain ---
+part name=GearmotorBracket material="StainlessSteel"
+    .rx = 90
+    .rz = 180
+    .translate = (($motor_x + $bracket_w / 2, -$conveyor_w / 2 + $frame_thk, $bracket_bot_z))
+
+    sketch name=BracketWebSketch
+        rect mode=2p p1=(0, 0) p2=($bracket_w, $bracket_h)
+    endsketch
+
+    sheetmetal name=BracketWeb profile=#BracketWebSketch thickness=$frame_thk density=7850
+
+    flange name=MotorShelf parent=#BracketWeb edge="faces.top[0].edges.back[0]" angle=90 direction="up" length=@(90 - $frame_thk - $bend_r) radius=$bend_r
+    flange name=TopStiffener parent=#BracketWeb edge="faces.top[0].edges.front[0]" angle=90 direction="up" length=@(28 - $frame_thk - $bend_r) radius=$bend_r
+
+    bom
+        params descrip="Folded Gearmotor Mounting Bracket", material="Powder-Coated Steel", thk=$frame_thk
+    endbom
+endpart
+
+part name=GearmotorUnit material="PowderCoated" color="#3B4853"
+    .translate = (($motor_x, -$conveyor_w / 2 + 46, $bracket_bot_z + $frame_thk))
+
+    sketch name=GearboxSketch
+        rect mode=2p p1=(-26, -34) p2=(26, 34) filletradius=6
+    endsketch
+
+    extrude name=GearboxBody profile=#GearboxSketch distance=44 mode=Add
+
+    bom
+        params descrip="Inline Gearmotor Envelope", material="Cast Aluminum / Steel"
+    endbom
+endpart
+
+part name=GearmotorMotorBody material="PowderCoated" color="#285A80"
+    .ry = -90
+    .translate = (($motor_x - 26, -$conveyor_w / 2 + 46, $motor_z))
+
+    cylinder name=MotorCasing radius=24 height=90
+endpart
+
+part name=GearmotorOutputShaft material="StainlessSteel"
+    .rx = 90
+    .translate = (($motor_x, -$conveyor_w / 2 + 20, $motor_z))
+
+    cylinder name=DriveShaft radius=$shaft_r height=@($sprocket_offset_y + 7 - ($conveyor_w / 2 - 20))
+endpart
+
+part name=MotorSprocket material="Steel"
+    .rx = 90
+    .translate = (($motor_x, -$sprocket_offset_y + $sprocket_w / 2, $motor_z))
+
+    cylinder name=DriveSprocket radius=$motor_sprocket_r height=$sprocket_w
+endpart
+
+part name=ChainDriveHoriz material="Steel"
+    .rx = 90
+    .translate = ((0, -$sprocket_offset_y + 2, 0))
+
+    sketch name=HorizChainLoop
+        rect mode=2p p1=($roller_end_offset - $sprocket_r, $roller_z - $sprocket_r) p2=($actual_frame_len - $roller_end_offset + $sprocket_r, $roller_z + $sprocket_r) filletradius=@($sprocket_r - 1)
+        rect mode=2p p1=($roller_end_offset - $sprocket_r + 3, $roller_z - $sprocket_r + 3) p2=($actual_frame_len - $roller_end_offset + $sprocket_r - 3, $roller_z + $sprocket_r - 3) filletradius=@($sprocket_r - 4)
+    endsketch
+
+    extrude name=HorizChainBand profile=#HorizChainLoop distance=4 mode=Add
+endpart
+
+part name=ChainDriveVert material="Steel"
+    .rx = 90
+    .translate = ((0, -$sprocket_offset_y + 2, 0))
+
+    sketch name=VertChainLoop
+        rect mode=2p p1=($motor_x - $sprocket_r, $motor_z - $sprocket_r) p2=($motor_x + $sprocket_r, $roller_z + $sprocket_r) filletradius=@($sprocket_r - 1)
+        rect mode=2p p1=($motor_x - $sprocket_r + 3, $motor_z - $sprocket_r + 3) p2=($motor_x + $sprocket_r - 3, $roller_z + $sprocket_r - 3) filletradius=@($sprocket_r - 4)
+    endsketch
+
+    extrude name=VertChainBand profile=#VertChainLoop distance=4 mode=Add
+endpart
+
+// --- 5. Contrasting Sheet-Metal Drive-Chain Guard Cover ---
+part name=ChainGuardUpper material="PowderCoated" color="#D99731"
+    .translate = ((0, -$guard_outer_y, $guard_z_top + $guard_thk))
+
+    sketch name=GuardTopSketch
+        rect mode=2p p1=($guard_x_start, 0) p2=($guard_x_end, $guard_depth)
+    endsketch
+
+    sheetmetal name=GuardTop profile=#GuardTopSketch thickness=$guard_thk density=7850
+
+    flange name=OuterSkirt parent=#GuardTop edge="faces.top[0].edges.back[0]" angle=90 direction="down" length=$guard_skirt_h radius=$guard_bend_r
+    flange name=InnerLip parent=#GuardTop edge="faces.top[0].edges.front[0]" angle=90 direction="down" length=18 radius=$guard_bend_r
+
+    bom
+        params descrip="Upper Drive-Chain Safety Guard Cover", material="Safety Yellow Powder-Coated Sheet", thk=$guard_thk, remark="Contrast finish"
+    endbom
+endpart
+
+part name=ChainGuardDriveDrop material="PowderCoated" color="#D99731"
+    .rx = 90
+    .rz = 180
+    .translate = (($drop_x0 + $drop_w, -$guard_outer_y + $guard_thk, $drop_z_bot))
+
+    sketch name=DropOuterSketch
+        rect mode=2p p1=(0, 0) p2=($drop_w, $drop_h)
+    endsketch
+
+    sheetmetal name=DropOuterPlate profile=#DropOuterSketch thickness=$guard_thk density=7850
+
+    flange name=LeftReturn parent=#DropOuterPlate edge="faces.top[0].edges.left[0]" angle=90 direction="up" length=$guard_flange_len radius=$guard_bend_r
+    flange name=RightReturn parent=#DropOuterPlate edge="faces.top[0].edges.right[0]" angle=90 direction="up" length=$guard_flange_len radius=$guard_bend_r
+
+    bom
+        params descrip="Lower Drive Drop Safety Guard Boot", material="Safety Yellow Powder-Coated Sheet", thk=$guard_thk, remark="Contrast finish"
+    endbom
+endpart
