@@ -4,31 +4,80 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261226-203000-bd6da68c70d84df68b216162cf5172cc",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-26T20:30:00.1036547+00:00",
   "startedAt": "2026-12-26T20:51:57.9406767+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-26T20:51:58.0437217+00:00",
+  "finishedAt": "2026-12-26T21:01:42.642381+00:00",
+  "updatedAt": "2026-12-26T21:01:42.7523886+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
   "candidatesRead": 0,
   "candidatesConsidered": 0,
   "selectedSourceId": "ib-power-energy/variable-frequency-drives-vfds-and-motor-drives",
-  "selectionReason": "",
+  "selectionReason": "Addresses the underrepresented electrical equipment category with concrete industrial drive hardware from IndiaBUILD (no engagement metrics are available for IndiaBUILD candidates; chosen over generic cleantech topics for clear FCL manufacturability and zero transformer overlap). Showcases multi-component assembly, sketch-driven fin arrays, sheet-metal shroud folding, and formula-driven frame scaling.",
   "bundledSamplesChecked": 0,
   "gallerySamplesChecked": 0,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
+  "sampleSelectionReason": "Unlike empty sheet-metal cabinets and enclosure blanks in recent proposals, this VFD module combines an extruded finned heatsink, axial fans, terminal lugs, and a removable vented shroud.",
+  "hashtags": [
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2136824358614053165",
+        "2136614151061684641"
+      ],
+      "lastSeen": "2026-12-26T20:45:18.1614548+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Domains",
+      "sourceIds": [
+        "2136824358614053165"
+      ],
+      "lastSeen": "2026-12-26T20:45:18.1614548+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#DIY",
+      "sourceIds": [
+        "2136614151061684641"
+      ],
+      "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#FreeCAD",
+      "sourceIds": [
+        "2136614151061684641"
+      ],
+      "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Muse",
+      "sourceIds": [
+        "2136614151061684641"
+      ],
+      "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "proposalIds": [
+    "ib-6aee69e4e7b0fa3dd55ff4b64a60b39d"
+  ],
   "readsReserved": 0,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 7,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 1.026404025,
+  "admittedAt": "2026-12-26T20:51:58.138692+00:00",
+  "admissionDay": "2026-12-27",
   "failure": ""
 }
