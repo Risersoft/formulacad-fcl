@@ -1384,6 +1384,30 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "x-2134672454496997686": {
+      "env": "Assy",
+      "name": "Parametric Timing-Belt Idler Tensioner Assembly",
+      "description": "Timing-belt idler with an adjustable slider, slotted bracket and nut pocket. Compare the middle and end of the 20 mm travel range. Check print tolerances before fabrication.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2134672454496997686-r003.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2134672454496997686-r003.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "CAD",
+        "MechanicalDesign"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }

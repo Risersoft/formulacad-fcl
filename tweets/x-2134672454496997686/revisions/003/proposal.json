@@ -1,0 +1,116 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2134672454496997686",
+      "text": "The next thing I want AI coding agents to master isn\u0027t another programming language.\n\nIt\u0027s mechanical design.\n\nI found an interesting Agent Skill that turns Codex and Antigravity into OpenSCAD design assistants.\n\nIt supports:\n\n\u2192 Parametric CAD modeling\n\u2192 3D-printable mechanical https://t.co/JQyFnZEncO",
+      "query": "(CadQuery OR build123d OR OpenSCAD OR \u0022text-based CAD\u0022) (comparison OR release OR assembly)",
+      "retrievedAt": "2026-12-24T01:50:16.235396+00:00",
+      "createdAt": "2026-12-20T15:29:08+00:00",
+      "likes": 12,
+      "reposts": 5,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "",
+      "sampleReason": "The existing catalog contains household organizers (github/akshicodez/buildandbloom) and architectural or showcase rotor/engine assemblies, but no clearance-parameterized 3D-printable mechanical tensioner assembly suitable for coding-agent hardware workflows.",
+      "name": "Parametric Timing-Belt Idler Tensioner Assembly",
+      "sourceId": "2134672454496997686",
+      "reason": "Addresses AI coding agents generating parametric, 3D-printable mechanical designs, pairing strong X engagement (12 likes, 5 reposts, 2 replies on 2026-12-20) with a concrete engineering use case. Higher-like X posts in the batch are either generic repo lists or vague commentary, so relevance outweighs raw likes here; demonstrates multi-component assembly, sketches, and tolerance formulas.",
+      "cadIdea": "A multi-component 3D-printable timing-belt idler tensioner built inline in an Assembly file: a slotted U-channel mounting bracket, a sliding tension block with nut-trap recess, and a flanged idler pulley. Top-level formulas control belt width, pulley bore, slot travel, and print clearance so the mating parts scale cleanly together.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#ZooMakeathon",
+        "sourceIds": [
+          "2134305253151719625"
+        ],
+        "lastSeen": "2026-12-24T01:50:15.6705188+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.47077102748334093
+      },
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2134090125969858719"
+        ],
+        "lastSeen": "2026-12-24T01:50:16.235396+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#FormulaCAD",
+        "sourceIds": [
+          "2134090125969858719"
+        ],
+        "lastSeen": "2026-12-24T01:50:16.235396+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#MechanicalDesign",
+        "sourceIds": [
+          "2134090125969858719"
+        ],
+        "lastSeen": "2026-12-24T01:50:16.235396+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": "Native CAD preview rendering failed (FormatException)."
+  },
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2134672454496997686",
+  "revision": 3,
+  "sourceId": "2134672454496997686",
+  "text": "Change belt width, slot travel, or print clearance once\u2014the slotted bracket, nut-trap slider, and idler pulley update together in one assembly. Explore the live model. #FormulaCAD #CAD #MechanicalDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2134672454496997686 https://x.com/i/web/status/2134672454496997686",
+  "notes": "Checked the slider at mid and full extension over the 20 mm slot range. Print clearance is nominal.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Timing-Belt Idler Tensioner Assembly",
+    "description": "Timing-belt idler with an adjustable slider, slotted bracket and nut pocket. Compare the middle and end of the 20 mm travel range. Check print tolerances before fabrication.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2134672454496997686-r003.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2134672454496997686-r003.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CAD",
+      "MechanicalDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2134672454496997686/revisions/003/images/01.png",
+    "tweets/x-2134672454496997686/revisions/003/images/02.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2134672454496997686-r003.fclasm": "ac9976631b46b31de555f26961fe4af69b5f640aca793c90250e618610c088ca",
+    "Samples/FCL/.formulacad/x-2134672454496997686-r003.fclasm/manifest.json": "54868f0a5098fb054b9054cf4f74764758db04e30ed2d877e356a858eb233717",
+    "Samples/FCL/.formulacad/x-2134672454496997686-r003.fclasm/build.zip": "51cb5a3f1ee7300f2b548630a24bcbe764d6094003ecc6349a562f69685e52b4",
+    "Samples/FCL/.formulacad/x-2134672454496997686-r003.fclasm/cache.zip": "8a358a35e52d8d91de48740e8e7999245cfee3642081866019f29b7fc45ab2e0",
+    "Samples/FCL/.formulacad/x-2134672454496997686-r003.fclasm/thumb.png": "fc69e911ceb9aca2ec7ff27a67af33129eb7fd46d808edfdacc58be170b51a1c",
+    "tweets/x-2134672454496997686/revisions/003/images/01.png": "fc69e911ceb9aca2ec7ff27a67af33129eb7fd46d808edfdacc58be170b51a1c",
+    "tweets/x-2134672454496997686/revisions/003/images/02.png": "1a9b81691f256c14dab175d1846abbf7ce5f3101ade01bee16dde7a867b1e06a"
+  },
+  "createdAt": "2026-12-26T05:13:34.4398959+00:00"
+}
