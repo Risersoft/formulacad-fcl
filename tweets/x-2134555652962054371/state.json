@@ -3,8 +3,17 @@
   "id": "x-2134555652962054371",
   "currentRevision": 3,
   "revisionHash": "47ae3d96d94b9a8c75e498084d76ccb2534924eca57ab352baac8f5705ad0e36",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 3,
+      "revisionHash": "47ae3d96d94b9a8c75e498084d76ccb2534924eca57ab352baac8f5705ad0e36",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the flange, paired gussets and slots with 6 and 7 mm walls. Nominal layout only.",
+      "reviewedAt": "2026-12-26T05:21:46.7177078+00:00"
+    }
+  ],
   "approval": null,
   "galleryRevision": {
     "revision": 3,
