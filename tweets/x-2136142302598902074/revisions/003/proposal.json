@@ -1,0 +1,89 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2136142302598902074",
+      "text": "this is a f*cking goldmine - 7 GitHub repos that turn GPT-6.3 Astra into a 3D engineering and animation studio\n\ngive Codex these tools and start building your own mechanical simulations in one evening\n\nindustrial robots, articulated joints, realistic physics, collision detection https://t.co/h27u7PlDQy https://t.co/acOkvaaiiu",
+      "query": "(CadQuery OR build123d OR OpenSCAD) (assembly OR fixture OR mechanical)",
+      "retrievedAt": "2026-12-25T07:53:29.9233911+00:00",
+      "createdAt": "2026-12-24T16:49:47+00:00",
+      "likes": 132,
+      "reposts": 14,
+      "replies": 6,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "",
+      "sampleReason": "The closest motion sample is bundled:engineering/drone.fclpres, which animates quadcopter propellers and flight paths rather than serial revolute robot links, and none of the repository assemblies model articulated mechanical joints; a new Assembly is required.",
+      "name": "Parametric 4-DOF Articulated Robot Arm Assembly",
+      "sourceId": "2136142302598902074",
+      "reason": "Among relevant X candidates, this post has the strongest public engagement (132 likes, 14 reposts, 6 replies on 2026-12-24) while staying anchored in mechanical joints rather than off-domain optics or generic rendering hype that drew higher raw counts. FormulaCAD supports hierarchical inline assemblies with formula-driven rotations and translations, making multi-axis articulated kinematics straightforward to verify.",
+      "cadIdea": "Build a four-degree-of-freedom robot arm assembly consisting of a bolted base pedestal, rotating waist turret, shoulder clevis, upper arm link, elbow clevis, forearm link, and wrist tool flange. Expose link lengths and joint angles as top-level parameters so changing any joint angle deterministically repositions downstream links without constraint drift.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#ZooMakeathon",
+        "sourceIds": [
+          "2134305253151719625"
+        ],
+        "lastSeen": "2026-12-25T07:53:30.474033+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.42451069056351864
+      }
+    ],
+    "previewFailure": "Native CAD preview rendering failed (FormatException)."
+  },
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2136142302598902074",
+  "revision": 3,
+  "sourceId": "2136142302598902074",
+  "text": "Move the shoulder from 25 to 40 degrees and follow the elbow and wrist. Four joint angles position the arm through nested assembly transforms. #FormulaCAD #CAD #Robotics https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2136142302598902074 https://x.com/i/web/status/2136142302598902074",
+  "notes": "Checked the four joint parameters and shoulder poses at 25 and 40 degrees. No dynamic or load analysis.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric 4-DOF Articulated Robot Arm Assembly",
+    "description": "Four-joint robot arm with nested transformations. Compare the shoulder at 25 and 40 degrees. Static geometry only.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2136142302598902074-r003.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2136142302598902074-r003.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CAD",
+      "Robotics"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2136142302598902074/revisions/003/images/01.png",
+    "tweets/x-2136142302598902074/revisions/003/images/02.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2136142302598902074-r003.fclasm": "467a792147e40293f2efe6aee5dfb9561f6654af0425f5a9f216a3f147e801d2",
+    "Samples/FCL/.formulacad/x-2136142302598902074-r003.fclasm/manifest.json": "4289736694e0319fa2c77462a99bb1f54f6c88ba539dc91ab2c72f8faaa60bf9",
+    "Samples/FCL/.formulacad/x-2136142302598902074-r003.fclasm/build.zip": "77e1af3166bcf5b3d067e2c7674992b69e46f74608b374dd02106d80854c2b6e",
+    "Samples/FCL/.formulacad/x-2136142302598902074-r003.fclasm/cache.zip": "c3e4ff0f435867c9926755bffc15970c63d989bd8499450f6901a59d53bbf6f7",
+    "Samples/FCL/.formulacad/x-2136142302598902074-r003.fclasm/thumb.png": "26c96a65e4c2467103cb61c94c1cad1bb998ae452d97fed41598afed359ae0d3",
+    "tweets/x-2136142302598902074/revisions/003/images/01.png": "26c96a65e4c2467103cb61c94c1cad1bb998ae452d97fed41598afed359ae0d3",
+    "tweets/x-2136142302598902074/revisions/003/images/02.png": "2714b1a672012ea9af42a3b0f855f86bfe287110d66b9b68e41c7add0de08e65"
+  },
+  "createdAt": "2026-12-26T05:14:23.841836+00:00"
+}

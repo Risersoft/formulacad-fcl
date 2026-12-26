@@ -1408,6 +1408,30 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "x-2136142302598902074": {
+      "env": "Assy",
+      "name": "Parametric 4-DOF Articulated Robot Arm Assembly",
+      "description": "Four-joint robot arm with nested transformations. Compare the shoulder at 25 and 40 degrees. Static geometry only.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2136142302598902074-r003.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2136142302598902074-r003.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "CAD",
+        "Robotics"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }
