@@ -1,0 +1,79 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2134555652962054371",
+      "text": "claude can now help you sketch out a robot plan using these free open source tools\n\ntext-to-cad: https://t.co/IEs0oh5Oof\nfreecad mcp: https://t.co/kLWJfEwXjg\ncadam: https://t.co/LDs2IiDEX8\nblender mcp: https://t.co/YWDmWCcU00\nkicad mcp for pcb design: https://t.co/WmkGozY43v",
+      "query": "(\u0022AI CAD\u0022 OR \u0022text-to-CAD\u0022 OR \u0022Zoo\u0022 CAD OR \u0022Zookeeper\u0022 CAD OR \u0022CADAM\u0022 CAD)",
+      "retrievedAt": "2026-12-20T13:41:38.7355256+00:00",
+      "createdAt": "2026-12-20T07:45:00+00:00",
+      "likes": 68,
+      "reposts": 9,
+      "replies": 14,
+      "quotes": 1,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "",
+      "sampleReason": "The existing drone presentation sample animates a pre-built quadrotor rather than illustrating a parametric robotic actuator mount, and the structural bracket array uses large architectural I-beams, so a new multi-component robotic joint assembly is needed.",
+      "name": "Parametric Stepper Actuator and Gusseted Joint Mount",
+      "sourceId": "2134555652962054371",
+      "reason": "Highest combined engagement and discussion among on-topic X posts (68 likes, 14 replies, 9 reposts, 1 quote on 2026-12-20), directly addressing AI and text-to-CAD workflows for planning robotic hardware. Prioritized over higher-like generic course-list or workshop-meme posts because it centers on concrete mechanical CAD generation.",
+      "cadIdea": "A multi-component assembly pairing a NEMA-17 mounting flange, twin gusseted side brackets, a cylindrical shaft-coupler collar, and slotted base rails driven by shared motor-frame, wall-thickness, and bolt-circle parameters so script or AI edits preserve alignment and clearance.",
+      "environment": "Assembly"
+    },
+    "hashtags": [],
+    "previewFailure": "Native CAD preview rendering failed (FormatException)."
+  },
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2134555652962054371",
+  "revision": 3,
+  "sourceId": "2134555652962054371",
+  "text": "Edit motor frame or wall thickness once\u2014the NEMA-17 flange, gusseted brackets, slotted rails, and shaft coupler stay aligned via shared parameters. Explore the live model. #FormulaCAD #CAD #ParametricCAD https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2134555652962054371 https://x.com/i/web/status/2134555652962054371",
+  "notes": "Checked the flange, paired gussets and slots with 6 and 7 mm walls. Nominal layout only.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Stepper Actuator and Gusseted Joint Mount",
+    "description": "NEMA-17 motor mount with gusseted sides, slotted feet and a coupler. Explore the mounting pattern and wall thickness. Nominal geometry only.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2134555652962054371-r003.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2134555652962054371-r003.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CAD",
+      "ParametricCAD"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2134555652962054371/revisions/003/images/01.png",
+    "tweets/x-2134555652962054371/revisions/003/images/02.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2134555652962054371-r003.fclasm": "4a327cb8ae608855e58f4bd612d6dabbf96d7f50daaa076413268bbfb7c7f054",
+    "Samples/FCL/.formulacad/x-2134555652962054371-r003.fclasm/manifest.json": "6b05b26fb476b2a7469a5169cae13a10f30eb3f76ec82b7fa659aa4a5e96d2d1",
+    "Samples/FCL/.formulacad/x-2134555652962054371-r003.fclasm/build.zip": "42c4b8290286f10802dd2fe53d5a7ac3bc74330c889cc2eff1a4efebb40d0150",
+    "Samples/FCL/.formulacad/x-2134555652962054371-r003.fclasm/cache.zip": "5e1efd91f5451d17fc6220e8821d7b86c8cb2343ab6a3218030d0f5fc7ccbdb7",
+    "Samples/FCL/.formulacad/x-2134555652962054371-r003.fclasm/thumb.png": "f97529555114bc80202384abceb1b491eb7bdf411df421c8830b009cb3d8c707",
+    "tweets/x-2134555652962054371/revisions/003/images/01.png": "f97529555114bc80202384abceb1b491eb7bdf411df421c8830b009cb3d8c707",
+    "tweets/x-2134555652962054371/revisions/003/images/02.png": "f2a173ba1aac66bd18ca20f689af3e06fa5b1ac07feb5baf297fcfc9f3c0db90"
+  },
+  "createdAt": "2026-12-26T05:10:58.9785964+00:00"
+}
