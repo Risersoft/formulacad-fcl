@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-38880",
+  "revision": 3,
+  "sourceId": "se-38880",
+  "text": "How much rail stays engaged when the drawer opens? A 260 mm pull leaves 251 mm of overlap on the full-size bench. Switch to compact and compare the fit. #FormulaCAD #FurnitureDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-38880 https://engineering.stackexchange.com/questions/38880",
+  "notes": "Checked both bench sizes, drawer travel, side gaps and nominal rail overlap. No load rating.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Steel-and-Hardwood Drawer Workbench Assembly",
+    "description": "Two-drawer workbench with a tubular frame, folded trays and paired slide rails. Switch compact_cfg to change the top, side gaps and upper drawer extension. Geometry study only, without load ratings.",
+    "markdown": null,
+    "file": "Samples/FCL/se-38880-r003.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-38880-r003.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "FurnitureDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-38880/revisions/003/images/01.png",
+    "tweets/se-38880/revisions/003/images/02.png"
+  ],
+  "sha256": {
+    "Samples/FCL/se-38880-r003.fclasm": "23665b4adbee49a08110faecd3537a811e68372c1b3d7ce3e89d5a6d0b26e647",
+    "Samples/FCL/.formulacad/se-38880-r003.fclasm/manifest.json": "3c048f2006a9b7470d0502beff328960cd1bd61a406c5464e85c14635c68fd98",
+    "Samples/FCL/.formulacad/se-38880-r003.fclasm/build.zip": "0570f9ea4a35a6b5c08201f4e8a9c9825e641620dd4502f5d5102d84f238e79c",
+    "Samples/FCL/.formulacad/se-38880-r003.fclasm/cache.zip": "f3a203012a46b31c73481f2cda39e47b97cd379b2bb42d0701b753b6b91b109d",
+    "Samples/FCL/.formulacad/se-38880-r003.fclasm/thumb.png": "105c0cc67fdabd0e1988887ced8da37dc5aac624e79332d3cc72c5d2558c34f8",
+    "tweets/se-38880/revisions/003/images/01.png": "105c0cc67fdabd0e1988887ced8da37dc5aac624e79332d3cc72c5d2558c34f8",
+    "tweets/se-38880/revisions/003/images/02.png": "3a96aa0bc92a1a1564e805863cebdb4c2cb3f306d8844098a69d6e9bbdf3ad89"
+  },
+  "createdAt": "2026-12-26T10:23:49.5514202+00:00"
+}
