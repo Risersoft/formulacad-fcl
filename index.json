@@ -1264,6 +1264,30 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "x-2134735114240459155": {
+      "env": "Part",
+      "name": "Parametric Sheet-Metal Electronics Enclosure Base",
+      "description": "Vented sheet-metal enclosure base with integral mounting tabs and folded sides. Adjust the blank size, relief gaps and slot pitch to explore the layout. Manufacturing allowances require separate validation.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2134735114240459155-r002.fclpart",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2134735114240459155-r002.fclpart/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "CAD",
+        "SheetMetal"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }

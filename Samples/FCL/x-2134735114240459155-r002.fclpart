@@ -1,0 +1,140 @@
+#Env Part
+
+param length:number=160mm input=true name="Length" group="Dimensions" unit="mm" min=110 max=400 step=5
+param width:number=120mm input=true name="Width" group="Dimensions" unit="mm" min=90 max=300 step=5
+param flange_height:number=35mm input=true name="Flange Height" group="Dimensions" unit="mm" min=15 max=120 step=5
+param thickness:number=2mm input=true name="Thickness" group="Sheet Metal" unit="mm" min=0.8 max=3 step=0.2
+param bend_radius:number=2mm input=true name="Bend Radius" group="Sheet Metal" unit="mm" min=1 max=4 step=0.5
+param k_factor:number=0.44 input=true name="K-Factor" group="Sheet Metal" min=0.2 max=0.7 step=0.02
+param relief_gap:number=1.5mm input=true name="Relief Clearance" group="Sheet Metal" unit="mm" min=0.5 max=2.5 step=0.5
+param tab_length:number=18mm input=true name="Mounting Tab Length" group="Mounting Tabs" unit="mm" min=14 max=40 step=1
+param tab_width:number=26mm input=true name="Mounting Tab Width" group="Mounting Tabs" unit="mm" min=16 max=36 step=2
+param hole_dia:number=4.5mm input=true name="Fastener Hole Diameter" group="Mounting Tabs" unit="mm" min=2.5 max=8 step=0.5
+param slot_width:number=4mm input=true name="Vent Slot Width" group="Ventilation" unit="mm" min=2 max=6 step=0.5
+param slot_length:number=40mm input=true name="Vent Slot Length" group="Ventilation" unit="mm" min=12 max=80 step=2
+param slot_pitch:number=10mm input=true name="Vent Slot Pitch" group="Ventilation" unit="mm" min=8 max=24 step=1
+param slot_margin:number=16mm input=true name="Vent Edge Margin" group="Ventilation" unit="mm" min=10 max=25 step=1
+
+params hl=@($length / 2)
+params hw=@($width / 2)
+params tw=@($tab_width / 2)
+params rel=@($bend_radius + $thickness + $relief_gap)
+params straight_flange_len=@($flange_height - $bend_radius - $thickness)
+
+params avail_x=@($length - 2 * $relief_gap - 2 * $bend_radius - 2 * $thickness - 2 * $slot_margin)
+params avail_y=@($width - 2 * $relief_gap - 2 * $bend_radius - 2 * $thickness - 2 * $slot_margin)
+params eff_pitch=@Max($slot_pitch, $slot_width + 2)
+params raw_slots=@Floor(($avail_x - $slot_width) / $eff_pitch)
+params slot_count=@Max(1, $raw_slots + 1)
+params min_len=@Max(8, $avail_y)
+params eff_slot_len=@Min($slot_length, $min_len)
+
+sketch name=BaseSketch
+  pline
+    name=BaseOutline
+    closed=true
+    pointlist=[(-$hl + $rel, -$hw), ($hl - $rel, -$hw), ($hl - $rel, -$hw + $rel), ($hl, -$hw + $rel), ($hl, -$tw - $rel), ($hl - $rel, -$tw - $rel), ($hl - $rel, -$tw), ($hl + $tab_length, -$tw), ($hl + $tab_length, $tw), ($hl - $rel, $tw), ($hl - $rel, $tw + $rel), ($hl, $tw + $rel), ($hl, $hw - $rel), ($hl - $rel, $hw - $rel), ($hl - $rel, $hw), (-$hl + $rel, $hw), (-$hl + $rel, $hw - $rel), (-$hl, $hw - $rel), (-$hl, $tw + $rel), (-$hl + $rel, $tw + $rel), (-$hl + $rel, $tw), (-$hl - $tab_length, $tw), (-$hl - $tab_length, -$tw), (-$hl + $rel, -$tw), (-$hl + $rel, -$tw - $rel), (-$hl, -$tw - $rel), (-$hl, -$hw + $rel), (-$hl + $rel, -$hw + $rel)]
+endsketch
+
+sheetmetal
+  name=Base
+  profile=#BaseSketch
+  thickness=$thickness
+  density=2700
+
+flange
+  name=FrontWall
+  parent=#Base
+  edge="faces.top[0].edges.front[0]"
+  angle=90
+  direction="up"
+  length=$straight_flange_len
+  radius=$bend_radius
+  kfactor=$k_factor
+
+flange
+  name=BackWall
+  parent=#Base
+  edge="faces.top[0].edges.back[0]"
+  angle=90
+  direction="up"
+  length=$straight_flange_len
+  radius=$bend_radius
+  kfactor=$k_factor
+
+flange
+  name=LeftWallFront
+  parent=#Base
+  edge="faces.top[0].edges.left[3]"
+  angle=90
+  direction="up"
+  length=$straight_flange_len
+  radius=$bend_radius
+  kfactor=$k_factor
+
+flange
+  name=LeftWallBack
+  parent=#Base
+  edge="faces.top[0].edges.left[4]"
+  angle=90
+  direction="up"
+  length=$straight_flange_len
+  radius=$bend_radius
+  kfactor=$k_factor
+
+flange
+  name=RightWallFront
+  parent=#Base
+  edge="faces.top[0].edges.right[3]"
+  angle=90
+  direction="up"
+  length=$straight_flange_len
+  radius=$bend_radius
+  kfactor=$k_factor
+
+flange
+  name=RightWallBack
+  parent=#Base
+  edge="faces.top[0].edges.right[4]"
+  angle=90
+  direction="up"
+  length=$straight_flange_len
+  radius=$bend_radius
+  kfactor=$k_factor
+
+sketch name=TabHolesSketch
+  circle
+    name=LeftTabHole
+    mode=cr
+    c=(-$hl - $tab_length / 2, 0)
+    r=@($hole_dia / 2)
+  circle
+    name=RightTabHole
+    mode=cr
+    c=($hl + $tab_length / 2, 0)
+    r=@($hole_dia / 2)
+endsketch
+
+extrude
+  name=TabHolesCut
+  mode=cut
+  profile=#TabHolesSketch
+  panel=#Base
+  distance=@(-$thickness)
+
+sketch name=VentSlotsSketch
+  rect
+    name=VentSlot
+    mode=2p
+    p1=(($index - 1 - ($slot_count - 1) / 2) * $eff_pitch - $slot_width / 2, -$eff_slot_len / 2)
+    p2=(($index - 1 - ($slot_count - 1) / 2) * $eff_pitch + $slot_width / 2, $eff_slot_len / 2)
+    filletradius=@($slot_width * 0.45)
+    qty=$slot_count
+endsketch
+
+extrude
+  name=VentSlotsCut
+  mode=cut
+  profile=#VentSlotsSketch
+  panel=#Base
+  distance=@(-$thickness)
