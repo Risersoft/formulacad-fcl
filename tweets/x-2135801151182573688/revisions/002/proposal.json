@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2135801151182573688",
+  "revision": 2,
+  "sourceId": "2135801151182573688",
+  "text": "Shorter straights, wider turns, one more pallet. Switch from three to four carriages and see how the roller spacing sets the plate position on each bend. #FormulaCAD #MaterialHandling https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2135801151182573688 https://x.com/i/web/status/2135801151182573688",
+  "notes": "Checked two bend radii, roller spacing, carriage layouts and nominal skirt clearance. No dynamic simulation.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cutaway Guide-Rail Pallet Shuttle Track Assembly",
+    "description": "Pallet shuttle loop with V rollers and partial guard. Change config_id to compare three and four carriages on different bends. Static layout study, without drive or motion simulation.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2135801151182573688-r002.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2135801151182573688-r002.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "MaterialHandling"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2135801151182573688/revisions/002/images/01.png",
+    "tweets/x-2135801151182573688/revisions/002/images/02.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2135801151182573688-r002.fclasm": "c8b256b91a0706fe52d5e338c12a3cf38c88dad5f9c840543214f5b5b88ef090",
+    "Samples/FCL/.formulacad/x-2135801151182573688-r002.fclasm/manifest.json": "1ba0496373b62feeb8bd8f18ad62bba102aa02ee9da512f7a9f35176b0dd0f5e",
+    "Samples/FCL/.formulacad/x-2135801151182573688-r002.fclasm/build.zip": "0ac59bce5dce4fcf957abcf5118e6518482bddd11ae4770281b6882e64416fb1",
+    "Samples/FCL/.formulacad/x-2135801151182573688-r002.fclasm/cache.zip": "f8f0a75193fa1497c1068844d8a0bc36072b8c004e5885610192d9ce2a7cb8d9",
+    "Samples/FCL/.formulacad/x-2135801151182573688-r002.fclasm/thumb.png": "2bc0df9637f6d093e57f09d8404ec79b87a25d068488362e1df4857c33690045",
+    "tweets/x-2135801151182573688/revisions/002/images/01.png": "2bc0df9637f6d093e57f09d8404ec79b87a25d068488362e1df4857c33690045",
+    "tweets/x-2135801151182573688/revisions/002/images/02.png": "9d920c597510976b80c455e7f9908b6ef3f93ae3a8cb0ad80fe55db04f6a68be"
+  },
+  "createdAt": "2026-12-26T05:19:31.164947+00:00"
+}

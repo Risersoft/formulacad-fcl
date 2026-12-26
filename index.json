@@ -1547,6 +1547,29 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "x-2135801151182573688": {
+      "env": "Assy",
+      "name": "Parametric Cutaway Guide-Rail Pallet Shuttle Track Assembly",
+      "description": "Pallet shuttle loop with V rollers and partial guard. Change config_id to compare three and four carriages on different bends. Static layout study, without drive or motion simulation.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2135801151182573688-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2135801151182573688-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "MaterialHandling"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }
