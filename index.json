@@ -180,7 +180,7 @@
     "virtual-pivot-monitor-tilt": {
       "env": "Assy",
       "name": "Virtual Pivot Monitor Tilt",
-      "description": "Parametric monitor mount concept with a 200 × 200 mm VESA plate and two pins following a curved guide centred on the lower rear edge. Shown at 20° tilt.",
+      "description": "Parametric monitor mount concept with a 200 \u00D7 200 mm VESA plate and two pins following a curved guide centred on the lower rear edge. Shown at 20\u00B0 tilt.",
       "markdown": null,
       "file": "Samples/FCL/virtual-pivot-monitor-tilt-materials.fclasm",
       "build": null,
@@ -1901,7 +1901,7 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
-      "publishedAt": "2026-12-26T12:52:13Z",
+      "publishedAt": "2026-12-26T12:52:13+00:00",
       "sortOrder": null,
       "series": "furniture",
       "featureOrder": null
@@ -1928,7 +1928,7 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
-      "publishedAt": "2026-12-26T12:52:13Z",
+      "publishedAt": "2026-12-26T12:52:13+00:00",
       "sortOrder": null,
       "series": "electrical",
       "featureOrder": null
@@ -1955,7 +1955,7 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
-      "publishedAt": "2026-12-26T12:52:13Z",
+      "publishedAt": "2026-12-26T12:52:13+00:00",
       "sortOrder": null,
       "series": "machinery",
       "featureOrder": null
@@ -1982,7 +1982,7 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
-      "publishedAt": "2026-12-26T12:52:13Z",
+      "publishedAt": "2026-12-26T12:52:13+00:00",
       "sortOrder": null,
       "series": "consumer",
       "featureOrder": null
@@ -2009,9 +2009,31 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
-      "publishedAt": "2026-12-26T12:52:13Z",
+      "publishedAt": "2026-12-26T12:52:13+00:00",
       "sortOrder": null,
       "series": "jewellery",
+      "featureOrder": null
+    },
+    "x-2136814033294733561": {
+      "env": "Part",
+      "name": "Parametric Machined Shaft-Support Pedestal Block",
+      "description": "A CNC-machined cast-iron or aluminum shaft-support pedestal block (Part) with a slotted mounting base, four counterbored anchor holes, a tapered vertical web with symmetric side gussets, a bored cylindrical bearing boss, and an associative multi-view 2D technical drawing (front, top, right, and section views with driving dimensions). Formula parameters bore_d (25 to 35 mm), center_height (55 to 75 mm), and mounting_span (90 to 120 mm) update boss wall thickness, bolt spacing, and drawing callouts automatically. Illustrative geometry only, without bearing-fit or load certification.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2136814033294733561-r002.fclpart",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2136814033294733561-r002.fclpart/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-26T21:05:44.7409164+00:00",
+      "sortOrder": null,
+      "series": "mechanical",
       "featureOrder": null
     }
   }

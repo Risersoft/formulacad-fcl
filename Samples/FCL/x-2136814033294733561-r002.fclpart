@@ -1,0 +1,128 @@
+#Env Part
+
+param bore_d:number=30 input=true name="Bore Diameter" group="Key Dimensions" unit="mm" min=25 max=35 step=1
+param center_height:number=65 input=true name="Shaft Center Height" group="Key Dimensions" unit="mm" min=55 max=75 step=1
+param mounting_span:number=105 input=true name="Mounting Bolt Span" group="Key Dimensions" unit="mm" min=90 max=120 step=1
+
+params boss_wall=@(8 + 0.2 * $bore_d)
+params boss_od=@($bore_d + 2 * $boss_wall)
+params boss_r=@($boss_od / 2)
+params bore_r=@($bore_d / 2)
+params boss_len=@($bore_d + 18)
+
+params base_thk=16
+params base_len=@($mounting_span + 40)
+params base_wid=@($boss_len + 28)
+params base_corner_r=8
+
+params bolt_d=9
+params bolt_r=@($bolt_d / 2)
+params cbore_d=15
+params cbore_r=@($cbore_d / 2)
+params cbore_depth=6
+params bolt_x=@($mounting_span / 2)
+params bolt_y=@(($base_wid - 28) / 2)
+
+params slot_w=10
+params slot_len=12
+
+params web_thk=14
+params web_w_bot=@($mounting_span - 36)
+params web_w_top=@($boss_od * 0.72)
+
+params gusset_thk=10
+params gusset_y_out=@(($boss_len / 2) + 8)
+params gusset_top_z=@($center_height - $boss_r + 5)
+
+sketch name=BaseSketch
+  rect p1=(-$base_len/2, -$base_wid/2) p2=($base_len/2, $base_wid/2) filletradius=$base_corner_r mode=2p
+endsketch
+
+extrude name=BasePlate profile=#BaseSketch distance=$base_thk mode=new material="CastIron"
+
+curve name=WebBotCurve
+  pline closed=true pointlist=[(-$web_w_bot/2, -$web_thk/2, $base_thk - 2), ($web_w_bot/2, -$web_thk/2, $base_thk - 2), ($web_w_bot/2, $web_thk/2, $base_thk - 2), (-$web_w_bot/2, $web_thk/2, $base_thk - 2)]
+endcurve
+
+curve name=WebTopCurve
+  pline closed=true pointlist=[(-$web_w_top/2, -$web_thk/2, $center_height), ($web_w_top/2, -$web_thk/2, $center_height), ($web_w_top/2, $web_thk/2, $center_height), (-$web_w_top/2, $web_thk/2, $center_height)]
+endcurve
+
+loft name=TaperWeb sections=[#WebBotCurve, #WebTopCurve] solid=true material="CastIron"
+
+curve name=GussetPosSec1
+  pline closed=true pointlist=[(-$gusset_thk/2, 0, $base_thk - 2), (-$gusset_thk/2, $gusset_y_out, $base_thk - 2), (-$gusset_thk/2, $gusset_y_out, $base_thk + 3), (-$gusset_thk/2, 0, $gusset_top_z)]
+endcurve
+
+curve name=GussetPosSec2
+  pline closed=true pointlist=[($gusset_thk/2, 0, $base_thk - 2), ($gusset_thk/2, $gusset_y_out, $base_thk - 2), ($gusset_thk/2, $gusset_y_out, $base_thk + 3), ($gusset_thk/2, 0, $gusset_top_z)]
+endcurve
+
+loft name=GussetPos sections=[#GussetPosSec1, #GussetPosSec2] solid=true material="CastIron"
+
+curve name=GussetNegSec1
+  pline closed=true pointlist=[(-$gusset_thk/2, 0, $base_thk - 2), (-$gusset_thk/2, -$gusset_y_out, $base_thk - 2), (-$gusset_thk/2, -$gusset_y_out, $base_thk + 3), (-$gusset_thk/2, 0, $gusset_top_z)]
+endcurve
+
+curve name=GussetNegSec2
+  pline closed=true pointlist=[($gusset_thk/2, 0, $base_thk - 2), ($gusset_thk/2, -$gusset_y_out, $base_thk - 2), ($gusset_thk/2, -$gusset_y_out, $base_thk + 3), ($gusset_thk/2, 0, $gusset_top_z)]
+endcurve
+
+loft name=GussetNeg sections=[#GussetNegSec1, #GussetNegSec2] solid=true material="CastIron"
+
+sketch name=BossOuterSketch on=@PlaneVor(((0, 1, 0)), (0, -$boss_len/2, $center_height))
+  circle c=(0, 0) r=$boss_r mode=cr
+endsketch
+
+extrude name=BearingBoss profile=#BossOuterSketch distance=$boss_len mode=new material="CastIron"
+
+union name=BodyWeb part1="BasePlate" part2="TaperWeb" material="CastIron"
+union name=BodyGussetPos part1="BodyWeb" part2="GussetPos" material="CastIron"
+union name=BodyGussets part1="BodyGussetPos" part2="GussetNeg" material="CastIron"
+union name=CastBlank part1="BodyGussets" part2="BearingBoss" material="CastIron"
+
+sketch name=BoreSketch on=@PlaneVor(((0, 1, 0)), (0, -($boss_len/2 + 2), $center_height))
+  circle c=(0, 0) r=$bore_r mode=cr
+endsketch
+
+extrude name=BoreCut profile=#BoreSketch distance=@($boss_len + 4) mode=cut
+
+sketch name=BoltHolesSketch on=@PlaneVor(((0, 0, 1)), (0, 0, -1))
+  circle c=(-$bolt_x, -$bolt_y) r=$bolt_r mode=cr
+  circle c=($bolt_x, -$bolt_y) r=$bolt_r mode=cr
+  circle c=(-$bolt_x, $bolt_y) r=$bolt_r mode=cr
+  circle c=($bolt_x, $bolt_y) r=$bolt_r mode=cr
+endsketch
+
+extrude name=BoltHoles profile=#BoltHolesSketch distance=@($base_thk + 2) mode=cut
+
+sketch name=CboreSketch on=@PlaneVor(((0, 0, 1)), (0, 0, $base_thk - $cbore_depth))
+  circle c=(-$bolt_x, -$bolt_y) r=$cbore_r mode=cr
+  circle c=($bolt_x, -$bolt_y) r=$cbore_r mode=cr
+  circle c=(-$bolt_x, $bolt_y) r=$cbore_r mode=cr
+  circle c=($bolt_x, $bolt_y) r=$cbore_r mode=cr
+endsketch
+
+extrude name=Counterbores profile=#CboreSketch distance=@($cbore_depth + 2) mode=cut
+
+sketch name=LeftSlotSketch on=@PlaneVor(((0, 0, 1)), (0, 0, -1))
+  rect p1=(-$base_len/2 - 2, -$slot_w/2) p2=(-$base_len/2 + $slot_len, $slot_w/2) filletradius=3 mode=2p
+endsketch
+
+extrude name=LeftSlot profile=#LeftSlotSketch distance=@($base_thk + 2) mode=cut
+
+sketch name=RightSlotSketch on=@PlaneVor(((0, 0, 1)), (0, 0, -1))
+  rect p1=($base_len/2 - $slot_len, -$slot_w/2) p2=($base_len/2 + 2, $slot_w/2) filletradius=3 mode=2p
+endsketch
+
+extrude name=RightSlot profile=#RightSlotSketch distance=@($base_thk + 2) mode=cut
+
+tag name=MachinedBaseFace sel=faces.bottom[0] material="StainlessSteel"
+
+bom
+  params desc="Shaft-Support Pedestal Block (Illustrative Concept)"
+  params material="CastIron"
+  params bore_d=$bore_d
+  params center_height=$center_height
+  params mounting_span=$mounting_span
+endbom
