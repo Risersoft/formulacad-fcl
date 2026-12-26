@@ -1501,6 +1501,29 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "bw-8b9deb56c40d98d386fd312176d71819": {
+      "env": "Assy",
+      "name": "Parametric Cutaway Hydronic Air Handler Module Assembly",
+      "description": "Hydronic air handler with removable panel, damper, filter, coil and centrifugal fan. Change config_idx to compare service and compact layouts. Illustrative coil connections and fan geometry. No airflow or capacity rating.",
+      "markdown": null,
+      "file": "Samples/FCL/bw-8b9deb56c40d98d386fd312176d71819-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/bw-8b9deb56c40d98d386fd312176d71819-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "HVAC"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }
