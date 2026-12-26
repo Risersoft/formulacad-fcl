@@ -1360,6 +1360,30 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "x-2135096255714136338": {
+      "env": "Assy",
+      "name": "Parametric 6207 Ball Bearing and Stepped Shaft Assembly",
+      "description": "Bearing and stepped shaft based on a 35 x 72 x 17 mm envelope. Vary the bore or ball count to examine the layout. This simplified example omits the cage and load calculations.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2135096255714136338-r003.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2135096255714136338-r003.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "CAD",
+        "MechanicalEngineering"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }

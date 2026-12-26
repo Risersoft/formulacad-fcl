@@ -1,0 +1,215 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "X",
+      "id": "2135096255714136338",
+      "text": "AI TURNED A SINGLE PHOTO OF AN OLD BEARING INTO AN INTERACTIVE 3D MECHANICAL ASSEMBLY.\n\nThen designed a matching shaft to fit inside it.\n\nStarting with a photo of a German 6207 bearing, the demo shows AI:\n\n\u2192 Reconstructing the bearing in 3D\n\u2192 Separating its internal components https://t.co/Gp1btrkvUm",
+      "query": "(\u0022text-based CAD\u0022 OR \u0022code-first CAD\u0022 OR CadQuery OR build123d OR OpenSCAD) lang:en -is:retweet",
+      "retrievedAt": "2026-12-22T07:42:43.9366084+00:00",
+      "createdAt": "2026-12-21T19:33:10+00:00",
+      "likes": 75,
+      "reposts": 2,
+      "replies": 9,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "",
+      "sampleReason": "Checked the catalog via context_index and inspected rotary/mechanical samples including turbine.fclasm, impeller.fclasm, and rodcap.fclpart; none model a rolling-element bearing with separated inner/outer races, ball complement, and a mating stepped shaft.",
+      "name": "Parametric 6207 Ball Bearing and Stepped Shaft Assembly",
+      "sourceId": "2135096255714136338",
+      "reason": "Strong recent X engagement (75 likes, 9 replies on Dec 21) focused on a concrete mechanical reconstruction and shaft-fit problem rather than generic AI tool announcements that received higher raw likes. Directly showcases multi-component parametric assemblies, revolved sketch profiles, radial ball arrays, and formula-driven shaft-to-bore fit clearances, which are underrepresented compared to recent linkage and clamp proposals.",
+      "cadIdea": "Build a multi-component assembly modeling a standard 6207 deep-groove ball bearing (35 mm bore, 72 mm OD, 17 mm width) with separate revolved inner and outer raceway rings, a radial array of spherical rolling elements, and a matching stepped shaft with a locating shoulder. Expose bearing bore, outer diameter, ball count, and radial fit clearance as formulas so changing the bearing size automatically updates the mating shaft journal and shoulder geometry.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#opensource",
+        "sourceIds": [
+          "2135028277232484731"
+        ],
+        "lastSeen": "2026-12-22T07:42:43.9366084+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.5323757455349148
+      },
+      {
+        "tag": "#design",
+        "sourceIds": [
+          "2135028277232484731"
+        ],
+        "lastSeen": "2026-12-22T07:42:43.9366084+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.5323757455181943
+      },
+      {
+        "tag": "#makers",
+        "sourceIds": [
+          "2135028277232484731"
+        ],
+        "lastSeen": "2026-12-22T07:42:43.9366084+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.5323757455101976
+      },
+      {
+        "tag": "#Autodesk",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-22T07:42:45.1508545+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Cad",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-22T07:42:45.1508545+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Catia",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-22T07:42:45.1508545+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Fusion360",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-22T07:42:45.1508545+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Mechanicalengineering",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-22T07:42:45.1508545+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#opentwork",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-22T07:42:45.1508545+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Siemens",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-22T07:42:45.1508545+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Solidworks",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-22T07:42:45.1508545+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#AIModeling",
+        "sourceIds": [
+          "2135184287079293186"
+        ],
+        "lastSeen": "2026-12-22T07:42:44.5566485+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#FDMPrinting",
+        "sourceIds": [
+          "2135184287079293186"
+        ],
+        "lastSeen": "2026-12-22T07:42:44.5566485+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#makersmarket",
+        "sourceIds": [
+          "2135184287079293186"
+        ],
+        "lastSeen": "2026-12-22T07:42:44.5566485+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#SparkohAI",
+        "sourceIds": [
+          "2135184287079293186"
+        ],
+        "lastSeen": "2026-12-22T07:42:44.5566485+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": "Native CAD preview rendering failed (FormatException)."
+  },
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2135096255714136338",
+  "revision": 3,
+  "sourceId": "2135096255714136338",
+  "text": "Start with a 35 mm bearing bore and 0.02 mm radial clearance. How large should the shaft journal be? Explore the rings, nine balls and stepped shaft in this assembly. #FormulaCAD #CAD #MechanicalDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2135096255714136338 https://x.com/i/web/status/2135096255714136338",
+  "notes": "Reviewed the 35 mm bore and a 36 mm variant. Shaft radius follows the bore with 0.02 mm nominal radial clearance. No load rating.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric 6207 Ball Bearing and Stepped Shaft Assembly",
+    "description": "Bearing and stepped shaft based on a 35 x 72 x 17 mm envelope. Vary the bore or ball count to examine the layout. This simplified example omits the cage and load calculations.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2135096255714136338-r003.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2135096255714136338-r003.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CAD",
+      "MechanicalEngineering"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2135096255714136338/revisions/003/images/01.png",
+    "tweets/x-2135096255714136338/revisions/003/images/02.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2135096255714136338-r003.fclasm": "4a7c17a24693e095f8891f2217ff2afb6a2b4cf8cb38f1936a272312c4328a93",
+    "Samples/FCL/.formulacad/x-2135096255714136338-r003.fclasm/manifest.json": "fba8fd1edba090b815b920726cbe0310c91a7654aecf7ac534063ce4948a347f",
+    "Samples/FCL/.formulacad/x-2135096255714136338-r003.fclasm/build.zip": "680190967766ff92ae8aacaf119bd73b6dd25a7c1c55853e936bb06a8207c4cd",
+    "Samples/FCL/.formulacad/x-2135096255714136338-r003.fclasm/cache.zip": "ad0d0b3c55f2fea8ae14f95f35203d2b689d9d66cfbfae00c85163839e6bdc79",
+    "Samples/FCL/.formulacad/x-2135096255714136338-r003.fclasm/thumb.png": "783b169345b5ebf7fc52d3bebeb5d3bf620248ea6815b6ce5a5516c697d98915",
+    "tweets/x-2135096255714136338/revisions/003/images/01.png": "783b169345b5ebf7fc52d3bebeb5d3bf620248ea6815b6ce5a5516c697d98915",
+    "tweets/x-2135096255714136338/revisions/003/images/02.png": "7c38f76c7b8933c97643bf2c6d0a158430681d90fa5abcb9ff31d84232b917ee"
+  },
+  "createdAt": "2026-12-26T05:12:40.0758877+00:00"
+}
