@@ -1,0 +1,182 @@
+#Env Assembly
+
+// Editable cabinet assembly: 500 x 700 x 200 mm folded enclosure with inward
+// sealing return lips, flanged front door, two inline barrel-and-pin hinge pairs,
+// and a quarter-turn latch boss. Front faces -Y.
+
+param cab_w:number=500 input=true name="Cabinet Width" group="Enclosure" unit="mm" min=250 max=1200 step=10
+param cab_h:number=700 input=true name="Cabinet Height" group="Enclosure" unit="mm" min=300 max=1600 step=10
+param cab_d:number=200 input=true name="Cabinet Depth" group="Enclosure" unit="mm" min=120 max=600 step=10
+param wall_thk:number=2 input=true name="Wall Thickness" group="Sheet Metal" unit="mm" min=1.2 max=5 step=0.2
+param bend_deduction:number=3.5 input=true name="Bend Deduction" group="Sheet Metal" unit="mm" min=1 max=8 step=0.5
+param lip_blank_add:number=22 input=true name="Lip Blank Allowance" group="Sheet Metal" unit="mm" min=12 max=35 step=1
+
+param door_gap:number=2 input=true name="Door Perimeter Reveal" group="Door" unit="mm" min=1 max=6 step=0.5
+param door_flange_d:number=16 input=true name="Door Flange Depth" group="Door" unit="mm" min=10 max=30 step=1
+param seal_gap:number=2 input=true name="Door Sealing Gap" group="Door" unit="mm" min=1 max=6 step=0.5
+param door_open_deg:number=45 input=true name="Door Opening Angle" group="Door" unit="deg" min=0 max=120 step=5
+
+param hinge_inset:number=120 input=true name="Hinge End Inset" group="Hardware" unit="mm" min=50 max=200 step=10
+param latch_inset:number=32 input=true name="Latch Edge Inset" group="Hardware" unit="mm" min=20 max=80 step=2
+
+// Derived sizing parameters
+params lip_outer=@($lip_blank_add + $wall_thk - $bend_deduction)
+params door_w=@($cab_w - 2 * $door_gap), door_h=@($cab_h - 2 * $door_gap)
+params hinge_outer_r=5, pin_r=2.5, knuckle_h=22, knuckle_gap=1
+params hinge_offset_x=5
+params hinge_x=@(-$cab_w / 2 - $hinge_offset_x)
+params hinge_y=@(-$cab_d - $seal_gap - $door_flange_d)
+params door_left_local=@(-$cab_w / 2 + $door_gap - $hinge_x)
+params latch_x_local=@($door_left_local + $door_w - $latch_inset)
+params latch_collar_r=14, latch_stem_r=7, latch_bar_w=8, latch_bar_l=24, latch_cam_w=12, latch_cam_l=28
+
+// Folded enclosure body: back wall at Y=0, perimeter walls to Y=-cab_d, inward sealing return lips at front
+part name=EnclosureBody material="PowderCoated"
+    .rx = 90
+    .translate = ((0, 0, $cab_h / 2))
+
+    sketch name=BackWall
+        rect p1=(-$cab_w / 2, -$cab_h / 2) p2=($cab_w / 2, $cab_h / 2) mode=2p
+    endsketch
+    extrude profile=#BackWall distance=$wall_thk mode=add
+
+    sketch name=SideWalls on=@PlaneVor(((0, 0, 1)), (0, 0, $wall_thk * 0.5))
+        rect p1=(-$cab_w / 2, -$cab_h / 2) p2=($cab_w / 2, $cab_h / 2) mode=2p
+        rect p1=(-$cab_w / 2 + $wall_thk, -$cab_h / 2 + $wall_thk) p2=($cab_w / 2 - $wall_thk, $cab_h / 2 - $wall_thk) mode=2p
+    endsketch
+    extrude profile=#SideWalls distance=@($cab_d - $wall_thk) mode=add
+
+    sketch name=ReturnLips on=@PlaneVor(((0, 0, 1)), (0, 0, $cab_d - $wall_thk))
+        rect p1=(-$cab_w / 2, -$cab_h / 2) p2=($cab_w / 2, $cab_h / 2) mode=2p
+        rect p1=(-$cab_w / 2 + $lip_outer, -$cab_h / 2 + $lip_outer) p2=($cab_w / 2 - $lip_outer, $cab_h / 2 - $lip_outer) mode=2p
+    endsketch
+    extrude profile=#ReturnLips distance=$wall_thk mode=add
+
+    tag name=BodyFrontLip sel=faces.front
+    tag name=BodyBackWall sel=faces.back
+    tag name=BodyLeftWall sel=faces.left
+    tag name=BodyRightWall sel=faces.right
+    tag name=BodyTopWall sel=faces.top
+    tag name=BodyBottomWall sel=faces.bottom
+endpart
+
+// Enclosure-side hinge knuckles (lower barrel of each inline pair)
+part name=BodyHinge material="Steel" qty=2
+    .translate = (($hinge_x, $hinge_y, $hinge_inset + ($index - 1) * ($cab_h - 2 * $hinge_inset) - $knuckle_h))
+
+    sketch name=BodyKnuckle
+        circle c=(0, 0) r=$hinge_outer_r mode=cr
+    endsketch
+    extrude profile=#BodyKnuckle distance=$knuckle_h mode=add
+
+    sketch name=BodyLeaf
+        rect p1=(0, -2) p2=(-$hinge_x - $cab_w / 2 + $wall_thk * 0.5, -$hinge_y - $cab_d + 16) mode=2p
+    endsketch
+    extrude profile=#BodyLeaf distance=$knuckle_h mode=add
+
+    tag name=BodyHingeFront sel=faces.front
+    tag name=BodyHingeBack sel=faces.back
+    tag name=BodyHingeLeft sel=faces.left
+    tag name=BodyHingeRight sel=faces.right
+    tag name=BodyHingeTop sel=faces.top
+    tag name=BodyHingeBottom sel=faces.bottom
+endpart
+
+// Inline hinge pins connecting body and door knuckles
+part name=HingePin material="Steel" qty=2
+    .translate = (($hinge_x, $hinge_y, $hinge_inset + ($index - 1) * ($cab_h - 2 * $hinge_inset) - $knuckle_h - 3))
+
+    cylinder radius=$pin_r height=@(2 * $knuckle_h + $knuckle_gap + 6)
+
+    tag name=PinFront sel=faces.front
+    tag name=PinBack sel=faces.back
+    tag name=PinLeft sel=faces.left
+    tag name=PinRight sel=faces.right
+    tag name=PinTop sel=faces.top
+    tag name=PinBottom sel=faces.bottom
+endpart
+
+// Pivoting front door assembly (rotates toward -Y around hinge axis at local (0, 0, Z))
+assembly name=DoorAssembly
+    .rz = @(-$door_open_deg)
+    .translate = (($hinge_x, $hinge_y, 0))
+
+    // Matching flanged front door
+    part name=FrontDoor color="#54768F"
+        .rx = 90
+        .translate = ((0, 0, $cab_h / 2))
+
+        sketch name=DoorFlanges on=@PlaneVor(((0, 0, 1)), (0, 0, -$door_flange_d))
+            rect p1=($door_left_local, -$door_h / 2) p2=($door_left_local + $door_w, $door_h / 2) mode=2p
+            rect p1=($door_left_local + $wall_thk, -$door_h / 2 + $wall_thk) p2=($door_left_local + $door_w - $wall_thk, $door_h / 2 - $wall_thk) mode=2p
+        endsketch
+        extrude profile=#DoorFlanges distance=@($door_flange_d - $wall_thk * 0.5) mode=add
+
+        sketch name=DoorFace on=@PlaneVor(((0, 0, 1)), (0, 0, -$wall_thk))
+            rect p1=($door_left_local, -$door_h / 2) p2=($door_left_local + $door_w, $door_h / 2) mode=2p
+        endsketch
+        extrude profile=#DoorFace distance=$wall_thk mode=add
+
+        tag name=DoorFrontFace sel=faces.front color="royalblue"
+        tag name=DoorBackFace sel=faces.back color="royalblue"
+        tag name=DoorLeftEdge sel=faces.left color="royalblue"
+        tag name=DoorRightEdge sel=faces.right color="royalblue"
+        tag name=DoorTopEdge sel=faces.top color="royalblue"
+        tag name=DoorBottomEdge sel=faces.bottom color="royalblue"
+    endpart
+
+    // Door-side hinge knuckles (upper barrel of each inline pair)
+    part name=DoorHinge material="Steel" qty=2
+        .translate = ((0, 0, $hinge_inset + ($index - 1) * ($cab_h - 2 * $hinge_inset) + $knuckle_gap))
+
+        sketch name=DoorKnuckle
+            circle c=(0, 0) r=$hinge_outer_r mode=cr
+        endsketch
+        extrude profile=#DoorKnuckle distance=$knuckle_h mode=add
+
+        sketch name=DoorLeaf
+            rect p1=(0, 0) p2=($door_left_local + $wall_thk * 0.5, $hinge_outer_r) mode=2p
+        endsketch
+        extrude profile=#DoorLeaf distance=$knuckle_h mode=add
+
+        tag name=DoorHingeFront sel=faces.front color="darkorange"
+        tag name=DoorHingeBack sel=faces.back color="darkorange"
+        tag name=DoorHingeLeft sel=faces.left color="darkorange"
+        tag name=DoorHingeRight sel=faces.right color="darkorange"
+        tag name=DoorHingeTop sel=faces.top color="darkorange"
+        tag name=DoorHingeBottom sel=faces.bottom color="darkorange"
+    endpart
+
+    // Quarter-turn latch boss and rear cam
+    part name=LatchBoss material="Bakelite"
+        .rx = 90
+        .translate = (($latch_x_local, 0, $cab_h / 2))
+
+        sketch name=LatchCollar on=@PlaneVor(((0, 0, 1)), (0, 0, -1))
+            circle c=(0, 0) r=$latch_collar_r mode=cr
+        endsketch
+        extrude profile=#LatchCollar distance=8 mode=add
+
+        sketch name=LatchDriver on=@PlaneVor(((0, 0, 1)), (0, 0, 6))
+            rect p1=(-$latch_bar_w / 2, -$latch_bar_l / 2) p2=($latch_bar_w / 2, $latch_bar_l / 2) mode=2p
+        endsketch
+        extrude profile=#LatchDriver distance=8 mode=add
+
+        sketch name=LatchStem on=@PlaneVor(((0, 0, 1)), (0, 0, -$door_flange_d - 8))
+            circle c=(0, 0) r=$latch_stem_r mode=cr
+        endsketch
+        extrude profile=#LatchStem distance=@($door_flange_d + 8) mode=add
+
+        sketch name=LatchCam on=@PlaneVor(((0, 0, 1)), (0, 0, -$door_flange_d - 8))
+            rect p1=(-$latch_stem_r, -$latch_cam_w / 2) p2=($latch_cam_l, $latch_cam_w / 2) mode=2p
+        endsketch
+        extrude profile=#LatchCam distance=4 mode=add
+
+        tag name=LatchFrontFace sel=faces.front color="crimson"
+        tag name=LatchBackFace sel=faces.back color="crimson"
+        tag name=LatchRightFace sel=faces.right color="crimson"
+        tag name=LatchLeftFace sel=faces.left color="crimson"
+        tag name=LatchTopFace sel=faces.top color="crimson"
+        tag name=LatchBottomFace sel=faces.bottom color="crimson"
+    endpart
+endassembly

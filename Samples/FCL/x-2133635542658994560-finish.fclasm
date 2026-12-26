@@ -1,0 +1,155 @@
+#Env Assembly
+
+// Shared editable engineering inputs
+param sheet_thk:number=3 input=true name="Sheet Thickness" group="Workpiece" unit="mm" min=1.5 max=6 step=0.5 notes="Constant sheet-metal thickness T; drives V-opening (8xT) and punch tip radius."
+param target_bend_angle:number=90 input=true name="Target Included Bend Angle" group="Workpiece" unit="deg" min=60 max=135 step=5 notes="Target included angle between bent legs; sheet flange rotation is 180 - target_bend_angle."
+param bend_clearance:number=0.5 input=true name="Bend Clearance" group="Clearance" unit="mm" min=0.1 max=2.0 step=0.1 notes="Perpendicular throat clearance to die walls and inspection gap under punch tip."
+param tool_len:number=160 input=true name="Tooling Length" group="Tooling" unit="mm" min=80 max=300 step=20 notes="Extruded tooling length along the Y-axis."
+param workpiece_len:number=140 input=true name="Workpiece Width" group="Workpiece" unit="mm" min=60 max=280 step=20 notes="Sheet-metal bend width along the Y-axis."
+
+// Shared coupled tooling & workpiece parameters
+params v_opening = @(8 * $sheet_thk)
+params v_half = @($v_opening / 2)
+params die_angle = $target_bend_angle
+params half_die_ang = @($die_angle / 2)
+params flange_angle = @(180 - $target_bend_angle)
+params punch_r = $sheet_thk
+params k_factor = 0.42
+params leg_len = @Max(45, $v_opening * 1.5)
+
+// Lower V-die geometry & tangent fillet points (XZ cross-section)
+params die_shoulder_r = @(0.4 * $sheet_thk)
+params die_root_r = @(0.25 * $sheet_thk)
+params v_depth_sharp = @($v_half / @TanDeg($half_die_ang))
+params die_width = @($v_opening + 40)
+params die_half_w = @($die_width / 2)
+params die_body_h = @($v_depth_sharp + 28)
+params die_tang_hw = 8
+params die_tang_h = 10
+params die_total_h = @($die_body_h + $die_tang_h)
+
+params die_sh_cx = @($v_half + $die_shoulder_r * (1 - @SinDeg($half_die_ang)) / @CosDeg($half_die_ang))
+params die_sh_cz = @(-$die_shoulder_r)
+params die_sh_wx = @($die_sh_cx - $die_shoulder_r * @CosDeg($half_die_ang))
+params die_sh_wz = @($die_sh_cz + $die_shoulder_r * @SinDeg($half_die_ang))
+params die_sh_mid_ang = @(135 - $half_die_ang / 2)
+params die_sh_mx = @($die_sh_cx + $die_shoulder_r * @CosDeg($die_sh_mid_ang))
+params die_sh_mz = @($die_sh_cz + $die_shoulder_r * @SinDeg($die_sh_mid_ang))
+
+params die_root_cz = @(-$v_depth_sharp + $die_root_r / @SinDeg($half_die_ang))
+params die_root_wx = @($die_root_r * @CosDeg($half_die_ang))
+params die_root_wz = @($die_root_cz - $die_root_r * @SinDeg($half_die_ang))
+params die_root_bz = @($die_root_cz - $die_root_r)
+
+// Workpiece throat seating height (centered in X, seated in V-die throat with bend_clearance)
+params sheet_out_r = @($punch_r + $sheet_thk)
+params wp_center_z = @(($sheet_out_r + $bend_clearance - $v_half * @CosDeg($half_die_ang)) / @SinDeg($half_die_ang))
+params wp_leg_tip_z = @($wp_center_z - $punch_r * @SinDeg($half_die_ang) + $leg_len * @CosDeg($half_die_ang))
+
+// Upper gooseneck punch geometry (6 deg per-side cheek relief, nose extends past workpiece leg tip)
+params punch_relief_deg = 6
+params punch_half_ang = @($half_die_ang - $punch_relief_deg)
+params punch_tip_cz = @($wp_center_z + $bend_clearance)
+params punch_tip_bz = @($punch_tip_cz - $punch_r)
+params punch_tip_rx = @($punch_r * @CosDeg($punch_half_ang))
+params punch_tip_rz = @($punch_tip_cz - $punch_r * @SinDeg($punch_half_ang))
+params punch_cheek_h = @Max(22, $wp_leg_tip_z - $punch_tip_cz + 5)
+params punch_nose_top_z = @($punch_tip_cz + $punch_cheek_h)
+params punch_cheek_rx = @($punch_tip_rx + ($punch_nose_top_z - $punch_tip_rz) * @TanDeg($punch_half_ang))
+params punch_back_x = @Max($punch_cheek_rx + 10, 38)
+params punch_spine_w = 22
+params punch_pocket_x = @($punch_back_x - $punch_spine_w)
+params punch_pocket_bz = @($punch_nose_top_z + 12)
+params punch_pocket_tz = @($punch_pocket_bz + 34)
+params punch_head_bz = @($punch_pocket_tz + 14)
+params punch_head_tz = @($punch_head_bz + 14)
+params punch_tang_tz = @($punch_head_tz + 16)
+params punch_head_hw = 18
+params punch_tang_hw = 7
+
+// 1. Lower V-Die Block (top deck at Z=0, mounting tang at bottom)
+part name=LowerDie material="Steel"
+    .translate = ((0, 0, -$tool_len / 2))
+    .rx = 90
+
+    sketch name=die_profile
+        line mode=2p p1=(-$die_tang_hw, -$die_total_h) p2=($die_tang_hw, -$die_total_h)
+        line mode=2p p1=($die_tang_hw, -$die_total_h) p2=($die_tang_hw, -$die_body_h)
+        line mode=2p p1=($die_tang_hw, -$die_body_h) p2=($die_half_w, -$die_body_h)
+        line mode=2p p1=($die_half_w, -$die_body_h) p2=($die_half_w, 0)
+        line mode=2p p1=($die_half_w, 0) p2=($die_sh_cx, 0)
+        arc mode=3p p1=($die_sh_cx, 0) p2=($die_sh_mx, $die_sh_mz) p3=($die_sh_wx, $die_sh_wz)
+        line mode=2p p1=($die_sh_wx, $die_sh_wz) p2=($die_root_wx, $die_root_wz)
+        arc mode=3p p1=($die_root_wx, $die_root_wz) p2=(0, $die_root_bz) p3=(-$die_root_wx, $die_root_wz)
+        line mode=2p p1=(-$die_root_wx, $die_root_wz) p2=(-$die_sh_wx, $die_sh_wz)
+        arc mode=3p p1=(-$die_sh_wx, $die_sh_wz) p2=(-$die_sh_mx, $die_sh_mz) p3=(-$die_sh_cx, 0)
+        line mode=2p p1=(-$die_sh_cx, 0) p2=(-$die_half_w, 0)
+        line mode=2p p1=(-$die_half_w, 0) p2=(-$die_half_w, -$die_body_h)
+        line mode=2p p1=(-$die_half_w, -$die_body_h) p2=(-$die_tang_hw, -$die_body_h)
+        line mode=2p p1=(-$die_tang_hw, -$die_body_h) p2=(-$die_tang_hw, -$die_total_h)
+    endsketch
+
+    extrude profile=#die_profile distance=$tool_len mode=add
+
+    tag name=DieTop sel=faces.top[0]
+    tag name=DieBot sel=faces.bottom[0]
+    tag name=DieLeft sel=faces.left[0]
+    tag name=DieRight sel=faces.right[0]
+    tag name=DieFront sel=faces.front[0]
+    tag name=DieBack sel=faces.back[0]
+endpart
+
+// 2. Upper Gooseneck Punch (tip centered at X=0 above die throat)
+part name=UpperPunch material="Steel"
+    .translate = ((0, 0, -$tool_len / 2))
+    .rx = 90
+
+    sketch name=punch_profile
+        arc mode=3p p1=(-$punch_tip_rx, $punch_tip_rz) p2=(0, $punch_tip_bz) p3=($punch_tip_rx, $punch_tip_rz)
+        line mode=2p p1=($punch_tip_rx, $punch_tip_rz) p2=($punch_cheek_rx, $punch_nose_top_z)
+        line mode=2p p1=($punch_cheek_rx, $punch_nose_top_z) p2=($punch_back_x, $punch_pocket_bz)
+        line mode=2p p1=($punch_back_x, $punch_pocket_bz) p2=($punch_back_x, $punch_pocket_tz)
+        line mode=2p p1=($punch_back_x, $punch_pocket_tz) p2=($punch_head_hw, $punch_head_bz)
+        line mode=2p p1=($punch_head_hw, $punch_head_bz) p2=($punch_head_hw, $punch_head_tz)
+        line mode=2p p1=($punch_head_hw, $punch_head_tz) p2=($punch_tang_hw, $punch_head_tz)
+        line mode=2p p1=($punch_tang_hw, $punch_head_tz) p2=($punch_tang_hw, $punch_tang_tz)
+        line mode=2p p1=($punch_tang_hw, $punch_tang_tz) p2=(-$punch_tang_hw, $punch_tang_tz)
+        line mode=2p p1=(-$punch_tang_hw, $punch_tang_tz) p2=(-$punch_tang_hw, $punch_head_tz)
+        line mode=2p p1=(-$punch_tang_hw, $punch_head_tz) p2=(-$punch_head_hw, $punch_head_tz)
+        line mode=2p p1=(-$punch_head_hw, $punch_head_tz) p2=(-$punch_head_hw, $punch_head_bz)
+        line mode=2p p1=(-$punch_head_hw, $punch_head_bz) p2=($punch_pocket_x, $punch_pocket_tz)
+        line mode=2p p1=($punch_pocket_x, $punch_pocket_tz) p2=($punch_pocket_x, $punch_pocket_bz)
+        line mode=2p p1=($punch_pocket_x, $punch_pocket_bz) p2=(-$punch_cheek_rx, $punch_nose_top_z)
+        line mode=2p p1=(-$punch_cheek_rx, $punch_nose_top_z) p2=(-$punch_tip_rx, $punch_tip_rz)
+    endsketch
+
+    extrude profile=#punch_profile distance=$tool_len mode=add
+
+    tag name=PunchTop sel=faces.top[0]
+    tag name=PunchBot sel=faces.bottom[0]
+    tag name=PunchLeft sel=faces.left[0]
+    tag name=PunchRight sel=faces.right[0]
+    tag name=PunchFront sel=faces.front[0]
+    tag name=PunchBack sel=faces.back[0]
+endpart
+
+// 3. Bent Sheet-Metal Workpiece (native sheetmetal + flange with valid flat pattern)
+part name=Workpiece color="#35899C"
+    .translate = ((-$leg_len, 0, -($sheet_thk + $punch_r)))
+    .ry = @($flange_angle / 2)
+    .translate = ((0, 0, $wp_center_z))
+
+    sketch name=base_blank
+        rect mode=2p p1=(0, -$workpiece_len / 2) p2=($leg_len, $workpiece_len / 2)
+    endsketch
+
+    sheetmetal name=Leg1 profile=#base_blank thickness=$sheet_thk density=7850
+    flange name=Leg2 parent=#Leg1 edge="faces.top[0].edges.right[0]" direction="up" angle=$flange_angle radius=$punch_r length=$leg_len kfactor=$k_factor
+
+    tag name=SheetTop sel=faces.top[0]
+    tag name=SheetBot sel=faces.bottom[0]
+    tag name=SheetLeft sel=faces.left[0]
+    tag name=SheetRight sel=faces.right[0]
+    tag name=SheetFront sel=faces.front[0]
+    tag name=SheetBack sel=faces.back[0]
+endpart

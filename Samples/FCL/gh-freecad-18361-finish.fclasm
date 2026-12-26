@@ -1,0 +1,132 @@
+#Env Assembly
+
+// Parametric Involute Pinion, Mating Linear Rack Bar, and Slotted Guide Rail
+// Coordinate convention: Z-UP (X = rack travel axis, Y = pinion shaft axis, Z = vertical mesh axis)
+
+param module:number=4 input=true name="Module" group="Gear & Rack" unit="mm" min=2 max=10 step=0.5
+param pinion_teeth:number=18 input=true name="Pinion Tooth Count" group="Gear & Rack" min=10 max=40 step=1
+param pressure_angle:number=20 input=true name="Pressure Angle" group="Gear & Rack" unit="deg" min=14.5 max=25 step=0.5
+param face_width:number=20 input=true name="Face Width" group="Dimensions" unit="mm" min=8 max=60 step=2
+param rack_length:number=240 input=true name="Rack Bar Length" group="Dimensions" unit="mm" min=100 max=600 step=10
+param rack_backing:number=18 input=true name="Rack Backing Height" group="Dimensions" unit="mm" min=10 max=40 step=1
+param shaft_dia:number=16 input=true name="Pinion Bore Diameter" group="Pinion" unit="mm" min=6 max=40 step=1
+param rail_overhang:number=40 input=true name="Guide Rail Overhang (Each End)" group="Guide Rail" unit="mm" min=10 max=100 step=5
+param rail_clearance:number=0.5 input=true name="Rail Sliding Clearance" group="Guide Rail" unit="mm" min=0.2 max=2 step=0.1
+param rail_base_thk:number=12 input=true name="Rail Base Thickness" group="Guide Rail" unit="mm" min=6 max=30 step=1
+param rail_wall_thk:number=10 input=true name="Rail Side Wall Thickness" group="Guide Rail" unit="mm" min=5 max=25 step=1
+param rail_flange_ext:number=14 input=true name="Rail Mounting Flange Width" group="Guide Rail" unit="mm" min=8 max=30 step=1
+param pinion_phase_deg:number=0 input=true name="Pinion Phase Trim" group="Alignment" unit="deg" min=-30 max=30 step=0.5
+
+// Derived gear and rack pitch geometry
+params pitch = @(@Pi() * $module)
+params pitch_radius = @($module * $pinion_teeth / 2)
+params addendum = $module
+params dedendum = @(1.25 * $module)
+params root_radius = @($pitch_radius - $dedendum)
+params outer_radius = @($pitch_radius + $addendum)
+params bore_radius = @Min($shaft_dia / 2, $root_radius * 0.6)
+
+// Derived involute pinion tooth geometry
+params base_radius = @($pitch_radius * @CosDeg($pressure_angle))
+params inv_pa_rad = @(@TanDeg($pressure_angle) - @DegToRad($pressure_angle))
+params half_tooth_base_deg = @(90 / $pinion_teeth + @RadToDeg($inv_pa_rad))
+params tooth_step_deg = @(360 / $pinion_teeth)
+params root_overlap = @Min(0.5, $module * 0.25)
+
+params r_in = @($root_radius - $root_overlap)
+params r_0 = @Max($root_radius, $base_radius)
+params r_1 = @Lerp($r_0, $outer_radius, 0.33)
+params r_2 = @Lerp($r_0, $outer_radius, 0.67)
+params r_tip = $outer_radius
+
+params th_0 = @($half_tooth_base_deg - @RadToDeg(@TanDeg(@ACosDeg(@Min(1, $base_radius / $r_0))) - @DegToRad(@ACosDeg(@Min(1, $base_radius / $r_0)))))
+params th_1 = @($half_tooth_base_deg - @RadToDeg(@TanDeg(@ACosDeg(@Min(1, $base_radius / $r_1))) - @DegToRad(@ACosDeg(@Min(1, $base_radius / $r_1)))))
+params th_2 = @($half_tooth_base_deg - @RadToDeg(@TanDeg(@ACosDeg(@Min(1, $base_radius / $r_2))) - @DegToRad(@ACosDeg(@Min(1, $base_radius / $r_2)))))
+params th_tip = @($half_tooth_base_deg - @RadToDeg(@TanDeg(@ACosDeg(@Min(1, $base_radius / $r_tip))) - @DegToRad(@ACosDeg(@Min(1, $base_radius / $r_tip)))))
+
+// Derived rack tooth geometry (symmetric valley centered at X = 0)
+params tooth_half_root = @($pitch / 4 + $dedendum * @TanDeg($pressure_angle))
+params tooth_half_tip = @($pitch / 4 - $addendum * @TanDeg($pressure_angle))
+params rack_half_teeth = @Max(1, @Floor(($rack_length / 2 - $tooth_half_root - 1) / $pitch + 0.5))
+params rack_teeth = @(2 * $rack_half_teeth)
+
+// Vertical mesh and guide rail layout
+params rack_pitch_z = @($rail_base_thk + $rail_clearance + $rack_backing + $dedendum)
+params pinion_center_z = @($rack_pitch_z + $pitch_radius)
+
+params rail_length = @($rack_length + 2 * $rail_overhang)
+params slot_half_w = @($face_width / 2 + $rail_clearance)
+params wall_outer_y = @($slot_half_w + $rail_wall_thk)
+params rail_total_half_w = @($wall_outer_y + $rail_flange_ext)
+params rail_wall_top_z = @($rail_base_thk + $rail_clearance + $rack_backing * 0.65)
+params rail_wall_extrude = @($rail_wall_top_z - ($rail_base_thk - 1))
+
+params flange_mid_y = @($wall_outer_y + $rail_flange_ext / 2)
+params mnt_slot_w = @Min(8, $rail_flange_ext * 0.55)
+params mnt_slot_len = 24
+params mnt_slot_count = @Max(2, @Floor(($rail_length - 40) / 80))
+
+part name=PinionGear material="Brass"
+    // Tooth 1 is centered at local -90 deg (-Y); .rx=90 maps local -Y to world -Z at X=0
+    .rx = 90
+    .translate = ((0, $face_width / 2, $pinion_center_z))
+
+    sketch name=PinionCoreSketch
+        circle name=RootCircle mode=cr centre=(0, 0) radius=$root_radius
+        circle name=ShaftBore mode=cr centre=(0, 0) radius=$bore_radius
+    endsketch
+
+    extrude name=PinionCore profile=#PinionCoreSketch distance=$face_width mode=add
+
+    sketch name=PinionTeethSketch
+        polygon name=PinionTooth qty=$pinion_teeth pointlist=[($r_in * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_0), $r_in * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_0)), ($r_0 * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_0), $r_0 * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_0)), ($r_1 * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_1), $r_1 * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_1)), ($r_2 * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_2), $r_2 * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_2)), ($r_tip * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_tip), $r_tip * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg - $th_tip)), ($r_tip * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_tip), $r_tip * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_tip)), ($r_2 * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_2), $r_2 * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_2)), ($r_1 * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_1), $r_1 * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_1)), ($r_0 * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_0), $r_0 * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_0)), ($r_in * @CosDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_0), $r_in * @SinDeg(-90 + ($index - 1) * $tooth_step_deg + $pinion_phase_deg + $th_0))]
+    endsketch
+
+    extrude name=PinionTeeth profile=#PinionTeethSketch distance=$face_width mode=add
+
+    tag name=PinionFront sel=faces.top
+    tag name=PinionBack sel=faces.bottom
+endpart
+
+part name=RackBar material="Steel"
+    .rx = 90
+    .translate = ((0, $face_width / 2, $rack_pitch_z))
+
+    sketch name=RackBaseSketch
+        rect name=RackBaseRect mode=2p point1=(-$rack_length / 2, -$dedendum - $rack_backing) point2=($rack_length / 2, -$dedendum)
+    endsketch
+
+    extrude name=RackBody profile=#RackBaseSketch distance=$face_width mode=add
+
+    sketch name=RackTeethSketch
+        polygon name=RackTooth qty=$rack_teeth pointlist=[(($index - $rack_half_teeth - 0.5) * $pitch - $tooth_half_root, -$dedendum - 0.5), (($index - $rack_half_teeth - 0.5) * $pitch + $tooth_half_root, -$dedendum - 0.5), (($index - $rack_half_teeth - 0.5) * $pitch + $tooth_half_root, -$dedendum), (($index - $rack_half_teeth - 0.5) * $pitch + $tooth_half_tip, $addendum), (($index - $rack_half_teeth - 0.5) * $pitch - $tooth_half_tip, $addendum), (($index - $rack_half_teeth - 0.5) * $pitch - $tooth_half_root, -$dedendum)]
+    endsketch
+
+    extrude name=RackTeeth profile=#RackTeethSketch distance=$face_width mode=add
+
+    tag name=RackFront sel=faces.top
+    tag name=RackBack sel=faces.bottom
+    tag name=RackBottom sel=faces.back
+endpart
+
+part name=GuideRail material="AnodizedAluminium"
+    sketch name=RailBaseSketch
+        rect name=RailBasePlate mode=2p point1=(-$rail_length / 2, -$rail_total_half_w) point2=($rail_length / 2, $rail_total_half_w)
+        rect name=MountSlotFront mode=plw point1=(-$rail_length / 2 + 30 + ($index - 1) * (($rail_length - 60) / ($mnt_slot_count - 1)) - $mnt_slot_len / 2, $flange_mid_y - $mnt_slot_w / 2) length=$mnt_slot_len width=$mnt_slot_w filletradius=@($mnt_slot_w * 0.4) qty=$mnt_slot_count
+        rect name=MountSlotBack mode=plw point1=(-$rail_length / 2 + 30 + ($index - 1) * (($rail_length - 60) / ($mnt_slot_count - 1)) - $mnt_slot_len / 2, -$flange_mid_y - $mnt_slot_w / 2) length=$mnt_slot_len width=$mnt_slot_w filletradius=@($mnt_slot_w * 0.4) qty=$mnt_slot_count
+    endsketch
+
+    extrude name=RailBase profile=#RailBaseSketch distance=$rail_base_thk mode=add
+
+    sketch name=RailWallsSketch on=@PlaneVor(((0, 0, 1)), (0, 0, $rail_base_thk - 1))
+        rect name=WallFront mode=2p point1=(-$rail_length / 2, $slot_half_w) point2=($rail_length / 2, $wall_outer_y)
+        rect name=WallBack mode=2p point1=(-$rail_length / 2, -$wall_outer_y) point2=($rail_length / 2, -$slot_half_w)
+    endsketch
+
+    extrude name=RailWalls profile=#RailWallsSketch distance=$rail_wall_extrude mode=add
+
+    tag name=RailTop sel=faces.top
+    tag name=RailBottom sel=faces.bottom
+    tag name=RailLeft sel=faces.left
+    tag name=RailRight sel=faces.right
+endpart

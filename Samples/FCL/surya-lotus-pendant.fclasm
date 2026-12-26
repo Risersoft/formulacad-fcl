@@ -1,0 +1,360 @@
+#Env Assembly
+
+param pendant_dia:number=32 input=true name="Pendant Outer Diameter" group="Overall" unit="mm" min=24 max=44 step=1
+param rim_width:number=1.3 input=true name="Outer Rim Width" group="Overall" unit="mm" min=0.8 max=2.5 step=0.1
+param rim_thk:number=2.2 input=true name="Rim Thickness" group="Overall" unit="mm" min=1.5 max=3.5 step=0.1
+
+param ruby_dia:number=6.4 input=true name="Ruby Cabochon Diameter" group="Centerpiece" unit="mm" min=4.4 max=9.0 step=0.2
+param ruby_height:number=2.6 input=true name="Ruby Cabochon Height" group="Centerpiece" unit="mm" min=1.5 max=4.0 step=0.1
+param bezel_wall:number=0.9 input=true name="Bezel Wall Width" group="Centerpiece" unit="mm" min=0.6 max=1.5 step=0.1
+param bezel_height:number=2.3 input=true name="Bezel Height" group="Centerpiece" unit="mm" min=1.6 max=3.2 step=0.1
+
+param petal_wire_dia:number=1.2 input=true name="Petal Loop Wire Diameter" group="Petals" unit="mm" min=0.8 max=1.8 step=0.1
+param petal_belly_w:number=5.6 input=true name="Petal Loop Belly Width" group="Petals" unit="mm" min=3.6 max=6.8 step=0.2
+param petal_arch_h:number=0.65 input=true name="Petal Arch Lift" group="Petals" unit="mm" min=0.0 max=1.2 step=0.05
+
+param pearl_dia:number=1.9 input=true name="Pearl Bead Diameter" group="Accents" unit="mm" min=1.2 max=2.6 step=0.1
+param bail_outer_dia:number=6.4 input=true name="Bail Outer Diameter" group="Bail" unit="mm" min=4.4 max=9.0 step=0.2
+param bail_inner_dia:number=3.4 input=true name="Bail Pierced Hole Diameter" group="Bail" unit="mm" min=2.0 max=5.6 step=0.2
+
+params rim_r_out=@($pendant_dia / 2)
+params rim_r_in=@($rim_r_out - $rim_width)
+params ruby_r=@($ruby_dia / 2)
+params bezel_r_out=@($ruby_r + $bezel_wall)
+params bezel_floor_thk=0.8
+params bezel_wall_h=@($bezel_height - $bezel_floor_thk)
+
+params cab_z1=@($ruby_height * 0.35), cab_r1=@($ruby_r * 0.94)
+params cab_z2=@($ruby_height * 0.68), cab_r2=@($ruby_r * 0.74)
+params cab_z3=@($ruby_height * 0.90), cab_r3=@($ruby_r * 0.42)
+params cab_r4=@($ruby_r * 0.14)
+
+params petal_r_start=@($bezel_r_out - 0.35)
+params petal_r_end=@($rim_r_in + 0.45)
+params petal_span=@($petal_r_end - $petal_r_start)
+params petal_half_w=@($petal_belly_w / 2)
+params petal_wire_r=@($petal_wire_dia / 2)
+params petal_z_base=@($rim_thk * 0.45)
+params petal_z_peak=@($petal_z_base + $petal_arch_h)
+
+params p_x0=@($petal_wire_r * 0.65)
+params p_y0=$petal_r_start
+params p_z0=$petal_z_base
+params p_x1=@($petal_half_w * 0.72)
+params p_y1=@($petal_r_start + $petal_span * 0.25)
+params p_z1=@($petal_z_base + $petal_arch_h * 0.65)
+params p_x2=$petal_half_w
+params p_y2=@($petal_r_start + $petal_span * 0.52)
+params p_z2=$petal_z_peak
+params p_x3=@($petal_half_w * 0.58)
+params p_y3=@($petal_r_start + $petal_span * 0.80)
+params p_z3=@($petal_z_base + $petal_arch_h * 0.45)
+params p_y4=$petal_r_end
+params p_z4=@($petal_z_base + 0.05)
+
+params np_x0=@(0 - $p_x0)
+params np_x1=@(0 - $p_x1)
+params np_x2=@(0 - $p_x2)
+params np_x3=@(0 - $p_x3)
+
+params pearl_r=@($pearl_dia / 2)
+params pearl_r_pos=@($rim_r_in - $pearl_r * 0.55)
+params pearl_cup_r=@($pearl_r + 0.2)
+
+params bail_r_out=@($bail_outer_dia / 2)
+params bail_r_in=@($bail_inner_dia / 2)
+params bail_center_y=@($rim_r_out + $bail_r_out - 0.7)
+params collar_y1=@($rim_r_out - 0.8)
+params collar_y2=@($rim_r_out + 0.7)
+params collar_thk=@($rim_thk - 0.3)
+
+part name=OuterRim material="Gold"
+    sketch name=RimProfile
+        circle mode=cr centre=(0, 0) radius=$rim_r_out
+        circle mode=cr centre=(0, 0) radius=$rim_r_in
+    endsketch
+    extrude profile=#RimProfile distance=$rim_thk mode=add
+
+endpart
+
+part name=CenterBezelBase material="Gold"
+    sketch name=BezelFloorSketch
+        circle mode=cr centre=(0, 0) radius=$bezel_r_out
+    endsketch
+    extrude profile=#BezelFloorSketch distance=$bezel_floor_thk mode=add
+
+endpart
+
+part name=CenterBezelWall material="Gold"
+    .translate = ((0, 0, $bezel_floor_thk))
+    sketch name=BezelWallSketch
+        circle mode=cr centre=(0, 0) radius=$bezel_r_out
+        circle mode=cr centre=(0, 0) radius=$ruby_r
+    endsketch
+    extrude profile=#BezelWallSketch distance=$bezel_wall_h mode=add
+
+endpart
+
+part name=RubyCabochon material="Ruby"
+    .translate = ((0, 0, $bezel_floor_thk))
+    curve name=CabSec0
+        circle mode=cr c=(0, 0, 0) r=$ruby_r normal=((0, 0, 1))
+    endcurve
+    curve name=CabSec1
+        circle mode=cr c=(0, 0, $cab_z1) r=$cab_r1 normal=((0, 0, 1))
+    endcurve
+    curve name=CabSec2
+        circle mode=cr c=(0, 0, $cab_z2) r=$cab_r2 normal=((0, 0, 1))
+    endcurve
+    curve name=CabSec3
+        circle mode=cr c=(0, 0, $cab_z3) r=$cab_r3 normal=((0, 0, 1))
+    endcurve
+    curve name=CabSec4
+        circle mode=cr c=(0, 0, $ruby_height) r=$cab_r4 normal=((0, 0, 1))
+    endcurve
+    loft name=CabochonDome sections=[#CabSec0, #CabSec1, #CabSec2, #CabSec3, #CabSec4] solid=true
+
+endpart
+
+part name=PetalLeftRib0 material="Gold"
+
+
+    curve name=LeftRibPath0
+        spline pointlist=[($np_x0 * @CosDeg(0) - $p_y0 * @SinDeg(0), $np_x0 * @SinDeg(0) + $p_y0 * @CosDeg(0), $p_z0), ($np_x1 * @CosDeg(0) - $p_y1 * @SinDeg(0), $np_x1 * @SinDeg(0) + $p_y1 * @CosDeg(0), $p_z1), ($np_x2 * @CosDeg(0) - $p_y2 * @SinDeg(0), $np_x2 * @SinDeg(0) + $p_y2 * @CosDeg(0), $p_z2), ($np_x3 * @CosDeg(0) - $p_y3 * @SinDeg(0), $np_x3 * @SinDeg(0) + $p_y3 * @CosDeg(0), $p_z3), (0 * @CosDeg(0) - $p_y4 * @SinDeg(0), 0 * @SinDeg(0) + $p_y4 * @CosDeg(0), $p_z4)]
+    endcurve
+    sketch name=LeftWire0 on=@CurvePlane(#LeftRibPath0)
+        circle mode=cr centre=(0, 0) radius=$petal_wire_r
+    endsketch
+    sweep name=LeftRibSolid0 profile=#LeftWire0 path=#LeftRibPath0 solid=true
+
+endpart
+part name=PetalLeftRib1 material="Gold"
+
+
+    curve name=LeftRibPath1
+        spline pointlist=[($np_x0 * @CosDeg(45) - $p_y0 * @SinDeg(45), $np_x0 * @SinDeg(45) + $p_y0 * @CosDeg(45), $p_z0), ($np_x1 * @CosDeg(45) - $p_y1 * @SinDeg(45), $np_x1 * @SinDeg(45) + $p_y1 * @CosDeg(45), $p_z1), ($np_x2 * @CosDeg(45) - $p_y2 * @SinDeg(45), $np_x2 * @SinDeg(45) + $p_y2 * @CosDeg(45), $p_z2), ($np_x3 * @CosDeg(45) - $p_y3 * @SinDeg(45), $np_x3 * @SinDeg(45) + $p_y3 * @CosDeg(45), $p_z3), (0 * @CosDeg(45) - $p_y4 * @SinDeg(45), 0 * @SinDeg(45) + $p_y4 * @CosDeg(45), $p_z4)]
+    endcurve
+    sketch name=LeftWire1 on=@CurvePlane(#LeftRibPath1)
+        circle mode=cr centre=(0, 0) radius=$petal_wire_r
+    endsketch
+    sweep name=LeftRibSolid1 profile=#LeftWire1 path=#LeftRibPath1 solid=true
+
+endpart
+part name=PetalLeftRib2 material="Gold"
+
+
+    curve name=LeftRibPath2
+        spline pointlist=[($np_x0 * @CosDeg(90) - $p_y0 * @SinDeg(90), $np_x0 * @SinDeg(90) + $p_y0 * @CosDeg(90), $p_z0), ($np_x1 * @CosDeg(90) - $p_y1 * @SinDeg(90), $np_x1 * @SinDeg(90) + $p_y1 * @CosDeg(90), $p_z1), ($np_x2 * @CosDeg(90) - $p_y2 * @SinDeg(90), $np_x2 * @SinDeg(90) + $p_y2 * @CosDeg(90), $p_z2), ($np_x3 * @CosDeg(90) - $p_y3 * @SinDeg(90), $np_x3 * @SinDeg(90) + $p_y3 * @CosDeg(90), $p_z3), (0 * @CosDeg(90) - $p_y4 * @SinDeg(90), 0 * @SinDeg(90) + $p_y4 * @CosDeg(90), $p_z4)]
+    endcurve
+    sketch name=LeftWire2 on=@CurvePlane(#LeftRibPath2)
+        circle mode=cr centre=(0, 0) radius=$petal_wire_r
+    endsketch
+    sweep name=LeftRibSolid2 profile=#LeftWire2 path=#LeftRibPath2 solid=true
+
+endpart
+part name=PetalLeftRib3 material="Gold"
+
+
+    curve name=LeftRibPath3
+        spline pointlist=[($np_x0 * @CosDeg(135) - $p_y0 * @SinDeg(135), $np_x0 * @SinDeg(135) + $p_y0 * @CosDeg(135), $p_z0), ($np_x1 * @CosDeg(135) - $p_y1 * @SinDeg(135), $np_x1 * @SinDeg(135) + $p_y1 * @CosDeg(135), $p_z1), ($np_x2 * @CosDeg(135) - $p_y2 * @SinDeg(135), $np_x2 * @SinDeg(135) + $p_y2 * @CosDeg(135), $p_z2), ($np_x3 * @CosDeg(135) - $p_y3 * @SinDeg(135), $np_x3 * @SinDeg(135) + $p_y3 * @CosDeg(135), $p_z3), (0 * @CosDeg(135) - $p_y4 * @SinDeg(135), 0 * @SinDeg(135) + $p_y4 * @CosDeg(135), $p_z4)]
+    endcurve
+    sketch name=LeftWire3 on=@CurvePlane(#LeftRibPath3)
+        circle mode=cr centre=(0, 0) radius=$petal_wire_r
+    endsketch
+    sweep name=LeftRibSolid3 profile=#LeftWire3 path=#LeftRibPath3 solid=true
+
+endpart
+part name=PetalLeftRib4 material="Gold"
+
+
+    curve name=LeftRibPath4
+        spline pointlist=[($np_x0 * @CosDeg(180) - $p_y0 * @SinDeg(180), $np_x0 * @SinDeg(180) + $p_y0 * @CosDeg(180), $p_z0), ($np_x1 * @CosDeg(180) - $p_y1 * @SinDeg(180), $np_x1 * @SinDeg(180) + $p_y1 * @CosDeg(180), $p_z1), ($np_x2 * @CosDeg(180) - $p_y2 * @SinDeg(180), $np_x2 * @SinDeg(180) + $p_y2 * @CosDeg(180), $p_z2), ($np_x3 * @CosDeg(180) - $p_y3 * @SinDeg(180), $np_x3 * @SinDeg(180) + $p_y3 * @CosDeg(180), $p_z3), (0 * @CosDeg(180) - $p_y4 * @SinDeg(180), 0 * @SinDeg(180) + $p_y4 * @CosDeg(180), $p_z4)]
+    endcurve
+    sketch name=LeftWire4 on=@CurvePlane(#LeftRibPath4)
+        circle mode=cr centre=(0, 0) radius=$petal_wire_r
+    endsketch
+    sweep name=LeftRibSolid4 profile=#LeftWire4 path=#LeftRibPath4 solid=true
+
+endpart
+part name=PetalLeftRib5 material="Gold"
+
+
+    curve name=LeftRibPath5
+        spline pointlist=[($np_x0 * @CosDeg(225) - $p_y0 * @SinDeg(225), $np_x0 * @SinDeg(225) + $p_y0 * @CosDeg(225), $p_z0), ($np_x1 * @CosDeg(225) - $p_y1 * @SinDeg(225), $np_x1 * @SinDeg(225) + $p_y1 * @CosDeg(225), $p_z1), ($np_x2 * @CosDeg(225) - $p_y2 * @SinDeg(225), $np_x2 * @SinDeg(225) + $p_y2 * @CosDeg(225), $p_z2), ($np_x3 * @CosDeg(225) - $p_y3 * @SinDeg(225), $np_x3 * @SinDeg(225) + $p_y3 * @CosDeg(225), $p_z3), (0 * @CosDeg(225) - $p_y4 * @SinDeg(225), 0 * @SinDeg(225) + $p_y4 * @CosDeg(225), $p_z4)]
+    endcurve
+    sketch name=LeftWire5 on=@CurvePlane(#LeftRibPath5)
+        circle mode=cr centre=(0, 0) radius=$petal_wire_r
+    endsketch
+    sweep name=LeftRibSolid5 profile=#LeftWire5 path=#LeftRibPath5 solid=true
+
+endpart
+part name=PetalLeftRib6 material="Gold"
+
+
+    curve name=LeftRibPath6
+        spline pointlist=[($np_x0 * @CosDeg(270) - $p_y0 * @SinDeg(270), $np_x0 * @SinDeg(270) + $p_y0 * @CosDeg(270), $p_z0), ($np_x1 * @CosDeg(270) - $p_y1 * @SinDeg(270), $np_x1 * @SinDeg(270) + $p_y1 * @CosDeg(270), $p_z1), ($np_x2 * @CosDeg(270) - $p_y2 * @SinDeg(270), $np_x2 * @SinDeg(270) + $p_y2 * @CosDeg(270), $p_z2), ($np_x3 * @CosDeg(270) - $p_y3 * @SinDeg(270), $np_x3 * @SinDeg(270) + $p_y3 * @CosDeg(270), $p_z3), (0 * @CosDeg(270) - $p_y4 * @SinDeg(270), 0 * @SinDeg(270) + $p_y4 * @CosDeg(270), $p_z4)]
+    endcurve
+    sketch name=LeftWire6 on=@CurvePlane(#LeftRibPath6)
+        circle mode=cr centre=(0, 0) radius=$petal_wire_r
+    endsketch
+    sweep name=LeftRibSolid6 profile=#LeftWire6 path=#LeftRibPath6 solid=true
+
+endpart
+part name=PetalLeftRib7 material="Gold"
+
+
+    curve name=LeftRibPath7
+        spline pointlist=[($np_x0 * @CosDeg(315) - $p_y0 * @SinDeg(315), $np_x0 * @SinDeg(315) + $p_y0 * @CosDeg(315), $p_z0), ($np_x1 * @CosDeg(315) - $p_y1 * @SinDeg(315), $np_x1 * @SinDeg(315) + $p_y1 * @CosDeg(315), $p_z1), ($np_x2 * @CosDeg(315) - $p_y2 * @SinDeg(315), $np_x2 * @SinDeg(315) + $p_y2 * @CosDeg(315), $p_z2), ($np_x3 * @CosDeg(315) - $p_y3 * @SinDeg(315), $np_x3 * @SinDeg(315) + $p_y3 * @CosDeg(315), $p_z3), (0 * @CosDeg(315) - $p_y4 * @SinDeg(315), 0 * @SinDeg(315) + $p_y4 * @CosDeg(315), $p_z4)]
+    endcurve
+    sketch name=LeftWire7 on=@CurvePlane(#LeftRibPath7)
+        circle mode=cr centre=(0, 0) radius=$petal_wire_r
+    endsketch
+    sweep name=LeftRibSolid7 profile=#LeftWire7 path=#LeftRibPath7 solid=true
+
+endpart
+
+
+
+
+
+
+
+part name=PetalRightRib0 material="Gold"
+
+
+    curve name=RightRibPath0
+        spline pointlist=[($p_x0 * @CosDeg(0) - $p_y0 * @SinDeg(0), $p_x0 * @SinDeg(0) + $p_y0 * @CosDeg(0), $p_z0), ($p_x1 * @CosDeg(0) - $p_y1 * @SinDeg(0), $p_x1 * @SinDeg(0) + $p_y1 * @CosDeg(0), $p_z1), ($p_x2 * @CosDeg(0) - $p_y2 * @SinDeg(0), $p_x2 * @SinDeg(0) + $p_y2 * @CosDeg(0), $p_z2), ($p_x3 * @CosDeg(0) - $p_y3 * @SinDeg(0), $p_x3 * @SinDeg(0) + $p_y3 * @CosDeg(0), $p_z3), (0 * @CosDeg(0) - $p_y4 * @SinDeg(0), 0 * @SinDeg(0) + $p_y4 * @CosDeg(0), $p_z4)]
+    endcurve
+    sketch name=RightWire0 on=@CurvePlane(#RightRibPath0)
+        circle mode=cr centre=(0, 0) radius=$petal_wire_r
+    endsketch
+    sweep name=RightRibSolid0 profile=#RightWire0 path=#RightRibPath0 solid=true
+
+endpart
+part name=PetalRightRib1 material="Gold"
+
+
+    curve name=RightRibPath1
+        spline pointlist=[($p_x0 * @CosDeg(45) - $p_y0 * @SinDeg(45), $p_x0 * @SinDeg(45) + $p_y0 * @CosDeg(45), $p_z0), ($p_x1 * @CosDeg(45) - $p_y1 * @SinDeg(45), $p_x1 * @SinDeg(45) + $p_y1 * @CosDeg(45), $p_z1), ($p_x2 * @CosDeg(45) - $p_y2 * @SinDeg(45), $p_x2 * @SinDeg(45) + $p_y2 * @CosDeg(45), $p_z2), ($p_x3 * @CosDeg(45) - $p_y3 * @SinDeg(45), $p_x3 * @SinDeg(45) + $p_y3 * @CosDeg(45), $p_z3), (0 * @CosDeg(45) - $p_y4 * @SinDeg(45), 0 * @SinDeg(45) + $p_y4 * @CosDeg(45), $p_z4)]
+    endcurve
+    sketch name=RightWire1 on=@CurvePlane(#RightRibPath1)
+        circle mode=cr centre=(0, 0) radius=$petal_wire_r
+    endsketch
+    sweep name=RightRibSolid1 profile=#RightWire1 path=#RightRibPath1 solid=true
+
+endpart
+part name=PetalRightRib2 material="Gold"
+
+
+    curve name=RightRibPath2
+        spline pointlist=[($p_x0 * @CosDeg(90) - $p_y0 * @SinDeg(90), $p_x0 * @SinDeg(90) + $p_y0 * @CosDeg(90), $p_z0), ($p_x1 * @CosDeg(90) - $p_y1 * @SinDeg(90), $p_x1 * @SinDeg(90) + $p_y1 * @CosDeg(90), $p_z1), ($p_x2 * @CosDeg(90) - $p_y2 * @SinDeg(90), $p_x2 * @SinDeg(90) + $p_y2 * @CosDeg(90), $p_z2), ($p_x3 * @CosDeg(90) - $p_y3 * @SinDeg(90), $p_x3 * @SinDeg(90) + $p_y3 * @CosDeg(90), $p_z3), (0 * @CosDeg(90) - $p_y4 * @SinDeg(90), 0 * @SinDeg(90) + $p_y4 * @CosDeg(90), $p_z4)]
+    endcurve
+    sketch name=RightWire2 on=@CurvePlane(#RightRibPath2)
+        circle mode=cr centre=(0, 0) radius=$petal_wire_r
+    endsketch
+    sweep name=RightRibSolid2 profile=#RightWire2 path=#RightRibPath2 solid=true
+
+endpart
+part name=PetalRightRib3 material="Gold"
+
+
+    curve name=RightRibPath3
+        spline pointlist=[($p_x0 * @CosDeg(135) - $p_y0 * @SinDeg(135), $p_x0 * @SinDeg(135) + $p_y0 * @CosDeg(135), $p_z0), ($p_x1 * @CosDeg(135) - $p_y1 * @SinDeg(135), $p_x1 * @SinDeg(135) + $p_y1 * @CosDeg(135), $p_z1), ($p_x2 * @CosDeg(135) - $p_y2 * @SinDeg(135), $p_x2 * @SinDeg(135) + $p_y2 * @CosDeg(135), $p_z2), ($p_x3 * @CosDeg(135) - $p_y3 * @SinDeg(135), $p_x3 * @SinDeg(135) + $p_y3 * @CosDeg(135), $p_z3), (0 * @CosDeg(135) - $p_y4 * @SinDeg(135), 0 * @SinDeg(135) + $p_y4 * @CosDeg(135), $p_z4)]
+    endcurve
+    sketch name=RightWire3 on=@CurvePlane(#RightRibPath3)
+        circle mode=cr centre=(0, 0) radius=$petal_wire_r
+    endsketch
+    sweep name=RightRibSolid3 profile=#RightWire3 path=#RightRibPath3 solid=true
+
+endpart
+part name=PetalRightRib4 material="Gold"
+
+
+    curve name=RightRibPath4
+        spline pointlist=[($p_x0 * @CosDeg(180) - $p_y0 * @SinDeg(180), $p_x0 * @SinDeg(180) + $p_y0 * @CosDeg(180), $p_z0), ($p_x1 * @CosDeg(180) - $p_y1 * @SinDeg(180), $p_x1 * @SinDeg(180) + $p_y1 * @CosDeg(180), $p_z1), ($p_x2 * @CosDeg(180) - $p_y2 * @SinDeg(180), $p_x2 * @SinDeg(180) + $p_y2 * @CosDeg(180), $p_z2), ($p_x3 * @CosDeg(180) - $p_y3 * @SinDeg(180), $p_x3 * @SinDeg(180) + $p_y3 * @CosDeg(180), $p_z3), (0 * @CosDeg(180) - $p_y4 * @SinDeg(180), 0 * @SinDeg(180) + $p_y4 * @CosDeg(180), $p_z4)]
+    endcurve
+    sketch name=RightWire4 on=@CurvePlane(#RightRibPath4)
+        circle mode=cr centre=(0, 0) radius=$petal_wire_r
+    endsketch
+    sweep name=RightRibSolid4 profile=#RightWire4 path=#RightRibPath4 solid=true
+
+endpart
+part name=PetalRightRib5 material="Gold"
+
+
+    curve name=RightRibPath5
+        spline pointlist=[($p_x0 * @CosDeg(225) - $p_y0 * @SinDeg(225), $p_x0 * @SinDeg(225) + $p_y0 * @CosDeg(225), $p_z0), ($p_x1 * @CosDeg(225) - $p_y1 * @SinDeg(225), $p_x1 * @SinDeg(225) + $p_y1 * @CosDeg(225), $p_z1), ($p_x2 * @CosDeg(225) - $p_y2 * @SinDeg(225), $p_x2 * @SinDeg(225) + $p_y2 * @CosDeg(225), $p_z2), ($p_x3 * @CosDeg(225) - $p_y3 * @SinDeg(225), $p_x3 * @SinDeg(225) + $p_y3 * @CosDeg(225), $p_z3), (0 * @CosDeg(225) - $p_y4 * @SinDeg(225), 0 * @SinDeg(225) + $p_y4 * @CosDeg(225), $p_z4)]
+    endcurve
+    sketch name=RightWire5 on=@CurvePlane(#RightRibPath5)
+        circle mode=cr centre=(0, 0) radius=$petal_wire_r
+    endsketch
+    sweep name=RightRibSolid5 profile=#RightWire5 path=#RightRibPath5 solid=true
+
+endpart
+part name=PetalRightRib6 material="Gold"
+
+
+    curve name=RightRibPath6
+        spline pointlist=[($p_x0 * @CosDeg(270) - $p_y0 * @SinDeg(270), $p_x0 * @SinDeg(270) + $p_y0 * @CosDeg(270), $p_z0), ($p_x1 * @CosDeg(270) - $p_y1 * @SinDeg(270), $p_x1 * @SinDeg(270) + $p_y1 * @CosDeg(270), $p_z1), ($p_x2 * @CosDeg(270) - $p_y2 * @SinDeg(270), $p_x2 * @SinDeg(270) + $p_y2 * @CosDeg(270), $p_z2), ($p_x3 * @CosDeg(270) - $p_y3 * @SinDeg(270), $p_x3 * @SinDeg(270) + $p_y3 * @CosDeg(270), $p_z3), (0 * @CosDeg(270) - $p_y4 * @SinDeg(270), 0 * @SinDeg(270) + $p_y4 * @CosDeg(270), $p_z4)]
+    endcurve
+    sketch name=RightWire6 on=@CurvePlane(#RightRibPath6)
+        circle mode=cr centre=(0, 0) radius=$petal_wire_r
+    endsketch
+    sweep name=RightRibSolid6 profile=#RightWire6 path=#RightRibPath6 solid=true
+
+endpart
+part name=PetalRightRib7 material="Gold"
+
+
+    curve name=RightRibPath7
+        spline pointlist=[($p_x0 * @CosDeg(315) - $p_y0 * @SinDeg(315), $p_x0 * @SinDeg(315) + $p_y0 * @CosDeg(315), $p_z0), ($p_x1 * @CosDeg(315) - $p_y1 * @SinDeg(315), $p_x1 * @SinDeg(315) + $p_y1 * @CosDeg(315), $p_z1), ($p_x2 * @CosDeg(315) - $p_y2 * @SinDeg(315), $p_x2 * @SinDeg(315) + $p_y2 * @CosDeg(315), $p_z2), ($p_x3 * @CosDeg(315) - $p_y3 * @SinDeg(315), $p_x3 * @SinDeg(315) + $p_y3 * @CosDeg(315), $p_z3), (0 * @CosDeg(315) - $p_y4 * @SinDeg(315), 0 * @SinDeg(315) + $p_y4 * @CosDeg(315), $p_z4)]
+    endcurve
+    sketch name=RightWire7 on=@CurvePlane(#RightRibPath7)
+        circle mode=cr centre=(0, 0) radius=$petal_wire_r
+    endsketch
+    sweep name=RightRibSolid7 profile=#RightWire7 path=#RightRibPath7 solid=true
+
+endpart
+
+
+
+
+
+
+
+part name=PearlCup material="Gold" qty=8
+    .translate = (( $pearl_r_pos * @CosDeg(($index - 1) * 45 + 22.5), $pearl_r_pos * @SinDeg(($index - 1) * 45 + 22.5), 0.25))
+
+    cylinder name=CupBody radius=$pearl_cup_r height=0.85
+
+endpart
+
+part name=PearlBead material="Pearl" qty=8
+    .translate = (( $pearl_r_pos * @CosDeg(($index - 1) * 45 + 22.5), $pearl_r_pos * @SinDeg(($index - 1) * 45 + 22.5), 1.40))
+
+    sphere name=PearlSphere radius=$pearl_r
+
+endpart
+
+part name=BailCollar material="Gold"
+    .translate = ((0, 0, 0.15))
+    sketch name=CollarProfile
+        pline closed=true pointlist=[(-1.6, $collar_y1), (1.6, $collar_y1), (1.6, $collar_y2), (-1.6, $collar_y2)]
+    endsketch
+    extrude profile=#CollarProfile distance=$collar_thk mode=add
+
+endpart
+
+part name=PiercedBail material="Gold"
+    sketch name=BailProfile
+        circle mode=cr centre=(0, $bail_center_y) radius=$bail_r_out
+        circle mode=cr centre=(0, $bail_center_y) radius=$bail_r_in
+    endsketch
+    extrude profile=#BailProfile distance=$rim_thk mode=add
+
+endpart
+
+bom
+    params descrip="Openwork Lotus Pendant Concept (32 mm)"
+    params material="18K Gold / Ruby Cabochon / Pearl Accents"
+endbom

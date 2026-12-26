@@ -1,0 +1,140 @@
+#Env Assembly
+
+// Self-contained concept model: Open Silver Cuff Bracelet with Opposed Collared Finials
+// Units: millimeters (mm)
+
+param inside_width:number=60mm input=true name="Inside Width" group="Cuff" unit="mm" min=48 max=76 step=1
+param entry_gap:number=25mm input=true name="Clear Entry Gap" group="Cuff" unit="mm" min=16 max=36 step=1
+param band_dia:number=6mm input=true name="Band Diameter" group="Cuff" unit="mm" min=3 max=10 step=0.5
+param finial_dia:number=10mm input=true name="Finial Sphere Diameter" group="Finials" unit="mm" min=6 max=14 step=0.5
+param collar_len:number=4.5mm input=true name="Collar Length" group="Finials" unit="mm" min=2 max=8 step=0.5
+param collar_dia:number=8mm input=true name="Collar Outer Diameter" group="Finials" unit="mm" min=5 max=12 step=0.5
+param accent_width:number=1mm input=true name="Accent Band Width" group="Accents" unit="mm" min=0.5 max=3 step=0.5
+param accent_proud:number=0.35mm input=true name="Accent Radial Height" group="Accents" unit="mm" min=0.15 max=1.0 step=0.05
+param accent_count:number=2 input=true name="Accent Bands Per Side" group="Accents" min=1 max=4 step=1
+
+params band_r=@($band_dia / 2)
+params finial_r=@($finial_dia / 2)
+params collar_r=@($collar_dia / 2)
+params R_mid=@($inside_width / 2 + $band_r)
+
+// Opposed finial center positions yielding exact clear entry gap at -Y front opening
+params x_finial=@($entry_gap / 2 + $finial_r)
+params theta_finial=@ASinDeg($x_finial / $R_mid)
+params y_finial=@(-$R_mid * @CosDeg($theta_finial))
+
+// Silver band ends seated 3.5 mm behind finial centers inside the collars/spheres
+params band_inset=3.5
+params d_theta_band=@RadToDeg($band_inset / $R_mid)
+params theta_band_end=@($theta_finial + $d_theta_band)
+params phi_band_start=@(-90 + $theta_band_end)
+params band_sweep_deg=@(360 - 2 * $theta_band_end)
+params band_start_x=@($R_mid * @CosDeg($phi_band_start))
+params band_start_y=@($R_mid * @SinDeg($phi_band_start))
+
+// Gold collar base positions (5.5 mm behind finial center, flaring toward sphere)
+params collar_back=5.5
+params d_theta_collar=@RadToDeg($collar_back / $R_mid)
+params theta_collar=@($theta_finial + $d_theta_collar)
+params phi_collar_R=@(-90 + $theta_collar)
+params phi_collar_L=@(-90 - $theta_collar)
+
+// Fine contrasting gold bands near both terminals
+params accent_start=7.8
+params accent_pitch=2.4
+
+part name=SilverBand material="Silver"
+    curve name=CuffPath
+        arc mode=pcang centre=(0,0,0) point1=($band_start_x, $band_start_y, 0) angle=$band_sweep_deg
+    endcurve
+
+    sketch name=BandProfile on=@CurvePlane(#CuffPath)
+        circle mode=cr centre=(0,0) radius=$band_r
+    endsketch
+
+    sweep name=CuffBody profile=#BandProfile path=#CuffPath solid=true
+    bom
+        params material="Sterling Silver 925"
+        params descrip="Swept Cuff Band"
+    endbom
+endpart
+
+part name=GoldCollar_L material="Gold"
+    .ry = 90
+    .rz = @($phi_collar_L + 90)
+    .translate = (($R_mid * @CosDeg($phi_collar_L), $R_mid * @SinDeg($phi_collar_L), 0))
+
+    cone name=CollarConeL radius=@($band_r + 0.35) topradius=$collar_r height=$collar_len
+    bom
+        params material="18K Yellow Gold"
+        params descrip="Left Finial Collar"
+    endbom
+endpart
+
+part name=GoldCollar_R material="Gold"
+    .ry = 90
+    .rz = @($phi_collar_R - 90)
+    .translate = (($R_mid * @CosDeg($phi_collar_R), $R_mid * @SinDeg($phi_collar_R), 0))
+
+    cone name=CollarConeR radius=@($band_r + 0.35) topradius=$collar_r height=$collar_len
+    bom
+        params material="18K Yellow Gold"
+        params descrip="Right Finial Collar"
+    endbom
+endpart
+
+part name=GoldAccent_L material="Gold" qty=$accent_count newdef=true
+    params dist=@($accent_start + ($index - 1) * $accent_pitch)
+    params phi=@(-90 - $theta_finial - @RadToDeg($dist / $R_mid))
+    params tan_ang=@($phi + 90)
+    params cx=@($R_mid * @CosDeg($phi) - ($accent_width / 2) * @CosDeg($tan_ang))
+    params cy=@($R_mid * @SinDeg($phi) - ($accent_width / 2) * @SinDeg($tan_ang))
+
+    .ry = 90
+    .rz = $tan_ang
+    .translate = (($cx, $cy, 0))
+
+    cylinder name=AccentRingL radius=@($band_r + $accent_proud) height=$accent_width
+    bom
+        params material="18K Yellow Gold"
+        params descrip="Left Contrasting Gold Band"
+    endbom
+endpart
+
+part name=GoldAccent_R material="Gold" qty=$accent_count newdef=true
+    params dist=@($accent_start + ($index - 1) * $accent_pitch)
+    params phi=@(-90 + $theta_finial + @RadToDeg($dist / $R_mid))
+    params tan_ang=@($phi - 90)
+    params cx=@($R_mid * @CosDeg($phi) - ($accent_width / 2) * @CosDeg($tan_ang))
+    params cy=@($R_mid * @SinDeg($phi) - ($accent_width / 2) * @SinDeg($tan_ang))
+
+    .ry = 90
+    .rz = $tan_ang
+    .translate = (($cx, $cy, 0))
+
+    cylinder name=AccentRingR radius=@($band_r + $accent_proud) height=$accent_width
+    bom
+        params material="18K Yellow Gold"
+        params descrip="Right Contrasting Gold Band"
+    endbom
+endpart
+
+part name=OnyxFinial material="Onyx"
+    .translate = ((-$x_finial, $y_finial, 0))
+
+    sphere name=OnyxSphere radius=$finial_r
+    bom
+        params material="Black Onyx"
+        params descrip="Left Spherical Finial"
+    endbom
+endpart
+
+part name=PearlFinial material="Pearl"
+    .translate = (($x_finial, $y_finial, 0))
+
+    sphere name=PearlSphere radius=$finial_r
+    bom
+        params material="Ivory Pearl"
+        params descrip="Right Spherical Finial"
+    endbom
+endpart

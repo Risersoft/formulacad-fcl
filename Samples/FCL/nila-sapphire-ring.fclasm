@@ -1,0 +1,243 @@
+#Env Assembly
+
+// Editable ring dimensions (mm)
+param bore_dia:number=18mm input=true name="Finger Bore Diameter" group="Shank" unit="mm" min=14 max=24 step=0.5
+param shank_thk:number=2.0mm input=true name="Shank Thickness" group="Shank" unit="mm" min=1.4 max=3.2 step=0.1
+param shank_wid:number=2.8mm input=true name="Shank Width" group="Shank" unit="mm" min=2.0 max=5.0 step=0.1
+param crown_lift:number=1.8mm input=true name="Crown Elevation" group="Crown" unit="mm" min=1.0 max=4.0 step=0.2
+
+param sapphire_len:number=8.5mm input=true name="Sapphire Length" group="Center Stone" unit="mm" min=6.0 max=12.0 step=0.5
+param sapphire_wid:number=6.5mm input=true name="Sapphire Width" group="Center Stone" unit="mm" min=4.5 max=9.5 step=0.5
+param sapphire_depth:number=3.4mm input=true name="Sapphire Depth" group="Center Stone" unit="mm" min=2.4 max=5.0 step=0.2
+
+param halo_stone_dia:number=1.8mm input=true name="Halo Stone Diameter" group="Halo" unit="mm" min=1.2 max=2.6 step=0.1
+param halo_gap:number=0.15mm input=true name="Halo Clearance" group="Halo" unit="mm" min=0.05 max=0.50 step=0.05
+param prong_dia:number=0.85mm input=true name="Center Prong Diameter" group="Settings" unit="mm" min=0.60 max=1.20 step=0.05
+
+// Derived geometric parameters
+params bore_r=@($bore_dia / 2)
+params shank_outer_r=@($bore_r + $shank_thk)
+params gallery_z=@($shank_outer_r + $crown_lift)
+
+params sap_rx=@($sapphire_len / 2)
+params sap_ry=@($sapphire_wid / 2)
+params halo_r_stone=@($halo_stone_dia / 2)
+params halo_rx=@($sap_rx + $halo_gap + $halo_r_stone)
+params halo_ry=@($sap_ry + $halo_gap + $halo_r_stone)
+params halo_ecc_m=@(($halo_rx - $halo_ry) / ($halo_rx + $halo_ry))
+
+// Continuous 18 mm bore polished gold shank (bore along Y-axis, crown +Z)
+part name=RingShank material="Gold"
+    params hw=@($shank_wid / 2)
+    params ch_r=@Min($shank_thk * 0.28, $shank_wid * 0.28)
+
+    sketch name=ShankProfile
+        pline closed=true pointlist=[($bore_r, -$hw * 0.55), ($bore_r, $hw * 0.55), ($bore_r + $ch_r * 0.35, $hw), ($shank_outer_r - $ch_r, $hw), ($shank_outer_r, $hw - $ch_r), ($shank_outer_r, -$hw + $ch_r), ($shank_outer_r - $ch_r, -$hw), ($bore_r + $ch_r * 0.35, -$hw)]
+    endsketch
+
+    revolve profile=#ShankProfile axis=((0,1,0)) angle=360 mode=add
+
+endpart
+
+// Symmetric tapering cathedral shoulders blending smoothly from shank into under-gallery
+part name=TaperingShoulder material="Gold" qty=2
+    .rz = @(($index - 1) * 180)
+
+    params r0=@($bore_r + 0.55 * $shank_thk), ht0=@(0.38 * $shank_thk), hw0=@(0.46 * $shank_wid)
+    params cx0=@($r0 * @SinDeg(48)), cz0=@($r0 * @CosDeg(48)), s0=@SinDeg(48), c0=@CosDeg(48)
+
+    params r1=@($shank_outer_r + 0.22 * $crown_lift), ht1=@(0.30 * $shank_thk), hw1=@(0.38 * $shank_wid)
+    params cx1=@($r1 * @SinDeg(34)), cz1=@($r1 * @CosDeg(34)), s1=@SinDeg(34), c1=@CosDeg(34)
+
+    params cx2=@(0.5 * ($cx1 + $halo_ry)), cz2=@($gallery_z - 0.25 * $crown_lift), ht2=@(0.23 * $shank_thk), hw2=@(0.30 * $shank_wid), s2=@SinDeg(18), c2=@CosDeg(18)
+
+    params cx3=@($halo_ry - 0.10), cz3=@($gallery_z + 0.45), ht3=@(0.18 * $shank_thk), hw3=@(0.22 * $shank_wid), s3=@SinDeg(6), c3=@CosDeg(6)
+
+    curve name=sh0
+        pline closed=true pointlist=[($cx0 + $ht0 * $s0, -$hw0 * 0.72, $cz0 + $ht0 * $c0), ($cx0 + $ht0 * 0.72 * $s0, -$hw0, $cz0 + $ht0 * 0.72 * $c0), ($cx0 - $ht0 * 0.72 * $s0, -$hw0, $cz0 - $ht0 * 0.72 * $c0), ($cx0 - $ht0 * $s0, -$hw0 * 0.72, $cz0 - $ht0 * $c0), ($cx0 - $ht0 * $s0, $hw0 * 0.72, $cz0 - $ht0 * $c0), ($cx0 - $ht0 * 0.72 * $s0, $hw0, $cz0 - $ht0 * 0.72 * $c0), ($cx0 + $ht0 * 0.72 * $s0, $hw0, $cz0 + $ht0 * 0.72 * $c0), ($cx0 + $ht0 * $s0, $hw0 * 0.72, $cz0 + $ht0 * $c0)]
+    endcurve
+
+    curve name=sh1
+        pline closed=true pointlist=[($cx1 + $ht1 * $s1, -$hw1 * 0.72, $cz1 + $ht1 * $c1), ($cx1 + $ht1 * 0.72 * $s1, -$hw1, $cz1 + $ht1 * 0.72 * $c1), ($cx1 - $ht1 * 0.72 * $s1, -$hw1, $cz1 - $ht1 * 0.72 * $c1), ($cx1 - $ht1 * $s1, -$hw1 * 0.72, $cz1 - $ht1 * $c1), ($cx1 - $ht1 * $s1, $hw1 * 0.72, $cz1 - $ht1 * $c1), ($cx1 - $ht1 * 0.72 * $s1, $hw1, $cz1 - $ht1 * 0.72 * $c1), ($cx1 + $ht1 * 0.72 * $s1, $hw1, $cz1 + $ht1 * 0.72 * $c1), ($cx1 + $ht1 * $s1, $hw1 * 0.72, $cz1 + $ht1 * $c1)]
+    endcurve
+
+    curve name=sh2
+        pline closed=true pointlist=[($cx2 + $ht2 * $s2, -$hw2 * 0.72, $cz2 + $ht2 * $c2), ($cx2 + $ht2 * 0.72 * $s2, -$hw2, $cz2 + $ht2 * 0.72 * $c2), ($cx2 - $ht2 * 0.72 * $s2, -$hw2, $cz2 - $ht2 * 0.72 * $c2), ($cx2 - $ht2 * $s2, -$hw2 * 0.72, $cz2 - $ht2 * $c2), ($cx2 - $ht2 * $s2, $hw2 * 0.72, $cz2 - $ht2 * $c2), ($cx2 - $ht2 * 0.72 * $s2, $hw2, $cz2 - $ht2 * 0.72 * $c2), ($cx2 + $ht2 * 0.72 * $s2, $hw2, $cz2 + $ht2 * 0.72 * $c2), ($cx2 + $ht2 * $s2, $hw2 * 0.72, $cz2 + $ht2 * $c2)]
+    endcurve
+
+    curve name=sh3
+        pline closed=true pointlist=[($cx3 + $ht3 * $s3, -$hw3 * 0.72, $cz3 + $ht3 * $c3), ($cx3 + $ht3 * 0.72 * $s3, -$hw3, $cz3 + $ht3 * 0.72 * $c3), ($cx3 - $ht3 * 0.72 * $s3, -$hw3, $cz3 - $ht3 * 0.72 * $c3), ($cx3 - $ht3 * $s3, -$hw3 * 0.72, $cz3 - $ht3 * $c3), ($cx3 - $ht3 * $s3, $hw3 * 0.72, $cz3 - $ht3 * $c3), ($cx3 - $ht3 * 0.72 * $s3, $hw3, $cz3 - $ht3 * 0.72 * $c3), ($cx3 + $ht3 * 0.72 * $s3, $hw3, $cz3 + $ht3 * 0.72 * $c3), ($cx3 + $ht3 * $s3, $hw3 * 0.72, $cz3 + $ht3 * $c3)]
+    endcurve
+
+    loft name=ShoulderLoft sections=[#sh0,#sh1,#sh2,#sh3] solid=true
+
+endpart
+
+// Elevated crown head oriented +Z upwards with oval major axis along Y (finger axis)
+assembly name=CrownHead
+    .rz = 90
+    .translate = ((0, 0, $gallery_z))
+
+    params sap_girdle_z=2.15
+
+    // Open-center oval gold under-gallery tucked under scalloped halo cups
+    part name=GalleryRim material="Gold"
+        params gal_ox=@($halo_rx + $halo_r_stone * 0.15)
+        params gal_oy=@($halo_ry + $halo_r_stone * 0.15)
+        params gal_ix=@($sap_rx - 0.50)
+        params gal_iy=@($sap_ry - 0.50)
+
+        sketch name=GalleryProfile
+            pline name=GalleryOuter closed=true pointlist=[($gal_ox, 0), ($gal_ox * 0.965926, $gal_oy * 0.258819), ($gal_ox * 0.866025, $gal_oy * 0.5), ($gal_ox * 0.707107, $gal_oy * 0.707107), ($gal_ox * 0.5, $gal_oy * 0.866025), ($gal_ox * 0.258819, $gal_oy * 0.965926), (0, $gal_oy), (-$gal_ox * 0.258819, $gal_oy * 0.965926), (-$gal_ox * 0.5, $gal_oy * 0.866025), (-$gal_ox * 0.707107, $gal_oy * 0.707107), (-$gal_ox * 0.866025, $gal_oy * 0.5), (-$gal_ox * 0.965926, $gal_oy * 0.258819), (-$gal_ox, 0), (-$gal_ox * 0.965926, -$gal_oy * 0.258819), (-$gal_ox * 0.866025, -$gal_oy * 0.5), (-$gal_ox * 0.707107, -$gal_oy * 0.707107), (-$gal_ox * 0.5, -$gal_oy * 0.866025), (-$gal_ox * 0.258819, -$gal_oy * 0.965926), (0, -$gal_oy), ($gal_ox * 0.258819, -$gal_oy * 0.965926), ($gal_ox * 0.5, -$gal_oy * 0.866025), ($gal_ox * 0.707107, -$gal_oy * 0.707107), ($gal_ox * 0.866025, -$gal_oy * 0.5), ($gal_ox * 0.965926, -$gal_oy * 0.258819)]
+            pline name=GalleryInner closed=true pointlist=[($gal_ix, 0), ($gal_ix * 0.965926, $gal_iy * 0.258819), ($gal_ix * 0.866025, $gal_iy * 0.5), ($gal_ix * 0.707107, $gal_iy * 0.707107), ($gal_ix * 0.5, $gal_iy * 0.866025), ($gal_ix * 0.258819, $gal_iy * 0.965926), (0, $gal_iy), (-$gal_ix * 0.258819, $gal_iy * 0.965926), (-$gal_ix * 0.5, $gal_iy * 0.866025), (-$gal_ix * 0.707107, $gal_iy * 0.707107), (-$gal_ix * 0.866025, $gal_iy * 0.5), (-$gal_ix * 0.965926, $gal_iy * 0.258819), (-$gal_ix, 0), (-$gal_ix * 0.965926, -$gal_iy * 0.258819), (-$gal_ix * 0.866025, -$gal_iy * 0.5), (-$gal_ix * 0.707107, -$gal_iy * 0.707107), (-$gal_ix * 0.5, -$gal_iy * 0.866025), (-$gal_ix * 0.258819, -$gal_iy * 0.965926), (0, -$gal_iy), ($gal_ix * 0.258819, -$gal_iy * 0.965926), ($gal_ix * 0.5, -$gal_iy * 0.866025), ($gal_ix * 0.707107, -$gal_iy * 0.707107), ($gal_ix * 0.866025, -$gal_iy * 0.5), ($gal_ix * 0.965926, -$gal_iy * 0.258819)]
+        endsketch
+
+        extrude profile=#GalleryProfile distance=0.90 mode=add
+
+    endpart
+
+    // Twelve scalloped gold halo setting cups (origin-built, placed per instance)
+    part name=HaloCup material="Gold" qty=12
+        .translate = (($halo_rx * @CosDeg((4 + ($index - 1) * 30) + (90 / @Pi()) * $halo_ecc_m * @SinDeg(2 * (4 + ($index - 1) * 30))), $halo_ry * @SinDeg((4 + ($index - 1) * 30) + (90 / @Pi()) * $halo_ecc_m * @SinDeg(2 * (4 + ($index - 1) * 30))), 0))
+
+        curve name=cup_b
+            circle mode=cr c=(0, 0, 0.45) r=@($halo_r_stone * 0.72) normal=((0,0,1))
+        endcurve
+
+        curve name=cup_t
+            circle mode=cr c=(0, 0, 1.35) r=@($halo_r_stone * 1.22) normal=((0,0,1))
+        endcurve
+
+        loft name=CupBody sections=[#cup_b,#cup_t] solid=true
+
+    endpart
+
+    // Twelve shared scallop prong beads between halo cups (origin-built, placed per instance)
+    part name=HaloBead material="Gold" qty=12
+        .translate = ((($halo_rx + $halo_r_stone * 0.65) * @CosDeg((19 + ($index - 1) * 30) + (90 / @Pi()) * $halo_ecc_m * @SinDeg(2 * (19 + ($index - 1) * 30))), ($halo_ry + $halo_r_stone * 0.65) * @SinDeg((19 + ($index - 1) * 30) + (90 / @Pi()) * $halo_ecc_m * @SinDeg(2 * (19 + ($index - 1) * 30))), 0))
+
+        curve name=bd_b
+            circle mode=cr c=(0, 0, 1.20) r=@($halo_r_stone * 0.08) normal=((0,0,1))
+        endcurve
+
+        curve name=bd_m
+            circle mode=cr c=(0, 0, 1.42) r=@($halo_r_stone * 0.25) normal=((0,0,1))
+        endcurve
+
+        curve name=bd_t
+            circle mode=cr c=(0, 0, 1.60) r=@($halo_r_stone * 0.08) normal=((0,0,1))
+        endcurve
+
+        loft name=BeadBody sections=[#bd_b,#bd_m,#bd_t] solid=true
+
+    endpart
+
+    // Twelve small clear halo stones — pavilions (origin-built, placed per instance)
+    part name=HaloStonePav material="Diamond" qty=12
+        .translate = (($halo_rx * @CosDeg((4 + ($index - 1) * 30) + (90 / @Pi()) * $halo_ecc_m * @SinDeg(2 * (4 + ($index - 1) * 30))), $halo_ry * @SinDeg((4 + ($index - 1) * 30) + (90 / @Pi()) * $halo_ecc_m * @SinDeg(2 * (4 + ($index - 1) * 30))), 0))
+
+        params hr0=0.12, hr1=$halo_r_stone
+
+        curve name=hsp_0
+            pline closed=true pointlist=[($hr0, 0, 0.72), ($hr0 * 0.866025, $hr0 * 0.5, 0.72), ($hr0 * 0.5, $hr0 * 0.866025, 0.72), (0, $hr0, 0.72), (-$hr0 * 0.5, $hr0 * 0.866025, 0.72), (-$hr0 * 0.866025, $hr0 * 0.5, 0.72), (-$hr0, 0, 0.72), (-$hr0 * 0.866025, -$hr0 * 0.5, 0.72), (-$hr0 * 0.5, -$hr0 * 0.866025, 0.72), (0, -$hr0, 0.72), ($hr0 * 0.5, -$hr0 * 0.866025, 0.72), ($hr0 * 0.866025, -$hr0 * 0.5, 0.72)]
+        endcurve
+
+        curve name=hsp_1
+            pline closed=true pointlist=[($hr1, 0, 1.32), ($hr1 * 0.866025, $hr1 * 0.5, 1.32), ($hr1 * 0.5, $hr1 * 0.866025, 1.32), (0, $hr1, 1.32), (-$hr1 * 0.5, $hr1 * 0.866025, 1.32), (-$hr1 * 0.866025, $hr1 * 0.5, 1.32), (-$hr1, 0, 1.32), (-$hr1 * 0.866025, -$hr1 * 0.5, 1.32), (-$hr1 * 0.5, -$hr1 * 0.866025, 1.32), (0, -$hr1, 1.32), ($hr1 * 0.5, -$hr1 * 0.866025, 1.32), ($hr1 * 0.866025, -$hr1 * 0.5, 1.32)]
+        endcurve
+
+        loft name=HaloPavLoft sections=[#hsp_0,#hsp_1] solid=true
+
+    endpart
+
+    // Twelve small clear halo stones — faceted crowns (origin-built, placed per instance)
+    part name=HaloStoneCrown material="Diamond" qty=12
+        .translate = (($halo_rx * @CosDeg((4 + ($index - 1) * 30) + (90 / @Pi()) * $halo_ecc_m * @SinDeg(2 * (4 + ($index - 1) * 30))), $halo_ry * @SinDeg((4 + ($index - 1) * 30) + (90 / @Pi()) * $halo_ecc_m * @SinDeg(2 * (4 + ($index - 1) * 30))), 0))
+
+        params hr1=$halo_r_stone, hr2=@($halo_r_stone * 0.58)
+
+        curve name=hsc_0
+            pline closed=true pointlist=[($hr1, 0, 1.30), ($hr1 * 0.866025, $hr1 * 0.5, 1.30), ($hr1 * 0.5, $hr1 * 0.866025, 1.30), (0, $hr1, 1.30), (-$hr1 * 0.5, $hr1 * 0.866025, 1.30), (-$hr1 * 0.866025, $hr1 * 0.5, 1.30), (-$hr1, 0, 1.30), (-$hr1 * 0.866025, -$hr1 * 0.5, 1.30), (-$hr1 * 0.5, -$hr1 * 0.866025, 1.30), (0, -$hr1, 1.30), ($hr1 * 0.5, -$hr1 * 0.866025, 1.30), ($hr1 * 0.866025, -$hr1 * 0.5, 1.30)]
+        endcurve
+
+        curve name=hsc_1
+            pline closed=true pointlist=[($hr2, 0, 1.68), ($hr2 * 0.866025, $hr2 * 0.5, 1.68), ($hr2 * 0.5, $hr2 * 0.866025, 1.68), (0, $hr2, 1.68), (-$hr2 * 0.5, $hr2 * 0.866025, 1.68), (-$hr2 * 0.866025, $hr2 * 0.5, 1.68), (-$hr2, 0, 1.68), (-$hr2 * 0.866025, -$hr2 * 0.5, 1.68), (-$hr2 * 0.5, -$hr2 * 0.866025, 1.68), (0, -$hr2, 1.68), ($hr2 * 0.5, -$hr2 * 0.866025, 1.68), ($hr2 * 0.866025, -$hr2 * 0.5, 1.68)]
+        endcurve
+
+        loft name=HaloCrownLoft sections=[#hsc_0,#hsc_1] solid=true
+
+    endpart
+
+    // Elevated oval deep blue sapphire — crisp 2-section faceted pavilion
+    part name=SapphirePavilion material="Sapphire"
+        params rx_culet=0.30, ry_culet=0.22, z_culet=@($sap_girdle_z - 0.60 * $sapphire_depth)
+        params z_gb=@($sap_girdle_z - 0.04 * $sapphire_depth)
+
+        curve name=sap_culet
+            pline closed=true pointlist=[($rx_culet, 0, $z_culet), ($rx_culet * 0.923880, $ry_culet * 0.382683, $z_culet), ($rx_culet * 0.707107, $ry_culet * 0.707107, $z_culet), ($rx_culet * 0.382683, $ry_culet * 0.923880, $z_culet), (0, $ry_culet, $z_culet), (-$rx_culet * 0.382683, $ry_culet * 0.923880, $z_culet), (-$rx_culet * 0.707107, $ry_culet * 0.707107, $z_culet), (-$rx_culet * 0.923880, $ry_culet * 0.382683, $z_culet), (-$rx_culet, 0, $z_culet), (-$rx_culet * 0.923880, -$ry_culet * 0.382683, $z_culet), (-$rx_culet * 0.707107, -$ry_culet * 0.707107, $z_culet), (-$rx_culet * 0.382683, -$ry_culet * 0.923880, $z_culet), (0, -$ry_culet, $z_culet), ($rx_culet * 0.382683, -$ry_culet * 0.923880, $z_culet), ($rx_culet * 0.707107, -$ry_culet * 0.707107, $z_culet), ($rx_culet * 0.923880, -$ry_culet * 0.382683, $z_culet)]
+        endcurve
+
+        curve name=sap_gb
+            pline closed=true pointlist=[($sap_rx, 0, $z_gb), ($sap_rx * 0.923880, $sap_ry * 0.382683, $z_gb), ($sap_rx * 0.707107, $sap_ry * 0.707107, $z_gb), ($sap_rx * 0.382683, $sap_ry * 0.923880, $z_gb), (0, $sap_ry, $z_gb), (-$sap_rx * 0.382683, $sap_ry * 0.923880, $z_gb), (-$sap_rx * 0.707107, $sap_ry * 0.707107, $z_gb), (-$sap_rx * 0.923880, $sap_ry * 0.382683, $z_gb), (-$sap_rx, 0, $z_gb), (-$sap_rx * 0.923880, -$sap_ry * 0.382683, $z_gb), (-$sap_rx * 0.707107, -$sap_ry * 0.707107, $z_gb), (-$sap_rx * 0.382683, -$sap_ry * 0.923880, $z_gb), (0, -$sap_ry, $z_gb), ($sap_rx * 0.382683, -$sap_ry * 0.923880, $z_gb), ($sap_rx * 0.707107, -$sap_ry * 0.707107, $z_gb), ($sap_rx * 0.923880, -$sap_ry * 0.382683, $z_gb)]
+        endcurve
+
+        loft name=SapPavLoft sections=[#sap_culet,#sap_gb] solid=true
+
+    endpart
+
+    // Elevated oval deep blue sapphire — crisp girdle band
+    part name=SapphireGirdle material="Sapphire"
+        params z_gb=@($sap_girdle_z - 0.05 * $sapphire_depth)
+        params z_gt=@($sap_girdle_z + 0.05 * $sapphire_depth)
+
+        curve name=sap_g0
+            pline closed=true pointlist=[($sap_rx, 0, $z_gb), ($sap_rx * 0.923880, $sap_ry * 0.382683, $z_gb), ($sap_rx * 0.707107, $sap_ry * 0.707107, $z_gb), ($sap_rx * 0.382683, $sap_ry * 0.923880, $z_gb), (0, $sap_ry, $z_gb), (-$sap_rx * 0.382683, $sap_ry * 0.923880, $z_gb), (-$sap_rx * 0.707107, $sap_ry * 0.707107, $z_gb), (-$sap_rx * 0.923880, $sap_ry * 0.382683, $z_gb), (-$sap_rx, 0, $z_gb), (-$sap_rx * 0.923880, -$sap_ry * 0.382683, $z_gb), (-$sap_rx * 0.707107, -$sap_ry * 0.707107, $z_gb), (-$sap_rx * 0.382683, -$sap_ry * 0.923880, $z_gb), (0, -$sap_ry, $z_gb), ($sap_rx * 0.382683, -$sap_ry * 0.923880, $z_gb), ($sap_rx * 0.707107, -$sap_ry * 0.707107, $z_gb), ($sap_rx * 0.923880, -$sap_ry * 0.382683, $z_gb)]
+        endcurve
+
+        curve name=sap_g1
+            pline closed=true pointlist=[($sap_rx, 0, $z_gt), ($sap_rx * 0.923880, $sap_ry * 0.382683, $z_gt), ($sap_rx * 0.707107, $sap_ry * 0.707107, $z_gt), ($sap_rx * 0.382683, $sap_ry * 0.923880, $z_gt), (0, $sap_ry, $z_gt), (-$sap_rx * 0.382683, $sap_ry * 0.923880, $z_gt), (-$sap_rx * 0.707107, $sap_ry * 0.707107, $z_gt), (-$sap_rx * 0.923880, $sap_ry * 0.382683, $z_gt), (-$sap_rx, 0, $z_gt), (-$sap_rx * 0.923880, -$sap_ry * 0.382683, $z_gt), (-$sap_rx * 0.707107, -$sap_ry * 0.707107, $z_gt), (-$sap_rx * 0.382683, -$sap_ry * 0.923880, $z_gt), (0, -$sap_ry, $z_gt), ($sap_rx * 0.382683, -$sap_ry * 0.923880, $z_gt), ($sap_rx * 0.707107, -$sap_ry * 0.707107, $z_gt), ($sap_rx * 0.923880, -$sap_ry * 0.382683, $z_gt)]
+        endcurve
+
+        loft name=SapGirdleLoft sections=[#sap_g0,#sap_g1] solid=true
+
+    endpart
+
+    // Elevated oval deep blue sapphire — crisp 2-section faceted crown and flat table
+    part name=SapphireCrown material="Sapphire"
+        params z_gt=@($sap_girdle_z + 0.04 * $sapphire_depth)
+        params rx_tb=@(0.56 * $sap_rx), ry_tb=@(0.56 * $sap_ry), z_tb=@($sap_girdle_z + 0.38 * $sapphire_depth)
+
+        curve name=sap_gt
+            pline closed=true pointlist=[($sap_rx, 0, $z_gt), ($sap_rx * 0.923880, $sap_ry * 0.382683, $z_gt), ($sap_rx * 0.707107, $sap_ry * 0.707107, $z_gt), ($sap_rx * 0.382683, $sap_ry * 0.923880, $z_gt), (0, $sap_ry, $z_gt), (-$sap_rx * 0.382683, $sap_ry * 0.923880, $z_gt), (-$sap_rx * 0.707107, $sap_ry * 0.707107, $z_gt), (-$sap_rx * 0.923880, $sap_ry * 0.382683, $z_gt), (-$sap_rx, 0, $z_gt), (-$sap_rx * 0.923880, -$sap_ry * 0.382683, $z_gt), (-$sap_rx * 0.707107, -$sap_ry * 0.707107, $z_gt), (-$sap_rx * 0.382683, -$sap_ry * 0.923880, $z_gt), (0, -$sap_ry, $z_gt), ($sap_rx * 0.382683, -$sap_ry * 0.923880, $z_gt), ($sap_rx * 0.707107, -$sap_ry * 0.707107, $z_gt), ($sap_rx * 0.923880, -$sap_ry * 0.382683, $z_gt)]
+        endcurve
+
+        curve name=sap_table
+            pline closed=true pointlist=[($rx_tb, 0, $z_tb), ($rx_tb * 0.923880, $ry_tb * 0.382683, $z_tb), ($rx_tb * 0.707107, $ry_tb * 0.707107, $z_tb), ($rx_tb * 0.382683, $ry_tb * 0.923880, $z_tb), (0, $ry_tb, $z_tb), (-$rx_tb * 0.382683, $ry_tb * 0.923880, $z_tb), (-$rx_tb * 0.707107, $ry_tb * 0.707107, $z_tb), (-$rx_tb * 0.923880, $ry_tb * 0.382683, $z_tb), (-$rx_tb, 0, $z_tb), (-$rx_tb * 0.923880, -$ry_tb * 0.382683, $z_tb), (-$rx_tb * 0.707107, -$ry_tb * 0.707107, $z_tb), (-$rx_tb * 0.382683, -$ry_tb * 0.923880, $z_tb), (0, -$ry_tb, $z_tb), ($rx_tb * 0.382683, -$ry_tb * 0.923880, $z_tb), ($rx_tb * 0.707107, -$ry_tb * 0.707107, $z_tb), ($rx_tb * 0.923880, -$ry_tb * 0.382683, $z_tb)]
+        endcurve
+
+        loft name=SapCrownLoft sections=[#sap_gt,#sap_table] solid=true
+
+    endpart
+
+    // Four gold claw prongs securing the elevated oval sapphire
+    part name=SapphireProng material="Gold" qty=4 newdef=true
+        params p_ang=@(45 + ($index - 1) * 90)
+        params ux=@CosDeg($p_ang)
+        params uy=@SinDeg($p_ang)
+
+        curve name=pr0
+            circle mode=cr c=(($sap_rx - 0.15) * $ux, ($sap_ry - 0.15) * $uy, 0.55) r=@($prong_dia * 0.55) normal=((0,0,1))
+        endcurve
+
+        curve name=pr1
+            circle mode=cr c=(($sap_rx + 0.18 * $prong_dia) * $ux, ($sap_ry + 0.18 * $prong_dia) * $uy, $sap_girdle_z) r=@($prong_dia * 0.50) normal=((0,0,1))
+        endcurve
+
+        curve name=pr2
+            circle mode=cr c=(($sap_rx - 0.28 * $prong_dia) * $ux, ($sap_ry - 0.28 * $prong_dia) * $uy, $sap_girdle_z + 0.18 * $sapphire_depth) r=@($prong_dia * 0.34) normal=((0,0,1))
+        endcurve
+
+        loft name=ProngLoft sections=[#pr0,#pr1,#pr2] solid=true
+
+    endpart
+endassembly

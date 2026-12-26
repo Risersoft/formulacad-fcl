@@ -1,0 +1,75 @@
+#Env Assembly
+
+// 6S4P 18650 Battery Pack Pitch & Spacer Concept (all linear dimensions in mm)
+// Outer housing solid intentionally omitted to show all 24 cells clearly.
+
+// Grid & Cell Parameters
+params cols=6, rows=4
+params total_cells=@($cols * $rows)
+params cell_dia=18, cell_len=65
+params cell_r=@($cell_dia / 2)
+params cell_pitch=20.5
+
+// Perforated Spacer Plate Parameters
+params hole_clearance=0.4
+params hole_r=@($cell_r + $hole_clearance)
+params plate_margin=10
+params plate_thk=8
+params plate_engage=6
+params plate_corner_r=6
+
+// Derived Pack & Spacer Dimensions
+params plate_len=@(($cols - 1) * $cell_pitch + $cell_dia + 2 * $plate_margin)
+params plate_wid=@(($rows - 1) * $cell_pitch + $cell_dia + 2 * $plate_margin)
+params pack_ht=@($cell_len + 2 * ($plate_thk - $plate_engage))
+params upper_plate_z=@($pack_ht - $plate_thk)
+
+// Parameterized Outer Housing Envelope (omitted from 3D geometry)
+params housing_clearance=4, housing_wall=3, housing_lid_gap=5
+params housing_outer_len=@($plate_len + 2 * ($housing_clearance + $housing_wall))
+params housing_outer_wid=@($plate_wid + 2 * ($housing_clearance + $housing_wall))
+params housing_outer_ht=@($pack_ht + $housing_lid_gap + 2 * $housing_wall)
+
+// 24 Cylindrical 18650 Cells in a Formula-Driven 6x4 Grid
+part name=Cell color="#357675" qty=$total_cells
+    .translate = @Vector((@Mod($index - 1, $cols) - ($cols - 1) / 2) * $cell_pitch, (@Quotient($index - 1, $cols) - ($rows - 1) / 2) * $cell_pitch, $plate_thk - $plate_engage)
+
+    cylinder radius=$cell_r height=$cell_len
+    tag name=CellFace0 sel=faces[0]
+    tag name=CellFace1 sel=faces[1]
+    tag name=CellFace2 sel=faces[2]
+endpart
+
+// Lower Perforated Spacer Plate
+part name=LowerSpacer material="Rubber"
+    sketch name=LowerSpacerSketch
+        rect mode=2p point1=@Point(-$plate_len / 2, -$plate_wid / 2) point2=@Point($plate_len / 2, $plate_wid / 2) filletradius=$plate_corner_r
+        circle mode=cr centre=@Point((@Mod($index - 1, $cols) - ($cols - 1) / 2) * $cell_pitch, (@Quotient($index - 1, $cols) - ($rows - 1) / 2) * $cell_pitch) radius=$hole_r qty=$total_cells
+    endsketch
+
+    extrude name=LowerSpacerBody profile=#LowerSpacerSketch distance=$plate_thk mode=add
+    tag name=LowerTop sel=faces.top
+    tag name=LowerBottom sel=faces.bottom
+    tag name=LowerLeft sel=faces.left
+    tag name=LowerRight sel=faces.right
+    tag name=LowerFront sel=faces.front
+    tag name=LowerBack sel=faces.back
+endpart
+
+// Upper Perforated Spacer Plate
+part name=UpperSpacer material="Rubber"
+    .translate = @Vector(0, 0, $upper_plate_z)
+
+    sketch name=UpperSpacerSketch
+        rect mode=2p point1=@Point(-$plate_len / 2, -$plate_wid / 2) point2=@Point($plate_len / 2, $plate_wid / 2) filletradius=$plate_corner_r
+        circle mode=cr centre=@Point((@Mod($index - 1, $cols) - ($cols - 1) / 2) * $cell_pitch, (@Quotient($index - 1, $cols) - ($rows - 1) / 2) * $cell_pitch) radius=$hole_r qty=$total_cells
+    endsketch
+
+    extrude name=UpperSpacerBody profile=#UpperSpacerSketch distance=$plate_thk mode=add
+    tag name=UpperTop sel=faces.top
+    tag name=UpperBottom sel=faces.bottom
+    tag name=UpperLeft sel=faces.left
+    tag name=UpperRight sel=faces.right
+    tag name=UpperFront sel=faces.front
+    tag name=UpperBack sel=faces.back
+endpart

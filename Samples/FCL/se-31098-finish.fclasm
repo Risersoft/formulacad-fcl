@@ -1,0 +1,157 @@
+#Env Assembly
+
+// Primary parametric inputs (independent dimensions in mm)
+param wheel_radius:number=300 input=true name="Wheel Tread Radius" group="Wheel" unit="mm" min=200 max=450 step=10
+param flange_height:number=28 input=true name="Flange Height" group="Wheel" unit="mm" min=18 max=42 step=2
+param flange_clearance:number=8 input=true name="Flange-to-Rail Clearance" group="Alignment" unit="mm" min=3 max=18 step=1
+param root_fillet_r:number=12 input=true name="Root Fillet Radius" group="Wheel" unit="mm" min=8 max=14 step=1
+param bore_r:number=65 input=true name="Bore Radius" group="Wheel" unit="mm" min=40 max=85 step=5
+
+param rail_height:number=140 input=true name="Rail Height" group="Rail" unit="mm" min=110 max=180 step=5
+param rail_head_w:number=70 input=true name="Rail Head Width" group="Rail" unit="mm" min=56 max=84 step=2
+param rail_length:number=720 input=true name="Rail Section Length" group="Rail" unit="mm" min=400 max=1200 step=40
+
+// Derived tread-contact and rail-head geometry
+params tread_slope=0.05
+params tread_angle_deg=@ATanDeg($tread_slope)
+params rail_crown_r=200, rail_corner_r=12
+params rail_head_half=@($rail_head_w / 2)
+
+// Exact 1:20 tangent contact point on the +Y side of the crowned rail head
+params contact_y=@($rail_crown_r * @SinDeg($tread_angle_deg))
+params contact_z=@($rail_height - $rail_crown_r * (1 - @CosDeg($tread_angle_deg)))
+params contact_wheel_r=@($wheel_radius + $tread_slope * $contact_y)
+params wheel_center_z=@($contact_z + $contact_wheel_r)
+
+part name=RailSection material="Steel"
+    .rx = 90
+    .rz = 90
+    .translate = ((-$rail_length / 2, 0, 0))
+
+    params rail_head_depth=42, rail_web_half=9
+    params rail_foot_half=63, rail_foot_edge_h=12, rail_foot_in_h=24
+    params x_sh=@($rail_head_half - $rail_corner_r)
+    params sh_dz=@Sqrt(@Power($rail_crown_r - $rail_corner_r, 2) - @Power($x_sh, 2))
+    params z_sh=@($rail_height - $rail_crown_r + $sh_dz)
+    params sh_ang_deg=@ATan2Deg($sh_dz, $x_sh)
+    params x_tan=@($x_sh + $rail_corner_r * @CosDeg($sh_ang_deg))
+    params z_tan=@($z_sh + $rail_corner_r * @SinDeg($sh_ang_deg))
+    params x_sh_mid=@($x_sh + $rail_corner_r * @CosDeg($sh_ang_deg / 2))
+    params z_sh_mid=@($z_sh + $rail_corner_r * @SinDeg($sh_ang_deg / 2))
+    params z_head_under_out=@($rail_height - $rail_head_depth + 10)
+    params z_head_under_in=@($rail_height - $rail_head_depth)
+
+    sketch name=RailProfile
+        line mode=2p p1=(-$rail_foot_half, 0) p2=($rail_foot_half, 0)
+        line mode=2p p1=($rail_foot_half, 0) p2=($rail_foot_half, $rail_foot_edge_h)
+        line mode=2p p1=($rail_foot_half, $rail_foot_edge_h) p2=($rail_web_half, $rail_foot_in_h)
+        line mode=2p p1=($rail_web_half, $rail_foot_in_h) p2=($rail_web_half, $z_head_under_in)
+        line mode=2p p1=($rail_web_half, $z_head_under_in) p2=($rail_head_half, $z_head_under_out)
+        line mode=2p p1=($rail_head_half, $z_head_under_out) p2=($rail_head_half, $z_sh)
+        arc mode=3p p1=($rail_head_half, $z_sh) p2=($x_sh_mid, $z_sh_mid) p3=($x_tan, $z_tan)
+        arc mode=3p p1=($x_tan, $z_tan) p2=(0, $rail_height) p3=(-$x_tan, $z_tan)
+        arc mode=3p p1=(-$x_tan, $z_tan) p2=(-$x_sh_mid, $z_sh_mid) p3=(-$rail_head_half, $z_sh)
+        line mode=2p p1=(-$rail_head_half, $z_sh) p2=(-$rail_head_half, $z_head_under_out)
+        line mode=2p p1=(-$rail_head_half, $z_head_under_out) p2=(-$rail_web_half, $z_head_under_in)
+        line mode=2p p1=(-$rail_web_half, $z_head_under_in) p2=(-$rail_web_half, $rail_foot_in_h)
+        line mode=2p p1=(-$rail_web_half, $rail_foot_in_h) p2=(-$rail_foot_half, $rail_foot_edge_h)
+        line mode=2p p1=(-$rail_foot_half, $rail_foot_edge_h) p2=(-$rail_foot_half, 0)
+    endsketch
+
+    extrude name=RailBody profile=#RailProfile distance=$rail_length mode=add
+
+    tag name=RailTop sel=faces.top
+    tag name=RailBottom sel=faces.bottom
+    tag name=RailFront sel=faces.front
+    tag name=RailBack sel=faces.back
+    tag name=RailLeft sel=faces.left
+    tag name=RailRight sel=faces.right
+endpart
+
+part name=RailWheel material="CastIron"
+    // Rotate -90 deg about Z so the inner guiding flange faces +Y toward the viewer
+    .rz = -90
+    .translate = ((0, 0, $wheel_center_z))
+
+    params flange_angle_deg=68
+    params flange_tan=@TanDeg($flange_angle_deg)
+    params flange_base_w=32, tip_chamfer=3
+    params rim_outer_x=52, rim_thickness=52
+    params hub_r=105, web_thk=24, hub_proud=2
+
+    // Gauge clearance reference point on flange face
+    params y_gauge=@($wheel_radius + 0.35 * $flange_height)
+    params x_gauge=@(-($rail_head_half + $flange_clearance))
+    params x_flange_back=@($x_gauge - $flange_base_w)
+    params x_mid=@(($rim_outer_x + $x_flange_back) / 2)
+
+    // Flange tip coordinates
+    params y_tip=@($wheel_radius + $flange_height)
+    params x_tip_outer=@($x_gauge - ($y_tip - $y_gauge) / $flange_tan)
+    params x_tip_r=@($x_tip_outer + $tip_chamfer / $flange_tan)
+    params y_tip_r=@($y_tip - $tip_chamfer)
+    params x_tip_tr=@($x_tip_outer - $tip_chamfer)
+    params x_tip_tl=@($x_flange_back + $tip_chamfer)
+
+    // Root fillet tangency between 1:20 tread and flange face
+    params x_corner=@(($y_gauge + $flange_tan * $x_gauge - $wheel_radius) / ($flange_tan - $tread_slope))
+    params y_corner=@($wheel_radius - $tread_slope * $x_corner)
+    params fillet_half_ang=@((180 - $flange_angle_deg + $tread_angle_deg) / 2)
+    params d_tan=@($root_fillet_r / @TanDeg($fillet_half_ang))
+
+    params t1_x=@($x_corner + $d_tan * @CosDeg($tread_angle_deg))
+    params t1_y=@($y_corner - $d_tan * @SinDeg($tread_angle_deg))
+    params t2_x=@($x_corner - $d_tan * @CosDeg($flange_angle_deg))
+    params t2_y=@($y_corner + $d_tan * @SinDeg($flange_angle_deg))
+
+    params fc_x=@($t1_x + $root_fillet_r * @SinDeg($tread_angle_deg))
+    params fc_y=@($t1_y + $root_fillet_r * @CosDeg($tread_angle_deg))
+    params mid_ang_deg=@(($tread_angle_deg + $flange_angle_deg) / 2)
+    params m_x=@($fc_x - $root_fillet_r * @SinDeg($mid_ang_deg))
+    params m_y=@($fc_y - $root_fillet_r * @CosDeg($mid_ang_deg))
+
+    // Rim, recessed web, and hub coordinates
+    params y_tread_out=@($wheel_radius - $tread_slope * $rim_outer_x)
+    params rim_in_r=@($wheel_radius - $rim_thickness)
+    params web_rim_y=@($rim_in_r - 14)
+    params web_hub_y=@($hub_r + 14)
+    params x_web_l=@($x_mid - $web_thk / 2)
+    params x_web_r=@($x_mid + $web_thk / 2)
+    params x_rim_step_l=@($x_flange_back + 16)
+    params x_rim_step_r=@($rim_outer_x - 16)
+    params x_hub_l=@($x_flange_back - $hub_proud)
+    params x_hub_r=@($rim_outer_x + $hub_proud)
+
+    sketch name=WheelSection
+        line mode=2p p1=($rim_outer_x, $y_tread_out) p2=($t1_x, $t1_y)
+        arc mode=3p p1=($t1_x, $t1_y) p2=($m_x, $m_y) p3=($t2_x, $t2_y)
+        line mode=2p p1=($t2_x, $t2_y) p2=($x_tip_r, $y_tip_r)
+        line mode=2p p1=($x_tip_r, $y_tip_r) p2=($x_tip_tr, $y_tip)
+        line mode=2p p1=($x_tip_tr, $y_tip) p2=($x_tip_tl, $y_tip)
+        line mode=2p p1=($x_tip_tl, $y_tip) p2=($x_flange_back, $y_tip_r)
+        line mode=2p p1=($x_flange_back, $y_tip_r) p2=($x_flange_back, $rim_in_r)
+        line mode=2p p1=($x_flange_back, $rim_in_r) p2=($x_rim_step_l, $rim_in_r)
+        line mode=2p p1=($x_rim_step_l, $rim_in_r) p2=($x_web_l, $web_rim_y)
+        line mode=2p p1=($x_web_l, $web_rim_y) p2=($x_web_l, $web_hub_y)
+        line mode=2p p1=($x_web_l, $web_hub_y) p2=($x_rim_step_l, $hub_r)
+        line mode=2p p1=($x_rim_step_l, $hub_r) p2=($x_hub_l, $hub_r)
+        line mode=2p p1=($x_hub_l, $hub_r) p2=($x_hub_l, $bore_r)
+        line mode=2p p1=($x_hub_l, $bore_r) p2=($x_hub_r, $bore_r)
+        line mode=2p p1=($x_hub_r, $bore_r) p2=($x_hub_r, $hub_r)
+        line mode=2p p1=($x_hub_r, $hub_r) p2=($x_rim_step_r, $hub_r)
+        line mode=2p p1=($x_rim_step_r, $hub_r) p2=($x_web_r, $web_hub_y)
+        line mode=2p p1=($x_web_r, $web_hub_y) p2=($x_web_r, $web_rim_y)
+        line mode=2p p1=($x_web_r, $web_rim_y) p2=($x_rim_step_r, $rim_in_r)
+        line mode=2p p1=($x_rim_step_r, $rim_in_r) p2=($rim_outer_x, $rim_in_r)
+        line mode=2p p1=($rim_outer_x, $rim_in_r) p2=($rim_outer_x, $y_tread_out)
+    endsketch
+
+    revolve name=WheelBody profile=#WheelSection axis=((1,0,0)) angle=360 mode=add
+
+    tag name=WheelTop sel=faces.top
+    tag name=WheelBottom sel=faces.bottom
+    tag name=WheelFront sel=faces.front
+    tag name=WheelBack sel=faces.back
+    tag name=WheelLeft sel=faces.left
+    tag name=WheelRight sel=faces.right
+endpart

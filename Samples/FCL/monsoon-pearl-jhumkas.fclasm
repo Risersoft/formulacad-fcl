@@ -1,0 +1,145 @@
+#Env Assembly
+
+// Editable dimensions (mm)
+param bell_width:number=17mm input=true name="Bell Width" group="Bell" unit="mm" min=12 max=30 step=0.5 order=1
+param bell_height:number=14mm input=true name="Bell Height" group="Bell" unit="mm" min=8 max=25 step=0.5 order=2
+param bell_wall:number=1.1mm input=true name="Bell Wall Thickness" group="Bell" unit="mm" min=0.6 max=1.8 step=0.1 order=3
+param stud_dia:number=8.5mm input=true name="Stud Diameter" group="Stud" unit="mm" min=7.5 max=14 step=0.5 order=4
+param gem_dia:number=6.5mm input=true name="Turquoise Gem Diameter" group="Stud" unit="mm" min=3.5 max=6.8 step=0.1 order=5
+param post_len:number=10mm input=true name="Rear Post Length" group="Stud" unit="mm" min=6 max=14 step=0.5 order=6
+param pearl_dia:number=3.2mm input=true name="Pearl Diameter" group="Fringe" unit="mm" min=2.0 max=4.2 step=0.2 order=7
+param pearl_drop:number=3.5mm input=true name="Pearl Drop" group="Fringe" unit="mm" min=2.5 max=6.0 step=0.5 order=8
+param pearl_count:number=8 input=true name="Pearl Count" group="Fringe" min=4 max=12 step=1 order=9
+param pair_spacing:number=26mm input=true name="Pair Center Spacing" group="Display" unit="mm" min=20 max=50 step=1 order=10
+
+// Derived geometric coordinates
+params bell_r=@($bell_width / 2), stud_r=@($stud_dia / 2), gem_r=@($gem_dia / 2), pearl_r=@($pearl_dia / 2)
+params apex_r=0.4, bead_r=0.55, pin_r=0.35, post_r=0.45
+params loop_r=1.7, loop_wire_r=0.45, stud_thk=1.4
+params z_pearl=$pearl_r
+params z_rim_bottom=@($z_pearl + $pearl_drop)
+params z_bell_top=@($z_rim_bottom + $bell_height)
+params z_loop_center=@($z_bell_top + 0.2 + $loop_r + $loop_wire_r)
+params z_stud_center=@($z_loop_center + $loop_r + $loop_wire_r - 0.5 + $stud_r)
+params bezel_tube_r=@Max(0.35, ($stud_r - $gem_r) / 2)
+params bezel_major_r=@($gem_r + $bezel_tube_r)
+params gem_dome_h=@(0.65 * $gem_r)
+params fringe_r=@($bell_r - $bell_wall / 2)
+params pin_len=@($pearl_drop + 0.8)
+
+// Hollow flared gold bell with ribbed lower trim (pair)
+part name=JhumkaBell material="Gold" qty=2
+    .rx = 90
+    .translate = (( ($index - 1.5) * $pair_spacing, 0, $z_rim_bottom ))
+
+    sketch name=BellSection
+        pline closed=true pointlist=[($apex_r, $bell_height), (0.24 * $bell_r, 0.96 * $bell_height), (0.44 * $bell_r, 0.84 * $bell_height), (0.58 * $bell_r, 0.66 * $bell_height), (0.68 * $bell_r, 0.46 * $bell_height), (0.79 * $bell_r, 0.28 * $bell_height), (0.84 * $bell_r, 0.22 * $bell_height), (0.91 * $bell_r, 0.18 * $bell_height), (0.87 * $bell_r, 0.14 * $bell_height), (0.96 * $bell_r, 0.10 * $bell_height), (0.93 * $bell_r, 0.06 * $bell_height), ($bell_r, 0.03 * $bell_height), ($bell_r - 0.15, 0), ($bell_r - $bell_wall, 0), (0.84 * $bell_r - $bell_wall, 0.22 * $bell_height), (0.68 * $bell_r - $bell_wall, 0.46 * $bell_height), (0.58 * $bell_r - $bell_wall, 0.66 * $bell_height), (0.44 * $bell_r - $bell_wall, 0.82 * $bell_height), (0.24 * $bell_r - 0.6 * $bell_wall, 0.92 * $bell_height), ($apex_r, $bell_height - $bell_wall)]
+    endsketch
+
+    revolve name=BellSolid profile=#BellSection axis=((0,1,0)) angle=360 mode=Add
+
+endpart
+
+// Gold granulation beads along lower ribbed trim
+part name=LeftRimBead material="Gold" qty=24
+    .translate = (( -$pair_spacing / 2 + 0.96 * $bell_r * @CosDeg(($index - 1) * 15), 0.96 * $bell_r * @SinDeg(($index - 1) * 15), $z_rim_bottom + 0.10 * $bell_height ))
+
+    sphere name=LeftBeadSphere radius=$bead_r
+endpart
+
+part name=RightRimBead material="Gold" qty=24
+    .translate = (( $pair_spacing / 2 + 0.96 * $bell_r * @CosDeg(($index - 1) * 15), 0.96 * $bell_r * @SinDeg(($index - 1) * 15), $z_rim_bottom + 0.10 * $bell_height ))
+
+    sphere name=RightBeadSphere radius=$bead_r
+endpart
+
+// Gold crown cap collar at bell apex (pair)
+part name=BellCrownCap material="Gold" qty=2
+    .translate = (( ($index - 1.5) * $pair_spacing, 0, $z_bell_top - 0.5 ))
+
+    cylinder name=CrownDisc radius=1.5 height=1.1
+endpart
+
+// Gold connecting loop between bell crown and stud (pair)
+part name=ConnectingLoop material="Gold" qty=2
+    .translate = (( ($index - 1.5) * $pair_spacing, 0, $z_loop_center ))
+
+    sketch name=LoopWire
+        circle mode=cr c=($loop_r, 0) r=$loop_wire_r
+    endsketch
+
+    revolve name=LoopRing profile=#LoopWire axis=((0,1,0)) angle=360 mode=Add
+endpart
+
+// Gold stud backplate (pair)
+part name=StudBackplate material="Gold" qty=2
+    .rx = 90
+    .translate = (( ($index - 1.5) * $pair_spacing, 0, $z_stud_center ))
+
+    cylinder name=BackplateDisc radius=$stud_r height=$stud_thk
+endpart
+
+// Gold bezel collar framing turquoise cabochon (pair)
+part name=StudBezelRim material="Gold" qty=2
+    .translate = (( ($index - 1.5) * $pair_spacing, -$stud_thk, $z_stud_center ))
+
+    sketch name=BezelWire
+        circle mode=cr c=($bezel_major_r, 0) r=$bezel_tube_r
+    endsketch
+
+    revolve name=BezelCollar profile=#BezelWire axis=((0,1,0)) angle=360 mode=Add
+endpart
+
+// Domed turquoise cabochon gem facing forward (-Y) (pair)
+part name=TurquoiseGem material="Turquoise" qty=2
+    .rz = 180
+    .translate = (( ($index - 1.5) * $pair_spacing, -$stud_thk + 0.3, $z_stud_center ))
+
+    sketch name=CabochonProfile
+        pline closed=true pointlist=[(0.05, $gem_dome_h), (0.26 * $gem_r, 0.96 * $gem_dome_h), (0.50 * $gem_r, 0.87 * $gem_dome_h), (0.71 * $gem_r, 0.71 * $gem_dome_h), (0.87 * $gem_r, 0.50 * $gem_dome_h), (0.96 * $gem_r, 0.26 * $gem_dome_h), ($gem_r, 0), (0.05, 0)]
+    endsketch
+
+    revolve name=GemDome profile=#CabochonProfile axis=((0,1,0)) angle=360 mode=Add
+endpart
+
+// Rear gold ear post extending toward +Y (pair)
+part name=RearPost material="Gold" qty=2
+    .rx = -90
+    .translate = (( ($index - 1.5) * $pair_spacing, -0.5, $z_stud_center ))
+
+    cylinder name=PostWire radius=$post_r height=@($post_len + 0.5)
+endpart
+
+// Gold solder collar at rear post base (pair)
+part name=RearPostCollar material="Gold" qty=2
+    .rx = -90
+    .translate = (( ($index - 1.5) * $pair_spacing, -0.2, $z_stud_center ))
+
+    cylinder name=PostCollarBody radius=0.9 height=0.8
+endpart
+
+// Left earring fringe: 8 short gold pins + 8 suspended cream pearls
+part name=LeftPearlPin material="Gold" qty=$pearl_count
+    .translate = (( -$pair_spacing / 2 + $fringe_r * @CosDeg(($index - 1) * 360 / $pearl_count + 22.5), $fringe_r * @SinDeg(($index - 1) * 360 / $pearl_count + 22.5), $z_pearl ))
+
+    cylinder name=LeftPinStem radius=$pin_r height=$pin_len
+endpart
+
+part name=LeftPearl material="Pearl" qty=$pearl_count
+    .translate = (( -$pair_spacing / 2 + $fringe_r * @CosDeg(($index - 1) * 360 / $pearl_count + 22.5), $fringe_r * @SinDeg(($index - 1) * 360 / $pearl_count + 22.5), $z_pearl ))
+
+    sphere name=LeftPearlSphere radius=$pearl_r
+endpart
+
+// Right earring fringe: 8 short gold pins + 8 suspended cream pearls
+part name=RightPearlPin material="Gold" qty=$pearl_count
+    .translate = (( $pair_spacing / 2 + $fringe_r * @CosDeg(($index - 1) * 360 / $pearl_count + 22.5), $fringe_r * @SinDeg(($index - 1) * 360 / $pearl_count + 22.5), $z_pearl ))
+
+    cylinder name=RightPinStem radius=$pin_r height=$pin_len
+endpart
+
+part name=RightPearl material="Pearl" qty=$pearl_count
+    .translate = (( $pair_spacing / 2 + $fringe_r * @CosDeg(($index - 1) * 360 / $pearl_count + 22.5), $fringe_r * @SinDeg(($index - 1) * 360 / $pearl_count + 22.5), $z_pearl ))
+
+    sphere name=RightPearlSphere radius=$pearl_r
+endpart

@@ -1,0 +1,239 @@
+#Env Assembly
+
+// Parametric Cycloidal Speed Reducer (Single-Stage Geometric Concept)
+
+param lobe_count:number=11 input=true name="Lobe Count" group="Cycloid Drive" min=7 max=13 step=1
+param roller_pitch_r:number=60 input=true name="Roller Pitch Radius" group="Cycloid Drive" unit="mm" min=48 max=90 step=2
+param eccentricity:number=2.5 input=true name="Eccentricity" group="Cycloid Drive" unit="mm" min=1.5 max=2.5 step=0.25
+param pin_dia:number=10 input=true name="Ring Pin Diameter" group="Cycloid Drive" unit="mm" min=6 max=12 step=1
+param out_pin_count:number=6 input=true name="Output Pin Count" group="Output Carrier" min=4 max=8 step=1
+param out_pin_dia:number=8 input=true name="Output Pin Diameter" group="Output Carrier" unit="mm" min=6 max=10 step=1
+param disk_thk:number=14 input=true name="Cycloid Disk Thickness" group="Proportions" unit="mm" min=8 max=24 step=2
+
+// Derived kinematic and geometric parameters
+params pin_count=@($lobe_count + 1)
+params pin_r=@($pin_dia / 2)
+params k_epi=@($roller_pitch_r / ($eccentricity * $pin_count))
+params out_pin_r=@($out_pin_dia / 2)
+
+params collar_inner_r=@($roller_pitch_r + $pin_r + 0.5)
+params collar_outer_r=@($roller_pitch_r + $pin_r + 6)
+params flange_outer_r=@($collar_outer_r + 12)
+params mount_bcd_r=@($collar_outer_r + 6)
+params flange_thk=10
+params collar_h=4
+params z_disk=@($flange_thk + 2)
+
+params ecc_cam_r=16
+params out_bcd_r=@(($ecc_cam_r + $roller_pitch_r - $pin_r) / 2)
+params out_hole_r=@($out_pin_r + $eccentricity)
+
+params shaft_in_r=10
+params shaft_brg_r=14
+params shaft_pilot_r=9
+params carrier_thk=10
+params carrier_outer_r=@($out_bcd_r + $out_pin_r + 6)
+params z_carrier=@($z_disk + $disk_thk + 8)
+
+// 1. Stationary Ring-Pin Housing (low retaining rim to expose lobes & pins)
+part name=RingPinHousing material="CastIron"
+  sketch name=HousingFlange
+    circle mode=cr c=(0,0) r=$flange_outer_r
+    circle mode=cr c=(0,0) r=@($shaft_brg_r + 0.5)
+    circle mode=cr c=($mount_bcd_r*@CosDeg(45 + ($index - 1)*90), $mount_bcd_r*@SinDeg(45 + ($index - 1)*90)) r=4 qty=4
+  endsketch
+  extrude profile=#HousingFlange distance=$flange_thk mode=add
+
+  sketch name=HousingCollar on=@PlaneVor(((0,0,1)), (0,0,$flange_thk))
+    circle mode=cr c=(0,0) r=$collar_outer_r
+    circle mode=cr c=(0,0) r=$collar_inner_r
+  endsketch
+  extrude profile=#HousingCollar distance=$collar_h mode=add
+
+  sketch name=RingPins on=@PlaneVor(((0,0,1)), (0,0,$flange_thk))
+    circle mode=cr c=($roller_pitch_r*@CosDeg(($index - 1)*360/$pin_count), $roller_pitch_r*@SinDeg(($index - 1)*360/$pin_count)) r=$pin_r qty=$pin_count
+  endsketch
+  extrude profile=#RingPins distance=@($disk_thk + 4) mode=add
+
+  tag name=HousingTop sel=faces.top
+  tag name=HousingBottom sel=faces.bottom
+  tag name=HousingFront sel=faces.front
+  tag name=HousingBack sel=faces.back
+  tag name=HousingLeft sel=faces.left
+  tag name=HousingRight sel=faces.right
+endpart
+
+// 2. Stepped Eccentric Input Shaft
+part name=InputShaft material="Steel"
+  sketch name=ShaftInputStub on=@PlaneVor(((0,0,1)), (0,0,-24))
+    circle mode=cr c=(0,0) r=$shaft_in_r
+  endsketch
+  extrude profile=#ShaftInputStub distance=16 mode=add
+
+  sketch name=ShaftRearJournal on=@PlaneVor(((0,0,1)), (0,0,-8))
+    circle mode=cr c=(0,0) r=$shaft_brg_r
+  endsketch
+  extrude profile=#ShaftRearJournal distance=@($z_disk + 8) mode=add
+
+  sketch name=ShaftEccentricCam on=@PlaneVor(((0,0,1)), (0,0,$z_disk))
+    circle mode=cr c=($eccentricity, 0) r=$ecc_cam_r
+  endsketch
+  extrude profile=#ShaftEccentricCam distance=@($disk_thk + 3) mode=add
+
+  sketch name=ShaftFrontPilot on=@PlaneVor(((0,0,1)), (0,0,@($z_disk + $disk_thk + 3)))
+    circle mode=cr c=(0,0) r=$shaft_pilot_r
+  endsketch
+  extrude profile=#ShaftFrontPilot distance=@($z_carrier + $carrier_thk + 24 - ($z_disk + $disk_thk + 3)) mode=add
+
+  sketch name=ShaftFrontTip on=@PlaneVor(((0,0,1)), (0,0,@($z_carrier + $carrier_thk + 24)))
+    circle mode=cr c=(0,0) r=6
+  endsketch
+  extrude profile=#ShaftFrontTip distance=12 mode=add
+
+  tag name=ShaftTop sel=faces.top
+  tag name=ShaftBottom sel=faces.bottom
+  tag name=ShaftFront sel=faces.front
+  tag name=ShaftBack sel=faces.back
+  tag name=ShaftLeft sel=faces.left
+  tag name=ShaftRight sel=faces.right
+endpart
+
+// 3. Cycloidal Lobed Disk (centered locally, placed at +eccentricity)
+part name=CycloidDisk material="Bronze"
+  .translate = (($eccentricity, 0, $z_disk))
+
+  sketch name=CycloidProfile
+    pline
+      closed=true
+      pointlist=[
+        ($roller_pitch_r*@CosDeg(360*0/88) - $eccentricity*@CosDeg($pin_count*360*0/88) - $pin_r*@CosDeg(360*0/88 - @ATan2Deg(@SinDeg($lobe_count*360*0/88), $k_epi - @CosDeg($lobe_count*360*0/88))), $roller_pitch_r*@SinDeg(360*0/88) - $eccentricity*@SinDeg($pin_count*360*0/88) - $pin_r*@SinDeg(360*0/88 - @ATan2Deg(@SinDeg($lobe_count*360*0/88), $k_epi - @CosDeg($lobe_count*360*0/88)))),
+        ($roller_pitch_r*@CosDeg(360*1/88) - $eccentricity*@CosDeg($pin_count*360*1/88) - $pin_r*@CosDeg(360*1/88 - @ATan2Deg(@SinDeg($lobe_count*360*1/88), $k_epi - @CosDeg($lobe_count*360*1/88))), $roller_pitch_r*@SinDeg(360*1/88) - $eccentricity*@SinDeg($pin_count*360*1/88) - $pin_r*@SinDeg(360*1/88 - @ATan2Deg(@SinDeg($lobe_count*360*1/88), $k_epi - @CosDeg($lobe_count*360*1/88)))),
+        ($roller_pitch_r*@CosDeg(360*2/88) - $eccentricity*@CosDeg($pin_count*360*2/88) - $pin_r*@CosDeg(360*2/88 - @ATan2Deg(@SinDeg($lobe_count*360*2/88), $k_epi - @CosDeg($lobe_count*360*2/88))), $roller_pitch_r*@SinDeg(360*2/88) - $eccentricity*@SinDeg($pin_count*360*2/88) - $pin_r*@SinDeg(360*2/88 - @ATan2Deg(@SinDeg($lobe_count*360*2/88), $k_epi - @CosDeg($lobe_count*360*2/88)))),
+        ($roller_pitch_r*@CosDeg(360*3/88) - $eccentricity*@CosDeg($pin_count*360*3/88) - $pin_r*@CosDeg(360*3/88 - @ATan2Deg(@SinDeg($lobe_count*360*3/88), $k_epi - @CosDeg($lobe_count*360*3/88))), $roller_pitch_r*@SinDeg(360*3/88) - $eccentricity*@SinDeg($pin_count*360*3/88) - $pin_r*@SinDeg(360*3/88 - @ATan2Deg(@SinDeg($lobe_count*360*3/88), $k_epi - @CosDeg($lobe_count*360*3/88)))),
+        ($roller_pitch_r*@CosDeg(360*4/88) - $eccentricity*@CosDeg($pin_count*360*4/88) - $pin_r*@CosDeg(360*4/88 - @ATan2Deg(@SinDeg($lobe_count*360*4/88), $k_epi - @CosDeg($lobe_count*360*4/88))), $roller_pitch_r*@SinDeg(360*4/88) - $eccentricity*@SinDeg($pin_count*360*4/88) - $pin_r*@SinDeg(360*4/88 - @ATan2Deg(@SinDeg($lobe_count*360*4/88), $k_epi - @CosDeg($lobe_count*360*4/88)))),
+        ($roller_pitch_r*@CosDeg(360*5/88) - $eccentricity*@CosDeg($pin_count*360*5/88) - $pin_r*@CosDeg(360*5/88 - @ATan2Deg(@SinDeg($lobe_count*360*5/88), $k_epi - @CosDeg($lobe_count*360*5/88))), $roller_pitch_r*@SinDeg(360*5/88) - $eccentricity*@SinDeg($pin_count*360*5/88) - $pin_r*@SinDeg(360*5/88 - @ATan2Deg(@SinDeg($lobe_count*360*5/88), $k_epi - @CosDeg($lobe_count*360*5/88)))),
+        ($roller_pitch_r*@CosDeg(360*6/88) - $eccentricity*@CosDeg($pin_count*360*6/88) - $pin_r*@CosDeg(360*6/88 - @ATan2Deg(@SinDeg($lobe_count*360*6/88), $k_epi - @CosDeg($lobe_count*360*6/88))), $roller_pitch_r*@SinDeg(360*6/88) - $eccentricity*@SinDeg($pin_count*360*6/88) - $pin_r*@SinDeg(360*6/88 - @ATan2Deg(@SinDeg($lobe_count*360*6/88), $k_epi - @CosDeg($lobe_count*360*6/88)))),
+        ($roller_pitch_r*@CosDeg(360*7/88) - $eccentricity*@CosDeg($pin_count*360*7/88) - $pin_r*@CosDeg(360*7/88 - @ATan2Deg(@SinDeg($lobe_count*360*7/88), $k_epi - @CosDeg($lobe_count*360*7/88))), $roller_pitch_r*@SinDeg(360*7/88) - $eccentricity*@SinDeg($pin_count*360*7/88) - $pin_r*@SinDeg(360*7/88 - @ATan2Deg(@SinDeg($lobe_count*360*7/88), $k_epi - @CosDeg($lobe_count*360*7/88)))),
+        ($roller_pitch_r*@CosDeg(360*8/88) - $eccentricity*@CosDeg($pin_count*360*8/88) - $pin_r*@CosDeg(360*8/88 - @ATan2Deg(@SinDeg($lobe_count*360*8/88), $k_epi - @CosDeg($lobe_count*360*8/88))), $roller_pitch_r*@SinDeg(360*8/88) - $eccentricity*@SinDeg($pin_count*360*8/88) - $pin_r*@SinDeg(360*8/88 - @ATan2Deg(@SinDeg($lobe_count*360*8/88), $k_epi - @CosDeg($lobe_count*360*8/88)))),
+        ($roller_pitch_r*@CosDeg(360*9/88) - $eccentricity*@CosDeg($pin_count*360*9/88) - $pin_r*@CosDeg(360*9/88 - @ATan2Deg(@SinDeg($lobe_count*360*9/88), $k_epi - @CosDeg($lobe_count*360*9/88))), $roller_pitch_r*@SinDeg(360*9/88) - $eccentricity*@SinDeg($pin_count*360*9/88) - $pin_r*@SinDeg(360*9/88 - @ATan2Deg(@SinDeg($lobe_count*360*9/88), $k_epi - @CosDeg($lobe_count*360*9/88)))),
+        ($roller_pitch_r*@CosDeg(360*10/88) - $eccentricity*@CosDeg($pin_count*360*10/88) - $pin_r*@CosDeg(360*10/88 - @ATan2Deg(@SinDeg($lobe_count*360*10/88), $k_epi - @CosDeg($lobe_count*360*10/88))), $roller_pitch_r*@SinDeg(360*10/88) - $eccentricity*@SinDeg($pin_count*360*10/88) - $pin_r*@SinDeg(360*10/88 - @ATan2Deg(@SinDeg($lobe_count*360*10/88), $k_epi - @CosDeg($lobe_count*360*10/88)))),
+        ($roller_pitch_r*@CosDeg(360*11/88) - $eccentricity*@CosDeg($pin_count*360*11/88) - $pin_r*@CosDeg(360*11/88 - @ATan2Deg(@SinDeg($lobe_count*360*11/88), $k_epi - @CosDeg($lobe_count*360*11/88))), $roller_pitch_r*@SinDeg(360*11/88) - $eccentricity*@SinDeg($pin_count*360*11/88) - $pin_r*@SinDeg(360*11/88 - @ATan2Deg(@SinDeg($lobe_count*360*11/88), $k_epi - @CosDeg($lobe_count*360*11/88)))),
+        ($roller_pitch_r*@CosDeg(360*12/88) - $eccentricity*@CosDeg($pin_count*360*12/88) - $pin_r*@CosDeg(360*12/88 - @ATan2Deg(@SinDeg($lobe_count*360*12/88), $k_epi - @CosDeg($lobe_count*360*12/88))), $roller_pitch_r*@SinDeg(360*12/88) - $eccentricity*@SinDeg($pin_count*360*12/88) - $pin_r*@SinDeg(360*12/88 - @ATan2Deg(@SinDeg($lobe_count*360*12/88), $k_epi - @CosDeg($lobe_count*360*12/88)))),
+        ($roller_pitch_r*@CosDeg(360*13/88) - $eccentricity*@CosDeg($pin_count*360*13/88) - $pin_r*@CosDeg(360*13/88 - @ATan2Deg(@SinDeg($lobe_count*360*13/88), $k_epi - @CosDeg($lobe_count*360*13/88))), $roller_pitch_r*@SinDeg(360*13/88) - $eccentricity*@SinDeg($pin_count*360*13/88) - $pin_r*@SinDeg(360*13/88 - @ATan2Deg(@SinDeg($lobe_count*360*13/88), $k_epi - @CosDeg($lobe_count*360*13/88)))),
+        ($roller_pitch_r*@CosDeg(360*14/88) - $eccentricity*@CosDeg($pin_count*360*14/88) - $pin_r*@CosDeg(360*14/88 - @ATan2Deg(@SinDeg($lobe_count*360*14/88), $k_epi - @CosDeg($lobe_count*360*14/88))), $roller_pitch_r*@SinDeg(360*14/88) - $eccentricity*@SinDeg($pin_count*360*14/88) - $pin_r*@SinDeg(360*14/88 - @ATan2Deg(@SinDeg($lobe_count*360*14/88), $k_epi - @CosDeg($lobe_count*360*14/88)))),
+        ($roller_pitch_r*@CosDeg(360*15/88) - $eccentricity*@CosDeg($pin_count*360*15/88) - $pin_r*@CosDeg(360*15/88 - @ATan2Deg(@SinDeg($lobe_count*360*15/88), $k_epi - @CosDeg($lobe_count*360*15/88))), $roller_pitch_r*@SinDeg(360*15/88) - $eccentricity*@SinDeg($pin_count*360*15/88) - $pin_r*@SinDeg(360*15/88 - @ATan2Deg(@SinDeg($lobe_count*360*15/88), $k_epi - @CosDeg($lobe_count*360*15/88)))),
+        ($roller_pitch_r*@CosDeg(360*16/88) - $eccentricity*@CosDeg($pin_count*360*16/88) - $pin_r*@CosDeg(360*16/88 - @ATan2Deg(@SinDeg($lobe_count*360*16/88), $k_epi - @CosDeg($lobe_count*360*16/88))), $roller_pitch_r*@SinDeg(360*16/88) - $eccentricity*@SinDeg($pin_count*360*16/88) - $pin_r*@SinDeg(360*16/88 - @ATan2Deg(@SinDeg($lobe_count*360*16/88), $k_epi - @CosDeg($lobe_count*360*16/88)))),
+        ($roller_pitch_r*@CosDeg(360*17/88) - $eccentricity*@CosDeg($pin_count*360*17/88) - $pin_r*@CosDeg(360*17/88 - @ATan2Deg(@SinDeg($lobe_count*360*17/88), $k_epi - @CosDeg($lobe_count*360*17/88))), $roller_pitch_r*@SinDeg(360*17/88) - $eccentricity*@SinDeg($pin_count*360*17/88) - $pin_r*@SinDeg(360*17/88 - @ATan2Deg(@SinDeg($lobe_count*360*17/88), $k_epi - @CosDeg($lobe_count*360*17/88)))),
+        ($roller_pitch_r*@CosDeg(360*18/88) - $eccentricity*@CosDeg($pin_count*360*18/88) - $pin_r*@CosDeg(360*18/88 - @ATan2Deg(@SinDeg($lobe_count*360*18/88), $k_epi - @CosDeg($lobe_count*360*18/88))), $roller_pitch_r*@SinDeg(360*18/88) - $eccentricity*@SinDeg($pin_count*360*18/88) - $pin_r*@SinDeg(360*18/88 - @ATan2Deg(@SinDeg($lobe_count*360*18/88), $k_epi - @CosDeg($lobe_count*360*18/88)))),
+        ($roller_pitch_r*@CosDeg(360*19/88) - $eccentricity*@CosDeg($pin_count*360*19/88) - $pin_r*@CosDeg(360*19/88 - @ATan2Deg(@SinDeg($lobe_count*360*19/88), $k_epi - @CosDeg($lobe_count*360*19/88))), $roller_pitch_r*@SinDeg(360*19/88) - $eccentricity*@SinDeg($pin_count*360*19/88) - $pin_r*@SinDeg(360*19/88 - @ATan2Deg(@SinDeg($lobe_count*360*19/88), $k_epi - @CosDeg($lobe_count*360*19/88)))),
+        ($roller_pitch_r*@CosDeg(360*20/88) - $eccentricity*@CosDeg($pin_count*360*20/88) - $pin_r*@CosDeg(360*20/88 - @ATan2Deg(@SinDeg($lobe_count*360*20/88), $k_epi - @CosDeg($lobe_count*360*20/88))), $roller_pitch_r*@SinDeg(360*20/88) - $eccentricity*@SinDeg($pin_count*360*20/88) - $pin_r*@SinDeg(360*20/88 - @ATan2Deg(@SinDeg($lobe_count*360*20/88), $k_epi - @CosDeg($lobe_count*360*20/88)))),
+        ($roller_pitch_r*@CosDeg(360*21/88) - $eccentricity*@CosDeg($pin_count*360*21/88) - $pin_r*@CosDeg(360*21/88 - @ATan2Deg(@SinDeg($lobe_count*360*21/88), $k_epi - @CosDeg($lobe_count*360*21/88))), $roller_pitch_r*@SinDeg(360*21/88) - $eccentricity*@SinDeg($pin_count*360*21/88) - $pin_r*@SinDeg(360*21/88 - @ATan2Deg(@SinDeg($lobe_count*360*21/88), $k_epi - @CosDeg($lobe_count*360*21/88)))),
+        ($roller_pitch_r*@CosDeg(360*22/88) - $eccentricity*@CosDeg($pin_count*360*22/88) - $pin_r*@CosDeg(360*22/88 - @ATan2Deg(@SinDeg($lobe_count*360*22/88), $k_epi - @CosDeg($lobe_count*360*22/88))), $roller_pitch_r*@SinDeg(360*22/88) - $eccentricity*@SinDeg($pin_count*360*22/88) - $pin_r*@SinDeg(360*22/88 - @ATan2Deg(@SinDeg($lobe_count*360*22/88), $k_epi - @CosDeg($lobe_count*360*22/88)))),
+        ($roller_pitch_r*@CosDeg(360*23/88) - $eccentricity*@CosDeg($pin_count*360*23/88) - $pin_r*@CosDeg(360*23/88 - @ATan2Deg(@SinDeg($lobe_count*360*23/88), $k_epi - @CosDeg($lobe_count*360*23/88))), $roller_pitch_r*@SinDeg(360*23/88) - $eccentricity*@SinDeg($pin_count*360*23/88) - $pin_r*@SinDeg(360*23/88 - @ATan2Deg(@SinDeg($lobe_count*360*23/88), $k_epi - @CosDeg($lobe_count*360*23/88)))),
+        ($roller_pitch_r*@CosDeg(360*24/88) - $eccentricity*@CosDeg($pin_count*360*24/88) - $pin_r*@CosDeg(360*24/88 - @ATan2Deg(@SinDeg($lobe_count*360*24/88), $k_epi - @CosDeg($lobe_count*360*24/88))), $roller_pitch_r*@SinDeg(360*24/88) - $eccentricity*@SinDeg($pin_count*360*24/88) - $pin_r*@SinDeg(360*24/88 - @ATan2Deg(@SinDeg($lobe_count*360*24/88), $k_epi - @CosDeg($lobe_count*360*24/88)))),
+        ($roller_pitch_r*@CosDeg(360*25/88) - $eccentricity*@CosDeg($pin_count*360*25/88) - $pin_r*@CosDeg(360*25/88 - @ATan2Deg(@SinDeg($lobe_count*360*25/88), $k_epi - @CosDeg($lobe_count*360*25/88))), $roller_pitch_r*@SinDeg(360*25/88) - $eccentricity*@SinDeg($pin_count*360*25/88) - $pin_r*@SinDeg(360*25/88 - @ATan2Deg(@SinDeg($lobe_count*360*25/88), $k_epi - @CosDeg($lobe_count*360*25/88)))),
+        ($roller_pitch_r*@CosDeg(360*26/88) - $eccentricity*@CosDeg($pin_count*360*26/88) - $pin_r*@CosDeg(360*26/88 - @ATan2Deg(@SinDeg($lobe_count*360*26/88), $k_epi - @CosDeg($lobe_count*360*26/88))), $roller_pitch_r*@SinDeg(360*26/88) - $eccentricity*@SinDeg($pin_count*360*26/88) - $pin_r*@SinDeg(360*26/88 - @ATan2Deg(@SinDeg($lobe_count*360*26/88), $k_epi - @CosDeg($lobe_count*360*26/88)))),
+        ($roller_pitch_r*@CosDeg(360*27/88) - $eccentricity*@CosDeg($pin_count*360*27/88) - $pin_r*@CosDeg(360*27/88 - @ATan2Deg(@SinDeg($lobe_count*360*27/88), $k_epi - @CosDeg($lobe_count*360*27/88))), $roller_pitch_r*@SinDeg(360*27/88) - $eccentricity*@SinDeg($pin_count*360*27/88) - $pin_r*@SinDeg(360*27/88 - @ATan2Deg(@SinDeg($lobe_count*360*27/88), $k_epi - @CosDeg($lobe_count*360*27/88)))),
+        ($roller_pitch_r*@CosDeg(360*28/88) - $eccentricity*@CosDeg($pin_count*360*28/88) - $pin_r*@CosDeg(360*28/88 - @ATan2Deg(@SinDeg($lobe_count*360*28/88), $k_epi - @CosDeg($lobe_count*360*28/88))), $roller_pitch_r*@SinDeg(360*28/88) - $eccentricity*@SinDeg($pin_count*360*28/88) - $pin_r*@SinDeg(360*28/88 - @ATan2Deg(@SinDeg($lobe_count*360*28/88), $k_epi - @CosDeg($lobe_count*360*28/88)))),
+        ($roller_pitch_r*@CosDeg(360*29/88) - $eccentricity*@CosDeg($pin_count*360*29/88) - $pin_r*@CosDeg(360*29/88 - @ATan2Deg(@SinDeg($lobe_count*360*29/88), $k_epi - @CosDeg($lobe_count*360*29/88))), $roller_pitch_r*@SinDeg(360*29/88) - $eccentricity*@SinDeg($pin_count*360*29/88) - $pin_r*@SinDeg(360*29/88 - @ATan2Deg(@SinDeg($lobe_count*360*29/88), $k_epi - @CosDeg($lobe_count*360*29/88)))),
+        ($roller_pitch_r*@CosDeg(360*30/88) - $eccentricity*@CosDeg($pin_count*360*30/88) - $pin_r*@CosDeg(360*30/88 - @ATan2Deg(@SinDeg($lobe_count*360*30/88), $k_epi - @CosDeg($lobe_count*360*30/88))), $roller_pitch_r*@SinDeg(360*30/88) - $eccentricity*@SinDeg($pin_count*360*30/88) - $pin_r*@SinDeg(360*30/88 - @ATan2Deg(@SinDeg($lobe_count*360*30/88), $k_epi - @CosDeg($lobe_count*360*30/88)))),
+        ($roller_pitch_r*@CosDeg(360*31/88) - $eccentricity*@CosDeg($pin_count*360*31/88) - $pin_r*@CosDeg(360*31/88 - @ATan2Deg(@SinDeg($lobe_count*360*31/88), $k_epi - @CosDeg($lobe_count*360*31/88))), $roller_pitch_r*@SinDeg(360*31/88) - $eccentricity*@SinDeg($pin_count*360*31/88) - $pin_r*@SinDeg(360*31/88 - @ATan2Deg(@SinDeg($lobe_count*360*31/88), $k_epi - @CosDeg($lobe_count*360*31/88)))),
+        ($roller_pitch_r*@CosDeg(360*32/88) - $eccentricity*@CosDeg($pin_count*360*32/88) - $pin_r*@CosDeg(360*32/88 - @ATan2Deg(@SinDeg($lobe_count*360*32/88), $k_epi - @CosDeg($lobe_count*360*32/88))), $roller_pitch_r*@SinDeg(360*32/88) - $eccentricity*@SinDeg($pin_count*360*32/88) - $pin_r*@SinDeg(360*32/88 - @ATan2Deg(@SinDeg($lobe_count*360*32/88), $k_epi - @CosDeg($lobe_count*360*32/88)))),
+        ($roller_pitch_r*@CosDeg(360*33/88) - $eccentricity*@CosDeg($pin_count*360*33/88) - $pin_r*@CosDeg(360*33/88 - @ATan2Deg(@SinDeg($lobe_count*360*33/88), $k_epi - @CosDeg($lobe_count*360*33/88))), $roller_pitch_r*@SinDeg(360*33/88) - $eccentricity*@SinDeg($pin_count*360*33/88) - $pin_r*@SinDeg(360*33/88 - @ATan2Deg(@SinDeg($lobe_count*360*33/88), $k_epi - @CosDeg($lobe_count*360*33/88)))),
+        ($roller_pitch_r*@CosDeg(360*34/88) - $eccentricity*@CosDeg($pin_count*360*34/88) - $pin_r*@CosDeg(360*34/88 - @ATan2Deg(@SinDeg($lobe_count*360*34/88), $k_epi - @CosDeg($lobe_count*360*34/88))), $roller_pitch_r*@SinDeg(360*34/88) - $eccentricity*@SinDeg($pin_count*360*34/88) - $pin_r*@SinDeg(360*34/88 - @ATan2Deg(@SinDeg($lobe_count*360*34/88), $k_epi - @CosDeg($lobe_count*360*34/88)))),
+        ($roller_pitch_r*@CosDeg(360*35/88) - $eccentricity*@CosDeg($pin_count*360*35/88) - $pin_r*@CosDeg(360*35/88 - @ATan2Deg(@SinDeg($lobe_count*360*35/88), $k_epi - @CosDeg($lobe_count*360*35/88))), $roller_pitch_r*@SinDeg(360*35/88) - $eccentricity*@SinDeg($pin_count*360*35/88) - $pin_r*@SinDeg(360*35/88 - @ATan2Deg(@SinDeg($lobe_count*360*35/88), $k_epi - @CosDeg($lobe_count*360*35/88)))),
+        ($roller_pitch_r*@CosDeg(360*36/88) - $eccentricity*@CosDeg($pin_count*360*36/88) - $pin_r*@CosDeg(360*36/88 - @ATan2Deg(@SinDeg($lobe_count*360*36/88), $k_epi - @CosDeg($lobe_count*360*36/88))), $roller_pitch_r*@SinDeg(360*36/88) - $eccentricity*@SinDeg($pin_count*360*36/88) - $pin_r*@SinDeg(360*36/88 - @ATan2Deg(@SinDeg($lobe_count*360*36/88), $k_epi - @CosDeg($lobe_count*360*36/88)))),
+        ($roller_pitch_r*@CosDeg(360*37/88) - $eccentricity*@CosDeg($pin_count*360*37/88) - $pin_r*@CosDeg(360*37/88 - @ATan2Deg(@SinDeg($lobe_count*360*37/88), $k_epi - @CosDeg($lobe_count*360*37/88))), $roller_pitch_r*@SinDeg(360*37/88) - $eccentricity*@SinDeg($pin_count*360*37/88) - $pin_r*@SinDeg(360*37/88 - @ATan2Deg(@SinDeg($lobe_count*360*37/88), $k_epi - @CosDeg($lobe_count*360*37/88)))),
+        ($roller_pitch_r*@CosDeg(360*38/88) - $eccentricity*@CosDeg($pin_count*360*38/88) - $pin_r*@CosDeg(360*38/88 - @ATan2Deg(@SinDeg($lobe_count*360*38/88), $k_epi - @CosDeg($lobe_count*360*38/88))), $roller_pitch_r*@SinDeg(360*38/88) - $eccentricity*@SinDeg($pin_count*360*38/88) - $pin_r*@SinDeg(360*38/88 - @ATan2Deg(@SinDeg($lobe_count*360*38/88), $k_epi - @CosDeg($lobe_count*360*38/88)))),
+        ($roller_pitch_r*@CosDeg(360*39/88) - $eccentricity*@CosDeg($pin_count*360*39/88) - $pin_r*@CosDeg(360*39/88 - @ATan2Deg(@SinDeg($lobe_count*360*39/88), $k_epi - @CosDeg($lobe_count*360*39/88))), $roller_pitch_r*@SinDeg(360*39/88) - $eccentricity*@SinDeg($pin_count*360*39/88) - $pin_r*@SinDeg(360*39/88 - @ATan2Deg(@SinDeg($lobe_count*360*39/88), $k_epi - @CosDeg($lobe_count*360*39/88)))),
+        ($roller_pitch_r*@CosDeg(360*40/88) - $eccentricity*@CosDeg($pin_count*360*40/88) - $pin_r*@CosDeg(360*40/88 - @ATan2Deg(@SinDeg($lobe_count*360*40/88), $k_epi - @CosDeg($lobe_count*360*40/88))), $roller_pitch_r*@SinDeg(360*40/88) - $eccentricity*@SinDeg($pin_count*360*40/88) - $pin_r*@SinDeg(360*40/88 - @ATan2Deg(@SinDeg($lobe_count*360*40/88), $k_epi - @CosDeg($lobe_count*360*40/88)))),
+        ($roller_pitch_r*@CosDeg(360*41/88) - $eccentricity*@CosDeg($pin_count*360*41/88) - $pin_r*@CosDeg(360*41/88 - @ATan2Deg(@SinDeg($lobe_count*360*41/88), $k_epi - @CosDeg($lobe_count*360*41/88))), $roller_pitch_r*@SinDeg(360*41/88) - $eccentricity*@SinDeg($pin_count*360*41/88) - $pin_r*@SinDeg(360*41/88 - @ATan2Deg(@SinDeg($lobe_count*360*41/88), $k_epi - @CosDeg($lobe_count*360*41/88)))),
+        ($roller_pitch_r*@CosDeg(360*42/88) - $eccentricity*@CosDeg($pin_count*360*42/88) - $pin_r*@CosDeg(360*42/88 - @ATan2Deg(@SinDeg($lobe_count*360*42/88), $k_epi - @CosDeg($lobe_count*360*42/88))), $roller_pitch_r*@SinDeg(360*42/88) - $eccentricity*@SinDeg($pin_count*360*42/88) - $pin_r*@SinDeg(360*42/88 - @ATan2Deg(@SinDeg($lobe_count*360*42/88), $k_epi - @CosDeg($lobe_count*360*42/88)))),
+        ($roller_pitch_r*@CosDeg(360*43/88) - $eccentricity*@CosDeg($pin_count*360*43/88) - $pin_r*@CosDeg(360*43/88 - @ATan2Deg(@SinDeg($lobe_count*360*43/88), $k_epi - @CosDeg($lobe_count*360*43/88))), $roller_pitch_r*@SinDeg(360*43/88) - $eccentricity*@SinDeg($pin_count*360*43/88) - $pin_r*@SinDeg(360*43/88 - @ATan2Deg(@SinDeg($lobe_count*360*43/88), $k_epi - @CosDeg($lobe_count*360*43/88)))),
+        ($roller_pitch_r*@CosDeg(360*44/88) - $eccentricity*@CosDeg($pin_count*360*44/88) - $pin_r*@CosDeg(360*44/88 - @ATan2Deg(@SinDeg($lobe_count*360*44/88), $k_epi - @CosDeg($lobe_count*360*44/88))), $roller_pitch_r*@SinDeg(360*44/88) - $eccentricity*@SinDeg($pin_count*360*44/88) - $pin_r*@SinDeg(360*44/88 - @ATan2Deg(@SinDeg($lobe_count*360*44/88), $k_epi - @CosDeg($lobe_count*360*44/88)))),
+        ($roller_pitch_r*@CosDeg(360*45/88) - $eccentricity*@CosDeg($pin_count*360*45/88) - $pin_r*@CosDeg(360*45/88 - @ATan2Deg(@SinDeg($lobe_count*360*45/88), $k_epi - @CosDeg($lobe_count*360*45/88))), $roller_pitch_r*@SinDeg(360*45/88) - $eccentricity*@SinDeg($pin_count*360*45/88) - $pin_r*@SinDeg(360*45/88 - @ATan2Deg(@SinDeg($lobe_count*360*45/88), $k_epi - @CosDeg($lobe_count*360*45/88)))),
+        ($roller_pitch_r*@CosDeg(360*46/88) - $eccentricity*@CosDeg($pin_count*360*46/88) - $pin_r*@CosDeg(360*46/88 - @ATan2Deg(@SinDeg($lobe_count*360*46/88), $k_epi - @CosDeg($lobe_count*360*46/88))), $roller_pitch_r*@SinDeg(360*46/88) - $eccentricity*@SinDeg($pin_count*360*46/88) - $pin_r*@SinDeg(360*46/88 - @ATan2Deg(@SinDeg($lobe_count*360*46/88), $k_epi - @CosDeg($lobe_count*360*46/88)))),
+        ($roller_pitch_r*@CosDeg(360*47/88) - $eccentricity*@CosDeg($pin_count*360*47/88) - $pin_r*@CosDeg(360*47/88 - @ATan2Deg(@SinDeg($lobe_count*360*47/88), $k_epi - @CosDeg($lobe_count*360*47/88))), $roller_pitch_r*@SinDeg(360*47/88) - $eccentricity*@SinDeg($pin_count*360*47/88) - $pin_r*@SinDeg(360*47/88 - @ATan2Deg(@SinDeg($lobe_count*360*47/88), $k_epi - @CosDeg($lobe_count*360*47/88)))),
+        ($roller_pitch_r*@CosDeg(360*48/88) - $eccentricity*@CosDeg($pin_count*360*48/88) - $pin_r*@CosDeg(360*48/88 - @ATan2Deg(@SinDeg($lobe_count*360*48/88), $k_epi - @CosDeg($lobe_count*360*48/88))), $roller_pitch_r*@SinDeg(360*48/88) - $eccentricity*@SinDeg($pin_count*360*48/88) - $pin_r*@SinDeg(360*48/88 - @ATan2Deg(@SinDeg($lobe_count*360*48/88), $k_epi - @CosDeg($lobe_count*360*48/88)))),
+        ($roller_pitch_r*@CosDeg(360*49/88) - $eccentricity*@CosDeg($pin_count*360*49/88) - $pin_r*@CosDeg(360*49/88 - @ATan2Deg(@SinDeg($lobe_count*360*49/88), $k_epi - @CosDeg($lobe_count*360*49/88))), $roller_pitch_r*@SinDeg(360*49/88) - $eccentricity*@SinDeg($pin_count*360*49/88) - $pin_r*@SinDeg(360*49/88 - @ATan2Deg(@SinDeg($lobe_count*360*49/88), $k_epi - @CosDeg($lobe_count*360*49/88)))),
+        ($roller_pitch_r*@CosDeg(360*50/88) - $eccentricity*@CosDeg($pin_count*360*50/88) - $pin_r*@CosDeg(360*50/88 - @ATan2Deg(@SinDeg($lobe_count*360*50/88), $k_epi - @CosDeg($lobe_count*360*50/88))), $roller_pitch_r*@SinDeg(360*50/88) - $eccentricity*@SinDeg($pin_count*360*50/88) - $pin_r*@SinDeg(360*50/88 - @ATan2Deg(@SinDeg($lobe_count*360*50/88), $k_epi - @CosDeg($lobe_count*360*50/88)))),
+        ($roller_pitch_r*@CosDeg(360*51/88) - $eccentricity*@CosDeg($pin_count*360*51/88) - $pin_r*@CosDeg(360*51/88 - @ATan2Deg(@SinDeg($lobe_count*360*51/88), $k_epi - @CosDeg($lobe_count*360*51/88))), $roller_pitch_r*@SinDeg(360*51/88) - $eccentricity*@SinDeg($pin_count*360*51/88) - $pin_r*@SinDeg(360*51/88 - @ATan2Deg(@SinDeg($lobe_count*360*51/88), $k_epi - @CosDeg($lobe_count*360*51/88)))),
+        ($roller_pitch_r*@CosDeg(360*52/88) - $eccentricity*@CosDeg($pin_count*360*52/88) - $pin_r*@CosDeg(360*52/88 - @ATan2Deg(@SinDeg($lobe_count*360*52/88), $k_epi - @CosDeg($lobe_count*360*52/88))), $roller_pitch_r*@SinDeg(360*52/88) - $eccentricity*@SinDeg($pin_count*360*52/88) - $pin_r*@SinDeg(360*52/88 - @ATan2Deg(@SinDeg($lobe_count*360*52/88), $k_epi - @CosDeg($lobe_count*360*52/88)))),
+        ($roller_pitch_r*@CosDeg(360*53/88) - $eccentricity*@CosDeg($pin_count*360*53/88) - $pin_r*@CosDeg(360*53/88 - @ATan2Deg(@SinDeg($lobe_count*360*53/88), $k_epi - @CosDeg($lobe_count*360*53/88))), $roller_pitch_r*@SinDeg(360*53/88) - $eccentricity*@SinDeg($pin_count*360*53/88) - $pin_r*@SinDeg(360*53/88 - @ATan2Deg(@SinDeg($lobe_count*360*53/88), $k_epi - @CosDeg($lobe_count*360*53/88)))),
+        ($roller_pitch_r*@CosDeg(360*54/88) - $eccentricity*@CosDeg($pin_count*360*54/88) - $pin_r*@CosDeg(360*54/88 - @ATan2Deg(@SinDeg($lobe_count*360*54/88), $k_epi - @CosDeg($lobe_count*360*54/88))), $roller_pitch_r*@SinDeg(360*54/88) - $eccentricity*@SinDeg($pin_count*360*54/88) - $pin_r*@SinDeg(360*54/88 - @ATan2Deg(@SinDeg($lobe_count*360*54/88), $k_epi - @CosDeg($lobe_count*360*54/88)))),
+        ($roller_pitch_r*@CosDeg(360*55/88) - $eccentricity*@CosDeg($pin_count*360*55/88) - $pin_r*@CosDeg(360*55/88 - @ATan2Deg(@SinDeg($lobe_count*360*55/88), $k_epi - @CosDeg($lobe_count*360*55/88))), $roller_pitch_r*@SinDeg(360*55/88) - $eccentricity*@SinDeg($pin_count*360*55/88) - $pin_r*@SinDeg(360*55/88 - @ATan2Deg(@SinDeg($lobe_count*360*55/88), $k_epi - @CosDeg($lobe_count*360*55/88)))),
+        ($roller_pitch_r*@CosDeg(360*56/88) - $eccentricity*@CosDeg($pin_count*360*56/88) - $pin_r*@CosDeg(360*56/88 - @ATan2Deg(@SinDeg($lobe_count*360*56/88), $k_epi - @CosDeg($lobe_count*360*56/88))), $roller_pitch_r*@SinDeg(360*56/88) - $eccentricity*@SinDeg($pin_count*360*56/88) - $pin_r*@SinDeg(360*56/88 - @ATan2Deg(@SinDeg($lobe_count*360*56/88), $k_epi - @CosDeg($lobe_count*360*56/88)))),
+        ($roller_pitch_r*@CosDeg(360*57/88) - $eccentricity*@CosDeg($pin_count*360*57/88) - $pin_r*@CosDeg(360*57/88 - @ATan2Deg(@SinDeg($lobe_count*360*57/88), $k_epi - @CosDeg($lobe_count*360*57/88))), $roller_pitch_r*@SinDeg(360*57/88) - $eccentricity*@SinDeg($pin_count*360*57/88) - $pin_r*@SinDeg(360*57/88 - @ATan2Deg(@SinDeg($lobe_count*360*57/88), $k_epi - @CosDeg($lobe_count*360*57/88)))),
+        ($roller_pitch_r*@CosDeg(360*58/88) - $eccentricity*@CosDeg($pin_count*360*58/88) - $pin_r*@CosDeg(360*58/88 - @ATan2Deg(@SinDeg($lobe_count*360*58/88), $k_epi - @CosDeg($lobe_count*360*58/88))), $roller_pitch_r*@SinDeg(360*58/88) - $eccentricity*@SinDeg($pin_count*360*58/88) - $pin_r*@SinDeg(360*58/88 - @ATan2Deg(@SinDeg($lobe_count*360*58/88), $k_epi - @CosDeg($lobe_count*360*58/88)))),
+        ($roller_pitch_r*@CosDeg(360*59/88) - $eccentricity*@CosDeg($pin_count*360*59/88) - $pin_r*@CosDeg(360*59/88 - @ATan2Deg(@SinDeg($lobe_count*360*59/88), $k_epi - @CosDeg($lobe_count*360*59/88))), $roller_pitch_r*@SinDeg(360*59/88) - $eccentricity*@SinDeg($pin_count*360*59/88) - $pin_r*@SinDeg(360*59/88 - @ATan2Deg(@SinDeg($lobe_count*360*59/88), $k_epi - @CosDeg($lobe_count*360*59/88)))),
+        ($roller_pitch_r*@CosDeg(360*60/88) - $eccentricity*@CosDeg($pin_count*360*60/88) - $pin_r*@CosDeg(360*60/88 - @ATan2Deg(@SinDeg($lobe_count*360*60/88), $k_epi - @CosDeg($lobe_count*360*60/88))), $roller_pitch_r*@SinDeg(360*60/88) - $eccentricity*@SinDeg($pin_count*360*60/88) - $pin_r*@SinDeg(360*60/88 - @ATan2Deg(@SinDeg($lobe_count*360*60/88), $k_epi - @CosDeg($lobe_count*360*60/88)))),
+        ($roller_pitch_r*@CosDeg(360*61/88) - $eccentricity*@CosDeg($pin_count*360*61/88) - $pin_r*@CosDeg(360*61/88 - @ATan2Deg(@SinDeg($lobe_count*360*61/88), $k_epi - @CosDeg($lobe_count*360*61/88))), $roller_pitch_r*@SinDeg(360*61/88) - $eccentricity*@SinDeg($pin_count*360*61/88) - $pin_r*@SinDeg(360*61/88 - @ATan2Deg(@SinDeg($lobe_count*360*61/88), $k_epi - @CosDeg($lobe_count*360*61/88)))),
+        ($roller_pitch_r*@CosDeg(360*62/88) - $eccentricity*@CosDeg($pin_count*360*62/88) - $pin_r*@CosDeg(360*62/88 - @ATan2Deg(@SinDeg($lobe_count*360*62/88), $k_epi - @CosDeg($lobe_count*360*62/88))), $roller_pitch_r*@SinDeg(360*62/88) - $eccentricity*@SinDeg($pin_count*360*62/88) - $pin_r*@SinDeg(360*62/88 - @ATan2Deg(@SinDeg($lobe_count*360*62/88), $k_epi - @CosDeg($lobe_count*360*62/88)))),
+        ($roller_pitch_r*@CosDeg(360*63/88) - $eccentricity*@CosDeg($pin_count*360*63/88) - $pin_r*@CosDeg(360*63/88 - @ATan2Deg(@SinDeg($lobe_count*360*63/88), $k_epi - @CosDeg($lobe_count*360*63/88))), $roller_pitch_r*@SinDeg(360*63/88) - $eccentricity*@SinDeg($pin_count*360*63/88) - $pin_r*@SinDeg(360*63/88 - @ATan2Deg(@SinDeg($lobe_count*360*63/88), $k_epi - @CosDeg($lobe_count*360*63/88)))),
+        ($roller_pitch_r*@CosDeg(360*64/88) - $eccentricity*@CosDeg($pin_count*360*64/88) - $pin_r*@CosDeg(360*64/88 - @ATan2Deg(@SinDeg($lobe_count*360*64/88), $k_epi - @CosDeg($lobe_count*360*64/88))), $roller_pitch_r*@SinDeg(360*64/88) - $eccentricity*@SinDeg($pin_count*360*64/88) - $pin_r*@SinDeg(360*64/88 - @ATan2Deg(@SinDeg($lobe_count*360*64/88), $k_epi - @CosDeg($lobe_count*360*64/88)))),
+        ($roller_pitch_r*@CosDeg(360*65/88) - $eccentricity*@CosDeg($pin_count*360*65/88) - $pin_r*@CosDeg(360*65/88 - @ATan2Deg(@SinDeg($lobe_count*360*65/88), $k_epi - @CosDeg($lobe_count*360*65/88))), $roller_pitch_r*@SinDeg(360*65/88) - $eccentricity*@SinDeg($pin_count*360*65/88) - $pin_r*@SinDeg(360*65/88 - @ATan2Deg(@SinDeg($lobe_count*360*65/88), $k_epi - @CosDeg($lobe_count*360*65/88)))),
+        ($roller_pitch_r*@CosDeg(360*66/88) - $eccentricity*@CosDeg($pin_count*360*66/88) - $pin_r*@CosDeg(360*66/88 - @ATan2Deg(@SinDeg($lobe_count*360*66/88), $k_epi - @CosDeg($lobe_count*360*66/88))), $roller_pitch_r*@SinDeg(360*66/88) - $eccentricity*@SinDeg($pin_count*360*66/88) - $pin_r*@SinDeg(360*66/88 - @ATan2Deg(@SinDeg($lobe_count*360*66/88), $k_epi - @CosDeg($lobe_count*360*66/88)))),
+        ($roller_pitch_r*@CosDeg(360*67/88) - $eccentricity*@CosDeg($pin_count*360*67/88) - $pin_r*@CosDeg(360*67/88 - @ATan2Deg(@SinDeg($lobe_count*360*67/88), $k_epi - @CosDeg($lobe_count*360*67/88))), $roller_pitch_r*@SinDeg(360*67/88) - $eccentricity*@SinDeg($pin_count*360*67/88) - $pin_r*@SinDeg(360*67/88 - @ATan2Deg(@SinDeg($lobe_count*360*67/88), $k_epi - @CosDeg($lobe_count*360*67/88)))),
+        ($roller_pitch_r*@CosDeg(360*68/88) - $eccentricity*@CosDeg($pin_count*360*68/88) - $pin_r*@CosDeg(360*68/88 - @ATan2Deg(@SinDeg($lobe_count*360*68/88), $k_epi - @CosDeg($lobe_count*360*68/88))), $roller_pitch_r*@SinDeg(360*68/88) - $eccentricity*@SinDeg($pin_count*360*68/88) - $pin_r*@SinDeg(360*68/88 - @ATan2Deg(@SinDeg($lobe_count*360*68/88), $k_epi - @CosDeg($lobe_count*360*68/88)))),
+        ($roller_pitch_r*@CosDeg(360*69/88) - $eccentricity*@CosDeg($pin_count*360*69/88) - $pin_r*@CosDeg(360*69/88 - @ATan2Deg(@SinDeg($lobe_count*360*69/88), $k_epi - @CosDeg($lobe_count*360*69/88))), $roller_pitch_r*@SinDeg(360*69/88) - $eccentricity*@SinDeg($pin_count*360*69/88) - $pin_r*@SinDeg(360*69/88 - @ATan2Deg(@SinDeg($lobe_count*360*69/88), $k_epi - @CosDeg($lobe_count*360*69/88)))),
+        ($roller_pitch_r*@CosDeg(360*70/88) - $eccentricity*@CosDeg($pin_count*360*70/88) - $pin_r*@CosDeg(360*70/88 - @ATan2Deg(@SinDeg($lobe_count*360*70/88), $k_epi - @CosDeg($lobe_count*360*70/88))), $roller_pitch_r*@SinDeg(360*70/88) - $eccentricity*@SinDeg($pin_count*360*70/88) - $pin_r*@SinDeg(360*70/88 - @ATan2Deg(@SinDeg($lobe_count*360*70/88), $k_epi - @CosDeg($lobe_count*360*70/88)))),
+        ($roller_pitch_r*@CosDeg(360*71/88) - $eccentricity*@CosDeg($pin_count*360*71/88) - $pin_r*@CosDeg(360*71/88 - @ATan2Deg(@SinDeg($lobe_count*360*71/88), $k_epi - @CosDeg($lobe_count*360*71/88))), $roller_pitch_r*@SinDeg(360*71/88) - $eccentricity*@SinDeg($pin_count*360*71/88) - $pin_r*@SinDeg(360*71/88 - @ATan2Deg(@SinDeg($lobe_count*360*71/88), $k_epi - @CosDeg($lobe_count*360*71/88)))),
+        ($roller_pitch_r*@CosDeg(360*72/88) - $eccentricity*@CosDeg($pin_count*360*72/88) - $pin_r*@CosDeg(360*72/88 - @ATan2Deg(@SinDeg($lobe_count*360*72/88), $k_epi - @CosDeg($lobe_count*360*72/88))), $roller_pitch_r*@SinDeg(360*72/88) - $eccentricity*@SinDeg($pin_count*360*72/88) - $pin_r*@SinDeg(360*72/88 - @ATan2Deg(@SinDeg($lobe_count*360*72/88), $k_epi - @CosDeg($lobe_count*360*72/88)))),
+        ($roller_pitch_r*@CosDeg(360*73/88) - $eccentricity*@CosDeg($pin_count*360*73/88) - $pin_r*@CosDeg(360*73/88 - @ATan2Deg(@SinDeg($lobe_count*360*73/88), $k_epi - @CosDeg($lobe_count*360*73/88))), $roller_pitch_r*@SinDeg(360*73/88) - $eccentricity*@SinDeg($pin_count*360*73/88) - $pin_r*@SinDeg(360*73/88 - @ATan2Deg(@SinDeg($lobe_count*360*73/88), $k_epi - @CosDeg($lobe_count*360*73/88)))),
+        ($roller_pitch_r*@CosDeg(360*74/88) - $eccentricity*@CosDeg($pin_count*360*74/88) - $pin_r*@CosDeg(360*74/88 - @ATan2Deg(@SinDeg($lobe_count*360*74/88), $k_epi - @CosDeg($lobe_count*360*74/88))), $roller_pitch_r*@SinDeg(360*74/88) - $eccentricity*@SinDeg($pin_count*360*74/88) - $pin_r*@SinDeg(360*74/88 - @ATan2Deg(@SinDeg($lobe_count*360*74/88), $k_epi - @CosDeg($lobe_count*360*74/88)))),
+        ($roller_pitch_r*@CosDeg(360*75/88) - $eccentricity*@CosDeg($pin_count*360*75/88) - $pin_r*@CosDeg(360*75/88 - @ATan2Deg(@SinDeg($lobe_count*360*75/88), $k_epi - @CosDeg($lobe_count*360*75/88))), $roller_pitch_r*@SinDeg(360*75/88) - $eccentricity*@SinDeg($pin_count*360*75/88) - $pin_r*@SinDeg(360*75/88 - @ATan2Deg(@SinDeg($lobe_count*360*75/88), $k_epi - @CosDeg($lobe_count*360*75/88)))),
+        ($roller_pitch_r*@CosDeg(360*76/88) - $eccentricity*@CosDeg($pin_count*360*76/88) - $pin_r*@CosDeg(360*76/88 - @ATan2Deg(@SinDeg($lobe_count*360*76/88), $k_epi - @CosDeg($lobe_count*360*76/88))), $roller_pitch_r*@SinDeg(360*76/88) - $eccentricity*@SinDeg($pin_count*360*76/88) - $pin_r*@SinDeg(360*76/88 - @ATan2Deg(@SinDeg($lobe_count*360*76/88), $k_epi - @CosDeg($lobe_count*360*76/88)))),
+        ($roller_pitch_r*@CosDeg(360*77/88) - $eccentricity*@CosDeg($pin_count*360*77/88) - $pin_r*@CosDeg(360*77/88 - @ATan2Deg(@SinDeg($lobe_count*360*77/88), $k_epi - @CosDeg($lobe_count*360*77/88))), $roller_pitch_r*@SinDeg(360*77/88) - $eccentricity*@SinDeg($pin_count*360*77/88) - $pin_r*@SinDeg(360*77/88 - @ATan2Deg(@SinDeg($lobe_count*360*77/88), $k_epi - @CosDeg($lobe_count*360*77/88)))),
+        ($roller_pitch_r*@CosDeg(360*78/88) - $eccentricity*@CosDeg($pin_count*360*78/88) - $pin_r*@CosDeg(360*78/88 - @ATan2Deg(@SinDeg($lobe_count*360*78/88), $k_epi - @CosDeg($lobe_count*360*78/88))), $roller_pitch_r*@SinDeg(360*78/88) - $eccentricity*@SinDeg($pin_count*360*78/88) - $pin_r*@SinDeg(360*78/88 - @ATan2Deg(@SinDeg($lobe_count*360*78/88), $k_epi - @CosDeg($lobe_count*360*78/88)))),
+        ($roller_pitch_r*@CosDeg(360*79/88) - $eccentricity*@CosDeg($pin_count*360*79/88) - $pin_r*@CosDeg(360*79/88 - @ATan2Deg(@SinDeg($lobe_count*360*79/88), $k_epi - @CosDeg($lobe_count*360*79/88))), $roller_pitch_r*@SinDeg(360*79/88) - $eccentricity*@SinDeg($pin_count*360*79/88) - $pin_r*@SinDeg(360*79/88 - @ATan2Deg(@SinDeg($lobe_count*360*79/88), $k_epi - @CosDeg($lobe_count*360*79/88)))),
+        ($roller_pitch_r*@CosDeg(360*80/88) - $eccentricity*@CosDeg($pin_count*360*80/88) - $pin_r*@CosDeg(360*80/88 - @ATan2Deg(@SinDeg($lobe_count*360*80/88), $k_epi - @CosDeg($lobe_count*360*80/88))), $roller_pitch_r*@SinDeg(360*80/88) - $eccentricity*@SinDeg($pin_count*360*80/88) - $pin_r*@SinDeg(360*80/88 - @ATan2Deg(@SinDeg($lobe_count*360*80/88), $k_epi - @CosDeg($lobe_count*360*80/88)))),
+        ($roller_pitch_r*@CosDeg(360*81/88) - $eccentricity*@CosDeg($pin_count*360*81/88) - $pin_r*@CosDeg(360*81/88 - @ATan2Deg(@SinDeg($lobe_count*360*81/88), $k_epi - @CosDeg($lobe_count*360*81/88))), $roller_pitch_r*@SinDeg(360*81/88) - $eccentricity*@SinDeg($pin_count*360*81/88) - $pin_r*@SinDeg(360*81/88 - @ATan2Deg(@SinDeg($lobe_count*360*81/88), $k_epi - @CosDeg($lobe_count*360*81/88)))),
+        ($roller_pitch_r*@CosDeg(360*82/88) - $eccentricity*@CosDeg($pin_count*360*82/88) - $pin_r*@CosDeg(360*82/88 - @ATan2Deg(@SinDeg($lobe_count*360*82/88), $k_epi - @CosDeg($lobe_count*360*82/88))), $roller_pitch_r*@SinDeg(360*82/88) - $eccentricity*@SinDeg($pin_count*360*82/88) - $pin_r*@SinDeg(360*82/88 - @ATan2Deg(@SinDeg($lobe_count*360*82/88), $k_epi - @CosDeg($lobe_count*360*82/88)))),
+        ($roller_pitch_r*@CosDeg(360*83/88) - $eccentricity*@CosDeg($pin_count*360*83/88) - $pin_r*@CosDeg(360*83/88 - @ATan2Deg(@SinDeg($lobe_count*360*83/88), $k_epi - @CosDeg($lobe_count*360*83/88))), $roller_pitch_r*@SinDeg(360*83/88) - $eccentricity*@SinDeg($pin_count*360*83/88) - $pin_r*@SinDeg(360*83/88 - @ATan2Deg(@SinDeg($lobe_count*360*83/88), $k_epi - @CosDeg($lobe_count*360*83/88)))),
+        ($roller_pitch_r*@CosDeg(360*84/88) - $eccentricity*@CosDeg($pin_count*360*84/88) - $pin_r*@CosDeg(360*84/88 - @ATan2Deg(@SinDeg($lobe_count*360*84/88), $k_epi - @CosDeg($lobe_count*360*84/88))), $roller_pitch_r*@SinDeg(360*84/88) - $eccentricity*@SinDeg($pin_count*360*84/88) - $pin_r*@SinDeg(360*84/88 - @ATan2Deg(@SinDeg($lobe_count*360*84/88), $k_epi - @CosDeg($lobe_count*360*84/88)))),
+        ($roller_pitch_r*@CosDeg(360*85/88) - $eccentricity*@CosDeg($pin_count*360*85/88) - $pin_r*@CosDeg(360*85/88 - @ATan2Deg(@SinDeg($lobe_count*360*85/88), $k_epi - @CosDeg($lobe_count*360*85/88))), $roller_pitch_r*@SinDeg(360*85/88) - $eccentricity*@SinDeg($pin_count*360*85/88) - $pin_r*@SinDeg(360*85/88 - @ATan2Deg(@SinDeg($lobe_count*360*85/88), $k_epi - @CosDeg($lobe_count*360*85/88)))),
+        ($roller_pitch_r*@CosDeg(360*86/88) - $eccentricity*@CosDeg($pin_count*360*86/88) - $pin_r*@CosDeg(360*86/88 - @ATan2Deg(@SinDeg($lobe_count*360*86/88), $k_epi - @CosDeg($lobe_count*360*86/88))), $roller_pitch_r*@SinDeg(360*86/88) - $eccentricity*@SinDeg($pin_count*360*86/88) - $pin_r*@SinDeg(360*86/88 - @ATan2Deg(@SinDeg($lobe_count*360*86/88), $k_epi - @CosDeg($lobe_count*360*86/88)))),
+        ($roller_pitch_r*@CosDeg(360*87/88) - $eccentricity*@CosDeg($pin_count*360*87/88) - $pin_r*@CosDeg(360*87/88 - @ATan2Deg(@SinDeg($lobe_count*360*87/88), $k_epi - @CosDeg($lobe_count*360*87/88))), $roller_pitch_r*@SinDeg(360*87/88) - $eccentricity*@SinDeg($pin_count*360*87/88) - $pin_r*@SinDeg(360*87/88 - @ATan2Deg(@SinDeg($lobe_count*360*87/88), $k_epi - @CosDeg($lobe_count*360*87/88))))
+      ]
+    circle mode=cr c=(0,0) r=$ecc_cam_r
+    circle mode=cr c=($out_bcd_r*@CosDeg(($index - 1)*360/$out_pin_count), $out_bcd_r*@SinDeg(($index - 1)*360/$out_pin_count)) r=$out_hole_r qty=$out_pin_count
+  endsketch
+  extrude profile=#CycloidProfile distance=$disk_thk mode=add
+
+  tag name=CycloidTop sel=faces.top
+  tag name=CycloidBottom sel=faces.bottom
+  tag name=CycloidFront sel=faces.front
+  tag name=CycloidBack sel=faces.back
+  tag name=CycloidLeft sel=faces.left
+  tag name=CycloidRight sel=faces.right
+endpart
+
+// 4. Output Carrier Pin Disk (with viewing gap and inspection cutouts)
+part name=OutputCarrier material="Aluminium"
+  .translate = ((0, 0, $z_carrier))
+
+  sketch name=CarrierFlange
+    circle mode=cr c=(0,0) r=$carrier_outer_r
+    circle mode=cr c=(0,0) r=@($shaft_pilot_r + 0.5)
+    circle mode=cr c=($out_bcd_r*@CosDeg(($index - 0.5)*360/$out_pin_count), $out_bcd_r*@SinDeg(($index - 0.5)*360/$out_pin_count)) r=3.5 qty=$out_pin_count
+  endsketch
+  extrude profile=#CarrierFlange distance=$carrier_thk mode=add
+
+  sketch name=CarrierBoss on=@PlaneVor(((0,0,1)), (0,0,$carrier_thk))
+    circle mode=cr c=(0,0) r=@($shaft_pilot_r + 9)
+    circle mode=cr c=(0,0) r=@($shaft_pilot_r + 0.5)
+  endsketch
+  extrude profile=#CarrierBoss distance=12 mode=add
+
+  sketch name=OutputPins on=@PlaneVor(((0,0,1)), (0,0,-$disk_thk - 6))
+    circle mode=cr c=($out_bcd_r*@CosDeg(($index - 1)*360/$out_pin_count), $out_bcd_r*@SinDeg(($index - 1)*360/$out_pin_count)) r=$out_pin_r qty=$out_pin_count
+  endsketch
+  extrude profile=#OutputPins distance=@($disk_thk + 6) mode=add
+
+  tag name=CarrierTop sel=faces.top
+  tag name=CarrierBottom sel=faces.bottom
+  tag name=CarrierFront sel=faces.front
+  tag name=CarrierBack sel=faces.back
+  tag name=CarrierLeft sel=faces.left
+  tag name=CarrierRight sel=faces.right
+endpart

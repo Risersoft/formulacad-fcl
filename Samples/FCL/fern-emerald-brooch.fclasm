@@ -1,0 +1,317 @@
+#Env Assembly
+
+// Editable Top-Level Parameters (mm)
+param brooch_length:number=48mm input=true name="Brooch Length" group="Overall" unit="mm" min=36 max=64 step=1
+param stem_base_r:number=0.85mm input=true name="Stem Base Radius" group="Stem" unit="mm" min=0.60 max=1.20 step=0.05
+param stem_tip_r:number=0.35mm input=true name="Stem Tip Radius" group="Stem" unit="mm" min=0.25 max=0.60 step=0.05
+param leaf_scale:number=1.0 input=true name="Leaf Scale" group="Leaves" min=0.75 max=1.25 step=0.05
+param bezel_wall:number=0.45mm input=true name="Gold Bezel Wall" group="Leaves" unit="mm" min=0.35 max=0.75 step=0.05
+param bezel_height:number=1.15mm input=true name="Bezel Height" group="Leaves" unit="mm" min=0.80 max=1.80 step=0.05
+param pearl_scale:number=1.0 input=true name="Pearl Bud Scale" group="Pearls" min=0.75 max=1.35 step=0.05
+param pin_r:number=0.38mm input=true name="Rear Pin Radius" group="Clasp" unit="mm" min=0.28 max=0.58 step=0.02
+
+// Derived Dimensions (millimeter model coordinates)
+params s_len = @($brooch_length / 48.0)
+params stem_z_base = 0.6, stem_z_peak = 1.7
+params pin_z = -1.15, hinge_x = @(-14.5 * $s_len), hinge_y = @(-3.7 * $s_len)
+params clasp_x = @(10.5 * $s_len), clasp_y = @(3.0 * $s_len)
+params pin_tip_x = @(14.8 * $s_len), pin_tip_y = @(4.15 * $s_len)
+params pin_ang = @ATan2Deg($clasp_y - $hinge_y, $clasp_x - $hinge_x)
+params pin_len = @Sqrt(($pin_tip_x - $hinge_x)*($pin_tip_x - $hinge_x) + ($pin_tip_y - $hinge_y)*($pin_tip_y - $hinge_y))
+
+// 1. Main Curved Tapering Gold Stem (Lofted 3D S-Curve)
+part name=GoldStem material="Gold"
+    curve name=s0
+        circle mode=cr c=(-22.0 * $s_len, -3.5 * $s_len, $stem_z_base) normal=((1.0, -0.04, 0.06)) r=$stem_base_r
+    endcurve
+    curve name=s1
+        circle mode=cr c=(-14.0 * $s_len, -3.8 * $s_len, 1.1) normal=((1.0, 0.13, 0.06)) r=@($stem_base_r * 0.86 + $stem_tip_r * 0.14)
+    endcurve
+    curve name=s2
+        circle mode=cr c=(-5.5 * $s_len, -1.6 * $s_len, 1.6) normal=((1.0, 0.34, 0.04)) r=@($stem_base_r * 0.66 + $stem_tip_r * 0.34)
+    endcurve
+    curve name=s3
+        circle mode=cr c=(3.0 * $s_len, 1.5 * $s_len, $stem_z_peak) normal=((1.0, 0.28, -0.02)) r=@($stem_base_r * 0.44 + $stem_tip_r * 0.56)
+    endcurve
+    curve name=s4
+        circle mode=cr c=(11.5 * $s_len, 3.1 * $s_len, 1.3) normal=((1.0, 0.03, -0.06)) r=@($stem_base_r * 0.20 + $stem_tip_r * 0.80)
+    endcurve
+    curve name=s5
+        circle mode=cr c=(20.5 * $s_len, 2.0 * $s_len, 0.8) normal=((1.0, -0.15, -0.06)) r=$stem_tip_r
+    endcurve
+
+    loft name=StemBody sections=[#s0,#s1,#s2,#s3,#s4,#s5] solid=true
+
+    bom material="18K Yellow Gold" descrip="Tapered curved brooch stem"
+    endbom
+endpart
+
+part name=StemBaseFinial material="Gold"
+    .translate = ((-22.0 * $s_len, -3.5 * $s_len, $stem_z_base))
+    sphere r=@($stem_base_r * 1.12)
+    bom material="18K Yellow Gold" descrip="Stem base finial"
+    endbom
+endpart
+
+// Graceful Base Botanical Scroll Curl (clear of hinge and Leaf 2)
+part name=BaseScroll material="Gold"
+    curve name=t0
+        circle mode=cr c=(-21.8 * $s_len, -3.5 * $s_len, $stem_z_base) normal=((-0.8, -0.6, 0.0)) r=@($stem_base_r * 0.72)
+    endcurve
+    curve name=t1
+        circle mode=cr c=(-23.2 * $s_len, -4.4 * $s_len, 0.58) normal=((-0.3, -0.95, -0.05)) r=@($stem_base_r * 0.56)
+    endcurve
+    curve name=t2
+        circle mode=cr c=(-23.4 * $s_len, -6.0 * $s_len, 0.52) normal=((0.6, -0.8, -0.04)) r=@($stem_base_r * 0.40)
+    endcurve
+    curve name=t3
+        circle mode=cr c=(-21.8 * $s_len, -6.8 * $s_len, 0.48) normal=((0.95, 0.3, 0.0)) r=@($stem_tip_r * 0.78)
+    endcurve
+
+    loft name=ScrollBody sections=[#t0,#t1,#t2,#t3] solid=true
+
+    bom material="18K Yellow Gold" descrip="Asymmetric base scroll tendril"
+    endbom
+endpart
+
+part name=BaseScrollFinial material="Gold"
+    .translate = ((-21.8 * $s_len, -6.8 * $s_len, 0.48))
+    sphere r=@($stem_tip_r * 1.15)
+    bom material="18K Yellow Gold" descrip="Scroll tip gold bead"
+    endbom
+endpart
+
+// 2. Five Alternating Angled Marquise Leaves - Gold Bezels & Seamless Petioles
+part name=LeafPetiole material="Gold" qty=5 newdef=true
+    params ang = @Choose($index, 50, -38, 52, -34, 34)
+    params sx  = @(@Choose($index, -16.0, -10.5, -3.0, 3.2, 10.0) * $s_len)
+    params sy  = @(@Choose($index, -3.8, -3.0, -0.7, 1.5, 3.0) * $s_len)
+    params sz  = @Choose($index, 1.0, 1.3, 1.6, 1.7, 1.4)
+    params bx  = @(@Choose($index, -15.2, -9.5, -2.2, 4.2, 10.8) * $s_len)
+    params by  = @(@Choose($index, -2.5, -4.2, 0.5, 0.4, 4.0) * $s_len)
+    params bz  = @Choose($index, 1.0, 1.3, 1.6, 1.7, 1.4)
+    params ex  = @($bx + 0.55 * $s_len * @CosDeg($ang))
+    params ey  = @($by + 0.55 * $s_len * @SinDeg($ang))
+    params ez  = @($bz + 0.25 * $bezel_height)
+
+    curve name=p0
+        circle mode=cr c=($sx, $sy, $sz) normal=((@($ex - $sx), @($ey - $sy), @($ez - $sz))) r=@($stem_base_r * 0.46)
+    endcurve
+    curve name=p1
+        circle mode=cr c=($ex, $ey, $ez) normal=((@($ex - $sx), @($ey - $sy), @($ez - $sz))) r=@($stem_base_r * 0.36)
+    endcurve
+    loft name=PetioleBody sections=[#p0,#p1] solid=true
+
+    bom material="18K Yellow Gold" descrip="Leaf stemlet petiole"
+    endbom
+endpart
+
+part name=LeafBezel material="Gold" qty=5 newdef=true
+    params L_out = @(@Choose($index, 13.2, 11.4, 9.8, 8.2, 6.6) * $s_len * $leaf_scale)
+    params W_out = @(@Choose($index, 5.0, 4.4, 3.8, 3.3, 2.7) * $s_len * $leaf_scale)
+    params ang   = @Choose($index, 50, -38, 52, -34, 34)
+    params bx    = @(@Choose($index, -15.2, -9.5, -2.2, 4.2, 10.8) * $s_len)
+    params by    = @(@Choose($index, -2.5, -4.2, 0.5, 0.4, 4.0) * $s_len)
+    params bz    = @Choose($index, 1.0, 1.3, 1.6, 1.7, 1.4)
+    params tilt_x = @Choose($index, -4, 4, -4, 4, -3)
+    params tilt_y = @Choose($index, -2, -2, 0, 2, 2)
+
+    params w_eff = @Min($bezel_wall, $W_out * 0.25)
+    params a_out = @($L_out * 0.5), b_out = @($W_out * 0.5)
+    params tip_in = @($w_eff * 1.85)
+    params L_in = @($L_out - 2.0 * $tip_in)
+    params b_in = @($b_out - $w_eff)
+    params a_in = @($L_in * 0.5)
+    params tip_hole = @($tip_in + $a_in * 0.18)
+    params b_hole = @($b_in * 0.55)
+
+    .rx = $tilt_x
+    .ry = $tilt_y
+    .rz = $ang
+    .translate = (($bx, $by, $bz - 0.15 * $bezel_height))
+
+    // Open-back gallery seat
+    sketch name=BezelSeat
+        arc mode=3p p1=(0, 0) p2=($a_out, $b_out) p3=($L_out, 0)
+        arc mode=3p p1=($L_out, 0) p2=($a_out, -$b_out) p3=(0, 0)
+        arc mode=3p p1=($tip_hole, 0) p2=($a_out, $b_hole) p3=($L_out - $tip_hole, 0)
+        arc mode=3p p1=($L_out - $tip_hole, 0) p2=($a_out, -$b_hole) p3=($tip_hole, 0)
+    endsketch
+    extrude profile=#BezelSeat distance=@($bezel_height * 0.26) mode=add
+
+    // Outer bezel wall framing emerald
+    sketch name=BezelWall
+        arc mode=3p p1=(0, 0) p2=($a_out, $b_out) p3=($L_out, 0)
+        arc mode=3p p1=($L_out, 0) p2=($a_out, -$b_out) p3=(0, 0)
+        arc mode=3p p1=($tip_in, 0) p2=($a_out, $b_in) p3=($L_out - $tip_in, 0)
+        arc mode=3p p1=($L_out - $tip_in, 0) p2=($a_out, -$b_in) p3=($tip_in, 0)
+    endsketch
+    extrude profile=#BezelWall distance=$bezel_height mode=add
+
+    bom material="18K Yellow Gold" descrip="Marquise leaf bezel setting"
+    endbom
+endpart
+
+// 3. Five Alternating Marquise Emerald Gems (Low-Profile Stepped Crown Cut)
+part name=LeafEmerald material="Emerald" qty=5 newdef=true
+    params L_out = @(@Choose($index, 13.2, 11.4, 9.8, 8.2, 6.6) * $s_len * $leaf_scale)
+    params W_out = @(@Choose($index, 5.0, 4.4, 3.8, 3.3, 2.7) * $s_len * $leaf_scale)
+    params ang   = @Choose($index, 50, -38, 52, -34, 34)
+    params bx    = @(@Choose($index, -15.2, -9.5, -2.2, 4.2, 10.8) * $s_len)
+    params by    = @(@Choose($index, -2.5, -4.2, 0.5, 0.4, 4.0) * $s_len)
+    params bz    = @Choose($index, 1.0, 1.3, 1.6, 1.7, 1.4)
+    params tilt_x = @Choose($index, -4, 4, -4, 4, -3)
+    params tilt_y = @Choose($index, -2, -2, 0, 2, 2)
+
+    params w_eff = @Min($bezel_wall, $W_out * 0.25)
+    params a_out = @($L_out * 0.5), b_out = @($W_out * 0.5)
+    params tip_in = @($w_eff * 1.85 + 0.03)
+    params b_girdle = @($b_out - $w_eff - 0.02)
+    params seat_z = @($bezel_height * 0.26)
+    params girdle_h = @($bezel_height * 0.72)
+    params crown_h = @($bezel_height * 0.26)
+    params table_h = @($bezel_height * 0.18)
+
+    params tip_crown = @($tip_in + ($a_out - $tip_in) * 0.24)
+    params b_crown   = @($b_girdle * 0.70)
+    params tip_table = @($tip_in + ($a_out - $tip_in) * 0.46)
+    params b_table   = @($b_girdle * 0.44)
+
+    .rx = $tilt_x
+    .ry = $tilt_y
+    .rz = $ang
+    .translate = (($bx, $by, $bz - 0.15 * $bezel_height))
+
+    sketch name=GemGirdle on=@PlaneVor(((0,0,1)), (0,0,$seat_z))
+        arc mode=3p p1=($tip_in, 0) p2=($a_out, $b_girdle) p3=($L_out - $tip_in, 0)
+        arc mode=3p p1=($L_out - $tip_in, 0) p2=($a_out, -$b_girdle) p3=($tip_in, 0)
+    endsketch
+    extrude profile=#GemGirdle distance=$girdle_h mode=add
+
+    sketch name=GemCrown on=@PlaneVor(((0,0,1)), (0,0,$seat_z + $girdle_h - 0.04))
+        arc mode=3p p1=($tip_crown, 0) p2=($a_out, $b_crown) p3=($L_out - $tip_crown, 0)
+        arc mode=3p p1=($L_out - $tip_crown, 0) p2=($a_out, -$b_crown) p3=($tip_crown, 0)
+    endsketch
+    extrude profile=#GemCrown distance=@($crown_h + 0.04) mode=add
+
+    sketch name=GemTable on=@PlaneVor(((0,0,1)), (0,0,$seat_z + $girdle_h + $crown_h - 0.04))
+        arc mode=3p p1=($tip_table, 0) p2=($a_out, $b_table) p3=($L_out - $tip_table, 0)
+        arc mode=3p p1=($L_out - $tip_table, 0) p2=($a_out, -$b_table) p3=($tip_table, 0)
+    endsketch
+    extrude profile=#GemTable distance=@($table_h + 0.04) mode=add
+
+    bom material="Natural Emerald" descrip="Marquise stepped-cut emerald leaf"
+    endbom
+endpart
+
+// 4. Four Graduated Pearl Buds in Gold Calyx Cups (Airy Open Pockets)
+part name=BudStemlet material="Gold" qty=4 newdef=true
+    params sx = @(@Choose($index, -19.2, -6.5, 14.8, 20.5) * $s_len)
+    params sy = @(@Choose($index, -3.7, -1.9, 2.8, 2.0) * $s_len)
+    params sz = @Choose($index, 0.8, 1.5, 1.1, 0.8)
+    params bx = @(@Choose($index, -19.5, -5.8, 16.2, 22.8) * $s_len)
+    params by = @(@Choose($index, -0.8, 1.5, -0.3, 1.6) * $s_len)
+    params bz = @Choose($index, 1.1, 1.7, 1.1, 0.8)
+    params r0 = @If($index == 4, $stem_tip_r, 0.34 * $s_len)
+    params r1 = @If($index == 4, $stem_tip_r * 0.85, 0.26 * $s_len)
+
+    curve name=b0
+        circle mode=cr c=($sx, $sy, $sz) normal=((@($bx - $sx), @($by - $sy), @($bz - $sz))) r=$r0
+    endcurve
+    curve name=b1
+        circle mode=cr c=($bx, $by, $bz) normal=((@($bx - $sx), @($by - $sy), @($bz - $sz))) r=$r1
+    endcurve
+    loft name=BudSprig sections=[#b0,#b1] solid=true
+
+    bom material="18K Yellow Gold" descrip="Pearl bud stemlet"
+    endbom
+endpart
+
+part name=PearlCup material="Gold" qty=4 newdef=true
+    params bx = @(@Choose($index, -19.5, -5.8, 16.2, 22.8) * $s_len)
+    params by = @(@Choose($index, -0.8, 1.5, -0.3, 1.6) * $s_len)
+    params bz = @Choose($index, 1.1, 1.7, 1.1, 0.8)
+    params bud_r = @(@Choose($index, 1.35, 1.30, 1.15, 1.05) * $s_len * $pearl_scale)
+    params base_r = @If($index == 4, $stem_tip_r * 0.85, $bud_r * 0.38)
+
+    .translate = (($bx, $by, $bz - $bud_r * 0.72))
+    cone r=$base_r tr=@($bud_r * 0.88) h=@($bud_r * 0.56)
+    bom material="18K Yellow Gold" descrip="Pearl bud calyx cup"
+    endbom
+endpart
+
+part name=PearlBud material="Pearl" qty=4 newdef=true
+    params bx = @(@Choose($index, -19.5, -5.8, 16.2, 22.8) * $s_len)
+    params by = @(@Choose($index, -0.8, 1.5, -0.3, 1.6) * $s_len)
+    params bz = @Choose($index, 1.1, 1.7, 1.1, 0.8)
+    params bud_r = @(@Choose($index, 1.35, 1.30, 1.15, 1.05) * $s_len * $pearl_scale)
+
+    .translate = (($bx, $by, $bz + $bud_r * 0.14))
+    sphere r=$bud_r
+    bom material="Cultured Pearl" descrip="Botanical pearl bud"
+    endbom
+endpart
+
+// 5. Rear Pin Assembly with Compact Hinge, Tapered Pin Needle, and C-Clasp
+part name=PinHingeLug material="Gold" qty=2 newdef=true
+    params lug_t = @(0.38 * $s_len)
+    params lug_gap = @($pin_r + 0.14 * $s_len)
+    params y_shift = @If($index == 1, -$lug_gap, $lug_gap + $lug_t)
+
+    .rx = 90
+    .translate = ((0, $y_shift, 0))
+    .rz = $pin_ang
+    .translate = (($hinge_x, $hinge_y, 0))
+
+    sketch name=HingeLugProfile
+        pline closed=true pointlist=[(-0.85 * $s_len, 0.9 * $s_len), (0.85 * $s_len, 0.9 * $s_len), (0.75 * $s_len, $pin_z - 0.35 * $s_len), (0.30 * $s_len, $pin_z - 0.65 * $s_len), (-0.30 * $s_len, $pin_z - 0.65 * $s_len), (-0.75 * $s_len, $pin_z - 0.35 * $s_len)]
+    endsketch
+    extrude profile=#HingeLugProfile distance=$lug_t mode=add
+
+    bom material="18K Yellow Gold" descrip="Rear pin hinge ear"
+    endbom
+endpart
+
+part name=PinHingeAxle material="Gold"
+    .translate = ((0, 0, -0.9 * $s_len))
+    .rx = 90
+    .rz = $pin_ang
+    .translate = (($hinge_x, $hinge_y, $pin_z))
+    cylinder r=@($pin_r * 0.55) h=@(1.8 * $s_len)
+    bom material="18K Yellow Gold" descrip="Pin hinge pivot axle"
+    endbom
+endpart
+
+part name=PinNeedle material="Gold"
+    .ry = 90
+    .rz = $pin_ang
+    .translate = (($hinge_x, $hinge_y, $pin_z))
+    cylinder r=$pin_r h=@($pin_len - 3.6 * $s_len)
+    bom material="18K Yellow Gold" descrip="Rear brooch pin stem"
+    endbom
+endpart
+
+part name=PinTip material="Gold"
+    params shaft_len = @($pin_len - 3.6 * $s_len)
+    .ry = 90
+    .rz = $pin_ang
+    .translate = (($hinge_x + $shaft_len * @CosDeg($pin_ang), $hinge_y + $shaft_len * @SinDeg($pin_ang), $pin_z))
+    cone r=$pin_r tr=@(0.04 * $s_len) h=@(3.6 * $s_len)
+    bom material="18K Yellow Gold" descrip="Tapered pin tip"
+    endbom
+endpart
+
+part name=SafetyClasp material="Gold"
+    .translate = ((0, 0, -0.8 * $s_len))
+    .rx = 90
+    .rz = @(90 + $pin_ang)
+    .translate = (($clasp_x, $clasp_y, 0))
+
+    sketch name=ClaspHookProfile
+        pline closed=true pointlist=[(-0.55 * $s_len, 1.30 * $s_len), (-0.82 * $s_len, -0.25 * $s_len), (-0.90 * $s_len, $pin_z), (-0.75 * $s_len, $pin_z - 0.72 * $s_len), (-0.15 * $s_len, $pin_z - 0.90 * $s_len), (0.55 * $s_len, $pin_z - 0.72 * $s_len), (0.78 * $s_len, $pin_z - 0.35 * $s_len), (0.42 * $s_len, $pin_z - 0.25 * $s_len), (0.22 * $s_len, $pin_z - 0.48 * $s_len), (-0.25 * $s_len, $pin_z - 0.48 * $s_len), (-0.44 * $s_len, $pin_z), (-0.25 * $s_len, $pin_z + 0.48 * $s_len), (0.35 * $s_len, $pin_z + 0.48 * $s_len), (0.58 * $s_len, $pin_z + 0.36 * $s_len), (0.75 * $s_len, $pin_z + 0.72 * $s_len), (0.55 * $s_len, 1.30 * $s_len)]
+    endsketch
+    extrude profile=#ClaspHookProfile distance=@(1.6 * $s_len) mode=add
+
+    bom material="18K Yellow Gold" descrip="Rear C-hook safety clasp"
+    endbom
+endpart

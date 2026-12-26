@@ -1,0 +1,180 @@
+#Env Assembly
+
+// Drive & tensioner layout inputs
+param center_dist:number=165 input=true name="Center Distance" group="Drive Layout" unit="mm" min=140 max=240 step=5
+param swing_angle:number=18 input=true name="Tensioning Swing Angle" group="Tensioner Kinematics" unit="deg" min=-25 max=30 step=1
+
+// Pulley & structure dimensions
+param drive_pitch_dia:number=80 input=true name="Drive Pitch Diameter" group="Pulley Geometry" unit="mm" min=60 max=110 step=5
+param idler_pitch_dia:number=50 input=true name="Idler Pitch Diameter" group="Pulley Geometry" unit="mm" min=46 max=70 step=2
+param pulley_width:number=22 input=true name="Pulley Width" group="Pulley Geometry" unit="mm" min=16 max=32 step=2
+param base_thk:number=14 input=true name="Base Plate Thickness" group="Structure" unit="mm" min=10 max=24 step=2
+param arm_thk:number=12 input=true name="Tensioner Arm Thickness" group="Structure" unit="mm" min=8 max=18 step=2
+
+// Shared groove, hub, sleeve, and shoulder pin geometry
+params groove_depth=6, rim_lip=4, groove_flange=4, groove_root_w=4
+params drive_bore_dia=22, drive_hub_dia=42
+params sleeve_od=26, sleeve_flange_od=48, sleeve_flange_thk=3.5, sleeve_pilot_h=8, sleeve_collar_h=2, pivot_bore_dia=18
+params pin_bore_dia=4, pin_shank_dia=16, pin_shoulder_dia=28, pin_shoulder_h=4, pin_journal_dia=20, pin_cap_dia=24, pin_cap_h=5
+params arm_width=34
+
+// Formula-driven pulley diameters and kinematics
+params drive_od=@($drive_pitch_dia + 2 * $rim_lip)
+params drive_root_dia=@($drive_pitch_dia - 2 * $groove_depth)
+params idler_od=@($idler_pitch_dia + 2 * $rim_lip)
+params idler_root_dia=@($idler_pitch_dia - 2 * $groove_depth)
+
+params pivot_x=@($center_dist), pivot_y=0
+params arm_len=@($idler_pitch_dia * 0.9 + 25)
+params idler_x=@($pivot_x - $arm_len * @SinDeg($swing_angle))
+params idler_y=@($pivot_y + $arm_len * @CosDeg($swing_angle))
+params drive_to_idler_dist=@Sqrt($idler_x * $idler_x + $idler_y * $idler_y)
+
+// Coplanar Z-stack alignment
+params arm_z=@($base_thk + $sleeve_flange_thk)
+params idler_z=@($arm_z + $arm_thk + $pin_shoulder_h)
+params drive_hub_h=@($idler_z - $base_thk)
+params belt_plane_z=@($idler_z + $pulley_width / 2)
+
+// 1. Slotted Mounting Base
+part name=SlottedBase material="AnodizedAluminium"
+    params bx_min=@(-($drive_pitch_dia / 2 + 52))
+    params bx_max=@($pivot_x + 58)
+    params by_half=@($drive_pitch_dia / 2 + 40)
+    params slot_len=30, slot_w=11, slot_fr=5.2
+    params slot_y=@($by_half - 16)
+    params cslot_x1=@($drive_hub_dia / 2 + 14)
+    params cslot_x2=@($pivot_x - $sleeve_flange_od / 2 - 14)
+
+    sketch name=BaseProfile
+        rect name=BaseOuter mode=2p point1=($bx_min, -$by_half) point2=($bx_max, $by_half) filletradius=12
+        rect name=SlotLF mode=2p point1=($bx_min + 12, -$slot_y - $slot_w / 2) point2=($bx_min + 12 + $slot_len, -$slot_y + $slot_w / 2) filletradius=$slot_fr
+        rect name=SlotLB mode=2p point1=($bx_min + 12, $slot_y - $slot_w / 2) point2=($bx_min + 12 + $slot_len, $slot_y + $slot_w / 2) filletradius=$slot_fr
+        rect name=SlotRF mode=2p point1=($bx_max - 12 - $slot_len, -$slot_y - $slot_w / 2) point2=($bx_max - 12, -$slot_y + $slot_w / 2) filletradius=$slot_fr
+        rect name=SlotRB mode=2p point1=($bx_max - 12 - $slot_len, $slot_y - $slot_w / 2) point2=($bx_max - 12, $slot_y + $slot_w / 2) filletradius=$slot_fr
+        rect name=CenterSlot mode=2p point1=($cslot_x1, -8) point2=($cslot_x2, 8) filletradius=7.5
+        circle name=DriveBore mode=cr centre=(0, 0) radius=@($drive_bore_dia / 2)
+        circle name=PivotBore mode=cr centre=($pivot_x, $pivot_y) radius=@($sleeve_od / 2)
+    endsketch
+
+    extrude profile=#BaseProfile distance=$base_thk mode=add
+
+    tag name=BaseTop sel=faces.top[0]
+    tag name=BaseBottom sel=faces.bottom[0]
+endpart
+
+// 2. Flanged Bearing Sleeve (pilots in base bore, thrust flange supports arm, collar protrudes above arm)
+part name=BearingSleeve material="Bronze"
+    .rx = 90
+    .translate = (($pivot_x, $pivot_y, $base_thk - $sleeve_pilot_h))
+
+    params r_in=@($pivot_bore_dia / 2)
+    params r_out=@($sleeve_od / 2)
+    params r_fl=@($sleeve_flange_od / 2)
+    params h1=$sleeve_pilot_h
+    params h2=@($sleeve_pilot_h + $sleeve_flange_thk)
+    params h3=@($sleeve_pilot_h + $sleeve_flange_thk + $arm_thk + $sleeve_collar_h)
+
+    sketch name=SleeveProfile
+        polygon pointlist=[($r_in, 0), ($r_out, 0), ($r_out, $h1), ($r_fl, $h1), ($r_fl, $h2), ($r_out, $h2), ($r_out, $h3), ($r_in, $h3)]
+    endsketch
+
+    revolve profile=#SleeveProfile axis=((0, 1, 0)) angle=360 mode=add
+
+    tag name=SleeveFront sel=faces.front[0]
+    tag name=SleeveBack sel=faces.back[0]
+endpart
+
+// 3. Pivoting Tensioner Arm
+part name=TensionerArm color="#28728A"
+    .rz = $swing_angle
+    .translate = (($pivot_x, $pivot_y, $arm_z))
+
+    params arm_r=@($arm_width / 2)
+
+    sketch name=ArmProfile
+        rect name=ArmOuter mode=2p point1=(-$arm_r, -$arm_r) point2=($arm_r, $arm_len + $arm_r) filletradius=@($arm_r - 0.5)
+        circle name=ArmPivotBore mode=cr centre=(0, 0) radius=@($sleeve_od / 2)
+        circle name=ArmIdlerBore mode=cr centre=(0, $arm_len) radius=@($pin_shank_dia / 2)
+    endsketch
+
+    extrude profile=#ArmProfile distance=$arm_thk mode=add
+
+    tag name=ArmTop sel=faces.top[0]
+    tag name=ArmBottom sel=faces.bottom[0]
+endpart
+
+// 4. Grooved Drive Pulley (hub seats on base; groove aligned to belt plane)
+part name=DrivePulley material="Aluminium"
+    .rx = 90
+    .translate = ((0, 0, $base_thk))
+
+    params r_bore=@($drive_bore_dia / 2)
+    params r_hub=@($drive_hub_dia / 2)
+    params r_root=@($drive_root_dia / 2)
+    params r_od=@($drive_od / 2)
+    params h0=$drive_hub_h
+    params y_f1=@($h0 + $groove_flange)
+    params y_mid=@($h0 + $pulley_width / 2)
+    params y_g1=@($y_mid - $groove_root_w / 2)
+    params y_g2=@($y_mid + $groove_root_w / 2)
+    params y_f2=@($h0 + $pulley_width - $groove_flange)
+    params y_top=@($h0 + $pulley_width)
+
+    sketch name=DrivePulleyProfile
+        polygon pointlist=[($r_bore, 0), ($r_hub, 0), ($r_hub, $h0), ($r_od, $h0), ($r_od, $y_f1), ($r_root, $y_g1), ($r_root, $y_g2), ($r_od, $y_f2), ($r_od, $y_top), ($r_bore, $y_top)]
+    endsketch
+
+    revolve profile=#DrivePulleyProfile axis=((0, 1, 0)) angle=360 mode=add
+
+    tag name=DriveFront sel=faces.front[0]
+    tag name=DriveBack sel=faces.back[0]
+endpart
+
+// 5. Stepped Shoulder Pin (mounts in tensioner arm, carries idler pulley)
+part name=ShoulderPin material="Steel"
+    .rx = 90
+    .translate = (($idler_x, $idler_y, $arm_z))
+
+    params r_bore=@($pin_bore_dia / 2)
+    params r_shank=@($pin_shank_dia / 2)
+    params r_shld=@($pin_shoulder_dia / 2)
+    params r_jour=@($pin_journal_dia / 2)
+    params r_cap=@($pin_cap_dia / 2)
+    params y1=$arm_thk
+    params y2=@($arm_thk + $pin_shoulder_h)
+    params y3=@($arm_thk + $pin_shoulder_h + $pulley_width)
+    params y4=@($arm_thk + $pin_shoulder_h + $pulley_width + $pin_cap_h)
+
+    sketch name=PinProfile
+        polygon pointlist=[($r_bore, 0), ($r_shank, 0), ($r_shank, $y1), ($r_shld, $y1), ($r_shld, $y2), ($r_jour, $y2), ($r_jour, $y3), ($r_cap, $y3), ($r_cap, $y4), ($r_bore, $y4)]
+    endsketch
+
+    revolve profile=#PinProfile axis=((0, 1, 0)) angle=360 mode=add
+
+    tag name=PinFront sel=faces.front[0]
+    tag name=PinBack sel=faces.back[0]
+endpart
+
+// 6. Grooved Idler Pulley (mounted on shoulder pin journal, coplanar with drive pulley)
+part name=IdlerPulley material="Aluminium"
+    .rx = 90
+    .translate = (($idler_x, $idler_y, $idler_z))
+
+    params r_bore=@($pin_journal_dia / 2)
+    params r_root=@($idler_root_dia / 2)
+    params r_od=@($idler_od / 2)
+    params y_mid=@($pulley_width / 2)
+    params y_g1=@($y_mid - $groove_root_w / 2)
+    params y_g2=@($y_mid + $groove_root_w / 2)
+    params y_f2=@($pulley_width - $groove_flange)
+
+    sketch name=IdlerPulleyProfile
+        polygon pointlist=[($r_bore, 0), ($r_od, 0), ($r_od, $groove_flange), ($r_root, $y_g1), ($r_root, $y_g2), ($r_od, $y_f2), ($r_od, $pulley_width), ($r_bore, $pulley_width)]
+    endsketch
+
+    revolve profile=#IdlerPulleyProfile axis=((0, 1, 0)) angle=360 mode=add
+
+    tag name=IdlerFront sel=faces.front[0]
+    tag name=IdlerBack sel=faces.back[0]
+endpart
