@@ -1432,6 +1432,29 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "se-38880": {
+      "env": "Assy",
+      "name": "Parametric Steel-and-Hardwood Drawer Workbench Assembly",
+      "description": "Two-drawer workbench with a tubular frame, folded trays and paired slide rails. Switch compact_cfg to change the top, side gaps and upper drawer extension. Geometry study only, without load ratings.",
+      "markdown": null,
+      "file": "Samples/FCL/se-38880-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/se-38880-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "FurnitureDesign"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }
