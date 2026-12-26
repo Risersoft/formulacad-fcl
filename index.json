@@ -2035,6 +2035,28 @@
       "sortOrder": null,
       "series": "mechanical",
       "featureOrder": null
+    },
+    "se-1877": {
+      "env": "Assy",
+      "name": "Parametric Helical Stair-Lift Guide Rail and Stanchion Assembly",
+      "description": "A multi-component Assembly featuring a continuous swept circular steel guide-rail tube following a smooth quarter-turn helical curve (rail_radius, rise_height, turn_angle_deg), four floor-mounted tubular stanchions with bolted base plates and rail-saddle clamps spaced along the helix, and a simplified rail-riding carriage sleeve positioned by a carriage_pos travel ratio. Suggested finishes: powder-coated steel stanchions, brushed steel guide rail, and anodized aluminum carriage block. Layout study only, without tube-bending springback or lift-load verification.",
+      "markdown": null,
+      "file": "Samples/FCL/se-1877-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/se-1877-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-26T21:06:31.114791+00:00",
+      "sortOrder": null,
+      "series": "machinery",
+      "featureOrder": null
     }
   }
 }
