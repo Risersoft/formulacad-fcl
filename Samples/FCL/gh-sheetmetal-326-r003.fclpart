@@ -1,0 +1,87 @@
+#Env Part
+
+// Parametric single-piece sheet-metal cover panel with four perimeter return flanges,
+// 45-degree mitered corner reliefs, and formula-spaced mounting-hole arrays.
+
+param panel_width:number=600 input=true name="Panel Width" group="Panel Dimensions" unit="mm" min=250 max=2400 step=10 order=1
+param panel_height:number=450 input=true name="Panel Height" group="Panel Dimensions" unit="mm" min=250 max=2400 step=10 order=2
+param sheet_thickness:number=2.0 input=true name="Sheet Thickness" group="Sheet Metal" unit="mm" min=0.8 max=5.0 step=0.2 order=3
+param bend_radius:number=3.0 input=true name="Inside Bend Radius" group="Flange & Bend" unit="mm" min=1.0 max=8.0 step=0.5 order=4
+param flange_depth:number=35 input=true name="Flange Depth" group="Flange & Bend" unit="mm" min=25 max=120 step=1 order=5
+param k_factor:number=0.42 input=true name="Bend K-Factor" group="Sheet Metal" min=0.2 max=0.5 step=0.01 order=6
+param hole_dia:number=6.0 input=true name="Mounting Hole Diameter" group="Mounting Holes" unit="mm" min=3.0 max=8.0 step=0.5 order=7
+param max_hole_pitch:number=160 input=true name="Max Hole Pitch" group="Mounting Holes" unit="mm" min=60 max=300 step=10 order=8
+param hole_end_margin:number=40 input=true name="Hole End Margin" group="Mounting Holes" unit="mm" min=20 max=60 step=5 order=9
+
+// Derived bend setbacks, corner reliefs, and straight flange dimensions
+params bend_setback:number=@($bend_radius + $sheet_thickness)
+params flange_straight:number=@($flange_depth - $bend_setback)
+params corner_gap:number=@Max(1.5, $sheet_thickness)
+params corner_relief:number=@($bend_setback + $corner_gap)
+
+params base_width:number=@($panel_width - 2 * $bend_setback)
+params base_height:number=@($panel_height - 2 * $bend_setback)
+params hw:number=@($base_width / 2)
+params hh:number=@($base_height / 2)
+
+params flange_w_horiz:number=@($base_width - 2 * $corner_relief)
+params flange_w_vert:number=@($base_height - 2 * $corner_relief)
+
+// Derived mounting-hole array spacing along horizontal and vertical flanges
+params hole_r:number=@($hole_dia / 2)
+params hole_y:number=@($flange_straight / 2)
+
+params span_horiz:number=@Max(1, $flange_w_horiz - 2 * $hole_end_margin)
+params hole_qty_horiz:number=@(1 + @Max(1, @Ceiling($span_horiz / $max_hole_pitch)))
+params hole_pitch_horiz:number=@($span_horiz / ($hole_qty_horiz - 1))
+
+params span_vert:number=@Max(1, $flange_w_vert - 2 * $hole_end_margin)
+params hole_qty_vert:number=@(1 + @Max(1, @Ceiling($span_vert / $max_hole_pitch)))
+params hole_pitch_vert:number=@($span_vert / ($hole_qty_vert - 1))
+
+// Base cover panel blank with 45-degree mitered corner reliefs
+sketch name=BaseSketch
+  pline closed=true pointlist=[
+    (-$hw + $corner_relief, -$hh),
+    ($hw - $corner_relief, -$hh),
+    ($hw, -$hh + $corner_relief),
+    ($hw, $hh - $corner_relief),
+    ($hw - $corner_relief, $hh),
+    (-$hw + $corner_relief, $hh),
+    (-$hw, $hh - $corner_relief),
+    (-$hw, -$hh + $corner_relief)
+  ]
+endsketch
+
+sheetmetal name=BasePanel profile=#BaseSketch thickness=$sheet_thickness density=7850
+
+// Four perimeter 90-degree return flanges bent downward
+flange name=FlangeFront parent=#BasePanel edge="faces.top[0].edges.front[0]" angle=90 direction="down" length=$flange_straight radius=$bend_radius kfactor=$k_factor
+flange name=FlangeBack parent=#BasePanel edge="faces.top[0].edges.back[0]" angle=90 direction="down" length=$flange_straight radius=$bend_radius kfactor=$k_factor
+flange name=FlangeLeft parent=#BasePanel edge="faces.top[0].edges.left[0]" angle=90 direction="down" length=$flange_straight radius=$bend_radius kfactor=$k_factor
+flange name=FlangeRight parent=#BasePanel edge="faces.top[0].edges.right[0]" angle=90 direction="down" length=$flange_straight radius=$bend_radius kfactor=$k_factor
+
+// Mounting-hole arrays in each flange's retained local XY panel frame [0, edge_width] x [0, flange_straight]
+sketch name=HolesFrontSketch
+  circle mode=cr c=($hole_end_margin + ($index - 1)*$hole_pitch_horiz, $hole_y) r=$hole_r qty=$hole_qty_horiz
+endsketch
+
+extrude mode=cut name=CutHolesFront profile=#HolesFrontSketch distance=@(-$sheet_thickness) panel=#FlangeFront
+
+sketch name=HolesBackSketch
+  circle mode=cr c=($hole_end_margin + ($index - 1)*$hole_pitch_horiz, $hole_y) r=$hole_r qty=$hole_qty_horiz
+endsketch
+
+extrude mode=cut name=CutHolesBack profile=#HolesBackSketch distance=@(-$sheet_thickness) panel=#FlangeBack
+
+sketch name=HolesLeftSketch
+  circle mode=cr c=($hole_end_margin + ($index - 1)*$hole_pitch_vert, $hole_y) r=$hole_r qty=$hole_qty_vert
+endsketch
+
+extrude mode=cut name=CutHolesLeft profile=#HolesLeftSketch distance=@(-$sheet_thickness) panel=#FlangeLeft
+
+sketch name=HolesRightSketch
+  circle mode=cr c=($hole_end_margin + ($index - 1)*$hole_pitch_vert, $hole_y) r=$hole_r qty=$hole_qty_vert
+endsketch
+
+extrude mode=cut name=CutHolesRight profile=#HolesRightSketch distance=@(-$sheet_thickness) panel=#FlangeRight
