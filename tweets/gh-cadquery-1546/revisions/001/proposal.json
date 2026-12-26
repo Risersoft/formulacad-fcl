@@ -1,0 +1,74 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": true,
+  "context": {
+    "source": {
+      "provider": "GitHub Issues",
+      "id": "gh-cadquery-1546",
+      "text": "",
+      "query": "",
+      "retrievedAt": "0001-01-01T00:00:00+00:00",
+      "createdAt": null,
+      "likes": 0,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": false
+    },
+    "selection": {
+      "sampleIdentity": "",
+      "sampleReason": "None of the eligible bundled or repository samples depict a hinged electrical enclosure and door assembly (the existing hinged panel cabinet sample is unavailable, and eligible samples cover buildings, consumer organizers, machining/FEM fixtures, and sculptural forms), so a new readable Assembly model is warranted.",
+      "name": "Parametric Hinged Enclosure Door and Frame Assembly",
+      "sourceId": "gh-cadquery-1546",
+      "reason": "This GitHub issue (4 comments, highest engagement among supplied issue candidates) centers on making code-first enclosure door assembly examples easier to read and maintain. It maps directly to the underrepresented electrical equipment and enclosures focus area and showcases how FormulaCAD\u0027s inline Assembly syntax, Sketch profiles, and Formulas keep multi-component enclosure geometry concise and self-documenting.",
+      "cadIdea": "Build a multi-component hinged cabinet enclosure assembly inline in Assembly with named parameters for cabinet width (320 mm), height (420 mm), depth (180 mm), wall thickness (2.5 mm), and door opening angle (0 to 110 deg). Include four components: a flanged enclosure body with perimeter return lip and four rear mounting bosses, a reinforced swing door panel with a perimeter stiffening flange and latch cutout, twin knuckle hinge leaves bridged by a pivot pin, and an internal quarter-turn latch cam linked to the door rotation. Static packaging and clearance study only; no ingress protection or structural rating is claimed.",
+      "environment": "Assembly"
+    },
+    "hashtags": [],
+    "previewFailure": "Native CAD preview rendering failed (FormatException)."
+  },
+  "existingSample": null,
+  "version": 1,
+  "id": "gh-cadquery-1546",
+  "revision": 1,
+  "sourceId": "gh-cadquery-1546",
+  "text": "Swing the door 0\u2013110\u00B0 to check clearances as the quarter-turn latch cam flips with it. Resize cabinet dimensions or wall thickness, then explore the live assembly. #FormulaCAD #CAD #SheetMetal https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gh-cadquery-1546 https://github.com/CadQuery/cadquery/issues/1546",
+  "notes": "Automated preparation; independent Codex review pending. Selection: This GitHub issue (4 comments, highest engagement among supplied issue candidates) centers on making code-first enclosure door assembly examples easier to read and maintain. It maps directly to the underrepresented electrical equipment and enclosures focus area and showcases how FormulaCAD\u0027s inline Assembly syntax, Sketch profiles, and Formulas keep multi-component enclosure geometry concise and self-documenting.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Hinged Enclosure Door and Frame Assembly",
+    "description": "Build a multi-component hinged cabinet enclosure assembly inline in Assembly with named parameters for cabinet width (320 mm), height (420 mm), depth (180 mm), wall thickness (2.5 mm), and door opening angle (0 to 110 deg). Include four components: a flanged enclosure body with perimeter return lip and four rear mounting bosses, a reinforced swing door panel with a perimeter stiffening flange and latch cutout, twin knuckle hinge leaves bridged by a pivot pin, and an internal quarter-turn latch cam linked to the door rotation. Static packaging and clearance study only; no ingress protection or structural rating is claimed.",
+    "markdown": null,
+    "file": "Samples/FCL/gh-cadquery-1546-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gh-cadquery-1546-r001.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CAD",
+      "SheetMetal"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [],
+  "sha256": {
+    "Samples/FCL/gh-cadquery-1546-r001.fclasm": "adcd7759f622a7df7c3dc7cf4cb388812412cbb97ed50fe1cc0c182ae2b7b2f2",
+    "Samples/FCL/.formulacad/gh-cadquery-1546-r001.fclasm/manifest.json": "205fd5bce23d13a4250ccd7e6346bee313a3cf68ce9e7f11a2c7a181e44d6588",
+    "Samples/FCL/.formulacad/gh-cadquery-1546-r001.fclasm/build.zip": "3e0244a1fafd0caa115b3d785605aed9d61e08f99bb65baccd51f5f40656dc6d",
+    "Samples/FCL/.formulacad/gh-cadquery-1546-r001.fclasm/cache.zip": "7a90e559b458d36c5c9ada9f75b0665635f3384fa81cd9bd1a8298aaae2081c2"
+  },
+  "createdAt": "2026-12-26T00:50:44.6158182+00:00"
+}
