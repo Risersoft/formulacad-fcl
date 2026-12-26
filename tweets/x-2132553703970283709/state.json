@@ -3,8 +3,17 @@
   "id": "x-2132553703970283709",
   "currentRevision": 3,
   "revisionHash": "4bd04762077ea5612bddab75db77e4c66b7e03ca7a0799cdafe55a41332ae2d5",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 3,
+      "revisionHash": "4bd04762077ea5612bddab75db77e4c66b7e03ca7a0799cdafe55a41332ae2d5",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the 16 mm collar, 35 mm projection, gusset and countersunk mounting holes. Fit to a specific appliance is unverified.",
+      "reviewedAt": "2026-12-26T05:22:06.1669276+00:00"
+    }
+  ],
   "approval": null,
   "galleryRevision": {
     "revision": 3,
