@@ -3,8 +3,17 @@
   "id": "x-2135343849094648072",
   "currentRevision": 1,
   "revisionHash": "1e30638e471178b4f3e34cdb38b7fd4d44fa1dc9e1112e25b95d88416d375e8c",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "1e30638e471178b4f3e34cdb38b7fd4d44fa1dc9e1112e25b95d88416d375e8c",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the live impeller, revolved hub and eight curved fins against the source and preview.",
+      "reviewedAt": "2026-12-26T05:08:49.2797146+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
