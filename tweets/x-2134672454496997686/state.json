@@ -3,8 +3,17 @@
   "id": "x-2134672454496997686",
   "currentRevision": 3,
   "revisionHash": "d10002e546aaeb4b2e49261bc02e585f7ba6f9dacbb881eed83bb51600f5d442",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 3,
+      "revisionHash": "d10002e546aaeb4b2e49261bc02e585f7ba6f9dacbb881eed83bb51600f5d442",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the slider at mid and full extension over the 20 mm slot range. Print clearance is nominal.",
+      "reviewedAt": "2026-12-26T05:22:46.1114767+00:00"
+    }
+  ],
   "approval": null,
   "galleryRevision": {
     "revision": 3,
