@@ -3,7 +3,7 @@
   "id": "se-38880",
   "currentRevision": 3,
   "revisionHash": "659d4d3cefc7661d5acfc96d9458466f7a5edd96fc1a9b0be15ab490fd056574",
-  "status": "pendingReview",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 2,
@@ -12,6 +12,14 @@
       "decision": "accepted",
       "comment": "Checked both bench sizes, drawer travel, side gaps and nominal rail overlap. No load rating.",
       "reviewedAt": "2026-12-26T05:23:30.7801268+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "659d4d3cefc7661d5acfc96d9458466f7a5edd96fc1a9b0be15ab490fd056574",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the default layer repair, unchanged mesh geometry, block and flat-pattern retention, and unchanged FCL, images and caption against revision 2.",
+      "reviewedAt": "2026-12-26T10:24:33.7967091+00:00"
     }
   ],
   "approval": null,
