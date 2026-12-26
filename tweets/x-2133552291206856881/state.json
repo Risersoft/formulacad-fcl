@@ -3,8 +3,17 @@
   "id": "x-2133552291206856881",
   "currentRevision": 1,
   "revisionHash": "b8527d74567cd73cbde09eb0240083e1e567e58c4be44104a71cea2dfc6ab422",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "b8527d74567cd73cbde09eb0240083e1e567e58c4be44104a71cea2dfc6ab422",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the wheelbase and radius controls, frame and radial wheel cutouts in the published concept.",
+      "reviewedAt": "2026-12-26T05:09:10.3707125+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
