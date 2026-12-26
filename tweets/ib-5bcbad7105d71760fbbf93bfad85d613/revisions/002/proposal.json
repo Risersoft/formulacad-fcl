@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "ib-5bcbad7105d71760fbbf93bfad85d613",
+  "revision": 2,
+  "sourceId": "ib-heavy-engineering/crawler-undercarriage-systems-for-construction-and-mining-machinery",
+  "text": "Stretch a crawler frame and watch the track follow. Five lower rollers become seven, the idler fork extends 45 mm and the loop grows from 28 shoes to 34. #FormulaCAD #HeavyEquipment https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/ib-5bcbad7105d71760fbbf93bfad85d613 https://indiabuild.wiki/heavy-engineering/crawler-undercarriage-systems-for-construction-and-mining-machinery",
+  "notes": "Checked both track lengths, roller counts and fork extension. The shoe loop illustrates layout without simulating tooth contact.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cutaway Crawler Track Undercarriage Assembly",
+    "description": "Crawler cutaway with return rollers, spring pocket and idler fork. Switch config_mode from 1 to 2 to widen the shoes and extend the frame. The shoe path is illustrative and does not simulate chain engagement.",
+    "markdown": null,
+    "file": "Samples/FCL/ib-5bcbad7105d71760fbbf93bfad85d613-r002.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/ib-5bcbad7105d71760fbbf93bfad85d613-r002.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "HeavyEquipment"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/ib-5bcbad7105d71760fbbf93bfad85d613/revisions/002/images/01.png",
+    "tweets/ib-5bcbad7105d71760fbbf93bfad85d613/revisions/002/images/02.png"
+  ],
+  "sha256": {
+    "Samples/FCL/ib-5bcbad7105d71760fbbf93bfad85d613-r002.fclasm": "26994f331c70364a2d2f4ba6da851f8e504a3e3af839b95c9f4f84c1d5c16b37",
+    "Samples/FCL/.formulacad/ib-5bcbad7105d71760fbbf93bfad85d613-r002.fclasm/manifest.json": "a46954796b03c83b6b65b8838fcc1bed7e90e3736956d515e6e46f01188655d9",
+    "Samples/FCL/.formulacad/ib-5bcbad7105d71760fbbf93bfad85d613-r002.fclasm/build.zip": "ce0179e662e560912fdd59bd9eee7743b75bbc1e40e89f680a980f6610f64d5e",
+    "Samples/FCL/.formulacad/ib-5bcbad7105d71760fbbf93bfad85d613-r002.fclasm/cache.zip": "280ffcc0806c51dc50a18aba270570ca8e68995729f7f7d52ef1f54154f84780",
+    "Samples/FCL/.formulacad/ib-5bcbad7105d71760fbbf93bfad85d613-r002.fclasm/thumb.png": "51e92baf5dc66b88eeeb76b53464035b34c458b95deaa897f116119b9cd92bf5",
+    "tweets/ib-5bcbad7105d71760fbbf93bfad85d613/revisions/002/images/01.png": "51e92baf5dc66b88eeeb76b53464035b34c458b95deaa897f116119b9cd92bf5",
+    "tweets/ib-5bcbad7105d71760fbbf93bfad85d613/revisions/002/images/02.png": "85099a2d7f5fd27161a01cf351cdc7b1e4c8cf614687feecaa6f40cf429116f0"
+  },
+  "createdAt": "2026-12-26T05:17:02.290458+00:00"
+}

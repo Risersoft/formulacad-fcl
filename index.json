@@ -1478,6 +1478,29 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "ib-5bcbad7105d71760fbbf93bfad85d613": {
+      "env": "Assy",
+      "name": "Parametric Cutaway Crawler Track Undercarriage Assembly",
+      "description": "Crawler cutaway with return rollers, spring pocket and idler fork. Switch config_mode from 1 to 2 to widen the shoes and extend the frame. The shoe path is illustrative and does not simulate chain engagement.",
+      "markdown": null,
+      "file": "Samples/FCL/ib-5bcbad7105d71760fbbf93bfad85d613-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/ib-5bcbad7105d71760fbbf93bfad85d613-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "HeavyEquipment"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }
