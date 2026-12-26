@@ -3,8 +3,17 @@
   "id": "gh-cadquery-1546",
   "currentRevision": 3,
   "revisionHash": "a6a58861f5a330e88280d5e9337970b1960a6b67cc55f9a1fd3a4c06bd1b9a53",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 3,
+      "revisionHash": "a6a58861f5a330e88280d5e9337970b1960a6b67cc55f9a1fd3a4c06bd1b9a53",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the hinge and quarter-turn cam with the door closed and open to 110 degrees. Static positions only.",
+      "reviewedAt": "2026-12-26T05:25:47.3304313+00:00"
+    }
+  ],
   "approval": null,
   "galleryRevision": {
     "revision": 3,
