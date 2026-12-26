@@ -1,11 +1,12 @@
 {
   "version": 1,
   "id": "x-2133853527344890266",
-  "currentRevision": 1,
-  "revisionHash": "cdbfba82e4849f4879eef20073c69d199b7bf024477e2fe19c0be6b400a93723",
+  "currentRevision": 2,
+  "revisionHash": "84844608ebc0e7b5162efc282da5e14a60d8311d0bfcb370f1c85149c6abb907",
   "status": "pendingReview",
   "reviews": [],
   "approval": null,
+  "galleryApproval": null,
   "publication": {
     "attempts": []
   }
