@@ -3,8 +3,17 @@
   "id": "x-2135096255714136338",
   "currentRevision": 3,
   "revisionHash": "9a9532e39f703418e0e956b30e1bc0949ceb02f82b163b1c5914772f85ef2e73",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 3,
+      "revisionHash": "9a9532e39f703418e0e956b30e1bc0949ceb02f82b163b1c5914772f85ef2e73",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the 35 mm bore and a 36 mm variant. Shaft radius follows the bore with 0.02 mm nominal radial clearance. No load rating.",
+      "reviewedAt": "2026-12-26T05:22:27.7152823+00:00"
+    }
+  ],
   "approval": null,
   "galleryRevision": {
     "revision": 3,
