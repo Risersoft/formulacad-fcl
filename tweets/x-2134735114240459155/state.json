@@ -3,7 +3,7 @@
   "id": "x-2134735114240459155",
   "currentRevision": 3,
   "revisionHash": "2f4748a33e2a0e3ffd1bb6621eadefe5c8291cbf1a0182e9872ccb3fbcdbe17c",
-  "status": "pendingReview",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 2,
@@ -12,6 +12,14 @@
       "decision": "accepted",
       "comment": "Verified the recovered native model, folded sides, tab holes and vent array in both views. Fabrication allowances need separate validation.",
       "reviewedAt": "2026-12-26T05:08:29.6935795+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "2f4748a33e2a0e3ffd1bb6621eadefe5c8291cbf1a0182e9872ccb3fbcdbe17c",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the default layer repair, unchanged mesh geometry, block and flat-pattern retention, and unchanged FCL, images and caption against revision 2.",
+      "reviewedAt": "2026-12-26T10:25:36.082865+00:00"
     }
   ],
   "approval": null,
