@@ -2057,6 +2057,28 @@
       "sortOrder": null,
       "series": "machinery",
       "featureOrder": null
+    },
+    "ib-6aee69e4e7b0fa3dd55ff4b64a60b39d": {
+      "env": "Assy",
+      "name": "Parametric Extruded-Heatsink Variable Frequency Drive Enclosure Assembly",
+      "description": "A multi-component Assembly built around a rear extruded aluminum multi-fin heatsink with panel mounting flanges, a folded sheet-metal vented upper shroud with side cooling slots, twin bottom axial fan housings with intake grilles, a front polymer keypad bezel, and a recessed lower insulated terminal barrier block with copper lugs. Formula parameters drive_width_mm (140 vs 190 mm), fin_count, and cover_offset_mm (0 mm assembled vs 80 mm inspection view) rescale the enclosure cleanly. Illustrative packaging study only, without thermal or electrical rating.",
+      "markdown": null,
+      "file": "Samples/FCL/ib-6aee69e4e7b0fa3dd55ff4b64a60b39d-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/ib-6aee69e4e7b0fa3dd55ff4b64a60b39d-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-26T21:41:57.7270046+00:00",
+      "sortOrder": null,
+      "series": "electrical",
+      "featureOrder": null
     }
   }
 }

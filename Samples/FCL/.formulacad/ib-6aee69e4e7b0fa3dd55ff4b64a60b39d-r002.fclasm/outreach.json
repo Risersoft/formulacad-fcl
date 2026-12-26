@@ -1,0 +1,75 @@
+{
+  "sourceUrl": "https://indiabuild.wiki/power-energy/variable-frequency-drives-vfds-and-motor-drives",
+  "source": {
+    "provider": "IndiaBUILD",
+    "id": "ib-power-energy/variable-frequency-drives-vfds-and-motor-drives",
+    "text": "variable frequency drives vfds and motor drives",
+    "query": "stair",
+    "retrievedAt": "2026-12-26T20:45:22.8564014+00:00",
+    "createdAt": null,
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0,
+    "metricsAvailable": false
+  },
+  "selection": {
+    "series": "electrical",
+    "sampleIdentity": "",
+    "sampleReason": "Unlike empty sheet-metal cabinets and enclosure blanks in recent proposals, this VFD module combines an extruded finned heatsink, axial fans, terminal lugs, and a removable vented shroud.",
+    "name": "Parametric Extruded-Heatsink Variable Frequency Drive Enclosure Assembly",
+    "sourceId": "ib-power-energy/variable-frequency-drives-vfds-and-motor-drives",
+    "reason": "Addresses the underrepresented electrical equipment category with concrete industrial drive hardware from IndiaBUILD (no engagement metrics are available for IndiaBUILD candidates; chosen over generic cleantech topics for clear FCL manufacturability and zero transformer overlap). Showcases multi-component assembly, sketch-driven fin arrays, sheet-metal shroud folding, and formula-driven frame scaling.",
+    "cadIdea": "A multi-component Assembly built around a rear extruded aluminum multi-fin heatsink with panel mounting flanges, a folded sheet-metal vented upper shroud with side cooling slots, twin bottom axial fan housings with intake grilles, a front polymer keypad bezel, and a recessed lower insulated terminal barrier block with copper lugs. Formula parameters drive_width_mm (140 vs 190 mm), fin_count, and cover_offset_mm (0 mm assembled vs 80 mm inspection view) rescale the enclosure cleanly. Illustrative packaging study only, without thermal or electrical rating.",
+    "environment": "Assembly"
+  },
+  "hashtags": [
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2136824358614053165",
+        "2136614151061684641"
+      ],
+      "lastSeen": "2026-12-26T20:45:18.1614548+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Domains",
+      "sourceIds": [
+        "2136824358614053165"
+      ],
+      "lastSeen": "2026-12-26T20:45:18.1614548+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#DIY",
+      "sourceIds": [
+        "2136614151061684641"
+      ],
+      "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#FreeCAD",
+      "sourceIds": [
+        "2136614151061684641"
+      ],
+      "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Muse",
+      "sourceIds": [
+        "2136614151061684641"
+      ],
+      "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "previewFailure": ""
+}
