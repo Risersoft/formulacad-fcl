@@ -1524,6 +1524,29 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "x-2135270164820308338": {
+      "env": "Assy",
+      "name": "Parametric Cathedral Split-Shank Prong Ring Assembly",
+      "description": "Split-shank cathedral ring with a stepped gallery, notched seat and faceted centre stone. Switch config_preset between four and six prongs. Concept model with nominal clearances, for visual study only.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2135270164820308338-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2135270164820308338-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "JewelleryDesign"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }

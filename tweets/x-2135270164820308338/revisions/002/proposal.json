@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2135270164820308338",
+  "revision": 2,
+  "sourceId": "2135270164820308338",
+  "text": "Follow the split shoulders up to the stone. One preset pairs a 6.5 mm stone with four prongs. The other widens the band and sets six prongs around an 8.2 mm stone. #FormulaCAD #JewelleryDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2135270164820308338 https://x.com/i/web/status/2135270164820308338",
+  "notes": "Checked the split shoulders, seat clearance and four and six prong configurations. Visual study only.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cathedral Split-Shank Prong Ring Assembly",
+    "description": "Split-shank cathedral ring with a stepped gallery, notched seat and faceted centre stone. Switch config_preset between four and six prongs. Concept model with nominal clearances, for visual study only.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2135270164820308338-r002.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2135270164820308338-r002.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "JewelleryDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2135270164820308338/revisions/002/images/01.png",
+    "tweets/x-2135270164820308338/revisions/002/images/02.png"
+  ],
+  "sha256": {
+    "Samples/FCL/x-2135270164820308338-r002.fclasm": "2f1822302a132d459bd2990309011f0a8ccbf6d1702b031d1dd2b5753c3db3ec",
+    "Samples/FCL/.formulacad/x-2135270164820308338-r002.fclasm/manifest.json": "e5685de96e3e950422d105a8f93f449ea8b4de141ec8509b0f1fe4a111560b05",
+    "Samples/FCL/.formulacad/x-2135270164820308338-r002.fclasm/build.zip": "84ce167edd8488806c3207122fedb51895f7fb6aefed5b2bf5430e5937f7a80f",
+    "Samples/FCL/.formulacad/x-2135270164820308338-r002.fclasm/cache.zip": "deaf5b80f1049b28411404f06653be3262355c80be7c6799317795c8d26f0293",
+    "Samples/FCL/.formulacad/x-2135270164820308338-r002.fclasm/thumb.png": "4999828034627fb3636cbc96b4223563ff719c9bafd46ac677a464c36833b6b5",
+    "tweets/x-2135270164820308338/revisions/002/images/01.png": "4999828034627fb3636cbc96b4223563ff719c9bafd46ac677a464c36833b6b5",
+    "tweets/x-2135270164820308338/revisions/002/images/02.png": "a104f0ab37049146e543fa51c5fd7a1a253f48e21f39970418fdc15422d37bc5"
+  },
+  "createdAt": "2026-12-26T05:18:43.1340274+00:00"
+}
