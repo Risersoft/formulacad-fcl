@@ -42,10 +42,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-13T11:18:08+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-13T11:18:08.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "x-2132152175891742787": {
       "env": "Part",
@@ -68,10 +68,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-13T19:29:52+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-13T19:29:52.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "x-2131540012499882079": {
       "env": "Part",
@@ -94,10 +94,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-17T14:58:01+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-17T14:58:01.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "x-2132771463979794495": {
       "env": "Part",
@@ -120,10 +120,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-17T17:59:13+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-17T17:59:13.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "x-2132031747181457674": {
       "env": "Part",
@@ -146,10 +146,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-17T21:01:10+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-17T21:01:10.0000000Z",
-      "series": "consumer"
+      "series": "consumer",
+      "featureOrder": null
     },
     "x-2132555829840912472": {
       "env": "Part",
@@ -172,15 +172,15 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-18T06:19:41+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-18T06:19:41.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "virtual-pivot-monitor-tilt": {
       "env": "Assy",
       "name": "Virtual Pivot Monitor Tilt",
-      "description": "Parametric monitor mount concept with a 200 × 200 mm VESA plate and two pins following a curved guide centred on the lower rear edge. Shown at 20° tilt.",
+      "description": "Parametric monitor mount concept with a 200 \u00D7 200 mm VESA plate and two pins following a curved guide centred on the lower rear edge. Shown at 20\u00B0 tilt.",
       "markdown": null,
       "file": "Samples/FCL/virtual-pivot-monitor-tilt-finish.fclasm",
       "build": null,
@@ -198,10 +198,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-18T14:58:04+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-18T14:58:04.0000000Z",
-      "series": "consumer"
+      "series": "consumer",
+      "featureOrder": null
     },
     "x-2134051487861121202": {
       "env": "Assy",
@@ -224,10 +224,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-19T07:35:30+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-19T07:35:30.0000000Z",
-      "series": "consumer"
+      "series": "consumer",
+      "featureOrder": null
     },
     "gc-d8fd650e8950f143060b10ed008269cd": {
       "env": "Assy",
@@ -249,10 +249,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "machinery"
+      "series": "machinery",
+      "featureOrder": null
     },
     "se-65379": {
       "env": "Part",
@@ -274,10 +274,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "process"
+      "series": "process",
+      "featureOrder": null
     },
     "gc-9d4e9a04622c71c0b7479f748592f724": {
       "env": "Assy",
@@ -299,10 +299,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "machinery"
+      "series": "machinery",
+      "featureOrder": null
     },
     "x-2133620897625858545": {
       "env": "Assy",
@@ -324,10 +324,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "gh-sheetmetal-635": {
       "env": "Part",
@@ -349,10 +349,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "x-2133276301196763521": {
       "env": "Assy",
@@ -374,10 +374,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "consumer"
+      "series": "consumer",
+      "featureOrder": null
     },
     "gh-sheetmetal-643": {
       "env": "Part",
@@ -399,10 +399,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "se-65595": {
       "env": "Part",
@@ -424,10 +424,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "process"
+      "series": "process",
+      "featureOrder": null
     },
     "gh-freecad-28338": {
       "env": "Part",
@@ -449,10 +449,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "se-65685": {
       "env": "Assy",
@@ -474,10 +474,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "electrical"
+      "series": "electrical",
+      "featureOrder": null
     },
     "gc-13c685872eb48f6d0d48f986a6cb5a78": {
       "env": "Assy",
@@ -499,10 +499,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "gh-freecad-33405": {
       "env": "Assy",
@@ -524,10 +524,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "se-62926": {
       "env": "Part",
@@ -549,10 +549,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "gc-e312a2a6fe0f3dc35b7c891403b8175b": {
       "env": "Assy",
@@ -574,10 +574,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "x-2133635542658994560": {
       "env": "Assy",
@@ -599,10 +599,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "gh-sheetmetal-577": {
       "env": "Part",
@@ -624,10 +624,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "process"
+      "series": "process",
+      "featureOrder": null
     },
     "se-23865": {
       "env": "Assy",
@@ -649,10 +649,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "gc-d1949feb8932890f70febb35fd3f5db7": {
       "env": "Assy",
@@ -674,10 +674,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "process"
+      "series": "process",
+      "featureOrder": null
     },
     "se-65672": {
       "env": "Assy",
@@ -699,10 +699,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "se-31098": {
       "env": "Assy",
@@ -724,10 +724,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "infrastructure"
+      "series": "infrastructure",
+      "featureOrder": null
     },
     "gh-sheetmetal-616": {
       "env": "Part",
@@ -749,10 +749,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "se-54032": {
       "env": "Assy",
@@ -774,10 +774,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "x-2133580087417078197": {
       "env": "Assy",
@@ -799,10 +799,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "consumer"
+      "series": "consumer",
+      "featureOrder": null
     },
     "gc-de4df86b83ecd490e5f779ca32a090d3": {
       "env": "Assy",
@@ -824,10 +824,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "gh-sheetmetal-516": {
       "env": "Part",
@@ -849,10 +849,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "gh-freecad-18361": {
       "env": "Assy",
@@ -874,10 +874,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "se-43057": {
       "env": "Assy",
@@ -899,10 +899,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "gh-sheetmetal-391": {
       "env": "Part",
@@ -924,10 +924,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "electrical"
+      "series": "electrical",
+      "featureOrder": null
     },
     "x-2133967419915833769": {
       "env": "Assy",
@@ -949,10 +949,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "electrical"
+      "series": "electrical",
+      "featureOrder": null
     },
     "se-28089": {
       "env": "Assy",
@@ -974,10 +974,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "x-2133985066405577199": {
       "env": "Assy",
@@ -999,10 +999,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "machinery"
+      "series": "machinery",
+      "featureOrder": null
     },
     "gc-e8ffb9b11f660c2c9e3b8550d2837ed2": {
       "env": "Assy",
@@ -1024,10 +1024,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "x-2133876438126285165": {
       "env": "Part",
@@ -1049,10 +1049,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "machinery"
+      "series": "machinery",
+      "featureOrder": null
     },
     "se-55785": {
       "env": "Assy",
@@ -1074,10 +1074,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "se-65321": {
       "env": "Assy",
@@ -1099,10 +1099,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "process"
+      "series": "process",
+      "featureOrder": null
     },
     "gh-sheetmetal-633": {
       "env": "Part",
@@ -1124,10 +1124,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-20T13:28:53+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-20T13:28:53.0000000Z",
-      "series": "electrical"
+      "series": "electrical",
+      "featureOrder": null
     },
     "ib-b519e7965afb4ec3a268471ac2721c2d": {
       "env": "Assy",
@@ -1150,10 +1150,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-25T09:08:17+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-25T09:08:17.0000000Z",
-      "series": "machinery"
+      "series": "machinery",
+      "featureOrder": null
     },
     "bw-3798113c13efeab44cab4a60e49bf73a": {
       "env": "Assy",
@@ -1175,10 +1175,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-25T09:08:17+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-25T09:08:17.0000000Z",
-      "series": "machinery"
+      "series": "machinery",
+      "featureOrder": null
     },
     "ib-fdb78618799b11974bd26eb332d1d23c": {
       "env": "Assy",
@@ -1201,10 +1201,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-25T09:08:17+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-25T09:08:17.0000000Z",
-      "series": "process"
+      "series": "process",
+      "featureOrder": null
     },
     "bw-7c7aa86bca1c8a2aa38ae11efbd47693": {
       "env": "Assy",
@@ -1227,10 +1227,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-25T09:08:17+00:00",
       "sortOrder": null,
-      "featureOrder": 2,
-      "publishedAt": "2026-12-25T09:08:17.0000000Z",
-      "series": "process"
+      "series": "process",
+      "featureOrder": 2
     },
     "ib-5a12936ee69601fc75cb7fd46013c151": {
       "env": "Assy",
@@ -1253,10 +1253,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-25T09:08:17+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-25T09:08:17.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "bw-4aee5635ab518881ecba95608309a2f1": {
       "env": "Assy",
@@ -1278,10 +1278,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-25T09:08:17+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-25T09:08:17.0000000Z",
-      "series": "machinery"
+      "series": "machinery",
+      "featureOrder": null
     },
     "bw-c962707bb31bd6bc4c16b6f2194b45ff": {
       "env": "Assy",
@@ -1304,10 +1304,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-25T09:08:17+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-25T09:08:17.0000000Z",
-      "series": "process"
+      "series": "process",
+      "featureOrder": null
     },
     "bw-cf77f1431373f69fef0cc62fe19356fb": {
       "env": "Assy",
@@ -1329,10 +1329,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-25T09:08:17+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-25T09:08:17.0000000Z",
-      "series": "process"
+      "series": "process",
+      "featureOrder": null
     },
     "ib-f108c654b85c42a45835cba4e961c8dc": {
       "env": "Assy",
@@ -1355,10 +1355,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-25T09:08:17+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-25T09:08:17.0000000Z",
-      "series": "machinery"
+      "series": "machinery",
+      "featureOrder": null
     },
     "ib-b1f35b1fefc864e776a55be3abaca0e6": {
       "env": "Assy",
@@ -1381,10 +1381,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-25T09:08:17+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-25T09:08:17.0000000Z",
-      "series": "machinery"
+      "series": "machinery",
+      "featureOrder": null
     },
     "x-2134735114240459155": {
       "env": "Part",
@@ -1407,10 +1407,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T05:05:19+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-26T05:05:19.0000000Z",
-      "series": "electrical"
+      "series": "electrical",
+      "featureOrder": null
     },
     "gh-sheetmetal-326": {
       "env": "Part",
@@ -1433,10 +1433,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T05:06:37+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-26T05:06:37.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "x-2134555652962054371": {
       "env": "Assy",
@@ -1459,10 +1459,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T05:11:25+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-26T05:11:25.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "x-2132553703970283709": {
       "env": "Part",
@@ -1485,10 +1485,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T05:12:16+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-26T05:12:16.0000000Z",
-      "series": "consumer"
+      "series": "consumer",
+      "featureOrder": null
     },
     "x-2135096255714136338": {
       "env": "Assy",
@@ -1511,10 +1511,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T05:13:11+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-26T05:13:11.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "x-2134672454496997686": {
       "env": "Assy",
@@ -1537,10 +1537,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T05:14:03+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-26T05:14:03.0000000Z",
-      "series": "mechanical"
+      "series": "mechanical",
+      "featureOrder": null
     },
     "x-2136142302598902074": {
       "env": "Assy",
@@ -1563,10 +1563,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T05:14:54+00:00",
       "sortOrder": null,
-      "featureOrder": 1,
-      "publishedAt": "2026-12-26T05:14:54.0000000Z",
-      "series": "machinery"
+      "series": "machinery",
+      "featureOrder": 1
     },
     "se-38880": {
       "env": "Assy",
@@ -1588,10 +1588,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T05:15:43+00:00",
       "sortOrder": null,
-      "featureOrder": 3,
-      "publishedAt": "2026-12-26T05:15:43.0000000Z",
-      "series": "furniture"
+      "series": "furniture",
+      "featureOrder": 3
     },
     "x-2136227922344034710": {
       "env": "Assy",
@@ -1613,10 +1613,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T05:16:37+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-26T05:16:37.0000000Z",
-      "series": "machinery"
+      "series": "machinery",
+      "featureOrder": null
     },
     "ib-5bcbad7105d71760fbbf93bfad85d613": {
       "env": "Assy",
@@ -1638,22 +1638,22 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T05:17:35+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-26T05:17:35.0000000Z",
-      "series": "machinery"
+      "series": "machinery",
+      "featureOrder": null
     },
     "bw-8b9deb56c40d98d386fd312176d71819": {
       "env": "Assy",
       "name": "Parametric Cutaway Hydronic Air Handler Module Assembly",
       "description": "Hydronic air handler with removable panel, damper, filter, coil and centrifugal fan. Change config_idx to compare service and compact layouts. Illustrative coil connections and fan geometry. No airflow or capacity rating.",
       "markdown": null,
-      "file": "Samples/FCL/bw-8b9deb56c40d98d386fd312176d71819-r002.fclasm",
+      "file": "Samples/FCL/bw-8b9deb56c40d98d386fd312176d71819-r003.fclasm",
       "build": null,
       "native": null,
       "sourceHash": null,
       "buildId": null,
-      "image": "Samples/FCL/.formulacad/bw-8b9deb56c40d98d386fd312176d71819-r002.fclasm/thumb.png",
+      "image": "Samples/FCL/.formulacad/bw-8b9deb56c40d98d386fd312176d71819-r003.fclasm/thumb.png",
       "doc": null,
       "tags": [
         "FormulaCAD",
@@ -1663,10 +1663,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T05:18:24+00:00",
       "sortOrder": null,
-      "featureOrder": 4,
-      "publishedAt": "2026-12-26T05:18:24.0000000Z",
-      "series": "process"
+      "series": "process",
+      "featureOrder": 4
     },
     "x-2135270164820308338": {
       "env": "Assy",
@@ -1688,10 +1688,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T05:19:10+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-26T05:19:10.0000000Z",
-      "series": "jewellery"
+      "series": "jewellery",
+      "featureOrder": null
     },
     "x-2135801151182573688": {
       "env": "Assy",
@@ -1713,10 +1713,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T05:19:57+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-26T05:19:57.0000000Z",
-      "series": "machinery"
+      "series": "machinery",
+      "featureOrder": null
     },
     "gh-cadquery-1546": {
       "env": "Assy",
@@ -1739,10 +1739,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T05:20:46+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-26T05:20:46.0000000Z",
-      "series": "electrical"
+      "series": "electrical",
+      "featureOrder": null
     },
     "surya-lotus-pendant": {
       "env": "Assy",
@@ -1766,10 +1766,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T08:06:30+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-26T08:06:30Z",
-      "series": "jewellery"
+      "series": "jewellery",
+      "featureOrder": null
     },
     "nila-sapphire-ring": {
       "env": "Assy",
@@ -1793,10 +1793,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T08:06:30+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-26T08:06:30Z",
-      "series": "jewellery"
+      "series": "jewellery",
+      "featureOrder": null
     },
     "monsoon-pearl-jhumkas": {
       "env": "Assy",
@@ -1820,10 +1820,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T08:06:30+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-26T08:06:30Z",
-      "series": "jewellery"
+      "series": "jewellery",
+      "featureOrder": null
     },
     "eclipse-twin-orb-cuff": {
       "env": "Assy",
@@ -1847,10 +1847,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T08:06:30+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-26T08:06:30Z",
-      "series": "jewellery"
+      "series": "jewellery",
+      "featureOrder": null
     },
     "fern-emerald-brooch": {
       "env": "Assy",
@@ -1874,10 +1874,10 @@
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
+      "publishedAt": "2026-12-26T08:06:30+00:00",
       "sortOrder": null,
-      "featureOrder": null,
-      "publishedAt": "2026-12-26T08:06:30Z",
-      "series": "jewellery"
+      "series": "jewellery",
+      "featureOrder": null
     }
   }
 }

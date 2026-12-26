@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "bw-8b9deb56c40d98d386fd312176d71819",
+  "revision": 3,
+  "sourceId": "bw-item/hydronic-air-handler",
+  "text": "What fits behind the service panel? Follow the air path past the damper, filter and finned coil to the blower. Switch from a 920 mm cabinet to a 760 mm one to see what changes. #FormulaCAD #HVAC https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/bw-8b9deb56c40d98d386fd312176d71819 https://bomwiki.com/item/hydronic-air-handler",
+  "notes": "Checked the 920 and 760 mm cabinets, service panel positions and fan layout. No airflow or thermal rating.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cutaway Hydronic Air Handler Module Assembly",
+    "description": "Hydronic air handler with removable panel, damper, filter, coil and centrifugal fan. Change config_idx to compare service and compact layouts. Illustrative coil connections and fan geometry. No airflow or capacity rating.",
+    "markdown": null,
+    "file": "Samples/FCL/bw-8b9deb56c40d98d386fd312176d71819-r003.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/bw-8b9deb56c40d98d386fd312176d71819-r003.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "HVAC"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/bw-8b9deb56c40d98d386fd312176d71819/revisions/003/images/01.png",
+    "tweets/bw-8b9deb56c40d98d386fd312176d71819/revisions/003/images/02.png"
+  ],
+  "sha256": {
+    "Samples/FCL/bw-8b9deb56c40d98d386fd312176d71819-r003.fclasm": "b16a6c4827a3f230c8b857a0b7c171a6493099861d534dc5793003f4550af146",
+    "Samples/FCL/.formulacad/bw-8b9deb56c40d98d386fd312176d71819-r003.fclasm/manifest.json": "ad6299336a32534f073b077067af27621a43c25c8cb5b32b32aadaef37c9948d",
+    "Samples/FCL/.formulacad/bw-8b9deb56c40d98d386fd312176d71819-r003.fclasm/build.zip": "0ccdaa7da5cab107726b29a14934ac1ce275fcf12ad6b5966a06ed47dacd507e",
+    "Samples/FCL/.formulacad/bw-8b9deb56c40d98d386fd312176d71819-r003.fclasm/cache.zip": "9dfec74bf3432726ef0ad2b5904e55ab5fb30f4941b0e86827a7077250efc2a4",
+    "Samples/FCL/.formulacad/bw-8b9deb56c40d98d386fd312176d71819-r003.fclasm/thumb.png": "05b783747f00b0658654cc6784189496d65925c8b63562b5a81e76734ead00b1",
+    "tweets/bw-8b9deb56c40d98d386fd312176d71819/revisions/003/images/01.png": "05b783747f00b0658654cc6784189496d65925c8b63562b5a81e76734ead00b1",
+    "tweets/bw-8b9deb56c40d98d386fd312176d71819/revisions/003/images/02.png": "65e52e6dc86b0db301dd8b9f1f2e60fb2f264b39d4a0496d844d2e4456b34561"
+  },
+  "createdAt": "2026-12-26T10:21:50.8942731+00:00"
+}

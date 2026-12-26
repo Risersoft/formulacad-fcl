@@ -1,9 +1,9 @@
 {
   "version": 1,
   "id": "bw-8b9deb56c40d98d386fd312176d71819",
-  "currentRevision": 2,
-  "revisionHash": "84a0583dae91f1ddd398de78dd3ad547715d6a712b1378ae1c68f417757f44f2",
-  "status": "readyForApproval",
+  "currentRevision": 3,
+  "revisionHash": "49810d61b36fe3346557e8fde2df69552e519ff0b7d80920dfa90238a27a0f1b",
+  "status": "pendingReview",
   "reviews": [
     {
       "revision": 2,
@@ -16,8 +16,8 @@
   ],
   "approval": null,
   "galleryRevision": {
-    "revision": 2,
-    "revisionHash": "84a0583dae91f1ddd398de78dd3ad547715d6a712b1378ae1c68f417757f44f2"
+    "revision": 3,
+    "revisionHash": "49810d61b36fe3346557e8fde2df69552e519ff0b7d80920dfa90238a27a0f1b"
   },
   "galleryApproval": null,
   "publication": {
