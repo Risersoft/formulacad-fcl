@@ -3,8 +3,17 @@
   "id": "x-2135835760083263555",
   "currentRevision": 1,
   "revisionHash": "d2ffe0eae025377dd78c5cddaa40f4cd4b2163f0f37795085a1683657aec4320",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "d2ffe0eae025377dd78c5cddaa40f4cd4b2163f0f37795085a1683657aec4320",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the radial cylinder pattern and cooling fins in the compact FCL source and linked model.",
+      "reviewedAt": "2026-12-26T05:10:30.5625912+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
