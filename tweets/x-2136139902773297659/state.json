@@ -3,8 +3,17 @@
   "id": "x-2136139902773297659",
   "currentRevision": 1,
   "revisionHash": "7b41d7a0207613c19f53f99bb517fa3dcdc3e1a1f6fe3631f67292bf0cbe045c",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "7b41d7a0207613c19f53f99bb517fa3dcdc3e1a1f6fe3631f67292bf0cbe045c",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the four A3 drawing sheets and reviewed the published plan and section image.",
+      "reviewedAt": "2026-12-26T05:10:11.2322318+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
