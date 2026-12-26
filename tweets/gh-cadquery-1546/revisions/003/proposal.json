@@ -1,0 +1,80 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "source": {
+      "provider": "GitHub Issues",
+      "id": "gh-cadquery-1546",
+      "text": "",
+      "query": "",
+      "retrievedAt": "0001-01-01T00:00:00+00:00",
+      "createdAt": null,
+      "likes": 0,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": false
+    },
+    "selection": {
+      "sampleIdentity": "",
+      "sampleReason": "None of the eligible bundled or repository samples depict a hinged electrical enclosure and door assembly (the existing hinged panel cabinet sample is unavailable, and eligible samples cover buildings, consumer organizers, machining/FEM fixtures, and sculptural forms), so a new readable Assembly model is warranted.",
+      "name": "Parametric Hinged Enclosure Door and Frame Assembly",
+      "sourceId": "gh-cadquery-1546",
+      "reason": "This GitHub issue (4 comments, highest engagement among supplied issue candidates) centers on making code-first enclosure door assembly examples easier to read and maintain. It maps directly to the underrepresented electrical equipment and enclosures focus area and showcases how FormulaCAD\u0027s inline Assembly syntax, Sketch profiles, and Formulas keep multi-component enclosure geometry concise and self-documenting.",
+      "cadIdea": "Build a multi-component hinged cabinet enclosure assembly inline in Assembly with named parameters for cabinet width (320 mm), height (420 mm), depth (180 mm), wall thickness (2.5 mm), and door opening angle (0 to 110 deg). Include four components: a flanged enclosure body with perimeter return lip and four rear mounting bosses, a reinforced swing door panel with a perimeter stiffening flange and latch cutout, twin knuckle hinge leaves bridged by a pivot pin, and an internal quarter-turn latch cam linked to the door rotation. Static packaging and clearance study only; no ingress protection or structural rating is claimed.",
+      "environment": "Assembly"
+    },
+    "hashtags": [],
+    "previewFailure": "Native CAD preview rendering failed (FormatException)."
+  },
+  "existingSample": null,
+  "version": 1,
+  "id": "gh-cadquery-1546",
+  "revision": 3,
+  "sourceId": "gh-cadquery-1546",
+  "text": "Swing the door 0\u2013110\u00B0 to check clearances as the quarter-turn latch cam flips with it. Resize cabinet dimensions or wall thickness, then explore the live assembly. #FormulaCAD #CAD #SheetMetal https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gh-cadquery-1546 https://github.com/CadQuery/cadquery/issues/1546",
+  "notes": "Checked the hinge and quarter-turn cam with the door closed and open to 110 degrees. Static positions only.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Hinged Enclosure Door and Frame Assembly",
+    "description": "Hinged enclosure with a folded door, frame, hinge pins and a rotating cam. Compare the closed door with a 110 degree open position. Check intermediate clearances before fabrication.",
+    "markdown": null,
+    "file": "Samples/FCL/gh-cadquery-1546-r003.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gh-cadquery-1546-r003.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CAD",
+      "SheetMetal"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gh-cadquery-1546/revisions/003/images/01.png",
+    "tweets/gh-cadquery-1546/revisions/003/images/02.png"
+  ],
+  "sha256": {
+    "Samples/FCL/gh-cadquery-1546-r003.fclasm": "adcd7759f622a7df7c3dc7cf4cb388812412cbb97ed50fe1cc0c182ae2b7b2f2",
+    "Samples/FCL/.formulacad/gh-cadquery-1546-r003.fclasm/manifest.json": "6866c5f96ffcaaa3386e13bab3ff94e0b57764fed5fcf520ba65ca408513e16a",
+    "Samples/FCL/.formulacad/gh-cadquery-1546-r003.fclasm/build.zip": "3e0244a1fafd0caa115b3d785605aed9d61e08f99bb65baccd51f5f40656dc6d",
+    "Samples/FCL/.formulacad/gh-cadquery-1546-r003.fclasm/cache.zip": "7a90e559b458d36c5c9ada9f75b0665635f3384fa81cd9bd1a8298aaae2081c2",
+    "Samples/FCL/.formulacad/gh-cadquery-1546-r003.fclasm/thumb.png": "95d9bfc6f54ec9c96d5785e3dfc5f1cf6174944fed1bcb5de2bc66ce4ca5c74e",
+    "tweets/gh-cadquery-1546/revisions/003/images/01.png": "95d9bfc6f54ec9c96d5785e3dfc5f1cf6174944fed1bcb5de2bc66ce4ca5c74e",
+    "tweets/gh-cadquery-1546/revisions/003/images/02.png": "e8e7a044a5631cf122847f3caf0c7d2fcdab1894c1ab7d1130bb5cd70821021d"
+  },
+  "createdAt": "2026-12-26T05:20:20.000784+00:00"
+}

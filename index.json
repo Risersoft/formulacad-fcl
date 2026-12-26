@@ -1570,6 +1570,30 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "gh-cadquery-1546": {
+      "env": "Assy",
+      "name": "Parametric Hinged Enclosure Door and Frame Assembly",
+      "description": "Hinged enclosure with a folded door, frame, hinge pins and a rotating cam. Compare the closed door with a 110 degree open position. Check intermediate clearances before fabrication.",
+      "markdown": null,
+      "file": "Samples/FCL/gh-cadquery-1546-r003.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/gh-cadquery-1546-r003.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "CAD",
+        "SheetMetal"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }
