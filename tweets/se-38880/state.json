@@ -3,8 +3,17 @@
   "id": "se-38880",
   "currentRevision": 2,
   "revisionHash": "f4e81ee2a0bd93fd90a639497ad381ce1de80a325ffe145845a34801e23bc2e9",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "f4e81ee2a0bd93fd90a639497ad381ce1de80a325ffe145845a34801e23bc2e9",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked both bench sizes, drawer travel, side gaps and nominal rail overlap. No load rating.",
+      "reviewedAt": "2026-12-26T05:23:30.7801268+00:00"
+    }
+  ],
   "approval": null,
   "galleryRevision": {
     "revision": 2,
