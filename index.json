@@ -1336,6 +1336,30 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "x-2132553703970283709": {
+      "env": "Part",
+      "name": "Parametric Screw-On Dripper Holder Bracket",
+      "description": "Screw-on dripper bracket with adjustable collar, projection and mounting holes. Measure the intended attachment before adapting the dimensions.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2132553703970283709-r003.fclpart",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2132553703970283709-r003.fclpart/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "CAD",
+        "ParametricCAD"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }
