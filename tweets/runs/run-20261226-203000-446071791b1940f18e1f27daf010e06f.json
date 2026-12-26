@@ -4,31 +4,80 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261226-203000-446071791b1940f18e1f27daf010e06f",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-26T20:30:00.1036547+00:00",
   "startedAt": "2026-12-26T20:46:54.7230446+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-26T20:46:54.8276413+00:00",
+  "finishedAt": "2026-12-26T20:54:05.6666817+00:00",
+  "updatedAt": "2026-12-26T20:54:05.7474592+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
   "candidatesRead": 0,
   "candidatesConsidered": 0,
   "selectedSourceId": "se-1877",
-  "selectionReason": "",
+  "selectionReason": "Among Engineering Stack Exchange candidates, se-1877 has the highest score (4, with 1 answer) compared with se-26648 (score 3, 2 answers) and the newer 2024 post se-60975 (score 0, 1 answer), while providing a concrete 3D curved-pipe engineering challenge. The model demonstrates swept helical path geometry, sketch profiles, formula-driven angular spacing, and multi-component positioning along a rising curve.",
   "bundledSamplesChecked": 0,
   "gallerySamplesChecked": 0,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
+  "sampleSelectionReason": "No existing sample or proposal pairs a swept helical tubular guide rail with radial floor stanchions and a travelling carriage sleeve; the bundled helical stair sample models stepped treads and handrails rather than a lift guideway.",
+  "hashtags": [
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2136824358614053165",
+        "2136614151061684641"
+      ],
+      "lastSeen": "2026-12-26T20:45:18.1614548+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Domains",
+      "sourceIds": [
+        "2136824358614053165"
+      ],
+      "lastSeen": "2026-12-26T20:45:18.1614548+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#DIY",
+      "sourceIds": [
+        "2136614151061684641"
+      ],
+      "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#FreeCAD",
+      "sourceIds": [
+        "2136614151061684641"
+      ],
+      "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Muse",
+      "sourceIds": [
+        "2136614151061684641"
+      ],
+      "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "proposalIds": [
+    "se-1877"
+  ],
   "readsReserved": 0,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 7,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 0.412897500,
+  "admittedAt": "2026-12-26T20:46:54.9397681+00:00",
+  "admissionDay": "2026-12-27",
   "failure": ""
 }
