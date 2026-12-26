@@ -3,8 +3,17 @@
   "id": "ib-5bcbad7105d71760fbbf93bfad85d613",
   "currentRevision": 2,
   "revisionHash": "6efb48f166daddbebb24ebaf040f72a31cb5fdcd771374eab65a38aae79d8f45",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "6efb48f166daddbebb24ebaf040f72a31cb5fdcd771374eab65a38aae79d8f45",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked both track lengths, roller counts and fork extension. The shoe loop illustrates layout without simulating tooth contact.",
+      "reviewedAt": "2026-12-26T05:24:12.8109937+00:00"
+    }
+  ],
   "approval": null,
   "galleryRevision": {
     "revision": 2,
