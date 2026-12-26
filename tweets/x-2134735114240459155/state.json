@@ -3,8 +3,17 @@
   "id": "x-2134735114240459155",
   "currentRevision": 2,
   "revisionHash": "d07807aafe5f8b744612a9b35e7af589f4e42149201ff7aae78ac9564383778a",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "d07807aafe5f8b744612a9b35e7af589f4e42149201ff7aae78ac9564383778a",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the recovered native model, folded sides, tab holes and vent array in both views. Fabrication allowances need separate validation.",
+      "reviewedAt": "2026-12-26T05:08:29.6935795+00:00"
+    }
+  ],
   "approval": null,
   "galleryRevision": {
     "revision": 2,
