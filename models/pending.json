@@ -116,5 +116,124 @@
       "Samples/FCL/.formulacad/x-2136814033294733561-r001.fclpart/outreach.json": "df8396538786b339091abcf04f343c0e5aa1b7abab0884701d9b65e0b3c55f97"
     },
     "createdAt": "2026-12-26T20:50:38.7086079+00:00"
+  },
+  "se-1877": {
+    "capabilities": [
+      "Multi-component",
+      "Formulas",
+      "Sketch"
+    ],
+    "previewPending": true,
+    "context": {
+      "sourceUrl": "https://engineering.stackexchange.com/questions/1877",
+      "source": {
+        "provider": "Engineering Stack Exchange",
+        "id": "se-1877",
+        "text": "How to bend iron pipe into a spiral guide rail for stair lifters",
+        "query": "stair",
+        "retrievedAt": "2026-12-26T20:45:19.1618717+00:00",
+        "createdAt": "2015-02-27T05:36:45+00:00",
+        "likes": 4,
+        "reposts": 0,
+        "replies": 1,
+        "quotes": 0,
+        "metricsAvailable": true
+      },
+      "selection": {
+        "series": "machinery",
+        "sampleIdentity": "",
+        "sampleReason": "No existing sample or proposal pairs a swept helical tubular guide rail with radial floor stanchions and a travelling carriage sleeve; the bundled helical stair sample models stepped treads and handrails rather than a lift guideway.",
+        "name": "Parametric Helical Stair-Lift Guide Rail and Stanchion Assembly",
+        "sourceId": "se-1877",
+        "reason": "Among Engineering Stack Exchange candidates, se-1877 has the highest score (4, with 1 answer) compared with se-26648 (score 3, 2 answers) and the newer 2024 post se-60975 (score 0, 1 answer), while providing a concrete 3D curved-pipe engineering challenge. The model demonstrates swept helical path geometry, sketch profiles, formula-driven angular spacing, and multi-component positioning along a rising curve.",
+        "cadIdea": "A multi-component Assembly featuring a continuous swept circular steel guide-rail tube following a smooth quarter-turn helical curve (rail_radius, rise_height, turn_angle_deg), four floor-mounted tubular stanchions with bolted base plates and rail-saddle clamps spaced along the helix, and a simplified rail-riding carriage sleeve positioned by a carriage_pos travel ratio. Suggested finishes: powder-coated steel stanchions, brushed steel guide rail, and anodized aluminum carriage block. Layout study only, without tube-bending springback or lift-load verification.",
+        "environment": "Assembly"
+      },
+      "hashtags": [
+        {
+          "tag": "#CAD",
+          "sourceIds": [
+            "2136824358614053165",
+            "2136614151061684641"
+          ],
+          "lastSeen": "2026-12-26T20:45:18.1614548+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        },
+        {
+          "tag": "#Domains",
+          "sourceIds": [
+            "2136824358614053165"
+          ],
+          "lastSeen": "2026-12-26T20:45:18.1614548+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        },
+        {
+          "tag": "#DIY",
+          "sourceIds": [
+            "2136614151061684641"
+          ],
+          "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        },
+        {
+          "tag": "#FreeCAD",
+          "sourceIds": [
+            "2136614151061684641"
+          ],
+          "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        },
+        {
+          "tag": "#Muse",
+          "sourceIds": [
+            "2136614151061684641"
+          ],
+          "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        }
+      ],
+      "previewFailure": ""
+    },
+    "existingSample": null,
+    "version": 1,
+    "id": "se-1877",
+    "revision": 1,
+    "sourceId": "se-1877",
+    "text": "",
+    "notes": "",
+    "sample": {
+      "env": "Assy",
+      "name": "Parametric Helical Stair-Lift Guide Rail and Stanchion Assembly",
+      "description": "A multi-component Assembly featuring a continuous swept circular steel guide-rail tube following a smooth quarter-turn helical curve (rail_radius, rise_height, turn_angle_deg), four floor-mounted tubular stanchions with bolted base plates and rail-saddle clamps spaced along the helix, and a simplified rail-riding carriage sleeve positioned by a carriage_pos travel ratio. Suggested finishes: powder-coated steel stanchions, brushed steel guide rail, and anodized aluminum carriage block. Layout study only, without tube-bending springback or lift-load verification.",
+      "markdown": null,
+      "file": "Samples/FCL/se-1877-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/se-1877-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
+    },
+    "images": [],
+    "sha256": {
+      "Samples/FCL/se-1877-r001.fclasm": "596d62e934d6c89fda3337e4846ac43a658bddd896ee464a6156530391cd5b17",
+      "Samples/FCL/.formulacad/se-1877-r001.fclasm/manifest.json": "f055dea82530401f29e41923a03c5e5b958a967750a93e936475ed9c79ae1fd0",
+      "Samples/FCL/.formulacad/se-1877-r001.fclasm/build.zip": "5c1fee69184716fb9e0aafcf0d16ad80af9b35a91981ffeafa49d8f3c14c097f",
+      "Samples/FCL/.formulacad/se-1877-r001.fclasm/cache.zip": "544b35183ec3676489bae55129587c725094c67d77dbce33f1fec03f940518f5",
+      "Samples/FCL/.formulacad/se-1877-r001.fclasm/outreach.json": "d26e4c908fe4f7df8a60fd5fd60dc0e9b45502e6917f86d7c06466fd5f7107bd"
+    },
+    "createdAt": "2026-12-26T20:53:49.620341+00:00"
   }
 }

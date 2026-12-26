@@ -1,0 +1,250 @@
+#Env Assembly
+
+// --- Shared Input Parameters ---
+param rail_radius:number=900mm input=true name="Rail Radius" group="Helix" unit="mm" min=500 max=1800 step=50
+param rise_height:number=900mm input=true name="Rise Height" group="Helix" unit="mm" min=400 max=1600 step=50
+param turn_angle_deg:number=90 input=true name="Turn Angle" group="Helix" unit="deg" min=30 max=180 step=5
+
+param rail_od:number=48mm input=true name="Rail Tube OD" group="Rail" unit="mm" min=32 max=76 step=2
+param rail_base_z:number=380mm input=true name="Rail Base Elevation" group="Rail" unit="mm" min=240 max=700 step=20
+
+param stanchion_count:number=4 input=true name="Stanchion Count" group="Stanchions" min=2 max=8 step=1
+param stanchion_od:number=42mm input=true name="Stanchion Tube OD" group="Stanchions" unit="mm" min=28 max=64 step=2
+param base_plate_w:number=150mm input=true name="Base Plate Width" group="Stanchions" unit="mm" min=100 max=240 step=10
+param base_plate_thk:number=10mm input=true name="Base Plate Thickness" group="Stanchions" unit="mm" min=6 max=20 step=2
+
+param carriage_pos:number=0.45 input=true name="Carriage Travel Ratio" group="Carriage" min=0.08 max=0.92 step=0.01
+param carriage_len:number=180mm input=true name="Carriage Length" group="Carriage" unit="mm" min=100 max=280 step=10
+
+// --- Derived Interface Geometry ---
+params rail_r = @($rail_od / 2)
+params arc_len = @($rail_radius * @DegToRad($turn_angle_deg))
+params pitch_deg = @ATan2Deg($rise_height, $arc_len)
+
+params stanchion_margin = 0.08
+params bolt_offset = @($base_plate_w / 2 - 22)
+params bolt_ring_r = @($bolt_offset * @Sqrt(2))
+params bolt_hole_r = 7
+
+params saddle_neck_w = 26
+params saddle_neck_h = 38
+params saddle_len = 44
+
+params carriage_clearance = 1.5
+params carriage_w = @($rail_od + 36)
+params carriage_top_h = @($rail_r + 18)
+params carriage_bot_h = @($rail_r + 4)
+params slot_w = @($saddle_neck_w + 8)
+params flange_len = 120
+
+params car_theta = @($carriage_pos * $turn_angle_deg)
+params car_x = @($rail_radius * @CosDeg($car_theta))
+params car_y = @($rail_radius * @SinDeg($car_theta))
+params car_z = @($rail_base_z + $carriage_pos * $rise_height)
+
+// ============================================================
+// Group 1: Helical Guide Rail & End-Stop Collars
+// ============================================================
+part name=GuideRail material="Steel" color="#B8C2CC"
+    .translate = ((0, 0, $rail_base_z))
+
+    curve name=RailPath
+        helix
+            radius=$rail_radius
+            height=$rise_height
+            turns=@($turn_angle_deg / 360)
+            handed="right"
+    endcurve
+
+    sketch name=RailProfile on=@CurvePlane(#RailPath)
+        circle mode=cr centre=(0,0) radius=$rail_r
+    endsketch
+
+    sweep name=RailTube profile=#RailProfile path=#RailPath solid=true
+endpart
+
+part name=RailEndStop qty=2 newdef=true material="StainlessSteel" color="#CED5D8"
+    params u_end = @($index - 1)
+    params end_theta = @($u_end * $turn_angle_deg)
+    params end_x = @($rail_radius * @CosDeg($end_theta))
+    params end_y = @($rail_radius * @SinDeg($end_theta))
+    params end_z = @($rail_base_z + $u_end * $rise_height)
+    params z_shift = @((3 - 2 * $index) * 7 - 7)
+
+    .translate = ((0, 0, $z_shift))
+    .rx = @(-90 + $pitch_deg)
+    .rz = $end_theta
+    .translate = (($end_x, $end_y, $end_z))
+
+    sketch name=StopProfile
+        circle mode=cr centre=(0,0) radius=@($rail_r + 7)
+    endsketch
+
+    extrude profile=#StopProfile distance=14 mode=add
+endpart
+
+// ============================================================
+// Group 2: Floor-Mounted Stanchions, Base Plates & Saddle Clamps
+// ============================================================
+part name=BasePlate qty=$stanchion_count newdef=true material="PowderCoated" color="#2F3A45"
+    params u = @($stanchion_margin + ($index - 1) * (1 - 2 * $stanchion_margin) / @Max(1, $stanchion_count - 1))
+    params theta = @($u * $turn_angle_deg)
+    params px = @($rail_radius * @CosDeg($theta))
+    params py = @($rail_radius * @SinDeg($theta))
+
+    .rz = $theta
+    .translate = (($px, $py, 0))
+
+    sketch name=PlateProfile
+        rect mode=plw point1=(-$base_plate_w/2, -$base_plate_w/2) length=$base_plate_w width=$base_plate_w filletradius=12
+        circle mode=cr centre=($bolt_offset, $bolt_offset) radius=$bolt_hole_r
+        circle mode=cr centre=(-$bolt_offset, $bolt_offset) radius=$bolt_hole_r
+        circle mode=cr centre=(-$bolt_offset, -$bolt_offset) radius=$bolt_hole_r
+        circle mode=cr centre=($bolt_offset, -$bolt_offset) radius=$bolt_hole_r
+    endsketch
+
+    extrude profile=#PlateProfile distance=$base_plate_thk mode=add
+endpart
+
+part name=AnchorBolt qty=@($stanchion_count * 4) newdef=true material="StainlessSteel" color="#CED5D8"
+    params st_idx = @(@Floor(($index - 1) / 4) + 1)
+    params bolt_idx = @(@Mod($index - 1, 4) + 1)
+    params u = @($stanchion_margin + ($st_idx - 1) * (1 - 2 * $stanchion_margin) / @Max(1, $stanchion_count - 1))
+    params theta = @($u * $turn_angle_deg)
+    params px = @($rail_radius * @CosDeg($theta))
+    params py = @($rail_radius * @SinDeg($theta))
+    params bx = @($bolt_ring_r * @CosDeg(45 + ($bolt_idx - 1) * 90))
+    params by = @($bolt_ring_r * @SinDeg(45 + ($bolt_idx - 1) * 90))
+
+    .translate = (($bx, $by, $base_plate_thk))
+    .rz = $theta
+    .translate = (($px, $py, 0))
+
+    sketch name=WasherProfile
+        circle mode=cr centre=(0,0) radius=11
+    endsketch
+
+    extrude profile=#WasherProfile distance=3 mode=add
+
+    sketch name=HexHeadProfile on=@PlaneVor(((0,0,1)), (0,0,3))
+        polygon pointlist=[@Polar(9,0), @Polar(9,60), @Polar(9,120), @Polar(9,180), @Polar(9,240), @Polar(9,300)]
+    endsketch
+
+    extrude profile=#HexHeadProfile distance=8 mode=add
+endpart
+
+part name=StanchionPost qty=$stanchion_count newdef=true material="PowderCoated" color="#2F3A45"
+    params u = @($stanchion_margin + ($index - 1) * (1 - 2 * $stanchion_margin) / @Max(1, $stanchion_count - 1))
+    params theta = @($u * $turn_angle_deg)
+    params px = @($rail_radius * @CosDeg($theta))
+    params py = @($rail_radius * @SinDeg($theta))
+    params pz = @($rail_base_z + $u * $rise_height)
+    params post_h = @($pz - $base_plate_thk - $rail_r - $saddle_neck_h)
+
+    .translate = (($px, $py, $base_plate_thk))
+
+    sketch name=PostProfile
+        circle mode=cr centre=(0,0) radius=@($stanchion_od / 2)
+    endsketch
+
+    extrude profile=#PostProfile distance=$post_h mode=add
+
+    sketch name=BaseCollarProfile
+        circle mode=cr centre=(0,0) radius=@($stanchion_od / 2 + 6)
+    endsketch
+
+    extrude profile=#BaseCollarProfile distance=10 mode=add
+
+    sketch name=TopCollarProfile on=@PlaneVor(((0,0,1)), (0,0,$post_h - 12))
+        circle mode=cr centre=(0,0) radius=@($stanchion_od / 2 + 3)
+    endsketch
+
+    extrude profile=#TopCollarProfile distance=12 mode=add
+endpart
+
+part name=SaddleClamp qty=$stanchion_count newdef=true material="StainlessSteel" color="#9AA5B1"
+    params u = @($stanchion_margin + ($index - 1) * (1 - 2 * $stanchion_margin) / @Max(1, $stanchion_count - 1))
+    params theta = @($u * $turn_angle_deg)
+    params px = @($rail_radius * @CosDeg($theta))
+    params py = @($rail_radius * @SinDeg($theta))
+    params pz = @($rail_base_z + $u * $rise_height)
+    params saddle_y_top = @($rail_r * 0.72)
+    params saddle_y_bot = @((($rail_r + $saddle_neck_h + 4) + ($saddle_len / 2) * @SinDeg($pitch_deg)) / @CosDeg($pitch_deg))
+
+    .translate = ((0, 0, -$saddle_len / 2))
+    .rx = @(-90 + $pitch_deg)
+    .rz = $theta
+    .translate = (($px, $py, $pz))
+
+    sketch name=SaddleBodyProfile
+        rect mode=2p point1=(-$saddle_neck_w/2, $saddle_y_top) point2=($saddle_neck_w/2, $saddle_y_bot)
+    endsketch
+
+    extrude profile=#SaddleBodyProfile distance=$saddle_len mode=add
+
+    sketch name=SaddleCradleCut on=@PlaneVor(((0,0,1)), (0,0,-2))
+        circle mode=cr centre=(0,0) radius=$rail_r
+    endsketch
+
+    extrude profile=#SaddleCradleCut distance=@($saddle_len + 4) mode=cut
+endpart
+
+// ============================================================
+// Group 3: Rail-Riding Carriage Sleeve & Mounting Interface
+// ============================================================
+part name=CarriageSleeve material="AnodizedAluminium" color="#2B6CB0"
+    .translate = ((0, 0, -$carriage_len / 2))
+    .rx = @(-90 + $pitch_deg)
+    .rz = $car_theta
+    .translate = (($car_x, $car_y, $car_z))
+
+    sketch name=SleeveOuterProfile
+        rect mode=plw point1=(-$carriage_w/2, -$carriage_top_h) length=$carriage_w width=@($carriage_top_h + $carriage_bot_h) filletradius=10
+    endsketch
+
+    extrude profile=#SleeveOuterProfile distance=$carriage_len mode=add
+
+    sketch name=SleeveBoreCut on=@PlaneVor(((0,0,1)), (0,0,-2))
+        circle mode=cr centre=(0,0) radius=@($rail_r + $carriage_clearance)
+    endsketch
+
+    extrude profile=#SleeveBoreCut distance=@($carriage_len + 4) mode=cut
+
+    sketch name=SleeveSlotCut on=@PlaneVor(((0,0,1)), (0,0,-2))
+        rect mode=2p point1=(-$slot_w/2, 0) point2=($slot_w/2, $carriage_bot_h + 4)
+    endsketch
+
+    extrude profile=#SleeveSlotCut distance=@($carriage_len + 4) mode=cut
+endpart
+
+part name=CarriageMountFlange material="AnodizedAluminium" color="#3B7CC4"
+    .translate = ((0, 0, -$flange_len / 2))
+    .rx = @(-90 + $pitch_deg)
+    .rz = $car_theta
+    .translate = (($car_x, $car_y, $car_z))
+
+    sketch name=FlangeProfile
+        rect mode=2p point1=($carriage_w/2 - 2, -32) point2=($carriage_w/2 + 12, 16) filletradius=3
+    endsketch
+
+    extrude profile=#FlangeProfile distance=$flange_len mode=add
+endpart
+
+part name=CarriageFlangeBolt qty=4 newdef=true material="StainlessSteel" color="#CED5D8"
+    params row = @Floor(($index - 1) / 2)
+    params col = @Mod($index - 1, 2)
+    params by = @(-20 + $row * 24)
+    params bz = @(-40 + $col * 80)
+
+    .ry = 90
+    .translate = (($carriage_w/2 + 12, $by, $bz))
+    .rx = @(-90 + $pitch_deg)
+    .rz = $car_theta
+    .translate = (($car_x, $car_y, $car_z))
+
+    sketch name=FlangeBoltProfile
+        circle mode=cr centre=(0,0) radius=6
+    endsketch
+
+    extrude profile=#FlangeBoltProfile distance=8 mode=add
+endpart
