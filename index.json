@@ -1455,6 +1455,29 @@
       "hideInList": false,
       "sortOrder": null,
       "featureOrder": null
+    },
+    "x-2136227922344034710": {
+      "env": "Assy",
+      "name": "Parametric Crank-Rocker Four-Bar Transmission Study Assembly",
+      "description": "Crank-rocker assembly with slotted base, offset coupler and rocker scale. Change theta2 to compare poses and read mu_deg for the included angle. Nominal fits, no force analysis.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2136227922344034710-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2136227922344034710-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "FormulaCAD",
+        "MechanismDesign"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
     }
   }
 }

@@ -1,11 +1,15 @@
 {
   "version": 1,
   "id": "x-2136227922344034710",
-  "currentRevision": 1,
-  "revisionHash": "4fa7c55d27e1eb8e4e857367bd10e5d3d80ec1dcf5cd45e222387f9d23c94812",
+  "currentRevision": 2,
+  "revisionHash": "746f292cbae4be5c70434c09fc53ec99dbf60742d0dfc2cd319eef87a3108793",
   "status": "pendingReview",
   "reviews": [],
   "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "746f292cbae4be5c70434c09fc53ec99dbf60742d0dfc2cd319eef87a3108793"
+  },
   "galleryApproval": null,
   "publication": {
     "attempts": []
