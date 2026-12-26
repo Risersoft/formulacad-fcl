@@ -3,8 +3,17 @@
   "id": "x-2134487000661348633",
   "currentRevision": 1,
   "revisionHash": "8986a4641ca839902b4b74beccd6cec201f32f135fd7215afaa90ee84891156b",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "8986a4641ca839902b4b74beccd6cec201f32f135fd7215afaa90ee84891156b",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the A4 fixture drawing, assembled and exploded views at 0.7 scale, and the live sample link.",
+      "reviewedAt": "2026-12-26T05:07:51.8173078+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
