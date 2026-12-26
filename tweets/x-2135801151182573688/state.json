@@ -3,8 +3,17 @@
   "id": "x-2135801151182573688",
   "currentRevision": 2,
   "revisionHash": "a50f3eb963d3a82ba327306daed626b7173feaaf32c38f541d3717c455c0ce7f",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "a50f3eb963d3a82ba327306daed626b7173feaaf32c38f541d3717c455c0ce7f",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked two bend radii, roller spacing, carriage layouts and nominal skirt clearance. No dynamic simulation.",
+      "reviewedAt": "2026-12-26T05:25:28.2873541+00:00"
+    }
+  ],
   "approval": null,
   "galleryRevision": {
     "revision": 2,
