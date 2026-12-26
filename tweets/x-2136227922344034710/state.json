@@ -3,8 +3,17 @@
   "id": "x-2136227922344034710",
   "currentRevision": 2,
   "revisionHash": "746f292cbae4be5c70434c09fc53ec99dbf60742d0dfc2cd319eef87a3108793",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "746f292cbae4be5c70434c09fc53ec99dbf60742d0dfc2cd319eef87a3108793",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the linkage at 45 and 130 degrees of crank rotation and checked the included angles. Kinematics only.",
+      "reviewedAt": "2026-12-26T05:23:52.4391765+00:00"
+    }
+  ],
   "approval": null,
   "galleryRevision": {
     "revision": 2,
