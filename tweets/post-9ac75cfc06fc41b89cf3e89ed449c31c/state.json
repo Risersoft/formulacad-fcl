@@ -3,7 +3,7 @@
   "id": "post-9ac75cfc06fc41b89cf3e89ed449c31c",
   "currentRevision": 4,
   "revisionHash": "1f1abacb1ef36bb227a6564d71b71eaf582cead6554110882b22d21c498f457a",
-  "status": "pendingReview",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 2,
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Checked the native four-flight preview, tested two, three and six flights, and verified the live model and caption.",
       "reviewedAt": "2026-12-27T14:21:11.2049442+05:30"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "1f1abacb1ef36bb227a6564d71b71eaf582cead6554110882b22d21c498f457a",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified revised preview, landing bearing geometry and matching gallery source and caption.",
+      "reviewedAt": "2026-12-27T09:12:16.0225561+00:00"
     }
   ],
   "approval": null,
