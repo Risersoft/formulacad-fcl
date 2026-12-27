@@ -3,8 +3,17 @@
   "id": "post-888bf177f52d46eabe804c736ac41cc9",
   "currentRevision": 2,
   "revisionHash": "8e7575224dac9e9eb410e62392a0d9bad6df498b0ac3f30db5af77aeca31d193",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "8e7575224dac9e9eb410e62392a0d9bad6df498b0ac3f30db5af77aeca31d193",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the updated conveyor preview, belt widths, take-up travel and source. No claim of belt simulation.",
+      "reviewedAt": "2026-12-27T07:47:24.2428522+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
