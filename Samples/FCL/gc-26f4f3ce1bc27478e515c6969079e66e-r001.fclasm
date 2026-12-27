@@ -1,0 +1,376 @@
+#Env Assembly
+
+// Primary editable travel input
+param sash_lift_mm:number=340 input=true name="Lower Sash Lift" group="Operation" unit="mm" min=0 max=500 step=10 notes="0 mm = closed interlock; 340 mm = open ventilation"
+
+// Overall window envelope and frame joinery dimensions (mm)
+params frame_w=1000, frame_d=140, frame_h=1450
+params jamb_wall_thk=28, track_depth=12, sill_seat_z=55, head_thk=30, head_stop_h=14
+params inner_stop_d=18, stop_clear=2, sash_thk=38, parting_gap=4, parting_bead_d=10, parting_dado=4, ext_clad_d=24
+
+// Explicit sash clearances and profiles
+params track_gap=2.5, meeting_clear=3, meeting_rail_h=38
+params sash_h=700, stile_w=45, bottom_rail_h=60, top_rail_h=45, glass_thk=10
+
+// Derived shared coordinates
+params half_w=@($frame_w / 2)
+params track_floor_x=@($half_w - $jamb_wall_thk)
+params daylight_x=@($track_floor_x - $track_depth)
+params sash_w=@($frame_w - 2 * $jamb_wall_thk - 2 * $track_gap)
+params sash_half_w=@($sash_w / 2)
+params sash_inner_x=@($sash_half_w - $stile_w)
+
+params inner_sash_y0=@($inner_stop_d + $stop_clear)
+params inner_sash_y1=@($inner_sash_y0 + $sash_thk)
+params parting_y0=@($inner_sash_y1 + $parting_gap)
+params parting_y1=@($parting_y0 + $parting_bead_d)
+params outer_sash_y0=@($parting_y1 + $parting_gap)
+params outer_sash_y1=@($outer_sash_y0 + $sash_thk)
+params ext_clad_y0=@($outer_sash_y1 + $stop_clear)
+
+params check_lip_d=@(($parting_bead_d + 2 * $parting_gap - $meeting_clear) / 2)
+params inner_check_y1=@($inner_sash_y1 + $check_lip_d)
+params outer_check_y0=@($outer_sash_y0 - $check_lip_d)
+
+params head_soffit_z=@($frame_h - $head_thk)
+params head_stop_z0=@($head_soffit_z - $head_stop_h)
+params upper_sash_z0=@($head_soffit_z - $sash_h)
+params inner_sash_mid_y=@($inner_sash_y0 + $sash_thk / 2)
+params keeper_y0=@($outer_sash_y0 + 6)
+params keeper_y1=@($outer_sash_y1 - 8)
+params keeper_throat_y1=@($outer_sash_y0 + 22)
+params cam_arm_reach=@($keeper_y0 + 6 - $inner_sash_mid_y)
+params cam_angle=@If($sash_lift_mm > 0, -90, 0)
+
+// ============================================================
+// 1. WINDOW FRAME ASSEMBLY (Sill, Twin-Track Jambs, Head, Beads)
+// ============================================================
+assembly name=FrameAssembly
+
+    // Left jamb timber wall with parting-bead dado and exterior cladding rabbet
+    part name=LeftJambTimber material="Maple" color="#DCC59E"
+        sketch name=prof
+            pline closed=true pointlist=[(-$half_w, 0), (-$track_floor_x, 0), (-$track_floor_x, $parting_y0), (-($track_floor_x + $parting_dado), $parting_y0), (-($track_floor_x + $parting_dado), $parting_y1), (-$track_floor_x, $parting_y1), (-$track_floor_x, $ext_clad_y0), (-($half_w - 4), $ext_clad_y0), (-($half_w - 4), $ext_clad_y0 - 12), (-$half_w, $ext_clad_y0 - 12)]
+        endsketch
+        extrude profile=#prof distance=$head_soffit_z mode=add
+    endpart
+
+    // Left jamb exterior Dark Bronze anodized cladding + outer stop
+    part name=LeftExteriorCladding material="AnodizedAluminium" color="#664D3B"
+        sketch name=prof
+            pline closed=true pointlist=[(-$half_w, $ext_clad_y0 - 12), (-($half_w - 4), $ext_clad_y0 - 12), (-($half_w - 4), $ext_clad_y0), (-$daylight_x, $ext_clad_y0), (-$daylight_x, $frame_d), (-$half_w, $frame_d)]
+        endsketch
+        extrude profile=#prof distance=$head_soffit_z mode=add
+    endpart
+
+    // Left jamb interior stop
+    part name=LeftInnerStop material="Maple" color="#DCC59E"
+        .translate = ((0, 0, $sill_seat_z))
+        sketch name=prof
+            rect mode=2p p1=(-$track_floor_x, 0) p2=(-$daylight_x, $inner_stop_d)
+        endsketch
+        extrude profile=#prof distance=@($head_soffit_z - $sill_seat_z) mode=add
+    endpart
+
+    // Left parting bead separating inner and outer sash tracks
+    part name=LeftPartingBead material="Maple" color="#DCC59E"
+        .translate = ((0, 0, $sill_seat_z))
+        sketch name=prof
+            rect mode=2p p1=(-($track_floor_x + $parting_dado), $parting_y0) p2=(-$daylight_x, $parting_y1)
+        endsketch
+        extrude profile=#prof distance=@($head_soffit_z - $sill_seat_z) mode=add
+    endpart
+
+    // Right jamb timber wall
+    part name=RightJambTimber material="Maple" color="#DCC59E"
+        sketch name=prof
+            pline closed=true pointlist=[($track_floor_x, 0), ($half_w, 0), ($half_w, $ext_clad_y0 - 12), ($half_w - 4, $ext_clad_y0 - 12), ($half_w - 4, $ext_clad_y0), ($track_floor_x, $ext_clad_y0), ($track_floor_x, $parting_y1), ($track_floor_x + $parting_dado, $parting_y1), ($track_floor_x + $parting_dado, $parting_y0), ($track_floor_x, $parting_y0)]
+        endsketch
+        extrude profile=#prof distance=$head_soffit_z mode=add
+    endpart
+
+    // Right jamb exterior Dark Bronze anodized cladding + outer stop
+    part name=RightExteriorCladding material="AnodizedAluminium" color="#664D3B"
+        sketch name=prof
+            pline closed=true pointlist=[($daylight_x, $ext_clad_y0), ($half_w - 4, $ext_clad_y0), ($half_w - 4, $ext_clad_y0 - 12), ($half_w, $ext_clad_y0 - 12), ($half_w, $frame_d), ($daylight_x, $frame_d)]
+        endsketch
+        extrude profile=#prof distance=$head_soffit_z mode=add
+    endpart
+
+    // Right jamb interior stop
+    part name=RightInnerStop material="Maple" color="#DCC59E"
+        .translate = ((0, 0, $sill_seat_z))
+        sketch name=prof
+            rect mode=2p p1=($daylight_x, 0) p2=($track_floor_x, $inner_stop_d)
+        endsketch
+        extrude profile=#prof distance=@($head_soffit_z - $sill_seat_z) mode=add
+    endpart
+
+    // Right parting bead separating inner and outer sash tracks
+    part name=RightPartingBead material="Maple" color="#DCC59E"
+        .translate = ((0, 0, $sill_seat_z))
+        sketch name=prof
+            rect mode=2p p1=($daylight_x, $parting_y0) p2=($track_floor_x + $parting_dado, $parting_y1)
+        endsketch
+        extrude profile=#prof distance=@($head_soffit_z - $sill_seat_z) mode=add
+    endpart
+
+    // Sloped sill timber core across track width (local X = World Z, local Y = World Y)
+    part name=SlopedSillCore material="Maple" color="#DCC59E"
+        .ry = -90
+        .translate = (($track_floor_x, 0, 0))
+        sketch name=prof
+            pline closed=true pointlist=[(0, 0), ($sill_seat_z, 0), ($sill_seat_z, $parting_y1 + 2), (46, $parting_y1 + 2), (36, $ext_clad_y0), (0, $ext_clad_y0)]
+        endsketch
+        extrude profile=#prof distance=@(2 * $track_floor_x) mode=add
+    endpart
+
+    // Sloped sill exterior timber sub-nose between exterior jamb claddings
+    part name=SlopedSillSubNose material="Maple" color="#DCC59E"
+        .ry = -90
+        .translate = (($daylight_x, 0, 0))
+        sketch name=prof
+            pline closed=true pointlist=[(0, $ext_clad_y0), (36, $ext_clad_y0), (31.7, $frame_d - 6), (0, $frame_d - 6)]
+        endsketch
+        extrude profile=#prof distance=@(2 * $daylight_x) mode=add
+    endpart
+
+    // Dark Bronze exterior sill pan over outer track floor
+    part name=SillPanCladding material="AnodizedAluminium" color="#664D3B"
+        .ry = -90
+        .translate = (($track_floor_x, 0, 0))
+        sketch name=prof
+            pline closed=true pointlist=[(46, $parting_y1 + 2), (50, $parting_y1 + 2), (40, $ext_clad_y0), (36, $ext_clad_y0)]
+        endsketch
+        extrude profile=#prof distance=@(2 * $track_floor_x) mode=add
+    endpart
+
+    // Dark Bronze exterior sloped sill apron and drip nose
+    part name=SillApronCladding material="AnodizedAluminium" color="#664D3B"
+        .ry = -90
+        .translate = (($daylight_x, 0, 0))
+        sketch name=prof
+            pline closed=true pointlist=[(36, $ext_clad_y0), (40, $ext_clad_y0), (34.3, $frame_d), (22, $frame_d), (22, $frame_d - 6), (31.7, $frame_d - 6)]
+        endsketch
+        extrude profile=#prof distance=@(2 * $daylight_x) mode=add
+    endpart
+
+    // Head timber jamb spanning full width over side jambs
+    part name=HeadTimber material="Maple" color="#DCC59E"
+        .translate = ((0, 0, $head_soffit_z))
+        sketch name=prof
+            pline closed=true pointlist=[(-$half_w, 0), ($half_w, 0), ($half_w, $ext_clad_y0 - 12), ($half_w - 4, $ext_clad_y0 - 12), ($half_w - 4, $ext_clad_y0), (-($half_w - 4), $ext_clad_y0), (-($half_w - 4), $ext_clad_y0 - 12), (-$half_w, $ext_clad_y0 - 12)]
+        endsketch
+        extrude profile=#prof distance=$head_thk mode=add
+    endpart
+
+    // Head exterior Dark Bronze cladding spanning full width
+    part name=HeadExteriorCladding material="AnodizedAluminium" color="#664D3B"
+        .translate = ((0, 0, $head_soffit_z))
+        sketch name=prof
+            pline closed=true pointlist=[(-$half_w, $ext_clad_y0 - 12), (-($half_w - 4), $ext_clad_y0 - 12), (-($half_w - 4), $ext_clad_y0), ($half_w - 4, $ext_clad_y0), ($half_w - 4, $ext_clad_y0 - 12), ($half_w, $ext_clad_y0 - 12), ($half_w, $frame_d), (-$half_w, $frame_d)]
+        endsketch
+        extrude profile=#prof distance=$head_thk mode=add
+    endpart
+
+    // Head interior stop
+    part name=HeadInnerStop material="Maple" color="#DCC59E"
+        .translate = ((0, 0, $head_stop_z0))
+        sketch name=prof
+            rect mode=2p p1=(-$daylight_x, 0) p2=($daylight_x, $inner_stop_d)
+        endsketch
+        extrude profile=#prof distance=$head_stop_h mode=add
+    endpart
+
+    // Head parting stop
+    part name=HeadPartingStop material="Maple" color="#DCC59E"
+        .translate = ((0, 0, $head_stop_z0))
+        sketch name=prof
+            rect mode=2p p1=(-$daylight_x, $parting_y0) p2=($daylight_x, $parting_y1)
+        endsketch
+        extrude profile=#prof distance=$head_stop_h mode=add
+    endpart
+
+    // Head exterior Dark Bronze stop
+    part name=HeadOuterStop material="AnodizedAluminium" color="#664D3B"
+        .translate = ((0, 0, $head_stop_z0))
+        sketch name=prof
+            rect mode=2p p1=(-$daylight_x, $ext_clad_y0) p2=($daylight_x, $frame_d)
+        endsketch
+        extrude profile=#prof distance=$head_stop_h mode=add
+    endpart
+
+endassembly
+
+// ============================================================
+// 2. UPPER SASH ASSEMBLY (Outer Track, Fixed Closed Against Head)
+// ============================================================
+assembly name=UpperSash
+    .translate = ((0, 0, $upper_sash_z0))
+
+    part name=UpperLeftStile material="Maple" color="#DCC59E"
+        sketch name=prof
+            rect mode=2p p1=(-$sash_half_w, $outer_sash_y0) p2=(-$sash_inner_x, $outer_sash_y1)
+        endsketch
+        extrude profile=#prof distance=$sash_h mode=add
+    endpart
+
+    part name=UpperRightStile material="Maple" color="#DCC59E"
+        sketch name=prof
+            rect mode=2p p1=($sash_inner_x, $outer_sash_y0) p2=($sash_half_w, $outer_sash_y1)
+        endsketch
+        extrude profile=#prof distance=$sash_h mode=add
+    endpart
+
+    part name=UpperTopRail material="Maple" color="#DCC59E"
+        .translate = ((0, 0, $sash_h - $top_rail_h))
+        sketch name=prof
+            rect mode=2p p1=(-$sash_inner_x, $outer_sash_y0) p2=($sash_inner_x, $outer_sash_y1)
+        endsketch
+        extrude profile=#prof distance=$top_rail_h mode=add
+    endpart
+
+    // Upper check-rail (meeting rail) projecting inward to 3 mm from lower check-rail
+    part name=UpperMeetingRail material="Maple" color="#DCC59E"
+        sketch name=prof
+            rect mode=2p p1=(-$sash_inner_x, $outer_check_y0) p2=($sash_inner_x, $outer_sash_y1)
+        endsketch
+        extrude profile=#prof distance=$meeting_rail_h mode=add
+    endpart
+
+    part name=UpperGlass material="ClearGlass"
+        .translate = ((0, 0, $meeting_rail_h))
+        sketch name=prof
+            rect mode=2p p1=(-$sash_inner_x, $outer_sash_y0 + ($sash_thk - $glass_thk) / 2) p2=($sash_inner_x, $outer_sash_y0 + ($sash_thk + $glass_thk) / 2)
+        endsketch
+        extrude profile=#prof distance=@($sash_h - $meeting_rail_h - $top_rail_h) mode=add
+    endpart
+
+    // Brushed Brass cam-lock keeper mounted on top of upper meeting rail
+    part name=UpperCamKeeperBase material="Brass" color="#E0B454"
+        .translate = ((0, 0, $meeting_rail_h))
+        sketch name=prof
+            rect mode=2p p1=(-28, $keeper_y0) p2=(28, $keeper_y1)
+        endsketch
+        extrude profile=#prof distance=5 mode=add
+    endpart
+
+    part name=UpperCamKeeperPosts material="Brass" color="#E0B454"
+        .translate = ((0, 0, $meeting_rail_h + 5))
+        sketch name=left_post
+            rect mode=2p p1=(-26, $keeper_y0) p2=(-16, $keeper_throat_y1)
+        endsketch
+        sketch name=right_post
+            rect mode=2p p1=(16, $keeper_y0) p2=(26, $keeper_throat_y1)
+        endsketch
+        extrude profile=#left_post distance=9 mode=add
+        extrude profile=#right_post distance=9 mode=add
+    endpart
+
+    part name=UpperCamKeeperArch material="Brass" color="#E0B454"
+        .translate = ((0, 0, $meeting_rail_h + 14))
+        sketch name=prof
+            rect mode=2p p1=(-26, $keeper_y0) p2=(26, $keeper_throat_y1)
+        endsketch
+        extrude profile=#prof distance=5 mode=add
+    endpart
+
+endassembly
+
+// ============================================================
+// 3. LOWER SASH ASSEMBLY (Inner Track, Driven by sash_lift_mm)
+// ============================================================
+assembly name=LowerSash
+    .translate = ((0, 0, $sill_seat_z + $sash_lift_mm))
+
+    part name=LowerLeftStile material="Maple" color="#DCC59E"
+        sketch name=prof
+            rect mode=2p p1=(-$sash_half_w, $inner_sash_y0) p2=(-$sash_inner_x, $inner_sash_y1)
+        endsketch
+        extrude profile=#prof distance=$sash_h mode=add
+    endpart
+
+    part name=LowerRightStile material="Maple" color="#DCC59E"
+        sketch name=prof
+            rect mode=2p p1=($sash_inner_x, $inner_sash_y0) p2=($sash_half_w, $inner_sash_y1)
+        endsketch
+        extrude profile=#prof distance=$sash_h mode=add
+    endpart
+
+    part name=LowerBottomRail material="Maple" color="#DCC59E"
+        sketch name=prof
+            rect mode=2p p1=(-$sash_inner_x, $inner_sash_y0) p2=($sash_inner_x, $inner_sash_y1)
+        endsketch
+        extrude profile=#prof distance=$bottom_rail_h mode=add
+    endpart
+
+    // Lower check-rail (meeting rail) projecting outward to 3 mm from upper check-rail
+    part name=LowerMeetingRail material="Maple" color="#DCC59E"
+        .translate = ((0, 0, $sash_h - $meeting_rail_h))
+        sketch name=prof
+            rect mode=2p p1=(-$sash_inner_x, $inner_sash_y0) p2=($sash_inner_x, $inner_check_y1)
+        endsketch
+        extrude profile=#prof distance=$meeting_rail_h mode=add
+    endpart
+
+    part name=LowerGlass material="ClearGlass"
+        .translate = ((0, 0, $bottom_rail_h))
+        sketch name=prof
+            rect mode=2p p1=(-$sash_inner_x, $inner_sash_y0 + ($sash_thk - $glass_thk) / 2) p2=($sash_inner_x, $inner_sash_y0 + ($sash_thk + $glass_thk) / 2)
+        endsketch
+        extrude profile=#prof distance=@($sash_h - $bottom_rail_h - $meeting_rail_h) mode=add
+    endpart
+
+    // Brushed Brass meeting-rail cam lock base and pivot post
+    part name=LowerCamLockBase material="Brass" color="#E0B454"
+        .translate = ((0, 0, $sash_h))
+        sketch name=base
+            rect mode=2p p1=(-30, $inner_sash_y0 + 6) p2=(30, $inner_sash_y1 - 6)
+        endsketch
+        extrude profile=#base distance=6 mode=add
+    endpart
+
+    part name=LowerCamPivot material="Brass" color="#E0B454"
+        .translate = ((0, $inner_sash_mid_y, $sash_h + 6))
+        sketch name=pin
+            circle mode=cr c=(0, 0) r=6
+        endsketch
+        extrude profile=#pin distance=9 mode=add
+    endpart
+
+    // Rotating Brushed Brass cam arm + thumb knob (locked at 0 mm, turned open when lifted)
+    part name=LowerCamArm material="Brass" color="#E0B454"
+        .rz = $cam_angle
+        .translate = ((0, $inner_sash_mid_y, $sash_h + 9))
+        sketch name=arm
+            rect mode=2p p1=(-10, -8) p2=(10, $cam_arm_reach)
+        endsketch
+        sketch name=knob
+            circle mode=cr c=(0, -10) r=7
+        endsketch
+        extrude profile=#arm distance=5 mode=add
+        extrude profile=#knob distance=10 mode=add
+    endpart
+
+    // Twin Brushed Brass lift pulls on interior face of lower sash bottom rail
+    part name=LowerLiftPull qty=2 material="Brass" color="#E0B454"
+        .translate = ((($index * 2 - 3) * 240, $inner_sash_y0, $bottom_rail_h / 2))
+        sketch name=flange
+            rect mode=2p p1=(-55, -3) p2=(55, 0)
+        endsketch
+        sketch name=post_l
+            rect mode=2p p1=(-45, -12) p2=(-35, -3)
+        endsketch
+        sketch name=post_r
+            rect mode=2p p1=(35, -12) p2=(45, -3)
+        endsketch
+        sketch name=grip
+            rect mode=2p p1=(-55, -18) p2=(55, -12)
+        endsketch
+        extrude profile=#flange distance=22 mode=add
+        extrude profile=#post_l distance=12 mode=add
+        extrude profile=#post_r distance=12 mode=add
+        extrude profile=#grip distance=12 mode=add
+    endpart
+
+endassembly

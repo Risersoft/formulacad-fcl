@@ -2145,6 +2145,28 @@
       "sortOrder": null,
       "series": "infrastructure",
       "featureOrder": null
+    },
+    "gc-26f4f3ce1bc27478e515c6969079e66e": {
+      "env": "Assy",
+      "name": "Parametric Double-Hung Vertical Sliding Window Assembly",
+      "description": "Slide the lower sash from closed to a 500 mm opening to explore the two tracks, parting beads and meeting rails. The upper sash stays fixed in this study. Balances, seals and lock operation are simplified.",
+      "markdown": null,
+      "file": "Samples/FCL/gc-26f4f3ce1bc27478e515c6969079e66e-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/gc-26f4f3ce1bc27478e515c6969079e66e-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-27T05:59:01.3322667+00:00",
+      "sortOrder": null,
+      "series": "architecture",
+      "featureOrder": null
     }
   }
 }
