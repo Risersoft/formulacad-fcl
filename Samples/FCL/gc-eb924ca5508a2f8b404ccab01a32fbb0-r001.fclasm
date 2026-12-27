@@ -1,0 +1,567 @@
+#Env Assembly
+
+// ============================================================================
+// MANUAL HAND PALLET TRUCK (1520 x 540 x 1220 mm ENVELOPE)
+// Primary Interactive Controls: fork_lift_mm (85..195 mm), tiller_angle (35 deg)
+// ============================================================================
+
+param fork_lift_mm:number=195 input=true name="Fork Lift Height (mm)" group="Operation" unit="mm" min=85 max=195 step=5
+param tiller_angle:number=35 input=true name="Drawbar Tiller Angle (deg)" group="Operation" unit="deg" min=0 max=65 step=1
+
+// Envelope & Fork Dimensions
+params overall_len=1520, outer_spread=540, overall_height=1220
+params fork_len=1150, fork_width=160, inner_spacing=220
+params fork_thk=5, fork_bend_r=5, fork_flange_len=35
+params fork_flat_w=@($fork_width - 2*($fork_thk + $fork_bend_r))
+params fork_depth=@($fork_thk + $fork_bend_r + $fork_flange_len)
+params fork_start_x=@($overall_len - $fork_len)
+params fork_center_y=@(($inner_spacing + $fork_width) / 2)
+params fork_base_z=$fork_lift_mm
+
+// Clearances & Clevis Gaps
+params under_clr=8, clevis_gap=2, fork_lowered_h=85
+params load_roller_dia=@($fork_lowered_h - $fork_thk - $under_clr)
+params load_roller_r=@($load_roller_dia / 2)
+params load_roller_w=56, tandem_span=104
+params bogie_plate_thk=6
+params bogie_inner_w=@($load_roller_w + 2*$clevis_gap)
+params bogie_cheek_off=@($bogie_inner_w / 2)
+params rocker_w=56, rocker_cheek_w=16, rod_w=20, rod_h=12
+
+// Rocker & Push-Rod Kinematics
+params pf_x=1190, pf_drop=38
+params pf_z=@($fork_lift_mm - $pf_drop)
+params rocker_arm_len=140, bellcrank_len=20
+params pf_dz=@($pf_z - $load_roller_r)
+params sin_alpha=@($pf_dz / $rocker_arm_len)
+params alpha_deg=@ASinDeg($sin_alpha)
+params neg_alpha_deg=@(-$alpha_deg)
+params cos_alpha=@CosDeg($alpha_deg)
+params carr_x=@($pf_x + $rocker_arm_len * $cos_alpha)
+params rod_fx=@($pf_x + $bellcrank_len * $sin_alpha)
+params rod_fz=@($pf_z + $bellcrank_len * $cos_alpha)
+
+// Rear Bellcrank & Drag-Link Kinematics (Exact at 85 mm and 195 mm)
+params heel_pin_x=365
+params push_rod_len=@($pf_x - $heel_pin_x)
+params rod_rx=@($heel_pin_x + $bellcrank_len * $sin_alpha)
+params drag_arm_len=55
+params drag_theta=@(205 - $alpha_deg)
+params cos_dt=@CosDeg($drag_theta)
+params sin_dt=@SinDeg($drag_theta)
+params drive_x=@($heel_pin_x + $drag_arm_len * $cos_dt)
+params drive_z=@($pf_z + $drag_arm_len * $sin_dt)
+params lug_x=195, lug_z=112.89, drag_link_len=145.90
+params drag_dx=@($drive_x - $lug_x)
+params drag_dz=@($drive_z - $lug_z)
+params drag_link_ang=@ATan2Deg($drag_dz, $drag_dx)
+params neg_drag_link_ang=@(-$drag_link_ang)
+
+// Hydraulic Pump, Steer Wheels & Tiller Kinematics
+params steer_wheel_r=90, steer_wheel_w=50, steer_axle_x=90, steer_wheel_y=65
+params kingpin_x=135, pump_x=235
+params tiller_piv_x=120, tiller_piv_z=290, grip_r=16
+params cos_tiller=@CosDeg($tiller_angle)
+params sin_tiller=@SinDeg($tiller_angle)
+params neg_tiller_angle=@(-$tiller_angle)
+params handle_rot_y=@(-90 - $tiller_angle)
+params tiller_grip_zt=1116
+params grip_wx=@($tiller_piv_x - $tiller_grip_zt * $sin_tiller)
+params grip_wz=@($tiller_piv_z + $tiller_grip_zt * $cos_tiller)
+params handle_loop_x=@($tiller_piv_x + 12*$cos_tiller)
+params handle_loop_z=@($tiller_piv_z + 12*$sin_tiller)
+params plunger_stroke=@(($fork_lift_mm - 85) * 0.15)
+
+// ============================================================================
+// 1. FORMED SHEET-METAL FORKS & LIFT CARRIAGE (Safety Yellow PowderCoated)
+// ============================================================================
+
+part name=Fork qty=2 material="PowderCoated" color="#F2B705"
+    .translate = (($fork_start_x, (2*$index - 3) * $fork_center_y, $fork_base_z))
+
+    sketch name=ForkDeckSk
+        rect mode=plw point1=(0, -$fork_flat_w / 2) length=$fork_len width=$fork_flat_w
+    endsketch
+
+    sheetmetal name=ForkDeck profile=#ForkDeckSk thickness=$fork_thk
+    flange name=ForkFrontWeb parent=#ForkDeck edge="faces.top[0].edges.front[0]" direction="down" angle=90 radius=$fork_bend_r length=$fork_flange_len
+    flange name=ForkBackWeb parent=#ForkDeck edge="faces.top[0].edges.back[0]" direction="down" angle=90 radius=$fork_bend_r length=$fork_flange_len
+endpart
+
+part name=ForkRockerClevisFront qty=2 material="PowderCoated" color="#F2B705"
+    .translate = (($pf_x, (2*$index - 3) * $fork_center_y - $bogie_cheek_off - 6, $pf_z))
+
+    sketch name=RockerEarFSk
+        rect mode=2p point1=(-18, 0) point2=(18, 38) fr=4
+    endsketch
+
+    extrude name=RockerEarFBody profile=#RockerEarFSk distance=6 mode=add
+endpart
+
+part name=ForkRockerClevisBack qty=2 material="PowderCoated" color="#F2B705"
+    .translate = (($pf_x, (2*$index - 3) * $fork_center_y + $bogie_cheek_off, $pf_z))
+
+    sketch name=RockerEarBSk
+        rect mode=2p point1=(-18, 0) point2=(18, 38) fr=4
+    endsketch
+
+    extrude name=RockerEarBBody profile=#RockerEarBSk distance=6 mode=add
+endpart
+
+part name=ForkCrossheadBeam material="PowderCoated" color="#F2B705"
+    .translate = ((330, 0, $fork_base_z))
+
+    sketch name=CrossBeamSk
+        rect mode=2p point1=(0, -$outer_spread / 2) point2=(42, $outer_spread / 2)
+    endsketch
+
+    extrude name=CrossBeamBody profile=#CrossBeamSk distance=65 mode=add
+endpart
+
+part name=ForkCrossheadMast material="PowderCoated" color="#F2B705"
+    .translate = ((330, 0, $fork_base_z + 65))
+
+    sketch name=MastSk
+        rect mode=2p point1=(0, -90) point2=(42, 90)
+    endsketch
+
+    extrude name=MastBody profile=#MastSk distance=150 mode=add
+endpart
+
+part name=ForkCrossheadCap material="PowderCoated" color="#F2B705"
+    .translate = ((200, 0, $fork_lift_mm + 210))
+
+    sketch name=CapSk
+        rect mode=2p point1=(0, -55) point2=(172, 55) fr=10
+    endsketch
+
+    extrude name=CapBody profile=#CapSk distance=26 mode=add
+endpart
+
+part name=ForkHeelClevisFront qty=2 material="PowderCoated" color="#F2B705"
+    .translate = (($heel_pin_x, (2*$index - 3) * $fork_center_y - $bogie_cheek_off - 6, $pf_z))
+
+    sketch name=HeelEarFSk
+        rect mode=2p point1=(-20, 0) point2=(20, 38) fr=4
+    endsketch
+
+    extrude name=HeelEarFBody profile=#HeelEarFSk distance=6 mode=add
+endpart
+
+part name=ForkHeelClevisBack qty=2 material="PowderCoated" color="#F2B705"
+    .translate = (($heel_pin_x, (2*$index - 3) * $fork_center_y + $bogie_cheek_off, $pf_z))
+
+    sketch name=HeelEarBSk
+        rect mode=2p point1=(-20, 0) point2=(20, 38) fr=4
+    endsketch
+
+    extrude name=HeelEarBBody profile=#HeelEarBSk distance=6 mode=add
+endpart
+
+// ============================================================================
+// 2. FRONT TANDEM LOAD-ROLLER ROCKERS & PUSH-ROD LINKAGES
+// ============================================================================
+
+part name=LoadRollerRearTread qty=2 material="Rubber" color="#C8232C"
+    .rx = 90
+    .translate = (($carr_x - $tandem_span / 2, (2*$index - 3) * $fork_center_y + $load_roller_w / 2, $load_roller_r))
+
+    cylinder name=RollerRTread r=$load_roller_r h=$load_roller_w
+endpart
+
+part name=LoadRollerFrontTread qty=2 material="Rubber" color="#C8232C"
+    .rx = 90
+    .translate = (($carr_x + $tandem_span / 2, (2*$index - 3) * $fork_center_y + $load_roller_w / 2, $load_roller_r))
+
+    cylinder name=RollerFTread r=$load_roller_r h=$load_roller_w
+endpart
+
+part name=LoadRollerRearHub qty=2 material="Aluminium"
+    .rx = 90
+    .translate = (($carr_x - $tandem_span / 2, (2*$index - 3) * $fork_center_y + $load_roller_w / 2 + 1, $load_roller_r))
+
+    cylinder name=RollerRHub r=20 h=@($load_roller_w + 2)
+endpart
+
+part name=LoadRollerFrontHub qty=2 material="Aluminium"
+    .rx = 90
+    .translate = (($carr_x + $tandem_span / 2, (2*$index - 3) * $fork_center_y + $load_roller_w / 2 + 1, $load_roller_r))
+
+    cylinder name=RollerFHub r=20 h=@($load_roller_w + 2)
+endpart
+
+part name=BogieSidePlateInner qty=2 material="MildSteel"
+    .rx = 90
+    .translate = (($carr_x, (2*$index - 3) * $fork_center_y - $bogie_cheek_off, $load_roller_r))
+
+    sketch name=BogieSkI
+        rect mode=2p point1=(-72, -18) point2=(72, 18) fr=12
+    endsketch
+
+    extrude name=BogieBodyI profile=#BogieSkI distance=$bogie_plate_thk mode=add
+endpart
+
+part name=BogieSidePlateOuter qty=2 material="MildSteel"
+    .rx = 90
+    .translate = (($carr_x, (2*$index - 3) * $fork_center_y + $bogie_cheek_off + $bogie_plate_thk, $load_roller_r))
+
+    sketch name=BogieSkO
+        rect mode=2p point1=(-72, -18) point2=(72, 18) fr=12
+    endsketch
+
+    extrude name=BogieBodyO profile=#BogieSkO distance=$bogie_plate_thk mode=add
+endpart
+
+part name=LoadRollerRearAxlePin qty=2 material="Chrome"
+    .rx = 90
+    .translate = (($carr_x - $tandem_span / 2, (2*$index - 3) * $fork_center_y + $bogie_cheek_off + $bogie_plate_thk + 4, $load_roller_r))
+
+    cylinder name=AxleRPin r=8 h=@($bogie_inner_w + 2*$bogie_plate_thk + 8)
+endpart
+
+part name=LoadRollerFrontAxlePin qty=2 material="Chrome"
+    .rx = 90
+    .translate = (($carr_x + $tandem_span / 2, (2*$index - 3) * $fork_center_y + $bogie_cheek_off + $bogie_plate_thk + 4, $load_roller_r))
+
+    cylinder name=AxleFPin r=8 h=@($bogie_inner_w + 2*$bogie_plate_thk + 8)
+endpart
+
+part name=BogieCenterPin qty=2 material="Chrome"
+    .rx = 90
+    .translate = (($carr_x, (2*$index - 3) * $fork_center_y + $bogie_cheek_off + $bogie_plate_thk + 4, $load_roller_r))
+
+    cylinder name=BogieCPin r=8 h=@($bogie_inner_w + 2*$bogie_plate_thk + 8)
+endpart
+
+// Twin-plate Rocker Arms (16 + 24 + 16 = 56 mm total width, 2 mm clevis gaps)
+part name=RockerArmCheekA qty=2 material="MildSteel"
+    .rx = 90
+    .ry = $alpha_deg
+    .translate = (($pf_x, (2*$index - 3) * $fork_center_y - 12, $pf_z))
+
+    sketch name=RockerSkA
+        polygon pointlist=[(-14, -14), ($rocker_arm_len + 14, -12), ($rocker_arm_len + 14, 12), (16, 14), (12, $bellcrank_len + 12), (-12, $bellcrank_len + 12)] fr=4
+    endsketch
+
+    extrude name=RockerBodyA profile=#RockerSkA distance=$rocker_cheek_w mode=add
+endpart
+
+part name=RockerArmCheekB qty=2 material="MildSteel"
+    .rx = 90
+    .ry = $alpha_deg
+    .translate = (($pf_x, (2*$index - 3) * $fork_center_y + 12 + $rocker_cheek_w, $pf_z))
+
+    sketch name=RockerSkB
+        polygon pointlist=[(-14, -14), ($rocker_arm_len + 14, -12), ($rocker_arm_len + 14, 12), (16, 14), (12, $bellcrank_len + 12), (-12, $bellcrank_len + 12)] fr=4
+    endsketch
+
+    extrude name=RockerBodyB profile=#RockerSkB distance=$rocker_cheek_w mode=add
+endpart
+
+part name=RockerArmBridge qty=2 material="MildSteel"
+    .rx = 90
+    .ry = $alpha_deg
+    .translate = (($pf_x, (2*$index - 3) * $fork_center_y + 12, $pf_z))
+
+    sketch name=RockerBrSk
+        rect mode=2p point1=(30, -10) point2=($rocker_arm_len + 12, 10) fr=4
+    endsketch
+
+    extrude name=RockerBrBody profile=#RockerBrSk distance=24 mode=add
+endpart
+
+part name=ForkRockerPin qty=2 material="Chrome"
+    .rx = 90
+    .translate = (($pf_x, (2*$index - 3) * $fork_center_y + $bogie_cheek_off + 10, $pf_z))
+
+    cylinder name=ForkRockPin r=8 h=@($bogie_inner_w + 20)
+endpart
+
+// Horizontal Push-Rod Bars & Pins
+part name=PushRod qty=2 material="MildSteel"
+    .rx = 90
+    .translate = (($rod_rx, (2*$index - 3) * $fork_center_y + $rod_w / 2, $rod_fz))
+
+    sketch name=PushRodSk
+        rect mode=2p point1=(-10, -$rod_h / 2) point2=($push_rod_len + 10, $rod_h / 2) fr=4
+    endsketch
+
+    extrude name=PushRodBody profile=#PushRodSk distance=$rod_w mode=add
+endpart
+
+part name=PushRodFrontPin qty=2 material="Chrome"
+    .rx = 90
+    .translate = (($rod_fx, (2*$index - 3) * $fork_center_y + $rocker_w / 2 + 4, $rod_fz))
+
+    cylinder name=RodFPin r=6 h=@($rocker_w + 8)
+endpart
+
+part name=PushRodRearPin qty=2 material="Chrome"
+    .rx = 90
+    .translate = (($rod_rx, (2*$index - 3) * $fork_center_y + $rocker_w / 2 + 4, $rod_fz))
+
+    cylinder name=RodRPin r=6 h=@($rocker_w + 8)
+endpart
+
+// Rear Bellcranks at Fork Heels
+part name=RearBellcrankCheekA qty=2 material="MildSteel"
+    .rx = 90
+    .ry = $alpha_deg
+    .translate = (($heel_pin_x, (2*$index - 3) * $fork_center_y - 12, $pf_z))
+
+    sketch name=BellSkA
+        polygon pointlist=[(-14, -14), (14, -12), (12, $bellcrank_len + 12), (-12, $bellcrank_len + 12), (-58, -14), (-48, -32)] fr=4
+    endsketch
+
+    extrude name=BellBodyA profile=#BellSkA distance=$rocker_cheek_w mode=add
+endpart
+
+part name=RearBellcrankCheekB qty=2 material="MildSteel"
+    .rx = 90
+    .ry = $alpha_deg
+    .translate = (($heel_pin_x, (2*$index - 3) * $fork_center_y + 12 + $rocker_cheek_w, $pf_z))
+
+    sketch name=BellSkB
+        polygon pointlist=[(-14, -14), (14, -12), (12, $bellcrank_len + 12), (-12, $bellcrank_len + 12), (-58, -14), (-48, -32)] fr=4
+    endsketch
+
+    extrude name=BellBodyB profile=#BellSkB distance=$rocker_cheek_w mode=add
+endpart
+
+part name=ForkHeelPin qty=2 material="Chrome"
+    .rx = 90
+    .translate = (($heel_pin_x, (2*$index - 3) * $fork_center_y + $bogie_cheek_off + 10, $pf_z))
+
+    cylinder name=HeelPin r=8 h=@($bogie_inner_w + 20)
+endpart
+
+// Drag Links Coupling Rear Bellcranks to Fixed Outrigger Chassis
+part name=DragLink qty=2 material="MildSteel"
+    .rx = 90
+    .ry = $neg_drag_link_ang
+    .translate = (($lug_x, (2*$index - 3) * $fork_center_y + $rod_w / 2, $lug_z))
+
+    sketch name=DragSk
+        rect mode=2p point1=(-10, -8) point2=($drag_link_len + 10, 8) fr=6
+    endsketch
+
+    extrude name=DragBody profile=#DragSk distance=$rod_w mode=add
+endpart
+
+part name=DragBellcrankPin qty=2 material="Chrome"
+    .rx = 90
+    .translate = (($drive_x, (2*$index - 3) * $fork_center_y + $rocker_w / 2 + 4, $drive_z))
+
+    cylinder name=DragBCPin r=6 h=@($rocker_w + 8)
+endpart
+
+part name=DragAnchorPin qty=2 material="Chrome"
+    .rx = 90
+    .translate = (($lug_x, (2*$index - 3) * $fork_center_y + $rod_w / 2 + 12, $lug_z))
+
+    cylinder name=DragAnPin r=6 h=@($rod_w + 24)
+endpart
+
+// ============================================================================
+// 3. CENTRAL HYDRAULIC PUMP HOUSING, PISTON ROD & TWIN SWIVEL STEER WHEELS
+// ============================================================================
+
+part name=SteerWheelTread qty=2 material="Rubber" color="#C8232C"
+    .rx = 90
+    .translate = (($steer_axle_x, (2*$index - 3) * $steer_wheel_y + $steer_wheel_w / 2, $steer_wheel_r))
+
+    cylinder name=SteerTread r=$steer_wheel_r h=$steer_wheel_w
+endpart
+
+part name=SteerWheelHub qty=2 material="Aluminium"
+    .rx = 90
+    .translate = (($steer_axle_x, (2*$index - 3) * $steer_wheel_y + $steer_wheel_w / 2 + 1, $steer_wheel_r))
+
+    cylinder name=SteerHub r=55 h=@($steer_wheel_w + 2)
+endpart
+
+part name=SteerAxlePin material="Chrome"
+    .rx = 90
+    .translate = (($steer_axle_x, 108, $steer_wheel_r))
+
+    cylinder name=SteerAxle r=10 h=216
+endpart
+
+part name=SteerForkYoke material="MildSteel" color="#4A535E"
+    .translate = ((0, 0, 0))
+
+    sketch name=SteerCrownSk
+        rect mode=2p point1=(68, -104) point2=(162, 104) fr=14
+    endsketch
+    extrude name=SteerCrownBody profile=#SteerCrownSk distance=18 mode=add
+    // Crown positioned cleanly above wheel top (Z = 180) at Z = 192..210
+endpart
+
+// Repositioned Steer Crown & Yoke Legs explicitly for clean Z clearance
+part name=SteerYokeCrown material="MildSteel" color="#4A535E"
+    .translate = ((0, 0, 192))
+
+    sketch name=SteerYokeCrownSk
+        rect mode=2p point1=(68, -104) point2=(162, 104) fr=14
+    endsketch
+    extrude name=SteerYokeCrownBody profile=#SteerYokeCrownSk distance=18 mode=add
+endpart
+
+part name=SteerYokeLeg qty=2 material="MildSteel" color="#4A535E"
+    .rx = 90
+    .translate = (($steer_axle_x, (2*$index - 3) * ($steer_wheel_y + $steer_wheel_w / 2 + $clevis_gap) + ($index - 1)*10, $steer_wheel_r))
+
+    sketch name=SteerLegSk
+        polygon pointlist=[(-22, -16), (22, -16), (62, 102), (-16, 102)] fr=8
+    endsketch
+    extrude name=SteerLegBody profile=#SteerLegSk distance=10 mode=add
+endpart
+
+part name=SteerSwivelCollar material="MildSteel" color="#4A535E"
+    .translate = (($kingpin_x, 0, 210))
+
+    cylinder name=SwivelCollar r=42 h=26
+endpart
+
+// Fixed Chassis Outrigger Bar & Hangers carrying Drag-Link Clevis Anchors
+part name=ChassisOutriggerBar material="PowderCoated" color="#F2B705"
+    .translate = (($lug_x, 0, 224))
+
+    sketch name=OutriggerSk
+        rect mode=2p point1=(-16, -210) point2=(16, 210) fr=6
+    endsketch
+    extrude name=OutriggerBody profile=#OutriggerSk distance=22 mode=add
+endpart
+
+part name=OutriggerHangerA qty=2 material="PowderCoated" color="#F2B705"
+    .rx = 90
+    .translate = (($lug_x, (2*$index - 3) * $fork_center_y - $rod_w / 2 - $clevis_gap, $lug_z))
+
+    sketch name=HangerSkA
+        rect mode=2p point1=(-14, -14) point2=(14, 118) fr=6
+    endsketch
+    extrude name=HangerBodyA profile=#HangerSkA distance=8 mode=add
+endpart
+
+part name=OutriggerHangerB qty=2 material="PowderCoated" color="#F2B705"
+    .rx = 90
+    .translate = (($lug_x, (2*$index - 3) * $fork_center_y + $rod_w / 2 + $clevis_gap + 8, $lug_z))
+
+    sketch name=HangerSkB
+        rect mode=2p point1=(-14, -14) point2=(14, 118) fr=6
+    endsketch
+    extrude name=HangerBodyB profile=#HangerSkB distance=8 mode=add
+endpart
+
+// Central Dark Slate Cast Iron Hydraulic Pump Housing
+part name=HydraulicPumpBase material="CastIron" color="#343D46"
+    .translate = ((0, 0, 236))
+
+    sketch name=PumpBaseSk
+        rect mode=2p point1=(110, -68) point2=(278, 68) fr=16
+    endsketch
+    extrude name=PumpBaseBody profile=#PumpBaseSk distance=44 mode=add
+endpart
+
+part name=HydraulicCylinderBarrel material="CastIron" color="#343D46"
+    .translate = (($pump_x, 0, 250))
+
+    cylinder name=CylBarrel r=42 h=120
+endpart
+
+part name=HydraulicCylinderHead material="CastIron" color="#343D46"
+    .translate = (($pump_x, 0, 368))
+
+    cylinder name=CylHead r=46 h=14
+endpart
+
+part name=HydraulicValveBlock material="CastIron" color="#343D46"
+    .translate = ((162, 0, 265))
+
+    sketch name=ValveBlockSk
+        rect mode=2p point1=(-32, -48) point2=(32, 48) fr=8
+    endsketch
+    extrude name=ValveBlockBody profile=#ValveBlockSk distance=62 mode=add
+endpart
+
+part name=PumpTillerClevisEar qty=2 material="CastIron" color="#343D46"
+    .rx = 90
+    .translate = (($tiller_piv_x, (2*$index - 3) * (30 + $clevis_gap) + ($index - 1)*10, $tiller_piv_z))
+
+    sketch name=PumpEarSk
+        polygon pointlist=[(-20, -18), (40, -18), (40, 20), (-18, 20)] fr=6
+    endsketch
+    extrude name=PumpEarBody profile=#PumpEarSk distance=10 mode=add
+endpart
+
+// Chrome Steel Main Hydraulic Piston Rod & Pump Plunger
+part name=MainPistonRod material="Chrome"
+    .translate = (($pump_x, 0, 270))
+
+    cylinder name=MainRam r=18 h=@($fork_lift_mm + 210 - 270 + 10)
+endpart
+
+part name=PumpPlungerRod material="Chrome"
+    .translate = ((165, 0, 300 - $plunger_stroke))
+
+    cylinder name=PlungerRod r=9 h=72
+endpart
+
+part name=TillerPivotPin material="Chrome"
+    .rx = 90
+    .translate = (($tiller_piv_x, 48, $tiller_piv_z))
+
+    cylinder name=TillerPin r=9 h=96
+endpart
+
+// ============================================================================
+// 4. ARTICULATED TUBULAR DRAWBAR TILLER (35 deg) & MATTE BLACK HANDLE GRIP
+// ============================================================================
+
+part name=TillerLowerYoke material="PowderCoated" color="#F2B705"
+    .rx = 90
+    .ry = $neg_tiller_angle
+    .translate = (($tiller_piv_x, 30, $tiller_piv_z))
+
+    sketch name=TillerYokeSk
+        polygon pointlist=[(-20, -18), (20, -18), (24, 145), (-24, 145)] fr=8
+    endsketch
+    extrude name=TillerYokeBody profile=#TillerYokeSk distance=60 mode=add
+endpart
+
+part name=TillerTubularStem material="PowderCoated" color="#F2B705"
+    .ry = $neg_tiller_angle
+    .translate = (($tiller_piv_x, 0, $tiller_piv_z))
+
+    cylinder name=TillerStem r=19 h=930
+endpart
+
+part name=TillerHandleLoop material="PowderCoated" color="#F2B705"
+    .ry = $handle_rot_y
+    .translate = (($handle_loop_x, 0, $handle_loop_z))
+
+    sketch name=HandleLoopSk
+        rect mode=2p point1=(920, -125) point2=($tiller_grip_zt + 12, 125) fr=28
+        rect mode=2p point1=(944, -101) point2=($tiller_grip_zt - 12, 101) fr=16
+    endsketch
+    extrude name=HandleLoopBody profile=#HandleLoopSk distance=24 mode=add
+endpart
+
+part name=TillerHandleGrip material="MattePaint" color="#1E2024"
+    .rx = 90
+    .translate = (($grip_wx, 125, $grip_wz))
+
+    cylinder name=HandleGripSleeve r=$grip_r h=250
+endpart
+
+
+
+part name=TillerReleaseLever material="Chrome"
+    .ry = $handle_rot_y
+    .translate = (($handle_loop_x, 0, $handle_loop_z))
+
+    sketch name=LeverSk
+        rect mode=2p point1=(1020, -107) point2=(1032, 107) fr=3
+    endsketch
+    extrude name=LeverBody profile=#LeverSk distance=12 mode=add
+endpart

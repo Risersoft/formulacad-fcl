@@ -2101,6 +2101,28 @@
       "sortOrder": null,
       "series": "furniture",
       "featureOrder": null
+    },
+    "gc-eb924ca5508a2f8b404ccab01a32fbb0": {
+      "env": "Assy",
+      "name": "Parametric Articulated Fork Hand Pallet Truck Assembly",
+      "description": "Adjust fork height and tiller angle on this hand pallet truck layout. The raised view exposes the tandem load rollers beneath the 1150 mm forks. Linkages and hydraulics are schematic. No load rating or continuous motion validation.",
+      "markdown": null,
+      "file": "Samples/FCL/gc-eb924ca5508a2f8b404ccab01a32fbb0-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/gc-eb924ca5508a2f8b404ccab01a32fbb0-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-27T05:48:31.7746171+00:00",
+      "sortOrder": null,
+      "series": "machinery",
+      "featureOrder": null
     }
   }
 }
