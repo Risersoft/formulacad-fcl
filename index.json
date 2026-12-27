@@ -2167,6 +2167,28 @@
       "sortOrder": null,
       "series": "architecture",
       "featureOrder": null
+    },
+    "se-63292": {
+      "env": "Assy",
+      "name": "Parametric Inclined Belt Conveyor and Tracking Idler Assembly",
+      "description": "Explore a 12-degree inclined belt conveyor with a return tracking idler, crowned pulleys and adjustable tail take-up. Switch between 400 and 600 mm belts. This study shows adjustment geometry only. Belt drift, tension and drive sizing are unverified.",
+      "markdown": null,
+      "file": "Samples/FCL/se-63292-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/se-63292-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-27T06:22:16.7412602+00:00",
+      "sortOrder": null,
+      "series": "machinery",
+      "featureOrder": null
     }
   }
 }
