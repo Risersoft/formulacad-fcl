@@ -2233,6 +2233,28 @@
       "sortOrder": null,
       "series": "architecture",
       "featureOrder": null
+    },
+    "se-45720": {
+      "env": "Assy",
+      "name": "Parametric 19-Inch Server Rack Frame and Adjustable Rail Assembly",
+      "description": "Design a multi-component Assembly of a 19-inch equipment rack frame featuring folded steel base and top rings, four perforated corner posts, four adjustable vertical EIA mounting rails with formula-driven 1U (44.45 mm) slot arrays, bolted horizontal and diagonal stiffener braces, and a removable louvered side panel. Parameterize rack_units (12U to 24U), cabinet_depth (600 to 800 mm), rail_setback, and sheet_thickness (1.5 to 2.5 mm) to evaluate equipment clearance and rail-bracket overlap when relocating mounting rails or adding side cutouts. Suggest matte powder-coated steel frame panels with zinc-plated mounting rails. Illustrative geometry and packaging study only; structural load capacity, tip stability, and seismic ratings are unverified.",
+      "markdown": null,
+      "file": "Samples/FCL/se-45720-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/se-45720-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-27T21:03:44.16421+00:00",
+      "sortOrder": null,
+      "series": "electrical",
+      "featureOrder": null
     }
   }
 }
