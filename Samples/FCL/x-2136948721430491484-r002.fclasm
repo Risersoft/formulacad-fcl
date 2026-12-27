@@ -1,0 +1,444 @@
+#Env Assembly
+
+// Primary editable kinematics and explicit clearance inputs
+param door_open_deg:number=15 input=true name="Door Open Angle" group="Kinematics" unit="deg" min=0 max=115 step=5
+param drawer_open_mm:number=220 input=true name="Drawer Pull Travel" group="Kinematics" unit="mm" min=0 max=260 step=10
+param drawer_pull_len:number=220 input=true name="Drawer Pull Length" group="Hardware" unit="mm" min=120 max=360 step=10
+param door_reveal:number=3 input=true name="Door Perimeter Reveal" group="Clearances" unit="mm" min=2 max=6 step=0.5
+param slide_clearance:number=12 input=true name="Drawer Slide Clearance" group="Clearances" unit="mm" min=10 max=16 step=1
+param stemware_rail_gap:number=6 input=true name="Stemware Rail Gap" group="Clearances" unit="mm" min=4 max=12 step=1
+
+// Overall envelope and shared interface dimensions (840 x 420 x 1360 mm)
+params cab_w=840, cab_d=420, cab_h=1360
+params base_h=220, leg_size=30, base_inset=15, stretcher_size=20, stretcher_z=65
+params panel_thk=20, back_thk=10, back_setback=6, dado_depth=8
+params carcass_h=@($cab_h - $base_h)
+params inner_w=@($cab_w - 2*$panel_thk)
+params back_front_y=@($cab_d - $back_setback - $back_thk)
+
+// Vertical zone stack
+params bot_top_z=@($base_h + $panel_thk)
+params drawer_bay_h=220
+params mid_shelf_z=@($bot_top_z + $drawer_bay_h)
+params upper_base_z=@($mid_shelf_z + $panel_thk)
+params top_panel_z=@($cab_h - $panel_thk)
+params upper_h=@($top_panel_z - $upper_base_z)
+
+// Derived base coordinates
+params leg_x_off=@($cab_w/2 - $base_inset - $leg_size/2)
+params leg_y_front=@($base_inset + $leg_size/2)
+params leg_y_back=@($cab_d - $base_inset - $leg_size/2)
+params apron_fb_len=@(2*$leg_x_off - $leg_size)
+params apron_lr_len=@($leg_y_back - $leg_y_front - $leg_size)
+
+// Derived 4x4 cubby grid parameters
+params cubby_rows=4, cubby_cols=4, grid_thk=12, cubby_h=105, grid_setback=26
+params cubby_base_z=@($top_panel_z - $cubby_rows*($cubby_h + $grid_thk))
+params cubby_w=@(($inner_w - ($cubby_cols - 1)*$grid_thk)/$cubby_cols)
+
+// Derived suspended stemware rail parameters
+params stemware_bays=6, rail_cleat_h=20, rail_flange_h=8, rail_stem_slot=22, rail_cleat_w=16
+params rail_bay_w=@(($inner_w - ($stemware_bays + 1)*$stemware_rail_gap)/$stemware_bays)
+params rail_y1=@($panel_thk + $stemware_rail_gap)
+params rail_y2=@($back_front_y - $stemware_rail_gap)
+
+// Derived lower drawer and side runner parameters
+params rail_outer_thk=6, rail_outer_h=42, rail_outer_len=360
+params rail_inner_thk=@($slide_clearance - $rail_outer_thk)
+params rail_inner_h=30, rail_inner_len=350, rail_center_z=351
+params drawer_box_w=@($inner_w - 2*$slide_clearance)
+params drawer_box_z1=@($bot_top_z + 18)
+params drawer_box_h=164, drawer_box_wall=15, drawer_box_bot_thk=10, drawer_box_d=360
+params drawer_front_w=@($inner_w - 2*$door_reveal)
+params drawer_front_h=@($drawer_bay_h - 2*$door_reveal)
+params drawer_pull_z=@($bot_top_z + $drawer_bay_h/2)
+
+// Derived framed glass door and hinge parameters
+params hinge_x=@(-$inner_w/2), hinge_y=-2
+params stile_w=55, glass_thk=6
+params door_w=@($inner_w - 2*$door_reveal)
+params door_h=@($upper_h - 2*$door_reveal)
+params door_z1=@($upper_base_z + $door_reveal)
+params door_z2=@($door_z1 + $door_h)
+
+// ============================================================
+// GROUP 1: RAISED STEEL LEG BASE (Matte Black Powder-Coated)
+// ============================================================
+assembly name=SteelLegBase
+    child name=Leg key="IS.SQ30" span=$base_h qty=4
+        .translate = (( (-1 + 2*@Mod($index-1, 2))*$leg_x_off, $leg_y_front + @Floor(($index-1)/2)*($leg_y_back - $leg_y_front), 0 ))
+
+    part name=ApronFB qty=2 material="PowderCoated" color="#333840"
+        .translate = (( 0, $leg_y_front + ($index - 1)*($leg_y_back - $leg_y_front), $base_h - $leg_size ))
+
+        sketch name=apron_fb_prof
+            rect mode=2p p1=(-$apron_fb_len/2, -$leg_size/2) p2=($apron_fb_len/2, $leg_size/2)
+        endsketch
+        extrude profile=#apron_fb_prof distance=$leg_size mode=add
+    endpart
+
+    part name=ApronLR qty=2 material="PowderCoated" color="#333840"
+        .translate = (( (-1 + 2*($index - 1))*$leg_x_off, $cab_d/2, $base_h - $leg_size ))
+
+        sketch name=apron_lr_prof
+            rect mode=2p p1=(-$leg_size/2, -$apron_lr_len/2) p2=($leg_size/2, $apron_lr_len/2)
+        endsketch
+        extrude profile=#apron_lr_prof distance=$leg_size mode=add
+    endpart
+
+    child name=StretcherLR key="IS.SQ20" span=$apron_lr_len qty=2
+        .rx = -90
+        .translate = (((-1 + 2*($index - 1))*$leg_x_off, ($cab_d - $apron_lr_len)/2, $stretcher_z + $stretcher_size/2))
+
+    child name=StretcherCenter key="IS.SQ20" span=@(2*$leg_x_off - $stretcher_size)
+        .ry = 90
+        .translate = ((-$leg_x_off + $stretcher_size/2, $cab_d/2, $stretcher_z + $stretcher_size/2))
+endassembly
+
+// ============================================================
+// GROUP 2: MORTISED WALNUT CARCASS & RECESSED BACK PANEL
+// ============================================================
+assembly name=WalnutCarcass
+    part name=SideRight material="Walnut"
+        .rx = 90
+        .rz = 90
+        .translate = (( $inner_w/2, 0, $base_h ))
+
+        sketch name=sr_body
+            rect mode=2p p1=(0, 0) p2=($cab_d, $carcass_h)
+        endsketch
+        extrude profile=#sr_body distance=$panel_thk mode=add
+
+        sketch name=sr_dado_bot
+            rect mode=2p p1=(0, 0) p2=($back_front_y, $panel_thk)
+        endsketch
+        extrude profile=#sr_dado_bot distance=$dado_depth mode=cut
+
+        sketch name=sr_dado_mid
+            rect mode=2p p1=(0, $panel_thk + $drawer_bay_h) p2=($back_front_y, 2*$panel_thk + $drawer_bay_h)
+        endsketch
+        extrude profile=#sr_dado_mid distance=$dado_depth mode=cut
+
+        sketch name=sr_dado_top
+            rect mode=2p p1=(0, $carcass_h - $panel_thk) p2=($back_front_y, $carcass_h)
+        endsketch
+        extrude profile=#sr_dado_top distance=$dado_depth mode=cut
+
+        sketch name=sr_rabbet_back
+            rect mode=2p p1=($back_front_y, 0) p2=($back_front_y + $back_thk, $carcass_h)
+        endsketch
+        extrude profile=#sr_rabbet_back distance=$dado_depth mode=cut
+    endpart
+
+    part name=SideLeft material="Walnut"
+        .rx = 90
+        .rz = -90
+        .translate = (( -$inner_w/2, $cab_d, $base_h ))
+
+        sketch name=sl_body
+            rect mode=2p p1=(0, 0) p2=($cab_d, $carcass_h)
+        endsketch
+        extrude profile=#sl_body distance=$panel_thk mode=add
+
+        sketch name=sl_dado_bot
+            rect mode=2p p1=($cab_d - $back_front_y, 0) p2=($cab_d, $panel_thk)
+        endsketch
+        extrude profile=#sl_dado_bot distance=$dado_depth mode=cut
+
+        sketch name=sl_dado_mid
+            rect mode=2p p1=($cab_d - $back_front_y, $panel_thk + $drawer_bay_h) p2=($cab_d, 2*$panel_thk + $drawer_bay_h)
+        endsketch
+        extrude profile=#sl_dado_mid distance=$dado_depth mode=cut
+
+        sketch name=sl_dado_top
+            rect mode=2p p1=($cab_d - $back_front_y, $carcass_h - $panel_thk) p2=($cab_d, $carcass_h)
+        endsketch
+        extrude profile=#sl_dado_top distance=$dado_depth mode=cut
+
+        sketch name=sl_rabbet_back
+            rect mode=2p p1=($cab_d - $back_front_y - $back_thk, 0) p2=($cab_d - $back_front_y, $carcass_h)
+        endsketch
+        extrude profile=#sl_rabbet_back distance=$dado_depth mode=cut
+    endpart
+
+    part name=BottomPanel material="Walnut"
+        .translate = (( 0, 0, $base_h ))
+
+        sketch name=bot_prof
+            rect mode=2p p1=(-$inner_w/2 - $dado_depth, 0) p2=($inner_w/2 + $dado_depth, $back_front_y)
+        endsketch
+        extrude profile=#bot_prof distance=$panel_thk mode=add
+    endpart
+
+    part name=MidShelf material="Walnut"
+        .translate = (( 0, 0, $mid_shelf_z ))
+
+        sketch name=mid_prof
+            rect mode=2p p1=(-$inner_w/2 - $dado_depth, 0) p2=($inner_w/2 + $dado_depth, $back_front_y)
+        endsketch
+        extrude profile=#mid_prof distance=$panel_thk mode=add
+    endpart
+
+    part name=TopPanel material="Walnut"
+        .translate = (( 0, 0, $top_panel_z ))
+
+        sketch name=top_prof
+            rect mode=2p p1=(-$inner_w/2 - $dado_depth, 0) p2=($inner_w/2 + $dado_depth, $back_front_y)
+        endsketch
+        extrude profile=#top_prof distance=$panel_thk mode=add
+    endpart
+
+    part name=BackPanel material="Walnut"
+        .translate = (( 0, 0, $base_h ))
+
+        sketch name=back_prof
+            rect mode=2p p1=(-$inner_w/2 - $dado_depth, $back_front_y) p2=($inner_w/2 + $dado_depth, $back_front_y + $back_thk)
+        endsketch
+        extrude profile=#back_prof distance=$carcass_h mode=add
+    endpart
+endassembly
+
+// ============================================================
+// GROUP 3: UPPER 4 x 4 CUBBY DIVIDER GRID
+// ============================================================
+assembly name=CubbyGrid
+    part name=CubbyShelf qty=$cubby_rows material="Walnut"
+        .translate = (( 0, 0, $cubby_base_z + ($index - 1)*($cubby_h + $grid_thk) ))
+
+        sketch name=cshelf_prof
+            rect mode=2p p1=(-$inner_w/2, $grid_setback) p2=($inner_w/2, $back_front_y)
+        endsketch
+        extrude profile=#cshelf_prof distance=$grid_thk mode=add
+    endpart
+
+    part name=CubbyDivider qty=@(($cubby_cols - 1)*$cubby_rows) material="Walnut"
+        .translate = (( -$inner_w/2 + $cubby_w + $grid_thk/2 + @Mod($index-1, $cubby_cols - 1)*($cubby_w + $grid_thk), 0, $cubby_base_z + $grid_thk + @Floor(($index-1)/($cubby_cols - 1))*($cubby_h + $grid_thk) ))
+
+        sketch name=cdiv_prof
+            rect mode=2p p1=(-$grid_thk/2, $grid_setback) p2=($grid_thk/2, $back_front_y)
+        endsketch
+        extrude profile=#cdiv_prof distance=$cubby_h mode=add
+    endpart
+endassembly
+
+// ============================================================
+// GROUP 4: SUSPENDED STEMWARE RAILS (6 mm gap between bays & walls)
+// ============================================================
+assembly name=StemwareRack
+    part name=StemwareFlanges qty=$stemware_bays material="Walnut"
+        .translate = (( -$inner_w/2 + $stemware_rail_gap + $rail_bay_w/2 + ($index - 1)*($rail_bay_w + $stemware_rail_gap), 0, $cubby_base_z - $rail_cleat_h - $rail_flange_h ))
+
+        sketch name=flange_l
+            rect mode=2p p1=(-$rail_bay_w/2, $rail_y1) p2=(-$rail_stem_slot/2, $rail_y2)
+        endsketch
+        extrude profile=#flange_l distance=$rail_flange_h mode=add
+
+        sketch name=flange_r
+            rect mode=2p p1=($rail_stem_slot/2, $rail_y1) p2=($rail_bay_w/2, $rail_y2)
+        endsketch
+        extrude profile=#flange_r distance=$rail_flange_h mode=add
+    endpart
+
+    part name=StemwareCleats qty=$stemware_bays material="Walnut"
+        .translate = (( -$inner_w/2 + $stemware_rail_gap + $rail_bay_w/2 + ($index - 1)*($rail_bay_w + $stemware_rail_gap), 0, $cubby_base_z - $rail_cleat_h ))
+
+        sketch name=cleat_l
+            rect mode=2p p1=(-$rail_bay_w/2, $rail_y1) p2=(-$rail_bay_w/2 + $rail_cleat_w, $rail_y2)
+        endsketch
+        extrude profile=#cleat_l distance=$rail_cleat_h mode=add
+
+        sketch name=cleat_r
+            rect mode=2p p1=($rail_bay_w/2 - $rail_cleat_w, $rail_y1) p2=($rail_bay_w/2, $rail_y2)
+        endsketch
+        extrude profile=#cleat_r distance=$rail_cleat_h mode=add
+    endpart
+endassembly
+
+// ============================================================
+// GROUP 5: LOWER DRAWER BOX ON SIDE RUNNERS & 220 mm BRASS PULL
+// ============================================================
+assembly name=LowerDrawerSystem
+    part name=OuterSlideRail qty=2 material="PowderCoated" color="#3D434B"
+        .translate = (( (-1 + 2*($index - 1))*($inner_w/2 - $rail_outer_thk/2), 0, $rail_center_z - $rail_outer_h/2 ))
+
+        sketch name=or_prof
+            rect mode=2p p1=(-$rail_outer_thk/2, $grid_setback) p2=($rail_outer_thk/2, $grid_setback + $rail_outer_len)
+        endsketch
+        extrude profile=#or_prof distance=$rail_outer_h mode=add
+    endpart
+
+    assembly name=DrawerAssembly
+        .translate = (( 0, -$drawer_open_mm, 0 ))
+
+        part name=InnerRunner qty=2 material="Steel"
+            .translate = (( (-1 + 2*($index - 1))*($drawer_box_w/2 + $rail_inner_thk/2), 0, $rail_center_z - $rail_inner_h/2 ))
+
+            sketch name=ir_prof
+                rect mode=2p p1=(-$rail_inner_thk/2, $grid_setback) p2=($rail_inner_thk/2, $grid_setback + $rail_inner_len)
+            endsketch
+            extrude profile=#ir_prof distance=$rail_inner_h mode=add
+        endpart
+
+        part name=DrawerBoxLeft material="Walnut"
+            .translate = (( 0, 0, $drawer_box_z1 ))
+
+            sketch name=dbl_prof
+                rect mode=2p p1=(-$drawer_box_w/2, $panel_thk) p2=(-$drawer_box_w/2 + $drawer_box_wall, $panel_thk + $drawer_box_d)
+            endsketch
+            extrude profile=#dbl_prof distance=$drawer_box_h mode=add
+        endpart
+
+        part name=DrawerBoxRight material="Walnut"
+            .translate = (( 0, 0, $drawer_box_z1 ))
+
+            sketch name=dbr_prof
+                rect mode=2p p1=($drawer_box_w/2 - $drawer_box_wall, $panel_thk) p2=($drawer_box_w/2, $panel_thk + $drawer_box_d)
+            endsketch
+            extrude profile=#dbr_prof distance=$drawer_box_h mode=add
+        endpart
+
+        part name=DrawerBoxFrontSub material="Walnut"
+            .translate = (( 0, 0, $drawer_box_z1 ))
+
+            sketch name=dbf_prof
+                rect mode=2p p1=(-$drawer_box_w/2 + $drawer_box_wall, $panel_thk) p2=($drawer_box_w/2 - $drawer_box_wall, $panel_thk + $drawer_box_wall)
+            endsketch
+            extrude profile=#dbf_prof distance=$drawer_box_h mode=add
+        endpart
+
+        part name=DrawerBoxBack material="Walnut"
+            .translate = (( 0, 0, $drawer_box_z1 ))
+
+            sketch name=dbb_prof
+                rect mode=2p p1=(-$drawer_box_w/2 + $drawer_box_wall, $panel_thk + $drawer_box_d - $drawer_box_wall) p2=($drawer_box_w/2 - $drawer_box_wall, $panel_thk + $drawer_box_d)
+            endsketch
+            extrude profile=#dbb_prof distance=$drawer_box_h mode=add
+        endpart
+
+        part name=DrawerBoxBottom material="Walnut"
+            .translate = (( 0, 0, $drawer_box_z1 + 8 ))
+
+            sketch name=dbbot_prof
+                rect mode=2p p1=(-$drawer_box_w/2 + $drawer_box_wall, $panel_thk + $drawer_box_wall) p2=($drawer_box_w/2 - $drawer_box_wall, $panel_thk + $drawer_box_d - $drawer_box_wall)
+            endsketch
+            extrude profile=#dbbot_prof distance=$drawer_box_bot_thk mode=add
+        endpart
+
+        part name=DrawerFront material="Walnut"
+            .translate = (( 0, 0, $bot_top_z + $door_reveal ))
+
+            sketch name=dfront_prof
+                rect mode=2p p1=(-$drawer_front_w/2, 0) p2=($drawer_front_w/2, $panel_thk)
+            endsketch
+            extrude profile=#dfront_prof distance=$drawer_front_h mode=add
+        endpart
+
+        part name=DrawerPullPost qty=2 material="Brass"
+            .rx = 90
+            .translate = (( (-1 + 2*($index - 1))*($drawer_pull_len/2 - 15), 0, $drawer_pull_z ))
+            cylinder r=6 h=24
+        endpart
+
+        part name=DrawerPullBar material="Brass"
+            .translate = (( 0, 0, $drawer_pull_z - 6 ))
+
+            sketch name=dpull_prof
+                rect mode=2p p1=(-$drawer_pull_len/2, -36) p2=($drawer_pull_len/2, -24)
+            endsketch
+            extrude profile=#dpull_prof distance=12 mode=add
+        endpart
+    endassembly
+endassembly
+
+// ============================================================
+// GROUP 6: LEFT-HINGED FRAMED GLASS DOOR & BRASS HARDWARE
+// ============================================================
+assembly name=UpperDoorHardware
+    part name=HingeBarrel qty=3 material="Brass"
+        .translate = (( $hinge_x, $hinge_y, 580 - 21 + ($index - 1)*330 ))
+        cylinder r=4 h=42
+    endpart
+
+    part name=CarcassHingeLeaf qty=3 material="Brass"
+        .translate = (( 0, 0, 580 - 21 + ($index - 1)*330 ))
+
+        sketch name=chl_prof
+            rect mode=2p p1=($hinge_x, $hinge_y) p2=($hinge_x + $door_reveal/2, 16)
+        endsketch
+        extrude profile=#chl_prof distance=42 mode=add
+    endpart
+
+    assembly name=LeftGlassDoor
+        .rz = @(-$door_open_deg)
+        .translate = (( $hinge_x, $hinge_y, 0 ))
+
+        part name=DoorStileLeft material="Walnut"
+            .translate = (( 0, 0, $door_z1 ))
+
+            sketch name=dsl_prof
+                rect mode=2p p1=($door_reveal, -$hinge_y) p2=($door_reveal + $stile_w, -$hinge_y + $panel_thk)
+            endsketch
+            extrude profile=#dsl_prof distance=$door_h mode=add
+        endpart
+
+        part name=DoorStileRight material="Walnut"
+            .translate = (( 0, 0, $door_z1 ))
+
+            sketch name=dsr_prof
+                rect mode=2p p1=($door_reveal + $door_w - $stile_w, -$hinge_y) p2=($door_reveal + $door_w, -$hinge_y + $panel_thk)
+            endsketch
+            extrude profile=#dsr_prof distance=$door_h mode=add
+        endpart
+
+        part name=DoorRailBottom material="Walnut"
+            .translate = (( 0, 0, $door_z1 ))
+
+            sketch name=drb_prof
+                rect mode=2p p1=($door_reveal + $stile_w, -$hinge_y) p2=($door_reveal + $door_w - $stile_w, -$hinge_y + $panel_thk)
+            endsketch
+            extrude profile=#drb_prof distance=$stile_w mode=add
+        endpart
+
+        part name=DoorRailTop material="Walnut"
+            .translate = (( 0, 0, $door_z2 - $stile_w ))
+
+            sketch name=drt_prof
+                rect mode=2p p1=($door_reveal + $stile_w, -$hinge_y) p2=($door_reveal + $door_w - $stile_w, -$hinge_y + $panel_thk)
+            endsketch
+            extrude profile=#drt_prof distance=$stile_w mode=add
+        endpart
+
+        part name=DoorGlassPane material="ClearGlass"
+            .translate = (( 0, 0, $door_z1 + $stile_w ))
+
+            sketch name=dglass_prof
+                rect mode=2p p1=($door_reveal + $stile_w, -$hinge_y + ($panel_thk - $glass_thk)/2) p2=($door_reveal + $door_w - $stile_w, -$hinge_y + ($panel_thk + $glass_thk)/2)
+            endsketch
+            extrude profile=#dglass_prof distance=@($door_h - 2*$stile_w) mode=add
+        endpart
+
+        part name=DoorHingeLeaf qty=3 material="Brass"
+            .translate = (( 0, 0, 580 - 21 + ($index - 1)*330 ))
+
+            sketch name=dhl_prof
+                rect mode=2p p1=($door_reveal/2, 0) p2=($door_reveal, 16)
+            endsketch
+            extrude profile=#dhl_prof distance=42 mode=add
+        endpart
+
+        part name=DoorPullPost qty=2 material="Brass"
+            .rx = 90
+            .translate = (( $door_reveal + $door_w - $stile_w/2, -$hinge_y, 760 + ($index - 1)*180 ))
+            cylinder r=6 h=24
+        endpart
+
+        part name=DoorPullBar material="Brass"
+            .translate = (( 0, 0, 740 ))
+
+            sketch name=doorpull_prof
+                rect mode=2p p1=($door_reveal + $door_w - $stile_w/2 - 6, -$hinge_y - 36) p2=($door_reveal + $door_w - $stile_w/2 + 6, -$hinge_y - 24)
+            endsketch
+            extrude profile=#doorpull_prof distance=220 mode=add
+        endpart
+    endassembly
+endassembly

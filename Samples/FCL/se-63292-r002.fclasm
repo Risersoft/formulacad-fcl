@@ -1,0 +1,513 @@
+#Env Assembly
+
+// ============================================================================
+// Open-Frame Inclined Cleated Belt Conveyor Module (1800 mm, 12 deg)
+// Layout & Clearance Study — Self-Contained Assembly
+// ============================================================================
+
+param belt_width_mm:number=400 input=true name="Belt Width (400 or 600 mm)" group="Primary Sizing" unit="mm" min=400 max=600 step=200
+param takeup_pos_mm:number=15 input=true name="Tail Take-Up Travel" group="Adjustment" unit="mm" min=0 max=40 step=5
+
+// Shared interface & layout parameters derived from belt_width_mm
+params incline_deg=12, pulley_cd=1800, infeed_z=680
+params side_clearance=15, roller_overhang=10
+params inner_rail_span=@($belt_width_mm + 2 * $side_clearance)
+params roller_face=@($belt_width_mm + 2 * $roller_overhang)
+params belt_thk=6, pulley_r=60, pulley_crown=2.5
+params belt_r_in=@($pulley_r + $pulley_crown)
+params belt_r_out=@($belt_r_in + $belt_thk)
+
+// C-channel side rail dimensions (native sheet metal; top flange at carry roller centerline)
+params rail_len=2000, rail_tail_ext=120, rail_web_h=104, rail_flange_w=42, rail_thk=4
+params carry_roller_r=24, carry_roller_crown=3
+params carry_z=@($belt_r_in - $carry_roller_r - $carry_roller_crown)
+params rail_z_top=$carry_z
+params rail_z_bot=@($rail_z_top - $rail_web_h)
+params rail_bot_face=@($rail_z_bot + 5)
+params col_y=@($inner_rail_span / 2 + $rail_flange_w / 2)
+
+// Incline origin: places top of carry belt at tail pulley center equal to infeed_z (680 mm)
+params bed_origin_z=@($infeed_z - $belt_r_out * @CosDeg($incline_deg))
+
+// Leg stand interface coordinates in global floor frame (Z = 0 at floor)
+params leg1_x_local=340, leg2_x_local=1460
+params leg1_x_w=@($leg1_x_local * @CosDeg($incline_deg) - $rail_bot_face * @SinDeg($incline_deg))
+params leg1_z_w=@($bed_origin_z + $leg1_x_local * @SinDeg($incline_deg) + $rail_bot_face * @CosDeg($incline_deg))
+params leg2_x_w=@($leg2_x_local * @CosDeg($incline_deg) - $rail_bot_face * @SinDeg($incline_deg))
+params leg2_z_w=@($bed_origin_z + $leg2_x_local * @SinDeg($incline_deg) + $rail_bot_face * @CosDeg($incline_deg))
+
+// ============================================================================
+// 1. INCLINED CONVEYOR DECK (Tilted -12 deg around Y so +X rises toward +Z)
+// ============================================================================
+assembly name=InclinedBed
+    .ry = @(-$incline_deg)
+    .translate = ((0, 0, $bed_origin_z))
+
+    // ------------------------------------------------------------------------
+    // 1A. C-Channel Side Rails (PowderCoated Safety Orange, native sheetmetal)
+    // ------------------------------------------------------------------------
+    part name=SideRailRight material="PowderCoated" color="#FF6600"
+        .rx = 90
+        .translate = ((0 - $rail_tail_ext, 0 - $inner_rail_span / 2, $rail_z_bot))
+
+        sketch name=WebProf
+            rect mode=plw point1=(0, 0) length=$rail_len width=$rail_web_h
+        endsketch
+
+        sheetmetal name=Web profile=#WebProf thickness=$rail_thk
+
+        flange name=BotFlange parent=#Web edge="faces.top[0].edges.back[0]" length=$rail_flange_w angle=90 radius=4 direction="up"
+        flange name=TopFlange parent=#Web edge="faces.top[0].edges.front[0]" length=$rail_flange_w angle=90 radius=4 direction="up"
+
+        sketch name=TakeupSlotProf
+            rect mode=plw point1=(60, 0 - $rail_z_bot - 12) length=95 width=24 filletradius=11
+        endsketch
+        extrude name=TakeupSlot profile=#TakeupSlotProf distance=@(-$rail_thk) mode=cut panel=#Web
+
+        sketch name=HeadBoreProf
+            circle mode=cr centre=($rail_tail_ext + $pulley_cd, 0 - $rail_z_bot) radius=18
+        endsketch
+        extrude name=HeadBore profile=#HeadBoreProf distance=@(-$rail_thk) mode=cut panel=#Web
+    endpart
+
+    part name=SideRailLeft material="PowderCoated" color="#FF6600"
+        .rx = -90
+        .translate = ((0 - $rail_tail_ext, $inner_rail_span / 2, $rail_z_top))
+
+        sketch name=WebProf
+            rect mode=plw point1=(0, 0) length=$rail_len width=$rail_web_h
+        endsketch
+
+        sheetmetal name=Web profile=#WebProf thickness=$rail_thk
+
+        flange name=TopFlange parent=#Web edge="faces.top[0].edges.back[0]" length=$rail_flange_w angle=90 radius=4 direction="up"
+        flange name=BotFlange parent=#Web edge="faces.top[0].edges.front[0]" length=$rail_flange_w angle=90 radius=4 direction="up"
+
+        sketch name=TakeupSlotProf
+            rect mode=plw point1=(60, $rail_z_top - 12) length=95 width=24 filletradius=11
+        endsketch
+        extrude name=TakeupSlot profile=#TakeupSlotProf distance=@(-$rail_thk) mode=cut panel=#Web
+
+        sketch name=HeadBoreProf
+            circle mode=cr centre=($rail_tail_ext + $pulley_cd, $rail_z_top) radius=18
+        endsketch
+        extrude name=HeadBore profile=#HeadBoreProf distance=@(-$rail_thk) mode=cut panel=#Web
+    endpart
+
+    // Open-frame structural cross-ties connecting inner C-channel webs
+    part name=CrossTie qty=4 material="PowderCoated" color="#FF6600"
+        .rx = -90
+        .translate = ((260 + ($index - 1) * 420, 0 - $inner_rail_span / 2, 0 - 30))
+
+        sketch name=TieProf
+            rect mode=plw point1=(0 - 20, 0 - 20) length=40 width=40
+        endsketch
+        extrude profile=#TieProf distance=$inner_rail_span mode=add
+    endpart
+
+    // ------------------------------------------------------------------------
+    // 1B. Crowned Carry Idler Rollers (420 / 620 mm face, exposed above rail)
+    // ------------------------------------------------------------------------
+    part name=CarryRoller qty=4 material="Steel" color="#AEB6BF"
+        .translate = ((360 + ($index - 1) * 360, 0, $carry_z))
+
+        sketch name=RollerHalf
+            pline closed=true pointlist=[(0, 0 - $roller_face / 2), ($carry_roller_r, 0 - $roller_face / 2), ($carry_roller_r + $carry_roller_crown, 0), ($carry_roller_r, $roller_face / 2), (0, $roller_face / 2)]
+        endsketch
+        revolve profile=#RollerHalf axis=((0, 1, 0)) angle=360 mode=add
+    endpart
+
+    part name=CarryShaft qty=4 material="Steel" color="#C4C9CE"
+        .rx = -90
+        .translate = ((360 + ($index - 1) * 360, 0 - $inner_rail_span / 2 - $rail_flange_w / 2 - 12, $carry_z))
+
+        cylinder radius=8 height=@($inner_rail_span + $rail_flange_w + 24)
+    endpart
+
+    part name=CarryPillowRight qty=4 material="CastIron" color="#555A62"
+        .translate = ((360 + ($index - 1) * 360, 0 - $inner_rail_span / 2 - $rail_flange_w / 2, $rail_z_top))
+
+        sketch name=CapProf
+            rect mode=plw point1=(0 - 15, 0 - 12) length=30 width=24
+        endsketch
+        extrude profile=#CapProf distance=14 mode=add
+    endpart
+
+    part name=CarryPillowLeft qty=4 material="CastIron" color="#555A62"
+        .translate = ((360 + ($index - 1) * 360, $inner_rail_span / 2 + $rail_flange_w / 2, $rail_z_top))
+
+        sketch name=CapProf
+            rect mode=plw point1=(0 - 15, 0 - 12) length=30 width=24
+        endsketch
+        extrude profile=#CapProf distance=14 mode=add
+    endpart
+
+    // ------------------------------------------------------------------------
+    // 1C. Drive Head Pulley + Offset Gearmotor Housing (CastIronGray)
+    // ------------------------------------------------------------------------
+    part name=HeadPulley material="Steel" color="#AEB6BF"
+        .translate = (($pulley_cd, 0, 0))
+
+        sketch name=PulleyHalf
+            pline closed=true pointlist=[(0, 0 - $roller_face / 2), ($pulley_r, 0 - $roller_face / 2), ($belt_r_in, 0), ($pulley_r, $roller_face / 2), (0, $roller_face / 2)]
+        endsketch
+        revolve profile=#PulleyHalf axis=((0, 1, 0)) angle=360 mode=add
+    endpart
+
+    part name=HeadShaft material="Steel" color="#C4C9CE"
+        .rx = -90
+        .translate = (($pulley_cd, 0 - $inner_rail_span / 2 - $rail_flange_w - 86, 0))
+
+        cylinder radius=16 height=@($inner_rail_span + 2 * $rail_flange_w + 116)
+    endpart
+
+    part name=HeadPillowBlock qty=2 material="CastIron" color="#555A62"
+        .translate = (($pulley_cd, (0 - 1) * ($inner_rail_span / 2 + $rail_flange_w + 18) + ($index - 1) * ($inner_rail_span + 2 * $rail_flange_w + 36), 0 - 34))
+
+        sketch name=BlockProf
+            rect mode=plw point1=(0 - 36, 0 - 16) length=72 width=32
+        endsketch
+        extrude profile=#BlockProf distance=68 mode=add
+    endpart
+
+    part name=GearboxBody material="CastIron" color="#555A62"
+        .translate = (($pulley_cd, 0 - $inner_rail_span / 2 - $rail_flange_w - 78, 0 - 44))
+
+        sketch name=GearboxProf
+            rect mode=plw point1=(0 - 150, 0 - 42) length=190 width=84 filletradius=10
+        endsketch
+        extrude profile=#GearboxProf distance=92 mode=add
+    endpart
+
+    part name=MotorBarrel material="CastIron" color="#555A62"
+        .ry = -90
+        .translate = (($pulley_cd - 145, 0 - $inner_rail_span / 2 - $rail_flange_w - 82, 2))
+
+        cylinder radius=54 height=195
+    endpart
+
+    part name=MotorFanCowl material="CastIron" color="#4A4E56"
+        .ry = -90
+        .translate = (($pulley_cd - 335, 0 - $inner_rail_span / 2 - $rail_flange_w - 82, 2))
+
+        cylinder radius=58 height=42
+    endpart
+
+    part name=MotorTermBox material="CastIron" color="#555A62"
+        .translate = (($pulley_cd - 235, 0 - $inner_rail_span / 2 - $rail_flange_w - 82, 48))
+
+        sketch name=TermProf
+            rect mode=plw point1=(0 - 32, 0 - 26) length=64 width=52 filletradius=4
+        endsketch
+        extrude profile=#TermProf distance=32 mode=add
+    endpart
+
+    part name=TorqueArm material="GalvanizedSteel"
+        .translate = (($pulley_cd - 135, 0 - $inner_rail_span / 2 - $rail_flange_w - 18, 0 - 22))
+
+        sketch name=ArmProf
+            rect mode=plw point1=(0 - 14, 0 - 22) length=28 width=44
+        endsketch
+        extrude profile=#ArmProf distance=44 mode=add
+    endpart
+
+    // ------------------------------------------------------------------------
+    // 1D. Screw-Adjustable Tail Pulley (BrushedSteel)
+    // ------------------------------------------------------------------------
+    part name=TailPulley material="Steel" color="#C8CDD3"
+        .translate = ((0 - $takeup_pos_mm, 0, 0))
+
+        sketch name=TailHalf
+            pline closed=true pointlist=[(0, 0 - $roller_face / 2), ($pulley_r, 0 - $roller_face / 2), ($belt_r_in, 0), ($pulley_r, $roller_face / 2), (0, $roller_face / 2)]
+        endsketch
+        revolve profile=#TailHalf axis=((0, 1, 0)) angle=360 mode=add
+    endpart
+
+    part name=TailShaft material="Steel" color="#C8CDD3"
+        .rx = -90
+        .translate = ((0 - $takeup_pos_mm, 0 - $inner_rail_span / 2 - $rail_flange_w - 28, 0))
+
+        cylinder radius=14 height=@($inner_rail_span + 2 * $rail_flange_w + 56)
+    endpart
+
+    part name=TakeupSlideBlock qty=2 material="Steel" color="#C8CDD3"
+        .translate = ((0 - $takeup_pos_mm, (0 - 1) * ($inner_rail_span / 2 + $rail_flange_w + 16) + ($index - 1) * ($inner_rail_span + 2 * $rail_flange_w + 32), 0 - 22))
+
+        sketch name=SlideProf
+            rect mode=plw point1=(0 - 24, 0 - 14) length=48 width=28
+        endsketch
+        extrude profile=#SlideProf distance=44 mode=add
+    endpart
+
+    part name=TakeupEndStop qty=2 material="GalvanizedSteel"
+        .translate = ((0 - $rail_tail_ext + 10, (0 - 1) * ($inner_rail_span / 2 + $rail_flange_w + 16) + ($index - 1) * ($inner_rail_span + 2 * $rail_flange_w + 32), 0 - 22))
+
+        sketch name=StopProf
+            rect mode=plw point1=(0 - 10, 0 - 14) length=20 width=28
+        endsketch
+        extrude profile=#StopProf distance=44 mode=add
+    endpart
+
+    part name=TakeupScrew qty=2 material="Steel" color="#C8CDD3"
+        .ry = 90
+        .translate = ((0 - $rail_tail_ext - 18, (0 - 1) * ($inner_rail_span / 2 + $rail_flange_w + 16) + ($index - 1) * ($inner_rail_span + 2 * $rail_flange_w + 32), 0))
+
+        cylinder radius=7 height=@(118 - $takeup_pos_mm)
+    endpart
+
+    part name=TakeupNut qty=2 material="Steel" color="#AEB6BF"
+        .ry = 90
+        .translate = ((0 - $rail_tail_ext - 12, (0 - 1) * ($inner_rail_span / 2 + $rail_flange_w + 16) + ($index - 1) * ($inner_rail_span + 2 * $rail_flange_w + 32), 0))
+
+        cylinder radius=13 height=12
+    endpart
+
+    // ------------------------------------------------------------------------
+    // 1E. Crowned Return Tracking Idler on Slotted Brackets (mid-span x = 900)
+    // ------------------------------------------------------------------------
+    part name=ReturnTrackingIdler material="Steel" color="#AEB6BF"
+        .translate = ((900, 0, 0 - $belt_r_out - 34))
+
+        sketch name=IdlerHalf
+            pline closed=true pointlist=[(0, 0 - $roller_face / 2), (31, 0 - $roller_face / 2), (34, 0), (31, $roller_face / 2), (0, $roller_face / 2)]
+        endsketch
+        revolve profile=#IdlerHalf axis=((0, 1, 0)) angle=360 mode=add
+    endpart
+
+    part name=ReturnIdlerShaft material="Steel" color="#C8CDD3"
+        .rx = -90
+        .translate = ((900, 0 - $inner_rail_span / 2 - $rail_flange_w / 2 - 14, 0 - $belt_r_out - 34))
+
+        cylinder radius=8 height=@($inner_rail_span + $rail_flange_w + 28)
+    endpart
+
+    part name=SlottedBracketRight material="GalvanizedSteel"
+        .rx = 90
+        .translate = ((876, 0 - $inner_rail_span / 2 - $rail_flange_w / 2 + 2, $rail_z_bot - 47))
+
+        sketch name=BrkProf
+            rect mode=plw point1=(0, 0) length=48 width=68
+        endsketch
+        sheetmetal name=BrkPlate profile=#BrkProf thickness=4
+        flange name=BrkFoot parent=#BrkPlate edge="faces.top[0].edges.front[0]" length=32 angle=90 radius=4 direction="up"
+
+        sketch name=BrkSlotProf
+            rect mode=plw point1=(16, 6) length=16 width=28 filletradius=7
+        endsketch
+        extrude name=BrkSlot profile=#BrkSlotProf distance=-4 mode=cut panel=#BrkPlate
+    endpart
+
+    part name=SlottedBracketLeft material="GalvanizedSteel"
+        .rx = -90
+        .translate = ((876, $inner_rail_span / 2 + $rail_flange_w / 2 - 2, $rail_z_bot + 21))
+
+        sketch name=BrkProf
+            rect mode=plw point1=(0, 0) length=48 width=68
+        endsketch
+        sheetmetal name=BrkPlate profile=#BrkProf thickness=4
+        flange name=BrkFoot parent=#BrkPlate edge="faces.top[0].edges.back[0]" length=32 angle=90 radius=4 direction="up"
+
+        sketch name=BrkSlotProf
+            rect mode=plw point1=(16, 34) length=16 width=28 filletradius=7
+        endsketch
+        extrude name=BrkSlot profile=#BrkSlotProf distance=-4 mode=cut panel=#BrkPlate
+    endpart
+
+    // ------------------------------------------------------------------------
+    // 1F. Continuous Cleated Belt (MatteBlackRubber)
+    // ------------------------------------------------------------------------
+    part name=CleatedBelt material="Rubber" color="#2B2D33"
+        .rx = 90
+        .translate = ((0, $belt_width_mm / 2, 0))
+
+        sketch name=BeltLoopProf
+            // Outer loop
+            line mode=2p p1=(0 - $takeup_pos_mm, $belt_r_out) p2=($pulley_cd, $belt_r_out)
+            arc mode=3p p1=($pulley_cd, $belt_r_out) p2=($pulley_cd + $belt_r_out, 0) p3=($pulley_cd, 0 - $belt_r_out)
+            line mode=2p p1=($pulley_cd, 0 - $belt_r_out) p2=(0 - $takeup_pos_mm, 0 - $belt_r_out)
+            arc mode=3p p1=(0 - $takeup_pos_mm, 0 - $belt_r_out) p2=(0 - $takeup_pos_mm - $belt_r_out, 0) p3=(0 - $takeup_pos_mm, $belt_r_out)
+
+            // Inner loop (implicit hole)
+            line mode=2p p1=(0 - $takeup_pos_mm, $belt_r_in) p2=($pulley_cd, $belt_r_in)
+            arc mode=3p p1=($pulley_cd, $belt_r_in) p2=($pulley_cd + $belt_r_in, 0) p3=($pulley_cd, 0 - $belt_r_in)
+            line mode=2p p1=($pulley_cd, 0 - $belt_r_in) p2=(0 - $takeup_pos_mm, 0 - $belt_r_in)
+            arc mode=3p p1=(0 - $takeup_pos_mm, 0 - $belt_r_in) p2=(0 - $takeup_pos_mm - $belt_r_in, 0) p3=(0 - $takeup_pos_mm, $belt_r_in)
+        endsketch
+        extrude profile=#BeltLoopProf distance=$belt_width_mm mode=add
+    endpart
+
+    part name=TopCleat qty=8 material="Rubber" color="#2B2D33"
+        .translate = ((160 + ($index - 1) * 210, 0, $belt_r_out - 1))
+
+        sketch name=CleatProf
+            rect mode=plw point1=(0 - 5, 0 - ($belt_width_mm - 30) / 2) length=10 width=@($belt_width_mm - 30)
+        endsketch
+        extrude profile=#CleatProf distance=17 mode=add
+    endpart
+
+    part name=BotCleat qty=8 material="Rubber" color="#2B2D33"
+        .rx = 180
+        .translate = ((160 + ($index - 1) * 210, 0, 0 - $belt_r_out + 1))
+
+        sketch name=CleatProf
+            rect mode=plw point1=(0 - 5, 0 - ($belt_width_mm - 30) / 2) length=10 width=@($belt_width_mm - 30)
+        endsketch
+        extrude profile=#CleatProf distance=17 mode=add
+    endpart
+
+    // ------------------------------------------------------------------------
+    // 1G. Cutaway Side Guide Rail (BrushedAluminium)
+    //     Far side (+Y): full rail; Near side (-Y): cutaway exposing belt edge & roller crown
+    // ------------------------------------------------------------------------
+    part name=GuideRailFar material="Aluminium" color="#D2D7DC"
+        .translate = ((80, $inner_rail_span / 2 + 2, $rail_z_top + 28))
+
+        sketch name=RailBarProf
+            rect mode=plw point1=(0, 0) length=1640 width=8
+        endsketch
+        extrude profile=#RailBarProf distance=42 mode=add
+    endpart
+
+    part name=GuideBracketFar qty=4 material="GalvanizedSteel"
+        .translate = ((180 + ($index - 1) * 480, $inner_rail_span / 2 + 2, $rail_z_top))
+
+        sketch name=PostProf
+            rect mode=plw point1=(0 - 14, 0) length=28 width=14
+        endsketch
+        extrude profile=#PostProf distance=50 mode=add
+    endpart
+
+    // Near-side (-Y) cutaway guide rail: split at x = 480..1320 to expose belt edge & crown
+    part name=GuideRailCutInfeed material="Aluminium" color="#D2D7DC"
+        .translate = ((80, 0 - $inner_rail_span / 2 - 10, $rail_z_top + 28))
+
+        sketch name=CutInProf
+            rect mode=plw point1=(0, 0) length=400 width=8
+        endsketch
+        extrude profile=#CutInProf distance=42 mode=add
+    endpart
+
+    part name=GuideRailCutDisch material="Aluminium" color="#D2D7DC"
+        .translate = ((1320, 0 - $inner_rail_span / 2 - 10, $rail_z_top + 28))
+
+        sketch name=CutOutProf
+            rect mode=plw point1=(0, 0) length=400 width=8
+        endsketch
+        extrude profile=#CutOutProf distance=42 mode=add
+    endpart
+
+    part name=GuideBracketNearInfeed material="GalvanizedSteel"
+        .translate = ((260, 0 - $inner_rail_span / 2 - 16, $rail_z_top))
+
+        sketch name=PostProf
+            rect mode=plw point1=(0 - 14, 0) length=28 width=14
+        endsketch
+        extrude profile=#PostProf distance=50 mode=add
+    endpart
+
+    part name=GuideBracketNearDisch material="GalvanizedSteel"
+        .translate = ((1540, 0 - $inner_rail_span / 2 - 16, $rail_z_top))
+
+        sketch name=PostProf
+            rect mode=plw point1=(0 - 14, 0) length=28 width=14
+        endsketch
+        extrude profile=#PostProf distance=50 mode=add
+    endpart
+endassembly
+
+// ============================================================================
+// 2. TWIN BOLTED H-FRAME LEG STANDS WITH LEVELING FEET (GalvanizedSteel)
+// ============================================================================
+assembly name=LegStandInfeed
+    params col_h=@($leg1_z_w - 42 - 25 * @TanDeg($incline_deg))
+
+    part name=FootPad qty=2 material="Rubber" color="#2B2D33"
+        .translate = (($leg1_x_w, (0 - 1) * $col_y + ($index - 1) * 2 * $col_y, 0))
+
+        cylinder radius=34 height=12
+    endpart
+
+    part name=LevelingStem qty=2 material="GalvanizedSteel"
+        .translate = (($leg1_x_w, (0 - 1) * $col_y + ($index - 1) * 2 * $col_y, 12))
+
+        cylinder radius=10 height=32
+    endpart
+
+    child name=LegColumn key="IS.SQ50" span=$col_h qty=2
+        .translate = (($leg1_x_w, (0 - 1) * $col_y + ($index - 1) * 2 * $col_y, 40))
+
+    child name=Crossbar key="IS.SQ40" span=@(2 * $col_y - 50)
+        .rx = -90
+        .translate = (($leg1_x_w, 0 - $col_y + 25, 250))
+
+    part name=CrossbarBolts qty=4 material="Steel" color="#C8CDD3"
+        .ry = 90
+        .translate = (($leg1_x_w - 30, (0 - 1) * ($col_y - 2) + (@Floor(($index - 1) / 2)) * (2 * $col_y - 4), 238 + (@Mod($index - 1, 2)) * 24))
+
+        cylinder radius=5 height=60
+    endpart
+
+    part name=TopMountSaddle qty=2 material="GalvanizedSteel"
+        .ry = @(-$incline_deg)
+        .translate = (($leg1_x_w, (0 - 1) * $col_y + ($index - 1) * 2 * $col_y, $leg1_z_w))
+
+        sketch name=SaddleProf
+            rect mode=plw point1=(0 - 45, 0 - 21) length=90 width=42
+        endsketch
+        extrude profile=#SaddleProf distance=-10 mode=add
+    endpart
+
+    part name=SaddleBolts qty=4 material="Steel" color="#C8CDD3"
+        .ry = @(-$incline_deg)
+        .translate = (($leg1_x_w - 28 + (@Mod($index - 1, 2)) * 56, (0 - 1) * $col_y + (@Floor(($index - 1) / 2)) * 2 * $col_y, $leg1_z_w - 15))
+
+        cylinder radius=5 height=10
+    endpart
+endassembly
+
+assembly name=LegStandDischarge
+    params col_h=@($leg2_z_w - 42 - 25 * @TanDeg($incline_deg))
+
+    part name=FootPad qty=2 material="Rubber" color="#2B2D33"
+        .translate = (($leg2_x_w, (0 - 1) * $col_y + ($index - 1) * 2 * $col_y, 0))
+
+        cylinder radius=34 height=12
+    endpart
+
+    part name=LevelingStem qty=2 material="GalvanizedSteel"
+        .translate = (($leg2_x_w, (0 - 1) * $col_y + ($index - 1) * 2 * $col_y, 12))
+
+        cylinder radius=10 height=32
+    endpart
+
+    child name=LegColumn key="IS.SQ50" span=$col_h qty=2
+        .translate = (($leg2_x_w, (0 - 1) * $col_y + ($index - 1) * 2 * $col_y, 40))
+
+    child name=Crossbar key="IS.SQ40" span=@(2 * $col_y - 50)
+        .rx = -90
+        .translate = (($leg2_x_w, 0 - $col_y + 25, 340))
+
+    part name=CrossbarBolts qty=4 material="Steel" color="#C8CDD3"
+        .ry = 90
+        .translate = (($leg2_x_w - 30, (0 - 1) * ($col_y - 2) + (@Floor(($index - 1) / 2)) * (2 * $col_y - 4), 328 + (@Mod($index - 1, 2)) * 24))
+
+        cylinder radius=5 height=60
+    endpart
+
+    part name=TopMountSaddle qty=2 material="GalvanizedSteel"
+        .ry = @(-$incline_deg)
+        .translate = (($leg2_x_w, (0 - 1) * $col_y + ($index - 1) * 2 * $col_y, $leg2_z_w))
+
+        sketch name=SaddleProf
+            rect mode=plw point1=(0 - 45, 0 - 21) length=90 width=42
+        endsketch
+        extrude profile=#SaddleProf distance=-10 mode=add
+    endpart
+
+    part name=SaddleBolts qty=4 material="Steel" color="#C8CDD3"
+        .ry = @(-$incline_deg)
+        .translate = (($leg2_x_w - 28 + (@Mod($index - 1, 2)) * 56, (0 - 1) * $col_y + (@Floor(($index - 1) / 2)) * 2 * $col_y, $leg2_z_w - 15))
+
+        cylinder radius=5 height=10
+    endpart
+endassembly

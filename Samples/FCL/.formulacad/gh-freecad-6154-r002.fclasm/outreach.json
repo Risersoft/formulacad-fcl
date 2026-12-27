@@ -1,0 +1,75 @@
+{
+  "sourceUrl": "https://github.com/FreeCAD/FreeCAD/issues/6154",
+  "source": {
+    "provider": "GitHub Issues",
+    "id": "gh-freecad-6154",
+    "text": "Arch:Stair - Connection issue between landing and second flight",
+    "query": "stair",
+    "retrievedAt": "2026-12-27T02:15:18.7869836+05:30",
+    "createdAt": "2022-02-08T02:13:34+05:30",
+    "likes": 0,
+    "reposts": 0,
+    "replies": 2,
+    "quotes": 0,
+    "metricsAvailable": true
+  },
+  "selection": {
+    "series": "architecture",
+    "sampleIdentity": "",
+    "sampleReason": "Distinct from the bundled spiral stair sample and prior building shells, this switchback assembly isolates the flight-to-landing structural connection and equalized riser/run alignment.",
+    "name": "Parametric Two-Flight Switchback Staircase and Landing Assembly",
+    "sourceId": "gh-freecad-6154",
+    "reason": "Both supplied GitHub Issues carry 0 likes and 2 comments; although gh-freecad-23324 is more recent (2025 vs 2022), it addresses UI child-object hiding rather than physical geometry, whereas gh-freecad-6154 centers on the structural junction between stair flights and an intermediate landing. This fills the underrepresented architecture category with formula-driven rise/run alignment, profiled stringers, and multi-component framing.",
+    "cadIdea": "A multi-component Assembly showing a lower straight stair flight, a structural intermediate landing deck with perimeter framing beams and corner support posts, and an upper return flight meeting the landing top flush, complete with notched stringers, patterned non-slip treads, and continuous tubular guardrails with balusters. Formula parameters total_rise_mm (2800 to 3400 mm), flight_width_mm (1000 to 1200 mm), and steps_per_flight (8 to 10) set equalized riser heights and matching flight-to-landing elevation. Architectural layout study only, without building-code or structural verification.",
+    "environment": "Assembly"
+  },
+  "hashtags": [
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2136824358614053165",
+        "2136614151061684641"
+      ],
+      "lastSeen": "2026-12-27T02:15:18.1614548+05:30",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Domains",
+      "sourceIds": [
+        "2136824358614053165"
+      ],
+      "lastSeen": "2026-12-27T02:15:18.1614548+05:30",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#DIY",
+      "sourceIds": [
+        "2136614151061684641"
+      ],
+      "lastSeen": "2026-12-27T02:15:17.0893237+05:30",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#FreeCAD",
+      "sourceIds": [
+        "2136614151061684641"
+      ],
+      "lastSeen": "2026-12-27T02:15:17.0893237+05:30",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Muse",
+      "sourceIds": [
+        "2136614151061684641"
+      ],
+      "lastSeen": "2026-12-27T02:15:17.0893237+05:30",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "previewFailure": ""
+}

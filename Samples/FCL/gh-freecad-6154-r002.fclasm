@@ -1,0 +1,349 @@
+#Env Assembly
+
+// === USER PARAMETERS ===
+param total_rise_mm:number=3060 input=true name="Total Rise" group="Stair Geometry" unit="mm" min=2800 max=3400 step=20 notes="Floor-to-floor vertical rise split equally across lower and upper flights"
+param flight_width_mm:number=1100 input=true name="Flight Width" group="Stair Geometry" unit="mm" min=1000 max=1200 step=25 notes="Clear width of each stair flight and landing leg depth"
+param steps_per_flight:number=9 input=true name="Steps Per Flight" group="Stair Geometry" min=8 max=10 step=1 notes="Number of equal risers per flight (8 to 10)"
+
+// === DERIVED STAIR & LANDING DIMENSIONS ===
+params riser_h=@($total_rise_mm / (2 * $steps_per_flight))
+params tread_run=270, tread_nosing=25, tread_thk=36
+params tread_count=@($steps_per_flight - 1)
+params flight_run=@($tread_count * $tread_run)
+params landing_z=@($steps_per_flight * $riser_h)
+params landing_len=$flight_width_mm, stairwell_gap=180
+params total_width=@(2 * $flight_width_mm + $stairwell_gap)
+
+// === STRUCTURAL FRAMING & STRINGER PARAMETERS ===
+params deck_thk=40, post_w=150, baseplate_thk=12
+params stringer_thk=20, stringer_inset=35, stringer_throat=100
+params z_drop=@($stringer_throat * @Sqrt(1 + ($riser_h / $tread_run) * ($riser_h / $tread_run)))
+params x_base=@(($tread_thk + $z_drop) * ($tread_run / $riser_h))
+// ISMB350, 140 mm flange, outside face aligned with the flight end.
+params landing_beam_h=350, beam_z=@($landing_z - $deck_thk - $landing_beam_h / 2)
+
+// === GUARDRAIL & BALUSTER PARAMETERS ===
+params rail_r=21, baluster_r=10, guard_h=950, rail_inset=20
+params bal_flight_h=@($guard_h + 0.5 * $riser_h)
+params rail_slope_ang=@ATan2Deg($flight_run, $tread_count * $riser_h)
+params rail_flight_len=@Sqrt($flight_run * $flight_run + ($tread_count * $riser_h) * ($tread_count * $riser_h))
+params upper_outer_dx=@(-($flight_run + $tread_run))
+params upper_outer_dz=@($steps_per_flight * $riser_h)
+params upper_outer_ang=@ATan2Deg($upper_outer_dx, $upper_outer_dz)
+params upper_outer_len=@Sqrt($upper_outer_dx * $upper_outer_dx + $upper_outer_dz * $upper_outer_dz)
+params inner_turn_dy=@($stairwell_gap + 2 * $rail_inset)
+params inner_turn_rx=@(-@ATan2Deg($inner_turn_dy, $riser_h))
+params inner_turn_len=@Sqrt($inner_turn_dy * $inner_turn_dy + $riser_h * $riser_h)
+
+// === NOTCHED STRINGER SAWTOOTH PROFILES (8, 9, 10 STEPS) ===
+params s_pts8=[
+    (0, 0), ($x_base, 0),
+    (7 * $tread_run, 7 * $riser_h - $tread_thk - $z_drop),
+    (7 * $tread_run, 7 * $riser_h - $tread_thk),
+    (6 * $tread_run, 7 * $riser_h - $tread_thk), (6 * $tread_run, 6 * $riser_h - $tread_thk),
+    (5 * $tread_run, 6 * $riser_h - $tread_thk), (5 * $tread_run, 5 * $riser_h - $tread_thk),
+    (4 * $tread_run, 5 * $riser_h - $tread_thk), (4 * $tread_run, 4 * $riser_h - $tread_thk),
+    (3 * $tread_run, 4 * $riser_h - $tread_thk), (3 * $tread_run, 3 * $riser_h - $tread_thk),
+    (2 * $tread_run, 3 * $riser_h - $tread_thk), (2 * $tread_run, 2 * $riser_h - $tread_thk),
+    (1 * $tread_run, 2 * $riser_h - $tread_thk), (1 * $tread_run, 1 * $riser_h - $tread_thk),
+    (0, 1 * $riser_h - $tread_thk)
+]
+
+params s_pts9=[
+    (0, 0), ($x_base, 0),
+    (8 * $tread_run, 8 * $riser_h - $tread_thk - $z_drop),
+    (8 * $tread_run, 8 * $riser_h - $tread_thk),
+    (7 * $tread_run, 8 * $riser_h - $tread_thk), (7 * $tread_run, 7 * $riser_h - $tread_thk),
+    (6 * $tread_run, 7 * $riser_h - $tread_thk), (6 * $tread_run, 6 * $riser_h - $tread_thk),
+    (5 * $tread_run, 6 * $riser_h - $tread_thk), (5 * $tread_run, 5 * $riser_h - $tread_thk),
+    (4 * $tread_run, 5 * $riser_h - $tread_thk), (4 * $tread_run, 4 * $riser_h - $tread_thk),
+    (3 * $tread_run, 4 * $riser_h - $tread_thk), (3 * $tread_run, 3 * $riser_h - $tread_thk),
+    (2 * $tread_run, 3 * $riser_h - $tread_thk), (2 * $tread_run, 2 * $riser_h - $tread_thk),
+    (1 * $tread_run, 2 * $riser_h - $tread_thk), (1 * $tread_run, 1 * $riser_h - $tread_thk),
+    (0, 1 * $riser_h - $tread_thk)
+]
+
+params s_pts10=[
+    (0, 0), ($x_base, 0),
+    (9 * $tread_run, 9 * $riser_h - $tread_thk - $z_drop),
+    (9 * $tread_run, 9 * $riser_h - $tread_thk),
+    (8 * $tread_run, 9 * $riser_h - $tread_thk), (8 * $tread_run, 8 * $riser_h - $tread_thk),
+    (7 * $tread_run, 8 * $riser_h - $tread_thk), (7 * $tread_run, 7 * $riser_h - $tread_thk),
+    (6 * $tread_run, 7 * $riser_h - $tread_thk), (6 * $tread_run, 6 * $riser_h - $tread_thk),
+    (5 * $tread_run, 6 * $riser_h - $tread_thk), (5 * $tread_run, 5 * $riser_h - $tread_thk),
+    (4 * $tread_run, 5 * $riser_h - $tread_thk), (4 * $tread_run, 4 * $riser_h - $tread_thk),
+    (3 * $tread_run, 4 * $riser_h - $tread_thk), (3 * $tread_run, 3 * $riser_h - $tread_thk),
+    (2 * $tread_run, 3 * $riser_h - $tread_thk), (2 * $tread_run, 2 * $riser_h - $tread_thk),
+    (1 * $tread_run, 2 * $riser_h - $tread_thk), (1 * $tread_run, 1 * $riser_h - $tread_thk),
+    (0, 1 * $riser_h - $tread_thk)
+]
+
+params s_pts=@If(@Eq(@Round($steps_per_flight, 0), 8, 0.1), $s_pts8, @If(@Eq(@Round($steps_per_flight, 0), 9, 0.1), $s_pts9, $s_pts10))
+
+// ============================================================================
+// 1. STRUCTURAL INTERMEDIATE LANDING (Posts, Baseplates, Perimeter Beams, Deck)
+// ============================================================================
+
+part name=LandingBasePlate qty=4 material="Steel" color="#4A5A6A"
+    .translate = ((@If(@Or(@Eq($index, 1, 0.1), @Eq($index, 2, 0.1)), $flight_run, $flight_run + $landing_len - $post_w), @If(@Or(@Eq($index, 1, 0.1), @Eq($index, 3, 0.1)), 0, $total_width - $post_w), 0))
+    sketch name=PlateSketch
+        rect mode=plw point1=(-40, -40) length=230 width=230
+    endsketch
+    extrude profile=#PlateSketch distance=$baseplate_thk mode=Add
+endpart
+
+child name=LandingPost key="IS.MSSHS150X60" span=@($landing_z - $deck_thk - $baseplate_thk) qty=4
+    .translate = ((@If(@Or(@Eq($index, 1, 0.1), @Eq($index, 2, 0.1)), $flight_run + $post_w / 2, $flight_run + $landing_len - $post_w / 2), @If(@Or(@Eq($index, 1, 0.1), @Eq($index, 3, 0.1)), $post_w / 2, $total_width - $post_w / 2), $baseplate_thk))
+
+child name=LandingTransverseBeam key="IS.ISMB350" span=@($total_width - 2 * $post_w) qty=2
+    .rx = -90
+    .translate = ((@If(@Eq($index, 1, 0.1), $flight_run + 70, $flight_run + $landing_len - 70), $post_w, $beam_z))
+
+child name=LandingSideBeam key="IS.ISMB350" span=@($landing_len - 2 * $post_w) qty=2
+    .rx = 90
+    .rz = 90
+    .translate = (($flight_run + $post_w, @If(@Eq($index, 1, 0.1), $post_w / 2, $total_width - $post_w / 2), $beam_z))
+
+child name=LandingMidJoist key="IS.ISMB350" span=@($landing_len - 2 * $post_w + 20)
+    .rx = 90
+    .rz = 90
+    .translate = (($flight_run + $post_w - 10, $total_width / 2, $beam_z))
+
+part name=LandingDeck material="Oak"
+    .translate = (($flight_run, 0, $landing_z - $deck_thk))
+    sketch name=DeckSketch
+        rect mode=plw point1=(0, 0) length=$landing_len width=$total_width
+    endsketch
+    extrude profile=#DeckSketch distance=$deck_thk mode=Add
+endpart
+
+part name=LandingNosingGrip material="Rubber" color="#2D3037"
+    .translate = (($flight_run, 0, $landing_z))
+    sketch name=LandingGripSketch
+        rect mode=plw point1=(12, 45) length=10 width=@($flight_width_mm - 90)
+        rect mode=plw point1=(36, 45) length=10 width=@($flight_width_mm - 90)
+        rect mode=plw point1=(60, 45) length=10 width=@($flight_width_mm - 90)
+    endsketch
+    extrude profile=#LandingGripSketch distance=2.5 mode=Add
+endpart
+
+// ============================================================================
+// 2. LOWER STRAIGHT STAIR FLIGHT (Notched Stringers, Oak Treads, Grip Strips)
+// ============================================================================
+
+part name=LowerStringer qty=2 material="PowderCoated" color="#495663"
+    .rx = 90
+    .translate = ((0, @If(@Eq($index, 1, 0.1), $stringer_inset + $stringer_thk, $flight_width_mm - $stringer_inset), 0))
+    sketch name=LowerStringerSketch
+        pline closed=true pointlist=$s_pts
+    endsketch
+    extrude profile=#LowerStringerSketch distance=$stringer_thk mode=Add
+endpart
+
+part name=LowerTread qty=$tread_count material="Oak"
+    .translate = ((($index - 1) * $tread_run, 0, $index * $riser_h - $tread_thk))
+    sketch name=LowerTreadSketch
+        rect mode=plw point1=(-$tread_nosing, 0) length=@($tread_run + $tread_nosing) width=$flight_width_mm
+    endsketch
+    extrude profile=#LowerTreadSketch distance=$tread_thk mode=Add
+endpart
+
+part name=LowerTreadGrip qty=$tread_count material="Rubber" color="#2D3037"
+    .translate = ((($index - 1) * $tread_run, 0, $index * $riser_h))
+    sketch name=LowerGripSketch
+        rect mode=plw point1=(-12, 45) length=10 width=@($flight_width_mm - 90)
+        rect mode=plw point1=(12, 45) length=10 width=@($flight_width_mm - 90)
+        rect mode=plw point1=(36, 45) length=10 width=@($flight_width_mm - 90)
+    endsketch
+    extrude profile=#LowerGripSketch distance=2.5 mode=Add
+endpart
+
+// ============================================================================
+// 3. UPPER RETURN STAIR FLIGHT (Flush on Landing Top, Return Direction -X)
+// ============================================================================
+
+part name=UpperStringer qty=2 material="PowderCoated" color="#495663"
+    .rx = 90
+    .rz = 180
+    .translate = (($flight_run, @If(@Eq($index, 1, 0.1), $flight_width_mm + $stairwell_gap + $stringer_inset, $total_width - $stringer_inset - $stringer_thk), $landing_z))
+    sketch name=UpperStringerSketch
+        pline closed=true pointlist=$s_pts
+    endsketch
+    extrude profile=#UpperStringerSketch distance=$stringer_thk mode=Add
+endpart
+
+part name=UpperTread qty=$tread_count material="Oak"
+    .rz = 180
+    .translate = (($flight_run - ($index - 1) * $tread_run, $total_width, $landing_z + $index * $riser_h - $tread_thk))
+    sketch name=UpperTreadSketch
+        rect mode=plw point1=(-$tread_nosing, 0) length=@($tread_run + $tread_nosing) width=$flight_width_mm
+    endsketch
+    extrude profile=#UpperTreadSketch distance=$tread_thk mode=Add
+endpart
+
+part name=UpperTreadGrip qty=$tread_count material="Rubber" color="#2D3037"
+    .rz = 180
+    .translate = (($flight_run - ($index - 1) * $tread_run, $total_width, $landing_z + $index * $riser_h))
+    sketch name=UpperGripSketch
+        rect mode=plw point1=(-12, 45) length=10 width=@($flight_width_mm - 90)
+        rect mode=plw point1=(12, 45) length=10 width=@($flight_width_mm - 90)
+        rect mode=plw point1=(36, 45) length=10 width=@($flight_width_mm - 90)
+    endsketch
+    extrude profile=#UpperGripSketch distance=2.5 mode=Add
+endpart
+
+// ============================================================================
+// 4. BALUSTERS (Anodized Aluminium Vertical Posts)
+// ============================================================================
+
+part name=LowerOuterBaluster qty=$tread_count material="AnodizedAluminium" color="#6B7885"
+    .translate = ((($index - 0.5) * $tread_run, $rail_inset, $index * $riser_h))
+    cylinder radius=$baluster_r height=$bal_flight_h
+endpart
+
+part name=LowerInnerBaluster qty=$tread_count material="AnodizedAluminium" color="#6B7885"
+    .translate = ((($index - 0.5) * $tread_run, $flight_width_mm - $rail_inset, $index * $riser_h))
+    cylinder radius=$baluster_r height=$bal_flight_h
+endpart
+
+part name=LandingBackBaluster qty=11 material="AnodizedAluminium" color="#6B7885"
+    .translate = (($flight_run + $landing_len - $rail_inset, $rail_inset + (($index - 1) / 10) * ($total_width - 2 * $rail_inset), $landing_z))
+    cylinder radius=$baluster_r height=$guard_h
+endpart
+
+part name=LandingLeftBaluster qty=4 material="AnodizedAluminium" color="#6B7885"
+    .translate = (($flight_run + (($index - 1) / 4) * ($landing_len - $rail_inset), $rail_inset, $landing_z))
+    cylinder radius=$baluster_r height=$guard_h
+endpart
+
+part name=LandingRightBaluster qty=3 material="AnodizedAluminium" color="#6B7885"
+    .translate = (($flight_run + $tread_run + (($index - 1) / 3) * ($landing_len - $rail_inset - $tread_run), $total_width - $rail_inset, $landing_z))
+    cylinder radius=$baluster_r height=$guard_h
+endpart
+
+part name=LandingInnerLowPost material="AnodizedAluminium" color="#6B7885"
+    .translate = (($flight_run, $flight_width_mm - $rail_inset, $landing_z))
+    cylinder radius=$baluster_r height=$guard_h
+endpart
+
+part name=LandingInnerUpPost material="AnodizedAluminium" color="#6B7885"
+    .translate = (($flight_run, $flight_width_mm + $stairwell_gap + $rail_inset, $landing_z + $riser_h))
+    cylinder radius=$baluster_r height=$guard_h
+endpart
+
+part name=LandingOuterUpPost material="AnodizedAluminium" color="#6B7885"
+    .translate = (($flight_run, $total_width - $rail_inset, $landing_z + $riser_h))
+    cylinder radius=$baluster_r height=$guard_h
+endpart
+
+part name=UpperOuterBaluster qty=$tread_count material="AnodizedAluminium" color="#6B7885"
+    .translate = (($flight_run - ($index - 0.5) * $tread_run, $total_width - $rail_inset, $landing_z + $index * $riser_h))
+    cylinder radius=$baluster_r height=$bal_flight_h
+endpart
+
+part name=UpperInnerBaluster qty=$tread_count material="AnodizedAluminium" color="#6B7885"
+    .translate = (($flight_run - ($index - 0.5) * $tread_run, $flight_width_mm + $stairwell_gap + $rail_inset, $landing_z + $index * $riser_h))
+    cylinder radius=$baluster_r height=$bal_flight_h
+endpart
+
+// ============================================================================
+// 5. CONTINUOUS TUBULAR GUARDRAILS (Stainless Steel Tubes & Spherical Elbows)
+// ============================================================================
+
+part name=OuterRailSeg1 material="StainlessSteel"
+    .ry = $rail_slope_ang
+    .translate = ((0, $rail_inset, $riser_h + $guard_h))
+    cylinder radius=$rail_r height=$rail_flight_len
+endpart
+
+part name=OuterRailSeg2 material="StainlessSteel"
+    .ry = 90
+    .translate = (($flight_run, $rail_inset, $landing_z + $guard_h))
+    cylinder radius=$rail_r height=@($landing_len - $rail_inset)
+endpart
+
+part name=OuterRailSeg3 material="StainlessSteel"
+    .rx = -90
+    .translate = (($flight_run + $landing_len - $rail_inset, $rail_inset, $landing_z + $guard_h))
+    cylinder radius=$rail_r height=@($total_width - 2 * $rail_inset)
+endpart
+
+part name=OuterRailSeg4 material="StainlessSteel"
+    .ry = -90
+    .translate = (($flight_run + $landing_len - $rail_inset, $total_width - $rail_inset, $landing_z + $guard_h))
+    cylinder radius=$rail_r height=@($landing_len - $rail_inset - $tread_run)
+endpart
+
+part name=OuterRailSeg5 material="StainlessSteel"
+    .ry = $upper_outer_ang
+    .translate = (($flight_run + $tread_run, $total_width - $rail_inset, $landing_z + $guard_h))
+    cylinder radius=$rail_r height=$upper_outer_len
+endpart
+
+part name=OuterRailJoint1 material="StainlessSteel"
+    .translate = ((0, $rail_inset, $riser_h + $guard_h))
+    sphere radius=$rail_r
+endpart
+
+part name=OuterRailJoint2 material="StainlessSteel"
+    .translate = (($flight_run, $rail_inset, $landing_z + $guard_h))
+    sphere radius=$rail_r
+endpart
+
+part name=OuterRailJoint3 material="StainlessSteel"
+    .translate = (($flight_run + $landing_len - $rail_inset, $rail_inset, $landing_z + $guard_h))
+    sphere radius=$rail_r
+endpart
+
+part name=OuterRailJoint4 material="StainlessSteel"
+    .translate = (($flight_run + $landing_len - $rail_inset, $total_width - $rail_inset, $landing_z + $guard_h))
+    sphere radius=$rail_r
+endpart
+
+part name=OuterRailJoint5 material="StainlessSteel"
+    .translate = (($flight_run + $tread_run, $total_width - $rail_inset, $landing_z + $guard_h))
+    sphere radius=$rail_r
+endpart
+
+part name=OuterRailJoint6 material="StainlessSteel"
+    .translate = ((0, $total_width - $rail_inset, $total_rise_mm + $guard_h))
+    sphere radius=$rail_r
+endpart
+
+part name=InnerRailSeg1 material="StainlessSteel"
+    .ry = $rail_slope_ang
+    .translate = ((0, $flight_width_mm - $rail_inset, $riser_h + $guard_h))
+    cylinder radius=$rail_r height=$rail_flight_len
+endpart
+
+part name=InnerRailSeg2 material="StainlessSteel"
+    .rx = $inner_turn_rx
+    .translate = (($flight_run, $flight_width_mm - $rail_inset, $landing_z + $guard_h))
+    cylinder radius=$rail_r height=$inner_turn_len
+endpart
+
+part name=InnerRailSeg3 material="StainlessSteel"
+    .ry = @(-$rail_slope_ang)
+    .translate = (($flight_run, $flight_width_mm + $stairwell_gap + $rail_inset, $landing_z + $riser_h + $guard_h))
+    cylinder radius=$rail_r height=$rail_flight_len
+endpart
+
+part name=InnerRailJoint1 material="StainlessSteel"
+    .translate = ((0, $flight_width_mm - $rail_inset, $riser_h + $guard_h))
+    sphere radius=$rail_r
+endpart
+
+part name=InnerRailJoint2 material="StainlessSteel"
+    .translate = (($flight_run, $flight_width_mm - $rail_inset, $landing_z + $guard_h))
+    sphere radius=$rail_r
+endpart
+
+part name=InnerRailJoint3 material="StainlessSteel"
+    .translate = (($flight_run, $flight_width_mm + $stairwell_gap + $rail_inset, $landing_z + $riser_h + $guard_h))
+    sphere radius=$rail_r
+endpart
+
+part name=InnerRailJoint4 material="StainlessSteel"
+    .translate = ((0, $flight_width_mm + $stairwell_gap + $rail_inset, $total_rise_mm + $guard_h))
+    sphere radius=$rail_r
+endpart
