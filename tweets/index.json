@@ -98,6 +98,11 @@
     "bw-8b9deb56c40d98d386fd312176d71819": "Parametric Cutaway Hydronic Air Handler Module Assembly",
     "x-2135270164820308338": "Parametric Cathedral Split-Shank Prong Ring Assembly",
     "x-2135801151182573688": "Parametric Cutaway Guide-Rail Pallet Shuttle Track Assembly",
-    "gh-cadquery-1546": "Parametric Hinged Enclosure Door and Frame Assembly"
+    "gh-cadquery-1546": "Parametric Hinged Enclosure Door and Frame Assembly",
+    "post-9ac75cfc06fc41b89cf3e89ed449c31c": "Parametric Two-Flight Switchback Staircase and Landing Assembly",
+    "post-1d58224c553641c4aa194516f74f3a8c": "Parametric Five-Drawer Rolling Tool Cabinet Assembly",
+    "post-888bf177f52d46eabe804c736ac41cc9": "Parametric Inclined Belt Conveyor and Tracking Idler Assembly",
+    "post-92793f5fcd2a421d961544b9df553c75": "Parametric Machined Shaft-Support Pedestal Block",
+    "post-32c84d6185de45c389124ad26a725e72": "Parametric Extruded-Heatsink Variable Frequency Drive Enclosure Assembly"
   }
 }

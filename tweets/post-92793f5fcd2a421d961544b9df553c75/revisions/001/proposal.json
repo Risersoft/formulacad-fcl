@@ -1,0 +1,127 @@
+{
+  "capabilities": [
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "sourceUrl": "https://x.com/i/web/status/2136814033294733561",
+    "source": {
+      "provider": "X",
+      "id": "2136814033294733561",
+      "text": "Every great machine starts with an idea.\n\nCAD turns that idea into reality through precision, creativity, and engineering.\n\nLet\u0027s talk CAD! \uD83D\uDC47\n\nWhat\u0027s one CAD skill you think every aspiring engineer should master first: 3D modelling, technical drawing, or assembly design? And",
+      "query": "\u0022technical drawing\u0022 OR \u00222D drawing\u0022 (CAD OR CadQuery OR build123d OR FreeCAD)",
+      "retrievedAt": "2026-12-26T20:45:17.0893237+00:00",
+      "createdAt": "2026-12-26T13:19:00+00:00",
+      "likes": 19,
+      "reposts": 3,
+      "replies": 11,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "series": "mechanical",
+      "sampleIdentity": "",
+      "sampleReason": "Unlike existing multi-component bearing and bracket assemblies, this single-component machined Part pairs parametric solid features with an associative multi-view technical drawing sheet.",
+      "name": "Parametric Machined Shaft-Support Pedestal Block",
+      "sourceId": "2136814033294733561",
+      "reason": "Among X candidates, 2136814033294733561 has strong recent organic engagement (19 likes, 3 reposts, 11 replies on 2026-12-26) centered directly on 3D modeling, technical drawing, and assembly design. Higher-like X posts (52 to 494 likes) are generic AI tool listicles without a focused engineering problem, so relevance and model quality take precedence. This single-component Part showcases parametric sketching, formula-driven dimensions, and an associative multi-view 2D technical drawing, addressing capabilities underrepresented in recent Assembly-heavy proposals.",
+      "cadIdea": "A CNC-machined cast-iron or aluminum shaft-support pedestal block (Part) with a slotted mounting base, four counterbored anchor holes, a tapered vertical web with symmetric side gussets, a bored cylindrical bearing boss, and an associative multi-view 2D technical drawing (front, top, right, and section views with driving dimensions). Formula parameters bore_d (25 to 35 mm), center_height (55 to 75 mm), and mounting_span (90 to 120 mm) update boss wall thickness, bolt spacing, and drawing callouts automatically. Illustrative geometry only, without bearing-fit or load certification.",
+      "environment": "Part"
+    },
+    "hashtags": [
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2136824358614053165",
+          "2136614151061684641"
+        ],
+        "lastSeen": "2026-12-26T20:45:18.1614548+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Domains",
+        "sourceIds": [
+          "2136824358614053165"
+        ],
+        "lastSeen": "2026-12-26T20:45:18.1614548+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#DIY",
+        "sourceIds": [
+          "2136614151061684641"
+        ],
+        "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#FreeCAD",
+        "sourceIds": [
+          "2136614151061684641"
+        ],
+        "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Muse",
+        "sourceIds": [
+          "2136614151061684641"
+        ],
+        "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "github:samples/fcl/x-2136814033294733561.fclpart",
+    "fingerprint": "46219d319b190a423f4e9e1116de7960a85b11baa2dd9fa251d28f711473182a",
+    "kind": "github",
+    "key": "x-2136814033294733561",
+    "file": "Samples/FCL/x-2136814033294733561-r002.fclpart",
+    "name": "Parametric Machined Shaft-Support Pedestal Block",
+    "description": "A CNC-machined cast-iron or aluminum shaft-support pedestal block (Part) with a slotted mounting base, four counterbored anchor holes, a tapered vertical web with symmetric side gussets, a bored cylindrical bearing boss, and an associative multi-view 2D technical drawing (front, top, right, and section views with driving dimensions). Formula parameters bore_d (25 to 35 mm), center_height (55 to 75 mm), and mounting_span (90 to 120 mm) update boss wall thickness, bolt spacing, and drawing callouts automatically. Illustrative geometry only, without bearing-fit or load certification.",
+    "url": "https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2136814033294733561",
+    "imageUrl": "https://raw.githubusercontent.com/Risersoft/formulacad-fcl/c795ede78582d72d6c3131128c2d1977241a6f2b/Samples/FCL/.formulacad/x-2136814033294733561-r002.fclpart/thumb.png"
+  },
+  "version": 1,
+  "id": "post-92793f5fcd2a421d961544b9df553c75",
+  "revision": 1,
+  "sourceId": "2136814033294733561",
+  "text": "Link 3D modeling and 2D drafting in one file: vary bore or bolt span on this pedestal block to update both solid and drawing views. Illustrative only; try the live model! #FormulaCAD #CAD #TechnicalDrawing https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2136814033294733561 https://x.com/i/web/status/2136814033294733561",
+  "notes": "Existing published sample; review contextual copy and media. Gallery selection.",
+  "sample": {
+    "env": null,
+    "name": "Parametric Machined Shaft-Support Pedestal Block",
+    "description": "A CNC-machined cast-iron or aluminum shaft-support pedestal block (Part) with a slotted mounting base, four counterbored anchor holes, a tapered vertical web with symmetric side gussets, a bored cylindrical bearing boss, and an associative multi-view 2D technical drawing (front, top, right, and section views with driving dimensions). Formula parameters bore_d (25 to 35 mm), center_height (55 to 75 mm), and mounting_span (90 to 120 mm) update boss wall thickness, bolt spacing, and drawing callouts automatically. Illustrative geometry only, without bearing-fit or load certification.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2136814033294733561-r002.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/post-92793f5fcd2a421d961544b9df553c75/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/post-92793f5fcd2a421d961544b9df553c75/revisions/001/images/01.png": "539dcfde61d11c6e3f245bb16865dccbd11b5f676335d2921426b20a58864470"
+  },
+  "createdAt": "2026-12-27T07:00:20.1143717+00:00"
+}

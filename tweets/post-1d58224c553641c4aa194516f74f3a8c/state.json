@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "post-1d58224c553641c4aa194516f74f3a8c",
+  "currentRevision": 1,
+  "revisionHash": "b0b6982f6bd740d00aa826c57f391836ff57f876dd94477cba0322cdd2c325b0",
+  "status": "pendingReview",
+  "reviews": [],
+  "approval": null,
+  "galleryApproval": null,
+  "publication": {
+    "attempts": []
+  }
+}
