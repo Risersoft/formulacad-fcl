@@ -1,0 +1,305 @@
+#Env Assembly
+
+// Modular 42 mm-Pitch Drawer Organizer System
+// Datum: Baseplate bottom at Z=0, Width along +X, Depth along +Y, Height along +Z
+
+param grid_cols:number=5 input=true name="Grid Columns" group="Configuration" min=3 max=5 step=2 notes="3 = 146x104x48 mm compact tray (3 bins); 5 = 230x146x48 mm full-drawer tray (6 bins + dividers)"
+
+// Shared grid & baseplate parameters
+params pitch=42, bp_thk=5.0, bp_floor=2.4, bp_step_z=2.5, bp_step_inset=4.0, bp_outer_r=10.0, bp_margin=10.0
+params socket_clr=0.3, socket_size=38.0, socket_r=4.0
+params foot_size=@($socket_size - 2 * $socket_clr), foot_r=@($socket_r - $socket_clr)
+
+// Shared bin, slot, divider, and corner-spacer parameters
+params bin_gap=0.6, bin_half_gap=@($bin_gap / 2), wall_thk=2.0, inner_r=4.0, outer_r=@($inner_r + $wall_thk)
+params lip_inset=0.8, lip_z=44.5, tray_h=48.0
+params slot_w=2.4, slot_outer_y=1.7
+params div_thk=2.0, div_end_clr=0.2, div_bot_z=7.2, div_top_z=46.0, div_tab_z=47.5
+params spacer_arm=26.0, spacer_lip_in=6.0, spacer_top_z=6.5, spacer_lat_clr=0.25, spacer_z_clr=0.15
+
+// Configuration-derived envelope & counts
+params is_compact=@Eq($grid_cols, 3, 0), is_full=@Eq($grid_cols, 5, 0)
+params grid_rows=@If($is_compact, 2, 3)
+params socket_count=@($grid_cols * $grid_rows)
+params tray_w=@($grid_cols * $pitch + 2 * $bp_margin)
+params tray_d=@($grid_rows * $pitch + 2 * $bp_margin)
+params div_span_2row=@(2 * $pitch - $bin_gap - 2 * $slot_outer_y - 2 * $div_end_clr)
+params div_span_1row=@($pitch - $bin_gap - 2 * $slot_outer_y - 2 * $div_end_clr)
+
+// ---------------------------------------------------------------------------
+// Group 1: Stepped Rectangular Grid Baseplate (MatteSlateGrey PLA)
+// ---------------------------------------------------------------------------
+part name=GridBaseplate material="PLA" color="#5A636E"
+    sketch name=PlinthSk
+        rect mode=plw point1=(0, 0) length=$tray_w width=$tray_d filletradius=$bp_outer_r
+    endsketch
+    extrude profile=#PlinthSk distance=$bp_step_z mode=add
+
+    sketch name=DeckSk on=@PlaneVor(((0,0,1)), (0,0,@($bp_step_z - 0.1)))
+        rect mode=plw point1=($bp_step_inset, $bp_step_inset) length=@($tray_w - 2 * $bp_step_inset) width=@($tray_d - 2 * $bp_step_inset) filletradius=@($bp_outer_r - $bp_step_inset)
+    endsketch
+    extrude profile=#DeckSk distance=@($bp_thk - $bp_step_z + 0.1) mode=add
+
+    sketch name=SocketSk on=@PlaneVor(((0,0,1)), (0,0,$bp_floor))
+        rect mode=plw point1=(@px(@GridXY($index, $grid_cols, $pitch)) + $bp_margin + ($pitch - $socket_size)/2, @py(@GridXY($index, $grid_cols, $pitch)) + $bp_margin + ($pitch - $socket_size)/2) length=$socket_size width=$socket_size filletradius=$socket_r qty=$socket_count
+    endsketch
+    extrude profile=#SocketSk distance=@($bp_thk - $bp_floor + 0.5) mode=cut
+endpart
+
+// ---------------------------------------------------------------------------
+// Group 2 (Compact Config, grid_cols=3): 3x Lipped Storage Bins 1x2
+// ---------------------------------------------------------------------------
+part name=CompactBin1x2 qty=3 evalif=$is_compact material="PLA" color="#C46243"
+    params w=@($pitch - $bin_gap), d=@(2 * $pitch - $bin_gap)
+    .translate = @Vector($bp_margin + ($index - 1) * $pitch + $bin_half_gap, $bp_margin + $bin_half_gap, 0)
+
+    sketch name=FeetSk on=@PlaneVor(((0,0,1)), (0,0,$bp_floor))
+        rect mode=plw point1=(($pitch - $foot_size)/2 - $bin_half_gap, ($index - 1) * $pitch + ($pitch - $foot_size)/2 - $bin_half_gap) length=$foot_size width=$foot_size filletradius=$foot_r qty=2
+    endsketch
+    extrude profile=#FeetSk distance=@($bp_thk - $bp_floor + 0.1) mode=add
+
+    sketch name=BodySk on=@PlaneVor(((0,0,1)), (0,0,$bp_thk))
+        rect mode=plw point1=($lip_inset, $lip_inset) length=@($w - 2 * $lip_inset) width=@($d - 2 * $lip_inset) filletradius=$outer_r
+    endsketch
+    extrude profile=#BodySk distance=@($lip_z - $bp_thk + 0.1) mode=add
+
+    sketch name=LipSk on=@PlaneVor(((0,0,1)), (0,0,$lip_z))
+        rect mode=plw point1=(0, 0) length=$w width=$d filletradius=$outer_r
+    endsketch
+    extrude profile=#LipSk distance=@($tray_h - $lip_z) mode=add
+
+    sketch name=CavLowerSk on=@PlaneVor(((0,0,1)), (0,0,@($bp_thk + $wall_thk)))
+        rect mode=plw point1=($lip_inset + $wall_thk, $lip_inset + $wall_thk) length=@($w - 2 * ($lip_inset + $wall_thk)) width=@($d - 2 * ($lip_inset + $wall_thk)) filletradius=$inner_r
+    endsketch
+    extrude profile=#CavLowerSk distance=@($tray_h - $bp_thk - $wall_thk + 0.5) mode=cut
+
+    sketch name=CavLipSk on=@PlaneVor(((0,0,1)), (0,0,$lip_z))
+        rect mode=plw point1=($wall_thk, $wall_thk) length=@($w - 2 * $wall_thk) width=@($d - 2 * $wall_thk) filletradius=$inner_r
+    endsketch
+    extrude profile=#CavLipSk distance=@($tray_h - $lip_z + 0.5) mode=cut
+
+    sketch name=SlotSk on=@PlaneVor(((0,0,1)), (0,0,@($bp_thk + $wall_thk)))
+        rect mode=plw point1=($slot_outer_y, $d/2 - $slot_w/2) length=1.5 width=$slot_w
+        rect mode=plw point1=($w - 3.2, $d/2 - $slot_w/2) length=1.5 width=$slot_w
+    endsketch
+    extrude profile=#SlotSk distance=@($tray_h - $bp_thk - $wall_thk + 0.5) mode=cut
+endpart
+
+// ---------------------------------------------------------------------------
+// Group 2 (Full Config, grid_cols=5): 6x Lipped Storage Bins (2x2, 1x2, 2x1, 1x1)
+// ---------------------------------------------------------------------------
+part name=FullBin2x2 qty=2 evalif=$is_full material="PLA" color="#C46243"
+    params w=@(2 * $pitch - $bin_gap), d=@(2 * $pitch - $bin_gap)
+    .translate = @Vector($bp_margin + ($index - 1) * 2 * $pitch + $bin_half_gap, $bp_margin + $bin_half_gap, 0)
+
+    sketch name=FeetSk on=@PlaneVor(((0,0,1)), (0,0,$bp_floor))
+        rect mode=plw point1=(@px(@GridXY($index, 2, $pitch)) + ($pitch - $foot_size)/2 - $bin_half_gap, @py(@GridXY($index, 2, $pitch)) + ($pitch - $foot_size)/2 - $bin_half_gap) length=$foot_size width=$foot_size filletradius=$foot_r qty=4
+    endsketch
+    extrude profile=#FeetSk distance=@($bp_thk - $bp_floor + 0.1) mode=add
+
+    sketch name=BodySk on=@PlaneVor(((0,0,1)), (0,0,$bp_thk))
+        rect mode=plw point1=($lip_inset, $lip_inset) length=@($w - 2 * $lip_inset) width=@($d - 2 * $lip_inset) filletradius=$outer_r
+    endsketch
+    extrude profile=#BodySk distance=@($lip_z - $bp_thk + 0.1) mode=add
+
+    sketch name=LipSk on=@PlaneVor(((0,0,1)), (0,0,$lip_z))
+        rect mode=plw point1=(0, 0) length=$w width=$d filletradius=$outer_r
+    endsketch
+    extrude profile=#LipSk distance=@($tray_h - $lip_z) mode=add
+
+    sketch name=CavLowerSk on=@PlaneVor(((0,0,1)), (0,0,@($bp_thk + $wall_thk)))
+        rect mode=plw point1=($lip_inset + $wall_thk, $lip_inset + $wall_thk) length=@($w - 2 * ($lip_inset + $wall_thk)) width=@($d - 2 * ($lip_inset + $wall_thk)) filletradius=$inner_r
+    endsketch
+    extrude profile=#CavLowerSk distance=@($tray_h - $bp_thk - $wall_thk + 0.5) mode=cut
+
+    sketch name=CavLipSk on=@PlaneVor(((0,0,1)), (0,0,$lip_z))
+        rect mode=plw point1=($wall_thk, $wall_thk) length=@($w - 2 * $wall_thk) width=@($d - 2 * $wall_thk) filletradius=$inner_r
+    endsketch
+    extrude profile=#CavLipSk distance=@($tray_h - $lip_z + 0.5) mode=cut
+
+    sketch name=SlotSk on=@PlaneVor(((0,0,1)), (0,0,@($bp_thk + $wall_thk)))
+        rect mode=plw point1=($w/2 - $slot_w/2, $slot_outer_y) length=$slot_w width=1.5
+        rect mode=plw point1=($w/2 - $slot_w/2, $d - 3.2) length=$slot_w width=1.5
+    endsketch
+    extrude profile=#SlotSk distance=@($tray_h - $bp_thk - $wall_thk + 0.5) mode=cut
+endpart
+
+part name=FullBin1x2 evalif=$is_full material="PLA" color="#C46243"
+    params w=@($pitch - $bin_gap), d=@(2 * $pitch - $bin_gap)
+    .translate = @Vector($bp_margin + 4 * $pitch + $bin_half_gap, $bp_margin + $bin_half_gap, 0)
+
+    sketch name=FeetSk on=@PlaneVor(((0,0,1)), (0,0,$bp_floor))
+        rect mode=plw point1=(($pitch - $foot_size)/2 - $bin_half_gap, ($index - 1) * $pitch + ($pitch - $foot_size)/2 - $bin_half_gap) length=$foot_size width=$foot_size filletradius=$foot_r qty=2
+    endsketch
+    extrude profile=#FeetSk distance=@($bp_thk - $bp_floor + 0.1) mode=add
+
+    sketch name=BodySk on=@PlaneVor(((0,0,1)), (0,0,$bp_thk))
+        rect mode=plw point1=($lip_inset, $lip_inset) length=@($w - 2 * $lip_inset) width=@($d - 2 * $lip_inset) filletradius=$outer_r
+    endsketch
+    extrude profile=#BodySk distance=@($lip_z - $bp_thk + 0.1) mode=add
+
+    sketch name=LipSk on=@PlaneVor(((0,0,1)), (0,0,$lip_z))
+        rect mode=plw point1=(0, 0) length=$w width=$d filletradius=$outer_r
+    endsketch
+    extrude profile=#LipSk distance=@($tray_h - $lip_z) mode=add
+
+    sketch name=CavLowerSk on=@PlaneVor(((0,0,1)), (0,0,@($bp_thk + $wall_thk)))
+        rect mode=plw point1=($lip_inset + $wall_thk, $lip_inset + $wall_thk) length=@($w - 2 * ($lip_inset + $wall_thk)) width=@($d - 2 * ($lip_inset + $wall_thk)) filletradius=$inner_r
+    endsketch
+    extrude profile=#CavLowerSk distance=@($tray_h - $bp_thk - $wall_thk + 0.5) mode=cut
+
+    sketch name=CavLipSk on=@PlaneVor(((0,0,1)), (0,0,$lip_z))
+        rect mode=plw point1=($wall_thk, $wall_thk) length=@($w - 2 * $wall_thk) width=@($d - 2 * $wall_thk) filletradius=$inner_r
+    endsketch
+    extrude profile=#CavLipSk distance=@($tray_h - $lip_z + 0.5) mode=cut
+
+    sketch name=SlotSk on=@PlaneVor(((0,0,1)), (0,0,@($bp_thk + $wall_thk)))
+        rect mode=plw point1=($slot_outer_y, $d/2 - $slot_w/2) length=1.5 width=$slot_w
+        rect mode=plw point1=($w - 3.2, $d/2 - $slot_w/2) length=1.5 width=$slot_w
+    endsketch
+    extrude profile=#SlotSk distance=@($tray_h - $bp_thk - $wall_thk + 0.5) mode=cut
+endpart
+
+part name=FullBin2x1 qty=2 evalif=$is_full material="PLA" color="#C46243"
+    params w=@(2 * $pitch - $bin_gap), d=@($pitch - $bin_gap)
+    .translate = @Vector($bp_margin + ($index - 1) * 2 * $pitch + $bin_half_gap, $bp_margin + 2 * $pitch + $bin_half_gap, 0)
+
+    sketch name=FeetSk on=@PlaneVor(((0,0,1)), (0,0,$bp_floor))
+        rect mode=plw point1=(($index - 1) * $pitch + ($pitch - $foot_size)/2 - $bin_half_gap, ($pitch - $foot_size)/2 - $bin_half_gap) length=$foot_size width=$foot_size filletradius=$foot_r qty=2
+    endsketch
+    extrude profile=#FeetSk distance=@($bp_thk - $bp_floor + 0.1) mode=add
+
+    sketch name=BodySk on=@PlaneVor(((0,0,1)), (0,0,$bp_thk))
+        rect mode=plw point1=($lip_inset, $lip_inset) length=@($w - 2 * $lip_inset) width=@($d - 2 * $lip_inset) filletradius=$outer_r
+    endsketch
+    extrude profile=#BodySk distance=@($lip_z - $bp_thk + 0.1) mode=add
+
+    sketch name=LipSk on=@PlaneVor(((0,0,1)), (0,0,$lip_z))
+        rect mode=plw point1=(0, 0) length=$w width=$d filletradius=$outer_r
+    endsketch
+    extrude profile=#LipSk distance=@($tray_h - $lip_z) mode=add
+
+    sketch name=CavLowerSk on=@PlaneVor(((0,0,1)), (0,0,@($bp_thk + $wall_thk)))
+        rect mode=plw point1=($lip_inset + $wall_thk, $lip_inset + $wall_thk) length=@($w - 2 * ($lip_inset + $wall_thk)) width=@($d - 2 * ($lip_inset + $wall_thk)) filletradius=$inner_r
+    endsketch
+    extrude profile=#CavLowerSk distance=@($tray_h - $bp_thk - $wall_thk + 0.5) mode=cut
+
+    sketch name=CavLipSk on=@PlaneVor(((0,0,1)), (0,0,$lip_z))
+        rect mode=plw point1=($wall_thk, $wall_thk) length=@($w - 2 * $wall_thk) width=@($d - 2 * $wall_thk) filletradius=$inner_r
+    endsketch
+    extrude profile=#CavLipSk distance=@($tray_h - $lip_z + 0.5) mode=cut
+
+    sketch name=SlotSk on=@PlaneVor(((0,0,1)), (0,0,@($bp_thk + $wall_thk)))
+        rect mode=plw point1=($w/2 - $slot_w/2, $slot_outer_y) length=$slot_w width=1.5
+        rect mode=plw point1=($w/2 - $slot_w/2, $d - 3.2) length=$slot_w width=1.5
+    endsketch
+    extrude profile=#SlotSk distance=@($tray_h - $bp_thk - $wall_thk + 0.5) mode=cut
+endpart
+
+part name=FullBin1x1 evalif=$is_full material="PLA" color="#C46243"
+    params w=@($pitch - $bin_gap), d=@($pitch - $bin_gap)
+    .translate = @Vector($bp_margin + 4 * $pitch + $bin_half_gap, $bp_margin + 2 * $pitch + $bin_half_gap, 0)
+
+    sketch name=FeetSk on=@PlaneVor(((0,0,1)), (0,0,$bp_floor))
+        rect mode=plw point1=(($pitch - $foot_size)/2 - $bin_half_gap, ($pitch - $foot_size)/2 - $bin_half_gap) length=$foot_size width=$foot_size filletradius=$foot_r
+    endsketch
+    extrude profile=#FeetSk distance=@($bp_thk - $bp_floor + 0.1) mode=add
+
+    sketch name=BodySk on=@PlaneVor(((0,0,1)), (0,0,$bp_thk))
+        rect mode=plw point1=($lip_inset, $lip_inset) length=@($w - 2 * $lip_inset) width=@($d - 2 * $lip_inset) filletradius=$outer_r
+    endsketch
+    extrude profile=#BodySk distance=@($lip_z - $bp_thk + 0.1) mode=add
+
+    sketch name=LipSk on=@PlaneVor(((0,0,1)), (0,0,$lip_z))
+        rect mode=plw point1=(0, 0) length=$w width=$d filletradius=$outer_r
+    endsketch
+    extrude profile=#LipSk distance=@($tray_h - $lip_z) mode=add
+
+    sketch name=CavLowerSk on=@PlaneVor(((0,0,1)), (0,0,@($bp_thk + $wall_thk)))
+        rect mode=plw point1=($lip_inset + $wall_thk, $lip_inset + $wall_thk) length=@($w - 2 * ($lip_inset + $wall_thk)) width=@($d - 2 * ($lip_inset + $wall_thk)) filletradius=$inner_r
+    endsketch
+    extrude profile=#CavLowerSk distance=@($tray_h - $bp_thk - $wall_thk + 0.5) mode=cut
+
+    sketch name=CavLipSk on=@PlaneVor(((0,0,1)), (0,0,$lip_z))
+        rect mode=plw point1=($wall_thk, $wall_thk) length=@($w - 2 * $wall_thk) width=@($d - 2 * $wall_thk) filletradius=$inner_r
+    endsketch
+    extrude profile=#CavLipSk distance=@($tray_h - $lip_z + 0.5) mode=cut
+endpart
+
+// ---------------------------------------------------------------------------
+// Group 3 (Full Config, grid_cols=5): 5x Snap-In Partition Dividers (IvoryWhite ABS)
+// ---------------------------------------------------------------------------
+part name=SnapDivider2Row qty=2 evalif=$is_full material="ABS" color="#F2EFE4"
+    .translate = @Vector($bp_margin + ($index - 1) * 2 * $pitch + $pitch, $bp_margin + $bin_half_gap + $slot_outer_y + $div_end_clr, 0)
+
+    sketch name=BladeSk on=@PlaneVor(((0,0,1)), (0,0,$div_bot_z))
+        rect mode=plw point1=(-$div_thk/2, 0) length=$div_thk width=$div_span_2row
+    endsketch
+    extrude profile=#BladeSk distance=@($div_top_z - $div_bot_z) mode=add
+
+    sketch name=TabSk on=@PlaneVor(((0,0,1)), (0,0,@($div_top_z - 0.1)))
+        rect mode=plw point1=(-$div_thk/2, $div_span_2row/2 - 7) length=$div_thk width=14
+    endsketch
+    extrude profile=#TabSk distance=@($div_tab_z - $div_top_z + 0.1) mode=add
+endpart
+
+part name=SnapDivider1Row qty=2 evalif=$is_full material="ABS" color="#F2EFE4"
+    .translate = @Vector($bp_margin + ($index - 1) * 2 * $pitch + $pitch, $bp_margin + 2 * $pitch + $bin_half_gap + $slot_outer_y + $div_end_clr, 0)
+
+    sketch name=BladeSk on=@PlaneVor(((0,0,1)), (0,0,$div_bot_z))
+        rect mode=plw point1=(-$div_thk/2, 0) length=$div_thk width=$div_span_1row
+    endsketch
+    extrude profile=#BladeSk distance=@($div_top_z - $div_bot_z) mode=add
+
+    sketch name=TabSk on=@PlaneVor(((0,0,1)), (0,0,@($div_top_z - 0.1)))
+        rect mode=plw point1=(-$div_thk/2, $div_span_1row/2 - 6) length=$div_thk width=12
+    endsketch
+    extrude profile=#TabSk distance=@($div_tab_z - $div_top_z + 0.1) mode=add
+endpart
+
+part name=SnapDivider1x2 evalif=$is_full material="ABS" color="#F2EFE4"
+    .translate = @Vector($bp_margin + 4 * $pitch + $bin_half_gap + $slot_outer_y + $div_end_clr, $bp_margin + $pitch, 0)
+
+    sketch name=BladeSk on=@PlaneVor(((0,0,1)), (0,0,$div_bot_z))
+        rect mode=plw point1=(0, -$div_thk/2) length=$div_span_1row width=$div_thk
+    endsketch
+    extrude profile=#BladeSk distance=@($div_top_z - $div_bot_z) mode=add
+
+    sketch name=TabSk on=@PlaneVor(((0,0,1)), (0,0,@($div_top_z - 0.1)))
+        rect mode=plw point1=($div_span_1row/2 - 6, -$div_thk/2) length=12 width=$div_thk
+    endsketch
+    extrude profile=#TabSk distance=@($div_tab_z - $div_top_z + 0.1) mode=add
+endpart
+
+// ---------------------------------------------------------------------------
+// Group 4: 4x L-Shaped Corner-Radius Trim Spacers (DarkCharcoal TPU / Rubber)
+// ---------------------------------------------------------------------------
+part name=CornerTrimSpacer qty=4 material="Rubber" color="#2C2E33"
+    .rz = @(($index - 1) * 90)
+    .translate = @Vector(@Choose($index, 0, $tray_w, $tray_w, 0), @Choose($index, 0, 0, $tray_d, $tray_d), 0)
+
+    sketch name=BlockSk on=@PlaneVor(((0,0,1)), (0,0,$bp_step_z))
+        rect mode=plw point1=(0, 0) length=40 width=40 filletradius=$bp_outer_r
+    endsketch
+    extrude profile=#BlockSk distance=@($spacer_top_z - $bp_step_z) mode=add
+
+    sketch name=TrimXSk on=@PlaneVor(((0,0,1)), (0,0,@($bp_step_z - 0.2)))
+        rect mode=plw point1=($spacer_arm, -1) length=20 width=44
+    endsketch
+    extrude profile=#TrimXSk distance=@($spacer_top_z - $bp_step_z + 0.5) mode=cut
+
+    sketch name=TrimYSk on=@PlaneVor(((0,0,1)), (0,0,@($bp_step_z - 0.2)))
+        rect mode=plw point1=(-1, $spacer_arm) length=44 width=20
+    endsketch
+    extrude profile=#TrimYSk distance=@($spacer_top_z - $bp_step_z + 0.5) mode=cut
+
+    sketch name=InnerOpenSk on=@PlaneVor(((0,0,1)), (0,0,@($bp_step_z - 0.2)))
+        rect mode=plw point1=($spacer_lip_in, $spacer_lip_in) length=36 width=36 filletradius=@($bp_outer_r - $spacer_lip_in)
+    endsketch
+    extrude profile=#InnerOpenSk distance=@($spacer_top_z - $bp_step_z + 0.5) mode=cut
+
+    sketch name=StepPocketSk on=@PlaneVor(((0,0,1)), (0,0,@($bp_step_z - 0.2)))
+        rect mode=plw point1=($bp_step_inset + $spacer_lat_clr, $bp_step_inset + $spacer_lat_clr) length=36 width=36 filletradius=@($bp_outer_r - $bp_step_inset - $spacer_lat_clr)
+    endsketch
+    extrude profile=#StepPocketSk distance=@($bp_thk + $spacer_z_clr - ($bp_step_z - 0.2)) mode=cut
+endpart

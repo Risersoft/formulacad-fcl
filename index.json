@@ -2255,6 +2255,28 @@
       "sortOrder": null,
       "series": "electrical",
       "featureOrder": null
+    },
+    "x-2136933628357828884": {
+      "env": "Assy",
+      "name": "Parametric Modular Grid-Base Drawer Organizer Tray and Bin Assembly",
+      "description": "Switch between three bins on a 146 x 104 mm tray and six bins with dividers on a 230 x 146 mm tray. The 42 mm grid leaves 0.3 mm per side at each locating foot and 0.6 mm between bins. Print fit and clip retention are untested.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2136933628357828884-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2136933628357828884-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-27T23:51:53.2331403+00:00",
+      "sortOrder": null,
+      "series": "consumer",
+      "featureOrder": null
     }
   }
 }
