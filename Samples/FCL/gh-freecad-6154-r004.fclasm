@@ -1,0 +1,224 @@
+#Env Assembly
+// Two flights per storey. An odd count finishes at a half-level.
+param flights:number=4 input=true name="Flights (2 per storey)" group="Stair Geometry" min=2 max=6 step=1
+param total_rise_mm:number=3060 input=true name="Floor-to-floor rise" group="Stair Geometry" unit="mm" min=2800 max=3400 step=20
+param flight_width_mm:number=1100 input=true name="Flight width" group="Stair Geometry" unit="mm" min=1000 max=1200 step=25
+param steps_per_flight:number=9 input=true name="Risers per flight" group="Stair Geometry" min=8 max=10 step=1
+
+params w=$flight_width_mm, width_all=@(2 * $w + 180)
+params rise=@($total_rise_mm / 2), r=@($rise / $steps_per_flight)
+params going=270, n=@($steps_per_flight - 1), run=@($going * $n)
+params pitch=@($r / $going), factor=@Sqrt(1 + $pitch * $pitch)
+params slope=@Atan2Deg($r, $going), guard=950
+// ISMB150 upper flange lies 46 mm below the pitch line.
+// Square ends bear against a tapered foot and landing end plate.
+params dx=@(150 * $pitch / $factor), dz=@(150 / $factor)
+params toe=@(46 / $pitch), start_x=@($toe + $dz / $pitch)
+params span_len=@(($run - $dx - $start_x) * $factor)
+params foot_pts=[($toe, 0), ($start_x, $dz), ($start_x + $dx, 0)]
+params head_pts=[($run - $dx, $n * $r - 46 - $dx * $pitch), ($run, $n * $r - 46), ($run, $n * $r - 46 - 150 * $factor)]
+params gusset_pts=[(0, -46 - $r), (0, -46), ($going, -46)]
+
+// ISMB350 web face is half the flange width less half the web thickness.
+params web_face=@((140 - 8.1) / 2), seat_len=@($start_x + $dx + 20)
+
+// Each repeated module turns 180 degrees and rises one half level.
+assembly name=Flight qty=$flights
+    .rz = @(180 * @Mod($index - 1, 2))
+    .translate = ((@Mod($index - 1, 2) * $run, @Mod($index - 1, 2) * $width_all, ($index - 1) * $rise))
+
+    assembly name=StringerPair
+        .ry = @(-$slope)
+        .translate = (($start_x + $dx / 2, 0, $dz / 2))
+        child name=InclinedBeam key="IS.ISMB150" span=$span_len qty=2
+            .rx = 90
+            .rz = 90
+            .translate = ((0, 125 + ($index - 1) * ($w - 250), 0))
+    endassembly
+
+    part name=StringerFoot qty=2 material="Steel" color="#445667"
+        .rx = 90
+        .translate = ((0, 145 + ($index - 1) * ($w - 250), 0))
+        sketch name=FootProfile
+            pline closed=true pointlist=$foot_pts
+        endsketch
+        extrude profile=#FootProfile distance=40 mode=Add
+    endpart
+    part name=StringerHead qty=2 material="Steel" color="#445667"
+        .rx = 90
+        .translate = ((0, 145 + ($index - 1) * ($w - 250), 0))
+        sketch name=HeadProfile
+            pline closed=true pointlist=$head_pts
+        endsketch
+        extrude profile=#HeadProfile distance=40 mode=Add
+    endpart
+
+    part name=FirstSeat qty=2 material="Steel" color="#526778"
+        .rx = 90
+        .translate = ((0, 131 + ($index - 1) * ($w - 250), 0))
+        sketch name=StartSeat
+            pline closed=true pointlist=[(0, 0), (0, $r - 46), ($going, $r - 46), ($toe, 0)]
+        endsketch
+        extrude profile=#StartSeat distance=12 mode=Add
+    endpart
+    part name=SeatGussetLeft qty=@($n - 1) material="Steel" color="#526778"
+        .rx = 90
+        .translate = (($index * $going, 131, ($index + 1) * $r))
+        sketch name=WebLeft
+            pline closed=true pointlist=$gusset_pts
+        endsketch
+        extrude profile=#WebLeft distance=12 mode=Add
+    endpart
+    part name=SeatGussetRight qty=@($n - 1) material="Steel" color="#526778"
+        .rx = 90
+        .translate = (($index * $going, $w - 119, ($index + 1) * $r))
+        sketch name=WebRight
+            pline closed=true pointlist=$gusset_pts
+        endsketch
+        extrude profile=#WebRight distance=12 mode=Add
+    endpart
+    assembly name=Step qty=$n
+        .translate = ((($index - 1) * $going, 0, $index * $r))
+        part name=TimberTread material="Oak" color="#C48A52"
+            .translate = ((0, 0, -36))
+            sketch name=Timber
+                rect mode=plw point1=(-25, 0) length=295 width=$w
+            endsketch
+            extrude profile=#Timber distance=36 mode=Add
+        endpart
+        part name=SteelPan material="Steel" color="#344858"
+            .translate = ((0, 0, -46))
+            sketch name=Seat
+                rect mode=plw point1=(0, 10) length=270 width=@($w - 20)
+            endsketch
+            extrude profile=#Seat distance=10 mode=Add
+        endpart
+        part name=Baluster qty=2 material="StainlessSteel"
+            .translate = (($going / 2, 30 + ($index - 1) * ($w - 60), 0))
+            cylinder radius=13 height=@($guard + $r / 2)
+        endpart
+    endassembly
+    part name=Handrail qty=2 material="StainlessSteel"
+        .ry = @(90 - $slope)
+        .translate = ((0, 30 + ($index - 1) * ($w - 60), $guard + $r))
+        cylinder radius=22 height=@($run * $factor)
+    endpart
+
+    assembly name=Landing
+        .translate = (($run, 0, $rise))
+        // Bridge the recessed web to the incoming stringer end.
+        part name=HeadCleat qty=2 material="Steel" color="#445667"
+            .translate = ((0, 105 + ($index - 1) * ($w - 250), -340))
+            sketch name=Cleat
+                rect mode=plw point1=(0, 0) length=$web_face width=40
+            endsketch
+            extrude profile=#Cleat distance=240 mode=Add
+        endpart
+        part name=OakDeck material="Oak" color="#C48A52"
+            .translate = ((0, 0, -40))
+            sketch name=Deck
+                rect mode=plw point1=(0, 0) length=$w width=$width_all
+            endsketch
+            extrude profile=#Deck distance=40 mode=Add
+        endpart
+        child name=CrossBeam key="IS.ISMB350" span=$width_all qty=2
+            .rx = -90
+            .translate = ((70 + ($index - 1) * ($w - 140), 0, -215))
+        child name=Joist key="IS.ISMB200" span=@($w - 280) qty=3
+            .rx = 90
+            .rz = 90
+            .translate = ((140, 75 + ($index - 1) * ($width_all / 2 - 75), -140))
+        part name=SideRail qty=2 material="StainlessSteel"
+            .ry = 90
+            .translate = ((0, 30 + ($index - 1) * ($width_all - 60), $guard))
+            cylinder radius=22 height=@($w - 30)
+        endpart
+        part name=SidePost qty=6 material="StainlessSteel"
+            .translate = ((@Mod($index - 1, 3) * ($w - 60) / 2 + 30, 30 + @Floor(($index - 1) / 3) * ($width_all - 60), 0))
+            cylinder radius=16 height=$guard
+        endpart
+        part name=EndRail material="StainlessSteel"
+            .rx = -90
+            .translate = (($w - 30, $w + 90, $guard))
+            cylinder radius=22 height=@($w + 60)
+        endpart
+        part name=EndPost qty=2 material="StainlessSteel"
+            .translate = (($w - 30, $w + 90 + ($index - 1) * ($w + 60) / 2, 0))
+            cylinder radius=13 height=$guard
+        endpart
+        part name=InnerPost material="StainlessSteel"
+            .translate = ((0, $w - 30, 0))
+            cylinder radius=16 height=$guard
+        endpart
+    endassembly
+endassembly
+
+// Outside columns allow both landings to stack without crossing the decks.
+params far_h=@((2 * @Floor(($flights + 1) / 2) - 1) * $rise)
+params near_h=@(2 * @Floor($flights / 2) * $rise)
+child name=FarColumn key="IS.MSSHS150X60" span=$far_h qty=4
+    .translate = (($run + 75 + @Mod($index - 1, 2) * ($w - 150), -75 + @Floor(($index - 1) / 2) * ($width_all + 150), 0))
+child name=NearColumn key="IS.MSSHS150X60" span=$near_h qty=4
+    .translate = ((-$w + 75 + @Mod($index - 1, 2) * ($w - 150), -75 + @Floor(($index - 1) / 2) * ($width_all + 150), 0))
+
+// Close the far return landings. Leave an exit at each storey and at the top.
+assembly name=ReturnGuard qty=@Floor($flights / 2)
+    .translate = (($run + $w - 30, 30, (2 * $index - 1) * $rise))
+    part name=ReturnBar material="StainlessSteel"
+        .rx = -90
+        .translate = ((0, 0, $guard))
+        cylinder radius=22 height=@($w + 60)
+    endpart
+    part name=ReturnPost material="StainlessSteel"
+        .translate = ((0, ($w + 60) / 2, 0))
+        cylinder radius=13 height=$guard
+    endpart
+endassembly
+
+assembly name=Turn qty=@($flights - 1)
+    .rz = @(180 * @Mod($index - 1, 2))
+    .translate = ((@Mod($index, 2) * $run, @Mod($index - 1, 2) * $width_all, $index * $rise))
+    // Only intermediate landings carry an outgoing flight.
+    assembly name=FootBracket qty=2
+        .translate = ((0, $width_all - 125 - ($index - 1) * ($w - 250), 0))
+        part name=BearingPlate material="Steel" color="#445667"
+            .translate = ((0, 0, -16))
+            sketch name=Bearing
+                rect mode=plw point1=(-$seat_len, -60) length=$seat_len width=120
+            endsketch
+            extrude profile=#Bearing distance=16 mode=Add
+        endpart
+        part name=BracketWeb material="Steel" color="#526778"
+            .rx = 90
+            .translate = ((0, 10, 0))
+            sketch name=Bracket
+                pline closed=true pointlist=[(0, -16), (-$seat_len, -16), (-$seat_len, -46), (-50, -340), ($web_face, -340), ($web_face, -100), (0, -100)]
+            endsketch
+            extrude profile=#Bracket distance=20 mode=Add
+        endpart
+    endassembly
+    part name=InsideLink material="StainlessSteel"
+        .rx = @(-@Atan2Deg(240, $r))
+        .translate = ((0, $w - 30, $guard))
+        cylinder radius=22 height=@Sqrt(240 * 240 + $r * $r)
+    endpart
+    part name=NextNewel qty=2 material="StainlessSteel"
+        .translate = ((0, $w + 210 + ($index - 1) * ($w - 60), 0))
+        cylinder radius=16 height=@($guard + $r)
+    endpart
+endassembly
+
+assembly name=TopGuard
+    .rz = @(180 * @Mod($flights - 1, 2))
+    .translate = ((@Mod($flights, 2) * $run, @Mod($flights - 1, 2) * $width_all, $flights * $rise))
+    part name=TopBar material="StainlessSteel"
+        .rx = -90
+        .translate = ((0, $w - 30, $guard))
+        cylinder radius=22 height=@($w + 180)
+    endpart
+    part name=TopPost qty=2 material="StainlessSteel"
+        .translate = ((0, $w - 30 + $index * ($w + 180) / 2, 0))
+        cylinder radius=16 height=$guard
+    endpart
+endassembly
+
