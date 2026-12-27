@@ -2211,6 +2211,28 @@
       "sortOrder": null,
       "series": "furniture",
       "featureOrder": null
+    },
+    "gh-freecad-6154": {
+      "env": "Assy",
+      "name": "Parametric Two-Flight Switchback Staircase and Landing Assembly",
+      "description": "Adjust total rise, flight width and riser count to see how two return flights meet a framed intermediate landing. Includes notched stringers, timber treads and tubular rails. Architectural layout only. Structural capacity and building-code compliance are unverified.",
+      "markdown": null,
+      "file": "Samples/FCL/gh-freecad-6154-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/gh-freecad-6154-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-27T06:44:23.6837403+00:00",
+      "sortOrder": null,
+      "series": "architecture",
+      "featureOrder": null
     }
   }
 }
