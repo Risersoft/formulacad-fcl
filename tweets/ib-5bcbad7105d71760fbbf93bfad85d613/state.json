@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "ib-5bcbad7105d71760fbbf93bfad85d613",
-  "currentRevision": 2,
-  "revisionHash": "6efb48f166daddbebb24ebaf040f72a31cb5fdcd771374eab65a38aae79d8f45",
+  "currentRevision": 3,
+  "revisionHash": "f796ed0b24e4104ed2ee2b691a9ce9fd2cac035c97bd8b498159388ef0efc13e",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,12 +12,20 @@
       "decision": "accepted",
       "comment": "Checked both track lengths, roller counts and fork extension. The shoe loop illustrates layout without simulating tooth contact.",
       "reviewedAt": "2026-12-26T05:24:12.8109937+00:00"
+    },
+    {
+      "decision": "accepted",
+      "revision": 3,
+      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00",
+      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "reviewer": "codex",
+      "revisionHash": "f796ed0b24e4104ed2ee2b691a9ce9fd2cac035c97bd8b498159388ef0efc13e"
     }
   ],
   "approval": null,
   "galleryRevision": {
-    "revision": 2,
-    "revisionHash": "6efb48f166daddbebb24ebaf040f72a31cb5fdcd771374eab65a38aae79d8f45"
+    "revision": 3,
+    "revisionHash": "f796ed0b24e4104ed2ee2b691a9ce9fd2cac035c97bd8b498159388ef0efc13e"
   },
   "galleryApproval": null,
   "publication": {

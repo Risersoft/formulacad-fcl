@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2136139902773297659",
-  "currentRevision": 1,
-  "revisionHash": "7b41d7a0207613c19f53f99bb517fa3dcdc3e1a1f6fe3631f67292bf0cbe045c",
+  "currentRevision": 2,
+  "revisionHash": "b44116979ce43be6476ad488877e0869755e76485da9adb17dcffc845f8da41e",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,6 +12,14 @@
       "decision": "accepted",
       "comment": "Verified the four A3 drawing sheets and reviewed the published plan and section image.",
       "reviewedAt": "2026-12-26T05:10:11.2322318+00:00"
+    },
+    {
+      "decision": "accepted",
+      "revision": 2,
+      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00",
+      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "reviewer": "codex",
+      "revisionHash": "b44116979ce43be6476ad488877e0869755e76485da9adb17dcffc845f8da41e"
     }
   ],
   "approval": null,

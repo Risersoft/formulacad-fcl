@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2135004079701275063",
-  "currentRevision": 1,
-  "revisionHash": "cc6c2f09ea7f8c1c919d02b88a9a709190357e13e424ea781d3ce2096a435907",
+  "currentRevision": 2,
+  "revisionHash": "aed6f5a1c98adaaf62bfcdc989c13ff3f1f249a0373849fbbd543147dc0914e9",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,6 +12,14 @@
       "decision": "accepted",
       "comment": "Verified the shroud radius formula and radial blade array. Geometry example only.",
       "reviewedAt": "2026-12-26T05:09:31.5927008+00:00"
+    },
+    {
+      "decision": "accepted",
+      "revision": 2,
+      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00",
+      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "reviewer": "codex",
+      "revisionHash": "aed6f5a1c98adaaf62bfcdc989c13ff3f1f249a0373849fbbd543147dc0914e9"
     }
   ],
   "approval": null,

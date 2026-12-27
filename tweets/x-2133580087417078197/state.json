@@ -1,9 +1,9 @@
 {
   "version": 1,
   "id": "x-2133580087417078197",
-  "currentRevision": 1,
-  "revisionHash": "86b394d240b6999384569e8f6c62a371f78a559a7336f825e87d9c5619bafaa1",
-  "status": "approved",
+  "currentRevision": 2,
+  "revisionHash": "68344d1e1853196e49433b8c74b0bc0f06f1e599e40250af50141040ea073ea4",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 1,
@@ -12,15 +12,17 @@
       "decision": "accepted",
       "comment": "Owner approved this reviewed batch.",
       "reviewedAt": "2026-12-20T13:22:37.2589446+00:00"
+    },
+    {
+      "decision": "accepted",
+      "revision": 2,
+      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00",
+      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "reviewer": "codex",
+      "revisionHash": "68344d1e1853196e49433b8c74b0bc0f06f1e599e40250af50141040ea073ea4"
     }
   ],
-  "approval": {
-    "kind": "human",
-    "revision": 1,
-    "revisionHash": "86b394d240b6999384569e8f6c62a371f78a559a7336f825e87d9c5619bafaa1",
-    "approvedBy": "console-owner (batch)",
-    "approvedAt": "2026-12-20T13:26:29.9926716+00:00"
-  },
+  "approval": null,
   "galleryApproval": {
     "kind": "human",
     "revision": 1,
@@ -30,5 +32,9 @@
   },
   "publication": {
     "attempts": []
+  },
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "68344d1e1853196e49433b8c74b0bc0f06f1e599e40250af50141040ea073ea4"
   }
 }

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gc-e312a2a6fe0f3dc35b7c891403b8175b",
+  "revision": 2,
+  "sourceId": "gc-library/piston-connecting-rod-assembly-with-piston-pin-1",
+  "text": "That opening in the piston skirt gives a clear view of the hollow wrist pin. Try changing its 22 mm diameter and follow the joint into the connecting rod. #FormulaCAD #EngineDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gc-e312a2a6fe0f3dc35b7c891403b8175b https://grabcad.com/library/piston-connecting-rod-assembly-with-piston-pin-1",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Piston, Connecting Rod, and Wrist Pin Assembly",
+    "description": "A piston and connecting rod with a hollow wrist pin, ring grooves and split big end. Adjust bore, pin size or crank angle to study the layout without a dynamics solver.",
+    "markdown": null,
+    "file": "Samples/FCL/gc-e312a2a6fe0f3dc35b7c891403b8175b-finish-r002.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gc-e312a2a6fe0f3dc35b7c891403b8175b-finish-r002.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "EngineDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-20T13:28:53+00:00",
+    "sortOrder": null,
+    "series": "mechanical",
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/gc-e312a2a6fe0f3dc35b7c891403b8175b/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/.formulacad/gc-e312a2a6fe0f3dc35b7c891403b8175b-finish-r002.fclasm/build.zip": "6cb3364c02735a8b969050025156ff5e1f652fbdd78e6640634dbb126d409a29",
+    "tweets/gc-e312a2a6fe0f3dc35b7c891403b8175b/revisions/002/images/01.png": "961e63e7cc2b957057d313b1df08d63be4e8aa95f64a99c7b409724fefab64a5",
+    "Samples/FCL/gc-e312a2a6fe0f3dc35b7c891403b8175b-finish-r002.fclasm": "442ad9d1f9c7aab12c5c9d011930ed75c87fae5a416d00c2467cbe91100f9a69",
+    "Samples/FCL/.formulacad/gc-e312a2a6fe0f3dc35b7c891403b8175b-finish-r002.fclasm/thumb.png": "961e63e7cc2b957057d313b1df08d63be4e8aa95f64a99c7b409724fefab64a5",
+    "Samples/FCL/.formulacad/gc-e312a2a6fe0f3dc35b7c891403b8175b-finish-r002.fclasm/cache.zip": "ac1cf0cea81751c217b4b66f3331cb2980bc7a3f98db8f419eec73472b903c6b",
+    "Samples/FCL/.formulacad/gc-e312a2a6fe0f3dc35b7c891403b8175b-finish-r002.fclasm/manifest.json": "f7416c2be163629ef8a7bb121d4159f3707feaa3ae2f7765d2c0bbd8955920de"
+  },
+  "createdAt": "2026-12-27T10:01:26.2511854+00:00"
+}

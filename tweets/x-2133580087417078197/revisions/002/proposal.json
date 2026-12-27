@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2133580087417078197",
+  "revision": 2,
+  "sourceId": "2133580087417078197",
+  "text": "Take a desktop stapler down to its folded shapes. At a 16-degree opening you can see how the handle straddles the magazine and pivots around the rear pin. #FormulaCAD #SheetMetal https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2133580087417078197 https://x.com/i/web/status/2133580087417078197",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Multi-Part Sheet-Metal Stapler Assembly",
+    "description": "A folded stapler handle, channel and base around a common pivot. Vary the opening angle to inspect static positions. The drive and feed system are simplified.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2133580087417078197-finish-r002.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2133580087417078197-finish-r002.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "SheetMetal"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-20T13:28:53+00:00",
+    "sortOrder": null,
+    "series": "consumer",
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2133580087417078197/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/.formulacad/x-2133580087417078197-finish-r002.fclasm/manifest.json": "a8a93a417918775676e5e8b87b0f5f49554ff94781b4209ab7877c6658059fc9",
+    "Samples/FCL/.formulacad/x-2133580087417078197-finish-r002.fclasm/cache.zip": "8cdeed3b6fd3443aa257a2c4b14c965e3b742afd5f64bec72255b6a9a59920a1",
+    "tweets/x-2133580087417078197/revisions/002/images/01.png": "8808afdcf8cc2cd047390bcc6157632247c4de88ff94cb1ed1155184090d2d33",
+    "Samples/FCL/.formulacad/x-2133580087417078197-finish-r002.fclasm/thumb.png": "8808afdcf8cc2cd047390bcc6157632247c4de88ff94cb1ed1155184090d2d33",
+    "Samples/FCL/x-2133580087417078197-finish-r002.fclasm": "13eb58b8380b30981b4ae7bbf843471d46096e5aa9af8c28e1245587cd4a747d",
+    "Samples/FCL/.formulacad/x-2133580087417078197-finish-r002.fclasm/build.zip": "a24369bbea665f52c83c8cd72fe593ef03b5c8edcaca3bc7702d3130f10d6ebb"
+  },
+  "createdAt": "2026-12-27T10:01:26.2511854+00:00"
+}

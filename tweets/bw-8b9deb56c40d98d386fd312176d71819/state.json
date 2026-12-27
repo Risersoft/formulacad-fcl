@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "bw-8b9deb56c40d98d386fd312176d71819",
-  "currentRevision": 3,
-  "revisionHash": "49810d61b36fe3346557e8fde2df69552e519ff0b7d80920dfa90238a27a0f1b",
+  "currentRevision": 4,
+  "revisionHash": "ec95bf02e50757149f3aea2146fc719211ce64918c2a3e362529dadb2a9015b8",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,12 +20,20 @@
       "decision": "accepted",
       "comment": "Verified the default layer repair, unchanged mesh geometry, block and flat-pattern retention, and unchanged FCL, images and caption against revision 2.",
       "reviewedAt": "2026-12-26T10:22:34.7466343+00:00"
+    },
+    {
+      "decision": "accepted",
+      "revision": 4,
+      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00",
+      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "reviewer": "codex",
+      "revisionHash": "ec95bf02e50757149f3aea2146fc719211ce64918c2a3e362529dadb2a9015b8"
     }
   ],
   "approval": null,
   "galleryRevision": {
-    "revision": 3,
-    "revisionHash": "49810d61b36fe3346557e8fde2df69552e519ff0b7d80920dfa90238a27a0f1b"
+    "revision": 4,
+    "revisionHash": "ec95bf02e50757149f3aea2146fc719211ce64918c2a3e362529dadb2a9015b8"
   },
   "galleryApproval": null,
   "publication": {
