@@ -3,7 +3,7 @@
   "id": "post-9ac75cfc06fc41b89cf3e89ed449c31c",
   "currentRevision": 3,
   "revisionHash": "5477e090f6b280b2887f4901830d1d269fb48345f6dd474e207475db00781494",
-  "status": "pendingReview",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 2,
@@ -12,6 +12,14 @@
       "decision": "accepted",
       "comment": "Checked the updated landing preview, standard sections, riser formulas and source link. Layout only.",
       "reviewedAt": "2026-12-27T13:16:57.1051633+05:30"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "5477e090f6b280b2887f4901830d1d269fb48345f6dd474e207475db00781494",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the native four-flight preview, tested two, three and six flights, and verified the live model and caption.",
+      "reviewedAt": "2026-12-27T08:51:11.2049442+00:00"
     }
   ],
   "approval": null,
