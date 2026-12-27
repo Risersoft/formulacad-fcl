@@ -1,9 +1,9 @@
 {
   "version": 1,
   "id": "post-9ac75cfc06fc41b89cf3e89ed449c31c",
-  "currentRevision": 3,
-  "revisionHash": "5477e090f6b280b2887f4901830d1d269fb48345f6dd474e207475db00781494",
-  "status": "readyForApproval",
+  "currentRevision": 4,
+  "revisionHash": "1f1abacb1ef36bb227a6564d71b71eaf582cead6554110882b22d21c498f457a",
+  "status": "pendingReview",
   "reviews": [
     {
       "revision": 2,
@@ -19,7 +19,7 @@
       "reviewer": "codex",
       "decision": "accepted",
       "comment": "Checked the native four-flight preview, tested two, three and six flights, and verified the live model and caption.",
-      "reviewedAt": "2026-12-27T08:51:11.2049442+00:00"
+      "reviewedAt": "2026-12-27T14:21:11.2049442+05:30"
     }
   ],
   "approval": null,

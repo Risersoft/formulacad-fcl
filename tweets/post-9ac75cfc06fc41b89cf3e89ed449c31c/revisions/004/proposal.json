@@ -1,0 +1,128 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "sourceUrl": "https://github.com/FreeCAD/FreeCAD/issues/6154",
+    "source": {
+      "provider": "GitHub Issues",
+      "id": "gh-freecad-6154",
+      "text": "Arch:Stair - Connection issue between landing and second flight",
+      "query": "stair",
+      "retrievedAt": "2026-12-27T02:15:18.7869836+05:30",
+      "createdAt": "2022-02-08T02:13:34+05:30",
+      "likes": 0,
+      "reposts": 0,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "series": "architecture",
+      "sampleIdentity": "",
+      "sampleReason": "Distinct from the bundled spiral stair sample and prior building shells, this switchback assembly isolates the flight-to-landing structural connection and equalized riser/run alignment.",
+      "name": "Parametric Two-Flight Switchback Staircase and Landing Assembly",
+      "sourceId": "gh-freecad-6154",
+      "reason": "Both supplied GitHub Issues carry 0 likes and 2 comments; although gh-freecad-23324 is more recent (2025 vs 2022), it addresses UI child-object hiding rather than physical geometry, whereas gh-freecad-6154 centers on the structural junction between stair flights and an intermediate landing. This fills the underrepresented architecture category with formula-driven rise/run alignment, profiled stringers, and multi-component framing.",
+      "cadIdea": "A multi-component Assembly showing a lower straight stair flight, a structural intermediate landing deck with perimeter framing beams and corner support posts, and an upper return flight meeting the landing top flush, complete with notched stringers, patterned non-slip treads, and continuous tubular guardrails with balusters. Formula parameters total_rise_mm (2800 to 3400 mm), flight_width_mm (1000 to 1200 mm), and steps_per_flight (8 to 10) set equalized riser heights and matching flight-to-landing elevation. Architectural layout study only, without building-code or structural verification.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2136824358614053165",
+          "2136614151061684641"
+        ],
+        "lastSeen": "2026-12-27T02:15:18.1614548+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Domains",
+        "sourceIds": [
+          "2136824358614053165"
+        ],
+        "lastSeen": "2026-12-27T02:15:18.1614548+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#DIY",
+        "sourceIds": [
+          "2136614151061684641"
+        ],
+        "lastSeen": "2026-12-27T02:15:17.0893237+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#FreeCAD",
+        "sourceIds": [
+          "2136614151061684641"
+        ],
+        "lastSeen": "2026-12-27T02:15:17.0893237+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Muse",
+        "sourceIds": [
+          "2136614151061684641"
+        ],
+        "lastSeen": "2026-12-27T02:15:17.0893237+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "github:samples/fcl/gh-freecad-6154.fclasm",
+    "fingerprint": "c272b4d035d1faaae2c0984b3e6285570ccc58c498668b0795a091407699588c",
+    "kind": "github",
+    "key": "gh-freecad-6154",
+    "file": "Samples/FCL/gh-freecad-6154-r004.fclasm",
+    "name": "Parametric Multi-Flight Switchback Staircase with Steel Stringers",
+    "description": "Choose 2 to 6 flights. Every pair climbs one storey. Adjust floor height, flight width and risers to explore alternating landings, inclined ISMB150 stringers and gusseted landing brackets and steel seats under oak treads. Architectural layout only. Structural capacity and code compliance are unverified.",
+    "url": "https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gh-freecad-6154",
+    "imageUrl": "https://raw.githubusercontent.com/Risersoft/formulacad-fcl/1e09b22c2a6a026bd76b5ba75214f0c3aed7378f/Samples/FCL/.formulacad/gh-freecad-6154-r004.fclasm/thumb.png"
+  },
+  "version": 1,
+  "id": "post-9ac75cfc06fc41b89cf3e89ed449c31c",
+  "revision": 4,
+  "sourceId": "gh-freecad-6154",
+  "text": "Try three flights, then four. Watch the top landing switch ends as the stair climbs another half-storey. Explore the steel beams and oak treads in this AI-authored FCL model. #FormulaCAD #Architecture https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gh-freecad-6154 https://github.com/FreeCAD/FreeCAD/issues/6154",
+  "notes": "Existing published sample; review contextual copy and media. Gallery selection.",
+  "sample": {
+    "env": null,
+    "name": "Parametric Multi-Flight Switchback Staircase with Steel Stringers",
+    "description": "Choose 2 to 6 flights. Every pair climbs one storey. Adjust floor height, flight width and risers to explore alternating landings, inclined ISMB150 stringers and gusseted landing brackets and steel seats under oak treads. Architectural layout only. Structural capacity and code compliance are unverified.",
+    "markdown": null,
+    "file": "Samples/FCL/gh-freecad-6154-r004.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/post-9ac75cfc06fc41b89cf3e89ed449c31c/revisions/004/images/01.png"
+  ],
+  "sha256": {
+    "tweets/post-9ac75cfc06fc41b89cf3e89ed449c31c/revisions/004/images/01.png": "9e68777d2e03dbb873f2fe83a50123e19fab804cc54caadef8ed4f50554d61b3"
+  },
+  "createdAt": "2026-12-27T09:11:45.8448676+00:00"
+}
