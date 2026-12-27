@@ -2079,6 +2079,28 @@
       "sortOrder": null,
       "series": "electrical",
       "featureOrder": null
+    },
+    "x-2136948721430491484": {
+      "env": "Assy",
+      "name": "Parametric Open-Display Bottle and Drawer Cabinet Assembly",
+      "description": "Explore an 840 \u251C\u00F9 420 \u251C\u00F9 1360 mm walnut display cabinet with bottle cubbies, stemware rails and a pull-out drawer. Vary the door swing and drawer extension independently. Simplified hardware for layout studies only. Load capacity and tip stability are unverified.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2136948721430491484-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2136948721430491484-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-27T05:38:22.1309995+00:00",
+      "sortOrder": null,
+      "series": "furniture",
+      "featureOrder": null
     }
   }
 }
