@@ -2277,6 +2277,28 @@
       "sortOrder": null,
       "series": "consumer",
       "featureOrder": null
+    },
+    "se-31279": {
+      "env": "Assy",
+      "name": "Parametric Flanged Pipe Elbow and Adjustable Saddle Support Assembly",
+      "description": "Compare DN80 and DN150 elbow layouts on a lined saddle. The 90-degree bend meets separate tangent legs and the flanges switch from four to eight bolts with 1 mm radial clearance. Mating flanges are omitted. No pressure or structural rating.",
+      "markdown": null,
+      "file": "Samples/FCL/se-31279-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/se-31279-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-27T23:52:28.8423607+00:00",
+      "sortOrder": null,
+      "series": "process",
+      "featureOrder": null
     }
   }
 }

@@ -1,0 +1,393 @@
+#Env Assembly
+
+// ============================================================================
+// Flanged 90-Degree Process Pipe Bend on Guided Telescoping Support Stanchion
+// Datum: Footplate underside at Z=0, Pipe CL at Z=320 mm,
+//        Inlet along +X, Outlet turning 90 deg toward +Y.
+// ============================================================================
+
+param pipe_dn_mm:number=80 input=true name="Nominal Pipe Size (DN)" group="Configuration" unit="mm" choices=[[80,"DN80 (88.9 mm OD, 4-bolt)"],[150,"DN150 (168.3 mm OD, 8-bolt)"]]
+
+// Shared Datum & Spool Layout
+params pipe_cl_z=320
+params pipe_od=@If($pipe_dn_mm >= 120, 168.3, 88.9)
+params pipe_wall=@If($pipe_dn_mm >= 120, 7.1, 5.5)
+params pipe_id=@($pipe_od - 2*$pipe_wall)
+params bend_r=@If($pipe_dn_mm >= 120, 228.6, 150.0)
+params inlet_leg_len=@If($pipe_dn_mm >= 120, 150.0, 130.0)
+params bend_start_x=@If($pipe_dn_mm >= 120, 120.0, 100.0)
+params outlet_leg_len=@If($pipe_dn_mm >= 120, 120.0, 100.0)
+params inlet_total_len=@($inlet_leg_len + $bend_start_x)
+
+// Group 2: Raised-Face Weld-Neck Flanges, Gaskets & Fasteners
+params flange_od=@If($pipe_dn_mm >= 120, 285.0, 200.0)
+params flange_c=@If($pipe_dn_mm >= 120, 24.0, 20.0)
+params rf_od=@If($pipe_dn_mm >= 120, 212.0, 138.0)
+params rf_h=2.0
+params hub_h=@If($pipe_dn_mm >= 120, 34.0, 30.0)
+params flange_len=@($hub_h + $flange_c + $rf_h)
+params hub_base_od=@If($pipe_dn_mm >= 120, 192.0, 105.0)
+params bolt_pcd=@If($pipe_dn_mm >= 120, 240.0, 160.0)
+params bolt_count=@If($pipe_dn_mm >= 120, 8, 4)
+params bolt_d=@If($pipe_dn_mm >= 120, 20.0, 16.0)
+params bolt_hole_d=@If($pipe_dn_mm >= 120, 22.0, 18.0)
+params bolt_hex_af=@If($pipe_dn_mm >= 120, 30.0, 24.0)
+params bolt_hex_r=@($bolt_hex_af / 1.7320508)
+params bolt_head_h=@If($pipe_dn_mm >= 120, 13.0, 10.0)
+params nut_h=@If($pipe_dn_mm >= 120, 16.0, 13.0)
+params mating_flange_allow=@If($pipe_dn_mm >= 120, 26.0, 22.0)
+params bolt_len=@($flange_c + $rf_h + 3.0 + $mating_flange_allow + $nut_h + 6.0)
+params gasket_od=$rf_od
+params gasket_id=$pipe_id
+params gasket_thk=3.0
+
+// Group 3: Two-Piece Cushioned U-Bolt Pipe Saddle Clamp
+params liner_thk=@If($pipe_dn_mm >= 120, 5.0, 4.0)
+params liner_out_r=@($pipe_od/2 + $liner_thk)
+params ubolt_d=@If($pipe_dn_mm >= 120, 12.0, 10.0)
+params ubolt_hole_d=@($ubolt_d + 2.0)
+params ubolt_r=@($liner_out_r + $ubolt_d/2)
+params ubolt_hex_af=@If($pipe_dn_mm >= 120, 19.0, 17.0)
+params ubolt_hex_r=@($ubolt_hex_af / 1.7320508)
+params ubolt_nut_h=@If($pipe_dn_mm >= 120, 10.0, 8.0)
+params saddle_len=@If($pipe_dn_mm >= 120, 100.0, 70.0)
+params saddle_wid=@If($pipe_dn_mm >= 120, 236.0, 144.0)
+params saddle_base_thk=@If($pipe_dn_mm >= 120, 12.0, 10.0)
+params cradle_bot=@($liner_out_r + $saddle_base_thk)
+params wing_thk=@If($pipe_dn_mm >= 120, 18.0, 14.0)
+params h_drop=@If($pipe_dn_mm >= 120, 45.0, 26.0)
+params cradle_shoulder_x=@If($pipe_dn_mm >= 120, 84.0, 45.0)
+
+// Group 4: Telescoping Welded Base Stanchion
+params fp_size=@If($pipe_dn_mm >= 120, 250.0, 180.0)
+params fp_thk=@If($pipe_dn_mm >= 120, 18.0, 12.0)
+params fp_corner_r=@If($pipe_dn_mm >= 120, 16.0, 12.0)
+params fp_hole_offset=@If($pipe_dn_mm >= 120, 95.0, 65.0)
+params fp_hole_d=@If($pipe_dn_mm >= 120, 18.0, 14.0)
+params lower_od=@If($pipe_dn_mm >= 120, 114.3, 76.1)
+params lower_wall=@If($pipe_dn_mm >= 120, 5.0, 4.0)
+params lower_id=@($lower_od - 2*$lower_wall)
+params lower_post_h=@If($pipe_dn_mm >= 120, 115.0, 155.0)
+params collar_od=@If($pipe_dn_mm >= 120, 132.0, 92.0)
+params collar_h=@If($pipe_dn_mm >= 120, 34.0, 28.0)
+params gusset_run=@If($pipe_dn_mm >= 120, 45.0, 35.0)
+params gusset_rise=@If($pipe_dn_mm >= 120, 70.0, 60.0)
+params gusset_thk=@If($pipe_dn_mm >= 120, 10.0, 8.0)
+params upper_od=@If($pipe_dn_mm >= 120, 103.0, 67.0)
+params upper_wall=@If($pipe_dn_mm >= 120, 5.0, 4.0)
+params upper_id=@($upper_od - 2*$upper_wall)
+params top_plate_thk=@If($pipe_dn_mm >= 120, 12.0, 10.0)
+params stanchion_top_z=@($pipe_cl_z - $cradle_bot)
+params top_plate_bot_z=@($stanchion_top_z - $top_plate_thk)
+params upper_bot_z=@If($pipe_dn_mm >= 120, 58.0, 92.0)
+params upper_tube_len=@($top_plate_bot_z - $upper_bot_z)
+params ubolt_leg_drop=@($cradle_bot + $top_plate_thk + $ubolt_nut_h + 6.0)
+params pin_d=@If($pipe_dn_mm >= 120, 14.0, 12.0)
+params pin_head_r=@If($pipe_dn_mm >= 120, 11.0, 9.5)
+params pin_head_h=@If($pipe_dn_mm >= 120, 9.0, 8.0)
+params pin_len=@($collar_od + 12.0)
+
+
+// ============================================================================
+// GROUP 1: SWEPT 90-DEGREE PIPE ELBOW SPOOL (BrushedStainlessSteel)
+// ============================================================================
+
+part name=PipeSpool material="StainlessSteel"
+    .translate = (($bend_start_x, $bend_r, $pipe_cl_z))
+
+    // 90-degree elbow revolved around local Z axis from -Y (+X tangent) to +X (+Y tangent)
+    sketch name=ElbowSection on=@PlaneVor(((1,0,0)), (0, -$bend_r, 0))
+        circle mode=cr c=(0,0) r=@($pipe_od/2)
+        circle mode=cr c=(0,0) r=@($pipe_id/2)
+    endsketch
+    revolve name=ElbowBody profile=#ElbowSection axis=((0,0,1)) angle=90 mode=add
+
+endpart
+part name=InletPipe material="StainlessSteel"
+    .translate = (($bend_start_x, $bend_r, $pipe_cl_z))
+    // Straight inlet tangent leg along +X
+    sketch name=InletSection on=@PlaneVor(((1,0,0)), (-$inlet_total_len, -$bend_r, 0))
+        circle mode=cr c=(0,0) r=@($pipe_od/2)
+        circle mode=cr c=(0,0) r=@($pipe_id/2)
+    endsketch
+    extrude name=InletLeg profile=#InletSection distance=@($inlet_total_len) mode=add
+
+endpart
+part name=OutletPipe material="StainlessSteel"
+    .translate = (($bend_start_x, $bend_r, $pipe_cl_z))
+    // Straight outlet tangent leg along +Y
+    sketch name=OutletSection on=@PlaneVor(((0,1,0)), ($bend_r, 0, 0))
+        circle mode=cr c=(0,0) r=@($pipe_od/2)
+        circle mode=cr c=(0,0) r=@($pipe_id/2)
+    endsketch
+    extrude name=OutletLeg profile=#OutletSection distance=@($outlet_leg_len) mode=add
+endpart
+
+
+// ============================================================================
+// GROUP 2: WELD-NECK FLANGES, RING GASKETS & HEX FASTENER ARRAYS
+// ============================================================================
+
+part name=InletFlange material="StainlessSteel"
+    .rz = 180
+    .translate = ((-$inlet_leg_len, 0, $pipe_cl_z))
+
+    sketch name=FlangeProfile
+        pline closed=true pointlist=[(0, $pipe_id/2), ($flange_len, $pipe_id/2), ($flange_len, $rf_od/2), ($flange_len - $rf_h, $rf_od/2), ($flange_len - $rf_h, $flange_od/2), ($hub_h, $flange_od/2), ($hub_h, $hub_base_od/2), (0, $pipe_od/2)]
+    endsketch
+    revolve name=FlangeSolid profile=#FlangeProfile axis=((1,0,0)) angle=360 mode=add
+
+    sketch name=BoltHolePattern on=@PlaneVor(((1,0,0)), ($hub_h - 1, 0, 0))
+        circle mode=cr c=(($bolt_pcd/2)*@CosDeg(($index - 0.5)*360/$bolt_count), ($bolt_pcd/2)*@SinDeg(($index - 0.5)*360/$bolt_count)) r=@($bolt_hole_d/2) qty=$bolt_count
+    endsketch
+    extrude name=CutBoltHoles profile=#BoltHolePattern distance=@($flange_c + 2) mode=cut
+endpart
+
+part name=OutletFlange material="StainlessSteel"
+    .rz = 90
+    .translate = (($bend_start_x + $bend_r, $bend_r + $outlet_leg_len, $pipe_cl_z))
+
+    sketch name=FlangeProfile
+        pline closed=true pointlist=[(0, $pipe_id/2), ($flange_len, $pipe_id/2), ($flange_len, $rf_od/2), ($flange_len - $rf_h, $rf_od/2), ($flange_len - $rf_h, $flange_od/2), ($hub_h, $flange_od/2), ($hub_h, $hub_base_od/2), (0, $pipe_od/2)]
+    endsketch
+    revolve name=FlangeSolid profile=#FlangeProfile axis=((1,0,0)) angle=360 mode=add
+
+    sketch name=BoltHolePattern on=@PlaneVor(((1,0,0)), ($hub_h - 1, 0, 0))
+        circle mode=cr c=(($bolt_pcd/2)*@CosDeg(($index - 0.5)*360/$bolt_count), ($bolt_pcd/2)*@SinDeg(($index - 0.5)*360/$bolt_count)) r=@($bolt_hole_d/2) qty=$bolt_count
+    endsketch
+    extrude name=CutBoltHoles profile=#BoltHolePattern distance=@($flange_c + 2) mode=cut
+endpart
+
+part name=InletGasket material="Rubber" color="#1C1E22"
+    .ry = -90
+    .translate = ((-$inlet_leg_len - $flange_len, 0, $pipe_cl_z))
+
+    sketch name=GasketProfile
+        circle mode=cr c=(0,0) r=@($gasket_od/2)
+        circle mode=cr c=(0,0) r=@($gasket_id/2)
+    endsketch
+    extrude name=GasketBody profile=#GasketProfile distance=$gasket_thk mode=add
+endpart
+
+part name=OutletGasket material="Rubber" color="#1C1E22"
+    .rx = -90
+    .translate = (($bend_start_x + $bend_r, $bend_r + $outlet_leg_len + $flange_len, $pipe_cl_z))
+
+    sketch name=GasketProfile
+        circle mode=cr c=(0,0) r=@($gasket_od/2)
+        circle mode=cr c=(0,0) r=@($gasket_id/2)
+    endsketch
+    extrude name=GasketBody profile=#GasketProfile distance=$gasket_thk mode=add
+endpart
+
+part name=InletBolt qty=$bolt_count material="GalvanizedSteel"
+    .ry = -90
+    .translate = ((-$inlet_leg_len - $hub_h, ($bolt_pcd/2)*@CosDeg(($index - 0.5)*360/$bolt_count), $pipe_cl_z + ($bolt_pcd/2)*@SinDeg(($index - 0.5)*360/$bolt_count)))
+
+    sketch name=HexHead on=@PlaneVor(((0,0,1)), (0, 0, -$bolt_head_h))
+        polygon pointlist=[($bolt_hex_r, 0), ($bolt_hex_r*0.5, $bolt_hex_r*0.866025), (-$bolt_hex_r*0.5, $bolt_hex_r*0.866025), (-$bolt_hex_r, 0), (-$bolt_hex_r*0.5, -$bolt_hex_r*0.866025), ($bolt_hex_r*0.5, -$bolt_hex_r*0.866025)]
+    endsketch
+    extrude name=BoltHead profile=#HexHead distance=$bolt_head_h mode=add
+
+    sketch name=BoltShank
+        circle mode=cr c=(0,0) r=@($bolt_d/2)
+    endsketch
+    extrude name=Shank profile=#BoltShank distance=$bolt_len mode=add
+endpart
+
+part name=InletNut qty=$bolt_count material="GalvanizedSteel"
+    .ry = -90
+    .translate = ((-$inlet_leg_len - $flange_len - $gasket_thk - $mating_flange_allow, ($bolt_pcd/2)*@CosDeg(($index - 0.5)*360/$bolt_count), $pipe_cl_z + ($bolt_pcd/2)*@SinDeg(($index - 0.5)*360/$bolt_count)))
+
+    sketch name=NutProfile
+        polygon pointlist=[($bolt_hex_r, 0), ($bolt_hex_r*0.5, $bolt_hex_r*0.866025), (-$bolt_hex_r*0.5, $bolt_hex_r*0.866025), (-$bolt_hex_r, 0), (-$bolt_hex_r*0.5, -$bolt_hex_r*0.866025), ($bolt_hex_r*0.5, -$bolt_hex_r*0.866025)]
+        circle mode=cr c=(0,0) r=@($bolt_d/2)
+    endsketch
+    extrude name=NutBody profile=#NutProfile distance=$nut_h mode=add
+endpart
+
+part name=OutletBolt qty=$bolt_count material="GalvanizedSteel"
+    .rx = -90
+    .translate = (($bend_start_x + $bend_r + ($bolt_pcd/2)*@CosDeg(($index - 0.5)*360/$bolt_count), $bend_r + $outlet_leg_len + $hub_h, $pipe_cl_z + ($bolt_pcd/2)*@SinDeg(($index - 0.5)*360/$bolt_count)))
+
+    sketch name=HexHead on=@PlaneVor(((0,0,1)), (0, 0, -$bolt_head_h))
+        polygon pointlist=[($bolt_hex_r, 0), ($bolt_hex_r*0.5, $bolt_hex_r*0.866025), (-$bolt_hex_r*0.5, $bolt_hex_r*0.866025), (-$bolt_hex_r, 0), (-$bolt_hex_r*0.5, -$bolt_hex_r*0.866025), ($bolt_hex_r*0.5, -$bolt_hex_r*0.866025)]
+    endsketch
+    extrude name=BoltHead profile=#HexHead distance=$bolt_head_h mode=add
+
+    sketch name=BoltShank
+        circle mode=cr c=(0,0) r=@($bolt_d/2)
+    endsketch
+    extrude name=Shank profile=#BoltShank distance=$bolt_len mode=add
+endpart
+
+part name=OutletNut qty=$bolt_count material="GalvanizedSteel"
+    .rx = -90
+    .translate = (($bend_start_x + $bend_r + ($bolt_pcd/2)*@CosDeg(($index - 0.5)*360/$bolt_count), $bend_r + $outlet_leg_len + $flange_len + $gasket_thk + $mating_flange_allow, $pipe_cl_z + ($bolt_pcd/2)*@SinDeg(($index - 0.5)*360/$bolt_count)))
+
+    sketch name=NutProfile
+        polygon pointlist=[($bolt_hex_r, 0), ($bolt_hex_r*0.5, $bolt_hex_r*0.866025), (-$bolt_hex_r*0.5, $bolt_hex_r*0.866025), (-$bolt_hex_r, 0), (-$bolt_hex_r*0.5, -$bolt_hex_r*0.866025), ($bolt_hex_r*0.5, -$bolt_hex_r*0.866025)]
+        circle mode=cr c=(0,0) r=@($bolt_d/2)
+    endsketch
+    extrude name=NutBody profile=#NutProfile distance=$nut_h mode=add
+endpart
+
+
+// ============================================================================
+// GROUP 3: TWO-PIECE CUSHIONED U-BOLT PIPE SADDLE CLAMP
+// ============================================================================
+
+part name=LowerRubberLiner material="Rubber" color="#1C1E22"
+    .rx = 90
+    .rz = 90
+    .translate = ((-$saddle_len/2, 0, $pipe_cl_z))
+
+    sketch name=LowerLinerSec
+        arc mode=3p p1=(-$liner_out_r, 0) p2=(0, -$liner_out_r) p3=($liner_out_r, 0)
+        line mode=2p p1=($liner_out_r, 0) p2=($pipe_od/2, 0)
+        arc mode=3p p1=($pipe_od/2, 0) p2=(0, -$pipe_od/2) p3=(-$pipe_od/2, 0)
+        line mode=2p p1=(-$pipe_od/2, 0) p2=(-$liner_out_r, 0)
+    endsketch
+    extrude name=LinerBody profile=#LowerLinerSec distance=$saddle_len mode=add
+endpart
+
+part name=UpperRubberCushion material="Rubber" color="#1C1E22"
+    .rx = 90
+    .rz = 90
+    .translate = ((-$saddle_len/2, 0, $pipe_cl_z))
+
+    params split_gap=0.5
+    params x_out_s=@Sqrt($liner_out_r*$liner_out_r - $split_gap*$split_gap)
+    params x_in_s=@Sqrt(($pipe_od/2)*($pipe_od/2) - $split_gap*$split_gap)
+
+    sketch name=UpperCushionSec
+        arc mode=3p p1=(-$x_out_s, $split_gap) p2=(0, $liner_out_r) p3=($x_out_s, $split_gap)
+        line mode=2p p1=($x_out_s, $split_gap) p2=($x_in_s, $split_gap)
+        arc mode=3p p1=($x_in_s, $split_gap) p2=(0, $pipe_od/2) p3=(-$x_in_s, $split_gap)
+        line mode=2p p1=(-$x_in_s, $split_gap) p2=(-$x_out_s, $split_gap)
+    endsketch
+    extrude name=CushionBody profile=#UpperCushionSec distance=$saddle_len mode=add
+endpart
+
+part name=LowerSaddleCradle material="GalvanizedSteel"
+    .translate = ((0, 0, $pipe_cl_z))
+
+    sketch name=SaddleWings on=@PlaneVor(((0,0,1)), (0, 0, -$cradle_bot))
+        rect mode=2p p1=(-$saddle_len/2, -$saddle_wid/2) p2=($saddle_len/2, $saddle_wid/2) fr=6
+        circle mode=cr c=(0, $ubolt_r) r=@($ubolt_hole_d/2)
+        circle mode=cr c=(0, -$ubolt_r) r=@($ubolt_hole_d/2)
+    endsketch
+    extrude name=WingsSolid profile=#SaddleWings distance=$wing_thk mode=add
+
+    sketch name=CradleBlock on=@PlaneVor(((0,0,1)), (0, 0, -$cradle_bot))
+        rect mode=2p p1=(-$saddle_len/2, -$cradle_shoulder_x) p2=($saddle_len/2, $cradle_shoulder_x)
+    endsketch
+    extrude name=BlockSolid profile=#CradleBlock distance=@($cradle_bot - $h_drop) mode=add
+
+    sketch name=CradleBore on=@PlaneVor(((1,0,0)), (-$saddle_len/2 - 1, 0, 0))
+        circle mode=cr c=(0,0) r=$liner_out_r
+    endsketch
+    extrude name=CutCradle profile=#CradleBore distance=@($saddle_len + 2) mode=cut
+endpart
+
+part name=UBolt material="GalvanizedSteel"
+    .translate = ((0, 0, $pipe_cl_z))
+
+    sketch name=UBoltArcSec
+        circle mode=cr c=(0, $ubolt_r) r=@($ubolt_d/2)
+    endsketch
+    revolve name=UBoltArch profile=#UBoltArcSec axis=((1,0,0)) angle=180 mode=add
+
+endpart
+part name=UBoltPosts material="GalvanizedSteel"
+    .translate = ((0, 0, $pipe_cl_z))
+    sketch name=UBoltLegs on=@PlaneVor(((0,0,1)), (0, 0, -$ubolt_leg_drop))
+        circle mode=cr c=(0, $ubolt_r) r=@($ubolt_d/2)
+        circle mode=cr c=(0, -$ubolt_r) r=@($ubolt_d/2)
+    endsketch
+    extrude name=LegsSolid profile=#UBoltLegs distance=@($ubolt_leg_drop) mode=add
+endpart
+
+part name=UBoltNut qty=2 material="GalvanizedSteel"
+    .translate = ((0, (3 - 2*$index)*$ubolt_r, $top_plate_bot_z - $ubolt_nut_h))
+
+    sketch name=UBoltNutSec
+        polygon pointlist=[($ubolt_hex_r, 0), ($ubolt_hex_r*0.5, $ubolt_hex_r*0.866025), (-$ubolt_hex_r*0.5, $ubolt_hex_r*0.866025), (-$ubolt_hex_r, 0), (-$ubolt_hex_r*0.5, -$ubolt_hex_r*0.866025), ($ubolt_hex_r*0.5, -$ubolt_hex_r*0.866025)]
+        circle mode=cr c=(0,0) r=@($ubolt_d/2)
+    endsketch
+    extrude name=NutSolid profile=#UBoltNutSec distance=$ubolt_nut_h mode=add
+endpart
+
+
+// ============================================================================
+// GROUP 4: TELESCOPING WELDED BASE STANCHION (PowderCoatedYellow)
+// ============================================================================
+
+part name=StanchionFootplate material="PowderCoated" color="#E6AE19"
+    sketch name=FootplateSketch
+        rect mode=2p p1=(-$fp_size/2, -$fp_size/2) p2=($fp_size/2, $fp_size/2) fr=$fp_corner_r
+        circle mode=cr c=(-$fp_hole_offset, -$fp_hole_offset) r=@($fp_hole_d/2)
+        circle mode=cr c=($fp_hole_offset, -$fp_hole_offset) r=@($fp_hole_d/2)
+        circle mode=cr c=($fp_hole_offset, $fp_hole_offset) r=@($fp_hole_d/2)
+        circle mode=cr c=(-$fp_hole_offset, $fp_hole_offset) r=@($fp_hole_d/2)
+    endsketch
+    extrude name=FootplateBody profile=#FootplateSketch distance=$fp_thk mode=add
+endpart
+
+part name=StanchionLowerPost material="PowderCoated" color="#E6AE19"
+    .translate = ((0, 0, $fp_thk))
+
+    sketch name=LowerPostSec
+        circle mode=cr c=(0,0) r=@($lower_od/2)
+        circle mode=cr c=(0,0) r=@($lower_id/2)
+    endsketch
+    extrude name=LowerTube profile=#LowerPostSec distance=$lower_post_h mode=add
+
+    sketch name=CollarRingSec on=@PlaneVor(((0,0,1)), (0, 0, $lower_post_h - $collar_h))
+        circle mode=cr c=(0,0) r=@($collar_od/2)
+        circle mode=cr c=(0,0) r=@($lower_id/2)
+    endsketch
+    extrude name=CollarRing profile=#CollarRingSec distance=$collar_h mode=add
+endpart
+
+part name=StanchionBaseGusset qty=4 material="PowderCoated" color="#E6AE19"
+    .rx = 90
+    .rz = @(($index - 1) * 90)
+    .translate = ((0, 0, $fp_thk))
+
+    sketch name=GussetTri on=@PlaneVor(((0,0,1)), (0, 0, -$gusset_thk/2))
+        pline closed=true pointlist=[($lower_od/2 - 1, 0), ($lower_od/2 + $gusset_run, 0), ($lower_od/2 - 1, $gusset_rise)]
+    endsketch
+    extrude name=GussetBody profile=#GussetTri distance=$gusset_thk mode=add
+endpart
+
+part name=CollarLockPin material="GalvanizedSteel"
+    .rx = -90
+    .translate = ((0, -$collar_od/2, $fp_thk + $lower_post_h - $collar_h/2))
+
+    sketch name=PinHead on=@PlaneVor(((0,0,1)), (0, 0, -$pin_head_h))
+        polygon pointlist=[($pin_head_r, 0), ($pin_head_r*0.5, $pin_head_r*0.866025), (-$pin_head_r*0.5, $pin_head_r*0.866025), (-$pin_head_r, 0), (-$pin_head_r*0.5, -$pin_head_r*0.866025), ($pin_head_r*0.5, -$pin_head_r*0.866025)]
+    endsketch
+    extrude name=PinHeadSolid profile=#PinHead distance=$pin_head_h mode=add
+
+    sketch name=PinShank
+        circle mode=cr c=(0,0) r=@($pin_d/2)
+    endsketch
+    extrude name=PinShankSolid profile=#PinShank distance=$pin_len mode=add
+endpart
+
+part name=StanchionUpperColumn material="PowderCoated" color="#E6AE19"
+    sketch name=UpperTubeSec on=@PlaneVor(((0,0,1)), (0, 0, $upper_bot_z))
+        circle mode=cr c=(0,0) r=@($upper_od/2)
+        circle mode=cr c=(0,0) r=@($upper_id/2)
+    endsketch
+    extrude name=UpperTube profile=#UpperTubeSec distance=$upper_tube_len mode=add
+
+    sketch name=TopPlateSec on=@PlaneVor(((0,0,1)), (0, 0, $top_plate_bot_z))
+        rect mode=2p p1=(-$saddle_len/2, -$saddle_wid/2) p2=($saddle_len/2, $saddle_wid/2) fr=6
+        circle mode=cr c=(0, $ubolt_r) r=@($ubolt_hole_d/2)
+        circle mode=cr c=(0, -$ubolt_r) r=@($ubolt_hole_d/2)
+    endsketch
+    extrude name=TopPlate profile=#TopPlateSec distance=$top_plate_thk mode=add
+endpart
+
