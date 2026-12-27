@@ -3,8 +3,17 @@
   "id": "post-92793f5fcd2a421d961544b9df553c75",
   "currentRevision": 2,
   "revisionHash": "0a4be161e9855321394da750d885d99ad4672089b7fe4e89012222ccef6a17c4",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "0a4be161e9855321394da750d885d99ad4672089b7fe4e89012222ccef6a17c4",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the 3D pedestal preview, FCL controls and links. The revised caption describes bore, height and mounting span without promising drawings or fit.",
+      "reviewedAt": "2026-12-27T07:35:48.8616648+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
