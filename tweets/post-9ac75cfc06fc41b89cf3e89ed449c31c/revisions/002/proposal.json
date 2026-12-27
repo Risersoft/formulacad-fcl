@@ -1,0 +1,128 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "sourceUrl": "https://github.com/FreeCAD/FreeCAD/issues/6154",
+    "source": {
+      "provider": "GitHub Issues",
+      "id": "gh-freecad-6154",
+      "text": "Arch:Stair - Connection issue between landing and second flight",
+      "query": "stair",
+      "retrievedAt": "2026-12-27T02:15:18.7869836+05:30",
+      "createdAt": "2022-02-08T02:13:34+05:30",
+      "likes": 0,
+      "reposts": 0,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "series": "architecture",
+      "sampleIdentity": "",
+      "sampleReason": "Distinct from the bundled spiral stair sample and prior building shells, this switchback assembly isolates the flight-to-landing structural connection and equalized riser/run alignment.",
+      "name": "Parametric Two-Flight Switchback Staircase and Landing Assembly",
+      "sourceId": "gh-freecad-6154",
+      "reason": "Both supplied GitHub Issues carry 0 likes and 2 comments; although gh-freecad-23324 is more recent (2025 vs 2022), it addresses UI child-object hiding rather than physical geometry, whereas gh-freecad-6154 centers on the structural junction between stair flights and an intermediate landing. This fills the underrepresented architecture category with formula-driven rise/run alignment, profiled stringers, and multi-component framing.",
+      "cadIdea": "A multi-component Assembly showing a lower straight stair flight, a structural intermediate landing deck with perimeter framing beams and corner support posts, and an upper return flight meeting the landing top flush, complete with notched stringers, patterned non-slip treads, and continuous tubular guardrails with balusters. Formula parameters total_rise_mm (2800 to 3400 mm), flight_width_mm (1000 to 1200 mm), and steps_per_flight (8 to 10) set equalized riser heights and matching flight-to-landing elevation. Architectural layout study only, without building-code or structural verification.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2136824358614053165",
+          "2136614151061684641"
+        ],
+        "lastSeen": "2026-12-27T02:15:18.1614548+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Domains",
+        "sourceIds": [
+          "2136824358614053165"
+        ],
+        "lastSeen": "2026-12-27T02:15:18.1614548+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#DIY",
+        "sourceIds": [
+          "2136614151061684641"
+        ],
+        "lastSeen": "2026-12-27T02:15:17.0893237+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#FreeCAD",
+        "sourceIds": [
+          "2136614151061684641"
+        ],
+        "lastSeen": "2026-12-27T02:15:17.0893237+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Muse",
+        "sourceIds": [
+          "2136614151061684641"
+        ],
+        "lastSeen": "2026-12-27T02:15:17.0893237+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "github:samples/fcl/gh-freecad-6154.fclasm",
+    "fingerprint": "7e1515a3e7fb04f20239f746a62067a5f0188c64cfdfd73a8c44fd98430b6306",
+    "kind": "github",
+    "key": "gh-freecad-6154",
+    "file": "Samples/FCL/gh-freecad-6154-r002.fclasm",
+    "name": "Parametric Two-Flight Switchback Staircase and Landing Assembly",
+    "description": "Adjust total rise, flight width and riser count to see how two return flights meet a framed intermediate landing. Includes notched stringers, timber treads and tubular rails. Architectural layout only. Structural capacity and building-code compliance are unverified.",
+    "url": "https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gh-freecad-6154",
+    "imageUrl": "https://raw.githubusercontent.com/Risersoft/formulacad-fcl/aad8bec6cbef854bbbc6c09f48a7760db7be5b44/Samples/FCL/.formulacad/gh-freecad-6154-r002.fclasm/thumb.png"
+  },
+  "version": 1,
+  "id": "post-9ac75cfc06fc41b89cf3e89ed449c31c",
+  "revision": 2,
+  "sourceId": "gh-freecad-6154",
+  "text": "How do two flights meet at one landing? Change the rise and step count in this AI-authored FCL study with ISMB350 beams. View the live model. #FormulaCAD #CAD #Architecture https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gh-freecad-6154 https://github.com/FreeCAD/FreeCAD/issues/6154",
+  "notes": "Existing published sample; review contextual copy and media. Gallery selection.",
+  "sample": {
+    "env": null,
+    "name": "Parametric Two-Flight Switchback Staircase and Landing Assembly",
+    "description": "Adjust total rise, flight width and riser count to see how two return flights meet a framed intermediate landing. Includes notched stringers, timber treads and tubular rails. Architectural layout only. Structural capacity and building-code compliance are unverified.",
+    "markdown": null,
+    "file": "Samples/FCL/gh-freecad-6154-r002.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/post-9ac75cfc06fc41b89cf3e89ed449c31c/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "tweets/post-9ac75cfc06fc41b89cf3e89ed449c31c/revisions/002/images/01.png": "0a326d15a8b70921072da0c818df820f947b4025e72fa58338abdf92c1f943ed"
+  },
+  "createdAt": "2026-12-27T07:42:35.0639156+00:00"
+}
