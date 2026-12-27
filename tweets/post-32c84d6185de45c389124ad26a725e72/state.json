@@ -3,8 +3,17 @@
   "id": "post-32c84d6185de45c389124ad26a725e72",
   "currentRevision": 1,
   "revisionHash": "acd8209c4fa796f03435456ab2a02dd4a38a7135669f0e3e307ee8422f57c5f5",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "acd8209c4fa796f03435456ab2a02dd4a38a7135669f0e3e307ee8422f57c5f5",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the enclosure preview, source and FCL controls for drive width, fin count and shroud offset. This is a packaging study without thermal or electrical ratings.",
+      "reviewedAt": "2026-12-27T07:28:52.7487594+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
