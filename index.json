@@ -2123,6 +2123,28 @@
       "sortOrder": null,
       "series": "machinery",
       "featureOrder": null
+    },
+    "gc-2b0995ac560fa22fea61ee2d0616a43f": {
+      "env": "Assy",
+      "name": "Parametric Selective Warehouse Pallet Racking Bay Assembly",
+      "description": "Compare two pallet positions per tier in a 2300 or 2700 mm clear bay. The braced frames, stepped beams, deck panels and timber pallets show how spacing changes with width. Layout study only. Beam loads and anchors are unverified.",
+      "markdown": null,
+      "file": "Samples/FCL/gc-2b0995ac560fa22fea61ee2d0616a43f-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/gc-2b0995ac560fa22fea61ee2d0616a43f-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-27T05:54:37.3037802+00:00",
+      "sortOrder": null,
+      "series": "infrastructure",
+      "featureOrder": null
     }
   }
 }

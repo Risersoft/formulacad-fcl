@@ -1,0 +1,264 @@
+#Env Assembly
+
+// Primary editable bay dimension (valid at 2300 mm compact and 2700 mm wide-clearance)
+param bay_clear_width_mm:number=2300 input=true name="Bay Clear Width" group="Bay Dimensions" unit="mm" min=2300 max=2700 step=400 order=1 notes="Clear width between upright post inner faces (2300 mm compact bay; 2700 mm wide-clearance bay)."
+
+// Overall frame and clearance parameters
+params frame_depth_mm=1100, upright_height_mm=3200
+params min_side_gap_mm=100, min_center_gap_mm=125, overhead_lift_clearance_mm=150
+
+// Upright post and baseplate dimensions
+params baseplate_len_x_mm=160, baseplate_wid_y_mm=110, baseplate_thk_mm=10
+params post_width_x_mm=90, post_depth_y_mm=70, post_wall_mm=4, post_lip_mm=14
+params post_len_mm=@($upright_height_mm - $baseplate_thk_mm)
+params post_center_x_mm=@($bay_clear_width_mm / 2 + $post_width_x_mm / 2)
+params post_center_y_mm=@($frame_depth_mm / 2 - $post_depth_y_mm / 2)
+
+// End-frame bracing geometry
+params brace_w_mm=56, brace_h_mm=30
+params brace_node_y_mm=520
+params brace_node_span_y_mm=@(2 * $brace_node_y_mm)
+params brace_z0_mm=150, brace_pitch_z_mm=580, brace_bays=5
+params brace_z_top_mm=@($brace_z0_mm + $brace_bays * $brace_pitch_z_mm)
+params brace_diag_len_mm=@Sqrt($brace_node_span_y_mm * $brace_node_span_y_mm + $brace_pitch_z_mm * $brace_pitch_z_mm)
+params brace_diag_angle_deg=@ATan2Deg($brace_pitch_z_mm, $brace_node_span_y_mm)
+
+// Stepped box-beam crossbars and connector plates
+params beam_width_y_mm=50, beam_height_mm=120, beam_wall_mm=3
+params beam_step_w_mm=20, beam_step_h_mm=20
+params beam_center_y_mm=515
+params conn_plate_thk_mm=6, conn_wrap_x_mm=50, conn_height_mm=160, conn_drop_below_top_mm=150, conn_y_anchor_mm=485
+params beam_span_mm=@($bay_clear_width_mm - 2 * $conn_plate_thk_mm)
+
+// Tier elevations enforcing 150 mm vertical overhead lift clearance over a 1080 mm nominal unit-load envelope
+params nominal_load_height_mm=1080
+params tier1_beam_top_z_mm=@($nominal_load_height_mm + $overhead_lift_clearance_mm + $beam_height_mm)
+params tier2_beam_top_z_mm=@($tier1_beam_top_z_mm + $nominal_load_height_mm + $overhead_lift_clearance_mm + $beam_height_mm)
+
+// Drop-in slotted deck grates (4 panels per tier seated flush in the 20 mm beam steps)
+params grate_panels_per_tier=4, grate_thk_mm=20, grate_end_gap_mm=14, grate_inter_gap_mm=10
+params grate_depth_y_mm=1016
+params grate_panel_w_mm=@(($bay_clear_width_mm - 2 * $grate_end_gap_mm - ($grate_panels_per_tier - 1) * $grate_inter_gap_mm) / $grate_panels_per_tier)
+
+// Illustrative slatted timber pallets (2 per tier) and enforced lateral clearances
+params pallet_width_mm=987.5, pallet_depth_mm=1200, pallet_height_mm=144
+params extra_lateral_mm=@Max(0, $bay_clear_width_mm - 2 * $pallet_width_mm - 2 * $min_side_gap_mm - $min_center_gap_mm)
+params actual_side_gap_mm=@($min_side_gap_mm + $extra_lateral_mm / 3)
+params actual_center_gap_mm=@($min_center_gap_mm + $extra_lateral_mm / 3)
+params pallet_center_x_mm=@($pallet_width_mm / 2 + $actual_center_gap_mm / 2)
+
+// ============================================================================
+// 1. ANCHORED BASEPLATES & ANCHOR BOLTS (Dark Zinc)
+// ============================================================================
+part name=Baseplate qty=4 material="MildSteel" color="#555E68"
+    .translate = ((@If($index <= 2, -$post_center_x_mm, $post_center_x_mm), @If(@Mod($index, 2) == 1, -$post_center_y_mm, $post_center_y_mm), 0))
+
+    sketch name=bp_sk
+        rect p1=(-$baseplate_len_x_mm/2, -$baseplate_wid_y_mm/2) p2=($baseplate_len_x_mm/2, $baseplate_wid_y_mm/2) mode=2p
+        circle c=(-62, 0) r=8 mode=cr
+        circle c=(62, 0) r=8 mode=cr
+    endsketch
+
+    extrude profile=#bp_sk distance=$baseplate_thk_mm mode=add
+endpart
+
+part name=AnchorBolt qty=8 material="GalvanizedSteel" color="#778493"
+    .translate = ((@If($index <= 4, -$post_center_x_mm, $post_center_x_mm) + (@Mod($index - 1, 2) * 2 - 1) * 62, @If(@Mod(@Floor(($index - 1) / 2), 2) == 0, -$post_center_y_mm, $post_center_y_mm), 0))
+
+    sketch name=stud_sk
+        circle c=(0, 0) r=7.5 mode=cr
+    endsketch
+    extrude profile=#stud_sk distance=30 mode=add
+
+    sketch name=washer_sk on=@PlaneVor(((0,0,1)), (0,0,$baseplate_thk_mm))
+        circle c=(0, 0) r=14 mode=cr
+    endsketch
+    extrude profile=#washer_sk distance=3 mode=add
+
+    sketch name=nut_sk on=@PlaneVor(((0,0,1)), (0,0,$baseplate_thk_mm + 3))
+        circle c=(0, 0) r=11 mode=cr
+    endsketch
+    extrude profile=#nut_sk distance=11 mode=add
+endpart
+
+// ============================================================================
+// 2. BOLTED END FRAMES: PERFORATED C-CHANNEL POSTS & BRACING (Galvanized Steel)
+// ============================================================================
+part name=RearUprightPost qty=2 material="GalvanizedSteel"
+    .ry = -90
+    .rz = -90
+    .translate = ((@If($index == 1, -$post_center_x_mm, $post_center_x_mm), -$frame_depth_mm/2, $baseplate_thk_mm))
+
+    sketch name=web_sk
+        rect p1=(0, -$post_width_x_mm/2) p2=($post_len_mm, $post_width_x_mm/2) mode=2p
+        rect p1=(110 + ($index - 1)*75, -22) p2=(110 + ($index - 1)*75 + 26, -10) mode=2p qty=39
+        rect p1=(110 + ($index - 1)*75, 10) p2=(110 + ($index - 1)*75 + 26, 22) mode=2p qty=39
+    endsketch
+    extrude profile=#web_sk distance=$post_wall_mm mode=add
+
+    sketch name=flange_sk
+        rect p1=(0, -$post_width_x_mm/2) p2=($post_len_mm, -$post_width_x_mm/2 + $post_wall_mm) mode=2p
+        rect p1=(0, $post_width_x_mm/2 - $post_wall_mm) p2=($post_len_mm, $post_width_x_mm/2) mode=2p
+    endsketch
+    extrude profile=#flange_sk distance=$post_depth_y_mm mode=add
+
+    sketch name=lip_sk on=@PlaneVor(((0,0,1)), (0,0,$post_depth_y_mm - $post_wall_mm))
+        rect p1=(0, -$post_width_x_mm/2) p2=($post_len_mm, -$post_width_x_mm/2 + $post_lip_mm) mode=2p
+        rect p1=(0, $post_width_x_mm/2 - $post_lip_mm) p2=($post_len_mm, $post_width_x_mm/2) mode=2p
+    endsketch
+    extrude profile=#lip_sk distance=$post_wall_mm mode=add
+endpart
+
+part name=FrontUprightPost qty=2 material="GalvanizedSteel"
+    .ry = -90
+    .rz = 90
+    .translate = ((@If($index == 1, -$post_center_x_mm, $post_center_x_mm), $frame_depth_mm/2, $baseplate_thk_mm))
+
+    sketch name=web_sk
+        rect p1=(0, -$post_width_x_mm/2) p2=($post_len_mm, $post_width_x_mm/2) mode=2p
+        rect p1=(110 + ($index - 1)*75, -22) p2=(110 + ($index - 1)*75 + 26, -10) mode=2p qty=39
+        rect p1=(110 + ($index - 1)*75, 10) p2=(110 + ($index - 1)*75 + 26, 22) mode=2p qty=39
+    endsketch
+    extrude profile=#web_sk distance=$post_wall_mm mode=add
+
+    sketch name=flange_sk
+        rect p1=(0, -$post_width_x_mm/2) p2=($post_len_mm, -$post_width_x_mm/2 + $post_wall_mm) mode=2p
+        rect p1=(0, $post_width_x_mm/2 - $post_wall_mm) p2=($post_len_mm, $post_width_x_mm/2) mode=2p
+    endsketch
+    extrude profile=#flange_sk distance=$post_depth_y_mm mode=add
+
+    sketch name=lip_sk on=@PlaneVor(((0,0,1)), (0,0,$post_depth_y_mm - $post_wall_mm))
+        rect p1=(0, -$post_width_x_mm/2) p2=($post_len_mm, -$post_width_x_mm/2 + $post_lip_mm) mode=2p
+        rect p1=(0, $post_width_x_mm/2 - $post_lip_mm) p2=($post_len_mm, $post_width_x_mm/2) mode=2p
+    endsketch
+    extrude profile=#lip_sk distance=$post_wall_mm mode=add
+endpart
+
+part name=FrameHorizBrace qty=4 material="GalvanizedSteel"
+    .rz = 90
+    .translate = ((@If($index <= 2, -$post_center_x_mm, $post_center_x_mm), 0, @If(@Mod($index, 2) == 1, $brace_z0_mm, $brace_z_top_mm)))
+
+    sketch name=hbrace_sk on=@PlaneVor(((0,0,1)), (0,0,-$brace_h_mm/2))
+        rect p1=(-$brace_node_span_y_mm/2, -$brace_w_mm/2) p2=($brace_node_span_y_mm/2, $brace_w_mm/2) mode=2p
+    endsketch
+    extrude profile=#hbrace_sk distance=$brace_h_mm mode=add
+endpart
+
+part name=FrameDiagBrace qty=10 material="GalvanizedSteel"
+    .rz = 90
+    .rx = @If(@Mod(@Mod($index - 1, 5) + 1, 2) == 1, $brace_diag_angle_deg, -$brace_diag_angle_deg)
+    .translate = ((@If($index <= 5, -$post_center_x_mm, $post_center_x_mm), 0, $brace_z0_mm + (@Mod($index - 1, 5) + 0.5) * $brace_pitch_z_mm))
+
+    sketch name=dbrace_sk on=@PlaneVor(((0,0,1)), (0,0,-$brace_h_mm/2))
+        rect p1=(-$brace_diag_len_mm/2, -$brace_w_mm/2) p2=($brace_diag_len_mm/2, $brace_w_mm/2) mode=2p
+    endsketch
+    extrude profile=#dbrace_sk distance=$brace_h_mm mode=add
+endpart
+
+part name=BracingBolt qty=24 material="GalvanizedSteel" color="#778493"
+    .ry = 90
+    .translate = ((@If($index <= 12, -$post_center_x_mm, $post_center_x_mm), @If(@Mod(@Mod($index - 1, 12), 2) == 0, -$brace_node_y_mm, $brace_node_y_mm), $brace_z0_mm + @Floor(@Mod($index - 1, 12) / 2) * $brace_pitch_z_mm))
+
+    sketch name=bbolt_sk on=@PlaneVor(((0,0,1)), (0,0,-52))
+        circle c=(0, 0) r=6 mode=cr
+    endsketch
+    extrude profile=#bbolt_sk distance=104 mode=add
+
+    sketch name=bhead_sk on=@PlaneVor(((0,0,1)), (0,0,-52))
+        circle c=(0, 0) r=10 mode=cr
+    endsketch
+    extrude profile=#bhead_sk distance=7 mode=add
+
+    sketch name=bnut_sk on=@PlaneVor(((0,0,1)), (0,0,45))
+        circle c=(0, 0) r=10 mode=cr
+    endsketch
+    extrude profile=#bnut_sk distance=7 mode=add
+endpart
+
+// ============================================================================
+// 3. STEPPED BOX-BEAM CROSSBARS (Signal Orange) & CONNECTOR PLATES (Dark Zinc)
+// ============================================================================
+part name=LoadBeam qty=4 material="PowderCoated" color="#F45B0B"
+    .rx = 90
+    .rz = @If(@Mod($index, 2) == 1, 90, -90)
+    .translate = ((@If(@Mod($index, 2) == 1, -$beam_span_mm/2, $beam_span_mm/2), @If(@Mod($index, 2) == 1, $beam_center_y_mm, -$beam_center_y_mm), @If($index <= 2, $tier1_beam_top_z_mm - $beam_height_mm, $tier2_beam_top_z_mm - $beam_height_mm)))
+
+    sketch name=beam_sk
+        pline pointlist=[(-$beam_width_y_mm/2, 0), ($beam_width_y_mm/2, 0), ($beam_width_y_mm/2, $beam_height_mm), (-$beam_width_y_mm/2 + $beam_step_w_mm, $beam_height_mm), (-$beam_width_y_mm/2 + $beam_step_w_mm, $beam_height_mm - $beam_step_h_mm), (-$beam_width_y_mm/2, $beam_height_mm - $beam_step_h_mm)] closed=true
+        pline pointlist=[(-$beam_width_y_mm/2 + $beam_wall_mm, $beam_wall_mm), ($beam_width_y_mm/2 - $beam_wall_mm, $beam_wall_mm), ($beam_width_y_mm/2 - $beam_wall_mm, $beam_height_mm - $beam_wall_mm), (-$beam_width_y_mm/2 + $beam_step_w_mm + $beam_wall_mm, $beam_height_mm - $beam_wall_mm), (-$beam_width_y_mm/2 + $beam_step_w_mm + $beam_wall_mm, $beam_height_mm - $beam_step_h_mm - $beam_wall_mm), (-$beam_width_y_mm/2 + $beam_wall_mm, $beam_height_mm - $beam_step_h_mm - $beam_wall_mm)] closed=true
+    endsketch
+    extrude profile=#beam_sk distance=$beam_span_mm mode=add
+endpart
+
+part name=BeamConnectorLF_RR qty=4 material="MildSteel" color="#555E68"
+    .rz = @If($index <= 2, 0, 180)
+    .translate = ((@If($index <= 2, -$bay_clear_width_mm/2, $bay_clear_width_mm/2), @If($index <= 2, $conn_y_anchor_mm, -$conn_y_anchor_mm), @If(@Mod($index, 2) == 1, $tier1_beam_top_z_mm - $conn_drop_below_top_mm, $tier2_beam_top_z_mm - $conn_drop_below_top_mm)))
+
+    sketch name=conn_lfrr_sk
+        pline pointlist=[(0, 0), ($conn_plate_thk_mm, 0), ($conn_plate_thk_mm, $frame_depth_mm/2 - $conn_y_anchor_mm + $conn_plate_thk_mm), (-$conn_wrap_x_mm, $frame_depth_mm/2 - $conn_y_anchor_mm + $conn_plate_thk_mm), (-$conn_wrap_x_mm, $frame_depth_mm/2 - $conn_y_anchor_mm), (0, $frame_depth_mm/2 - $conn_y_anchor_mm)] closed=true
+    endsketch
+    extrude profile=#conn_lfrr_sk distance=$conn_height_mm mode=add
+endpart
+
+part name=BeamConnectorLR_RF qty=4 material="MildSteel" color="#555E68"
+    .rz = @If($index <= 2, 0, 180)
+    .translate = ((@If($index <= 2, -$bay_clear_width_mm/2, $bay_clear_width_mm/2), @If($index <= 2, -$conn_y_anchor_mm, $conn_y_anchor_mm), @If(@Mod($index, 2) == 1, $tier1_beam_top_z_mm - $conn_drop_below_top_mm, $tier2_beam_top_z_mm - $conn_drop_below_top_mm)))
+
+    sketch name=conn_lrrf_sk
+        pline pointlist=[(0, 0), ($conn_plate_thk_mm, 0), ($conn_plate_thk_mm, -($frame_depth_mm/2 - $conn_y_anchor_mm + $conn_plate_thk_mm)), (-$conn_wrap_x_mm, -($frame_depth_mm/2 - $conn_y_anchor_mm + $conn_plate_thk_mm)), (-$conn_wrap_x_mm, -($frame_depth_mm/2 - $conn_y_anchor_mm)), (0, -($frame_depth_mm/2 - $conn_y_anchor_mm))] closed=true
+    endsketch
+    extrude profile=#conn_lrrf_sk distance=$conn_height_mm mode=add
+endpart
+
+// ============================================================================
+// 4. DROP-IN SLOTTED DECK GRATES (Galvanized Steel)
+// ============================================================================
+part name=DeckGrate qty=8 material="GalvanizedSteel"
+    .translate = ((-$bay_clear_width_mm/2 + $grate_end_gap_mm + @Mod($index - 1, 4) * ($grate_panel_w_mm + $grate_inter_gap_mm), 0, @If($index <= 4, $tier1_beam_top_z_mm - $grate_thk_mm, $tier2_beam_top_z_mm - $grate_thk_mm)))
+
+    sketch name=grate_sk
+        rect p1=(0, -$grate_depth_y_mm/2) p2=($grate_panel_w_mm, $grate_depth_y_mm/2) mode=2p
+        rect p1=(0.12 * $grate_panel_w_mm, -435 + ($index - 1)*75) p2=(0.44 * $grate_panel_w_mm, -435 + ($index - 1)*75 + 28) mode=2p qty=12
+        rect p1=(0.56 * $grate_panel_w_mm, -435 + ($index - 1)*75) p2=(0.88 * $grate_panel_w_mm, -435 + ($index - 1)*75 + 28) mode=2p qty=12
+    endsketch
+    extrude profile=#grate_sk distance=$grate_thk_mm mode=add
+endpart
+
+// ============================================================================
+// 5. ILLUSTRATIVE SLATTED TIMBER PALLETS (Natural Pine - single solid/part)
+// ============================================================================
+part name=PalletBotRunner qty=12 material="Pine"
+    .translate = ((@If(@Mod(@Floor(($index - 1) / 3), 2) == 0, -$pallet_center_x_mm, $pallet_center_x_mm) + (@Mod($index - 1, 3) - 1) * ($pallet_width_mm / 2 - 50), 0, @If(@Floor(($index - 1) / 6) == 0, $tier1_beam_top_z_mm, $tier2_beam_top_z_mm)))
+
+    sketch name=runner_sk
+        rect p1=(-50, -$pallet_depth_mm/2) p2=(50, $pallet_depth_mm/2) mode=2p
+    endsketch
+    extrude profile=#runner_sk distance=22 mode=add
+endpart
+
+part name=PalletBlock qty=36 material="Pine"
+    .translate = ((@If(@Mod(@Floor(($index - 1) / 9), 2) == 0, -$pallet_center_x_mm, $pallet_center_x_mm) + (@Mod(@Mod($index - 1, 9), 3) - 1) * ($pallet_width_mm / 2 - 50), (@Floor(@Mod($index - 1, 9) / 3) - 1) * ($pallet_depth_mm / 2 - 50), @If(@Floor(($index - 1) / 18) == 0, $tier1_beam_top_z_mm, $tier2_beam_top_z_mm) + 22))
+
+    sketch name=block_sk
+        rect p1=(-50, -50) p2=(50, 50) mode=2p
+    endsketch
+    extrude profile=#block_sk distance=78 mode=add
+endpart
+
+part name=PalletStringer qty=12 material="Pine"
+    .translate = ((@If(@Mod(@Floor(($index - 1) / 3), 2) == 0, -$pallet_center_x_mm, $pallet_center_x_mm) + (@Mod($index - 1, 3) - 1) * ($pallet_width_mm / 2 - 50), 0, @If(@Floor(($index - 1) / 6) == 0, $tier1_beam_top_z_mm, $tier2_beam_top_z_mm) + 100))
+
+    sketch name=stringer_sk
+        rect p1=(-50, -$pallet_depth_mm/2) p2=(50, $pallet_depth_mm/2) mode=2p
+    endsketch
+    extrude profile=#stringer_sk distance=22 mode=add
+endpart
+
+part name=PalletTopSlat qty=28 material="Pine"
+    .translate = ((@If(@Mod(@Floor(($index - 1) / 7), 2) == 0, -$pallet_center_x_mm, $pallet_center_x_mm), -$pallet_depth_mm / 2 + 55 + @Mod($index - 1, 7) * (($pallet_depth_mm - 110) / 6), @If(@Floor(($index - 1) / 14) == 0, $tier1_beam_top_z_mm, $tier2_beam_top_z_mm) + 122))
+
+    sketch name=slat_sk
+        rect p1=(-$pallet_width_mm/2, -55) p2=($pallet_width_mm/2, 55) mode=2p
+    endsketch
+    extrude profile=#slat_sk distance=22 mode=add
+endpart
