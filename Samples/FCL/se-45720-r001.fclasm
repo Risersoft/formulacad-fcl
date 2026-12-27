@@ -1,0 +1,362 @@
+#Env Assembly
+
+// --- User-Configurable Parameters ---
+param rack_units:number=18 input=true name="Rack Units (U)" group="Rack Sizing" min=12 max=24 step=1
+param cabinet_depth:number=700 input=true name="Cabinet Depth" group="Rack Sizing" unit="mm" min=600 max=800 step=25
+param rail_setback:number=75 input=true name="Rail Setback" group="Rail Adjustment" unit="mm" min=55 max=175 step=5
+param sheet_thickness:number=2.0 input=true name="Sheet Thickness" group="Construction" unit="mm" min=1.5 max=2.5 step=0.25
+param side_panel_offset:number=0 input=true name="Side Panel Offset" group="Inspection" unit="mm" min=0 max=150 step=10
+
+// --- Standard 19-Inch EIA-310 & Envelope Constants (mm) ---
+params u_pitch=44.45
+params eia_open_width=450.8
+params eia_hole_cc=465.1
+params cabinet_width=600.0
+params ring_height=45.0
+params ring_web_w=68.0
+params bend_r=3.0
+params kfactor=0.45
+
+// --- Derived Frame & Post Dimensions ---
+params rail_height=@($rack_units * $u_pitch)
+params total_height=@($rail_height + 2 * $ring_height)
+params post_height=@($total_height - 2 * $sheet_thickness)
+params half_w=@($cabinet_width / 2)
+params half_d=@($cabinet_depth / 2)
+params hw_flat=@($half_w - $bend_r - $sheet_thickness)
+params hd_flat=@($half_d - $bend_r - $sheet_thickness)
+params ring_flange_len=@($ring_height - $sheet_thickness - $bend_r)
+params ring_notch=12.0
+
+params post_leg_w=45.0
+params ring_inset=@($sheet_thickness + $bend_r + 1.0)
+params post_x=@($half_w - $ring_inset)
+params post_y=@($half_d - $ring_inset)
+
+// --- Derived EIA Mounting Rail Dimensions ---
+params eia_open_half=@($eia_open_width / 2)
+params rail_front_w=24.0
+params rail_side_len=28.0
+params rail_slot_y=@($eia_hole_cc / 2 - $eia_open_half)
+params rail_slot_w=9.5
+params rail_slot_h=12.7
+params rail_outer_x=@($eia_open_half + $rail_front_w + $bend_r + $sheet_thickness)
+params rail_bolt_dy=@($sheet_thickness + $bend_r + $rail_side_len / 2)
+
+// --- Derived Horizontal & Diagonal Brace Dimensions ---
+params brace_span_y=@(2 * ($post_y - $sheet_thickness))
+params brace_web_len=@($brace_span_y - 2 * ($bend_r + $sheet_thickness))
+params brace_web_h=44.45
+params brace_flange_w=16.0
+params brace_end_len=22.0
+params brace_notch=10.0
+params brace_z_bot=@($ring_height + 10.0)
+params brace_z_mid=@($ring_height + $rail_height / 2 - $brace_web_h / 2)
+params brace_z_top=@($ring_height + $rail_height - $brace_web_h - 10.0)
+
+params diag_dy=@(2 * ($post_y - $post_leg_w / 2))
+params mid_u=@Floor($rack_units / 2)
+params diag_end_pad=16.0
+params diag_w=28.0
+params diag_tab=22.0
+params diag_flange_h=5.0
+
+// --- Derived Louvered Side Panel Dimensions ---
+params panel_w=@($cabinet_depth - 2 * ($ring_inset + 1.0))
+params panel_h=@($rail_height - 4.0)
+params panel_flange_len=8.0
+params panel_notch_x=@($post_leg_w + 4.0)
+params panel_notch_y=14.0
+params louver_rows=@Floor(($panel_h - 80.0) / $u_pitch)
+params louver_col_x=@($panel_w / 4.0)
+params louver_slot_w=@($panel_w / 2.0 - 70.0)
+params louver_slot_h=12.0
+
+// --- Packaging & Clearance Evaluation Metrics ---
+params usable_equipment_depth=@($cabinet_depth - 2 * $rail_setback)
+params rail_post_clearance=@($rail_setback - $ring_inset - $sheet_thickness)
+
+// 1. Folded Steel Base Ring
+part name=BaseRing material="PowderCoated" color="#2C353D"
+    .translate = ((0, 0, 0))
+
+    sketch name=BaseDeckSketch
+        polygon pointlist=[
+            (@(-$hw_flat + $ring_notch), -$hd_flat),
+            (@($hw_flat - $ring_notch), -$hd_flat),
+            (@($hw_flat - $ring_notch), @(-$hd_flat + $ring_notch)),
+            ($hw_flat, @(-$hd_flat + $ring_notch)),
+            ($hw_flat, @($hd_flat - $ring_notch)),
+            (@($hw_flat - $ring_notch), @($hd_flat - $ring_notch)),
+            (@($hw_flat - $ring_notch), $hd_flat),
+            (@(-$hw_flat + $ring_notch), $hd_flat),
+            (@(-$hw_flat + $ring_notch), @($hd_flat - $ring_notch)),
+            (-$hw_flat, @($hd_flat - $ring_notch)),
+            (-$hw_flat, @(-$hd_flat + $ring_notch)),
+            (@(-$hw_flat + $ring_notch), @(-$hd_flat + $ring_notch))
+        ]
+    endsketch
+
+    sheetmetal name=BaseDeck profile=#BaseDeckSketch thickness=$sheet_thickness density=7850
+
+    flange name=BaseFlangeLeft parent=#BaseDeck edge="faces.top[0].edges.left[0]" direction="up" angle=90 length=$ring_flange_len radius=$bend_r kfactor=$kfactor
+    flange name=BaseFlangeRight parent=#BaseDeck edge="faces.top[0].edges.right[0]" direction="up" angle=90 length=$ring_flange_len radius=$bend_r kfactor=$kfactor
+    flange name=BaseFlangeFront parent=#BaseDeck edge="faces.top[0].edges.front[0]" direction="up" angle=90 length=$ring_flange_len radius=$bend_r kfactor=$kfactor
+    flange name=BaseFlangeBack parent=#BaseDeck edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=$ring_flange_len radius=$bend_r kfactor=$kfactor
+
+    sketch name=BaseDeckCutouts
+        rect mode=2p point1=(@(-$hw_flat + $ring_web_w), @(-$hd_flat + $ring_web_w)) point2=(@($hw_flat - $ring_web_w), @($hd_flat - $ring_web_w))
+        circle mode=cr centre=(@(-$hw_flat + 28.0), @(-$hd_flat + 28.0)) radius=6.0
+        circle mode=cr centre=(@($hw_flat - 28.0), @(-$hd_flat + 28.0)) radius=6.0
+        circle mode=cr centre=(@($hw_flat - 28.0), @($hd_flat - 28.0)) radius=6.0
+        circle mode=cr centre=(@(-$hw_flat + 28.0), @($hd_flat - 28.0)) radius=6.0
+    endsketch
+
+    extrude profile=#BaseDeckCutouts distance=@(-$sheet_thickness) mode=cut panel=#BaseDeck
+endpart
+
+// 2. Folded Steel Top Ring
+part name=TopRing material="PowderCoated" color="#2C353D"
+    .rx = 180
+    .translate = ((0, 0, $total_height))
+
+    sketch name=TopDeckSketch
+        polygon pointlist=[
+            (@(-$hw_flat + $ring_notch), -$hd_flat),
+            (@($hw_flat - $ring_notch), -$hd_flat),
+            (@($hw_flat - $ring_notch), @(-$hd_flat + $ring_notch)),
+            ($hw_flat, @(-$hd_flat + $ring_notch)),
+            ($hw_flat, @($hd_flat - $ring_notch)),
+            (@($hw_flat - $ring_notch), @($hd_flat - $ring_notch)),
+            (@($hw_flat - $ring_notch), $hd_flat),
+            (@(-$hw_flat + $ring_notch), $hd_flat),
+            (@(-$hw_flat + $ring_notch), @($hd_flat - $ring_notch)),
+            (-$hw_flat, @($hd_flat - $ring_notch)),
+            (-$hw_flat, @(-$hd_flat + $ring_notch)),
+            (@(-$hw_flat + $ring_notch), @(-$hd_flat + $ring_notch))
+        ]
+    endsketch
+
+    sheetmetal name=TopDeck profile=#TopDeckSketch thickness=$sheet_thickness density=7850
+
+    flange name=TopFlangeLeft parent=#TopDeck edge="faces.top[0].edges.left[0]" direction="up" angle=90 length=$ring_flange_len radius=$bend_r kfactor=$kfactor
+    flange name=TopFlangeRight parent=#TopDeck edge="faces.top[0].edges.right[0]" direction="up" angle=90 length=$ring_flange_len radius=$bend_r kfactor=$kfactor
+    flange name=TopFlangeFront parent=#TopDeck edge="faces.top[0].edges.front[0]" direction="up" angle=90 length=$ring_flange_len radius=$bend_r kfactor=$kfactor
+    flange name=TopFlangeBack parent=#TopDeck edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=$ring_flange_len radius=$bend_r kfactor=$kfactor
+
+    sketch name=TopDeckCutouts
+        rect mode=2p point1=(@(-$hw_flat + $ring_web_w), @(-$hd_flat + $ring_web_w)) point2=(@($hw_flat - $ring_web_w), @($hd_flat - $ring_web_w))
+        circle mode=cr centre=(@(-$hw_flat + 28.0), @(-$hd_flat + 28.0)) radius=5.0
+        circle mode=cr centre=(@($hw_flat - 28.0), @(-$hd_flat + 28.0)) radius=5.0
+        circle mode=cr centre=(@($hw_flat - 28.0), @($hd_flat - 28.0)) radius=5.0
+        circle mode=cr centre=(@(-$hw_flat + 28.0), @($hd_flat - 28.0)) radius=5.0
+    endsketch
+
+    extrude profile=#TopDeckCutouts distance=@(-$sheet_thickness) mode=cut panel=#TopDeck
+endpart
+
+// 3. Four Perforated Corner Posts
+part name=CornerPost qty=4 material="PowderCoated" color="#3A4550"
+    .ry = -90
+    .rz = @(($index - 1) * 90)
+    .translate = ((@Sign(@CosDeg(-45 + ($index - 1) * 90)) * $post_x, @Sign(@SinDeg(-45 + ($index - 1) * 90)) * $post_y, $sheet_thickness))
+
+    sketch name=PostWebSketch
+        rect mode=2p point1=(0, 0) point2=($post_height, $post_leg_w)
+    endsketch
+
+    sheetmetal name=PostSideWeb profile=#PostWebSketch thickness=$sheet_thickness density=7850
+
+    flange name=PostFrontLeg parent=#PostSideWeb edge="faces.top[0].edges.front[0]" direction="up" angle=90 length=@($post_leg_w - $sheet_thickness - $bend_r) radius=$bend_r kfactor=$kfactor
+
+    sketch name=PostPerfSketch
+        circle mode=cr centre=(@($ring_height - $sheet_thickness + ($index - 0.5) * $u_pitch), @($post_leg_w / 2)) radius=4.5 qty=$rack_units
+    endsketch
+
+    extrude profile=#PostPerfSketch distance=@(-$sheet_thickness) mode=cut panel=#PostSideWeb
+endpart
+
+// 4. Four Adjustable Vertical EIA Mounting Rails (Zinc-Plated)
+part name=EIARail qty=4 material="GalvanizedSteel"
+    .rx = @If($index == 2, 180, @If($index == 3, 180, 0))
+    .ry = @If($index == 4, 90, -90)
+    .rz = @If($index == 2, 90, -90)
+    .translate = ((@If(@Or($index == 1, $index == 3), -$eia_open_half, $eia_open_half), @If($index <= 2, -$half_d + $rail_setback, $half_d - $rail_setback), @If($index == 4, $ring_height + $rail_height, $ring_height)))
+
+    sketch name=RailWebSketch
+        rect mode=2p point1=(0, 0) point2=($rail_height, $rail_front_w)
+    endsketch
+
+    sheetmetal name=RailFrontWeb profile=#RailWebSketch thickness=$sheet_thickness density=7850
+
+    flange name=RailSideFlange parent=#RailFrontWeb edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=$rail_side_len radius=$bend_r kfactor=$kfactor
+
+    sketch name=RailSlotSketch
+        rect mode=2p point1=(@($u_pitch * ($index - 0.5) - $rail_slot_h / 2), @($rail_slot_y - $rail_slot_w / 2)) point2=(@($u_pitch * ($index - 0.5) + $rail_slot_h / 2), @($rail_slot_y + $rail_slot_w / 2)) qty=$rack_units
+    endsketch
+
+    extrude profile=#RailSlotSketch distance=@(-$sheet_thickness) mode=cut panel=#RailFrontWeb
+endpart
+
+// 5. Six Bolted Horizontal Rail-Support Stiffener Braces
+part name=HorizontalBrace qty=6 material="PowderCoated" color="#52606D"
+    .rx = 90
+    .rz = @If($index <= 3, 90, -90)
+    .translate = ((@If($index <= 3, $rail_outer_x, -$rail_outer_x), @If($index <= 3, -($post_y - $sheet_thickness) + ($bend_r + $sheet_thickness), ($post_y - $sheet_thickness) - ($bend_r + $sheet_thickness)), @If(@Or($index == 1, $index == 4), $brace_z_bot, @If(@Or($index == 2, $index == 5), $brace_z_mid, $brace_z_top))))
+
+    sketch name=BraceWebSketch
+        polygon pointlist=[
+            (0, 0),
+            ($brace_web_len, 0),
+            ($brace_web_len, @($brace_web_h - $brace_notch)),
+            (@($brace_web_len - $brace_notch), @($brace_web_h - $brace_notch)),
+            (@($brace_web_len - $brace_notch), $brace_web_h),
+            ($brace_notch, $brace_web_h),
+            ($brace_notch, @($brace_web_h - $brace_notch)),
+            (0, @($brace_web_h - $brace_notch))
+        ]
+    endsketch
+
+    sheetmetal name=BraceWeb profile=#BraceWebSketch thickness=$sheet_thickness density=7850
+
+    flange name=BraceFrontEnd parent=#BraceWeb edge="faces.top[0].edges.left[0]" direction="up" angle=90 length=$brace_end_len radius=$bend_r kfactor=$kfactor
+    flange name=BraceRearEnd parent=#BraceWeb edge="faces.top[0].edges.right[0]" direction="up" angle=90 length=$brace_end_len radius=$bend_r kfactor=$kfactor
+    flange name=BraceTopLip parent=#BraceWeb edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=$brace_flange_w radius=$bend_r kfactor=$kfactor
+
+    sketch name=BraceAdjustSlots
+        rect mode=2p point1=(45.0, 16.0) point2=(195.0, 25.0)
+        rect mode=2p point1=(@($brace_web_len - 195.0), 16.0) point2=(@($brace_web_len - 45.0), 25.0)
+        circle mode=cr centre=(@($brace_web_len / 2), 20.5) radius=8.0
+    endsketch
+
+    extrude profile=#BraceAdjustSlots distance=@(-$sheet_thickness) mode=cut panel=#BraceWeb
+endpart
+
+// 6. Four Bolted Diagonal Chevron Stiffener Braces
+part name=DiagonalBrace qty=4 newdef=true material="PowderCoated" color="#52606D"
+    params diag_dz=@If(@Or($index == 1, $index == 3), ($mid_u - 1) * $u_pitch, ($rack_units - $mid_u) * $u_pitch)
+    params diag_cc=@Sqrt($diag_dy * $diag_dy + $diag_dz * $diag_dz)
+    params diag_ang=@ATan2Deg($diag_dz, $diag_dy)
+    params diag_len=@($diag_cc + 2 * $diag_end_pad)
+
+    .translate = ((-$diag_end_pad, -10.0, 0))
+    .rx = @If(@Or($index == 1, $index == 4), -90, 90)
+    .ry = @(-$diag_ang)
+    .rz = @If(@Or($index == 1, $index == 3), 90, -90)
+    .translate = ((@If($index <= 2, $post_x - $sheet_thickness, -($post_x - $sheet_thickness)), @If(@Or($index == 1, $index == 3), -$diag_dy / 2, $diag_dy / 2), @If(@Or($index == 1, $index == 3), $ring_height + 0.5 * $u_pitch, $ring_height + ($mid_u - 0.5) * $u_pitch)))
+
+    sketch name=DiagWebSketch
+        polygon pointlist=[
+            (0, 0),
+            ($diag_len, 0),
+            ($diag_len, @($diag_w - 8.0)),
+            (@($diag_len - $diag_tab), @($diag_w - 8.0)),
+            (@($diag_len - $diag_tab), $diag_w),
+            ($diag_tab, $diag_w),
+            ($diag_tab, @($diag_w - 8.0)),
+            (0, @($diag_w - 8.0))
+        ]
+    endsketch
+
+    sheetmetal name=DiagWeb profile=#DiagWebSketch thickness=$sheet_thickness density=7850
+
+    flange name=DiagLip parent=#DiagWeb edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=$diag_flange_h radius=$bend_r kfactor=$kfactor
+
+    sketch name=DiagBoltHoles
+        circle mode=cr centre=($diag_end_pad, 10.0) radius=4.5
+        circle mode=cr centre=(@($diag_cc + $diag_end_pad), 10.0) radius=4.5
+    endsketch
+
+    extrude profile=#DiagBoltHoles distance=@(-$sheet_thickness) mode=cut panel=#DiagWeb
+endpart
+
+// 7. Removable Louvered Side Panel (+X Side)
+part name=LouveredSidePanel material="MattePaint" color="#404B56"
+    .rx = 90
+    .rz = -90
+    .translate = ((@($half_w - 0.5 + $side_panel_offset), 0, @($ring_height + 2.0)))
+
+    params pw2=@($panel_w / 2)
+
+    sketch name=SidePanelSketch
+        polygon pointlist=[
+            (@(-$pw2 + $panel_notch_x), 0),
+            (@($pw2 - $panel_notch_x), 0),
+            (@($pw2 - $panel_notch_x), $panel_notch_y),
+            ($pw2, $panel_notch_y),
+            ($pw2, @($panel_h - $panel_notch_y)),
+            (@($pw2 - $panel_notch_x), @($panel_h - $panel_notch_y)),
+            (@($pw2 - $panel_notch_x), $panel_h),
+            (@(-$pw2 + $panel_notch_x), $panel_h),
+            (@(-$pw2 + $panel_notch_x), @($panel_h - $panel_notch_y)),
+            (-$pw2, @($panel_h - $panel_notch_y)),
+            (-$pw2, $panel_notch_y),
+            (@(-$pw2 + $panel_notch_x), $panel_notch_y)
+        ]
+    endsketch
+
+    sheetmetal name=SidePanelWeb profile=#SidePanelSketch thickness=$sheet_thickness density=7850
+
+    flange name=PanelBottomLip parent=#SidePanelWeb edge="faces.top[0].edges.front[0]" direction="up" angle=90 length=$panel_flange_len radius=$bend_r kfactor=$kfactor
+    flange name=PanelTopLip parent=#SidePanelWeb edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=$panel_flange_len radius=$bend_r kfactor=$kfactor
+
+    sketch name=PanelLouverCutouts
+        rect mode=2p point1=(@(-$louver_col_x - $louver_slot_w / 2), @($panel_h / 2 + ($index - ($louver_rows + 1) / 2) * $u_pitch - $louver_slot_h / 2)) point2=(@(-$louver_col_x + $louver_slot_w / 2), @($panel_h / 2 + ($index - ($louver_rows + 1) / 2) * $u_pitch + $louver_slot_h / 2)) qty=$louver_rows
+        rect mode=2p point1=(@($louver_col_x - $louver_slot_w / 2), @($panel_h / 2 + ($index - ($louver_rows + 1) / 2) * $u_pitch - $louver_slot_h / 2)) point2=(@($louver_col_x + $louver_slot_w / 2), @($panel_h / 2 + ($index - ($louver_rows + 1) / 2) * $u_pitch + $louver_slot_h / 2)) qty=$louver_rows
+        circle mode=cr centre=(@(-$pw2 + 22.0), 30.0) radius=4.5
+        circle mode=cr centre=(@($pw2 - 22.0), 30.0) radius=4.5
+        circle mode=cr centre=(@(-$pw2 + 22.0), @($panel_h - 30.0)) radius=4.5
+        circle mode=cr centre=(@($pw2 - 22.0), @($panel_h - 30.0)) radius=4.5
+    endsketch
+
+    extrude profile=#PanelLouverCutouts distance=@(-$sheet_thickness) mode=cut panel=#SidePanelWeb
+endpart
+
+// 8. Rail-to-Brace Adjustment Fasteners (Track rail_setback)
+part name=RailMountBolt qty=12 material="StainlessSteel"
+    params side_idx=@If($index <= 6, 1, -1)
+    params local_i=@If($index <= 6, $index, $index - 6)
+    params is_front=@If($local_i <= 3, 1, -1)
+    params lvl_i=@If($local_i <= 3, $local_i, $local_i - 3)
+    params z_pos=@If($lvl_i == 1, $brace_z_bot + 20.5, @If($lvl_i == 2, $brace_z_mid + 20.5, $brace_z_top + 20.5))
+
+    .ry = @If($side_idx == 1, 90, -90)
+    .translate = ((@($side_idx * ($rail_outer_x + $sheet_thickness)), @($is_front * (-$half_d + $rail_setback + $rail_bolt_dy)), $z_pos))
+
+    sketch name=HexHeadSketch
+        polygon pointlist=[
+            (6.5, 0),
+            (3.25, 5.63),
+            (-3.25, 5.63),
+            (-6.5, 0),
+            (-3.25, -5.63),
+            (3.25, -5.63)
+        ]
+    endsketch
+
+    extrude profile=#HexHeadSketch distance=5.0 mode=add
+endpart
+
+// 9. Diagonal Brace Corner-Post Fasteners
+part name=DiagBraceBolt qty=8 material="StainlessSteel"
+    params side_s=@If($index <= 4, 1, -1)
+    params end_i=@If($index <= 4, $index, $index - 4)
+    params bolt_y=@If(@Or($end_i == 1, $end_i == 3), -$diag_dy / 2, $diag_dy / 2)
+    params bolt_z=@If($end_i == 1, $ring_height + 0.5 * $u_pitch, @If(@Or($end_i == 2, $end_i == 4), $ring_height + ($mid_u - 0.5) * $u_pitch, $ring_height + ($rack_units - 0.5) * $u_pitch))
+
+    .ry = @If($side_s == 1, 90, -90)
+    .translate = ((@($side_s * $post_x), $bolt_y, $bolt_z))
+
+    sketch name=DiagHexHead
+        polygon pointlist=[
+            (6.5, 0),
+            (3.25, 5.63),
+            (-3.25, 5.63),
+            (-6.5, 0),
+            (-3.25, -5.63),
+            (3.25, -5.63)
+        ]
+    endsketch
+
+    extrude profile=#DiagHexHead distance=5.0 mode=add
+endpart
