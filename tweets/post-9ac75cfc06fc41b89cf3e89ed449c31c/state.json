@@ -3,8 +3,17 @@
   "id": "post-9ac75cfc06fc41b89cf3e89ed449c31c",
   "currentRevision": 2,
   "revisionHash": "732d3161d318fb93e758a4c2ebf4670aa5325046b186ddf7ffa2c2df0bd8648d",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "732d3161d318fb93e758a4c2ebf4670aa5325046b186ddf7ffa2c2df0bd8648d",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the updated landing preview, standard sections, riser formulas and source link. Layout only.",
+      "reviewedAt": "2026-12-27T07:46:57.1051633+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
