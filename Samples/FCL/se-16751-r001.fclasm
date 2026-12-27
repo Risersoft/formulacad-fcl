@@ -1,0 +1,409 @@
+#Env Assembly
+
+// ============================================================================
+// Five-Drawer Mobile Workshop Tool Cabinet (500 mm deep x 910 mm high)
+// Self-contained parametric Assembly FCL geometric study
+// ============================================================================
+
+param cabinet_width_mm:number=720 input=true name="Cabinet Width (mm)" group="Primary Dimensions" unit="mm" min=720 max=960 step=240
+param drawer2_ext_mm:number=220 input=true name="Drawer 2 Extension (mm)" group="Drawer Travel" unit="mm" min=0 max=400 step=10
+param drawer4_ext_mm:number=140 input=true name="Drawer 4 Extension (mm)" group="Drawer Travel" unit="mm" min=0 max=400 step=10
+
+// Fixed overall envelope & fabrication constants (mm)
+params cabinet_depth_mm=500, cabinet_height_mm=910
+params caster_h=125, mat_h=6, deck_h=25, face_gap=4
+params carcass_thk=1.5, carcass_r=2.0, side_wall_total=16, slide_clearance=13
+params box_thk=1.2, box_r=1.5, front_thk=1.5, front_r=1.5
+params drawer_box_depth=440
+
+// Derived interface dimensions
+params carcass_h=@($cabinet_height_mm - $caster_h - $mat_h)
+params bay_h=@($carcass_h - 2 * $deck_h)
+params internal_width=@($cabinet_width_mm - 2 * $side_wall_total)
+params drawer_face_width=@($internal_width - 4)
+params drawer_box_width=@($internal_width - 2 * $slide_clearance)
+params pilaster_depth=@($side_wall_total - $carcass_thk)
+
+// ============================================================================
+// 1. Folded Sheet-Metal Carcass Group (PowderCoatedSlateBlue)
+// ============================================================================
+
+// Outer U-shell: Back wall + Left & Right outer side walls
+part name=CarcassShell material="PowderCoated" color="#3B5B78"
+    params bend_ext=@($carcass_thk + $carcass_r)
+    params back_w=@($cabinet_width_mm - 2 * $bend_ext)
+    params side_flange_len=@($cabinet_depth_mm - $bend_ext)
+
+    .rx = 90
+    .translate = ((0, $cabinet_depth_mm, $caster_h))
+
+    sketch name=ShellBaseSketch
+        rect mode=2p p1=(-$back_w / 2, 0) p2=($back_w / 2, $carcass_h)
+    endsketch
+
+    sheetmetal name=ShellBack profile=#ShellBaseSketch thickness=$carcass_thk density=7850
+    flange name=ShellLeft parent=#ShellBack edge="faces.top[0].edges.left[0]" angle=90 direction="up" length=$side_flange_len radius=$carcass_r
+    flange name=ShellRight parent=#ShellBack edge="faces.top[0].edges.right[0]" angle=90 direction="up" length=$side_flange_len radius=$carcass_r
+endpart
+
+// Bottom chassis tray: flat floor at z=125 mm with front/rear 25 mm upward flanges
+part name=CarcassBottomDeck material="PowderCoated" color="#3B5B78"
+    params bend_ext=@($carcass_thk + $carcass_r)
+    params deck_w=@($cabinet_width_mm - 2 * $carcass_thk)
+    params deck_flange_len=@($deck_h - $bend_ext)
+    params y_back_inner=@($cabinet_depth_mm - $carcass_thk)
+
+    .translate = ((0, 0, $caster_h))
+
+    sketch name=BottomDeckSketch
+        rect mode=2p p1=(-$deck_w / 2, $bend_ext) p2=($deck_w / 2, $y_back_inner - $bend_ext)
+    endsketch
+
+    sheetmetal name=BottomDeckBase profile=#BottomDeckSketch thickness=$carcass_thk density=7850
+    flange name=BottomFrontRail parent=#BottomDeckBase edge="faces.top[0].edges.front[0]" angle=90 direction="up" length=$deck_flange_len radius=$carcass_r
+    flange name=BottomRearRail parent=#BottomDeckBase edge="faces.top[0].edges.back[0]" angle=90 direction="up" length=$deck_flange_len radius=$carcass_r
+endpart
+
+// Top deck tray: top surface at z=904 mm with front/rear 25 mm downward flanges
+part name=CarcassTopDeck material="PowderCoated" color="#3B5B78"
+    params bend_ext=@($carcass_thk + $carcass_r)
+    params deck_w=@($cabinet_width_mm - 2 * $carcass_thk)
+    params deck_flange_len=@($deck_h - $bend_ext)
+    params y_back_inner=@($cabinet_depth_mm - $carcass_thk)
+
+    .translate = ((0, 0, $caster_h + $carcass_h - $carcass_thk))
+
+    sketch name=TopDeckSketch
+        rect mode=2p p1=(-$deck_w / 2, $bend_ext) p2=($deck_w / 2, $y_back_inner - $bend_ext)
+    endsketch
+
+    sheetmetal name=TopDeckBase profile=#TopDeckSketch thickness=$carcass_thk density=7850
+    flange name=TopFrontRail parent=#TopDeckBase edge="faces.top[0].edges.front[0]" angle=90 direction="down" length=$deck_flange_len radius=$carcass_r
+    flange name=TopRearRail parent=#TopDeckBase edge="faces.top[0].edges.back[0]" angle=90 direction="down" length=$deck_flange_len radius=$carcass_r
+endpart
+
+// Internal Left slide-mounting pilaster U-channel (defines x = -internal_width/2)
+part name=SidePilasterLeft material="PowderCoated" color="#3B5B78"
+    params bend_ext=@($carcass_thk + $carcass_r)
+    params y_back_inner=@($cabinet_depth_mm - $carcass_thk)
+    params pil_flange_len=@($pilaster_depth - $bend_ext)
+
+    .rx = 90
+    .rz = -90
+    .translate = ((-$internal_width / 2, $y_back_inner, $caster_h + $deck_h))
+
+    sketch name=PilasterLeftSketch
+        rect mode=2p p1=($bend_ext, 0) p2=($y_back_inner - $bend_ext, $bay_h)
+    endsketch
+
+    sheetmetal name=PilasterLeftWeb profile=#PilasterLeftSketch thickness=$carcass_thk density=7850
+    flange name=PilasterLeftFront parent=#PilasterLeftWeb edge="faces.top[0].edges.left[0]" angle=90 direction="up" length=$pil_flange_len radius=$carcass_r
+    flange name=PilasterLeftRear parent=#PilasterLeftWeb edge="faces.top[0].edges.right[0]" angle=90 direction="up" length=$pil_flange_len radius=$carcass_r
+endpart
+
+// Internal Right slide-mounting pilaster U-channel (defines x = +internal_width/2)
+part name=SidePilasterRight material="PowderCoated" color="#3B5B78"
+    params bend_ext=@($carcass_thk + $carcass_r)
+    params y_back_inner=@($cabinet_depth_mm - $carcass_thk)
+    params pil_flange_len=@($pilaster_depth - $bend_ext)
+
+    .rx = 90
+    .rz = 90
+    .translate = (($internal_width / 2, 0, $caster_h + $deck_h))
+
+    sketch name=PilasterRightSketch
+        rect mode=2p p1=($bend_ext, 0) p2=($y_back_inner - $bend_ext, $bay_h)
+    endsketch
+
+    sheetmetal name=PilasterRightWeb profile=#PilasterRightSketch thickness=$carcass_thk density=7850
+    flange name=PilasterRightFront parent=#PilasterRightWeb edge="faces.top[0].edges.left[0]" angle=90 direction="up" length=$pil_flange_len radius=$carcass_r
+    flange name=PilasterRightRear parent=#PilasterRightWeb edge="faces.top[0].edges.right[0]" angle=90 direction="up" length=$pil_flange_len radius=$carcass_r
+endpart
+
+// ============================================================================
+// 2. Ribbed Worktop Mat (MatteBlackRubber, z = 904..910 mm)
+// ============================================================================
+part name=WorktopMat material="Rubber" color="#2E3238"
+    params mat_w=@($cabinet_width_mm - 12)
+    params mat_d=@($cabinet_depth_mm - 12)
+
+    .translate = ((0, 6, $caster_h + $carcass_h))
+
+    sketch name=MatPadSketch
+        rect mode=2p p1=(-$mat_w / 2, 0) p2=($mat_w / 2, $mat_d)
+    endsketch
+    extrude name=MatPad profile=#MatPadSketch distance=3.5 mode=add
+
+    sketch name=MatRimSketch
+        rect mode=2p p1=(-$mat_w / 2, 0) p2=($mat_w / 2, $mat_d)
+        rect mode=2p p1=(-$mat_w / 2 + 10, 10) p2=($mat_w / 2 - 10, $mat_d - 10)
+    endsketch
+    extrude name=MatRim profile=#MatRimSketch distance=$mat_h mode=add
+
+    sketch name=MatRibsSketch
+        rect mode=2p p1=(-$mat_w / 2 + 18, 22 + ($index - 1) * 21) p2=($mat_w / 2 - 18, 28 + ($index - 1) * 21) qty=21
+    endsketch
+    extrude name=MatRibs profile=#MatRibsSketch distance=$mat_h mode=add
+endpart
+
+// ============================================================================
+// 3. Tubular Side Push Handle (BrushedSteel, mounted on right wall)
+// ============================================================================
+assembly name=PushHandleAssy
+    .translate = (($cabinet_width_mm / 2, 0, 830))
+
+    part name=HandleStandoffs material="StainlessSteel" color="#C4CCD2"
+        sketch name=StandoffFrontSketch
+            rect mode=2p p1=(0, 78) p2=(4, 122)
+        endsketch
+        extrude name=StandoffFront profile=#StandoffFrontSketch distance=44 mode=add
+        sketch name=StandoffRearSketch
+            rect mode=2p p1=(0, 378) p2=(4, 422)
+        endsketch
+        extrude name=StandoffRear profile=#StandoffRearSketch distance=44 mode=add
+    endpart
+
+    part name=HandleRail material="StainlessSteel" color="#C4CCD2"
+        .translate = ((0, 0, 22))
+
+        curve name=HandlePath
+            spline pointlist=[(0,100,0),(40,100,0),(58,118,0),(58,150,0),(58,350,0),(58,382,0),(40,400,0),(0,400,0)]
+        endcurve
+
+        sketch name=TubeSection on=@CurvePlane(#HandlePath)
+            circle mode=cr centre=(0,0) radius=12
+        endsketch
+
+        sweep name=HandleTube profile=#TubeSection path=#HandlePath solid=true
+    endpart
+endassembly
+
+// ============================================================================
+// 4. Four Swivel Caster Assemblies (ZincPlatedSteel forks, DarkRubber wheels)
+// ============================================================================
+assembly name=SwivelCaster qty=4 newdef=true
+    params cx=@($cabinet_width_mm / 2 - 70)
+    params cy_f=70, cy_r=@($cabinet_depth_mm - 70)
+    params pos_x=@Choose($index, -$cx, $cx, -$cx, $cx)
+    params pos_y=@Choose($index, $cy_f, $cy_f, $cy_r, $cy_r)
+    params swivel_deg=@Choose($index, 18, -14, 6, -10)
+
+    .translate = (($pos_x, $pos_y, 0))
+
+    part name=CasterTopPlate material="GalvanizedSteel" color="#B5C4C8"
+        .translate = ((0, 0, 121))
+        sketch name=PlateSketch
+            rect mode=2p p1=(-47.5, -40) p2=(47.5, 40)
+        endsketch
+        extrude name=PlateSolid profile=#PlateSketch distance=4 mode=add
+    endpart
+
+    part name=CasterSwivelRace material="GalvanizedSteel" color="#B5C4C8"
+        .translate = ((0, 0, 109))
+        cylinder r=30 h=12
+    endpart
+
+    assembly name=CasterLower
+        .rz = $swivel_deg
+
+        part name=ForkCollar material="GalvanizedSteel" color="#B5C4C8"
+            .translate = ((0, 0, 105))
+            cylinder r=28 h=4
+        endpart
+
+        part name=ForkArm qty=2 newdef=true material="GalvanizedSteel" color="#B5C4C8"
+            .rx = 90
+            .rz = 90
+            .translate = ((($index * 2 - 3) * 18 - 2, 0, 0))
+
+            sketch name=ForkArmSketch
+                pline closed=true pointlist=[(-22, 107), (22, 107), (36, 56), (36, 42), (16, 42), (-16, 86)]
+            endsketch
+            extrude name=ForkArmSolid profile=#ForkArmSketch distance=4 mode=add
+        endpart
+
+        part name=WheelAxle material="GalvanizedSteel" color="#B5C4C8"
+            .ry = 90
+            .translate = ((-22, 26, 50))
+            cylinder r=6 h=44
+        endpart
+
+        part name=WheelTire material="Rubber" color="#2E3238"
+            .ry = 90
+            .translate = ((-16, 26, 50))
+            cylinder r=50 h=32
+        endpart
+
+        part name=WheelHub material="GalvanizedSteel" color="#B5C4C8"
+            .ry = 90
+            .translate = ((-17, 26, 50))
+            cylinder r=24 h=34
+        endpart
+    endassembly
+endassembly
+
+// ============================================================================
+// 5. Five Graduated Drawers (1 = top 75 mm ... 5 = bottom 230 mm)
+//    Drawers 2 & 4 staggered open (220 mm & 140 mm)
+// ============================================================================
+assembly name=DrawerUnit qty=5 newdef=true
+    params h_face=@Choose($index, 75, 100, 125, 175, 230)
+    params z_face_bot=@Choose($index, 800, 696, 567, 388, 154)
+    params ext=@Choose($index, 0, $drawer2_ext_mm, 0, $drawer4_ext_mm, 0)
+    params h_box=@($h_face - 18)
+    params slide_z=@(12 + $h_box / 2)
+
+    .translate = ((0, 0, $z_face_bot))
+
+    // 5a. Folded Sheet-Metal Drawer Front Pan (PowderCoatedSlateBlue)
+    part name=DrawerFront material="PowderCoated" color="#3B5B78"
+        params bend_ext=@($front_thk + $front_r)
+        params fw_base=@($drawer_face_width - 2 * $bend_ext)
+        params fh_base=@($h_face - 2 * $bend_ext)
+        params fl_len=@(16 - $bend_ext)
+        params c_notch=2.0
+        params hx=@($fw_base / 2)
+        params y0=$bend_ext
+        params y1=@($bend_ext + $fh_base)
+
+        .rx = -90
+        .translate = ((0, -$ext, $h_face))
+
+        sketch name=FrontPanSketch
+            pline closed=true pointlist=[(-$hx + $c_notch, $y0), ($hx - $c_notch, $y0), ($hx - $c_notch, $y0 + $c_notch), ($hx, $y0 + $c_notch), ($hx, $y1 - $c_notch), ($hx - $c_notch, $y1 - $c_notch), ($hx - $c_notch, $y1), (-$hx + $c_notch, $y1), (-$hx + $c_notch, $y1 - $c_notch), (-$hx, $y1 - $c_notch), (-$hx, $y0 + $c_notch), (-$hx + $c_notch, $y0 + $c_notch)]
+        endsketch
+
+        sheetmetal name=FrontBase profile=#FrontPanSketch thickness=$front_thk density=7850
+        flange name=FrontLeft parent=#FrontBase edge="faces.top[0].edges.left[0]" angle=90 direction="up" length=$fl_len radius=$front_r
+        flange name=FrontRight parent=#FrontBase edge="faces.top[0].edges.right[0]" angle=90 direction="up" length=$fl_len radius=$front_r
+        flange name=FrontBot parent=#FrontBase edge="faces.top[0].edges.front[0]" angle=90 direction="up" length=$fl_len radius=$front_r
+        flange name=FrontTop parent=#FrontBase edge="faces.top[0].edges.back[0]" angle=90 direction="up" length=$fl_len radius=$front_r
+    endpart
+
+    // 5b. Full-Width Drawer Pull (AnodizedSilver, inset to match flat front pan)
+    part name=DrawerPull material="AnodizedAluminium" color="#C8CFD6"
+        params pull_w=@($drawer_face_width - 2 * ($front_thk + $front_r))
+        .ry = 90
+        .translate = ((-$pull_w / 2, -$ext, $h_face - 2))
+
+        sketch name=PullProfileSketch
+            pline closed=true pointlist=[(0, 0), (0, -14), (5, -14), (5, -4), (16, -4), (16, -12), (20, -12), (20, 0)]
+        endsketch
+        extrude name=PullExtrude profile=#PullProfileSketch distance=$pull_w mode=add
+    endpart
+
+    // 5c. Folded Sheet-Metal Drawer Box Pan (662 mm or 902 mm wide)
+    part name=DrawerBox material="PowderCoated" color="#4A5868"
+        params bend_ext=@($box_thk + $box_r)
+        params bw_base=@($drawer_box_width - 2 * $bend_ext)
+        params bd_base=@($drawer_box_depth - 2 * $bend_ext)
+        params wall_len=@($h_box - $bend_ext)
+        params c_notch=2.0
+        params hx=@($bw_base / 2)
+        params y0=$bend_ext
+        params y1=@($bend_ext + $bd_base)
+
+        .translate = ((0, 16 - $ext, 12))
+
+        sketch name=BoxPanSketch
+            pline closed=true pointlist=[(-$hx + $c_notch, $y0), ($hx - $c_notch, $y0), ($hx - $c_notch, $y0 + $c_notch), ($hx, $y0 + $c_notch), ($hx, $y1 - $c_notch), ($hx - $c_notch, $y1 - $c_notch), ($hx - $c_notch, $y1), (-$hx + $c_notch, $y1), (-$hx + $c_notch, $y1 - $c_notch), (-$hx, $y1 - $c_notch), (-$hx, $y0 + $c_notch), (-$hx + $c_notch, $y0 + $c_notch)]
+        endsketch
+
+        sheetmetal name=BoxBase profile=#BoxPanSketch thickness=$box_thk density=7850
+        flange name=BoxLeft parent=#BoxBase edge="faces.top[0].edges.left[0]" angle=90 direction="up" length=$wall_len radius=$box_r
+        flange name=BoxRight parent=#BoxBase edge="faces.top[0].edges.right[0]" angle=90 direction="up" length=$wall_len radius=$box_r
+        flange name=BoxFront parent=#BoxBase edge="faces.top[0].edges.front[0]" angle=90 direction="up" length=$wall_len radius=$box_r
+        flange name=BoxRear parent=#BoxBase edge="faces.top[0].edges.back[0]" angle=90 direction="up" length=$wall_len radius=$box_r
+    endpart
+
+    // 5d. Under-Bottom Folded Box Stiffener Channels (2 per drawer, GalvanizedSteel)
+    part name=DrawerStiffener qty=2 newdef=true material="GalvanizedSteel"
+        params bend_ext=@($box_thk + $box_r)
+        params ch_web=@(36 - 2 * $bend_ext)
+        params ch_flange=@(10 - $bend_ext)
+
+        .translate = ((($index * 2 - 3) * $drawer_box_width / 4, -$ext, 2))
+
+        sketch name=StiffenerSketch
+            rect mode=2p p1=(-$ch_web / 2, 26) p2=($ch_web / 2, 446)
+        endsketch
+        sheetmetal name=StiffenerBase profile=#StiffenerSketch thickness=$box_thk density=7850
+        flange name=StiffenerLeft parent=#StiffenerBase edge="faces.top[0].edges.left[0]" angle=90 direction="up" length=$ch_flange radius=$box_r
+        flange name=StiffenerRight parent=#StiffenerBase edge="faces.top[0].edges.right[0]" angle=90 direction="up" length=$ch_flange radius=$box_r
+    endpart
+
+    // 5e. Internal Dividers (Lateral + 3 Fore-Aft, AnodizedSilver)
+    part name=DrawerDividers material="AnodizedAluminium" color="#C8CFD6"
+        params div_h=@($h_box - 14)
+        params div_w=@($drawer_box_width - 4)
+
+        .translate = ((0, -$ext, 13.5))
+
+        sketch name=LatDivSketch
+            rect mode=2p p1=(-$div_w / 2, 209) p2=($div_w / 2, 211)
+        endsketch
+        extrude name=LatDiv profile=#LatDivSketch distance=$div_h mode=add
+
+        sketch name=LongDivSketch
+            rect mode=2p p1=(($index - 2) * $drawer_box_width / 4 - 1, 18) p2=(($index - 2) * $drawer_box_width / 4 + 1, 209) qty=3
+        endsketch
+        extrude name=LongDiv profile=#LongDivSketch distance=$div_h mode=add
+    endpart
+
+    // 5f. Full-Extension 3-Stage Side Slide Rails (13 mm side-slide clearance, GalvanizedSteel)
+    // Left side slides
+    part name=SlideLeftOuter material="GalvanizedSteel"
+        .rx = -90
+        .translate = ((-$internal_width / 2, 16, $slide_z))
+        sketch name=SLO_Sketch
+            pline closed=true pointlist=[(0, -18), (4, -18), (4, -14), (1.5, -14), (1.5, 14), (4, 14), (4, 18), (0, 18)]
+        endsketch
+        extrude name=SLO_Solid profile=#SLO_Sketch distance=450 mode=add
+    endpart
+
+    part name=SlideLeftMid material="GalvanizedSteel"
+        .rx = -90
+        .translate = ((-$internal_width / 2 + 4.5, 16 - $ext / 2, $slide_z))
+        sketch name=SLM_Sketch
+            pline closed=true pointlist=[(0, -14), (4, -14), (4, -10), (1.5, -10), (1.5, 10), (4, 10), (4, 14), (0, 14)]
+        endsketch
+        extrude name=SLM_Solid profile=#SLM_Sketch distance=440 mode=add
+    endpart
+
+    part name=SlideLeftInner material="GalvanizedSteel"
+        .rx = -90
+        .translate = ((-$drawer_box_width / 2 - 4, 16 - $ext, $slide_z))
+        sketch name=SLI_Sketch
+            pline closed=true pointlist=[(0, -10), (4, -10), (4, 10), (0, 10), (0, 7), (2.5, 7), (2.5, -7), (0, -7)]
+        endsketch
+        extrude name=SLI_Solid profile=#SLI_Sketch distance=440 mode=add
+    endpart
+
+    // Right side slides
+    part name=SlideRightOuter material="GalvanizedSteel"
+        .rx = -90
+        .translate = (($internal_width / 2 - 4, 16, $slide_z))
+        sketch name=SRO_Sketch
+            pline closed=true pointlist=[(0, -18), (4, -18), (4, 18), (0, 18), (0, 14), (2.5, 14), (2.5, -14), (0, -14)]
+        endsketch
+        extrude name=SRO_Solid profile=#SRO_Sketch distance=450 mode=add
+    endpart
+
+    part name=SlideRightMid material="GalvanizedSteel"
+        .rx = -90
+        .translate = (($internal_width / 2 - 8.5, 16 - $ext / 2, $slide_z))
+        sketch name=SRM_Sketch
+            pline closed=true pointlist=[(0, -14), (4, -14), (4, 14), (0, 14), (0, 10), (2.5, 10), (2.5, -10), (0, -10)]
+        endsketch
+        extrude name=SRM_Solid profile=#SRM_Sketch distance=440 mode=add
+    endpart
+
+    part name=SlideRightInner material="GalvanizedSteel"
+        .rx = -90
+        .translate = (($drawer_box_width / 2, 16 - $ext, $slide_z))
+        sketch name=SRI_Sketch
+            pline closed=true pointlist=[(0, -10), (4, -10), (4, -7), (1.5, -7), (1.5, 7), (4, 7), (4, 10), (0, 10)]
+        endsketch
+        extrude name=SRI_Solid profile=#SRI_Sketch distance=440 mode=add
+    endpart
+endassembly

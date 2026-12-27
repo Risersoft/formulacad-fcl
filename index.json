@@ -2189,6 +2189,28 @@
       "sortOrder": null,
       "series": "machinery",
       "featureOrder": null
+    },
+    "se-16751": {
+      "env": "Assy",
+      "name": "Parametric Five-Drawer Rolling Tool Cabinet Assembly",
+      "description": "Compare a 720 or 960 mm five-drawer rolling tool cabinet. Extend drawers two and four to inspect the dividers and slide layout. Drawer loads, caster ratings and tip stability are unverified.",
+      "markdown": null,
+      "file": "Samples/FCL/se-16751-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/se-16751-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-27T06:23:03.9028211+00:00",
+      "sortOrder": null,
+      "series": "furniture",
+      "featureOrder": null
     }
   }
 }
