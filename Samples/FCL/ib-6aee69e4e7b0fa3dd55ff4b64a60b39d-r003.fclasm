@@ -1,0 +1,278 @@
+#Env Assembly
+
+// ============================================================================
+// Variable Frequency Drive (VFD) Enclosure Packaging Concept
+// Illustrative mechanical packaging study (no thermal/electrical rating)
+// ============================================================================
+
+// --- Interactive User Parameters ---
+param drive_width_mm:number=140 input=true name="Drive Width" group="Dimensions" unit="mm" min=140 max=190 step=50
+param fin_count:number=11 input=true name="Heatsink Fin Count" group="Heatsink" min=7 max=17 step=2
+param cover_offset_mm:number=0 input=true name="Shroud Inspection Offset" group="Inspection" unit="mm" min=0 max=80 step=80
+
+// --- Baseline Geometry Constants ---
+params drive_h=240
+params hs_depth=46, hs_base_thk=8, hs_bulkhead_thk=4, hs_fin_len=34, hs_fin_thk=3
+params shroud_thk=2, shroud_bend_r=2, shroud_depth=100, shroud_z0=84, shroud_h=156
+params bezel_depth=14, term_h=48, term_z0=32, fan_h=28, tray_thk=4
+
+// --- Derived Parametric Expressions ---
+params half_w=@($drive_width_mm / 2)
+params fin_span=@($drive_width_mm - 16)
+params fin_pitch=@($fin_span / @Max($fin_count - 1, 1))
+params flange_slot_x=@($half_w - 22)
+params shroud_top_w=@($drive_width_mm - 2 * ($shroud_thk + $shroud_bend_r))
+params shroud_flange_len=@($shroud_h - $shroud_thk - $shroud_bend_r)
+params fan_size=@If($drive_width_mm >= 170, 80, 60)
+params fan_pitch=@($fan_size + 6)
+params fan_bore_r=@($fan_size * 0.45)
+params fan_blade_r=@($fan_size * 0.40)
+params term_bays=6
+params block_w=@($drive_width_mm - 20)
+params rib_count=@($term_bays + 1)
+params cover_y0=@($hs_depth + $cover_offset_mm)
+params bezel_y0=@($cover_y0 + $shroud_depth)
+
+// ============================================================================
+// 1. Rear Extruded Aluminum Heatsink + Panel Mounting Flanges
+// ============================================================================
+part name=Heatsink material="AnodizedAluminium"
+    .translate = @vector(0, 0, 0)
+
+    sketch name=BasePlateSk
+        rect mode=2p p1=@point(0 - $half_w, 0) p2=@point($half_w, $hs_base_thk)
+    endsketch
+    extrude profile=#BasePlateSk distance=$drive_h mode=add
+
+
+    sketch name=FinsSk
+        rect mode=plw qty=$fin_count p1=@point(0 - $fin_span / 2 + ($index - 1) * $fin_pitch - $hs_fin_thk / 2, $hs_base_thk - 0.5) length=$hs_fin_thk width=@($hs_fin_len + 1.0)
+    endsketch
+    extrude profile=#FinsSk distance=$drive_h mode=add
+
+    // Join the rear wall after the fins bridge the gap to the base.
+    sketch name=BulkheadSk
+        rect mode=2p p1=@point(0 - $half_w, $hs_depth - $hs_bulkhead_thk) p2=@point($half_w, $hs_depth)
+    endsketch
+    extrude profile=#BulkheadSk distance=$drive_h mode=add
+endpart
+
+part name=HeatsinkFlangeBottom material="AnodizedAluminium"
+    .rx = -90
+    .translate = @vector(0, 0, 0.5)
+
+    sketch name=BotFlangeSk
+        rect mode=2p p1=@point(0 - $half_w, 0) p2=@point($half_w, 18.5)
+        rect mode=plw p1=@point(0 - $flange_slot_x - 3.5, 4) length=7 width=10
+        rect mode=plw p1=@point($flange_slot_x - 3.5, 4) length=7 width=10
+    endsketch
+    extrude profile=#BotFlangeSk distance=$hs_base_thk mode=add
+endpart
+
+part name=HeatsinkFlangeTop material="AnodizedAluminium"
+    .rx = -90
+    .translate = @vector(0, 0, $drive_h + 18)
+
+    sketch name=TopFlangeSk
+        rect mode=2p p1=@point(0 - $half_w, 0) p2=@point($half_w, 18.5)
+        rect mode=plw p1=@point(0 - $flange_slot_x - 3.5, 4.5) length=7 width=10
+        rect mode=plw p1=@point($flange_slot_x - 3.5, 4.5) length=7 width=10
+    endsketch
+    extrude profile=#TopFlangeSk distance=$hs_base_thk mode=add
+endpart
+
+// ============================================================================
+// 2. Internal Power-Stage Subcomponents (revealed at cover_offset_mm = 80)
+// ============================================================================
+part name=InternalDeck material="Aluminium"
+    .translate = @vector(0, 0, 128)
+
+    sketch name=DeckSk
+        rect mode=2p p1=@point(0 - ($drive_width_mm - 24) / 2, $hs_depth - 0.5) p2=@point(($drive_width_mm - 24) / 2, $hs_depth + 32)
+    endsketch
+    extrude profile=#DeckSk distance=4 mode=add
+endpart
+
+part name=DcLinkCapacitor qty=2 material="AnodizedAluminium"
+    .translate = @vector(($index - 1.5) * 48, $hs_depth + 16, 132)
+    cylinder radius=14 height=46
+endpart
+
+part name=BoardStandoff qty=4 material="Aluminium"
+    .rx = -90
+    .translate = @vector(($index - 1 - 2 * @Floor(($index - 1) / 2) - 0.5) * ($drive_width_mm - 44), $hs_depth, 190 + 32 * @Floor(($index - 1) / 2))
+    cylinder radius=3 height=26
+endpart
+
+part name=ControlPCB material="Epoxy"
+    .translate = @vector(0, 0, 184)
+
+    sketch name=PcbSk
+        rect mode=2p p1=@point(0 - ($drive_width_mm - 28) / 2, $hs_depth + 26) p2=@point(($drive_width_mm - 28) / 2, $hs_depth + 29)
+    endsketch
+    extrude profile=#PcbSk distance=44 mode=add
+endpart
+
+// ============================================================================
+// 3. Folded Sheet-Metal Vented Upper Shroud (native bends + flat pattern)
+// ============================================================================
+part name=UpperShroud material="PowderCoated"
+    .translate = @vector(0, $cover_y0, $shroud_z0 + $shroud_h - $shroud_thk)
+
+    sketch name=ShroudTopSk
+        rect mode=2p p1=@point(0 - $shroud_top_w / 2, 0) p2=@point($shroud_top_w / 2, $shroud_depth)
+    endsketch
+    sheetmetal name=TopPanel profile=#ShroudTopSk thickness=$shroud_thk density=7850
+
+    flange name=LeftWall parent=#TopPanel edge="faces.top[0].edges.left[0]" angle=90 direction="down" length=$shroud_flange_len radius=$shroud_bend_r
+    flange name=RightWall parent=#TopPanel edge="faces.top[0].edges.right[0]" angle=90 direction="down" length=$shroud_flange_len radius=$shroud_bend_r
+
+    sketch name=TopVentSk
+        rect mode=plw qty=4 p1=@point(0 - $shroud_top_w / 2 + 16, 18 + ($index - 1) * 18) length=@($shroud_top_w - 32) width=8
+    endsketch
+    extrude name=TopVentCut profile=#TopVentSk distance=@(0 - $shroud_thk) mode=cut panel=#TopPanel
+
+    sketch name=LeftSlotsSk
+        rect mode=plw qty=3 p1=@point(12, 12 + ($index - 1) * 9) length=26 width=5
+    endsketch
+    extrude name=LeftSlotsCut profile=#LeftSlotsSk distance=@(0 - $shroud_thk) mode=cut panel=#LeftWall
+
+    sketch name=RightSlotsSk
+        rect mode=plw qty=3 p1=@point(12, 12 + ($index - 1) * 9) length=26 width=5
+    endsketch
+    extrude name=RightSlotsCut profile=#RightSlotsSk distance=@(0 - $shroud_thk) mode=cut panel=#RightWall
+endpart
+
+// ============================================================================
+// 4. Twin Bottom Axial Fans & Airflow Divider Tray
+// ============================================================================
+part name=LowerFanTray material="GalvanizedSteel"
+    .translate = @vector(0, 0, $fan_h)
+
+    sketch name=TraySk
+        rect mode=2p p1=@point(0 - ($drive_width_mm - 8) / 2, $hs_depth - 0.5) p2=@point(($drive_width_mm - 8) / 2, $hs_depth + $shroud_depth - 6)
+        circle mode=cr qty=2 c=@point(($index - 1.5) * $fan_pitch, $hs_depth + $shroud_depth / 2 - 4) r=$fan_bore_r
+    endsketch
+    extrude profile=#TraySk distance=$tray_thk mode=add
+endpart
+
+part name=FanHousing qty=2 material="ABS"
+    .translate = @vector(($index - 1.5) * $fan_pitch, $hs_depth + $shroud_depth / 2 - 4, 0)
+
+    sketch name=FanGrilleSk
+        rect mode=2p p1=@point(0 - $fan_size / 2, 0 - $fan_size / 2) p2=@point($fan_size / 2, $fan_size / 2) fr=4
+        rect mode=plw qty=5 p1=@point(0 - $fan_size * 0.36, 0 - $fan_size * 0.36 + ($index - 1) * $fan_size * 0.165) length=@($fan_size * 0.72) width=@($fan_size * 0.10)
+    endsketch
+    extrude profile=#FanGrilleSk distance=3 mode=add
+
+    sketch name=FanFrameSk on=@PlaneVdi(((0, 0, 1)), 2.5)
+        rect mode=2p p1=@point(0 - $fan_size / 2, 0 - $fan_size / 2) p2=@point($fan_size / 2, $fan_size / 2) fr=4
+        circle mode=cr c=@point(0, 0) r=$fan_bore_r
+    endsketch
+    extrude profile=#FanFrameSk distance=@($fan_h - 2.5) mode=add
+endpart
+
+part name=FanSpindle qty=2 material="Steel"
+    .translate = @vector(($index - 1.5) * $fan_pitch, $hs_depth + $shroud_depth / 2 - 4, 3)
+    cylinder radius=4 height=3
+endpart
+
+part name=FanRotor qty=2 material="Nylon"
+    .translate = @vector(($index - 1.5) * $fan_pitch, $hs_depth + $shroud_depth / 2 - 4, 6)
+
+    cylinder radius=9 height=16
+
+    sketch name=FanBladesSk on=@PlaneVdi(((0, 0, 1)), 3)
+        polygon qty=7 pointlist=[@Polar(7, $index * 360 / 7 - 12), @Polar($fan_blade_r, $index * 360 / 7 + 8), @Polar($fan_blade_r, $index * 360 / 7 + 22), @Polar(7, $index * 360 / 7 + 4)]
+    endsketch
+    extrude profile=#FanBladesSk distance=10 mode=add
+endpart
+
+// ============================================================================
+// 5. Recessed Lower Insulated Terminal Barrier Block & Copper Lugs
+// ============================================================================
+part name=TerminalBlock material="ElectricalInsulation"
+    .translate = @vector(0, $hs_depth, $term_z0)
+
+    sketch name=TermBackSk
+        rect mode=2p p1=@point(0 - $block_w / 2, 0) p2=@point($block_w / 2, 38)
+    endsketch
+    extrude profile=#TermBackSk distance=$term_h mode=add
+
+    sketch name=TermShelfSk
+        rect mode=2p p1=@point(0 - $block_w / 2, 37) p2=@point($block_w / 2, 68)
+    endsketch
+    extrude profile=#TermShelfSk distance=16 mode=add
+
+    sketch name=TermRibsSk on=@PlaneVdi(((0, 0, 1)), 15)
+        rect mode=plw qty=$rib_count p1=@point(0 - $block_w / 2 + ($index - 1) * ($block_w - 4) / $term_bays, 37) length=4 width=31
+    endsketch
+    extrude profile=#TermRibsSk distance=@($term_h - 15) mode=add
+endpart
+
+part name=CopperLug qty=6 material="Copper"
+    .translate = @vector(0 - $block_w / 2 + 2 + ($index - 0.5) * ($block_w - 4) / $term_bays, $hs_depth + 38, $term_z0 + 16)
+
+    sketch name=LugSk
+        rect mode=2p p1=@point(-5, -1) p2=@point(5, 27)
+    endsketch
+    extrude profile=#LugSk distance=4 mode=add
+endpart
+
+part name=TerminalScrew qty=6 material="Brass"
+    .translate = @vector(0 - $block_w / 2 + 2 + ($index - 0.5) * ($block_w - 4) / $term_bays, $hs_depth + 52, $term_z0 + 20)
+    cylinder radius=3.5 height=7
+endpart
+
+// ============================================================================
+// 6. Front Polymer Keypad Bezel & Operator Interface
+// ============================================================================
+part name=KeypadBezel material="ABS"
+    .translate = @vector(0, $bezel_y0, $shroud_z0)
+
+    sketch name=BezelLipSk
+        rect mode=2p p1=@point(0 - ($drive_width_mm - 2 * $shroud_thk - 1) / 2, -4) p2=@point(($drive_width_mm - 2 * $shroud_thk - 1) / 2, 0.5)
+    endsketch
+    extrude profile=#BezelLipSk distance=$shroud_h mode=add
+
+    sketch name=BezelMainSk
+        rect mode=2p p1=@point(0 - $half_w, 0) p2=@point($half_w, $bezel_depth)
+    endsketch
+    extrude profile=#BezelMainSk distance=$shroud_h mode=add
+endpart
+
+part name=DisplayScreen material="TintedGlass"
+    .translate = @vector(0, $bezel_y0 + $bezel_depth - 1, $shroud_z0 + 96)
+
+    sketch name=DisplaySk
+        rect mode=2p p1=@point(0 - ($drive_width_mm - 48) / 2, 0) p2=@point(($drive_width_mm - 48) / 2, 3)
+    endsketch
+    extrude profile=#DisplaySk distance=38 mode=add
+endpart
+
+part name=KeypadMembrane material="Silicone"
+    .translate = @vector(0, $bezel_y0 + $bezel_depth - 1, $shroud_z0 + 24)
+
+    sketch name=MembraneSk
+        rect mode=2p p1=@point(0 - ($drive_width_mm - 44) / 2, 0) p2=@point(($drive_width_mm - 44) / 2, 2.5)
+    endsketch
+    extrude profile=#MembraneSk distance=60 mode=add
+endpart
+
+part name=RunButton material="Emerald"
+    .rx = -90
+    .translate = @vector(0 - ($drive_width_mm - 64) / 4, $bezel_y0 + $bezel_depth - 0.5, $shroud_z0 + 44)
+    cylinder radius=7 height=4
+endpart
+
+part name=StopButton material="Ruby"
+    .rx = -90
+    .translate = @vector(($drive_width_mm - 64) / 4, $bezel_y0 + $bezel_depth - 0.5, $shroud_z0 + 44)
+    cylinder radius=7 height=4
+endpart
+
+part name=SpeedPotDial material="AnodizedAluminium"
+    .rx = -90
+    .translate = @vector(0, $bezel_y0 + $bezel_depth - 0.5, $shroud_z0 + 72)
+    cylinder radius=9 height=10
+endpart
