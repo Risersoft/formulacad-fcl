@@ -1,0 +1,345 @@
+#Env Assembly
+
+// Primary configuration parameter: 450 mm (inboard) to 1350 mm (outboard)
+param trolleyTravelMm:number=450 input=true name="Trolley Travel" group="Travel" unit="mm" min=450 max=1350 step=50 notes="Trolley position along 1800 mm jib boom (450 mm inboard, 1350 mm outboard)"
+
+// Fixed pose & shared interface dimensions (mm, deg)
+params boomSwivelDeg=30
+
+// PillarColumn dimensions
+params baseSize=500, baseThk=25, anchorOff=195, anchorR=11
+params colOD=219.1, colHeight=2400
+params gussetInR=109.5, gussetOutR=215, gussetH=220, gussetThk=12
+params stopRingID=219.1, stopRingOD=268, stopRingH=20
+params lowerStopZ=1892, upperStopZ=2272
+params topCapZ=@($baseThk + $colHeight)
+
+// SwivelBoom dimensions (verified EN.IPE180: h=180, b=91, tw=5.3, tf=8.0, r=9.0)
+params boomCenterZ=2050, boomLen=1800
+params boomH=180, boomB=91, boomTw=5.3, boomTf=8.0, boomR=9.0
+params bulge90=0.414213562373095
+params boomStartX=136
+params collarID=221.1, collarOD=260, bronzeID=220, bronzeOD=268, bronzeH=18
+params lowerBronzeZ=@($lowerStopZ + $stopRingH)
+params lowerCollarZ=@($lowerBronzeZ + $bronzeH), lowerCollarH=240
+params upperBronzeZ=@($upperStopZ + $stopRingH)
+params upperCollarZ=@($upperBronzeZ + $bronzeH), upperCollarH=105
+params tiePinUpperX=165, tiePinUpperZ=2385
+params tiePinLowerX=@($boomStartX + 1150), tiePinLowerZ=@($boomCenterZ + $boomH/2 + 30)
+params tieDx=@($tiePinLowerX - $tiePinUpperX), tieDz=@($tiePinUpperZ - $tiePinLowerZ)
+params tieLen=@Sqrt($tieDx*$tieDx + $tieDz*$tieDz)
+params tieSlopeDeg=@ATan2Deg($tieDz, $tieDx)
+
+// TravelingTrolley dimensions
+params trolleyX=@($boomStartX + $trolleyTravelMm)
+params flangeBotZ=@($boomCenterZ - $boomH/2)
+params flangeTopZ=@($flangeBotZ + $boomTf)
+params wheelR=30, flangeR=37, pinR=10, wheelHalfSpace=70
+params axleZ=@($flangeTopZ + $wheelR)
+params cheekThk=10, cheekInnerY=56, clevisBotZ=1885
+params clevisPinZ=@($clevisBotZ + 35), shacklePinZ=@($clevisBotZ - 43)
+
+// EndStops dimensions
+params inboardStopX=@($boomStartX + 94), outboardStopX=@($boomStartX + 1720)
+params bumperLen=60, bumperW=30, bumperH=60, bumperCenterY=29
+
+// ---------------------------------------------------------------------------
+// Group 1: PillarColumn
+// ---------------------------------------------------------------------------
+assembly name=PillarColumn
+
+    part name=BasePlate material="Steel" color="#32373F"
+        sketch name=baseSk
+            rect mode=2p point1=(-$baseSize/2, -$baseSize/2) point2=($baseSize/2, $baseSize/2) filletradius=20
+            // Eight 22 mm anchor bores (4 corner + 4 mid-side)
+            circle mode=cr centre=(-$anchorOff, -$anchorOff) radius=$anchorR
+            circle mode=cr centre=($anchorOff, -$anchorOff) radius=$anchorR
+            circle mode=cr centre=($anchorOff, $anchorOff) radius=$anchorR
+            circle mode=cr centre=(-$anchorOff, $anchorOff) radius=$anchorR
+            circle mode=cr centre=(-$anchorOff, 0) radius=$anchorR
+            circle mode=cr centre=($anchorOff, 0) radius=$anchorR
+            circle mode=cr centre=(0, -$anchorOff) radius=$anchorR
+            circle mode=cr centre=(0, $anchorOff) radius=$anchorR
+        endsketch
+        extrude profile=#baseSk distance=$baseThk mode=add
+    endpart
+
+    part name=BaseGusset qty=4 material="Steel" color="#32373F"
+        .translate = ((0, 0, -$gussetThk/2))
+        .rx = 90
+        .rz = @($index * 90 - 45)
+        .translate = ((0, 0, $baseThk))
+
+        sketch name=gussetSk
+            polygon pointlist=[($gussetInR, 0), ($gussetOutR, 0), ($gussetOutR, 15), ($gussetInR + 15, $gussetH), ($gussetInR, $gussetH)]
+        endsketch
+        extrude profile=#gussetSk distance=$gussetThk mode=add
+    endpart
+
+    child name=ColumnPipe key="EN.CHS219P1X10" span=$colHeight
+        .translate = ((0, 0, $baseThk))
+
+    part name=LowerStopRing material="Steel" color="#32373F"
+        .translate = ((0, 0, $lowerStopZ))
+        sketch name=lowerStopSk
+            circle mode=cr centre=(0, 0) radius=@($stopRingOD/2)
+            circle mode=cr centre=(0, 0) radius=@($stopRingID/2)
+        endsketch
+        extrude profile=#lowerStopSk distance=$stopRingH mode=add
+    endpart
+
+    part name=UpperStopRing material="Steel" color="#32373F"
+        .translate = ((0, 0, $upperStopZ))
+        sketch name=upperStopSk
+            circle mode=cr centre=(0, 0) radius=@($stopRingOD/2)
+            circle mode=cr centre=(0, 0) radius=@($stopRingID/2)
+        endsketch
+        extrude profile=#upperStopSk distance=$stopRingH mode=add
+    endpart
+
+    part name=ColumnTopCap material="Steel" color="#32373F"
+        .translate = ((0, 0, $topCapZ))
+        sketch name=topCapSk
+            circle mode=cr centre=(0, 0) radius=122.5
+        endsketch
+        extrude profile=#topCapSk distance=15 mode=add
+    endpart
+
+endassembly
+
+// ---------------------------------------------------------------------------
+// Group 2: SwivelBoom (30-degree swivel pose)
+// ---------------------------------------------------------------------------
+assembly name=SwivelBoom
+    .rz = $boomSwivelDeg
+
+    part name=LowerBronzeRing material="Bronze"
+        .translate = ((0, 0, $lowerBronzeZ))
+        sketch name=lowerBrzSk
+            circle mode=cr centre=(0, 0) radius=@($bronzeOD/2)
+            circle mode=cr centre=(0, 0) radius=@($bronzeID/2)
+        endsketch
+        extrude profile=#lowerBrzSk distance=$bronzeH mode=add
+    endpart
+
+    part name=LowerCollar material="PowderCoated" color="#F2B705"
+        .translate = ((0, 0, $lowerCollarZ))
+        sketch name=lowerColSk
+            circle mode=cr centre=(0, 0) radius=@($collarOD/2)
+            circle mode=cr centre=(0, 0) radius=@($collarID/2)
+        endsketch
+        extrude profile=#lowerColSk distance=$lowerCollarH mode=add
+    endpart
+
+    part name=UpperBronzeRing material="Bronze"
+        .translate = ((0, 0, $upperBronzeZ))
+        sketch name=upperBrzSk
+            circle mode=cr centre=(0, 0) radius=@($bronzeOD/2)
+            circle mode=cr centre=(0, 0) radius=@($bronzeID/2)
+        endsketch
+        extrude profile=#upperBrzSk distance=$bronzeH mode=add
+    endpart
+
+    part name=UpperCollar material="PowderCoated" color="#F2B705"
+        .translate = ((0, 0, $upperCollarZ))
+        sketch name=upperColSk
+            circle mode=cr centre=(0, 0) radius=@($collarOD/2)
+            circle mode=cr centre=(0, 0) radius=@($collarID/2)
+        endsketch
+        extrude profile=#upperColSk distance=$upperCollarH mode=add
+    endpart
+
+    part name=BoomRootPlate material="PowderCoated" color="#F2B705"
+        .translate = ((0, 0, $boomCenterZ - 100))
+        sketch name=rootPlSk
+            rect mode=2p point1=(118, -55) point2=($boomStartX, 55) filletradius=4
+        endsketch
+        extrude profile=#rootPlSk distance=200 mode=add
+    endpart
+
+    // Verified EN.IPE180 section rendered inline so PowderCoated safety-yellow applies
+    part name=JibBeam material="PowderCoated" color="#F2B705"
+        .rz = 90
+        .ry = 90
+        .translate = (($boomStartX, 0, $boomCenterZ))
+        params yTop=@($boomH/2)
+        params yBot=@(-$boomH/2)
+        params ytfT=@($boomH/2 - $boomTf)
+        params ytfB=@(-$boomH/2 + $boomTf)
+        params yrT=@($boomH/2 - $boomTf - $boomR)
+        params yrB=@(-$boomH/2 + $boomTf + $boomR)
+        sketch name=ipe180Sk
+            pline name=outer
+                pointlist=[
+                    (-$boomB/2, $yTop),
+                    ($boomB/2, $yTop),
+                    ($boomB/2, $ytfT),
+                    ($boomTw/2 + $boomR, $ytfT),
+                    ($boomTw/2, $yrT),
+                    ($boomTw/2, $yrB),
+                    ($boomTw/2 + $boomR, $ytfB),
+                    ($boomB/2, $ytfB),
+                    ($boomB/2, $yBot),
+                    (-$boomB/2, $yBot),
+                    (-$boomB/2, $ytfB),
+                    (-$boomTw/2 - $boomR, $ytfB),
+                    (-$boomTw/2, $yrB),
+                    (-$boomTw/2, $yrT),
+                    (-$boomTw/2 - $boomR, $ytfT),
+                    (-$boomB/2, $ytfT)
+                ]
+                bulgelist=[0, 0, 0, $bulge90, 0, $bulge90, 0, 0, 0, 0, 0, $bulge90, 0, $bulge90, 0, 0]
+                closed=true
+        endsketch
+        extrude profile=#ipe180Sk distance=$boomLen mode=add
+    endpart
+
+    part name=UpperTieLug qty=2 material="PowderCoated" color="#F2B705"
+        .rx = 90
+        .translate = ((0, -13 + ($index - 1) * 38, $tiePinUpperZ))
+        sketch name=upLugSk
+            polygon pointlist=[(122, -26), (187, -22), (187, 22), (122, 26)] filletradius=18
+            circle mode=cr centre=($tiePinUpperX, 0) radius=$pinR
+        endsketch
+        extrude profile=#upLugSk distance=12 mode=add
+    endpart
+
+    part name=BoomTieLug qty=2 material="PowderCoated" color="#F2B705"
+        .rx = 90
+        .translate = ((0, -13 + ($index - 1) * 38, $tiePinLowerZ))
+        sketch name=bmLugSk
+            polygon pointlist=[($tiePinLowerX - 40, -30), ($tiePinLowerX + 40, -30), ($tiePinLowerX + 22, 22), ($tiePinLowerX - 22, 22)] filletradius=16
+            circle mode=cr centre=($tiePinLowerX, 0) radius=$pinR
+        endsketch
+        extrude profile=#bmLugSk distance=12 mode=add
+    endpart
+
+    part name=TieRod material="PowderCoated" color="#F2B705"
+        .rx = 90
+        .ry = $tieSlopeDeg
+        .translate = (($tiePinUpperX, 12, $tiePinUpperZ))
+        sketch name=tieRodSk
+            rect mode=2p point1=(-22, -16) point2=($tieLen + 22, 16) filletradius=15
+            circle mode=cr centre=(0, 0) radius=$pinR
+            circle mode=cr centre=($tieLen, 0) radius=$pinR
+        endsketch
+        extrude profile=#tieRodSk distance=24 mode=add
+    endpart
+
+    part name=TiePinUpper material="Steel" color="#C2CBD4"
+        .rx = -90
+        .translate = (($tiePinUpperX, -31, $tiePinUpperZ))
+        cylinder radius=$pinR height=62
+    endpart
+
+    part name=TiePinLower material="Steel" color="#C2CBD4"
+        .rx = -90
+        .translate = (($tiePinLowerX, -31, $tiePinLowerZ))
+        cylinder radius=$pinR height=62
+    endpart
+
+endassembly
+
+// ---------------------------------------------------------------------------
+// Group 3: TravelingTrolley
+// ---------------------------------------------------------------------------
+assembly name=TravelingTrolley
+    .rz = $boomSwivelDeg
+
+    part name=TrolleyCheek qty=2 material="PowderCoated" color="#F2B705"
+        .rx = 90
+        .translate = (($trolleyX, -$cheekInnerY + ($index - 1) * (2 * $cheekInnerY + $cheekThk), $clevisBotZ))
+        sketch name=cheekSk
+            polygon pointlist=[(-105, 75), (-105, 157), (105, 157), (105, 75), (45, 0), (-45, 0)] filletradius=18
+            circle mode=cr centre=(-$wheelHalfSpace, $axleZ - $clevisBotZ) radius=$pinR
+            circle mode=cr centre=($wheelHalfSpace, $axleZ - $clevisBotZ) radius=$pinR
+            circle mode=cr centre=(0, $clevisPinZ - $clevisBotZ) radius=$pinR
+        endsketch
+        extrude profile=#cheekSk distance=$cheekThk mode=add
+    endpart
+
+    part name=RollerPosY qty=2 material="Steel" color="#C2CBD4"
+        .rz = -90
+        .translate = (($trolleyX + ($index * 2 - 3) * $wheelHalfSpace, 53, $axleZ))
+        sketch name=rollerPosSk
+            polygon pointlist=[(0, $pinR), (26, $pinR), (26, $wheelR), (6, $wheelR), (6, $flangeR), (0, $flangeR)]
+        endsketch
+        revolve profile=#rollerPosSk axis=((1, 0, 0)) angle=360 mode=add
+    endpart
+
+    part name=RollerNegY qty=2 material="Steel" color="#C2CBD4"
+        .rz = 90
+        .translate = (($trolleyX + ($index * 2 - 3) * $wheelHalfSpace, -53, $axleZ))
+        sketch name=rollerNegSk
+            polygon pointlist=[(0, $pinR), (26, $pinR), (26, $wheelR), (6, $wheelR), (6, $flangeR), (0, $flangeR)]
+        endsketch
+        revolve profile=#rollerNegSk axis=((1, 0, 0)) angle=360 mode=add
+    endpart
+
+    part name=AxlePinPosY qty=2 material="Steel" color="#C2CBD4"
+        .rx = -90
+        .translate = (($trolleyX + ($index * 2 - 3) * $wheelHalfSpace, 24, $axleZ))
+        cylinder radius=$pinR height=45
+    endpart
+
+    part name=AxlePinNegY qty=2 material="Steel" color="#C2CBD4"
+        .rx = -90
+        .translate = (($trolleyX + ($index * 2 - 3) * $wheelHalfSpace, -69, $axleZ))
+        cylinder radius=$pinR height=45
+    endpart
+
+    part name=ClevisPin material="Steel" color="#C2CBD4"
+        .rx = -90
+        .translate = (($trolleyX, -72, $clevisPinZ))
+        cylinder radius=$pinR height=144
+    endpart
+
+    part name=ClevisShackle material="Steel" color="#C2CBD4"
+        .rx = 90
+        .translate = (($trolleyX, 16, $clevisPinZ))
+        sketch name=shackleSk
+            polygon pointlist=[(-24, 24), (24, 24), (28, -95), (-28, -95)] filletradius=20
+            circle mode=cr centre=(0, 0) radius=$pinR
+            circle mode=cr centre=(0, $shacklePinZ - $clevisPinZ) radius=12
+        endsketch
+        extrude profile=#shackleSk distance=32 mode=add
+    endpart
+
+    part name=ShacklePin material="Steel" color="#C2CBD4"
+        .rx = -90
+        .translate = (($trolleyX, -28, $shacklePinZ))
+        cylinder radius=12 height=56
+    endpart
+
+endassembly
+
+// ---------------------------------------------------------------------------
+// Group 4: EndStops
+// ---------------------------------------------------------------------------
+assembly name=EndStops
+    .rz = $boomSwivelDeg
+
+    part name=BumperBlock qty=4 material="Rubber"
+        .translate = (($inboardStopX + @Floor(($index - 1) / 2) * ($outboardStopX - $inboardStopX), (@Mod($index, 2) * 2 - 1) * $bumperCenterY, $flangeTopZ))
+        sketch name=bumperSk
+            rect mode=2p point1=(-$bumperLen/2, -$bumperW/2) point2=($bumperLen/2, $bumperW/2) filletradius=4
+            circle mode=cr centre=(0, 0) radius=6.5
+        endsketch
+        extrude profile=#bumperSk distance=$bumperH mode=add
+    endpart
+
+    part name=StopWasher qty=4 material="Steel" color="#C2CBD4"
+        .translate = (($inboardStopX + @Floor(($index - 1) / 2) * ($outboardStopX - $inboardStopX), (@Mod($index, 2) * 2 - 1) * $bumperCenterY, $flangeTopZ + $bumperH))
+        sketch name=washerSk
+            rect mode=2p point1=(-20, -13) point2=(20, 13) filletradius=4
+            circle mode=cr centre=(0, 0) radius=6.5
+        endsketch
+        extrude profile=#washerSk distance=5 mode=add
+    endpart
+
+    part name=StopBolt qty=4 material="Steel" color="#C2CBD4"
+        .translate = (($inboardStopX + @Floor(($index - 1) / 2) * ($outboardStopX - $inboardStopX), (@Mod($index, 2) * 2 - 1) * $bumperCenterY, $flangeBotZ - 4))
+        cylinder radius=6 height=@($boomTf + $bumperH + 14)
+    endpart
+
+endassembly
