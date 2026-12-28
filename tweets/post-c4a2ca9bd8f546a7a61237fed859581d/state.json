@@ -3,8 +3,17 @@
   "id": "post-c4a2ca9bd8f546a7a61237fed859581d",
   "currentRevision": 1,
   "revisionHash": "e2ca53e32dbf7f395e8f3bda5527e78544897357b6bd40011f93740ba4c22a63",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "e2ca53e32dbf7f395e8f3bda5527e78544897357b6bd40011f93740ba4c22a63",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Confirmed the DN80 and DN150 choices, four/eight bolt patterns and lined saddle in the model and preview. No rating claimed.",
+      "reviewedAt": "2026-12-28T06:45:11.2752506+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
