@@ -1,0 +1,655 @@
+#Env Assembly
+
+// Modular Two-Bay, Two-Tier Bicycle Parking Rack
+// Geometric layout, staggered bay alignment, lower handlebar clearance, and upper tilt/reach study.
+
+param bay_pitch:number=420 input=true name="Bay Pitch (Center-to-Center)" group="Layout" unit="mm" min=380 max=450 step=10
+param tire_slot_width:number=65 input=true name="Tire Slot Width" group="Wheel Channel" unit="mm" min=55 max=75 step=5
+param stanchion_height:number=1320 input=true name="Stanchion Height" group="Frame" unit="mm" min=1180 max=1480 step=20
+param upper_tilt_deg:number=28 input=true name="Upper Channel Tilt (Bay 1)" group="Kinematics" unit="deg" min=0 max=28 step=2
+param bay2_tilt_deg:number=0 input=true name="Upper Channel Tilt (Bay 2)" group="Kinematics" unit="deg" min=0 max=28 step=2
+param lower_stagger_x:number=260 input=true name="Lower Bay Stagger (X)" group="Layout" unit="mm" min=0 max=340 step=20
+param lower_stagger_rise:number=75 input=true name="Lower Bay Front Riser (Z)" group="Layout" unit="mm" min=15 max=120 step=15
+
+// Shared layout coordinates (Z-UP, floor at Z=0)
+params y_bay1=@(-$bay_pitch / 2), y_bay2=@($bay_pitch / 2)
+params y_frame_l=@(-$bay_pitch), y_frame_r=@($bay_pitch)
+params x_rear_post=160, x_front_post=1220
+params post_span=@($stanchion_height - 12)
+params frame_span_y=@(2 * $bay_pitch - 60)
+params frame_span_x=@($x_front_post - $x_rear_post - 60)
+params subrail_span_x=@($x_front_post - $x_rear_post - 40)
+
+// Upper tier rail and linkage kinematics
+params z_rail_center=@($stanchion_height - 95)
+params z_rear_beam=@($stanchion_height - 150)
+params z_front_beam=@($stanchion_height - 30)
+params z_car_piv=@($stanchion_height - 165)
+params slide_stroke=420, arm_len=380, x_car_piv0=560
+params ch_rear_len=660, ch_front_len=820
+
+// Bay 1 kinematics (upper_tilt_deg)
+params slide_dx1=@(($upper_tilt_deg / 28) * $slide_stroke)
+params x_car_piv1=@($x_car_piv0 + $slide_dx1)
+params arm_phi1=@(5 + ($upper_tilt_deg / 28) * 65)
+params x_ch_piv1=@($x_car_piv1 + $arm_len * @CosDeg($arm_phi1))
+params z_ch_piv1=@($z_car_piv - $arm_len * @SinDeg($arm_phi1))
+
+// Bay 2 kinematics (bay2_tilt_deg)
+params slide_dx2=@(($bay2_tilt_deg / 28) * $slide_stroke)
+params x_car_piv2=@($x_car_piv0 + $slide_dx2)
+params arm_phi2=@(5 + ($bay2_tilt_deg / 28) * 65)
+params x_ch_piv2=@($x_car_piv2 + $arm_len * @CosDeg($arm_phi2))
+params z_ch_piv2=@($z_car_piv - $arm_len * @SinDeg($arm_phi2))
+
+// Lower Bay 2 stagger slope
+params lower_b2_len=1350
+params lower_b2_deg=@ATan2Deg($lower_stagger_rise, $lower_b2_len)
+
+// ============================================================
+// 1. MODULAR STEEL GANTRY FRAME & FLOOR ANCHOR BASEPLATES
+// ============================================================
+assembly name=RackFrame
+
+    // Four floor anchor baseplates with corner bolt holes
+    part name=FloorBaseplate_RL material="GalvanizedSteel"
+        .translate = @vector($x_rear_post, $y_frame_l, 0)
+        sketch name=bp_sk
+            rect p1=(-80, -70) p2=(80, 70) mode=2p filletradius=10
+            circle c=(-55, -45) r=7 mode=cr
+            circle c=(55, -45) r=7 mode=cr
+            circle c=(55, 45) r=7 mode=cr
+            circle c=(-55, 45) r=7 mode=cr
+        endsketch
+        extrude profile=#bp_sk distance=12 mode=add
+    endpart
+
+    part name=FloorBaseplate_RR material="GalvanizedSteel"
+        .translate = @vector($x_rear_post, $y_frame_r, 0)
+        sketch name=bp_sk
+            rect p1=(-80, -70) p2=(80, 70) mode=2p filletradius=10
+            circle c=(-55, -45) r=7 mode=cr
+            circle c=(55, -45) r=7 mode=cr
+            circle c=(55, 45) r=7 mode=cr
+            circle c=(-55, 45) r=7 mode=cr
+        endsketch
+        extrude profile=#bp_sk distance=12 mode=add
+    endpart
+
+    part name=FloorBaseplate_FL material="GalvanizedSteel"
+        .translate = @vector($x_front_post, $y_frame_l, 0)
+        sketch name=bp_sk
+            rect p1=(-80, -70) p2=(80, 70) mode=2p filletradius=10
+            circle c=(-55, -45) r=7 mode=cr
+            circle c=(55, -45) r=7 mode=cr
+            circle c=(55, 45) r=7 mode=cr
+            circle c=(-55, 45) r=7 mode=cr
+        endsketch
+        extrude profile=#bp_sk distance=12 mode=add
+    endpart
+
+    part name=FloorBaseplate_FR material="GalvanizedSteel"
+        .translate = @vector($x_front_post, $y_frame_r, 0)
+        sketch name=bp_sk
+            rect p1=(-80, -70) p2=(80, 70) mode=2p filletradius=10
+            circle c=(-55, -45) r=7 mode=cr
+            circle c=(55, -45) r=7 mode=cr
+            circle c=(55, 45) r=7 mode=cr
+            circle c=(-55, 45) r=7 mode=cr
+        endsketch
+        extrude profile=#bp_sk distance=12 mode=add
+    endpart
+
+    // M12 stainless steel anchor bolt heads & washers (4 per baseplate)
+    part name=AnchorBolts_RL material="StainlessSteel" qty=4
+        .translate = @vector(@($x_rear_post + @If(@Or($index==1, $index==4), -55, 55)), @($y_frame_l + @If($index<=2, -45, 45)), 12)
+        sketch name=washer_sk
+            circle c=(0, 0) r=12 mode=cr
+        endsketch
+        extrude profile=#washer_sk distance=3 mode=add
+        sketch name=hex_sk
+            polygon pointlist=[(10,0),(5,8.66),(-5,8.66),(-10,0),(-5,-8.66),(5,-8.66)]
+        endsketch
+        extrude profile=#hex_sk distance=11 mode=add
+    endpart
+
+    part name=AnchorBolts_RR material="StainlessSteel" qty=4
+        .translate = @vector(@($x_rear_post + @If(@Or($index==1, $index==4), -55, 55)), @($y_frame_r + @If($index<=2, -45, 45)), 12)
+        sketch name=washer_sk
+            circle c=(0, 0) r=12 mode=cr
+        endsketch
+        extrude profile=#washer_sk distance=3 mode=add
+        sketch name=hex_sk
+            polygon pointlist=[(10,0),(5,8.66),(-5,8.66),(-10,0),(-5,-8.66),(5,-8.66)]
+        endsketch
+        extrude profile=#hex_sk distance=11 mode=add
+    endpart
+
+    part name=AnchorBolts_FL material="StainlessSteel" qty=4
+        .translate = @vector(@($x_front_post + @If(@Or($index==1, $index==4), -55, 55)), @($y_frame_l + @If($index<=2, -45, 45)), 12)
+        sketch name=washer_sk
+            circle c=(0, 0) r=12 mode=cr
+        endsketch
+        extrude profile=#washer_sk distance=3 mode=add
+        sketch name=hex_sk
+            polygon pointlist=[(10,0),(5,8.66),(-5,8.66),(-10,0),(-5,-8.66),(5,-8.66)]
+        endsketch
+        extrude profile=#hex_sk distance=11 mode=add
+    endpart
+
+    part name=AnchorBolts_FR material="StainlessSteel" qty=4
+        .translate = @vector(@($x_front_post + @If(@Or($index==1, $index==4), -55, 55)), @($y_frame_r + @If($index<=2, -45, 45)), 12)
+        sketch name=washer_sk
+            circle c=(0, 0) r=12 mode=cr
+        endsketch
+        extrude profile=#washer_sk distance=3 mode=add
+        sketch name=hex_sk
+            polygon pointlist=[(10,0),(5,8.66),(-5,8.66),(-10,0),(-5,-8.66),(5,-8.66)]
+        endsketch
+        extrude profile=#hex_sk distance=11 mode=add
+    endpart
+
+    // Base gusset plates on outer faces of stanchions
+    part name=BaseGusset_RL material="GalvanizedSteel"
+        .rz = 90
+        .ry = 90
+        .translate = @vector(@($x_rear_post - 30), $y_frame_l, 12)
+        sketch name=gus_sk
+            polygon pointlist=[(-3,0),(-3,80),(-48,0)]
+        endsketch
+        extrude profile=#gus_sk distance=6 mode=add
+    endpart
+
+    part name=BaseGusset_RR material="GalvanizedSteel"
+        .rz = 90
+        .ry = 90
+        .translate = @vector(@($x_rear_post - 30), $y_frame_r, 12)
+        sketch name=gus_sk
+            polygon pointlist=[(-3,0),(-3,80),(-48,0)]
+        endsketch
+        extrude profile=#gus_sk distance=6 mode=add
+    endpart
+
+    // Four upright steel stanchions (library EN.SHS60X4)
+    child name=Stanchion_RL key="EN.SHS60X4" span=$post_span
+        .translate = @vector($x_rear_post, $y_frame_l, 12)
+    child name=Stanchion_RR key="EN.SHS60X4" span=$post_span
+        .translate = @vector($x_rear_post, $y_frame_r, 12)
+    child name=Stanchion_FL key="EN.SHS60X4" span=$post_span
+        .translate = @vector($x_front_post, $y_frame_l, 12)
+    child name=Stanchion_FR key="EN.SHS60X4" span=$post_span
+        .translate = @vector($x_front_post, $y_frame_r, 12)
+
+    // Stanchion top caps
+    part name=PostCaps material="GalvanizedSteel" qty=4
+        .translate = @vector(@If($index<=2, $x_rear_post, $x_front_post), @If(@Or($index==1, $index==3), $y_frame_l, $y_frame_r), $stanchion_height)
+        sketch name=cap_sk
+            rect p1=(-32, -32) p2=(32, 32) mode=2p filletradius=6
+        endsketch
+        extrude profile=#cap_sk distance=5 mode=add
+    endpart
+
+    // Lower side tie rails connecting rear & front stanchions (library EN.SHS40X3)
+    child name=LowerSideRail_L key="EN.SHS40X3" span=$frame_span_x
+        .ry = 90
+        .translate = @vector(@($x_rear_post + 30), $y_frame_l, 32)
+    child name=LowerSideRail_R key="EN.SHS40X3" span=$frame_span_x
+        .ry = 90
+        .translate = @vector(@($x_rear_post + 30), $y_frame_r, 32)
+
+    // Lower transverse floor tie beams (library EN.SHS40X3)
+    child name=LowerCrossBeam_Rear key="EN.SHS40X3" span=$frame_span_y
+        .rx = -90
+        .translate = @vector($x_rear_post, @(-$bay_pitch + 30), 32)
+    child name=LowerCrossBeam_Front key="EN.SHS40X3" span=$frame_span_y
+        .rx = -90
+        .translate = @vector($x_front_post, @(-$bay_pitch + 30), 32)
+
+    // Longitudinal bay support sub-rails for lower wheel troughs (library EN.SHS40X3)
+    child name=LowerSubRail_B1 key="EN.SHS40X3" span=$subrail_span_x
+        .ry = 90
+        .translate = @vector(@($x_rear_post + 20), $y_bay1, 32)
+    child name=LowerSubRail_B2 key="EN.SHS40X3" span=$subrail_span_x
+        .ry = 90
+        .translate = @vector(@($x_rear_post + 20), $y_bay2, 32)
+
+    // Upper transverse beams (library EN.RHS60X40X3: 40 wide in X, 60 tall in Z)
+    child name=UpperCrossBeam_Rear key="EN.RHS60X40X3" span=$frame_span_y
+        .rx = -90
+        .translate = @vector($x_rear_post, @(-$bay_pitch + 30), $z_rear_beam)
+    child name=UpperGantryBeam_Front key="EN.RHS60X40X3" span=$frame_span_y
+        .rx = -90
+        .translate = @vector($x_front_post, @(-$bay_pitch + 30), $z_front_beam)
+
+    // Bolted end-flange brackets connecting upper beams to stanchions
+    part name=UpperBeamFlanges material="GalvanizedSteel" qty=4
+        .translate = @vector(@If($index<=2, $x_rear_post, $x_front_post), @If(@Or($index==1, $index==3), @(-$bay_pitch + 30), @($bay_pitch - 38)), @If($index<=2, @($z_rear_beam - 45), @($z_front_beam - 45)))
+        sketch name=fl_sk
+            rect p1=(-26, 0) p2=(26, 8) mode=2p
+        endsketch
+        extrude profile=#fl_sk distance=90 mode=add
+    endpart
+
+    part name=UpperBeamBolts material="StainlessSteel" qty=4
+        .rx = -90
+        .translate = @vector(@If($index<=2, $x_rear_post, $x_front_post), @If(@Or($index==1, $index==3), @(-$bay_pitch + 38), @($bay_pitch - 42)), @If($index<=2, @($z_rear_beam + 34), @($z_front_beam + 34)))
+        sketch name=bolt_sk
+            circle c=(0, 0) r=7 mode=cr
+        endsketch
+        extrude profile=#bolt_sk distance=6 mode=add
+    endpart
+
+endassembly
+
+// ============================================================
+// 2. LOWER TIER WHEEL TROUGHS (STAGGERED BAY ALIGNMENT)
+// ============================================================
+
+// Bay 1 Lower Trough (flat baseline bay)
+assembly name=Bay1_Lower_Assembly
+    .translate = @vector(140, $y_bay1, 52)
+
+    part name=Bay1_LowerTrough material="PowderCoated" color="#2B5B84"
+        params trough_len=1550, thk=3, wall_h=48, bend_r=4
+        sketch name=trough_sk
+            rect p1=(0, -$tire_slot_width/2) p2=($trough_len, $tire_slot_width/2) mode=2p
+        endsketch
+        sheetmetal name=web profile=#trough_sk thickness=$thk
+        flange name=wall_front parent=#web edge="faces.top[0].edges.front[0]" direction="up" angle=82 length=$wall_h radius=$bend_r
+        flange name=wall_back parent=#web edge="faces.top[0].edges.back[0]" direction="up" angle=82 length=$wall_h radius=$bend_r
+    endpart
+
+    // Rear front-wheel stop hoop (library EN.CHS21P3X2P6)
+    child name=Bay1_StopPost_L key="EN.CHS21P3X2P6" span=170
+        .translate = @vector(25, @(-$tire_slot_width/2 - 14), 3)
+    child name=Bay1_StopPost_R key="EN.CHS21P3X2P6" span=170
+        .translate = @vector(25, @($tire_slot_width/2 + 14), 3)
+    child name=Bay1_StopTopBar key="EN.CHS21P3X2P6" span=@($tire_slot_width + 48)
+        .rx = -90
+        .translate = @vector(25, @(-$tire_slot_width/2 - 24), 173)
+
+    // Rubberized wheel-stop bumper pad & front entry trim
+    part name=Bay1_LowerStopBumper material="Rubber" color="#202226"
+        .translate = @vector(35, 0, 40)
+        sketch name=pad_sk
+            rect p1=(0, @(-$tire_slot_width/2 + 6)) p2=(20, @($tire_slot_width/2 - 6)) mode=2p filletradius=4
+        endsketch
+        extrude profile=#pad_sk distance=115 mode=add
+    endpart
+
+    part name=Bay1_LowerEntryBumper material="Rubber" color="#202226"
+        .translate = @vector(1532, 0, -4)
+        sketch name=ent_sk
+            rect p1=(0, @(-$tire_slot_width/2 + 4)) p2=(22, @($tire_slot_width/2 - 4)) mode=2p filletradius=3
+        endsketch
+        extrude profile=#ent_sk distance=7 mode=add
+    endpart
+
+endassembly
+
+// Bay 2 Lower Trough (longitudinally & vertically staggered high bay)
+assembly name=Bay2_Lower_Assembly
+    .ry = $lower_stagger_deg
+    .translate = @vector(@(140 + $lower_stagger_x), $y_bay2, @(52 + $lower_stagger_rise))
+
+    part name=Bay2_LowerTrough material="PowderCoated" color="#2B5B84"
+        params trough_len=1350, thk=3, wall_h=48, bend_r=4
+        sketch name=trough_sk
+            rect p1=(0, -$tire_slot_width/2) p2=($trough_len, $tire_slot_width/2) mode=2p
+        endsketch
+        sheetmetal name=web profile=#trough_sk thickness=$thk
+        flange name=wall_front parent=#web edge="faces.top[0].edges.front[0]" direction="up" angle=82 length=$wall_h radius=$bend_r
+        flange name=wall_back parent=#web edge="faces.top[0].edges.back[0]" direction="up" angle=82 length=$wall_h radius=$bend_r
+    endpart
+
+    child name=Bay2_StopPost_L key="EN.CHS21P3X2P6" span=170
+        .translate = @vector(25, @(-$tire_slot_width/2 - 14), 3)
+    child name=Bay2_StopPost_R key="EN.CHS21P3X2P6" span=170
+        .translate = @vector(25, @($tire_slot_width/2 + 14), 3)
+    child name=Bay2_StopTopBar key="EN.CHS21P3X2P6" span=@($tire_slot_width + 48)
+        .rx = -90
+        .translate = @vector(25, @(-$tire_slot_width/2 - 24), 173)
+
+    part name=Bay2_LowerStopBumper material="Rubber" color="#202226"
+        .translate = @vector(35, 0, 40)
+        sketch name=pad_sk
+            rect p1=(0, @(-$tire_slot_width/2 + 6)) p2=(20, @($tire_slot_width/2 - 6)) mode=2p filletradius=4
+        endsketch
+        extrude profile=#pad_sk distance=115 mode=add
+    endpart
+
+    part name=Bay2_LowerEntryBumper material="Rubber" color="#202226"
+        .translate = @vector(1332, 0, -4)
+        sketch name=ent_sk
+            rect p1=(0, @(-$tire_slot_width/2 + 4)) p2=(22, @($tire_slot_width/2 - 4)) mode=2p filletradius=3
+        endsketch
+        extrude profile=#ent_sk distance=7 mode=add
+    endpart
+
+endassembly
+
+// Bolted front-wheel riser cradle supporting Bay 2 staggered trough
+part name=Bay2_StaggerRiser material="GalvanizedSteel"
+    .translate = @vector(@(140 + $lower_stagger_x + 40), $y_bay2, 52)
+    sketch name=riser_sk
+        rect p1=(-25, -24) p2=(25, 24) mode=2p
+    endsketch
+    extrude profile=#riser_sk distance=$lower_stagger_rise mode=add
+endpart
+
+// ============================================================
+// 3. UPPER TIER SLIDING-AND-TILTING MECHANISMS & CHANNELS
+// ============================================================
+
+// --- BAY 1 UPPER MECHANISM (driven by $upper_tilt_deg) ---
+assembly name=Bay1_Upper_Mechanism
+
+    // Fixed upper guide track (library EN.RHS50X30X3: 30 wide in Y, 50 tall in Z)
+    child name=Bay1_GuideTrack key="EN.RHS50X30X3" span=1060
+        .rz = 90
+        .ry = 90
+        .translate = @vector($x_rear_post, $y_bay1, $z_rail_center)
+
+    // Front gantry dropper hangers bolting guide track to overhead gantry beam
+    part name=Bay1_DropperHangers material="GalvanizedSteel" qty=2
+        .translate = @vector($x_front_post, @($y_bay1 + @If($index==1, -19, 19)), @($z_rail_center - 15))
+        sketch name=hang_sk
+            rect p1=(-24, -4) p2=(24, 4) mode=2p
+        endsketch
+        extrude profile=#hang_sk distance=90 mode=add
+    endpart
+
+    // Sliding carriage riding along guide track
+    part name=Bay1_SlidingCarriage material="GalvanizedSteel"
+        .translate = @vector($x_car_piv1, $y_bay1, $z_car_piv)
+        // Runner base plate underneath guide track
+        sketch name=run_sk
+            rect p1=(-220, @(-$tire_slot_width/2 - 44)) p2=(70, @($tire_slot_width/2 + 44)) mode=2p
+        endsketch
+        extrude profile=#run_sk distance=@($z_rail_center - 25 - $z_car_piv) mode=add
+        // Side guide plates flanking the 30 mm track
+        sketch name=cheek_l
+            rect p1=(-220, -23) p2=(70, -16) mode=2p
+        endsketch
+        extrude profile=#cheek_l distance=@($z_rail_center + 20 - $z_car_piv) mode=add
+        sketch name=cheek_r
+            rect p1=(-220, 16) p2=(70, 23) mode=2p
+        endsketch
+        extrude profile=#cheek_r distance=@($z_rail_center + 20 - $z_car_piv) mode=add
+    endpart
+
+    // Carriage pivot clevis lugs
+    part name=Bay1_CarriageClevis material="GalvanizedSteel" qty=2
+        .translate = @vector($x_car_piv1, @($y_bay1 + @If($index==1, -($tire_slot_width/2 + 40), ($tire_slot_width/2 + 40))), -18)
+        sketch name=clev_sk
+            rect p1=(-22, -4) p2=(22, 4) mode=2p filletradius=3
+        endsketch
+        extrude profile=#clev_sk distance=48 mode=add
+    endpart
+
+    // Wait: elevate carriage clevis to z_car_piv
+    // Corrected placement via assembly wrapper below? Let's place directly at z_car_piv!
+endassembly
+
+// Note: Placing Bay 1 carriage clevis, rollers, twin pivot arms, and tilted channel at exact Z=z_car_piv
+assembly name=Bay1_Carriage_Hardware
+    .translate = @vector($x_car_piv1, $y_bay1, $z_car_piv)
+
+    part name=Bay1_ClevisLugs material="GalvanizedSteel" qty=2
+        .translate = @vector(0, @If($index==1, -($tire_slot_width/2 + 40), ($tire_slot_width/2 + 40)), -18)
+        sketch name=clev_sk
+            rect p1=(-22, -4) p2=(22, 4) mode=2p filletradius=3
+        endsketch
+        extrude profile=#clev_sk distance=63 mode=add
+    endpart
+
+    part name=Bay1_StowCushionPad material="Rubber" color="#202226"
+        .translate = @vector(45, 0, 22)
+        sketch name=cush_sk
+            rect p1=(-20, @(-$tire_slot_width/2 + 5)) p2=(20, @($tire_slot_width/2 - 5)) mode=2p filletradius=3
+        endsketch
+        extrude profile=#cush_sk distance=12 mode=add
+    endpart
+
+    // Carriage guide roller pins (library IS.RD12)
+    child name=Bay1_GuideRollers key="IS.RD12" span=54 qty=2
+        .rx = -90
+        .translate = @vector(@If($index==1, -190, 40), -27, @($z_rail_center - $z_car_piv))
+
+    // Carriage pivot pin (library IS.RD16)
+    child name=Bay1_CarriagePivotPin key="IS.RD16" span=@($tire_slot_width + 96)
+        .rx = -90
+        .translate = @vector(0, @(-$tire_slot_width/2 - 48), 0)
+
+    // Twin pivot arms (library EN.RHS40X20X2P5)
+    child name=Bay1_PivotArm_L key="EN.RHS40X20X2P5" span=$arm_len
+        .rz = 90
+        .ry = @(90 + $arm_phi1)
+        .translate = @vector(0, @(-$tire_slot_width/2 - 24), 0)
+    child name=Bay1_PivotArm_R key="EN.RHS40X20X2P5" span=$arm_len
+        .rz = 90
+        .ry = @(90 + $arm_phi1)
+        .translate = @vector(0, @($tire_slot_width/2 + 24), 0)
+endassembly
+
+// Bay 1 Upper Tilting Wheel Channel, Saddle, Rear Wheel Stop & Bumpers
+assembly name=Bay1_Upper_Tilting
+    .ry = $upper_tilt_deg
+    .translate = @vector($x_ch_piv1, $y_bay1, $z_ch_piv1)
+
+    // Channel pivot pin (library IS.RD16)
+    child name=Bay1_ChannelPivotPin key="IS.RD16" span=@($tire_slot_width + 72)
+        .rx = -90
+        .translate = @vector(0, @(-$tire_slot_width/2 - 36), 0)
+
+    // Pivot saddle bracket bolted beneath channel
+    part name=Bay1_ChannelSaddle material="GalvanizedSteel"
+        sketch name=sad_top
+            rect p1=(-70, @(-$tire_slot_width/2 - 14)) p2=(70, @($tire_slot_width/2 + 14)) mode=2p
+        endsketch
+        extrude profile=#sad_top distance=22 mode=add
+        sketch name=ear_l
+            rect p1=(-24, @(-$tire_slot_width/2 - 14)) p2=(24, @(-$tire_slot_width/2 - 6)) mode=2p
+        endsketch
+        extrude profile=#ear_l distance=-18 mode=add
+        sketch name=ear_r
+            rect p1=(-24, @($tire_slot_width/2 + 6)) p2=(24, @($tire_slot_width/2 + 14)) mode=2p
+        endsketch
+        extrude profile=#ear_r distance=-18 mode=add
+    endpart
+
+    // Native sheet-metal upper wheel channel
+    part name=Bay1_UpperChannel material="PowderCoated" color="#D46A28"
+        .translate = ((0, 0, 22))
+        params ch_thk=3, ch_wall_h=52, ch_bend_r=4
+        sketch name=ch_sk
+            rect p1=(-$ch_rear_len, -$tire_slot_width/2) p2=($ch_front_len, $tire_slot_width/2) mode=2p
+        endsketch
+        sheetmetal name=ch_web profile=#ch_sk thickness=$ch_thk
+        flange name=ch_wall_f parent=#ch_web edge="faces.top[0].edges.front[0]" direction="up" angle=82 length=$ch_wall_h radius=$ch_bend_r
+        flange name=ch_wall_b parent=#ch_web edge="faces.top[0].edges.back[0]" direction="up" angle=82 length=$ch_wall_h radius=$ch_bend_r
+    endpart
+
+    // Rear wheel stop hoop (library EN.CHS21P3X2P6)
+    child name=Bay1_UpperStopPost_L key="EN.CHS21P3X2P6" span=185
+        .translate = @vector(@(-$ch_rear_len + 22), @(-$tire_slot_width/2 - 14), 25)
+    child name=Bay1_UpperStopPost_R key="EN.CHS21P3X2P6" span=185
+        .translate = @vector(@(-$ch_rear_len + 22), @($tire_slot_width/2 + 14), 25)
+    child name=Bay1_UpperStopBar key="EN.CHS21P3X2P6" span=@($tire_slot_width + 48)
+        .rx = -90
+        .translate = @vector(@(-$ch_rear_len + 22), @(-$tire_slot_width/2 - 24), 210)
+
+    // Dark rubberized rear wheel-stop bumper pad
+    part name=Bay1_UpperRearBumper material="Rubber" color="#202226"
+        .translate = @vector(@(-$ch_rear_len + 32), 0, 58)
+        sketch name=rpad_sk
+            rect p1=(0, @(-$tire_slot_width/2 + 6)) p2=(20, @($tire_slot_width/2 - 6)) mode=2p filletradius=4
+        endsketch
+        extrude profile=#rpad_sk distance=130 mode=add
+    endpart
+
+    // Front pull handle & rubberized bumper grip
+    child name=Bay1_PullHandleBar key="EN.CHS21P3X2P6" span=@($tire_slot_width + 76)
+        .rx = -90
+        .translate = @vector(@($ch_front_len + 18), @(-$tire_slot_width/2 - 38), 10)
+
+    part name=Bay1_PullBrackets material="GalvanizedSteel" qty=2
+        .translate = @vector(@($ch_front_len - 25), @If($index==1, -($tire_slot_width/2 + 10), ($tire_slot_width/2 + 10)), 8)
+        sketch name=pb_sk
+            rect p1=(0, -3) p2=(50, 3) mode=2p
+        endsketch
+        extrude profile=#pb_sk distance=14 mode=add
+    endpart
+
+    part name=Bay1_FrontTipBumper material="Rubber" color="#202226"
+        .translate = @vector(@($ch_front_len - 24), 0, 15)
+        sketch name=ftip_sk
+            rect p1=(0, @(-$tire_slot_width/2 + 4)) p2=(26, @($tire_slot_width/2 - 4)) mode=2p filletradius=3
+        endsketch
+        extrude profile=#ftip_sk distance=7 mode=add
+    endpart
+
+endassembly
+
+// --- BAY 2 UPPER MECHANISM (driven by $bay2_tilt_deg, stowed at 0 deg by default) ---
+assembly name=Bay2_Upper_Mechanism
+
+    child name=Bay2_GuideTrack key="EN.RHS50X30X3" span=1060
+        .rz = 90
+        .ry = 90
+        .translate = @vector($x_rear_post, $y_bay2, $z_rail_center)
+
+    part name=Bay2_DropperHangers material="GalvanizedSteel" qty=2
+        .translate = @vector($x_front_post, @($y_bay2 + @If($index==1, -19, 19)), @($z_rail_center - 15))
+        sketch name=hang_sk
+            rect p1=(-24, -4) p2=(24, 4) mode=2p
+        endsketch
+        extrude profile=#hang_sk distance=90 mode=add
+    endpart
+
+    part name=Bay2_SlidingCarriage material="GalvanizedSteel"
+        .translate = @vector($x_car_piv2, $y_bay2, $z_car_piv)
+        sketch name=run_sk
+            rect p1=(-220, @(-$tire_slot_width/2 - 44)) p2=(70, @($tire_slot_width/2 + 44)) mode=2p
+        endsketch
+        extrude profile=#run_sk distance=@($z_rail_center - 25 - $z_car_piv) mode=add
+        sketch name=cheek_l
+            rect p1=(-220, -23) p2=(70, -16) mode=2p
+        endsketch
+        extrude profile=#cheek_l distance=@($z_rail_center + 20 - $z_car_piv) mode=add
+        sketch name=cheek_r
+            rect p1=(-220, 16) p2=(70, 23) mode=2p
+        endsketch
+        extrude profile=#cheek_r distance=@($z_rail_center + 20 - $z_car_piv) mode=add
+    endpart
+
+endassembly
+
+assembly name=Bay2_Carriage_Hardware
+    .translate = @vector($x_car_piv2, $y_bay2, $z_car_piv)
+
+    part name=Bay2_ClevisLugs material="GalvanizedSteel" qty=2
+        .translate = @vector(0, @If($index==1, -($tire_slot_width/2 + 40), ($tire_slot_width/2 + 40)), -18)
+        sketch name=clev_sk
+            rect p1=(-22, -4) p2=(22, 4) mode=2p filletradius=3
+        endsketch
+        extrude profile=#clev_sk distance=63 mode=add
+    endpart
+
+    part name=Bay2_StowCushionPad material="Rubber" color="#202226"
+        .translate = @vector(45, 0, 22)
+        sketch name=cush_sk
+            rect p1=(-20, @(-$tire_slot_width/2 + 5)) p2=(20, @($tire_slot_width/2 - 5)) mode=2p filletradius=3
+        endsketch
+        extrude profile=#cush_sk distance=12 mode=add
+    endpart
+
+    child name=Bay2_GuideRollers key="IS.RD12" span=54 qty=2
+        .rx = -90
+        .translate = @vector(@If($index==1, -190, 40), -27, @($z_rail_center - $z_car_piv))
+
+    child name=Bay2_CarriagePivotPin key="IS.RD16" span=@($tire_slot_width + 96)
+        .rx = -90
+        .translate = @vector(0, @(-$tire_slot_width/2 - 48), 0)
+
+    child name=Bay2_PivotArm_L key="EN.RHS40X20X2P5" span=$arm_len
+        .rz = 90
+        .ry = @(90 + $arm_phi2)
+        .translate = @vector(0, @(-$tire_slot_width/2 - 24), 0)
+    child name=Bay2_PivotArm_R key="EN.RHS40X20X2P5" span=$arm_len
+        .rz = 90
+        .ry = @(90 + $arm_phi2)
+        .translate = @vector(0, @($tire_slot_width/2 + 24), 0)
+endassembly
+
+assembly name=Bay2_Upper_Tilting
+    .ry = $bay2_tilt_deg
+    .translate = @vector($x_ch_piv2, $y_bay2, $z_ch_piv2)
+
+    child name=Bay2_ChannelPivotPin key="IS.RD16" span=@($tire_slot_width + 72)
+        .rx = -90
+        .translate = @vector(0, @(-$tire_slot_width/2 - 36), 0)
+
+    part name=Bay2_ChannelSaddle material="GalvanizedSteel"
+        sketch name=sad_top
+            rect p1=(-70, @(-$tire_slot_width/2 - 14)) p2=(70, @($tire_slot_width/2 + 14)) mode=2p
+        endsketch
+        extrude profile=#sad_top distance=22 mode=add
+        sketch name=ear_l
+            rect p1=(-24, @(-$tire_slot_width/2 - 14)) p2=(24, @(-$tire_slot_width/2 - 6)) mode=2p
+        endsketch
+        extrude profile=#ear_l distance=-18 mode=add
+        sketch name=ear_r
+            rect p1=(-24, @($tire_slot_width/2 + 6)) p2=(24, @($tire_slot_width/2 + 14)) mode=2p
+        endsketch
+        extrude profile=#ear_r distance=-18 mode=add
+    endpart
+
+    part name=Bay2_UpperChannel material="PowderCoated" color="#D46A28"
+        .translate = ((0, 0, 22))
+        params ch_thk=3, ch_wall_h=52, ch_bend_r=4
+        sketch name=ch_sk
+            rect p1=(-$ch_rear_len, -$tire_slot_width/2) p2=($ch_front_len, $tire_slot_width/2) mode=2p
+        endsketch
+        sheetmetal name=ch_web profile=#ch_sk thickness=$ch_thk
+        flange name=ch_wall_f parent=#ch_web edge="faces.top[0].edges.front[0]" direction="up" angle=82 length=$ch_wall_h radius=$ch_bend_r
+        flange name=ch_wall_b parent=#ch_web edge="faces.top[0].edges.back[0]" direction="up" angle=82 length=$ch_wall_h radius=$ch_bend_r
+    endpart
+
+    child name=Bay2_UpperStopPost_L key="EN.CHS21P3X2P6" span=185
+        .translate = @vector(@(-$ch_rear_len + 22), @(-$tire_slot_width/2 - 14), 25)
+    child name=Bay2_UpperStopPost_R key="EN.CHS21P3X2P6" span=185
+        .translate = @vector(@(-$ch_rear_len + 22), @($tire_slot_width/2 + 14), 25)
+    child name=Bay2_UpperStopBar key="EN.CHS21P3X2P6" span=@($tire_slot_width + 48)
+        .rx = -90
+        .translate = @vector(@(-$ch_rear_len + 22), @(-$tire_slot_width/2 - 24), 210)
+
+    part name=Bay2_UpperRearBumper material="Rubber" color="#202226"
+        .translate = @vector(@(-$ch_rear_len + 32), 0, 58)
+        sketch name=rpad_sk
+            rect p1=(0, @(-$tire_slot_width/2 + 6)) p2=(20, @($tire_slot_width/2 - 6)) mode=2p filletradius=4
+        endsketch
+        extrude profile=#rpad_sk distance=130 mode=add
+    endpart
+
+    child name=Bay2_PullHandleBar key="EN.CHS21P3X2P6" span=@($tire_slot_width + 76)
+        .rx = -90
+        .translate = @vector(@($ch_front_len + 18), @(-$tire_slot_width/2 - 38), 10)
+
+    part name=Bay2_PullBrackets material="GalvanizedSteel" qty=2
+        .translate = @vector(@($ch_front_len - 25), @If($index==1, -($tire_slot_width/2 + 10), ($tire_slot_width/2 + 10)), 8)
+        sketch name=pb_sk
+            rect p1=(0, -3) p2=(50, 3) mode=2p
+        endsketch
+        extrude profile=#pb_sk distance=14 mode=add
+    endpart
+
+    part name=Bay2_FrontTipBumper material="Rubber" color="#202226"
+        .translate = @vector(@($ch_front_len - 24), 0, 15)
+        sketch name=ftip_sk
+            rect p1=(0, @(-$tire_slot_width/2 + 4)) p2=(26, @($tire_slot_width/2 - 4)) mode=2p filletradius=3
+        endsketch
+        extrude profile=#ftip_sk distance=7 mode=add
+    endpart
+
+endassembly
