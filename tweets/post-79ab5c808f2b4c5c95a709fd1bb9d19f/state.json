@@ -3,8 +3,17 @@
   "id": "post-79ab5c808f2b4c5c95a709fd1bb9d19f",
   "currentRevision": 2,
   "revisionHash": "1841d57536e8174333bbf4e8377e01f21e74e5380fb1cd5789b116442934d2d4",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "1841d57536e8174333bbf4e8377e01f21e74e5380fb1cd5789b116442934d2d4",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the cutaway, 4,680 mm loop and 26/18 bucket counts. The revised copy distinguishes bucket spacing from the fixed 20 mm chain pitch.",
+      "reviewedAt": "2026-12-28T06:44:38.1058475+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
