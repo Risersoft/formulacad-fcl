@@ -2299,6 +2299,28 @@
       "sortOrder": null,
       "series": "process",
       "featureOrder": null
+    },
+    "x-2136594306974588997": {
+      "env": "Assy",
+      "name": "Parametric Hinged Spice and Pantry Storage Cabinet Assembly",
+      "description": "Open the 480 mm pantry cabinet from 0 to 105 degrees to see three door trays swing past the adjustable shelves. At closure the trays leave 15 mm to the shelf fronts. Hinge and wall mounting details are simplified for layout study.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2136594306974588997-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2136594306974588997-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-28T00:12:23.3694381+00:00",
+      "sortOrder": null,
+      "series": "furniture",
+      "featureOrder": null
     }
   }
 }

@@ -1,0 +1,427 @@
+#Env Assembly
+
+// Primary user inputs
+param cab_w:number=480 input=true name="Cabinet Width" group="Carcass" unit="mm" min=400 max=720 step=10
+param cab_d:number=260 input=true name="Cabinet Depth" group="Carcass" unit="mm" min=220 max=360 step=10
+param cab_h:number=680 input=true name="Cabinet Height" group="Carcass" unit="mm" min=600 max=900 step=20
+param panel_thk:number=18 input=true name="Carcass Panel Thickness" group="Carcass" unit="mm" min=15 max=22 step=1
+param back_thk:number=6 input=true name="Back Panel Thickness" group="Carcass" unit="mm" min=5 max=10 step=1
+param door_open_deg:number=105 input=true name="Door Open Angle" group="Configuration" unit="deg" min=0 max=105 step=15
+
+// Derived carcass & rabbet dimensions (datum at bottom-left-rear outer corner 0,0,0)
+params back_recess=18, rabbet_d=@($panel_thk / 2), back_pocket_d=@($back_recess + $back_thk)
+params inner_w=@($cab_w - 2 * $panel_thk), inner_h=@($cab_h - 2 * $panel_thk)
+params board_w=@($cab_w - 2 * $rabbet_d), back_w=@($cab_w - 2 * $rabbet_d), back_h=@($cab_h - 2 * $rabbet_d)
+
+// French-cleat wall batten dimensions (nested inside 18 mm rear pocket behind back panel)
+params cleat_h=70, cleat_wall_gap=2
+params cleat_cab_top_z=@($cab_h - $rabbet_d), cleat_hook_z=@($cleat_cab_top_z - $cleat_h)
+params cleat_wall_bot_z=@($cleat_hook_z - ($cleat_h - $back_recess))
+
+// Inset door & uniform 2.5 mm perimeter reveal
+params door_reveal=2.5, door_thk=20, door_stile_w=55, door_panel_thk=8
+params door_w=@($inner_w - 2 * $door_reveal), door_h=@($inner_h - 2 * $door_reveal)
+params door_left_x=@($panel_thk + $door_reveal), door_bot_z=@($panel_thk + $door_reveal)
+params door_inner_y=@($cab_d - $door_thk)
+
+// Shared vertical hinge pivot axis & twin concealed cup hinge geometry
+params hinge_piv_x=@($panel_thk + 1.5), hinge_piv_y=@($cab_d + 2.0)
+params dx_left=@($door_left_x - $hinge_piv_x), dy_front=@($cab_d - $hinge_piv_y), dy_back=@($door_inner_y - $hinge_piv_y)
+params dz_bot=$door_bot_z, dz_top=@($door_bot_z + $door_h)
+params hinge_z_bot=105, hinge_z_top=@($cab_h - 105), hinge_span_z=@($cab_h - 210)
+params hinge_cup_r=17.5, hinge_cup_depth=12, hinge_cup_offset_x=22.0
+params hinge_plate_y=@($cab_d - 64), hinge_arm_y0=@($cab_d - 56), hinge_arm_y1=@($cab_d - $door_thk - 3), hinge_arm_y2=@($cab_d - $door_thk - 6)
+
+// Door-mounted shallow guard-rail spice trays (3 tiers inside door frame)
+params tray_depth=65, tray_thk=10, tray_cheek_h=58, tray_rail_z0=36, tray_rail_h=18
+params tray_x_min_d=@($dx_left + 49), tray_x_max_d=@($dx_left + $door_w - 49)
+params tray_w=@($tray_x_max_d - $tray_x_min_d)
+params tray_z_start=@($dz_bot + $door_stile_w + 30)
+params tray_z_pitch=@Min(180, ($door_h - 2 * $door_stile_w - 118) / 2)
+
+// Explicit clearance checks: closed tray setback & door-rack swing arc vs. interior shelves
+params tray_back_y=@($door_inner_y - $tray_depth)
+params shelf_clearance=15
+params shelf_front_y=@($tray_back_y - $shelf_clearance)
+params shelf_d=@($shelf_front_y - $back_pocket_d)
+params shelf_side_gap=1.0, shelf_w=@($inner_w - 2 * $shelf_side_gap), shelf_thk=18
+params tray_arc_max_x=@($hinge_piv_x + @Sqrt(@Power($tray_x_max_d, 2) + @Power($tray_back_y - $hinge_piv_y, 2)))
+params right_wall_clearance=@(($cab_w - $panel_thk) - $tray_arc_max_x)
+
+// 32 mm line-bore shelf pin array (14 rows) & 3 adjustable shelf elevations
+params pin_hole_count=14, pin_pitch=32, pin_z_start=128, pin_hole_r=2.5, pin_hole_depth=12
+params pin_r=2.4, pin_len=20, pin_embed=10
+params pin_rear_y=@($back_pocket_d + 28), pin_front_y=@($shelf_front_y - 28)
+params shelf_1_hole=2, shelf_hole_step=5
+params pin_z_1=@($pin_z_start + ($shelf_1_hole - 1) * $pin_pitch)
+params shelf_step_z=@($shelf_hole_step * $pin_pitch)
+
+// ============================================================================
+// GROUP 1: RABBETED CARCASS BOX & FRENCH-CLEAT WALL BATTEN
+// ============================================================================
+
+assembly name=WallCabinet
+    .rz = -115
+part name=LeftSidePanel material="Oak" color="#A88456"
+    .rx = 90
+    .rz = -90
+    .translate = (($panel_thk, $cab_d, 0))
+
+    sketch name=side_base
+        rect mode=2p p1=(0, 0) p2=($cab_d, $cab_h)
+    endsketch
+    extrude profile=#side_base distance=$panel_thk mode=add
+
+    sketch name=rear_rabbet
+        rect mode=2p p1=($cab_d - $back_pocket_d, -1) p2=($cab_d + 1, $cab_h + 1)
+    endsketch
+    extrude profile=#rear_rabbet distance=$rabbet_d mode=cut
+
+    sketch name=bot_rabbet
+        rect mode=2p p1=(-1, -1) p2=($cab_d + 1, $panel_thk)
+    endsketch
+    extrude profile=#bot_rabbet distance=$rabbet_d mode=cut
+
+    sketch name=top_rabbet
+        rect mode=2p p1=(-1, $cab_h - $panel_thk) p2=($cab_d + 1, $cab_h + 1)
+    endsketch
+    extrude profile=#top_rabbet distance=$rabbet_d mode=cut
+
+    sketch name=pin_holes
+        circle mode=cr c=($cab_d - $pin_rear_y, $pin_z_start + ($index - 1) * $pin_pitch) r=$pin_hole_r qty=$pin_hole_count
+        circle mode=cr c=($cab_d - $pin_front_y, $pin_z_start + ($index - 1) * $pin_pitch) r=$pin_hole_r qty=$pin_hole_count
+    endsketch
+    extrude profile=#pin_holes distance=$pin_hole_depth mode=cut
+endpart
+
+part name=RightSidePanel material="Oak" color="#A88456"
+    .rx = 90
+    .rz = 90
+    .translate = (($cab_w - $panel_thk, 0, 0))
+
+    sketch name=side_base
+        rect mode=2p p1=(0, 0) p2=($cab_d, $cab_h)
+    endsketch
+    extrude profile=#side_base distance=$panel_thk mode=add
+
+    sketch name=rear_rabbet
+        rect mode=2p p1=(-1, -1) p2=($back_pocket_d, $cab_h + 1)
+    endsketch
+    extrude profile=#rear_rabbet distance=$rabbet_d mode=cut
+
+    sketch name=bot_rabbet
+        rect mode=2p p1=(-1, -1) p2=($cab_d + 1, $panel_thk)
+    endsketch
+    extrude profile=#bot_rabbet distance=$rabbet_d mode=cut
+
+    sketch name=top_rabbet
+        rect mode=2p p1=(-1, $cab_h - $panel_thk) p2=($cab_d + 1, $cab_h + 1)
+    endsketch
+    extrude profile=#top_rabbet distance=$rabbet_d mode=cut
+
+    sketch name=pin_holes
+        circle mode=cr c=($pin_rear_y, $pin_z_start + ($index - 1) * $pin_pitch) r=$pin_hole_r qty=$pin_hole_count
+        circle mode=cr c=($pin_front_y, $pin_z_start + ($index - 1) * $pin_pitch) r=$pin_hole_r qty=$pin_hole_count
+    endsketch
+    extrude profile=#pin_holes distance=$pin_hole_depth mode=cut
+endpart
+
+part name=BottomBoard material="Oak" color="#A88456"
+    .rx = 180
+    .translate = (($rabbet_d, $cab_d, $panel_thk))
+
+    sketch name=board_base
+        rect mode=2p p1=(0, 0) p2=($board_w, $cab_d)
+    endsketch
+    extrude profile=#board_base distance=$panel_thk mode=add
+
+    sketch name=rear_rabbet
+        rect mode=2p p1=(-1, $cab_d - $back_pocket_d) p2=($board_w + 1, $cab_d + 1)
+    endsketch
+    extrude profile=#rear_rabbet distance=$rabbet_d mode=cut
+endpart
+
+part name=TopBoard material="Oak" color="#A88456"
+    .translate = (($rabbet_d, 0, $cab_h - $panel_thk))
+
+    sketch name=board_base
+        rect mode=2p p1=(0, 0) p2=($board_w, $cab_d)
+    endsketch
+    extrude profile=#board_base distance=$panel_thk mode=add
+
+    sketch name=rear_rabbet
+        rect mode=2p p1=(-1, -1) p2=($board_w + 1, $back_pocket_d)
+    endsketch
+    extrude profile=#rear_rabbet distance=$rabbet_d mode=cut
+endpart
+
+part name=BackPanel material="Plywood" color="#F7E7CC"
+    .rx = 90
+    .translate = (($rabbet_d, $back_pocket_d, $rabbet_d))
+
+    sketch name=back_base
+        rect mode=2p p1=(0, 0) p2=($back_w, $back_h)
+    endsketch
+    extrude profile=#back_base distance=$back_thk mode=add
+endpart
+
+part name=CabinetCleat material="Oak" color="#A88456"
+    .rx = 90
+    .rz = 90
+    .translate = (($panel_thk, 0, 0))
+
+    sketch name=cleat_prof
+        pline pointlist=[(0, $cleat_hook_z), ($back_recess, $cleat_hook_z + $back_recess), ($back_recess, $cleat_cab_top_z), (0, $cleat_cab_top_z)] closed=true
+    endsketch
+    extrude profile=#cleat_prof distance=$inner_w mode=add
+endpart
+
+part name=WallCleatBatten material="Plywood" color="#F7E7CC"
+    .rx = 90
+    .rz = 90
+    .translate = (($panel_thk + $cleat_wall_gap, 0, 0))
+
+    sketch name=wall_cleat_prof
+        pline pointlist=[(0, $cleat_wall_bot_z), ($back_recess, $cleat_wall_bot_z), ($back_recess, $cleat_hook_z + $back_recess), (0, $cleat_hook_z)] closed=true
+    endsketch
+    extrude profile=#wall_cleat_prof distance=@($inner_w - 2 * $cleat_wall_gap) mode=add
+endpart
+
+// ============================================================================
+// GROUP 2: THREE ADJUSTABLE INTERIOR SHELVES & 12 BRUSHED BRASS SHELF PINS
+// ============================================================================
+
+part name=InteriorShelf qty=3 material="Oak" color="#A88456"
+    .translate = (($panel_thk + $shelf_side_gap, $back_pocket_d, $pin_z_1 + $pin_r + ($index - 1) * $shelf_step_z))
+
+    sketch name=shelf_base
+        rect mode=2p p1=(0, 0) p2=($shelf_w, $shelf_d)
+    endsketch
+    extrude profile=#shelf_base distance=$shelf_thk mode=add
+endpart
+
+part name=ShelfPinLeftRear qty=3 material="Brass" color="#D9A84C"
+    .ry = 90
+    .translate = (($panel_thk - $pin_embed, $pin_rear_y, $pin_z_1 + ($index - 1) * $shelf_step_z))
+    cylinder r=$pin_r h=$pin_len
+endpart
+
+part name=ShelfPinLeftFront qty=3 material="Brass" color="#D9A84C"
+    .ry = 90
+    .translate = (($panel_thk - $pin_embed, $pin_front_y, $pin_z_1 + ($index - 1) * $shelf_step_z))
+    cylinder r=$pin_r h=$pin_len
+endpart
+
+part name=ShelfPinRightRear qty=3 material="Brass" color="#D9A84C"
+    .ry = -90
+    .translate = (($cab_w - $panel_thk + $pin_embed, $pin_rear_y, $pin_z_1 + ($index - 1) * $shelf_step_z))
+    cylinder r=$pin_r h=$pin_len
+endpart
+
+part name=ShelfPinRightFront qty=3 material="Brass" color="#D9A84C"
+    .ry = -90
+    .translate = (($cab_w - $panel_thk + $pin_embed, $pin_front_y, $pin_z_1 + ($index - 1) * $shelf_step_z))
+    cylinder r=$pin_r h=$pin_len
+endpart
+
+// ============================================================================
+// GROUP 4A: TWIN CONCEALED CUP HINGES - CARCASS PLATES, ARMS & PIVOT PINS
+// ============================================================================
+
+part name=HingeCarcassPlate qty=2 material="StainlessSteel" color="#C9C5BC"
+    .translate = (($panel_thk, $hinge_plate_y, $hinge_z_bot - 24 + ($index - 1) * $hinge_span_z))
+
+    sketch name=plate_base
+        rect mode=2p p1=(0, 0) p2=(4, 38)
+    endsketch
+    extrude profile=#plate_base distance=48 mode=add
+endpart
+
+part name=HingeCarcassArm qty=2 material="StainlessSteel" color="#C9C5BC"
+    .translate = ((0, 0, $hinge_z_bot - 5 + ($index - 1) * $hinge_span_z))
+
+    sketch name=arm_base
+        pline pointlist=[($panel_thk + 2, $hinge_arm_y0), ($panel_thk + 8, $hinge_arm_y0), ($panel_thk + 8, $hinge_arm_y1), ($hinge_piv_x + 0.7, $hinge_arm_y1), ($hinge_piv_x + 0.7, $hinge_piv_y), ($hinge_piv_x - 1.1, $hinge_piv_y), ($hinge_piv_x - 1.1, $hinge_arm_y2), ($panel_thk + 2, $hinge_arm_y2)] closed=true
+    endsketch
+    extrude profile=#arm_base distance=10 mode=add
+
+    sketch name=arm_knuckle
+        circle mode=cr c=($hinge_piv_x, $hinge_piv_y) r=2.0
+    endsketch
+    extrude profile=#arm_knuckle distance=10 mode=add
+endpart
+
+part name=HingePivotPin qty=2 material="StainlessSteel" color="#C9C5BC"
+    .translate = (($hinge_piv_x, $hinge_piv_y, $hinge_z_bot - 12 + ($index - 1) * $hinge_span_z))
+    cylinder r=1.5 h=24
+endpart
+
+// ============================================================================
+// GROUPS 3 & 4B: HINGED INSET DOOR, PULL, DOOR CUPS/CLEVIS & SPICE TRAYS
+// Rotates rigidly around shared vertical pivot axis (hinge_piv_x, hinge_piv_y)
+// ============================================================================
+
+assembly name=DoorAssembly
+    .rz = $door_open_deg
+    .translate = (($hinge_piv_x, $hinge_piv_y, 0))
+
+    // Door frame stiles & rails (NaturalWhiteOak)
+    part name=DoorLeftStile material="Oak" color="#A88456"
+        .rx = 90
+        .rz = 180
+        .translate = (($dx_left + $door_stile_w, $dy_back, $dz_bot))
+
+        sketch name=stile_base
+            rect mode=2p p1=(0, 0) p2=($door_stile_w, $door_h)
+        endsketch
+        extrude profile=#stile_base distance=$door_thk mode=add
+
+        sketch name=cup_bores
+            circle mode=cr c=($door_stile_w - $hinge_cup_offset_x, $hinge_z_bot - $dz_bot) r=$hinge_cup_r
+            circle mode=cr c=($door_stile_w - $hinge_cup_offset_x, $hinge_z_top - $dz_bot) r=$hinge_cup_r
+        endsketch
+        extrude profile=#cup_bores distance=$hinge_cup_depth mode=cut
+    endpart
+
+    part name=DoorRightStile material="Oak" color="#A88456"
+        .translate = (($dx_left + $door_w - $door_stile_w, $dy_back, $dz_bot))
+
+        sketch name=stile_base
+            rect mode=2p p1=(0, 0) p2=($door_stile_w, $door_thk)
+        endsketch
+        extrude profile=#stile_base distance=$door_h mode=add
+    endpart
+
+    part name=DoorBottomRail material="Oak" color="#A88456"
+        .translate = (($dx_left + $door_stile_w, $dy_back, $dz_bot))
+
+        sketch name=rail_base
+            rect mode=2p p1=(0, 0) p2=($door_w - 2 * $door_stile_w, $door_thk)
+        endsketch
+        extrude profile=#rail_base distance=$door_stile_w mode=add
+    endpart
+
+    part name=DoorTopRail material="Oak" color="#A88456"
+        .translate = (($dx_left + $door_stile_w, $dy_back, $dz_top - $door_stile_w))
+
+        sketch name=rail_base
+            rect mode=2p p1=(0, 0) p2=($door_w - 2 * $door_stile_w, $door_thk)
+        endsketch
+        extrude profile=#rail_base distance=$door_stile_w mode=add
+    endpart
+
+    part name=DoorCenterPanel material="Oak" color="#A88456"
+        .translate = (($dx_left + $door_stile_w, $dy_back + ($door_thk - $door_panel_thk) / 2, $dz_bot + $door_stile_w))
+
+        sketch name=panel_base
+            rect mode=2p p1=(0, 0) p2=($door_w - 2 * $door_stile_w, $door_panel_thk)
+        endsketch
+        extrude profile=#panel_base distance=@($door_h - 2 * $door_stile_w) mode=add
+    endpart
+
+    // BrushedBrass Bar Pull on right stile
+    part name=BrassPullStandoff qty=2 material="Brass" color="#D9A84C"
+        .rx = -90
+        .translate = (($dx_left + $door_w - $door_stile_w / 2, $dy_front, $dz_bot + 127.5 + ($index - 1) * 124))
+        cylinder r=5 h=26
+    endpart
+
+    part name=BrassPullBar material="Brass" color="#D9A84C"
+        .translate = (($dx_left + $door_w - $door_stile_w / 2, $dy_front + 31, $dz_bot + 109.5))
+        cylinder r=6 h=160
+    endpart
+
+    // Twin Concealed Cup Hinges - Door cups, flanges & upper/lower clevis ears (SatinNickel)
+    part name=HingeDoorCup qty=2 material="StainlessSteel" color="#C9C5BC"
+        .rx = -90
+        .translate = (($dx_left + $hinge_cup_offset_x, $dy_back, $hinge_z_bot + ($index - 1) * $hinge_span_z))
+        cylinder r=$hinge_cup_r h=$hinge_cup_depth
+    endpart
+
+    part name=HingeDoorFlange qty=2 material="StainlessSteel" color="#C9C5BC"
+        .translate = (($dx_left + 1.5, $dy_back - 2.0, $hinge_z_bot - 22 + ($index - 1) * $hinge_span_z))
+
+        sketch name=flange_base
+            rect mode=2p p1=(0, 0) p2=(41, 2.0)
+        endsketch
+        extrude profile=#flange_base distance=44 mode=add
+    endpart
+
+    part name=HingeDoorClevisTop qty=2 material="StainlessSteel" color="#C9C5BC"
+        .translate = ((0, 0, $hinge_z_bot + 5.5 + ($index - 1) * $hinge_span_z))
+
+        sketch name=clevis_arm
+            pline pointlist=[(-1.1, 0), (0.7, 0), (0.7, $dy_back - 0.1), (38, $dy_back - 0.1), (38, $dy_back - 2.0), (-1.1, $dy_back - 2.0)] closed=true
+        endsketch
+        extrude profile=#clevis_arm distance=5.0 mode=add
+
+        sketch name=clevis_boss
+            circle mode=cr c=(0, 0) r=2.0
+        endsketch
+        extrude profile=#clevis_boss distance=5.0 mode=add
+    endpart
+
+    part name=HingeDoorClevisBot qty=2 material="StainlessSteel" color="#C9C5BC"
+        .translate = ((0, 0, $hinge_z_bot - 10.5 + ($index - 1) * $hinge_span_z))
+
+        sketch name=clevis_arm
+            pline pointlist=[(-1.1, 0), (0.7, 0), (0.7, $dy_back - 0.1), (38, $dy_back - 0.1), (38, $dy_back - 2.0), (-1.1, $dy_back - 2.0)] closed=true
+        endsketch
+        extrude profile=#clevis_arm distance=5.0 mode=add
+
+        sketch name=clevis_boss
+            circle mode=cr c=(0, 0) r=2.0
+        endsketch
+        extrude profile=#clevis_boss distance=5.0 mode=add
+    endpart
+
+    // Three Door-Mounted Shallow Guard-Rail Spice Trays (WarmBirchPly)
+    part name=SpiceTrayCheekLeft qty=3 material="Plywood" color="#F7E7CC"
+        .translate = (($tray_x_min_d, $dy_back - $tray_depth, $tray_z_start + ($index - 1) * $tray_z_pitch))
+
+        sketch name=cheek_base
+            rect mode=2p p1=(0, 0) p2=($tray_thk, $tray_depth)
+        endsketch
+        extrude profile=#cheek_base distance=$tray_cheek_h mode=add
+    endpart
+
+    part name=SpiceTrayCheekRight qty=3 material="Plywood" color="#F7E7CC"
+        .translate = (($tray_x_max_d - $tray_thk, $dy_back - $tray_depth, $tray_z_start + ($index - 1) * $tray_z_pitch))
+
+        sketch name=cheek_base
+            rect mode=2p p1=(0, 0) p2=($tray_thk, $tray_depth)
+        endsketch
+        extrude profile=#cheek_base distance=$tray_cheek_h mode=add
+    endpart
+
+    part name=SpiceTrayFloor qty=3 material="Plywood" color="#F7E7CC"
+        .translate = (($tray_x_min_d + $tray_thk, $dy_back - $tray_depth, $tray_z_start + ($index - 1) * $tray_z_pitch))
+
+        sketch name=floor_base
+            rect mode=2p p1=(0, 0) p2=($tray_w - 2 * $tray_thk, $tray_depth)
+        endsketch
+        extrude profile=#floor_base distance=$tray_thk mode=add
+    endpart
+
+    part name=SpiceTrayGuardRail qty=3 material="Plywood" color="#F7E7CC"
+        .translate = (($tray_x_min_d + $tray_thk, $dy_back - $tray_depth, $tray_z_start + $tray_rail_z0 + ($index - 1) * $tray_z_pitch))
+
+        sketch name=rail_base
+            rect mode=2p p1=(0, 0) p2=($tray_w - 2 * $tray_thk, $tray_thk)
+        endsketch
+        extrude profile=#rail_base distance=$tray_rail_h mode=add
+    endpart
+
+    part name=SpiceTrayBackRail qty=3 material="Plywood" color="#F7E7CC"
+        .translate = (($tray_x_min_d + $tray_thk, $dy_back - 8, $tray_z_start + $tray_thk + ($index - 1) * $tray_z_pitch))
+
+        sketch name=back_rail_base
+            rect mode=2p p1=(0, 0) p2=($tray_w - 2 * $tray_thk, 8)
+        endsketch
+        extrude profile=#back_rail_base distance=22 mode=add
+    endpart
+
+endassembly
+
+endassembly
+
