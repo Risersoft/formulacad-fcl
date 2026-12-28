@@ -3,8 +3,17 @@
   "id": "post-f103f98b66af423288cc0baf1afa0478",
   "currentRevision": 1,
   "revisionHash": "44cc29f93fb7c9e7aa0b63c16a38aff6c2a463250e48b4a07a9c1fd4a279f98b",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "44cc29f93fb7c9e7aa0b63c16a38aff6c2a463250e48b4a07a9c1fd4a279f98b",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the sash, meeting rails and parting beads in the preview and the 0\u2013500 mm lower sash travel in the FCL. Hardware is simplified.",
+      "reviewedAt": "2026-12-28T06:45:44.7319954+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
