@@ -2409,6 +2409,28 @@
       "sortOrder": null,
       "series": "consumer",
       "featureOrder": null
+    },
+    "bw-f716e19b8b8909dd0794b93354315c91": {
+      "env": "Assy",
+      "name": "Parametric Two-Tier Bicycle Parking Rack Assembly",
+      "description": "Model a modular two-bay, two-tier bicycle parking rack Assembly comprising bolted steel upright stanchions, floor anchor baseplates, lower wheel troughs, and an upper sliding-and-tilting wheel channel carried on twin pivot arms with a rear wheel stop. Parameterize bay_pitch (380 to 450 mm), tire_slot_width (55 to 75 mm), stanchion_height, and upper_tilt_deg (0 deg stowed vs. 28 deg deployed) to check lower-rack handlebar clearance, ground reach, and staggered bay alignment. Suggest galvanized steel stanchions, powder-coated wheel troughs, and dark rubberized bumper pads. Geometric layout and clearance study only, without structural load, anchor pullout, or lift-assist force verification.",
+      "markdown": null,
+      "file": "Samples/FCL/bw-f716e19b8b8909dd0794b93354315c91-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/bw-f716e19b8b8909dd0794b93354315c91-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-28T05:21:04.5309797+00:00",
+      "sortOrder": null,
+      "series": "infrastructure",
+      "featureOrder": null
     }
   }
 }
