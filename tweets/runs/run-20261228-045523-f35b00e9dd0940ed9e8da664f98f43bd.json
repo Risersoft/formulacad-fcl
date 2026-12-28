@@ -4,31 +4,61 @@
   "continuedFromRunId": "run-20261227-203000-fe6af6b3514b41b7b50b91004b2bb14e",
   "continuedFromRevision": 0,
   "id": "run-20261228-045523-f35b00e9dd0940ed9e8da664f98f43bd",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-28T04:55:23.2926287+00:00",
   "startedAt": "2026-12-28T05:11:33.4529873+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-28T05:11:33.9234714+00:00",
+  "finishedAt": "2026-12-28T05:17:20.4816913+00:00",
+  "updatedAt": "2026-12-28T05:17:20.575389+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
   "candidatesRead": 0,
   "candidatesConsidered": 0,
   "selectedSourceId": "bw-item/two-tier-bike-rack",
-  "selectionReason": "",
+  "selectionReason": "BOMwiki entries do not report public engagement metrics, so selection is based on clear physical construction, multi-component mechanical interest, and underrepresented infrastructure focus. Addresses an everyday urban storage assembly with rich geometric clearance tradeoffs.",
   "bundledSamplesChecked": 0,
   "gallerySamplesChecked": 0,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
+  "sampleSelectionReason": "No bicycle storage rack or staggered two-tier parking bay exists in the catalog or recent proposals, and it differs distinctly from prior bicycle frame, saddle, and crankset component models as well as industrial roller conveyors.",
+  "hashtags": [
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2137228262979830046"
+      ],
+      "lastSeen": "2026-12-27T20:46:11.4634299+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0164163498236602
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2137228262979830046"
+      ],
+      "lastSeen": "2026-12-27T20:46:11.4634299+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0164163498176186
+    },
+    {
+      "tag": "#MCP",
+      "sourceIds": [
+        "2137228262979830046"
+      ],
+      "lastSeen": "2026-12-27T20:46:11.4634299+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0164163498120804
+    }
+  ],
+  "proposalIds": [
+    "bw-f716e19b8b8909dd0794b93354315c91"
+  ],
   "readsReserved": 0,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 13,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 0.682968750,
+  "admittedAt": "2026-12-28T05:11:34.3220837+00:00",
+  "admissionDay": "2026-12-28",
   "failure": ""
 }
