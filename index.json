@@ -2387,6 +2387,28 @@
       "sortOrder": null,
       "series": "furniture",
       "featureOrder": null
+    },
+    "x-2137233161956249814": {
+      "env": "Assy",
+      "name": "Parametric E-Paper Reader Multi-Layer Case Assembly",
+      "description": "Create a multi-component Assembly for a stacked 3D-printable e-paper reader case sized around a nominal 7.5-inch display envelope (170 x 111 mm active window). Include a chamfered front bezel, a mid display-retention spacer with ribbon pass-through slot, a microcontroller carrier tray with cylindrical PCB standoffs and side USB/SD cutouts, a snap-fit rear backplate, and a four-button tactile side bar. Parameterize window_w, window_h, wall_thickness (2.4 mm), bezel_lip, and fit_clearance (0.25 mm) so makers can scale tolerances for different printers or display revisions. Suggest matte slate PLA outer shells with natural translucent mid-spacer and contrasting ABS button caps. Layout and print-clearance model only, without drop or ingress protection claims.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2137233161956249814-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2137233161956249814-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-28T05:20:17.6115912+00:00",
+      "sortOrder": null,
+      "series": "consumer",
+      "featureOrder": null
     }
   }
 }
