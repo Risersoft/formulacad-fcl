@@ -3,7 +3,7 @@
   "id": "gh-sheetmetal-643",
   "currentRevision": 2,
   "revisionHash": "2062c171ea143ff2113ed64eb9e13bb64ea8a7a88057d907a45a2388e9a8b1d9",
-  "status": "publishing",
+  "status": "published",
   "reviews": [
     {
       "revision": 1,
@@ -47,11 +47,12 @@
         "id": "cf2ceca633554b3abaaecf70f133a6e1",
         "revision": 2,
         "revisionHash": "2062c171ea143ff2113ed64eb9e13bb64ea8a7a88057d907a45a2388e9a8b1d9",
-        "status": "publishing",
+        "status": "published",
+        "postAttempted": true,
         "startedAt": "2026-12-28T08:30:25.3274707+00:00",
-        "completedAt": null,
-        "postId": "",
-        "postUrl": "",
+        "completedAt": "2026-12-28T08:30:44.8457285+00:00",
+        "postId": "2137466265258336663",
+        "postUrl": "https://x.com/i/web/status/2137466265258336663",
         "error": ""
       }
     ]
