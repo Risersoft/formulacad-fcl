@@ -2321,6 +2321,28 @@
       "sortOrder": null,
       "series": "furniture",
       "featureOrder": null
+    },
+    "se-25877": {
+      "env": "Assy",
+      "name": "Parametric Cutaway Centrifugal Bucket Elevator Assembly",
+      "description": "Follow the bucket chain from the boot to the discharge chute through the open casing. Switching pitch from 180 to 260 mm changes the 4680 mm loop from 26 buckets to 18 and the straight-run gap from 80 to 120 mm. Layout study only. Flow and chain loads are untested.",
+      "markdown": null,
+      "file": "Samples/FCL/se-25877-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/se-25877-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-28T00:12:59.9996794+00:00",
+      "sortOrder": null,
+      "series": "machinery",
+      "featureOrder": null
     }
   }
 }

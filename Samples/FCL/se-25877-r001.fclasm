@@ -1,0 +1,897 @@
+#Env Assembly
+
+// Cutaway Vertical Centrifugal Bucket Elevator - Kinematic & Packaging Concept
+// Coordinate Datum: Z=0 under Boot Base Flange, +Z vertical centerline (1800 mm shaft-to-shaft),
+// -X intake hopper, +X 45-deg discharge chute, Y-axis sprockets and shafts.
+
+param bucket_pitch_mm:number=180 input=true name="Bucket Pitch" group="Configuration" unit="mm" choices=[[180,"180 mm (Dense / Compact)"],[260,"260 mm (Coarse / Wide-Mouth)"]] order=1
+
+// Loop & Sprocket Kinematics (exact LCM multiple: 4680 mm = 26 x 180 = 18 x 260 = 234 x 20)
+params H_shaft=1800, Z_tail=400
+params Z_head=@($Z_tail + $H_shaft)
+params loop_len=4680, chain_pitch=20, arc_len=540, vert_links=90, arc_links=27
+params Rp=@($arc_len / @Pi())
+params s_ret_start=@($H_shaft + $arc_len)
+params s_tail_start=@($s_ret_start + $H_shaft)
+
+// Configuration-Driven Bucket & Casing Sizing
+params is_dense=@($bucket_pitch_mm <= 200)
+params n_buckets=@($loop_len / $bucket_pitch_mm)
+params bucket_proj=@If($is_dense, 115, 165)
+params bucket_w=@If($is_dense, 170, 210)
+params bucket_h=@If($is_dense, 100, 140)
+
+params leg_inner_x=128
+params leg_outer_x=@If($is_dense, 330, 400)
+params leg_depth=@($leg_outer_x - $leg_inner_x)
+params casing_half_y=@If($is_dense, 110, 140)
+
+params thk_wall=3, thk_base=10, thk_bucket=2.5
+params Z_boot_top=640, Z_head_bot=1940
+params leg_h=@($Z_head_bot - $Z_boot_top)
+params boot_h=@($Z_boot_top - $thk_base)
+params Z_hood_top=@($Z_head + 182 + $bucket_proj + 56)
+params head_h=@($Z_hood_top - $Z_head_bot)
+
+params boot_base_x=@($leg_outer_x + 55)
+params boot_base_y=@($casing_half_y + 45)
+params intake_half_w=@($casing_half_y - 38)
+params chute_half_w=@($casing_half_y - 12)
+params shaft_d=45, shaft_r=22.5
+params boot_shaft_half_y=@($casing_half_y + 52)
+params head_shaft_y0=@(-($casing_half_y + 92))
+params head_shaft_y1=@($casing_half_y + 135)
+
+// ============================================================================
+// GROUP 1: LOWER BOOT HOUSING (Z = 0 .. 640 mm)
+// ============================================================================
+
+part name=Boot_BaseFlange material="PowderCoated" color="#1E5AA8"
+    sketch name=BaseSk
+        rect mode=2p point1=(-$boot_base_x, -$boot_base_y) point2=($boot_base_x, $boot_base_y)
+    endsketch
+    sheetmetal name=BasePanel profile=#BaseSk thickness=$thk_base
+    sketch name=BaseCutSk
+        circle mode=cr c=(@(-$boot_base_x + 24), @(-$boot_base_y + 20)) r=9
+        circle mode=cr c=(@($boot_base_x - 24), @(-$boot_base_y + 20)) r=9
+        circle mode=cr c=(@(-$boot_base_x + 24), @($boot_base_y - 20)) r=9
+        circle mode=cr c=(@($boot_base_x - 24), @($boot_base_y - 20)) r=9
+    endsketch
+    extrude profile=#BaseCutSk distance=@(-$thk_base) mode=cut panel=#BasePanel
+    flange name=FootFlangeL parent=#BasePanel edge="faces.top[0].edges.left[0]" direction="up" angle=90 radius=10 length=35 kfactor=0.5
+    flange name=FootFlangeR parent=#BasePanel edge="faces.top[0].edges.right[0]" direction="up" angle=90 radius=10 length=35 kfactor=0.5
+endpart
+
+part name=Boot_AnchorBolt_FL material="StainlessSteel" color="#D2D8DC"
+    .translate = ((-$boot_base_x + 24, -$boot_base_y + 20, 0))
+    cylinder radius=8 height=22
+endpart
+
+part name=Boot_AnchorBolt_FR material="StainlessSteel" color="#D2D8DC"
+    .translate = (($boot_base_x - 24, -$boot_base_y + 20, 0))
+    cylinder radius=8 height=22
+endpart
+
+part name=Boot_AnchorBolt_RL material="StainlessSteel" color="#D2D8DC"
+    .translate = ((-$boot_base_x + 24, $boot_base_y - 20, 0))
+    cylinder radius=8 height=22
+endpart
+
+part name=Boot_AnchorBolt_RR material="StainlessSteel" color="#D2D8DC"
+    .translate = (($boot_base_x - 24, $boot_base_y - 20, 0))
+    cylinder radius=8 height=22
+endpart
+
+// Standard library channel skids (EN.UPN80: span=1000 mm along X, Z=0..80 mm)
+child name=Boot_SkidRail_Rear key="EN.UPN80"
+    .rz = -90
+    .ry = 90
+    .translate = ((-500, $boot_base_y + 22.5, 40))
+
+child name=Boot_SkidRail_Front key="EN.UPN80"
+    .rz = 90
+    .ry = 90
+    .translate = ((-500, -($boot_base_y + 22.5), 40))
+
+part name=Boot_RearWall material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .translate = ((0, $casing_half_y + $thk_wall, $thk_base))
+    sketch name=BootRearSk
+        rect mode=2p point1=(-$leg_outer_x, 0) point2=($leg_outer_x, $boot_h)
+    endsketch
+    sheetmetal name=BasePanel profile=#BootRearSk thickness=$thk_wall
+    flange name=BotFlange parent=#BasePanel edge="faces.top[0].edges.front[0]" direction="up" angle=90 radius=3 length=28 kfactor=0.5
+    flange name=TopFlange parent=#BasePanel edge="faces.top[0].edges.back[0]" direction="down" angle=90 radius=3 length=28 kfactor=0.5
+endpart
+
+part name=Boot_LeftWall material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .rz = 90
+    .translate = ((-$leg_outer_x - $thk_wall, 0, $thk_base))
+    sketch name=BootLeftSk
+        rect mode=2p point1=(-$casing_half_y, 0) point2=($casing_half_y, $boot_h)
+    endsketch
+    sheetmetal name=BasePanel profile=#BootLeftSk thickness=$thk_wall
+    sketch name=IntakeCutSk
+        rect mode=2p point1=(-$intake_half_w, 230) point2=($intake_half_w, 450)
+    endsketch
+    extrude profile=#IntakeCutSk distance=@(-$thk_wall) mode=cut panel=#BasePanel
+    flange name=FrontLip parent=#BasePanel edge="faces.top[0].edges.left[0]" direction="up" angle=90 radius=3 length=24 kfactor=0.5
+    flange name=RearFlange parent=#BasePanel edge="faces.top[0].edges.right[0]" direction="up" angle=90 radius=3 length=28 kfactor=0.5
+endpart
+
+part name=Boot_RightWall material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .rz = 90
+    .translate = (($leg_outer_x, 0, $thk_base))
+    sketch name=BootRightSk
+        rect mode=2p point1=(-$casing_half_y, 0) point2=($casing_half_y, $boot_h)
+    endsketch
+    sheetmetal name=BasePanel profile=#BootRightSk thickness=$thk_wall
+    flange name=FrontLip parent=#BasePanel edge="faces.top[0].edges.left[0]" direction="down" angle=90 radius=3 length=24 kfactor=0.5
+    flange name=RearFlange parent=#BasePanel edge="faces.top[0].edges.right[0]" direction="down" angle=90 radius=3 length=28 kfactor=0.5
+endpart
+
+part name=Boot_FrontSill material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .translate = ((0, -$casing_half_y, $thk_base))
+    sketch name=SillSk
+        rect mode=2p point1=(-$leg_outer_x, 0) point2=($leg_outer_x, 85)
+    endsketch
+    sheetmetal name=BasePanel profile=#SillSk thickness=$thk_wall
+    flange name=TopLip parent=#BasePanel edge="faces.top[0].edges.back[0]" direction="up" angle=90 radius=3 length=22 kfactor=0.5
+endpart
+
+part name=Boot_TopBridge material="PowderCoated" color="#1E5AA8"
+    .translate = ((0, 0, $Z_boot_top - $thk_wall))
+    sketch name=BridgeSk
+        rect mode=2p point1=(-$leg_inner_x, -$casing_half_y) point2=($leg_inner_x, $casing_half_y)
+    endsketch
+    sheetmetal name=BasePanel profile=#BridgeSk thickness=$thk_wall
+    flange name=FrontLip parent=#BasePanel edge="faces.top[0].edges.front[0]" direction="down" angle=90 radius=3 length=28 kfactor=0.5
+    flange name=RearLip parent=#BasePanel edge="faces.top[0].edges.back[0]" direction="down" angle=90 radius=3 length=28 kfactor=0.5
+endpart
+
+part name=Boot_InletHopper material="PowderCoated" color="#1E5AA8"
+    .ry = 30
+    .translate = ((-$leg_outer_x + 15, 0, 242))
+    sketch name=HopperSk
+        rect mode=2p point1=(-340, -$intake_half_w) point2=(0, $intake_half_w)
+    endsketch
+    sheetmetal name=BasePanel profile=#HopperSk thickness=$thk_wall
+    flange name=SideFront parent=#BasePanel edge="faces.top[0].edges.front[0]" direction="up" angle=90 radius=3 length=135 kfactor=0.5
+    flange name=SideRear parent=#BasePanel edge="faces.top[0].edges.back[0]" direction="up" angle=90 radius=3 length=135 kfactor=0.5
+endpart
+
+// Slotted Screw Take-Up Bearing Assemblies (Front -Y and Rear +Y)
+part name=Boot_TakeUpFrame_Rear material="CastIron" color="#525862"
+    .rx = 90
+    .translate = ((0, $casing_half_y + 24, 0))
+    sketch name=FrameSk
+        rect mode=2p point1=(-60, 290) point2=(60, 540)
+        rect mode=2p point1=(-24, 325) point2=(24, 505)
+    endsketch
+    extrude profile=#FrameSk distance=20 mode=add
+endpart
+
+part name=Boot_TakeUpFrame_Front material="CastIron" color="#525862"
+    .rx = 90
+    .translate = ((0, -$casing_half_y - 4, 0))
+    sketch name=FrameSk
+        rect mode=2p point1=(-60, 290) point2=(60, 540)
+        rect mode=2p point1=(-24, 325) point2=(24, 505)
+    endsketch
+    extrude profile=#FrameSk distance=20 mode=add
+endpart
+
+part name=Boot_TakeUpBlock_Rear material="CastIron" color="#525862"
+    .rx = 90
+    .translate = ((0, $casing_half_y + 28, $Z_tail))
+    sketch name=BlockSk
+        rect mode=2p point1=(-38, -38) point2=(38, 38)
+        circle mode=cr c=(0, 0) r=$shaft_r
+    endsketch
+    extrude profile=#BlockSk distance=28 mode=add
+endpart
+
+part name=Boot_TakeUpBlock_Front material="CastIron" color="#525862"
+    .rx = 90
+    .translate = ((0, -$casing_half_y, $Z_tail))
+    sketch name=BlockSk
+        rect mode=2p point1=(-38, -38) point2=(38, 38)
+        circle mode=cr c=(0, 0) r=$shaft_r
+    endsketch
+    extrude profile=#BlockSk distance=28 mode=add
+endpart
+
+part name=Boot_TakeUpScrew_Rear material="StainlessSteel" color="#D2D8DC"
+    .translate = ((0, $casing_half_y + 14, $Z_tail + 38))
+    cylinder radius=9 height=138
+endpart
+
+part name=Boot_TakeUpScrew_Front material="StainlessSteel" color="#D2D8DC"
+    .translate = ((0, -$casing_half_y - 14, $Z_tail + 38))
+    cylinder radius=9 height=138
+endpart
+
+part name=Boot_TakeUpNut_Rear material="StainlessSteel" color="#D2D8DC"
+    .translate = ((0, $casing_half_y + 14, 540))
+    cylinder radius=16 height=16
+endpart
+
+part name=Boot_TakeUpNut_Front material="StainlessSteel" color="#D2D8DC"
+    .translate = ((0, -$casing_half_y - 14, 540))
+    cylinder radius=16 height=16
+endpart
+
+part name=Boot_TakeUpHead_Rear material="StainlessSteel" color="#D2D8DC"
+    .translate = ((0, $casing_half_y + 14, 560))
+    cylinder radius=13 height=18
+endpart
+
+part name=Boot_TakeUpHead_Front material="StainlessSteel" color="#D2D8DC"
+    .translate = ((0, -$casing_half_y - 14, 560))
+    cylinder radius=13 height=18
+endpart
+
+part name=Boot_TailShaft material="StainlessSteel" color="#D2D8DC"
+    .rx = -90
+    .translate = ((0, -$boot_shaft_half_y, $Z_tail))
+    cylinder radius=$shaft_r height=@($boot_shaft_half_y * 2)
+endpart
+
+// ============================================================================
+// GROUP 2: TWIN-LEG CUTAWAY SHEET-METAL CASING (Z = 640 .. 1940 mm)
+// ============================================================================
+
+part name=Leg_Rise_Outer material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .rz = 90
+    .translate = ((-$leg_outer_x - $thk_wall, 0, $Z_boot_top))
+    sketch name=WallSk
+        rect mode=2p point1=(-$casing_half_y, 0) point2=($casing_half_y, $leg_h)
+    endsketch
+    sheetmetal name=BasePanel profile=#WallSk thickness=$thk_wall
+    flange name=FrontWindowLip parent=#BasePanel edge="faces.top[0].edges.left[0]" direction="up" angle=90 radius=3 length=24 kfactor=0.5
+    flange name=RearBoltFlange parent=#BasePanel edge="faces.top[0].edges.right[0]" direction="down" angle=90 radius=3 length=28 kfactor=0.5
+endpart
+
+part name=Leg_Rise_Inner material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .rz = 90
+    .translate = ((-$leg_inner_x, 0, $Z_boot_top))
+    sketch name=WallSk
+        rect mode=2p point1=(-$casing_half_y, 0) point2=($casing_half_y, $leg_h)
+    endsketch
+    sheetmetal name=BasePanel profile=#WallSk thickness=$thk_wall
+    flange name=FrontWindowLip parent=#BasePanel edge="faces.top[0].edges.left[0]" direction="down" angle=90 radius=3 length=24 kfactor=0.5
+    flange name=RearBoltFlange parent=#BasePanel edge="faces.top[0].edges.right[0]" direction="up" angle=90 radius=3 length=28 kfactor=0.5
+endpart
+
+part name=Leg_Rise_Rear material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .translate = ((0, $casing_half_y + $thk_wall, $Z_boot_top))
+    sketch name=BackSk
+        rect mode=2p point1=(@(-$leg_outer_x - 28), 0) point2=(@(-$leg_inner_x + 28), $leg_h)
+    endsketch
+    sheetmetal name=BasePanel profile=#BackSk thickness=$thk_wall
+    flange name=BotGirthFlange parent=#BasePanel edge="faces.top[0].edges.front[0]" direction="down" angle=90 radius=3 length=28 kfactor=0.5
+    flange name=TopGirthFlange parent=#BasePanel edge="faces.top[0].edges.back[0]" direction="down" angle=90 radius=3 length=28 kfactor=0.5
+endpart
+
+part name=Leg_Ret_Outer material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .rz = 90
+    .translate = (($leg_outer_x, 0, $Z_boot_top))
+    sketch name=WallSk
+        rect mode=2p point1=(-$casing_half_y, 0) point2=($casing_half_y, $leg_h)
+    endsketch
+    sheetmetal name=BasePanel profile=#WallSk thickness=$thk_wall
+    flange name=FrontWindowLip parent=#BasePanel edge="faces.top[0].edges.left[0]" direction="down" angle=90 radius=3 length=24 kfactor=0.5
+    flange name=RearBoltFlange parent=#BasePanel edge="faces.top[0].edges.right[0]" direction="up" angle=90 radius=3 length=28 kfactor=0.5
+endpart
+
+part name=Leg_Ret_Inner material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .rz = 90
+    .translate = (($leg_inner_x - $thk_wall, 0, $Z_boot_top))
+    sketch name=WallSk
+        rect mode=2p point1=(-$casing_half_y, 0) point2=($casing_half_y, $leg_h)
+    endsketch
+    sheetmetal name=BasePanel profile=#WallSk thickness=$thk_wall
+    flange name=FrontWindowLip parent=#BasePanel edge="faces.top[0].edges.left[0]" direction="up" angle=90 radius=3 length=24 kfactor=0.5
+    flange name=RearBoltFlange parent=#BasePanel edge="faces.top[0].edges.right[0]" direction="down" angle=90 radius=3 length=28 kfactor=0.5
+endpart
+
+part name=Leg_Ret_Rear material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .translate = ((0, $casing_half_y + $thk_wall, $Z_boot_top))
+    sketch name=BackSk
+        rect mode=2p point1=(@($leg_inner_x - 28), 0) point2=(@($leg_outer_x + 28), $leg_h)
+    endsketch
+    sheetmetal name=BasePanel profile=#BackSk thickness=$thk_wall
+    flange name=BotGirthFlange parent=#BasePanel edge="faces.top[0].edges.front[0]" direction="down" angle=90 radius=3 length=28 kfactor=0.5
+    flange name=TopGirthFlange parent=#BasePanel edge="faces.top[0].edges.back[0]" direction="down" angle=90 radius=3 length=28 kfactor=0.5
+endpart
+
+// Front Inspection Window Tie Straps (Top & Bottom Headers)
+part name=Leg_Tie_Bot_Rise material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .translate = ((0, -$casing_half_y, $Z_boot_top))
+    sketch name=TieSk
+        rect mode=2p point1=(-$leg_outer_x, 0) point2=(-$leg_inner_x, 22)
+    endsketch
+    extrude profile=#TieSk distance=$thk_wall mode=add
+endpart
+
+part name=Leg_Tie_Top_Rise material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .translate = ((0, -$casing_half_y, $Z_head_bot - 22))
+    sketch name=TieSk
+        rect mode=2p point1=(-$leg_outer_x, 0) point2=(-$leg_inner_x, 22)
+    endsketch
+    extrude profile=#TieSk distance=$thk_wall mode=add
+endpart
+
+part name=Leg_Tie_Bot_Ret material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .translate = ((0, -$casing_half_y, $Z_boot_top))
+    sketch name=TieSk
+        rect mode=2p point1=($leg_inner_x, 0) point2=($leg_outer_x, 22)
+    endsketch
+    extrude profile=#TieSk distance=$thk_wall mode=add
+endpart
+
+part name=Leg_Tie_Top_Ret material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .translate = ((0, -$casing_half_y, $Z_head_bot - 22))
+    sketch name=TieSk
+        rect mode=2p point1=($leg_inner_x, 0) point2=($leg_outer_x, 22)
+    endsketch
+    extrude profile=#TieSk distance=$thk_wall mode=add
+endpart
+
+// Bolted Vertical Side Flange Fasteners (32 bolts along the 4 rear vertical seams)
+part name=Leg_Bolts_RiseOut qty=8 material="StainlessSteel" color="#D2D8DC"
+    .rx = -90
+    .translate = ((-$leg_outer_x - 16, $casing_half_y - 8, $Z_boot_top + 70 + ($index - 1) * 165))
+    cylinder radius=6 height=20
+endpart
+
+part name=Leg_Bolts_RiseIn qty=8 material="StainlessSteel" color="#D2D8DC"
+    .rx = -90
+    .translate = ((-$leg_inner_x + 16, $casing_half_y - 8, $Z_boot_top + 70 + ($index - 1) * 165))
+    cylinder radius=6 height=20
+endpart
+
+part name=Leg_Bolts_RetIn qty=8 material="StainlessSteel" color="#D2D8DC"
+    .rx = -90
+    .translate = (($leg_inner_x - 16, $casing_half_y - 8, $Z_boot_top + 70 + ($index - 1) * 165))
+    cylinder radius=6 height=20
+endpart
+
+part name=Leg_Bolts_RetOut qty=8 material="StainlessSteel" color="#D2D8DC"
+    .rx = -90
+    .translate = (($leg_outer_x + 16, $casing_half_y - 8, $Z_boot_top + 70 + ($index - 1) * 165))
+    cylinder radius=6 height=20
+endpart
+
+// ============================================================================
+// GROUP 3: UPPER HEAD HOOD, DRIVE SHAFT, PILLOW BLOCKS & 45-DEG CHUTE
+// ============================================================================
+
+part name=Head_BotBridge material="PowderCoated" color="#1E5AA8"
+    .translate = ((0, 0, $Z_head_bot - $thk_wall))
+    sketch name=BridgeSk
+        rect mode=2p point1=(-$leg_inner_x, -$casing_half_y) point2=($leg_inner_x, $casing_half_y)
+    endsketch
+    sheetmetal name=BasePanel profile=#BridgeSk thickness=$thk_wall
+    flange name=FrontLip parent=#BasePanel edge="faces.top[0].edges.front[0]" direction="down" angle=90 radius=3 length=28 kfactor=0.5
+    flange name=RearLip parent=#BasePanel edge="faces.top[0].edges.back[0]" direction="down" angle=90 radius=3 length=28 kfactor=0.5
+endpart
+
+part name=Head_RearWall material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .translate = ((0, $casing_half_y + $thk_wall, $Z_head_bot))
+    sketch name=HeadRearSk
+        rect mode=2p point1=(-$leg_outer_x, 0) point2=($leg_outer_x, $head_h)
+    endsketch
+    sheetmetal name=BasePanel profile=#HeadRearSk thickness=$thk_wall
+    flange name=BotFlange parent=#BasePanel edge="faces.top[0].edges.front[0]" direction="down" angle=90 radius=3 length=28 kfactor=0.5
+    flange name=TopFlange parent=#BasePanel edge="faces.top[0].edges.back[0]" direction="up" angle=90 radius=3 length=28 kfactor=0.5
+endpart
+
+part name=Head_LeftWall material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .rz = 90
+    .translate = ((-$leg_outer_x - $thk_wall, 0, $Z_head_bot))
+    sketch name=HeadLeftSk
+        rect mode=2p point1=(-$casing_half_y, 0) point2=($casing_half_y, $head_h)
+    endsketch
+    sheetmetal name=BasePanel profile=#HeadLeftSk thickness=$thk_wall
+    flange name=FrontLip parent=#BasePanel edge="faces.top[0].edges.left[0]" direction="up" angle=90 radius=3 length=24 kfactor=0.5
+    flange name=RearFlange parent=#BasePanel edge="faces.top[0].edges.right[0]" direction="up" angle=90 radius=3 length=28 kfactor=0.5
+endpart
+
+part name=Head_ChuteSill material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .rz = 90
+    .translate = (($leg_outer_x, 0, $Z_head_bot))
+    sketch name=ChuteSillSk
+        rect mode=2p point1=(-$casing_half_y, 0) point2=($casing_half_y, 25)
+    endsketch
+    sheetmetal name=BasePanel profile=#ChuteSillSk thickness=$thk_wall
+    flange name=FrontLip parent=#BasePanel edge="faces.top[0].edges.left[0]" direction="down" angle=90 radius=3 length=24 kfactor=0.5
+    flange name=RearFlange parent=#BasePanel edge="faces.top[0].edges.right[0]" direction="down" angle=90 radius=3 length=28 kfactor=0.5
+endpart
+
+part name=Head_RightWall_Upper material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .rz = 90
+    .translate = (($leg_outer_x, 0, 2080))
+    sketch name=HeadRightSk
+        rect mode=2p point1=(-$casing_half_y, 0) point2=($casing_half_y, @($Z_hood_top - 2080))
+    endsketch
+    sheetmetal name=BasePanel profile=#HeadRightSk thickness=$thk_wall
+    flange name=FrontLip parent=#BasePanel edge="faces.top[0].edges.left[0]" direction="down" angle=90 radius=3 length=24 kfactor=0.5
+    flange name=RearFlange parent=#BasePanel edge="faces.top[0].edges.right[0]" direction="down" angle=90 radius=3 length=28 kfactor=0.5
+endpart
+
+part name=Head_Roof material="PowderCoated" color="#1E5AA8"
+    .translate = ((0, 0, $Z_hood_top))
+    sketch name=RoofSk
+        rect mode=2p point1=(@(-$leg_outer_x - $thk_wall), -$casing_half_y) point2=(@($leg_outer_x + $thk_wall), @($casing_half_y + $thk_wall))
+    endsketch
+    sheetmetal name=BasePanel profile=#RoofSk thickness=$thk_wall
+    flange name=LeftSkirt parent=#BasePanel edge="faces.top[0].edges.left[0]" direction="down" angle=90 radius=3 length=35 kfactor=0.5
+    flange name=RightSkirt parent=#BasePanel edge="faces.top[0].edges.right[0]" direction="down" angle=90 radius=3 length=35 kfactor=0.5
+endpart
+
+part name=Head_DischargeChute material="PowderCoated" color="#1E5AA8"
+    .ry = 45
+    .translate = (($leg_outer_x, 0, 1962))
+    sketch name=ChuteSk
+        rect mode=2p point1=(0, -$chute_half_w) point2=(420, $chute_half_w)
+    endsketch
+    sheetmetal name=BasePanel profile=#ChuteSk thickness=$thk_wall
+    flange name=SideFront parent=#BasePanel edge="faces.top[0].edges.front[0]" direction="up" angle=90 radius=3 length=165 kfactor=0.5
+    flange name=SideRear parent=#BasePanel edge="faces.top[0].edges.back[0]" direction="up" angle=90 radius=3 length=165 kfactor=0.5
+endpart
+
+part name=Head_BearingShelf_Rear material="PowderCoated" color="#1E5AA8"
+    .translate = ((0, $casing_half_y + $thk_wall, $Z_head - 45))
+    sketch name=ShelfSk
+        rect mode=2p point1=(-85, 0) point2=(85, 76)
+    endsketch
+    sheetmetal name=BasePanel profile=#ShelfSk thickness=6
+    flange name=WallLip parent=#BasePanel edge="faces.top[0].edges.front[0]" direction="down" angle=90 radius=6 length=35 kfactor=0.5
+endpart
+
+part name=Head_FrontPost material="PowderCoated" color="#1E5AA8"
+    .rx = 90
+    .translate = ((0, -$casing_half_y, $Z_head_bot))
+    sketch name=PostSk
+        rect mode=2p point1=(-24, 0) point2=(24, @($Z_head - 45 - $Z_head_bot))
+    endsketch
+    extrude profile=#PostSk distance=10 mode=add
+endpart
+
+part name=Head_BearingShelf_Front material="PowderCoated" color="#1E5AA8"
+    .translate = ((0, -$casing_half_y - 76, $Z_head - 45))
+    sketch name=ShelfSk
+        rect mode=2p point1=(-85, 0) point2=(85, 76)
+    endsketch
+    sheetmetal name=BasePanel profile=#ShelfSk thickness=6
+    flange name=FrontLip parent=#BasePanel edge="faces.top[0].edges.back[0]" direction="down" angle=90 radius=6 length=35 kfactor=0.5
+endpart
+
+part name=Head_PillowBlock_Rear material="CastIron" color="#525862"
+    .rx = 90
+    .translate = ((0, $casing_half_y + 62, $Z_head))
+    sketch name=PillowSk
+        pline name=housing
+            pointlist=[(-75,-39),(75,-39),(75,-20),(44,-20),(38,28),(18,40),(-18,40),(-38,28),(-44,-20),(-75,-20)]
+            closed=true
+        circle mode=cr c=(0, 0) r=$shaft_r
+    endsketch
+    extrude profile=#PillowSk distance=44 mode=add
+endpart
+
+part name=Head_PillowBlock_Front material="CastIron" color="#525862"
+    .rx = 90
+    .translate = ((0, -$casing_half_y - 18, $Z_head))
+    sketch name=PillowSk
+        pline name=housing
+            pointlist=[(-75,-39),(75,-39),(75,-20),(44,-20),(38,28),(18,40),(-18,40),(-38,28),(-44,-20),(-75,-20)]
+            closed=true
+        circle mode=cr c=(0, 0) r=$shaft_r
+    endsketch
+    extrude profile=#PillowSk distance=44 mode=add
+endpart
+
+part name=Head_DriveShaft material="StainlessSteel" color="#D2D8DC"
+    .rx = -90
+    .translate = ((0, $head_shaft_y0, $Z_head))
+    cylinder radius=$shaft_r height=@($head_shaft_y1 - $head_shaft_y0)
+endpart
+
+// ============================================================================
+// GROUP 4: COAXIAL SPROCKETS, ATTACHMENT CHAIN & PITCHED BUCKETS
+// ============================================================================
+
+part name=Head_Sprocket_Web material="CastIron" color="#525862"
+    .rx = 90
+    .translate = ((0, 9, $Z_head))
+    sketch name=WebSk
+        circle mode=cr c=(0, 0) r=152
+        circle mode=cr c=(0, 0) r=$shaft_r
+        circle mode=cr c=(95, 0) r=26
+        circle mode=cr c=(47.5, 82.27) r=26
+        circle mode=cr c=(-47.5, 82.27) r=26
+        circle mode=cr c=(-95, 0) r=26
+        circle mode=cr c=(-47.5, -82.27) r=26
+        circle mode=cr c=(47.5, -82.27) r=26
+    endsketch
+    extrude profile=#WebSk distance=18 mode=add
+endpart
+
+part name=Head_Sprocket_Rim material="CastIron" color="#525862"
+    .rx = 90
+    .translate = ((0, 12, $Z_head))
+    sketch name=RimSk
+        circle mode=cr c=(0, 0) r=166
+        circle mode=cr c=(0, 0) r=146
+    endsketch
+    extrude profile=#RimSk distance=24 mode=add
+endpart
+
+part name=Head_Sprocket_Hub material="CastIron" color="#525862"
+    .rx = 90
+    .translate = ((0, 28, $Z_head))
+    sketch name=HubSk
+        circle mode=cr c=(0, 0) r=46
+        circle mode=cr c=(0, 0) r=$shaft_r
+    endsketch
+    extrude profile=#HubSk distance=56 mode=add
+endpart
+
+part name=Head_Sprocket_Teeth qty=54 material="CastIron" color="#525862"
+    .rx = 90
+    .translate = ((0, 9, 0))
+    .ry = @(($index - 0.5) * 360 / 54)
+    .translate = ((0, 0, $Z_head))
+    sketch name=ToothSk
+        pline name=tooth
+            pointlist=[(-5.5, 164), (5.5, 164), (2.8, 177), (-2.8, 177)]
+            closed=true
+    endsketch
+    extrude profile=#ToothSk distance=18 mode=add
+endpart
+
+part name=Tail_Sprocket_Web material="CastIron" color="#525862"
+    .rx = 90
+    .translate = ((0, 9, $Z_tail))
+    sketch name=WebSk
+        circle mode=cr c=(0, 0) r=152
+        circle mode=cr c=(0, 0) r=$shaft_r
+        circle mode=cr c=(95, 0) r=26
+        circle mode=cr c=(47.5, 82.27) r=26
+        circle mode=cr c=(-47.5, 82.27) r=26
+        circle mode=cr c=(-95, 0) r=26
+        circle mode=cr c=(-47.5, -82.27) r=26
+        circle mode=cr c=(47.5, -82.27) r=26
+    endsketch
+    extrude profile=#WebSk distance=18 mode=add
+endpart
+
+part name=Tail_Sprocket_Rim material="CastIron" color="#525862"
+    .rx = 90
+    .translate = ((0, 12, $Z_tail))
+    sketch name=RimSk
+        circle mode=cr c=(0, 0) r=166
+        circle mode=cr c=(0, 0) r=146
+    endsketch
+    extrude profile=#RimSk distance=24 mode=add
+endpart
+
+part name=Tail_Sprocket_Hub material="CastIron" color="#525862"
+    .rx = 90
+    .translate = ((0, 28, $Z_tail))
+    sketch name=HubSk
+        circle mode=cr c=(0, 0) r=46
+        circle mode=cr c=(0, 0) r=$shaft_r
+    endsketch
+    extrude profile=#HubSk distance=56 mode=add
+endpart
+
+part name=Tail_Sprocket_Teeth qty=54 material="CastIron" color="#525862"
+    .rx = 90
+    .translate = ((0, 9, 0))
+    .ry = @(($index - 0.5) * 360 / 54)
+    .translate = ((0, 0, $Z_tail))
+    sketch name=ToothSk
+        pline name=tooth
+            pointlist=[(-5.5, 164), (5.5, 164), (2.8, 177), (-2.8, 177)]
+            closed=true
+    endsketch
+    extrude profile=#ToothSk distance=18 mode=add
+endpart
+
+// Continuous 20 mm-Pitch Steel Attachment Chain Loop (4 seamless segments)
+part name=Chain_Pins_Rise qty=$vert_links material="StainlessSteel" color="#D2D8DC"
+    .rx = -90
+    .translate = ((-$Rp, -26, $Z_tail + ($index - 0.5) * $chain_pitch - 10))
+    cylinder radius=4 height=52
+endpart
+
+part name=Chain_Pins_Head qty=$arc_links material="StainlessSteel" color="#D2D8DC"
+    .rx = -90
+    .translate = ((0, -26, -10))
+    .ry = @(($index - 0.5) * 180 / $arc_links)
+    .translate = ((-$Rp * @CosDeg(($index - 0.5) * 180 / $arc_links), 0, $Z_head + $Rp * @SinDeg(($index - 0.5) * 180 / $arc_links)))
+    cylinder radius=4 height=52
+endpart
+
+part name=Chain_Pins_Ret qty=$vert_links material="StainlessSteel" color="#D2D8DC"
+    .rx = -90
+    .translate = ((0, -26, -10))
+    .ry = 180
+    .translate = (($Rp, 0, $Z_head - ($index - 0.5) * $chain_pitch))
+    cylinder radius=4 height=52
+endpart
+
+part name=Chain_Pins_Tail qty=$arc_links material="StainlessSteel" color="#D2D8DC"
+    .rx = -90
+    .translate = ((0, -26, -10))
+    .ry = @(180 + ($index - 0.5) * 180 / $arc_links)
+    .translate = (($Rp * @CosDeg(($index - 0.5) * 180 / $arc_links), 0, $Z_tail - $Rp * @SinDeg(($index - 0.5) * 180 / $arc_links)))
+    cylinder radius=4 height=52
+endpart
+
+part name=Chain_Plates_Rise_F qty=$vert_links material="MildSteel" color="#5A636D"
+    .rx = 90
+    .translate = ((-$Rp, -16, $Z_tail + ($index - 0.5) * $chain_pitch))
+    sketch name=LinkSk
+        rect mode=2p point1=(-7, -14) point2=(7, 14) fr=5
+    endsketch
+    extrude profile=#LinkSk distance=4 mode=add
+endpart
+
+part name=Chain_Plates_Rise_R qty=$vert_links material="MildSteel" color="#5A636D"
+    .rx = 90
+    .translate = ((-$Rp, 20, $Z_tail + ($index - 0.5) * $chain_pitch))
+    sketch name=LinkSk
+        rect mode=2p point1=(-7, -14) point2=(7, 14) fr=5
+    endsketch
+    extrude profile=#LinkSk distance=4 mode=add
+endpart
+
+part name=Chain_Plates_Head_F qty=$arc_links material="MildSteel" color="#5A636D"
+    .rx = 90
+    .translate = ((0, -16, 0))
+    .ry = @(($index - 0.5) * 180 / $arc_links)
+    .translate = ((-$Rp * @CosDeg(($index - 0.5) * 180 / $arc_links), 0, $Z_head + $Rp * @SinDeg(($index - 0.5) * 180 / $arc_links)))
+    sketch name=LinkSk
+        rect mode=2p point1=(-7, -14) point2=(7, 14) fr=5
+    endsketch
+    extrude profile=#LinkSk distance=4 mode=add
+endpart
+
+part name=Chain_Plates_Head_R qty=$arc_links material="MildSteel" color="#5A636D"
+    .rx = 90
+    .translate = ((0, 20, 0))
+    .ry = @(($index - 0.5) * 180 / $arc_links)
+    .translate = ((-$Rp * @CosDeg(($index - 0.5) * 180 / $arc_links), 0, $Z_head + $Rp * @SinDeg(($index - 0.5) * 180 / $arc_links)))
+    sketch name=LinkSk
+        rect mode=2p point1=(-7, -14) point2=(7, 14) fr=5
+    endsketch
+    extrude profile=#LinkSk distance=4 mode=add
+endpart
+
+part name=Chain_Plates_Ret_F qty=$vert_links material="MildSteel" color="#5A636D"
+    .rx = 90
+    .translate = ((0, -16, 0))
+    .ry = 180
+    .translate = (($Rp, 0, $Z_head - ($index - 0.5) * $chain_pitch))
+    sketch name=LinkSk
+        rect mode=2p point1=(-7, -14) point2=(7, 14) fr=5
+    endsketch
+    extrude profile=#LinkSk distance=4 mode=add
+endpart
+
+part name=Chain_Plates_Ret_R qty=$vert_links material="MildSteel" color="#5A636D"
+    .rx = 90
+    .translate = ((0, 20, 0))
+    .ry = 180
+    .translate = (($Rp, 0, $Z_head - ($index - 0.5) * $chain_pitch))
+    sketch name=LinkSk
+        rect mode=2p point1=(-7, -14) point2=(7, 14) fr=5
+    endsketch
+    extrude profile=#LinkSk distance=4 mode=add
+endpart
+
+part name=Chain_Plates_Tail_F qty=$arc_links material="MildSteel" color="#5A636D"
+    .rx = 90
+    .translate = ((0, -16, 0))
+    .ry = @(180 + ($index - 0.5) * 180 / $arc_links)
+    .translate = (($Rp * @CosDeg(($index - 0.5) * 180 / $arc_links), 0, $Z_tail - $Rp * @SinDeg(($index - 0.5) * 180 / $arc_links)))
+    sketch name=LinkSk
+        rect mode=2p point1=(-7, -14) point2=(7, 14) fr=5
+    endsketch
+    extrude profile=#LinkSk distance=4 mode=add
+endpart
+
+part name=Chain_Plates_Tail_R qty=$arc_links material="MildSteel" color="#5A636D"
+    .rx = 90
+    .translate = ((0, 20, 0))
+    .ry = @(180 + ($index - 0.5) * 180 / $arc_links)
+    .translate = (($Rp * @CosDeg(($index - 0.5) * 180 / $arc_links), 0, $Z_tail - $Rp * @SinDeg(($index - 0.5) * 180 / $arc_links)))
+    sketch name=LinkSk
+        rect mode=2p point1=(-7, -14) point2=(7, 14) fr=5
+    endsketch
+    extrude profile=#LinkSk distance=4 mode=add
+endpart
+
+// Attachment Wing Tabs, Mounting Bolts & Pitched Centrifugal Buckets
+part name=Chain_AttachTab qty=$n_buckets newdef=true material="MildSteel" color="#5A636D"
+    params s=@(($index - 1) * $bucket_pitch_mm + 10)
+    params is_rise=@($s < $H_shaft)
+    params is_head=@And($s >= $H_shaft, $s < $s_ret_start)
+    params is_ret=@And($s >= $s_ret_start, $s < $s_tail_start)
+    params phi_h=@(($s - $H_shaft) / $arc_len * 180)
+    params phi_t=@(($s - $s_tail_start) / $arc_len * 180)
+    params bx_arc=@If($is_head, -$Rp * @CosDeg($phi_h), $Rp * @CosDeg($phi_t))
+    params bx=@If($is_rise, -$Rp, @If($is_ret, $Rp, $bx_arc))
+    params bz_arc=@If($is_head, $Z_head + $Rp * @SinDeg($phi_h), $Z_tail - $Rp * @SinDeg($phi_t))
+    params bz=@If($is_rise, $Z_tail + $s, @If($is_ret, $Z_head - ($s - $s_ret_start), $bz_arc))
+    params b_ry_arc=@If($is_head, $phi_h, 180 + $phi_t)
+    params b_ry=@If($is_rise, 0, @If($is_ret, 180, $b_ry_arc))
+
+    .rx = 90
+    .translate = ((0, 42, 0))
+    .ry = $b_ry
+    .translate = (($bx, 0, $bz))
+    sketch name=TabSk
+        rect mode=2p point1=(-12, -22) point2=(-6, 22)
+    endsketch
+    extrude profile=#TabSk distance=84 mode=add
+endpart
+
+part name=Chain_AttachBolts_F qty=$n_buckets newdef=true material="StainlessSteel" color="#D2D8DC"
+    params s=@(($index - 1) * $bucket_pitch_mm + 10)
+    params is_rise=@($s < $H_shaft)
+    params is_head=@And($s >= $H_shaft, $s < $s_ret_start)
+    params is_ret=@And($s >= $s_ret_start, $s < $s_tail_start)
+    params phi_h=@(($s - $H_shaft) / $arc_len * 180)
+    params phi_t=@(($s - $s_tail_start) / $arc_len * 180)
+    params bx_arc=@If($is_head, -$Rp * @CosDeg($phi_h), $Rp * @CosDeg($phi_t))
+    params bx=@If($is_rise, -$Rp, @If($is_ret, $Rp, $bx_arc))
+    params bz_arc=@If($is_head, $Z_head + $Rp * @SinDeg($phi_h), $Z_tail - $Rp * @SinDeg($phi_t))
+    params bz=@If($is_rise, $Z_tail + $s, @If($is_ret, $Z_head - ($s - $s_ret_start), $bz_arc))
+    params b_ry_arc=@If($is_head, $phi_h, 180 + $phi_t)
+    params b_ry=@If($is_rise, 0, @If($is_ret, 180, $b_ry_arc))
+
+    .ry = -90
+    .translate = ((-5, -26, 0))
+    .ry = $b_ry
+    .translate = (($bx, 0, $bz))
+    cylinder radius=4.5 height=14
+endpart
+
+part name=Chain_AttachBolts_R qty=$n_buckets newdef=true material="StainlessSteel" color="#D2D8DC"
+    params s=@(($index - 1) * $bucket_pitch_mm + 10)
+    params is_rise=@($s < $H_shaft)
+    params is_head=@And($s >= $H_shaft, $s < $s_ret_start)
+    params is_ret=@And($s >= $s_ret_start, $s < $s_tail_start)
+    params phi_h=@(($s - $H_shaft) / $arc_len * 180)
+    params phi_t=@(($s - $s_tail_start) / $arc_len * 180)
+    params bx_arc=@If($is_head, -$Rp * @CosDeg($phi_h), $Rp * @CosDeg($phi_t))
+    params bx=@If($is_rise, -$Rp, @If($is_ret, $Rp, $bx_arc))
+    params bz_arc=@If($is_head, $Z_head + $Rp * @SinDeg($phi_h), $Z_tail - $Rp * @SinDeg($phi_t))
+    params bz=@If($is_rise, $Z_tail + $s, @If($is_ret, $Z_head - ($s - $s_ret_start), $bz_arc))
+    params b_ry_arc=@If($is_head, $phi_h, 180 + $phi_t)
+    params b_ry=@If($is_rise, 0, @If($is_ret, 180, $b_ry_arc))
+
+    .ry = -90
+    .translate = ((-5, 26, 0))
+    .ry = $b_ry
+    .translate = (($bx, 0, $bz))
+    cylinder radius=4.5 height=14
+endpart
+
+part name=Elevator_Bucket_Shell qty=$n_buckets newdef=true material="GalvanizedSteel"
+    params s=@(($index - 1) * $bucket_pitch_mm + 10)
+    params is_rise=@($s < $H_shaft)
+    params is_head=@And($s >= $H_shaft, $s < $s_ret_start)
+    params is_ret=@And($s >= $s_ret_start, $s < $s_tail_start)
+    params phi_h=@(($s - $H_shaft) / $arc_len * 180)
+    params phi_t=@(($s - $s_tail_start) / $arc_len * 180)
+    params bx_arc=@If($is_head, -$Rp * @CosDeg($phi_h), $Rp * @CosDeg($phi_t))
+    params bx=@If($is_rise, -$Rp, @If($is_ret, $Rp, $bx_arc))
+    params bz_arc=@If($is_head, $Z_head + $Rp * @SinDeg($phi_h), $Z_tail - $Rp * @SinDeg($phi_t))
+    params bz=@If($is_rise, $Z_tail + $s, @If($is_ret, $Z_head - ($s - $s_ret_start), $bz_arc))
+    params b_ry_arc=@If($is_head, $phi_h, 180 + $phi_t)
+    params b_ry=@If($is_rise, 0, @If($is_ret, 180, $b_ry_arc))
+
+    params h2=@($bucket_h / 2)
+    params t=$thk_bucket
+    params x0=-12
+    params x_bot=@($x0 - $bucket_proj * 0.65)
+    params x_tip=@($x0 - $bucket_proj)
+    params y_tip=@($h2 - 16)
+
+    .rx = 90
+    .translate = ((0, $bucket_w / 2, 0))
+    .ry = $b_ry
+    .translate = (($bx, 0, $bz))
+    sketch name=ShellSk
+        pline name=shell
+            pointlist=[($x0, $h2), ($x0, -$h2), ($x_bot, -$h2), ($x_tip, $y_tip), (@($x_tip + $t), $y_tip), (@($x_bot + $t * 0.5), @(-$h2 + $t)), (@($x0 - $t), @(-$h2 + $t)), (@($x0 - $t), $h2)]
+            closed=true
+    endsketch
+    extrude profile=#ShellSk distance=$bucket_w mode=add
+endpart
+
+part name=Elevator_Bucket_CheekF qty=$n_buckets newdef=true material="GalvanizedSteel"
+    params s=@(($index - 1) * $bucket_pitch_mm + 10)
+    params is_rise=@($s < $H_shaft)
+    params is_head=@And($s >= $H_shaft, $s < $s_ret_start)
+    params is_ret=@And($s >= $s_ret_start, $s < $s_tail_start)
+    params phi_h=@(($s - $H_shaft) / $arc_len * 180)
+    params phi_t=@(($s - $s_tail_start) / $arc_len * 180)
+    params bx_arc=@If($is_head, -$Rp * @CosDeg($phi_h), $Rp * @CosDeg($phi_t))
+    params bx=@If($is_rise, -$Rp, @If($is_ret, $Rp, $bx_arc))
+    params bz_arc=@If($is_head, $Z_head + $Rp * @SinDeg($phi_h), $Z_tail - $Rp * @SinDeg($phi_t))
+    params bz=@If($is_rise, $Z_tail + $s, @If($is_ret, $Z_head - ($s - $s_ret_start), $bz_arc))
+    params b_ry_arc=@If($is_head, $phi_h, 180 + $phi_t)
+    params b_ry=@If($is_rise, 0, @If($is_ret, 180, $b_ry_arc))
+
+    params h2=@($bucket_h / 2)
+    params x0=-12
+    params x_bot=@($x0 - $bucket_proj * 0.65)
+    params x_tip=@($x0 - $bucket_proj)
+    params y_tip=@($h2 - 16)
+
+    .rx = 90
+    .translate = ((0, -($bucket_w / 2 - $thk_bucket), 0))
+    .ry = $b_ry
+    .translate = (($bx, 0, $bz))
+    sketch name=CheekSk
+        pline name=cheek
+            pointlist=[($x0, $h2), ($x0, -$h2), ($x_bot, -$h2), ($x_tip, $y_tip)]
+            closed=true
+    endsketch
+    extrude profile=#CheekSk distance=$thk_bucket mode=add
+endpart
+
+part name=Elevator_Bucket_CheekR qty=$n_buckets newdef=true material="GalvanizedSteel"
+    params s=@(($index - 1) * $bucket_pitch_mm + 10)
+    params is_rise=@($s < $H_shaft)
+    params is_head=@And($s >= $H_shaft, $s < $s_ret_start)
+    params is_ret=@And($s >= $s_ret_start, $s < $s_tail_start)
+    params phi_h=@(($s - $H_shaft) / $arc_len * 180)
+    params phi_t=@(($s - $s_tail_start) / $arc_len * 180)
+    params bx_arc=@If($is_head, -$Rp * @CosDeg($phi_h), $Rp * @CosDeg($phi_t))
+    params bx=@If($is_rise, -$Rp, @If($is_ret, $Rp, $bx_arc))
+    params bz_arc=@If($is_head, $Z_head + $Rp * @SinDeg($phi_h), $Z_tail - $Rp * @SinDeg($phi_t))
+    params bz=@If($is_rise, $Z_tail + $s, @If($is_ret, $Z_head - ($s - $s_ret_start), $bz_arc))
+    params b_ry_arc=@If($is_head, $phi_h, 180 + $phi_t)
+    params b_ry=@If($is_rise, 0, @If($is_ret, 180, $b_ry_arc))
+
+    params h2=@($bucket_h / 2)
+    params x0=-12
+    params x_bot=@($x0 - $bucket_proj * 0.65)
+    params x_tip=@($x0 - $bucket_proj)
+    params y_tip=@($h2 - 16)
+
+    .rx = 90
+    .translate = ((0, $bucket_w / 2, 0))
+    .ry = $b_ry
+    .translate = (($bx, 0, $bz))
+    sketch name=CheekSk
+        pline name=cheek
+            pointlist=[($x0, $h2), ($x0, -$h2), ($x_bot, -$h2), ($x_tip, $y_tip)]
+            closed=true
+    endsketch
+    extrude profile=#CheekSk distance=$thk_bucket mode=add
+endpart
