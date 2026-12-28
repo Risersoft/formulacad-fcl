@@ -3,8 +3,17 @@
   "id": "post-1c08c6a598884d5b9cdbcc5039ccdfbc",
   "currentRevision": 1,
   "revisionHash": "c59c62a78739f3a9c6f0eed4201ec8d45ffa8d99d8fab39c715f7e17f78f9ee7",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "c59c62a78739f3a9c6f0eed4201ec8d45ffa8d99d8fab39c715f7e17f78f9ee7",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the three- and six-bin configurations, 42 mm grid and 0.3 mm per-side foot clearance. Print fit is untested.",
+      "reviewedAt": "2026-12-28T06:45:27.6424344+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
