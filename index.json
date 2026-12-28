@@ -2431,6 +2431,28 @@
       "sortOrder": null,
       "series": "infrastructure",
       "featureOrder": null
+    },
+    "x-2137240029042725280": {
+      "env": "Assy",
+      "name": "Parametric Cutaway Planetary Gearbox and Carrier Assembly",
+      "description": "Build a multi-component Assembly of a single-stage planetary gearbox with a sectioned outer ring-gear housing, bolted front flange, input sun shaft, six-pin planet carrier cage, and six planet gears. Drive pitch diameters and center distances with formulas (e.g., module 2 mm, 16-tooth sun, 16-tooth planets, 48-tooth internal ring, satisfying ring = sun \u002B 2*planet) and add an axial explode_offset parameter (0 to 45 mm) plus carrier_angle to inspect disassembly clearances and tooth alignment. Suggest brushed steel sun/shafts, anodized gold carrier plates, silver steel planets, and a dark cast-iron cutaway housing. Geometric packaging and disassembly study only, without tooth-contact, bearing-life, or torque ratings.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2137240029042725280-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2137240029042725280-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-28T06:14:29.6208771+00:00",
+      "sortOrder": null,
+      "series": "mechanical",
+      "featureOrder": null
     }
   }
 }
