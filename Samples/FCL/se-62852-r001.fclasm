@@ -1,0 +1,313 @@
+#Env Assembly
+
+// Primary motion parameter: 25 mm = clamping check, 110 mm = open travel
+param jawOpeningMm:number=25 input=true name="Jaw Opening" group="Motion" unit="mm" min=0 max=110 step=5 notes="25 mm clamping check; 110 mm open travel"
+
+// Shared interface dimensions (mm)
+params baseLen=320, baseWid=168, baseThk=16
+params pocketSize=54, barSize=50, barLen=290, runClearance=0.5
+params guideLandSize=@($barSize + 2*$runClearance)
+params pocketHalf=@($pocketSize / 2), guideHalf=@($guideLandSize / 2)
+params jawWid=125, jawHt=32, plateThk=10, stepDepth=5, jawBaseZ=128
+params screwY=36, screwZ=@($jawBaseZ + $jawHt / 2)
+params spindleDia=22, spindleR=@($spindleDia / 2), spindleZ=55, collarFaceX=75, thrustThk=6, tBarLen=180
+
+// 1. FixedBody: flanged cast base, mounting slots, 54x54 slideway pocket with 51x51 guide lands, anvil horn, stationary jaw tower
+part name=FixedBody material="CastIron" color="#21568A"
+    .translate = ((0, 0, 0))
+
+    // 320 mm flanged base with four 12 x 26 mm mounting slots (implicit booleans)
+    sketch name=BaseFlange
+        rect p1=(0 - $baseLen, -84) p2=(0, 84) mode=2p
+        rect p1=(-48, 58) p2=(-22, 70) mode=2p
+        rect p1=(-48, -70) p2=(-22, -58) mode=2p
+        rect p1=(-298, 58) p2=(-272, 70) mode=2p
+        rect p1=(-298, -70) p2=(-272, -58) mode=2p
+    endsketch
+    extrude profile=#BaseFlange distance=$baseThk mode=add
+
+    // Slideway housing floor (Z = 14..28), walls (Z = 26..84), rear wall, and roof (Z = 82..100) enclosing 54 x 54 mm pocket (Y = -27..27, Z = 28..82)
+    sketch name=HousingFloor on=@PlaneVor(((0,0,1)), (0,0,14))
+        rect p1=(-270, -43) p2=(-6, 43) mode=2p
+    endsketch
+    extrude profile=#HousingFloor distance=14 mode=add
+
+    sketch name=HousingWallL on=@PlaneVor(((0,0,1)), (0,0,26))
+        rect p1=(-270, -43) p2=(-6, -27) mode=2p
+    endsketch
+    extrude profile=#HousingWallL distance=58 mode=add
+
+    sketch name=HousingWallR on=@PlaneVor(((0,0,1)), (0,0,26))
+        rect p1=(-270, 27) p2=(-6, 43) mode=2p
+    endsketch
+    extrude profile=#HousingWallR distance=58 mode=add
+
+    sketch name=HousingRearWall on=@PlaneVor(((0,0,1)), (0,0,26))
+        rect p1=(-270, -29) p2=(-258, 29) mode=2p
+    endsketch
+    extrude profile=#HousingRearWall distance=58 mode=add
+
+    sketch name=HousingRoof on=@PlaneVor(((0,0,1)), (0,0,82))
+        rect p1=(-270, -43) p2=(-6, 43) mode=2p
+    endsketch
+    extrude profile=#HousingRoof distance=18 mode=add
+
+    // Integral 51 x 51 mm front and rear machined guide lands inside the 54 x 54 mm pocket (0.5 mm running clearance on 50 x 50 bar)
+    sketch name=GuideLandFrontL on=@PlaneVor(((0,0,1)), (0,0,28))
+        rect p1=(-30, -27.5) p2=(-6, -25.5) mode=2p
+    endsketch
+    extrude profile=#GuideLandFrontL distance=54 mode=add
+
+    sketch name=GuideLandFrontR on=@PlaneVor(((0,0,1)), (0,0,28))
+        rect p1=(-30, 25.5) p2=(-6, 27.5) mode=2p
+    endsketch
+    extrude profile=#GuideLandFrontR distance=54 mode=add
+
+    sketch name=GuideLandFrontBot on=@PlaneVor(((0,0,1)), (0,0,27.5))
+        rect p1=(-30, -27.5) p2=(-6, 27.5) mode=2p
+    endsketch
+    extrude profile=#GuideLandFrontBot distance=2 mode=add
+
+    sketch name=GuideLandFrontTop on=@PlaneVor(((0,0,1)), (0,0,80.5))
+        rect p1=(-30, -27.5) p2=(-6, 27.5) mode=2p
+    endsketch
+    extrude profile=#GuideLandFrontTop distance=2 mode=add
+
+    sketch name=GuideLandRearL on=@PlaneVor(((0,0,1)), (0,0,28))
+        rect p1=(-260, -27.5) p2=(-235, -25.5) mode=2p
+    endsketch
+    extrude profile=#GuideLandRearL distance=54 mode=add
+
+    sketch name=GuideLandRearR on=@PlaneVor(((0,0,1)), (0,0,28))
+        rect p1=(-260, 25.5) p2=(-235, 27.5) mode=2p
+    endsketch
+    extrude profile=#GuideLandRearR distance=54 mode=add
+
+    sketch name=GuideLandRearBot on=@PlaneVor(((0,0,1)), (0,0,27.5))
+        rect p1=(-260, -27.5) p2=(-235, 27.5) mode=2p
+    endsketch
+    extrude profile=#GuideLandRearBot distance=2 mode=add
+
+    sketch name=GuideLandRearTop on=@PlaneVor(((0,0,1)), (0,0,80.5))
+        rect p1=(-260, -27.5) p2=(-235, 27.5) mode=2p
+    endsketch
+    extrude profile=#GuideLandRearTop distance=2 mode=add
+
+    // Stationary jaw tower with 5 mm machined step at Z = 128
+    sketch name=StatJawLower on=@PlaneVor(((0,0,1)), (0,0,96))
+        rect p1=(-70, -62.5) p2=(-5, 62.5) mode=2p
+    endsketch
+    extrude profile=#StatJawLower distance=32 mode=add
+
+    sketch name=StatJawUpper on=@PlaneVor(((0,0,1)), (0,0,126))
+        rect p1=(-70, -62.5) p2=(-10, 62.5) mode=2p
+    endsketch
+    extrude profile=#StatJawUpper distance=34 mode=add
+
+    // Anvil deck, horn pad, and rear pedestal
+    sketch name=AnvilDeck on=@PlaneVor(((0,0,1)), (0,0,96))
+        rect p1=(-220, -40) p2=(-66, 40) mode=2p
+    endsketch
+    extrude profile=#AnvilDeck distance=10 mode=add
+
+    sketch name=AnvilHorn on=@PlaneVor(((0,0,1)), (0,0,84))
+        rect p1=(-295, -24) p2=(-214, 24) mode=2p
+    endsketch
+    extrude profile=#AnvilHorn distance=20 mode=add
+
+    sketch name=HornSupport on=@PlaneVor(((0,0,1)), (0,0,13))
+        rect p1=(-286, -20) p2=(-266, 20) mode=2p
+    endsketch
+    extrude profile=#HornSupport distance=74 mode=add
+endpart
+
+// 2. SlidingJaw: 50 x 50 x 290 mm square guide bar topped by movable jaw and front collar
+part name=SlidingJaw material="CastIron" color="#21568A"
+    .translate = (($jawOpeningMm, 0, 0))
+
+    // 50 x 50 x 290 mm hollow square guide bar (Z = 30..80, Y = -25..25) with 25 x 25 mm central spindle tunnel
+    sketch name=GuideBarBot on=@PlaneVor(((0,0,1)), (0,0,30))
+        rect p1=(-230, -25) p2=(60, 25) mode=2p
+    endsketch
+    extrude profile=#GuideBarBot distance=12.5 mode=add
+
+    sketch name=GuideBarTop on=@PlaneVor(((0,0,1)), (0,0,67.5))
+        rect p1=(-230, -25) p2=(60, 25) mode=2p
+    endsketch
+    extrude profile=#GuideBarTop distance=12.5 mode=add
+
+    sketch name=GuideBarWallL on=@PlaneVor(((0,0,1)), (0,0,40))
+        rect p1=(-230, -25) p2=(60, -12.5) mode=2p
+    endsketch
+    extrude profile=#GuideBarWallL distance=30 mode=add
+
+    sketch name=GuideBarWallR on=@PlaneVor(((0,0,1)), (0,0,40))
+        rect p1=(-230, 12.5) p2=(60, 25) mode=2p
+    endsketch
+    extrude profile=#GuideBarWallR distance=30 mode=add
+
+    // Movable jaw tower with clear spindle tunnel and 5 mm machined step at Z = 128
+    sketch name=MovJawSideL on=@PlaneVor(((0,0,1)), (0,0,32))
+        rect p1=(5, -62.5) p2=(58, -12.5) mode=2p
+    endsketch
+    extrude profile=#MovJawSideL distance=96 mode=add
+
+    sketch name=MovJawSideR on=@PlaneVor(((0,0,1)), (0,0,32))
+        rect p1=(5, 12.5) p2=(58, 62.5) mode=2p
+    endsketch
+    extrude profile=#MovJawSideR distance=96 mode=add
+
+    sketch name=MovJawMidBot on=@PlaneVor(((0,0,1)), (0,0,32))
+        rect p1=(5, -15) p2=(58, 15) mode=2p
+    endsketch
+    extrude profile=#MovJawMidBot distance=10.5 mode=add
+
+    sketch name=MovJawMidTop on=@PlaneVor(((0,0,1)), (0,0,67.5))
+        rect p1=(5, -15) p2=(58, 15) mode=2p
+    endsketch
+    extrude profile=#MovJawMidTop distance=60.5 mode=add
+
+    sketch name=MovJawUpper on=@PlaneVor(((0,0,1)), (0,0,126))
+        rect p1=(10, -62.5) p2=(58, 62.5) mode=2p
+    endsketch
+    extrude profile=#MovJawUpper distance=34 mode=add
+endpart
+
+part name=SlidingJawFrontCollar material="CastIron" color="#21568A"
+    .ry = 90
+    .translate = (($jawOpeningMm + 52, 0, $spindleZ))
+
+    sketch name=CollarRing
+        circle c=(0,0) r=21 mode=cr
+        circle c=(0,0) r=11.5 mode=cr
+    endsketch
+    extrude profile=#CollarRing distance=23 mode=add
+endpart
+
+// 3. JawPlates: two 125 x 32 x 10 mm hardened steel jaw faces and four M8 socket-head screws
+part name=JawPlates_StationaryPlate material="Steel" color="#3E454E"
+    .ry = -90
+    .translate = ((0, 0, $screwZ))
+
+    sketch name=StatPlateFront
+        rect p1=(-16, -62.5) p2=(16, 62.5) mode=2p
+        circle c=(0, $screwY) r=7 mode=cr
+        circle c=(0, 0 - $screwY) r=7 mode=cr
+    endsketch
+    extrude profile=#StatPlateFront distance=8 mode=add
+
+    sketch name=StatPlateBack on=@PlaneVor(((0,0,1)), (0,0,7))
+        rect p1=(-16, -62.5) p2=(16, 62.5) mode=2p
+        circle c=(0, $screwY) r=4.5 mode=cr
+        circle c=(0, 0 - $screwY) r=4.5 mode=cr
+    endsketch
+    extrude profile=#StatPlateBack distance=3 mode=add
+endpart
+
+part name=JawPlates_MovablePlate material="Steel" color="#3E454E"
+    .ry = 90
+    .translate = (($jawOpeningMm, 0, $screwZ))
+
+    sketch name=MovPlateFront
+        rect p1=(-16, -62.5) p2=(16, 62.5) mode=2p
+        circle c=(0, $screwY) r=7 mode=cr
+        circle c=(0, 0 - $screwY) r=7 mode=cr
+    endsketch
+    extrude profile=#MovPlateFront distance=8 mode=add
+
+    sketch name=MovPlateBack on=@PlaneVor(((0,0,1)), (0,0,7))
+        rect p1=(-16, -62.5) p2=(16, 62.5) mode=2p
+        circle c=(0, $screwY) r=4.5 mode=cr
+        circle c=(0, 0 - $screwY) r=4.5 mode=cr
+    endsketch
+    extrude profile=#MovPlateBack distance=3 mode=add
+endpart
+
+part name=JawPlates_StationaryScrew qty=2 newdef=true material="Steel" color="#262B31"
+    .ry = -90
+    .translate = ((-0.5, (($index * 2) - 3) * $screwY, $screwZ))
+
+    sketch name=StatScrewSocketRing
+        circle c=(0,0) r=6.5 mode=cr
+        circle c=(0,0) r=3.2 mode=cr
+    endsketch
+    extrude profile=#StatScrewSocketRing distance=4.5 mode=add
+
+    sketch name=StatScrewHeadBase on=@PlaneVor(((0,0,1)), (0,0,4))
+        circle c=(0,0) r=6.5 mode=cr
+    endsketch
+    extrude profile=#StatScrewHeadBase distance=3 mode=add
+
+    sketch name=StatScrewShank on=@PlaneVor(((0,0,1)), (0,0,5))
+        circle c=(0,0) r=4 mode=cr
+    endsketch
+    extrude profile=#StatScrewShank distance=19 mode=add
+endpart
+
+part name=JawPlates_MovableScrew qty=2 newdef=true material="Steel" color="#262B31"
+    .ry = 90
+    .translate = (($jawOpeningMm + 0.5, (($index * 2) - 3) * $screwY, $screwZ))
+
+    sketch name=MovScrewSocketRing
+        circle c=(0,0) r=6.5 mode=cr
+        circle c=(0,0) r=3.2 mode=cr
+    endsketch
+    extrude profile=#MovScrewSocketRing distance=4.5 mode=add
+
+    sketch name=MovScrewHeadBase on=@PlaneVor(((0,0,1)), (0,0,4))
+        circle c=(0,0) r=6.5 mode=cr
+    endsketch
+    extrude profile=#MovScrewHeadBase distance=3 mode=add
+
+    sketch name=MovScrewShank on=@PlaneVor(((0,0,1)), (0,0,5))
+        circle c=(0,0) r=4 mode=cr
+    endsketch
+    extrude profile=#MovScrewShank distance=19 mode=add
+endpart
+
+// 4. LeadscrewDrive: 22 mm smooth spindle, brass thrust washer, 180 mm cross-sliding T-bar handle
+part name=LeadscrewDrive_ThrustCollar material="Brass"
+    .ry = 90
+    .translate = (($jawOpeningMm + $collarFaceX, 0, $spindleZ))
+
+    sketch name=WasherProfile
+        circle c=(0,0) r=19 mode=cr
+        circle c=(0,0) r=11.2 mode=cr
+    endsketch
+    extrude profile=#WasherProfile distance=$thrustThk mode=add
+endpart
+
+part name=LeadscrewDrive_Spindle material="Chrome"
+    .ry = -90
+    .translate = (($jawOpeningMm + 115, 0, $spindleZ))
+
+    sketch name=SpindleHub
+        circle c=(0,0) r=17 mode=cr
+    endsketch
+    extrude profile=#SpindleHub distance=34 mode=add
+
+    sketch name=SpindleRod on=@PlaneVor(((0,0,1)), (0,0,32))
+        circle c=(0,0) r=$spindleR mode=cr
+    endsketch
+    extrude profile=#SpindleRod distance=272 mode=add
+endpart
+
+part name=LeadscrewDrive_TBarHandle material="Chrome"
+    .rx = 90
+    .translate = (($jawOpeningMm + 98, 90, $spindleZ))
+
+    sketch name=HandleBar on=@PlaneVor(((0,0,1)), (0,0,5))
+        circle c=(0,0) r=6 mode=cr
+    endsketch
+    extrude profile=#HandleBar distance=@($tBarLen - 10) mode=add
+
+    sketch name=HandleKnob1
+        circle c=(0,0) r=8.5 mode=cr
+    endsketch
+    extrude profile=#HandleKnob1 distance=9 mode=add
+
+    sketch name=HandleKnob2 on=@PlaneVor(((0,0,1)), (0,0,171))
+        circle c=(0,0) r=8.5 mode=cr
+    endsketch
+    extrude profile=#HandleKnob2 distance=9 mode=add
+endpart
