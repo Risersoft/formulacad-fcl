@@ -4,12 +4,12 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261227-203000-e930b3fd8dd948628233417e8989fc80",
-  "status": "needsReconciliation",
+  "status": "failed",
   "stage": "cad",
   "scheduledAt": "2026-12-27T20:30:00.10789+00:00",
   "startedAt": "2026-12-27T20:30:01.2185335+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-27T20:47:19.3792179+00:00",
+  "finishedAt": "2026-12-28T04:55:23.2926287+00:00",
+  "updatedAt": "2026-12-28T04:55:23.2926287+00:00",
   "queries": [
     "\u0022parametric CAD\u0022 (\u0022technical drawing\u0022 OR \u00222D drawing\u0022 OR \u0022orthographic\u0022)",
     "(CadQuery OR build123d OR OpenSCAD OR \u0022Zoo CAD\u0022) (parametric OR assembly)",
@@ -301,5 +301,5 @@
   "geminiCostEstimatedUsd": 0.610965000,
   "admittedAt": "2026-12-27T20:30:01.5163955+00:00",
   "admissionDay": "2026-12-28",
-  "failure": "Interrupted or duplicate delivery; paid work was not replayed."
+  "failure": "CAD execution interrupted and deadline expired. Resume from the private checkpoint."
 }
