@@ -2365,6 +2365,28 @@
       "sortOrder": null,
       "series": "infrastructure",
       "featureOrder": null
+    },
+    "se-36938": {
+      "env": "Assy",
+      "name": "Parametric Scissor-Lift Storage Cabinet Assembly",
+      "description": "Switch the cabinet base from 180 to 420 mm above the floor. As the arms move from 14 to 42 degrees, the rear roller centers shift 127.6 mm along the 180 mm guides. Two-position layout study only. Load capacity, stability and actuator sizing are unverified.",
+      "markdown": null,
+      "file": "Samples/FCL/se-36938-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/se-36938-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-28T00:31:53.3289647+00:00",
+      "sortOrder": null,
+      "series": "furniture",
+      "featureOrder": null
     }
   }
 }

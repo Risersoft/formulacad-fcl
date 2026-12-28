@@ -1,0 +1,453 @@
+#Env Assembly
+
+param lift_cfg:number=1 input=true name="Lift Configuration (0=Stowed, 1=Raised)" group="Kinematics" min=0 max=1 step=1
+param base_len:number=660 input=true name="Base Frame Length" group="Envelope" unit="mm" min=650 max=800 step=10
+param base_wid:number=520 input=true name="Base Frame Width" group="Envelope" unit="mm" min=460 max=640 step=10
+param cab_wid:number=640 input=true name="Cabinet Width" group="Cabinet" unit="mm" min=580 max=800 step=10
+param cab_h:number=340 input=true name="Cabinet Height" group="Cabinet" unit="mm" min=260 max=480 step=10
+
+// Shared kinematic and envelope constants
+params theta=@(14 + $lift_cfg * 28)
+params z_cab_stowed=180, z_cab_raised=420
+params arm_len=@(($z_cab_raised - $z_cab_stowed) / (@SinDeg(42) - @SinDeg(14)))
+params z_offset=@($z_cab_stowed - $arm_len * @SinDeg(14))
+
+params foot_h=8, rail_w=40, rail_h=20
+params dz_top=13
+params z_low=@($z_offset - $dz_top)
+params z_high=@($z_low + $arm_len * @SinDeg($theta))
+params z_cab=@($z_high + $dz_top)
+
+params x_front=@($base_len / 2 - $rail_w - 20)
+params x_rear=@($x_front - $arm_len * @CosDeg($theta))
+params x_mid=@(($x_front + $x_rear) / 2)
+params z_mid=@(($z_low + $z_high) / 2)
+
+// Transverse Y stack-up (symmetric about Y=0)
+params y_rail_in=@($base_wid / 2 - $rail_w)
+params y_arm_A=@($y_rail_in - 29)
+params y_arm_B=@($y_arm_A - 16)
+params y_arm_mid=@(($y_arm_A + $y_arm_B) / 2)
+params y_low_roller=@($y_rail_in - 12)
+params y_up_track_out=@($y_arm_A + 37)
+params y_up_roller=@($y_up_track_out - 12)
+
+// Track travel envelope (covers 14 deg stowed to 42 deg raised)
+params track_len=180
+params track_x0=@($x_front - $arm_len * @CosDeg(14) - 20)
+
+// Actuator pivot coordinates (lower rear crossbar to upper mid crossbar at 70% on inner Arm B)
+params x_act_low=@(-$base_len / 2 + $rail_w / 2)
+params z_act_low=46
+params u_act=0.70
+params x_act_up=@($x_rear + $u_act * ($x_front - $x_rear))
+params z_act_up=@($z_low + $u_act * ($z_high - $z_low))
+params dx_act=@($x_act_up - $x_act_low)
+params dz_act=@($z_act_up - $z_act_low)
+params len_act=@(@Sqrt($dx_act * $dx_act + $dz_act * $dz_act))
+params ang_act=@(@ATan2Deg($dz_act, $dx_act))
+
+// Cabinet dimensions
+params cab_len=$base_len, panel_t=18
+params cab_pull_x=@($cab_len / 2 + 38)
+params cab_pull_z=@($z_cab + $cab_h - 9)
+params foot_x=@($base_len / 2 - $rail_w / 2)
+params foot_y=@($base_wid / 2 - $rail_w / 2)
+
+// =========================================================================
+// GROUP 1: MatteBlack Powder-Coated Base Frame, Leveling Feet & Clevises
+// =========================================================================
+
+assembly name=LiftAssembly
+    .rz = -7
+part name=BaseFrame material="PowderCoated" color="#2B2F36"
+    .translate = ((0, 0, $foot_h))
+
+    sketch name=base_profile
+        rect p1=(@(-$base_len/2), @(-$base_wid/2)) p2=(@($base_len/2), @($base_wid/2)) mode=2p filletradius=5
+        rect p1=(@(-$base_len/2 + $rail_w), @(-$base_wid/2 + $rail_w)) p2=(@($base_len/2 - $rail_w), @($base_wid/2 - $rail_w)) mode=2p filletradius=3
+    endsketch
+    extrude profile=#base_profile distance=$rail_h mode=add
+endpart
+
+part name=LevelingFootPad qty=4 material="Rubber"
+    .translate = (( (2*@Floor(($index-1)/2) - 1) * $foot_x, (2*@Mod($index-1, 2) - 1) * $foot_y, 0 ))
+
+    cylinder r=18 h=4
+endpart
+
+part name=LevelingFootCollar qty=4 material="Steel"
+    .translate = (( (2*@Floor(($index-1)/2) - 1) * $foot_x, (2*@Mod($index-1, 2) - 1) * $foot_y, 4 ))
+
+    cylinder r=11 h=4
+endpart
+
+part name=LevelingFootStem qty=4 material="Steel"
+    .translate = (( (2*@Floor(($index-1)/2) - 1) * $foot_x, (2*@Mod($index-1, 2) - 1) * $foot_y, 4 ))
+
+    cylinder r=6 h=10
+endpart
+
+part name=FrontFixedClevisInner qty=2 material="PowderCoated" color="#2B2F36"
+    .rx = 90
+    .translate = (( $x_front, @((2*$index - 3) * ($y_arm_A - 9.5) + 2.5), $z_low ))
+
+    sketch name=clevis_ear_inner
+        rect p1=(-14, -14) p2=(14, 14) mode=2p filletradius=13.9
+        circle c=(0, 0) r=6.1 mode=cr
+    endsketch
+    extrude profile=#clevis_ear_inner distance=5 mode=add
+endpart
+
+part name=FrontFixedClevisOuter qty=2 material="PowderCoated" color="#2B2F36"
+    .rx = 90
+    .translate = (( $x_front, @((2*$index - 3) * ($y_arm_A + 9.5) + 2.5), $z_low ))
+
+    sketch name=clevis_ear_outer
+        rect p1=(-14, -14) p2=(14, 14) mode=2p filletradius=13.9
+        circle c=(0, 0) r=6.1 mode=cr
+    endsketch
+    extrude profile=#clevis_ear_outer distance=5 mode=add
+endpart
+
+part name=FrontClevisMount qty=2 material="PowderCoated" color="#2B2F36"
+    .rx = 90
+    .translate = (( $x_front, @((2*$index - 3) * $y_arm_A + 12), $z_low ))
+
+    sketch name=clevis_neck
+        rect p1=(7, @($foot_h + $rail_h - $z_low)) p2=(50, 14) mode=2p
+    endsketch
+    extrude profile=#clevis_neck distance=24 mode=add
+endpart
+
+part name=FrontLowerPin qty=2 material="Steel"
+    .rx = -90
+    .translate = (( $x_front, @((2*$index - 3) * $y_arm_A - 15), $z_low ))
+
+    cylinder r=6 h=30
+endpart
+
+part name=LowerRearRiser qty=2 material="PowderCoated" color="#2B2F36"
+    .rx = 90
+    .translate = (( $x_act_low, @((2*$index - 3) * 60 + 6), $z_act_low ))
+
+    sketch name=riser_lug
+        circle c=(0, 0) r=16 mode=cr
+        circle c=(0, 0) r=10.75 mode=cr
+    endsketch
+    extrude profile=#riser_lug distance=12 mode=add
+
+    sketch name=riser_foot
+        rect p1=(-16, @($foot_h + $rail_h - $z_act_low)) p2=(16, -11) mode=2p
+    endsketch
+    extrude profile=#riser_foot distance=12 mode=add
+endpart
+
+part name=LowerRearCrossbar material="Steel"
+    .rx = -90
+    .translate = (( $x_act_low, -70, $z_act_low ))
+
+    cylinder r=10.65 h=140
+endpart
+
+// =========================================================================
+// GROUP 2: Paired X-Scissor Arms, Brass Bushings, Rollers & Slotted C-Tracks
+// =========================================================================
+
+part name=LowerCTrack qty=2 material="PowderCoated" color="#2B2F36"
+    .rx = 90
+    .rz = @((2*$index - 3) * 90)
+    .translate = (( @($track_x0 + (2 - $index) * $track_len), @((2*$index - 3) * $y_rail_in), $z_low ))
+
+    sketch name=c_track_sec
+        rect p1=(-24, -13) p2=(0, 13) mode=2p
+        rect p1=(-21, -9) p2=(-3, 9) mode=2p
+        rect p1=(-4, -7) p2=(1, 7) mode=2p
+    endsketch
+    extrude profile=#c_track_sec distance=$track_len mode=add
+endpart
+
+part name=ScissorArmA qty=2 material="MildSteel" color="#687382"
+    .rx = 90
+    .ry = $theta
+    .translate = (( $x_front, @((2*$index - 3) * $y_arm_A + 6), $z_low ))
+
+    sketch name=armA_profile
+        rect p1=(@(-$arm_len - 14), -14) p2=(14, 14) mode=2p filletradius=13.9
+        circle c=(0, 0) r=6.1 mode=cr
+        circle c=(@(-$arm_len / 2), 0) r=10.0 mode=cr
+        circle c=(@(-$arm_len), 0) r=5.1 mode=cr
+    endsketch
+    extrude profile=#armA_profile distance=12 mode=add
+endpart
+
+part name=ScissorArmB qty=2 material="MildSteel" color="#687382"
+    .rx = 90
+    .ry = @(-$theta)
+    .translate = (( $x_rear, @((2*$index - 3) * $y_arm_B + 6), $z_low ))
+
+    sketch name=armB_profile
+        rect p1=(-14, -14) p2=(@($arm_len + 14), 14) mode=2p filletradius=13.9
+        circle c=(0, 0) r=5.1 mode=cr
+        circle c=(@($arm_len / 2), 0) r=10.0 mode=cr
+        circle c=(@($u_act * $arm_len), 0) r=8.1 mode=cr
+        circle c=(@($arm_len), 0) r=6.1 mode=cr
+    endsketch
+    extrude profile=#armB_profile distance=12 mode=add
+endpart
+
+part name=CenterBrassBushing qty=2 material="Brass"
+    .rx = -90
+    .translate = (( $x_mid, @((2*$index - 3) * $y_arm_mid - 16), $z_mid ))
+
+    sketch name=bushing_sleeve
+        circle c=(0, 0) r=10.0 mode=cr
+        circle c=(0, 0) r=8.05 mode=cr
+    endsketch
+    extrude profile=#bushing_sleeve distance=32 mode=add
+endpart
+
+part name=CenterBrassThrustWasher qty=2 material="Brass"
+    .rx = -90
+    .translate = (( $x_mid, @((2*$index - 3) * $y_arm_mid - 2), $z_mid ))
+
+    sketch name=thrust_washer
+        circle c=(0, 0) r=14.0 mode=cr
+        circle c=(0, 0) r=10.0 mode=cr
+    endsketch
+    extrude profile=#thrust_washer distance=4 mode=add
+endpart
+
+part name=CenterPivotPin qty=2 material="Steel"
+    .rx = -90
+    .translate = (( $x_mid, @((2*$index - 3) * $y_arm_mid - 19), $z_mid ))
+
+    cylinder r=8 h=38
+endpart
+
+part name=LowerGuideRoller qty=2 material="Steel"
+    .rx = -90
+    .translate = (( $x_rear, @((2*$index - 3) * $y_low_roller - 6), $z_low ))
+
+    cylinder r=8 h=12
+endpart
+
+part name=LowerRollerAxle qty=2 material="MildSteel"
+    .rx = -90
+    .translate = (( $x_rear, @((2*$index - 3) * (($y_arm_B + $y_low_roller)/2) - 24), $z_low ))
+
+    cylinder r=5 h=48
+endpart
+
+part name=UpperGuideRoller qty=2 material="Steel"
+    .rx = -90
+    .translate = (( $x_rear, @((2*$index - 3) * $y_up_roller - 6), $z_high ))
+
+    cylinder r=8 h=12
+endpart
+
+part name=UpperRollerAxle qty=2 material="MildSteel"
+    .rx = -90
+    .translate = (( $x_rear, @((2*$index - 3) * (($y_arm_A + $y_up_roller)/2) - 20), $z_high ))
+
+    cylinder r=5 h=40
+endpart
+
+part name=UpperMidCrossbar material="Steel"
+    .rx = -90
+    .translate = (( $x_act_up, @(-($y_arm_B + 8)), $z_act_up ))
+
+    cylinder r=8 h=@(2 * $y_arm_B + 16)
+endpart
+
+// =========================================================================
+// GROUP 3: BrushedSteel Central Linear Actuator Cylinder & Piston Rod
+// =========================================================================
+
+part name=ActuatorRearClevis material="StainlessSteel"
+    .rx = 90
+    .ry = @(-$ang_act)
+    .translate = (( $x_act_low, 12, $z_act_low ))
+
+    sketch name=act_rear_eye
+        circle c=(0, 0) r=16.5 mode=cr
+        circle c=(0, 0) r=10.75 mode=cr
+    endsketch
+    extrude profile=#act_rear_eye distance=24 mode=add
+
+    sketch name=act_rear_neck
+        rect p1=(11, -12) p2=(32, 12) mode=2p
+    endsketch
+    extrude profile=#act_rear_neck distance=24 mode=add
+endpart
+
+part name=ActuatorCylinderBarrel material="StainlessSteel"
+    .ry = @(90 - $ang_act)
+    .translate = (( @($x_act_low + 28 * @CosDeg($ang_act)), 0, @($z_act_low + 28 * @SinDeg($ang_act)) ))
+
+    cylinder r=21 h=262
+endpart
+
+part name=ActuatorFrontCollar material="StainlessSteel"
+    .ry = @(90 - $ang_act)
+    .translate = (( @($x_act_low + 282 * @CosDeg($ang_act)), 0, @($z_act_low + 282 * @SinDeg($ang_act)) ))
+
+    cylinder r=23 h=12
+endpart
+
+part name=ActuatorMotorPod material="PowderCoated" color="#2B2F36"
+    .ry = @(90 - $ang_act)
+    .translate = (( @($x_act_low + 28 * @CosDeg($ang_act) - 24 * @SinDeg($ang_act)), 0, @($z_act_low + 28 * @SinDeg($ang_act) + 24 * @CosDeg($ang_act)) ))
+
+    cylinder r=17 h=64
+endpart
+
+part name=ActuatorPistonRod material="Chrome"
+    .ry = @(90 - $ang_act)
+    .translate = (( @($x_act_low + 260 * @CosDeg($ang_act)), 0, @($z_act_low + 260 * @SinDeg($ang_act)) ))
+
+    cylinder r=10 h=@($len_act - 268)
+endpart
+
+part name=ActuatorRodClevis material="StainlessSteel"
+    .rx = 90
+    .ry = @(-$ang_act)
+    .translate = (( $x_act_up, 12, $z_act_up ))
+
+    sketch name=act_rod_eye
+        rect p1=(-14, -14) p2=(14, 14) mode=2p filletradius=13.9
+        circle c=(0, 0) r=8.1 mode=cr
+    endsketch
+    extrude profile=#act_rod_eye distance=24 mode=add
+
+    sketch name=act_rod_neck
+        rect p1=(-26, -11) p2=(-9, 11) mode=2p
+    endsketch
+    extrude profile=#act_rod_neck distance=24 mode=add
+endpart
+
+// =========================================================================
+// GROUP 4: Walnut Open-Front Storage Cabinet, Tracks & SatinChrome Pull Rail
+// =========================================================================
+
+part name=UpperCTrack qty=2 material="AnodizedAluminium"
+    .rx = 90
+    .rz = @((2*$index - 3) * 90)
+    .translate = (( @($track_x0 + (2 - $index) * $track_len), @((2*$index - 3) * $y_up_track_out), $z_high ))
+
+    sketch name=up_track_sec
+        rect p1=(-24, -13) p2=(0, 13) mode=2p
+        rect p1=(-21, -9) p2=(-3, 9) mode=2p
+        rect p1=(-4, -7) p2=(1, 7) mode=2p
+    endsketch
+    extrude profile=#up_track_sec distance=$track_len mode=add
+endpart
+
+part name=UpperFrontClevisInner qty=2 material="PowderCoated" color="#2B2F36"
+    .rx = 90
+    .translate = (( $x_front, @((2*$index - 3) * ($y_arm_B - 9.5) + 2.5), $z_high ))
+
+    sketch name=up_clevis_inner
+        rect p1=(-14, -14) p2=(14, 14) mode=2p filletradius=13.9
+        circle c=(0, 0) r=6.1 mode=cr
+    endsketch
+    extrude profile=#up_clevis_inner distance=5 mode=add
+endpart
+
+part name=UpperFrontClevisOuter qty=2 material="PowderCoated" color="#2B2F36"
+    .rx = 90
+    .translate = (( $x_front, @((2*$index - 3) * ($y_arm_B + 9.5) + 2.5), $z_high ))
+
+    sketch name=up_clevis_outer
+        rect p1=(-14, -14) p2=(14, 14) mode=2p filletradius=13.9
+        circle c=(0, 0) r=6.1 mode=cr
+    endsketch
+    extrude profile=#up_clevis_outer distance=5 mode=add
+endpart
+
+part name=UpperFrontClevisPlate qty=2 material="PowderCoated" color="#2B2F36"
+    .rx = 90
+    .translate = (( $x_front, @((2*$index - 3) * $y_arm_B + 12), $z_high ))
+
+    sketch name=up_clevis_plate
+        rect p1=(-24, 7) p2=(24, $dz_top) mode=2p
+    endsketch
+    extrude profile=#up_clevis_plate distance=24 mode=add
+endpart
+
+part name=UpperFrontPin qty=2 material="Steel"
+    .rx = -90
+    .translate = (( $x_front, @((2*$index - 3) * $y_arm_B - 14), $z_high ))
+
+    cylinder r=6 h=28
+endpart
+
+part name=CabinetFloorPanel material="Walnut"
+    .translate = (( 0, 0, $z_cab ))
+
+    sketch name=floor_sec
+        rect p1=(@(-$cab_len / 2), @(-$cab_wid / 2)) p2=(@($cab_len / 2), @($cab_wid / 2)) mode=2p
+    endsketch
+    extrude profile=#floor_sec distance=$panel_t mode=add
+endpart
+
+part name=CabinetTopPanel material="Walnut"
+    .translate = (( 0, 0, @($z_cab + $cab_h - $panel_t) ))
+
+    sketch name=top_sec
+        rect p1=(@(-$cab_len / 2), @(-$cab_wid / 2)) p2=(@($cab_len / 2), @($cab_wid / 2)) mode=2p
+    endsketch
+    extrude profile=#top_sec distance=$panel_t mode=add
+endpart
+
+part name=CabinetSidePanel qty=2 material="Walnut"
+    .translate = (( 0, @((2*$index - 3) * ($cab_wid / 2 - $panel_t / 2)), @($z_cab + $panel_t) ))
+
+    sketch name=side_sec
+        rect p1=(@(-$cab_len / 2), @(-$panel_t / 2)) p2=(@($cab_len / 2), @($panel_t / 2)) mode=2p
+    endsketch
+    extrude profile=#side_sec distance=@($cab_h - 2 * $panel_t) mode=add
+endpart
+
+part name=CabinetBackPanel material="Walnut"
+    .translate = (( 0, 0, @($z_cab + $panel_t) ))
+
+    sketch name=back_sec
+        rect p1=(@(-$cab_len / 2), @(-$cab_wid / 2 + $panel_t)) p2=(@(-$cab_len / 2 + $panel_t), @($cab_wid / 2 - $panel_t)) mode=2p
+    endsketch
+    extrude profile=#back_sec distance=@($cab_h - 2 * $panel_t) mode=add
+endpart
+
+part name=CabinetDividerShelf material="Walnut"
+    .translate = (( 0, 0, @($z_cab + $cab_h / 2 - $panel_t / 2) ))
+
+    sketch name=shelf_sec
+        rect p1=(@(-$cab_len / 2 + $panel_t), @(-$cab_wid / 2 + $panel_t)) p2=(@($cab_len / 2 - 10), @($cab_wid / 2 - $panel_t)) mode=2p
+    endsketch
+    extrude profile=#shelf_sec distance=$panel_t mode=add
+endpart
+
+part name=PullRailStandoff qty=2 material="Chrome"
+    .ry = 90
+    .translate = (( @($cab_len / 2), @((2*$index - 3) * ($cab_wid / 2 - 50)), $cab_pull_z ))
+
+    cylinder r=7 h=38
+endpart
+
+part name=PullRailCollar qty=2 material="Chrome"
+    .rx = -90
+    .translate = (( $cab_pull_x, @((2*$index - 3) * ($cab_wid / 2 - 50) - 12), $cab_pull_z ))
+
+    cylinder r=14 h=24
+endpart
+
+part name=FrontPullRail material="StainlessSteel" color="#D8DEE6"
+    .rx = -90
+    .translate = (( $cab_pull_x, @(-($cab_wid - 80) / 2), $cab_pull_z ))
+
+    cylinder r=10.5 h=@($cab_wid - 80)
+endpart
+
+endassembly
+
+
