@@ -1,0 +1,588 @@
+#Env Assembly
+
+param cycloneDiameterMm:number=400 input=true name="Cyclone Diameter" notes="300 mm (compact) or 400 mm (standard)" group="Configuration" unit="mm" min=300 max=400 step=100
+
+// Shared structural frame dimensions (mm)
+params frameOuter = 540
+params framePostSize = 40
+params frameCenterHalf = @($frameOuter / 2 - $framePostSize / 2)
+params frameClearSpan = @($frameOuter - 2 * $framePostSize)
+params padTotalH = 30
+params frameTopZ = 1350
+params legSpan = @($frameTopZ - $padTotalH)
+params railLowZ = 120
+params railMidZ = 620
+params railTopZ = @($frameTopZ - $framePostSize / 2)
+
+// Mounting interface heights
+params mountPlateThk = 10
+params mountRingThk = 10
+params mountTopZ = @($frameTopZ + $mountPlateThk + $mountRingThk)
+
+// Cyclone barrel and tangential inlet parameters
+params wallThk = 3
+params barrelID = $cycloneDiameterMm
+params barrelOD = @($cycloneDiameterMm + 2 * $wallThk)
+params barrelH = @(1.25 * $cycloneDiameterMm)
+params barrelTopZ = @($mountTopZ + $barrelH)
+
+params inletW = 100
+params inletH = 140
+params inletWall = 3
+params inletOffsetY = @(-($barrelID / 2 - $inletW / 2 - 1))
+params inletBotZ = @($barrelH - 15 - $inletH)
+params inletCenterZ = @($barrelTopZ - 15 - $inletH / 2)
+params inletRectEndX = @($barrelOD / 2 + 50)
+params inletTransLen = 170
+params inletRoundOD = 130
+params inletRoundID = 122
+
+// Vortex finder parameters
+params vortexOD = 120
+params vortexWall = 3
+params vortexID = @($vortexOD - 2 * $vortexWall)
+params vortexDrop = 220
+params vortexAbove = 140
+
+// Hopper, spigot, gasket collar, and collection drum parameters
+params drumOD = 340
+params drumH = 380
+params drumWall = 2
+params sealH = 25
+params spigotOD = 110
+params spigotWall = 3
+params spigotID = @($spigotOD - 2 * $spigotWall)
+params spigotBaseZ = @($drumH + $sealH)
+params spigotH = 75
+params coneTopZ = $frameTopZ
+params coneTotalH = @($coneTopZ - $spigotBaseZ)
+
+// -----------------------------------------------------------------------------
+// 1. SUPPORT FRAME (540 x 540 x 1350 mm, EN.SHS40X3, PowderCoated dark grey)
+// -----------------------------------------------------------------------------
+assembly name=SupportFrame
+
+    // Rubber leveling foot pads (Z = 0..10)
+    part name=PadRubberFront qty=2 material="Rubber"
+        .translate = (( (2*$index - 3)*$frameCenterHalf, -$frameCenterHalf, 0 ))
+        sketch name=PadProfile
+            circle mode=cr c=(0,0) r=32
+        endsketch
+        extrude profile=#PadProfile distance=10 mode=add
+    endpart
+
+    part name=PadRubberBack qty=2 material="Rubber"
+        .translate = (( (2*$index - 3)*$frameCenterHalf, $frameCenterHalf, 0 ))
+        sketch name=PadProfile
+            circle mode=cr c=(0,0) r=32
+        endsketch
+        extrude profile=#PadProfile distance=10 mode=add
+    endpart
+
+    // Threaded leveling spindles and post baseplates (Z = 10..30)
+    part name=PadSpindleFront qty=2 material="StainlessSteel"
+        .translate = (( (2*$index - 3)*$frameCenterHalf, -$frameCenterHalf, 10 ))
+        sketch name=SpindleProf
+            circle mode=cr c=(0,0) r=8
+        endsketch
+        extrude profile=#SpindleProf distance=14 mode=add
+    endpart
+
+    part name=PadSpindleBack qty=2 material="StainlessSteel"
+        .translate = (( (2*$index - 3)*$frameCenterHalf, $frameCenterHalf, 10 ))
+        sketch name=SpindleProf
+            circle mode=cr c=(0,0) r=8
+        endsketch
+        extrude profile=#SpindleProf distance=14 mode=add
+    endpart
+
+    part name=PostBasePlateFront qty=2 material="PowderCoated" color="#586068"
+        .translate = (( (2*$index - 3)*$frameCenterHalf, -$frameCenterHalf, 24 ))
+        sketch name=BasePlateProf
+            rect mode=2p p1=(-26,-26) p2=(26,26) filletradius=4
+        endsketch
+        extrude profile=#BasePlateProf distance=6 mode=add
+    endpart
+
+    part name=PostBasePlateBack qty=2 material="PowderCoated" color="#586068"
+        .translate = (( (2*$index - 3)*$frameCenterHalf, $frameCenterHalf, 24 ))
+        sketch name=BasePlateProf
+            rect mode=2p p1=(-26,-26) p2=(26,26) filletradius=4
+        endsketch
+        extrude profile=#BasePlateProf distance=6 mode=add
+    endpart
+
+    // 4 Corner vertical posts (EN 40x40x3 SHS, Z = 30..1350)
+    child name=CornerPostFront key="EN.SHS40X3" qty=2 span=$legSpan
+        .translate = (( (2*$index - 3)*$frameCenterHalf, -$frameCenterHalf, $padTotalH ))
+
+    child name=CornerPostBack key="EN.SHS40X3" qty=2 span=$legSpan
+        .translate = (( (2*$index - 3)*$frameCenterHalf, $frameCenterHalf, $padTotalH ))
+
+    // Top perimeter horizontal rails (Z = 1310..1350)
+    child name=TopRailX key="EN.SHS40X3" qty=2 span=$frameClearSpan
+        .ry = 90
+        .translate = (( -$frameClearSpan/2, (2*$index - 3)*$frameCenterHalf, $railTopZ ))
+
+    child name=TopRailY key="EN.SHS40X3" qty=2 span=$frameClearSpan
+        .rx = -90
+        .translate = (( (2*$index - 3)*$frameCenterHalf, -$frameClearSpan/2, $railTopZ ))
+
+    // Mid perimeter horizontal rails (Z = 600..640)
+    child name=MidRailX key="EN.SHS40X3" qty=2 span=$frameClearSpan
+        .ry = 90
+        .translate = (( -$frameClearSpan/2, (2*$index - 3)*$frameCenterHalf, $railMidZ ))
+
+    child name=MidRailY key="EN.SHS40X3" qty=2 span=$frameClearSpan
+        .rx = -90
+        .translate = (( (2*$index - 3)*$frameCenterHalf, -$frameClearSpan/2, $railMidZ ))
+
+    // Lower rails on Left, Right, and Back (Front -Y open for drum access)
+    child name=LowRailBack key="EN.SHS40X3" span=$frameClearSpan
+        .ry = 90
+        .translate = (( -$frameClearSpan/2, $frameCenterHalf, $railLowZ ))
+
+    child name=LowRailY key="EN.SHS40X3" qty=2 span=$frameClearSpan
+        .rx = -90
+        .translate = (( (2*$index - 3)*$frameCenterHalf, -$frameClearSpan/2, $railLowZ ))
+
+    // Lower bay diagonal cross-braces (Z = 120..620, 45 deg)
+    child name=BraceLowBack key="EN.SHS40X3" span=620
+        .translate = ((0, 0, -310))
+        .ry = 45
+        .translate = ((0, $frameCenterHalf, 370))
+
+    child name=BraceLowLeft key="EN.SHS40X3" span=620
+        .translate = ((0, 0, -310))
+        .rx = 45
+        .translate = ((-$frameCenterHalf, 0, 370))
+
+    child name=BraceLowRight key="EN.SHS40X3" span=620
+        .translate = ((0, 0, -310))
+        .rx = -45
+        .translate = (($frameCenterHalf, 0, 370))
+
+    // Upper bay diagonal cross-braces (Z = 620..1330, 35.15 deg)
+    child name=BraceHighBack key="EN.SHS40X3" span=784
+        .translate = ((0, 0, -392))
+        .ry = -35.15
+        .translate = ((0, $frameCenterHalf, 975))
+
+    child name=BraceHighLeft key="EN.SHS40X3" span=784
+        .translate = ((0, 0, -392))
+        .rx = -35.15
+        .translate = ((-$frameCenterHalf, 0, 975))
+
+    child name=BraceHighRight key="EN.SHS40X3" span=784
+        .translate = ((0, 0, -392))
+        .rx = 35.15
+        .translate = (($frameCenterHalf, 0, 975))
+
+    // Native sheet-metal drum-centering locator brackets (Left, Right, Back)
+    part name=DrumLocatorBack material="PowderCoated" color="#586068"
+        .translate = ((0, 175, $railLowZ + 20))
+        sketch name=TabSketch
+            rect mode=2p p1=(-25, 0) p2=(25, 78)
+        endsketch
+        sheetmetal name=BaseTab profile=#TabSketch thickness=3
+        flange name=StopLip parent=#BaseTab edge="faces.top[0].edges.front[0]" angle=90 direction="down" length=45 radius=4
+    endpart
+
+    part name=DrumLocatorLeft material="PowderCoated" color="#586068"
+        .rz = 90
+        .translate = ((-175, 0, $railLowZ + 20))
+        sketch name=TabSketch
+            rect mode=2p p1=(-25, 0) p2=(25, 78)
+        endsketch
+        sheetmetal name=BaseTab profile=#TabSketch thickness=3
+        flange name=StopLip parent=#BaseTab edge="faces.top[0].edges.front[0]" angle=90 direction="down" length=45 radius=4
+    endpart
+
+    part name=DrumLocatorRight material="PowderCoated" color="#586068"
+        .rz = -90
+        .translate = ((175, 0, $railLowZ + 20))
+        sketch name=TabSketch
+            rect mode=2p p1=(-25, 0) p2=(25, 78)
+        endsketch
+        sheetmetal name=BaseTab profile=#TabSketch thickness=3
+        flange name=StopLip parent=#BaseTab edge="faces.top[0].edges.front[0]" angle=90 direction="down" length=45 radius=4
+    endpart
+
+    // Upper frame-spanning adapter plate (Z = 1350..1360)
+    part name=UpperFramePlate material="PowderCoated" color="#586068"
+        .translate = ((0, 0, $frameTopZ))
+        sketch name=FramePlateSketch
+            rect mode=2p p1=(-262,-262) p2=(262,262) filletradius=24
+            circle mode=cr c=(0,0) r=@($barrelID / 2)
+        endsketch
+        extrude profile=#FramePlateSketch distance=$mountPlateThk mode=add
+    endpart
+
+    // Bolted upper mounting ring resizing with cycloneDiameterMm (Z = 1360..1370)
+    part name=UpperMountRing material="PowderCoated" color="#586068"
+        .translate = ((0, 0, $frameTopZ + $mountPlateThk))
+        sketch name=MountRingSketch
+            circle mode=cr c=(0,0) r=@($barrelOD / 2 + 32)
+            circle mode=cr c=(0,0) r=@($barrelID / 2)
+        endsketch
+        extrude profile=#MountRingSketch distance=$mountRingThk mode=add
+    endpart
+
+    // Bolts tying mounting ring, frame plate, barrel, and hopper flanges
+    part name=MountRingBolt qty=8 material="StainlessSteel"
+        .translate = (( ($barrelOD / 2 + 14)*@CosDeg(45*($index - 1)), ($barrelOD / 2 + 14)*@SinDeg(45*($index - 1)), $frameTopZ - 12 ))
+        sketch name=Shank
+            circle mode=cr c=(0,0) r=4
+        endsketch
+        extrude profile=#Shank distance=48 mode=add
+        sketch name=Head on=@PlaneVor(((0,0,1)), (0,0,42))
+            circle mode=cr c=(0,0) r=7
+        endsketch
+        extrude profile=#Head distance=6 mode=add
+    endpart
+
+    // Perimeter anchor bolts securing adapter plate to top SHS rails
+    part name=FrameCornerBoltFront qty=2 material="StainlessSteel"
+        .translate = (( (2*$index - 3)*180, -$frameCenterHalf, $frameTopZ - 4 ))
+        sketch name=BoltBody
+            circle mode=cr c=(0,0) r=5
+        endsketch
+        extrude profile=#BoltBody distance=20 mode=add
+        sketch name=BoltHead on=@PlaneVor(((0,0,1)), (0,0,14))
+            circle mode=cr c=(0,0) r=8
+        endsketch
+        extrude profile=#BoltHead distance=6 mode=add
+    endpart
+
+    part name=FrameCornerBoltBack qty=2 material="StainlessSteel"
+        .translate = (( (2*$index - 3)*180, $frameCenterHalf, $frameTopZ - 4 ))
+        sketch name=BoltBody
+            circle mode=cr c=(0,0) r=5
+        endsketch
+        extrude profile=#BoltBody distance=20 mode=add
+        sketch name=BoltHead on=@PlaneVor(((0,0,1)), (0,0,14))
+            circle mode=cr c=(0,0) r=8
+        endsketch
+        extrude profile=#BoltHead distance=6 mode=add
+    endpart
+
+endassembly
+
+// -----------------------------------------------------------------------------
+// 2. CYCLONE BODY (StainlessSteel barrel, tangential inlet, vortex finder)
+// -----------------------------------------------------------------------------
+assembly name=CycloneBody
+
+    // Upper separation barrel with bottom/top flanges & tangential 100x140 stub
+    part name=SeparationBarrel material="StainlessSteel"
+        .translate = ((0, 0, $mountTopZ))
+
+        sketch name=BarrelOuter
+            circle mode=cr c=(0,0) r=@($barrelOD / 2)
+        endsketch
+        extrude profile=#BarrelOuter distance=$barrelH mode=add
+
+        sketch name=BarrelBotFlange
+            circle mode=cr c=(0,0) r=@($barrelOD / 2 + 32)
+        endsketch
+        extrude profile=#BarrelBotFlange distance=10 mode=add
+
+        sketch name=BarrelTopFlange on=@PlaneVor(((0,0,1)), (0, 0, $barrelH - 8))
+            circle mode=cr c=(0,0) r=@($barrelOD / 2 + 32)
+        endsketch
+        extrude profile=#BarrelTopFlange distance=8 mode=add
+
+        // Tangential rectangular inlet stub (1 mm overlap inside barrel wall)
+        sketch name=InletStubOuter on=@PlaneVor(((0,0,1)), (0, 0, $inletBotZ - $inletWall))
+            rect mode=2p p1=(0, -($barrelOD/2 - 1)) p2=($inletRectEndX, -($barrelID/2 - $inletW - $inletWall - 1))
+        endsketch
+        extrude profile=#InletStubOuter distance=@($inletH + 2 * $inletWall) mode=add
+
+        sketch name=InletStubFlange on=@PlaneVor(((0,0,1)), (0, 0, $inletBotZ - $inletWall - 18))
+            rect mode=2p p1=($inletRectEndX - 8, -($barrelOD/2 + 17)) p2=($inletRectEndX, -($barrelID/2 - $inletW - $inletWall - 1) + 18)
+        endsketch
+        extrude profile=#InletStubFlange distance=@($inletH + 2 * $inletWall + 36) mode=add
+
+        // Cut 100 x 140 mm horizontal tangential inlet passage
+        sketch name=InletPassageCut on=@PlaneVor(((0,0,1)), (0, 0, $inletBotZ))
+            rect mode=2p p1=(0, -($barrelID/2 - 1)) p2=($inletRectEndX + 2, -($barrelID/2 - $inletW - 1))
+        endsketch
+        extrude profile=#InletPassageCut distance=$inletH mode=cut
+
+        // Cut central separation barrel bore
+        sketch name=BarrelInnerCut on=@PlaneVor(((0,0,1)), (0, 0, -1))
+            circle mode=cr c=(0,0) r=@($barrelID / 2)
+        endsketch
+        extrude profile=#BarrelInnerCut distance=@($barrelH + 2) mode=cut
+    endpart
+
+    // Bolted rectangular-to-round tangential inlet chute transition
+    part name=InletTransition material="StainlessSteel"
+        .rz = 90
+        .ry = 90
+        .translate = (($inletRectEndX + 8, $inletOffsetY, $inletCenterZ))
+
+        params rw = @($inletW / 2 + $inletWall)
+        params rh = @($inletH / 2 + $inletWall)
+        params rc = 8
+        params rr = 68
+        params d45 = @($rc * 0.70710678)
+
+        curve name=RectOuter
+            pline closed=true pointlist=[
+                ($rw, -$rh + $rc, 0),
+                ($rw, $rh - $rc, 0),
+                ($rw - $rc + $d45, $rh - $rc + $d45, 0),
+                ($rw - $rc, $rh, 0),
+                (-$rw + $rc, $rh, 0),
+                (-$rw + $rc - $d45, $rh - $rc + $d45, 0),
+                (-$rw, $rh - $rc, 0),
+                (-$rw, -$rh + $rc, 0),
+                (-$rw + $rc - $d45, -$rh + $rc - $d45, 0),
+                (-$rw + $rc, -$rh, 0),
+                ($rw - $rc, -$rh, 0),
+                ($rw - $rc + $d45, -$rh + $rc - $d45, 0)
+            ]
+        endcurve
+
+        curve name=RoundOuter
+            pline closed=true pointlist=[
+                ($rr * @CosDeg(-15), $rr * @SinDeg(-15), $inletTransLen),
+                ($rr * @CosDeg(15), $rr * @SinDeg(15), $inletTransLen),
+                ($rr * @CosDeg(45), $rr * @SinDeg(45), $inletTransLen),
+                ($rr * @CosDeg(75), $rr * @SinDeg(75), $inletTransLen),
+                ($rr * @CosDeg(105), $rr * @SinDeg(105), $inletTransLen),
+                ($rr * @CosDeg(135), $rr * @SinDeg(135), $inletTransLen),
+                ($rr * @CosDeg(165), $rr * @SinDeg(165), $inletTransLen),
+                ($rr * @CosDeg(195), $rr * @SinDeg(195), $inletTransLen),
+                ($rr * @CosDeg(225), $rr * @SinDeg(225), $inletTransLen),
+                ($rr * @CosDeg(255), $rr * @SinDeg(255), $inletTransLen),
+                ($rr * @CosDeg(285), $rr * @SinDeg(285), $inletTransLen),
+                ($rr * @CosDeg(315), $rr * @SinDeg(315), $inletTransLen)
+            ]
+        endcurve
+
+        loft name=TransitionBody sections=[#RectOuter, #RoundOuter] solid=true
+
+        // Circular duct neck overlapping transition body by 6 mm
+        sketch name=RoundNeck on=@PlaneVor(((0,0,1)), (0, 0, $inletTransLen - 6))
+            circle mode=cr c=(0,0) r=@($inletRoundOD / 2)
+        endsketch
+        extrude profile=#RoundNeck distance=46 mode=add
+
+        // Bolted round inlet flange
+        sketch name=RoundFlange on=@PlaneVor(((0,0,1)), (0, 0, $inletTransLen + 32))
+            circle mode=cr c=(0,0) r=105
+        endsketch
+        extrude profile=#RoundFlange distance=8 mode=add
+
+        // Mating rectangular flange overlapping transition entry by 4 mm
+        sketch name=RectMateFlange on=@PlaneVor(((0,0,1)), (0, 0, -8))
+            rect mode=2p p1=(-($inletW/2 + $inletWall + 18), -($inletH/2 + $inletWall + 18)) p2=(($inletW/2 + $inletWall + 18), ($inletH/2 + $inletWall + 18))
+        endsketch
+        extrude profile=#RectMateFlange distance=12 mode=add
+
+        // Continuous central through-bore inside transition walls (r = 46 < 53)
+        sketch name=ThroughBoreCut on=@PlaneVor(((0,0,1)), (0, 0, -9))
+            circle mode=cr c=(0,0) r=46
+        endsketch
+        extrude profile=#ThroughBoreCut distance=@($inletTransLen + 50) mode=cut
+
+        // Circular bore strictly inside cylindrical neck and flange (Z = 174..211)
+        sketch name=RoundBoreCut on=@PlaneVor(((0,0,1)), (0, 0, $inletTransLen + 4))
+            circle mode=cr c=(0,0) r=@($inletRoundID / 2)
+        endsketch
+        extrude profile=#RoundBoreCut distance=37 mode=cut
+
+        // Rectangular bore inside mating flange (Z = -9..4)
+        sketch name=RectBoreCut on=@PlaneVor(((0,0,1)), (0, 0, -9))
+            rect mode=2p p1=(-($inletW/2 - 2), -($inletH/2 - 2)) p2=($inletW/2 - 2, $inletH/2 - 2) filletradius=5
+        endsketch
+        extrude profile=#RectBoreCut distance=13 mode=cut
+    endpart
+
+    // Top cover plate and flanged 120 mm OD vortex-finder outlet tube
+    part name=VortexFinderAssembly material="StainlessSteel"
+        .translate = ((0, 0, $barrelTopZ))
+
+        // Vortex finder tube extending 220 mm downward and 140 mm upward
+        sketch name=VFTubeSketch on=@PlaneVor(((0,0,1)), (0, 0, -$vortexDrop))
+            circle mode=cr c=(0,0) r=@($vortexOD / 2)
+            circle mode=cr c=(0,0) r=@($vortexID / 2)
+        endsketch
+        extrude profile=#VFTubeSketch distance=@($vortexDrop + $vortexAbove) mode=add
+
+        // Bolted top cover lid
+        sketch name=TopLidSketch
+            circle mode=cr c=(0,0) r=@($barrelOD / 2 + 32)
+            circle mode=cr c=(0,0) r=@($vortexID / 2)
+        endsketch
+        extrude profile=#TopLidSketch distance=8 mode=add
+
+        // Weld collar at top lid
+        sketch name=CollarSketch on=@PlaneVor(((0,0,1)), (0, 0, 8))
+            circle mode=cr c=(0,0) r=85
+            circle mode=cr c=(0,0) r=@($vortexID / 2)
+        endsketch
+        extrude profile=#CollarSketch distance=8 mode=add
+
+        // Flanged 190 mm OD top outlet flange
+        sketch name=VFFlangeSketch on=@PlaneVor(((0,0,1)), (0, 0, $vortexAbove - 10))
+            circle mode=cr c=(0,0) r=95
+            circle mode=cr c=(0,0) r=@($vortexID / 2)
+        endsketch
+        extrude profile=#VFFlangeSketch distance=10 mode=add
+    endpart
+
+    // Top cover flange bolts
+    part name=TopCoverBolt qty=8 material="StainlessSteel"
+        .translate = (( ($barrelOD / 2 + 14)*@CosDeg(45*($index - 1)), ($barrelOD / 2 + 14)*@SinDeg(45*($index - 1)), $barrelTopZ - 12 ))
+        sketch name=BoltShank
+            circle mode=cr c=(0,0) r=4
+        endsketch
+        extrude profile=#BoltShank distance=24 mode=add
+        sketch name=BoltHead on=@PlaneVor(((0,0,1)), (0,0,20))
+            circle mode=cr c=(0,0) r=7
+        endsketch
+        extrude profile=#BoltHead distance=6 mode=add
+    endpart
+
+    // Vortex-finder top flange bolts
+    part name=VortexFlangeBolt qty=6 material="StainlessSteel"
+        .translate = (( 78*@CosDeg(60*($index - 1)), 78*@SinDeg(60*($index - 1)), $barrelTopZ + $vortexAbove - 14 ))
+        sketch name=BoltShank
+            circle mode=cr c=(0,0) r=5
+        endsketch
+        extrude profile=#BoltShank distance=18 mode=add
+    endpart
+
+    // Rectangular inlet flange bolts (top and bottom rows)
+    part name=InletFlangeBoltTop qty=2 material="StainlessSteel"
+        .ry = 90
+        .translate = (( $inletRectEndX - 12, $inletOffsetY + (2*$index - 3)*40, $inletCenterZ + $inletH/2 + $inletWall + 10 ))
+        sketch name=BoltShank
+            circle mode=cr c=(0,0) r=4
+        endsketch
+        extrude profile=#BoltShank distance=28 mode=add
+    endpart
+
+    part name=InletFlangeBoltBot qty=2 material="StainlessSteel"
+        .ry = 90
+        .translate = (( $inletRectEndX - 12, $inletOffsetY + (2*$index - 3)*40, $inletCenterZ - $inletH/2 - $inletWall - 10 ))
+        sketch name=BoltShank
+            circle mode=cr c=(0,0) r=4
+        endsketch
+        extrude profile=#BoltShank distance=28 mode=add
+    endpart
+
+endassembly
+
+// -----------------------------------------------------------------------------
+// 3. CONICAL HOPPER (StainlessSteel tapered cone + 110 mm flanged spigot)
+// -----------------------------------------------------------------------------
+assembly name=ConicalHopper
+
+    part name=HopperCone material="StainlessSteel"
+        .rx = 90
+        .translate = ((0, 0, $spigotBaseZ))
+
+        sketch name=ConeSection
+            pline closed=true pointlist=[
+                ($spigotID / 2, 0),
+                (90, 0),
+                (90, 10),
+                ($spigotOD / 2, 10),
+                ($spigotOD / 2, $spigotH),
+                ($barrelOD / 2, $coneTotalH - 10),
+                ($barrelOD / 2 + 25, $coneTotalH - 10),
+                ($barrelOD / 2 + 25, $coneTotalH),
+                ($barrelID / 2, $coneTotalH),
+                ($spigotID / 2, $spigotH)
+            ]
+        endsketch
+
+        revolve profile=#ConeSection angle=360 axis=((0,1,0)) mode=add
+    endpart
+
+    // Discharge spigot flange bolts
+    part name=SpigotFlangeBolt qty=6 material="StainlessSteel"
+        .translate = (( 73*@CosDeg(60*($index - 1)), 73*@SinDeg(60*($index - 1)), $spigotBaseZ - 8 ))
+        sketch name=BoltPin
+            circle mode=cr c=(0,0) r=4
+        endsketch
+        extrude profile=#BoltPin distance=22 mode=add
+    endpart
+
+endassembly
+
+// -----------------------------------------------------------------------------
+// 4. COLLECTION DRUM (340 x 380 mm GalvanizedSteel bin + Rubber seal)
+// -----------------------------------------------------------------------------
+assembly name=CollectionDrum
+
+    // Cylindrical catch bin (340 mm OD, Z = 0..374)
+    part name=CatchBin material="GalvanizedSteel"
+        sketch name=BinFloor
+            circle mode=cr c=(0,0) r=@($drumOD / 2)
+        endsketch
+        extrude profile=#BinFloor distance=4 mode=add
+
+        sketch name=BinWall on=@PlaneVor(((0,0,1)), (0,0,2))
+            circle mode=cr c=(0,0) r=@($drumOD / 2)
+            circle mode=cr c=(0,0) r=@($drumOD / 2 - $drumWall)
+        endsketch
+        extrude profile=#BinWall distance=@($drumH - 13) mode=add
+
+        sketch name=BinTopRim on=@PlaneVor(((0,0,1)), (0,0,$drumH - 13))
+            circle mode=cr c=(0,0) r=@($drumOD / 2 + 6)
+            circle mode=cr c=(0,0) r=@($drumOD / 2 - $drumWall)
+        endsketch
+        extrude profile=#BinTopRim distance=7 mode=add
+    endpart
+
+    // Removable drum lid with 104 mm central discharge port (Z = 374..380)
+    part name=DrumLid material="GalvanizedSteel"
+        .translate = ((0, 0, $drumH - 6))
+        sketch name=LidPlate
+            circle mode=cr c=(0,0) r=@($drumOD / 2 + 6)
+            circle mode=cr c=(0,0) r=@($spigotID / 2)
+        endsketch
+        extrude profile=#LidPlate distance=6 mode=add
+    endpart
+
+    // Side grab handles on catch bin
+    part name=DrumHandle qty=2 material="GalvanizedSteel"
+        .translate = (( (2*$index - 3)*($drumOD / 2 + 8), 0, 240 ))
+        sketch name=HandleBar
+            rect mode=2p p1=(-10, -45) p2=(10, 45) filletradius=4
+        endsketch
+        extrude profile=#HandleBar distance=14 mode=add
+    endpart
+
+    // Rubber discharge gasket collar seated between drum lid and spigot flange (Z = 380..405)
+    part name=DischargeGasketCollar material="Rubber"
+        .translate = ((0, 0, $drumH))
+
+        // Lower drum-mating flange lip (Z = 0..8)
+        sketch name=LowerLip
+            circle mode=cr c=(0,0) r=85
+            circle mode=cr c=(0,0) r=@($spigotID / 2)
+        endsketch
+        extrude profile=#LowerLip distance=8 mode=add
+
+        // Compliant central seal sleeve (Z = 6..19)
+        sketch name=SealSleeve on=@PlaneVor(((0,0,1)), (0,0,6))
+            circle mode=cr c=(0,0) r=73
+            circle mode=cr c=(0,0) r=@($spigotID / 2)
+        endsketch
+        extrude profile=#SealSleeve distance=@($sealH - 12) mode=add
+
+        // Upper spigot-flange mating lip (Z = 17..25)
+        sketch name=UpperLip on=@PlaneVor(((0,0,1)), (0,0,$sealH - 8))
+            circle mode=cr c=(0,0) r=90
+            circle mode=cr c=(0,0) r=@($spigotID / 2)
+        endsketch
+        extrude profile=#UpperLip distance=8 mode=add
+    endpart
+
+endassembly
