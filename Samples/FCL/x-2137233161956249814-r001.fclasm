@@ -1,0 +1,296 @@
+#Env Assembly
+
+// Parametric 7.5-inch e-paper reader stacked enclosure (layout & print-clearance model)
+param window_w:number=170 input=true name="Active Window Width" group="Display" unit="mm" min=100 max=260 step=1
+param window_h:number=111 input=true name="Active Window Height" group="Display" unit="mm" min=60 max=200 step=1
+param wall_thickness:number=2.4 input=true name="Shell Wall Thickness" group="Shell" unit="mm" min=1.6 max=5.0 step=0.2
+param bezel_lip:number=5.0 input=true name="Bezel Lip Width" group="Display" unit="mm" min=2.5 max=12.0 step=0.5
+param fit_clearance:number=0.25 input=true name="Print Fit Clearance" group="Tolerances" unit="mm" min=0.10 max=0.60 step=0.05
+param button_press:number=0.0 input=true name="Button Press Travel" group="Inspection" unit="mm" min=0.0 max=1.0 step=0.2
+param exploded_gap:number=0.0 input=true name="Exploded Stack Gap" group="Inspection" unit="mm" min=0.0 max=25.0 step=5.0
+
+// Shared radial envelope
+params pocket_w=@($window_w + 2*$bezel_lip)
+params pocket_h=@($window_h + 2*$bezel_lip)
+params outer_w=@($pocket_w + 4*$wall_thickness + 2*$fit_clearance)
+params outer_h=@($pocket_h + 4*$wall_thickness + 2*$fit_clearance)
+
+params corner_r=@($wall_thickness*2.5 + $fit_clearance + 1.5)
+params inner_shell_r=@($corner_r - $wall_thickness)
+params step_outer_r=@($corner_r - $wall_thickness - $fit_clearance)
+params pocket_r=@($corner_r - 2*$wall_thickness - $fit_clearance)
+
+// Rear backplate & snap-fit parameters
+params back_plate_t=2.0
+params back_rim_h=1.6
+params back_rim_t=1.6
+params snap_arm_h=4.5
+params snap_arm_w=10.0
+params snap_arm_t=1.6
+params snap_barb_d=0.6
+params snap_barb_h=1.7
+params snap_x=40.0
+
+// Carrier tray, standoffs & side port parameters
+params tray_skirt_h=1.8
+params tray_floor_t=2.0
+params tray_wall_h=12.5
+params standoff_h=3.5
+params standoff_r=3.2
+params standoff_bore_r=1.2
+params standoff_x=@($pocket_w/2 - 14.0)
+params standoff_y=@($pocket_h/2 - 14.0)
+
+params usbc_w=11.0
+params usbc_h=4.4
+params usbc_x=-22.0
+params usbc_z=4.5
+params sd_w=15.0
+params sd_h=2.8
+params sd_x=6.0
+params sd_z=4.8
+
+// Mid display-retention spacer parameters
+params spacer_skirt_h=1.5
+params spacer_band_h=2.0
+params spacer_collar_h=1.8
+params ribbon_w=30.0
+params ribbon_h=6.0
+params ribbon_y=@(-$pocket_h/2 + 12.0)
+
+// Front bezel parameters
+params bezel_skirt_h=2.0
+params bezel_face_t=2.5
+params bezel_total_h=@($bezel_skirt_h + $bezel_face_t)
+
+// Four-button tactile side bar parameters
+params btn_count=4
+params btn_pitch=16.0
+params btn_cap_len=10.0
+params btn_cap_thk=3.2
+params btn_protrude=1.4
+params btn_travel_max=1.0
+params btn_spine_w=3.0
+params btn_z_mid=6.65
+params tray_inner_x=@($outer_w/2 - $wall_thickness)
+params tray_inner_y=@($outer_h/2 - $wall_thickness)
+params btn_spine_outer_x=@($tray_inner_x - $fit_clearance)
+params btn_spine_inner_x=@($btn_spine_outer_x - $btn_spine_w)
+params btn_cap_outer_x=@($outer_w/2 + $btn_protrude)
+params btn_spine_len=@(($btn_count - 1)*$btn_pitch + $btn_cap_len + 4.0)
+
+// =========================================================================
+// 1. SNAP-FIT REAR BACKPLATE (Matte Slate PLA)
+// =========================================================================
+part name=RearBackplate material="PLA" color="#3F4A59"
+    .translate = ((0, 0, 0))
+
+    sketch name=BackSlab
+        rect mode=2p p1=(-$outer_w/2, -$outer_h/2) p2=($outer_w/2, $outer_h/2) filletradius=$corner_r
+    endsketch
+    extrude profile=#BackSlab distance=$back_plate_t mode=add
+    chamfer3d distance=0.8 edge="faces.bottom[0].edges.right[0]"
+
+    // Continuous inner alignment lip seated inside CarrierTray lower skirt
+    sketch name=BackRim on=@PlaneVor(((0, 0, 1)), (0, 0, $back_plate_t))
+        rect mode=2p p1=(-($outer_w/2 - $wall_thickness - $fit_clearance), -($outer_h/2 - $wall_thickness - $fit_clearance)) p2=($outer_w/2 - $wall_thickness - $fit_clearance, $outer_h/2 - $wall_thickness - $fit_clearance) filletradius=$step_outer_r
+        rect mode=2p p1=(-($outer_w/2 - $wall_thickness - $fit_clearance - $back_rim_t), -($outer_h/2 - $wall_thickness - $fit_clearance - $back_rim_t)) p2=($outer_w/2 - $wall_thickness - $fit_clearance - $back_rim_t, $outer_h/2 - $wall_thickness - $fit_clearance - $back_rim_t) filletradius=$pocket_r
+    endsketch
+    extrude profile=#BackRim distance=$back_rim_h mode=add
+
+    // Four cantilever snap-fit arms (+Y and -Y sides, X = +/-40 mm)
+    sketch name=SnapArmsPosY on=@PlaneVor(((0, 0, 1)), (0, 0, $back_plate_t))
+        rect mode=2p p1=(-$snap_x - $snap_arm_w/2, $tray_inner_y - $fit_clearance - $snap_arm_t) p2=(-$snap_x + $snap_arm_w/2, $tray_inner_y - $fit_clearance)
+        rect mode=2p p1=($snap_x - $snap_arm_w/2, $tray_inner_y - $fit_clearance - $snap_arm_t) p2=($snap_x + $snap_arm_w/2, $tray_inner_y - $fit_clearance)
+    endsketch
+    extrude profile=#SnapArmsPosY distance=$snap_arm_h mode=add
+
+    sketch name=SnapArmsNegY on=@PlaneVor(((0, 0, 1)), (0, 0, $back_plate_t))
+        rect mode=2p p1=(-$snap_x - $snap_arm_w/2, -($tray_inner_y - $fit_clearance)) p2=(-$snap_x + $snap_arm_w/2, -($tray_inner_y - $fit_clearance - $snap_arm_t))
+        rect mode=2p p1=($snap_x - $snap_arm_w/2, -($tray_inner_y - $fit_clearance)) p2=($snap_x + $snap_arm_w/2, -($tray_inner_y - $fit_clearance - $snap_arm_t))
+    endsketch
+    extrude profile=#SnapArmsNegY distance=$snap_arm_h mode=add
+
+    // Outward snap-retention barbs at top of arms
+    sketch name=SnapBarbsPosY on=@PlaneVor(((0, 0, 1)), (0, 0, $back_plate_t + $snap_arm_h - $snap_barb_h))
+        rect mode=2p p1=(-$snap_x - $snap_arm_w/2, $tray_inner_y - $fit_clearance - 0.2) p2=(-$snap_x + $snap_arm_w/2, $tray_inner_y - $fit_clearance + $snap_barb_d)
+        rect mode=2p p1=($snap_x - $snap_arm_w/2, $tray_inner_y - $fit_clearance - 0.2) p2=($snap_x + $snap_arm_w/2, $tray_inner_y - $fit_clearance + $snap_barb_d)
+    endsketch
+    extrude profile=#SnapBarbsPosY distance=$snap_barb_h mode=add
+
+    sketch name=SnapBarbsNegY on=@PlaneVor(((0, 0, 1)), (0, 0, $back_plate_t + $snap_arm_h - $snap_barb_h))
+        rect mode=2p p1=(-$snap_x - $snap_arm_w/2, -($tray_inner_y - $fit_clearance + $snap_barb_d)) p2=(-$snap_x + $snap_arm_w/2, -($tray_inner_y - $fit_clearance - 0.2))
+        rect mode=2p p1=($snap_x - $snap_arm_w/2, -($tray_inner_y - $fit_clearance + $snap_barb_d)) p2=($snap_x + $snap_arm_w/2, -($tray_inner_y - $fit_clearance - 0.2))
+    endsketch
+    extrude profile=#SnapBarbsNegY distance=$snap_barb_h mode=add
+endpart
+
+// =========================================================================
+// 2. MICROCONTROLLER CARRIER TRAY (Matte Slate PLA)
+// =========================================================================
+part name=CarrierTray material="PLA" color="#3F4A59"
+    .translate = ((0, 0, $back_plate_t + $exploded_gap))
+
+    // Outer perimeter shell wall
+    sketch name=TrayWallRing
+        rect mode=2p p1=(-$outer_w/2, -$outer_h/2) p2=($outer_w/2, $outer_h/2) filletradius=$corner_r
+        rect mode=2p p1=(-$tray_inner_x, -$tray_inner_y) p2=($tray_inner_x, $tray_inner_y) filletradius=$inner_shell_r
+    endsketch
+    extrude profile=#TrayWallRing distance=$tray_wall_h mode=add
+
+    // Elevated inner floor (leaves Z=0..1.8 skirt space for Backplate rim)
+    sketch name=TrayFloor on=@PlaneVor(((0, 0, 1)), (0, 0, $tray_skirt_h))
+        rect mode=2p p1=(-($tray_inner_x + 0.5), -($tray_inner_y + 0.5)) p2=($tray_inner_x + 0.5, $tray_inner_y + 0.5) filletradius=$inner_shell_r
+    endsketch
+    extrude profile=#TrayFloor distance=$tray_floor_t mode=add
+
+    // Snap-arm pass-through relief slots in TrayFloor
+    sketch name=TrayFloorSnapSlots on=@PlaneVor(((0, 0, 1)), (0, 0, $tray_skirt_h - 0.2))
+        rect mode=2p p1=(-$snap_x - $snap_arm_w/2 - $fit_clearance, $tray_inner_y - $fit_clearance - $snap_arm_t - $fit_clearance) p2=(-$snap_x + $snap_arm_w/2 + $fit_clearance, $tray_inner_y + 0.6)
+        rect mode=2p p1=($snap_x - $snap_arm_w/2 - $fit_clearance, $tray_inner_y - $fit_clearance - $snap_arm_t - $fit_clearance) p2=($snap_x + $snap_arm_w/2 + $fit_clearance, $tray_inner_y + 0.6)
+        rect mode=2p p1=(-$snap_x - $snap_arm_w/2 - $fit_clearance, -($tray_inner_y + 0.6)) p2=(-$snap_x + $snap_arm_w/2 + $fit_clearance, -($tray_inner_y - $fit_clearance - $snap_arm_t - $fit_clearance))
+        rect mode=2p p1=($snap_x - $snap_arm_w/2 - $fit_clearance, -($tray_inner_y + 0.6)) p2=($snap_x + $snap_arm_w/2 + $fit_clearance, -($tray_inner_y - $fit_clearance - $snap_arm_t - $fit_clearance))
+    endsketch
+    extrude profile=#TrayFloorSnapSlots distance=@($tray_floor_t + 0.4) mode=cut
+
+    // Snap-latch windows in +Y and -Y outer walls
+    sketch name=TraySnapWinPosY on=@PlaneVor(((0, 0, 1)), (0, 0, $snap_arm_h - $snap_barb_h - 0.2))
+        rect mode=2p p1=(-$snap_x - $snap_arm_w/2 - $fit_clearance, $tray_inner_y - 0.5) p2=(-$snap_x + $snap_arm_w/2 + $fit_clearance, $outer_h/2 + 1.0)
+        rect mode=2p p1=($snap_x - $snap_arm_w/2 - $fit_clearance, $tray_inner_y - 0.5) p2=($snap_x + $snap_arm_w/2 + $fit_clearance, $outer_h/2 + 1.0)
+    endsketch
+    extrude profile=#TraySnapWinPosY distance=@($snap_barb_h + 0.5) mode=cut
+
+    sketch name=TraySnapWinNegY on=@PlaneVor(((0, 0, 1)), (0, 0, $snap_arm_h - $snap_barb_h - 0.2))
+        rect mode=2p p1=(-$snap_x - $snap_arm_w/2 - $fit_clearance, -($outer_h/2 + 1.0)) p2=(-$snap_x + $snap_arm_w/2 + $fit_clearance, -($tray_inner_y - 0.5))
+        rect mode=2p p1=($snap_x - $snap_arm_w/2 - $fit_clearance, -($outer_h/2 + 1.0)) p2=($snap_x + $snap_arm_w/2 + $fit_clearance, -($tray_inner_y - 0.5))
+    endsketch
+    extrude profile=#TraySnapWinNegY distance=@($snap_barb_h + 0.5) mode=cut
+
+    // Four hollow cylindrical PCB standoffs on TrayFloor
+    sketch name=Standoff1 on=@PlaneVor(((0, 0, 1)), (0, 0, $tray_skirt_h + $tray_floor_t))
+        circle mode=cr centre=(-$standoff_x, -$standoff_y) radius=$standoff_r
+        circle mode=cr centre=(-$standoff_x, -$standoff_y) radius=$standoff_bore_r
+    endsketch
+    extrude profile=#Standoff1 distance=$standoff_h mode=add
+
+    sketch name=Standoff2 on=@PlaneVor(((0, 0, 1)), (0, 0, $tray_skirt_h + $tray_floor_t))
+        circle mode=cr centre=($standoff_x, -$standoff_y) radius=$standoff_r
+        circle mode=cr centre=($standoff_x, -$standoff_y) radius=$standoff_bore_r
+    endsketch
+    extrude profile=#Standoff2 distance=$standoff_h mode=add
+
+    sketch name=Standoff3 on=@PlaneVor(((0, 0, 1)), (0, 0, $tray_skirt_h + $tray_floor_t))
+        circle mode=cr centre=(-$standoff_x, $standoff_y) radius=$standoff_r
+        circle mode=cr centre=(-$standoff_x, $standoff_y) radius=$standoff_bore_r
+    endsketch
+    extrude profile=#Standoff3 distance=$standoff_h mode=add
+
+    sketch name=Standoff4 on=@PlaneVor(((0, 0, 1)), (0, 0, $tray_skirt_h + $tray_floor_t))
+        circle mode=cr centre=($standoff_x, $standoff_y) radius=$standoff_r
+        circle mode=cr centre=($standoff_x, $standoff_y) radius=$standoff_bore_r
+    endsketch
+    extrude profile=#Standoff4 distance=$standoff_h mode=add
+
+    // Internal button travel hard-stop rib (limits inward stroke to 1.0 mm)
+    sketch name=ButtonTravelStop on=@PlaneVor(((0, 0, 1)), (0, 0, $tray_skirt_h + $tray_floor_t))
+        rect mode=2p p1=($btn_spine_inner_x - $btn_travel_max - 2.0, -$btn_spine_len/2) p2=($btn_spine_inner_x - $btn_travel_max, $btn_spine_len/2)
+    endsketch
+    extrude profile=#ButtonTravelStop distance=$standoff_h mode=add
+
+    // Side USB-C cutout (-Y edge)
+    sketch name=UsbCutout on=@PlaneVor(((0, 0, 1)), (0, 0, $usbc_z))
+        rect mode=2p p1=($usbc_x - $usbc_w/2, -($outer_h/2 + 1.0)) p2=($usbc_x + $usbc_w/2, -($tray_inner_y - 1.0)) filletradius=1.0
+    endsketch
+    extrude profile=#UsbCutout distance=$usbc_h mode=cut
+
+    // Side microSD cutout (-Y edge)
+    sketch name=SdCutout on=@PlaneVor(((0, 0, 1)), (0, 0, $sd_z))
+        rect mode=2p p1=($sd_x - $sd_w/2, -($outer_h/2 + 1.0)) p2=($sd_x + $sd_w/2, -($tray_inner_y - 1.0))
+    endsketch
+    extrude profile=#SdCutout distance=$sd_h mode=cut
+
+    // Four tactile button clearance slots (+X edge)
+    sketch name=ButtonSlotsCut on=@PlaneVor(((0, 0, 1)), (0, 0, $btn_z_mid - ($btn_cap_thk + 2*$fit_clearance)/2))
+        rect mode=2p qty=$btn_count p1=($tray_inner_x - 1.0, ($index - ($btn_count + 1)/2)*$btn_pitch - ($btn_cap_len/2 + $fit_clearance)) p2=($outer_w/2 + 1.0, ($index - ($btn_count + 1)/2)*$btn_pitch + ($btn_cap_len/2 + $fit_clearance))
+    endsketch
+    extrude profile=#ButtonSlotsCut distance=@($btn_cap_thk + 2*$fit_clearance) mode=cut
+endpart
+
+// =========================================================================
+// 3. MID DISPLAY-RETENTION SPACER (Natural Translucent Mid-Spacer)
+// =========================================================================
+part name=DisplaySpacer material="FrostedGlass" color="#EAE7DC"
+    .translate = ((0, 0, $back_plate_t + $tray_wall_h + 2*$exploded_gap))
+
+    // Outer translucent accent band between CarrierTray and FrontBezel
+    sketch name=SpacerOuterBand
+        rect mode=2p p1=(-$outer_w/2, -$outer_h/2) p2=($outer_w/2, $outer_h/2) filletradius=$corner_r
+        rect mode=2p p1=(-$pocket_w/2, -$pocket_h/2) p2=($pocket_w/2, $pocket_h/2) filletradius=$pocket_r
+    endsketch
+    extrude profile=#SpacerOuterBand distance=$spacer_band_h mode=add
+
+    // Lower alignment skirt nesting inside CarrierTray upper opening
+    sketch name=SpacerLowerSkirt on=@PlaneVor(((0, 0, 1)), (0, 0, -$spacer_skirt_h))
+        rect mode=2p p1=(-($tray_inner_x - $fit_clearance), -($tray_inner_y - $fit_clearance)) p2=($tray_inner_x - $fit_clearance, $tray_inner_y - $fit_clearance) filletradius=$step_outer_r
+        rect mode=2p p1=(-$pocket_w/2, -$pocket_h/2) p2=($pocket_w/2, $pocket_h/2) filletradius=$pocket_r
+    endsketch
+    extrude profile=#SpacerLowerSkirt distance=$spacer_skirt_h mode=add
+
+    // Display retention floor with FPC ribbon pass-through slot
+    sketch name=SpacerFloor on=@PlaneVor(((0, 0, 1)), (0, 0, -$spacer_skirt_h))
+        rect mode=2p p1=(-($pocket_w/2 + 0.5), -($pocket_h/2 + 0.5)) p2=($pocket_w/2 + 0.5, $pocket_h/2 + 0.5) filletradius=$pocket_r
+        rect mode=2p p1=(-$ribbon_w/2, $ribbon_y - $ribbon_h/2) p2=($ribbon_w/2, $ribbon_y + $ribbon_h/2) filletradius=1.5
+    endsketch
+    extrude profile=#SpacerFloor distance=$spacer_skirt_h mode=add
+
+    // Upper registration collar nesting inside FrontBezel underside skirt
+    sketch name=SpacerUpperCollar on=@PlaneVor(((0, 0, 1)), (0, 0, $spacer_band_h))
+        rect mode=2p p1=(-($tray_inner_x - $fit_clearance), -($tray_inner_y - $fit_clearance)) p2=($tray_inner_x - $fit_clearance, $tray_inner_y - $fit_clearance) filletradius=$step_outer_r
+        rect mode=2p p1=(-$pocket_w/2, -$pocket_h/2) p2=($pocket_w/2, $pocket_h/2) filletradius=$pocket_r
+    endsketch
+    extrude profile=#SpacerUpperCollar distance=$spacer_collar_h mode=add
+endpart
+
+// =========================================================================
+// 4. CHAMFERED FRONT BEZEL (Matte Slate PLA)
+// =========================================================================
+part name=FrontBezel material="PLA" color="#3F4A59"
+    .translate = ((0, 0, $back_plate_t + $tray_wall_h + $spacer_band_h + 3*$exploded_gap))
+
+    sketch name=BezelOuterSlab
+        rect mode=2p p1=(-$outer_w/2, -$outer_h/2) p2=($outer_w/2, $outer_h/2) filletradius=$corner_r
+    endsketch
+    extrude profile=#BezelOuterSlab distance=$bezel_total_h mode=add
+    chamfer3d distance=1.6 edge="faces.top[0].edges.right[0]"
+
+    // Underside mating pocket (mates over DisplaySpacer upper collar)
+    sketch name=BezelUndersidePocket
+        rect mode=2p p1=(-$tray_inner_x, -$tray_inner_y) p2=($tray_inner_x, $tray_inner_y) filletradius=$inner_shell_r
+    endsketch
+    extrude profile=#BezelUndersidePocket distance=$bezel_skirt_h mode=cut
+
+    // Active display window opening (170 x 111 mm nominal)
+    sketch name=BezelWindowCut
+        rect mode=2p p1=(-$window_w/2, -$window_h/2) p2=($window_w/2, $window_h/2) filletradius=1.5
+    endsketch
+    extrude profile=#BezelWindowCut distance=@($bezel_total_h + 0.5) mode=cut
+endpart
+
+// =========================================================================
+// 5. FOUR-BUTTON TACTILE SIDE BAR (Contrasting ABS Button Caps)
+// =========================================================================
+part name=ButtonBar material="ABS" color="#E07A3F"
+    .translate = ((-$button_press, 0, $back_plate_t + $exploded_gap))
+
+    // Captive internal backing spine
+    sketch name=ButtonSpine on=@PlaneVor(((0, 0, 1)), (0, 0, $btn_z_mid - $btn_cap_thk/2))
+        rect mode=2p p1=($btn_spine_inner_x, -$btn_spine_len/2) p2=($btn_spine_outer_x, $btn_spine_len/2) filletradius=0.8
+    endsketch
+    extrude profile=#ButtonSpine distance=$btn_cap_thk mode=add
+
+    // Four tactile button caps projecting through +X tray slots
+    sketch name=ButtonCaps on=@PlaneVor(((0, 0, 1)), (0, 0, $btn_z_mid - $btn_cap_thk/2))
+        rect mode=2p qty=$btn_count p1=($btn_spine_outer_x - 0.5, ($index - ($btn_count + 1)/2)*$btn_pitch - $btn_cap_len/2) p2=($btn_cap_outer_x, ($index - ($btn_count + 1)/2)*$btn_pitch + $btn_cap_len/2) filletradius=1.0
+    endsketch
+    extrude profile=#ButtonCaps distance=$btn_cap_thk mode=add
+endpart
