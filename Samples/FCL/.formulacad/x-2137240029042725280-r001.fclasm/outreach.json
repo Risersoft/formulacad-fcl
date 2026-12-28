@@ -1,0 +1,56 @@
+{
+  "sourceUrl": "https://x.com/i/web/status/2137240029042725280",
+  "source": {
+    "provider": "X",
+    "id": "2137240029042725280",
+    "text": "this is f*cking unreal - 12 GitHub repos turn GPT-6.3 Astra into a mechanical engineering studio\n\nI built a 3D planetary gearbox you can take apart in your browser\n\nwatch the gold gear make 10 turns\n\nthe six silver gears spin backwards while their centers travel around the sun https://t.co/lK3ioV5lma https://t.co/N1uascAU2X",
+    "query": "(CadQuery OR build123d OR OpenSCAD OR \u0022Zoo CAD\u0022) (parametric OR assembly)",
+    "retrievedAt": "2026-12-27T20:46:10.936865+00:00",
+    "createdAt": "2026-12-27T17:31:45+00:00",
+    "likes": 13,
+    "reposts": 0,
+    "replies": 2,
+    "quotes": 0,
+    "metricsAvailable": true
+  },
+  "selection": {
+    "series": "mechanical",
+    "sampleIdentity": "",
+    "sampleReason": "Unlike the older reused Planetary Gear Set sample that only arranges bare sun and planet gears, this new model adds a sectioned ring-gear housing, bolted end cap, stepped shafts, a two-plate six-pin carrier, and an axial explosion parameter for disassembly inspection.",
+    "name": "Parametric Cutaway Planetary Gearbox and Carrier Assembly",
+    "sourceId": "2137240029042725280",
+    "reason": "Strong recent X engagement (13 likes, 2 replies) focused on an interactive 3D-disassemblable planetary gearbox with six planet gears. Prioritized over higher-like X listicles because it targets a single, well-defined multi-component mechanism ideal for FormulaCAD sketch-based gear profiles, formula-linked pitch geometry, and parametric axial explosion.",
+    "cadIdea": "Build a multi-component Assembly of a single-stage planetary gearbox with a sectioned outer ring-gear housing, bolted front flange, input sun shaft, six-pin planet carrier cage, and six planet gears. Drive pitch diameters and center distances with formulas (e.g., module 2 mm, 16-tooth sun, 16-tooth planets, 48-tooth internal ring, satisfying ring = sun \u002B 2*planet) and add an axial explode_offset parameter (0 to 45 mm) plus carrier_angle to inspect disassembly clearances and tooth alignment. Suggest brushed steel sun/shafts, anodized gold carrier plates, silver steel planets, and a dark cast-iron cutaway housing. Geometric packaging and disassembly study only, without tooth-contact, bearing-life, or torque ratings.",
+    "environment": "Assembly"
+  },
+  "hashtags": [
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2137228262979830046"
+      ],
+      "lastSeen": "2026-12-27T20:46:11.4634299+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0164161047543214
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2137228262979830046"
+      ],
+      "lastSeen": "2026-12-27T20:46:11.4634299+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0164161047366997
+    },
+    {
+      "tag": "#MCP",
+      "sourceIds": [
+        "2137228262979830046"
+      ],
+      "lastSeen": "2026-12-27T20:46:11.4634299+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0164161047064908
+    }
+  ],
+  "previewFailure": ""
+}
