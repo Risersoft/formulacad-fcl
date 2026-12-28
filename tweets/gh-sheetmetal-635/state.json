@@ -3,7 +3,7 @@
   "id": "gh-sheetmetal-635",
   "currentRevision": 2,
   "revisionHash": "9a631bfe637035793c48aaa03aada4c8a652c653e66111132e65adc1dc441d04",
-  "status": "readyForApproval",
+  "status": "publishing",
   "reviews": [
     {
       "revision": 1,
@@ -22,7 +22,13 @@
       "reviewedAt": "2026-12-28T04:39:06.345969+00:00"
     }
   ],
-  "approval": null,
+  "approval": {
+    "kind": "codex",
+    "revision": 2,
+    "revisionHash": "9a631bfe637035793c48aaa03aada4c8a652c653e66111132e65adc1dc441d04",
+    "approvedBy": "codex",
+    "approvedAt": "2026-12-28T05:21:46.9223487+00:00"
+  },
   "galleryRevision": {
     "revision": 2,
     "revisionHash": "9a631bfe637035793c48aaa03aada4c8a652c653e66111132e65adc1dc441d04"
@@ -35,6 +41,19 @@
     "approvedAt": "2026-12-20T13:23:57.9859268+00:00"
   },
   "publication": {
-    "attempts": []
+    "attempts": [
+      {
+        "traceId": "25fbb6b704ebd4dc2e7abf2fa218a8e3",
+        "id": "f7a06a44495c402a9800ce30ee76a326",
+        "revision": 2,
+        "revisionHash": "9a631bfe637035793c48aaa03aada4c8a652c653e66111132e65adc1dc441d04",
+        "status": "publishing",
+        "startedAt": "2026-12-28T05:21:48.8983976+00:00",
+        "completedAt": null,
+        "postId": "",
+        "postUrl": "",
+        "error": ""
+      }
+    ]
   }
 }
