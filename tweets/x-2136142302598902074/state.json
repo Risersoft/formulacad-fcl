@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2136142302598902074",
-  "currentRevision": 3,
-  "revisionHash": "b50085d7ab07d1a5be43a868d87527df1c3000396f4a00b6baff099105883954",
+  "currentRevision": 4,
+  "revisionHash": "8373465acc0f64fa0de0f7bfbc8937315ff355299446d80fc5157ad1f2d20c00",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,12 +12,20 @@
       "decision": "accepted",
       "comment": "Checked the four joint parameters and shoulder poses at 25 and 40 degrees. No dynamic or load analysis.",
       "reviewedAt": "2026-12-26T05:23:10.5899549+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "8373465acc0f64fa0de0f7bfbc8937315ff355299446d80fc5157ad1f2d20c00",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Parametric 4-DOF Articulated Robot Arm Assembly preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.3772427+00:00"
     }
   ],
   "approval": null,
   "galleryRevision": {
-    "revision": 3,
-    "revisionHash": "b50085d7ab07d1a5be43a868d87527df1c3000396f4a00b6baff099105883954"
+    "revision": 4,
+    "revisionHash": "8373465acc0f64fa0de0f7bfbc8937315ff355299446d80fc5157ad1f2d20c00"
   },
   "galleryApproval": null,
   "publication": {

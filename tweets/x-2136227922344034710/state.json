@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2136227922344034710",
-  "currentRevision": 2,
-  "revisionHash": "746f292cbae4be5c70434c09fc53ec99dbf60742d0dfc2cd319eef87a3108793",
+  "currentRevision": 3,
+  "revisionHash": "de61ef4d4c908c13e73c71b16586ab6c85f8302579ec83940c3e95a2db8e6f3f",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,12 +12,20 @@
       "decision": "accepted",
       "comment": "Verified the linkage at 45 and 130 degrees of crank rotation and checked the included angles. Kinematics only.",
       "reviewedAt": "2026-12-26T05:23:52.4391765+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "de61ef4d4c908c13e73c71b16586ab6c85f8302579ec83940c3e95a2db8e6f3f",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Parametric Crank-Rocker Four-Bar Transmission Study Assembly preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.3777946+00:00"
     }
   ],
   "approval": null,
   "galleryRevision": {
-    "revision": 2,
-    "revisionHash": "746f292cbae4be5c70434c09fc53ec99dbf60742d0dfc2cd319eef87a3108793"
+    "revision": 3,
+    "revisionHash": "de61ef4d4c908c13e73c71b16586ab6c85f8302579ec83940c3e95a2db8e6f3f"
   },
   "galleryApproval": null,
   "publication": {

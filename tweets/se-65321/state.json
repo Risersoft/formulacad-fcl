@@ -1,9 +1,9 @@
 {
   "version": 1,
   "id": "se-65321",
-  "currentRevision": 1,
-  "revisionHash": "463637fe39eb0a4a13fb9a5468dbfedf2324ee8f62bb225a849af74b9b143bfb",
-  "status": "approved",
+  "currentRevision": 2,
+  "revisionHash": "309451b72992e5d1f05858ea36f9a8392bb25e091d3589c503904a8f565cac0f",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 1,
@@ -12,14 +12,20 @@
       "decision": "accepted",
       "comment": "Owner approved this reviewed batch.",
       "reviewedAt": "2026-12-20T13:22:59.3392514+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "309451b72992e5d1f05858ea36f9a8392bb25e091d3589c503904a8f565cac0f",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Three-Port Plenum Layout preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.3504699+00:00"
     }
   ],
-  "approval": {
-    "kind": "human",
-    "revision": 1,
-    "revisionHash": "463637fe39eb0a4a13fb9a5468dbfedf2324ee8f62bb225a849af74b9b143bfb",
-    "approvedBy": "console-owner (batch)",
-    "approvedAt": "2026-12-20T13:28:07.4793847+00:00"
+  "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "309451b72992e5d1f05858ea36f9a8392bb25e091d3589c503904a8f565cac0f"
   },
   "galleryApproval": {
     "kind": "human",

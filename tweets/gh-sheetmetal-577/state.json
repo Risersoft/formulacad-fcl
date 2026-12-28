@@ -1,9 +1,9 @@
 {
   "version": 1,
   "id": "gh-sheetmetal-577",
-  "currentRevision": 1,
-  "revisionHash": "c37d89136862115dcfef89fd97328e1b10192eccbaf10e4490fdbdad80146997",
-  "status": "approved",
+  "currentRevision": 2,
+  "revisionHash": "43d79e86a8098057190f1e523531f51d8a216106dd60da60de5a3940375c738f",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 1,
@@ -12,14 +12,20 @@
       "decision": "accepted",
       "comment": "Owner approved this reviewed batch.",
       "reviewedAt": "2026-12-20T13:22:26.0112691+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "43d79e86a8098057190f1e523531f51d8a216106dd60da60de5a3940375c738f",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Multi-Angle Sheet Metal Hopper preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.3447133+00:00"
     }
   ],
-  "approval": {
-    "kind": "human",
-    "revision": 1,
-    "revisionHash": "c37d89136862115dcfef89fd97328e1b10192eccbaf10e4490fdbdad80146997",
-    "approvedBy": "console-owner (batch)",
-    "approvedAt": "2026-12-20T13:25:37.5700563+00:00"
+  "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "43d79e86a8098057190f1e523531f51d8a216106dd60da60de5a3940375c738f"
   },
   "galleryApproval": {
     "kind": "human",

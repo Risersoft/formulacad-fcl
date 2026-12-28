@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2135096255714136338",
-  "currentRevision": 3,
-  "revisionHash": "9a9532e39f703418e0e956b30e1bc0949ceb02f82b163b1c5914772f85ef2e73",
+  "currentRevision": 4,
+  "revisionHash": "4df3f29ddc3490f587d7bc2f7b2ce78611b8c7c7d2fbe46dd2cec341dfce5380",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,12 +12,20 @@
       "decision": "accepted",
       "comment": "Reviewed the 35 mm bore and a 36 mm variant. Shaft radius follows the bore with 0.02 mm nominal radial clearance. No load rating.",
       "reviewedAt": "2026-12-26T05:22:27.7152823+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "4df3f29ddc3490f587d7bc2f7b2ce78611b8c7c7d2fbe46dd2cec341dfce5380",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Parametric 6207 Ball Bearing and Stepped Shaft Assembly preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.3742971+00:00"
     }
   ],
   "approval": null,
   "galleryRevision": {
-    "revision": 3,
-    "revisionHash": "9a9532e39f703418e0e956b30e1bc0949ceb02f82b163b1c5914772f85ef2e73"
+    "revision": 4,
+    "revisionHash": "4df3f29ddc3490f587d7bc2f7b2ce78611b8c7c7d2fbe46dd2cec341dfce5380"
   },
   "galleryApproval": null,
   "publication": {

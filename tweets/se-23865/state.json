@@ -1,9 +1,9 @@
 {
   "version": 1,
   "id": "se-23865",
-  "currentRevision": 1,
-  "revisionHash": "e06e0cdfa2e44e7d02401b17cd3792e12954cf0f79242f9f14e56d14e9a36839",
-  "status": "approved",
+  "currentRevision": 2,
+  "revisionHash": "15ebf92dbab9de094072450eb27cdae73c9ee0bfd6e5c3b428342addb9782723",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 1,
@@ -12,14 +12,20 @@
       "decision": "accepted",
       "comment": "Owner approved this reviewed batch.",
       "reviewedAt": "2026-12-20T13:22:31.5674189+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "15ebf92dbab9de094072450eb27cdae73c9ee0bfd6e5c3b428342addb9782723",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Split Nut Screw Release Study preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.3492107+00:00"
     }
   ],
-  "approval": {
-    "kind": "human",
-    "revision": 1,
-    "revisionHash": "e06e0cdfa2e44e7d02401b17cd3792e12954cf0f79242f9f14e56d14e9a36839",
-    "approvedBy": "console-owner (batch)",
-    "approvedAt": "2026-12-20T13:25:45.0171324+00:00"
+  "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "15ebf92dbab9de094072450eb27cdae73c9ee0bfd6e5c3b428342addb9782723"
   },
   "galleryApproval": {
     "kind": "human",

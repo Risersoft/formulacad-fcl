@@ -1,9 +1,9 @@
 {
   "version": 1,
   "id": "gh-sheetmetal-633",
-  "currentRevision": 1,
-  "revisionHash": "42c7a7b5ffdccf3bb1ae204e682c0e3299c1a2ff57507b6fd8e7ee7dae29031e",
-  "status": "approved",
+  "currentRevision": 2,
+  "revisionHash": "f338040f12bc818e7ff035ab49523c2318a7145a140d80c85a658f4d9f5dd653",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 1,
@@ -12,14 +12,20 @@
       "decision": "accepted",
       "comment": "Owner approved this reviewed batch.",
       "reviewedAt": "2026-12-20T13:22:59.3392524+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "f338040f12bc818e7ff035ab49523c2318a7145a140d80c85a658f4d9f5dd653",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Two-Bend Cable Guard preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.345361+00:00"
     }
   ],
-  "approval": {
-    "kind": "human",
-    "revision": 1,
-    "revisionHash": "42c7a7b5ffdccf3bb1ae204e682c0e3299c1a2ff57507b6fd8e7ee7dae29031e",
-    "approvedBy": "console-owner (batch)",
-    "approvedAt": "2026-12-20T13:28:15.6689246+00:00"
+  "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "f338040f12bc818e7ff035ab49523c2318a7145a140d80c85a658f4d9f5dd653"
   },
   "galleryApproval": {
     "kind": "human",

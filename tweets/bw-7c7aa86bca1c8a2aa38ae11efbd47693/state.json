@@ -1,9 +1,9 @@
 {
   "version": 1,
   "id": "bw-7c7aa86bca1c8a2aa38ae11efbd47693",
-  "currentRevision": 1,
-  "revisionHash": "892089f7ca99f22139f7d8115d60937332fc632378bb2414e9c1f5ede818ec40",
-  "status": "approved",
+  "currentRevision": 2,
+  "revisionHash": "06cadd24b884a9d144bf8d23030def4d50b80dc8eb378f3b2c813aeaf755864c",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 1,
@@ -12,14 +12,20 @@
       "decision": "accepted",
       "comment": "Owner approved this reviewed batch.",
       "reviewedAt": "2026-12-25T09:06:25.9827142+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "06cadd24b884a9d144bf8d23030def4d50b80dc8eb378f3b2c813aeaf755864c",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Parametric Cutaway External Spur Gear Pump Assembly preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.325071+00:00"
     }
   ],
-  "approval": {
-    "kind": "human",
-    "revision": 1,
-    "revisionHash": "892089f7ca99f22139f7d8115d60937332fc632378bb2414e9c1f5ede818ec40",
-    "approvedBy": "console-owner (batch)",
-    "approvedAt": "2026-12-25T09:07:08.0636121+00:00"
+  "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "06cadd24b884a9d144bf8d23030def4d50b80dc8eb378f3b2c813aeaf755864c"
   },
   "galleryApproval": {
     "kind": "human",

@@ -1,9 +1,9 @@
 {
   "version": 1,
   "id": "gc-13c685872eb48f6d0d48f986a6cb5a78",
-  "currentRevision": 1,
-  "revisionHash": "625860e338092cd0cf832d14bfddbbd79730a566b3b198454e2626f73a75a8f5",
-  "status": "approved",
+  "currentRevision": 2,
+  "revisionHash": "017d7093d529d6f49789ab75043e3425d723ea8f2d900ce3152948d8ae3fae06",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 1,
@@ -12,14 +12,20 @@
       "decision": "accepted",
       "comment": "Owner approved this reviewed batch.",
       "reviewedAt": "2026-12-20T13:22:20.1873587+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "017d7093d529d6f49789ab75043e3425d723ea8f2d900ce3152948d8ae3fae06",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Parametric Vertical Toggle Clamp Assembly preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.3285142+00:00"
     }
   ],
-  "approval": {
-    "kind": "human",
-    "revision": 1,
-    "revisionHash": "625860e338092cd0cf832d14bfddbbd79730a566b3b198454e2626f73a75a8f5",
-    "approvedBy": "console-owner (batch)",
-    "approvedAt": "2026-12-20T13:24:56.1056923+00:00"
+  "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "017d7093d529d6f49789ab75043e3425d723ea8f2d900ce3152948d8ae3fae06"
   },
   "galleryApproval": {
     "kind": "human",

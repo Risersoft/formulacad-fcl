@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gh-cadquery-1546",
-  "currentRevision": 3,
-  "revisionHash": "a6a58861f5a330e88280d5e9337970b1960a6b67cc55f9a1fd3a4c06bd1b9a53",
+  "currentRevision": 4,
+  "revisionHash": "bcbb5728f76a757f12b404e71fad2fb6acf5dd8f8d41149f30d8edc49003724c",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,12 +12,20 @@
       "decision": "accepted",
       "comment": "Checked the hinge and quarter-turn cam with the door closed and open to 110 degrees. Static positions only.",
       "reviewedAt": "2026-12-26T05:25:47.3304313+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "bcbb5728f76a757f12b404e71fad2fb6acf5dd8f8d41149f30d8edc49003724c",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Parametric Hinged Enclosure Door and Frame Assembly preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.3438749+00:00"
     }
   ],
   "approval": null,
   "galleryRevision": {
-    "revision": 3,
-    "revisionHash": "a6a58861f5a330e88280d5e9337970b1960a6b67cc55f9a1fd3a4c06bd1b9a53"
+    "revision": 4,
+    "revisionHash": "bcbb5728f76a757f12b404e71fad2fb6acf5dd8f8d41149f30d8edc49003724c"
   },
   "galleryApproval": null,
   "publication": {

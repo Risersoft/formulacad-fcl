@@ -1,9 +1,9 @@
 {
   "version": 1,
   "id": "gc-9d4e9a04622c71c0b7479f748592f724",
-  "currentRevision": 1,
-  "revisionHash": "d85bb760ada85cbbe1c17a3e6d2f145abdcf6619ddb66428e8b46d850434a883",
-  "status": "approved",
+  "currentRevision": 2,
+  "revisionHash": "2c2682c19a42411296c44dc286dcc5293c4445add85b66733d7a89114900686c",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 1,
@@ -12,14 +12,20 @@
       "decision": "accepted",
       "comment": "Owner approved this reviewed batch.",
       "reviewedAt": "2026-12-20T13:21:57.8277102+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "2c2682c19a42411296c44dc286dcc5293c4445add85b66733d7a89114900686c",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Parametric Scotch Yoke Reciprocating Mechanism preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.3290881+00:00"
     }
   ],
-  "approval": {
-    "kind": "human",
-    "revision": 1,
-    "revisionHash": "d85bb760ada85cbbe1c17a3e6d2f145abdcf6619ddb66428e8b46d850434a883",
-    "approvedBy": "console-owner (batch)",
-    "approvedAt": "2026-12-20T13:23:31.3864173+00:00"
+  "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "2c2682c19a42411296c44dc286dcc5293c4445add85b66733d7a89114900686c"
   },
   "galleryApproval": {
     "kind": "human",

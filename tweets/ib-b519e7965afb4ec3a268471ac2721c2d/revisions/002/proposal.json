@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "ib-b519e7965afb4ec3a268471ac2721c2d",
+  "revision": 2,
+  "sourceId": "ib-machine-tools/precision-ball-screws-and-linear-guideways",
+  "text": "Move the carriage from 35% to the end of a 250 mm stroke. Which parts travel with the nut, and which stay fixed? Follow the four runner blocks along the twin rails. #FormulaCAD #CNC #LinearMotion https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/ib-b519e7965afb4ec3a268471ac2721c2d https://indiabuild.wiki/machine-tools/precision-ball-screws-and-linear-guideways",
+  "notes": "Refreshed from the current published sample and preview.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric CNC Ball-Screw Linear Slide Assembly",
+    "description": "A 250 mm stroke CNC slide with twin rails, four runner blocks and a 16 mm screw. Reviewed at 35% and full travel. Simplified screw and bearing geometry for layout study.",
+    "markdown": null,
+    "file": "Samples/FCL/ib-b519e7965afb4ec3a268471ac2721c2d-finish.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/ib-b519e7965afb4ec3a268471ac2721c2d-finish.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "CNC",
+      "LinearMotion"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-25T09:08:17+00:00",
+    "sortOrder": null,
+    "series": "machinery",
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/ib-b519e7965afb4ec3a268471ac2721c2d/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "tweets/ib-b519e7965afb4ec3a268471ac2721c2d/revisions/002/images/01.png": "a71b917345803b173347daba3f835d745f3f6f1a3ec4a98c5160d7bb71b9ea3b",
+    "Samples/FCL/ib-b519e7965afb4ec3a268471ac2721c2d-finish.fclasm": "9ed1e0f9e3cbd332dc677146753c5549b1da7db0b78e43cb3e36b1f08befd5d6",
+    "Samples/FCL/.formulacad/ib-b519e7965afb4ec3a268471ac2721c2d-finish.fclasm/thumb.png": "a71b917345803b173347daba3f835d745f3f6f1a3ec4a98c5160d7bb71b9ea3b",
+    "Samples/FCL/.formulacad/ib-b519e7965afb4ec3a268471ac2721c2d-finish.fclasm/manifest.json": "a4e17d678f15cba3c6eb64c793aa38a1eaf5bff93c10f81440ddae77b7096bc7",
+    "Samples/FCL/.formulacad/ib-b519e7965afb4ec3a268471ac2721c2d-finish.fclasm/build.zip": "662742c8bc8832434ce595e26e5b97fcc9c5c1869202706d0e9f450a7b3ecdc8",
+    "Samples/FCL/.formulacad/ib-b519e7965afb4ec3a268471ac2721c2d-finish.fclasm/cache.zip": "4fcb0ed3505f3ed6098a563d9ad7953d691e32268fc5760978ef209ec6b41bc8"
+  },
+  "createdAt": "2026-12-28T04:39:06.044003+00:00"
+}

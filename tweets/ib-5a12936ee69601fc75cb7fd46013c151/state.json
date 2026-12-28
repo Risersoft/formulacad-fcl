@@ -1,9 +1,9 @@
 {
   "version": 1,
   "id": "ib-5a12936ee69601fc75cb7fd46013c151",
-  "currentRevision": 1,
-  "revisionHash": "ccc39d86f1c7ecc7a65758f70aa465f3ad8bf26a3876959da26f1fde2035a0d2",
-  "status": "approved",
+  "currentRevision": 2,
+  "revisionHash": "9911379878bd201b174a7317a6282cd528b7d43c75c833ed4ff17af2049f92b1",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 1,
@@ -12,14 +12,20 @@
       "decision": "accepted",
       "comment": "Owner approved this reviewed batch.",
       "reviewedAt": "2026-12-25T09:06:31.4866132+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "9911379878bd201b174a7317a6282cd528b7d43c75c833ed4ff17af2049f92b1",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Parametric Cutaway Fluted Shaft Bearing and Seal Housing Assembly preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.347237+00:00"
     }
   ],
-  "approval": {
-    "kind": "human",
-    "revision": 1,
-    "revisionHash": "ccc39d86f1c7ecc7a65758f70aa465f3ad8bf26a3876959da26f1fde2035a0d2",
-    "approvedBy": "console-owner (batch)",
-    "approvedAt": "2026-12-25T09:07:15.797368+00:00"
+  "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "9911379878bd201b174a7317a6282cd528b7d43c75c833ed4ff17af2049f92b1"
   },
   "galleryApproval": {
     "kind": "human",

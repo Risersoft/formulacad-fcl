@@ -1,9 +1,9 @@
 {
   "version": 1,
   "id": "gc-e8ffb9b11f660c2c9e3b8550d2837ed2",
-  "currentRevision": 1,
-  "revisionHash": "33c0c0adea1322afad8e526b034e9d6016788de85bbe1b969227a315e76ee968",
-  "status": "approved",
+  "currentRevision": 2,
+  "revisionHash": "6b898e96bed99f6c599f6a122f51eb69003e3a837a8031d0091906269841c04a",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 1,
@@ -12,14 +12,20 @@
       "decision": "accepted",
       "comment": "Owner approved this reviewed batch.",
       "reviewedAt": "2026-12-20T13:22:53.6431417+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "6b898e96bed99f6c599f6a122f51eb69003e3a837a8031d0091906269841c04a",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current C-Clamp Frame and Spindle Layout preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.331349+00:00"
     }
   ],
-  "approval": {
-    "kind": "human",
-    "revision": 1,
-    "revisionHash": "33c0c0adea1322afad8e526b034e9d6016788de85bbe1b969227a315e76ee968",
-    "approvedBy": "console-owner (batch)",
-    "approvedAt": "2026-12-20T13:27:45.0129941+00:00"
+  "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "6b898e96bed99f6c599f6a122f51eb69003e3a837a8031d0091906269841c04a"
   },
   "galleryApproval": {
     "kind": "human",

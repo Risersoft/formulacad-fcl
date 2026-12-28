@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2135835760083263555",
-  "currentRevision": 1,
-  "revisionHash": "d2ffe0eae025377dd78c5cddaa40f4cd4b2163f0f37795085a1683657aec4320",
+  "currentRevision": 2,
+  "revisionHash": "90b561f2e21109fc3a9c401b5c360a937c0da8a6a9ae20825888430add2e4054",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,6 +12,14 @@
       "decision": "accepted",
       "comment": "Checked the radial cylinder pattern and cooling fins in the compact FCL source and linked model.",
       "reviewedAt": "2026-12-26T05:10:30.5625912+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "90b561f2e21109fc3a9c401b5c360a937c0da8a6a9ae20825888430add2e4054",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Radial Engine preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.3766378+00:00"
     }
   ],
   "approval": null,

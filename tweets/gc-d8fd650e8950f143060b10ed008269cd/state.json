@@ -1,9 +1,9 @@
 {
   "version": 1,
   "id": "gc-d8fd650e8950f143060b10ed008269cd",
-  "currentRevision": 1,
-  "revisionHash": "7b0cf7f18841d984de1aa14f507fd727e9328eb002453b1f361ac2b123cb0539",
-  "status": "approved",
+  "currentRevision": 2,
+  "revisionHash": "42ccfa758118ade9b5632e6fcb70da441b200a5577e94dff3c4d682e100feb05",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 1,
@@ -12,14 +12,20 @@
       "decision": "accepted",
       "comment": "Owner approved this reviewed batch.",
       "reviewedAt": "2026-12-20T13:21:52.2411351+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "42ccfa758118ade9b5632e6fcb70da441b200a5577e94dff3c4d682e100feb05",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Parametric Six-Slot Geneva Indexing Mechanism preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.3302053+00:00"
     }
   ],
-  "approval": {
-    "kind": "human",
-    "revision": 1,
-    "revisionHash": "7b0cf7f18841d984de1aa14f507fd727e9328eb002453b1f361ac2b123cb0539",
-    "approvedBy": "console-owner (batch)",
-    "approvedAt": "2026-12-20T13:23:11.2034875+00:00"
+  "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "42ccfa758118ade9b5632e6fcb70da441b200a5577e94dff3c4d682e100feb05"
   },
   "galleryApproval": {
     "kind": "human",

@@ -1,9 +1,9 @@
 {
   "version": 1,
   "id": "gh-sheetmetal-643",
-  "currentRevision": 1,
-  "revisionHash": "f9f845880f014fbcd8d0fb2d862e0265fefb02790d471a0e795d0995e4d46bcc",
-  "status": "approved",
+  "currentRevision": 2,
+  "revisionHash": "2062c171ea143ff2113ed64eb9e13bb64ea8a7a88057d907a45a2388e9a8b1d9",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 1,
@@ -12,14 +12,20 @@
       "decision": "accepted",
       "comment": "Owner approved this reviewed batch.",
       "reviewedAt": "2026-12-20T13:22:14.875425+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "2062c171ea143ff2113ed64eb9e13bb64ea8a7a88057d907a45a2388e9a8b1d9",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Short Return Flange Study preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.3465932+00:00"
     }
   ],
-  "approval": {
-    "kind": "human",
-    "revision": 1,
-    "revisionHash": "f9f845880f014fbcd8d0fb2d862e0265fefb02790d471a0e795d0995e4d46bcc",
-    "approvedBy": "console-owner (batch)",
-    "approvedAt": "2026-12-20T13:24:23.3395251+00:00"
+  "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "2062c171ea143ff2113ed64eb9e13bb64ea8a7a88057d907a45a2388e9a8b1d9"
   },
   "galleryApproval": {
     "kind": "human",

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-23865",
+  "revision": 2,
+  "sourceId": "se-23865",
+  "text": "How could a screw slide back without winding through every turn? Separate the two halves of this simplified nut and inspect the opening around the shaft. #FormulaCAD #Mechanisms https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-23865 https://engineering.stackexchange.com/questions/23865",
+  "notes": "Refreshed from the current published sample and preview.",
+  "sample": {
+    "env": "Assy",
+    "name": "Split Nut Screw Release Study",
+    "description": "A split nut layout with sliding halves and a smooth reference shaft. Explore the separation needed for release. Threads and the return mechanism are omitted.",
+    "markdown": null,
+    "file": "Samples/FCL/se-23865-finish.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-23865-finish.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Mechanisms"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-20T13:28:53+00:00",
+    "sortOrder": null,
+    "series": "mechanical",
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-23865/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "tweets/se-23865/revisions/002/images/01.png": "d3cb2937f60af0aa1b629379426f0cffb32e8f6bdc89f34594c89d170d9e4260",
+    "Samples/FCL/se-23865-finish.fclasm": "a5ef7796793563c13241e9cb71b081b3cff9b4403e89f79863a26afcfebd2d53",
+    "Samples/FCL/.formulacad/se-23865-finish.fclasm/thumb.png": "d3cb2937f60af0aa1b629379426f0cffb32e8f6bdc89f34594c89d170d9e4260",
+    "Samples/FCL/.formulacad/se-23865-finish.fclasm/manifest.json": "43367666e9a551b834f2045e01d1dec58798d4eb5509b308e6b6b743b4266f13",
+    "Samples/FCL/.formulacad/se-23865-finish.fclasm/build.zip": "a4df4b5c17bf6c2f9c9ad6a27e85a08f5bac127162cba3f0e1dfde12cde4686c",
+    "Samples/FCL/.formulacad/se-23865-finish.fclasm/cache.zip": "cc48087e0caaba38a2cce04fe0265e387c2c4299cbdba178d5604da72b0b4a0e"
+  },
+  "createdAt": "2026-12-28T04:39:06.05151+00:00"
+}

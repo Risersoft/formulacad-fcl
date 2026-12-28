@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2135343849094648072",
-  "currentRevision": 1,
-  "revisionHash": "1e30638e471178b4f3e34cdb38b7fd4d44fa1dc9e1112e25b95d88416d375e8c",
+  "currentRevision": 2,
+  "revisionHash": "96afe81baf65646ac36efee8b47ea1422b3c1e23bcf52e6fbc9c38cf7af1e3cb",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,6 +12,14 @@
       "decision": "accepted",
       "comment": "Checked the live impeller, revolved hub and eight curved fins against the source and preview.",
       "reviewedAt": "2026-12-26T05:08:49.2797146+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "96afe81baf65646ac36efee8b47ea1422b3c1e23bcf52e6fbc9c38cf7af1e3cb",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Impeller preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.3755399+00:00"
     }
   ],
   "approval": null,

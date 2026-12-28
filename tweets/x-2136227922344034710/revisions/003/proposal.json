@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2136227922344034710",
+  "revision": 3,
+  "sourceId": "2136227922344034710",
+  "text": "Turn the crank from 45 to 130 degrees. The angle between coupler and rocker opens from 62.5 to 106.6 degrees. Where do the links meet at right angles? #FormulaCAD #MechanismDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2136227922344034710 https://x.com/i/web/status/2136227922344034710",
+  "notes": "Refreshed from the current published sample and preview.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Crank-Rocker Four-Bar Transmission Study Assembly",
+    "description": "Crank-rocker assembly with slotted base, offset coupler and rocker scale. Change theta2 to compare poses and read mu_deg for the included angle. Nominal fits, no force analysis.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2136227922344034710-finish.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2136227922344034710-finish.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "MechanismDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-26T05:16:37+00:00",
+    "sortOrder": null,
+    "series": "machinery",
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/x-2136227922344034710/revisions/003/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2136227922344034710/revisions/003/images/01.png": "5a4715f3f17f4e1d8b9026c7988d5a334b4cc6a50697feb1d3d28a22ceef92b8",
+    "Samples/FCL/x-2136227922344034710-finish.fclasm": "abe2611d57c5cddaf4f849be1c459bb7e0ebf9daa246351a4e8a933b7def4f84",
+    "Samples/FCL/.formulacad/x-2136227922344034710-finish.fclasm/thumb.png": "5a4715f3f17f4e1d8b9026c7988d5a334b4cc6a50697feb1d3d28a22ceef92b8",
+    "Samples/FCL/.formulacad/x-2136227922344034710-finish.fclasm/manifest.json": "69b0564319e6ab7fad8331efcefefb3b43022508c2ca20d46599c828e5dcf7ab",
+    "Samples/FCL/.formulacad/x-2136227922344034710-finish.fclasm/build.zip": "83806ed66a5dafd9abb8d15680cf3c24d6013dcbc92f3ae65c06c31a619ad752",
+    "Samples/FCL/.formulacad/x-2136227922344034710-finish.fclasm/cache.zip": "d6324b339f26d5e12ed89905f0d13c16a4d341dd40dfe6aedc03a34a26f0c5f2"
+  },
+  "createdAt": "2026-12-28T04:39:06.094129+00:00"
+}

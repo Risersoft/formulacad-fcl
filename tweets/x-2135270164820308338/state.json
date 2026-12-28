@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2135270164820308338",
-  "currentRevision": 2,
-  "revisionHash": "481510325702ae77df6eaa17807d7e1ee1837fda03f8f01efdf6152418778da6",
+  "currentRevision": 3,
+  "revisionHash": "8bdd1bbf14562bd91ee07971f24dff223d1e8d88d694de40eaefb63fc3a817df",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,12 +12,20 @@
       "decision": "accepted",
       "comment": "Checked the split shoulders, seat clearance and four and six prong configurations. Visual study only.",
       "reviewedAt": "2026-12-26T05:25:10.8494241+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "8bdd1bbf14562bd91ee07971f24dff223d1e8d88d694de40eaefb63fc3a817df",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Parametric Cathedral Split-Shank Prong Ring Assembly preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.3748946+00:00"
     }
   ],
   "approval": null,
   "galleryRevision": {
-    "revision": 2,
-    "revisionHash": "481510325702ae77df6eaa17807d7e1ee1837fda03f8f01efdf6152418778da6"
+    "revision": 3,
+    "revisionHash": "8bdd1bbf14562bd91ee07971f24dff223d1e8d88d694de40eaefb63fc3a817df"
   },
   "galleryApproval": null,
   "publication": {

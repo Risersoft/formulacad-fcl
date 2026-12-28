@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-65672",
+  "revision": 2,
+  "sourceId": "se-65672",
+  "text": "A 2 mm probe, a 3.1 mm disk and a small gap between them. Bring the gap down to zero to inspect the common axis through the guide bushing. #FormulaCAD #FixtureDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-65672 https://engineering.stackexchange.com/questions/65672",
+  "notes": "Refreshed from the current published sample and preview.",
+  "sample": {
+    "env": "Assy",
+    "name": "Coaxial Probe and Disk Alignment Fixture",
+    "description": "A bridge and guide bushing hold a probe over a small disk. Vary the axial gap and diameters to inspect nominal alignment. No tolerance or contact analysis.",
+    "markdown": null,
+    "file": "Samples/FCL/se-65672-finish.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-65672-finish.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "FixtureDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-20T13:28:53+00:00",
+    "sortOrder": null,
+    "series": "mechanical",
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-65672/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "tweets/se-65672/revisions/002/images/01.png": "36ba462e05e42f2028bc44da429e0669a7d8cc63078e8748d847d2b41c25e856",
+    "Samples/FCL/se-65672-finish.fclasm": "55b18907e35927f85d9fd40de10f3f95eb2f1c74024fc432b08c003ba75998b9",
+    "Samples/FCL/.formulacad/se-65672-finish.fclasm/thumb.png": "36ba462e05e42f2028bc44da429e0669a7d8cc63078e8748d847d2b41c25e856",
+    "Samples/FCL/.formulacad/se-65672-finish.fclasm/manifest.json": "3a825a34c45f3ba70d5aa057bff7057cd98cee77fed157cb8d7af733da840021",
+    "Samples/FCL/.formulacad/se-65672-finish.fclasm/build.zip": "f34c17d05f5f7d88503ab74b349363fd7b1ee119d724b8ab0a1891d390193561",
+    "Samples/FCL/.formulacad/se-65672-finish.fclasm/cache.zip": "a45bb7b0834daf34b6650cf7c71ff8067a2037e3e54166e880d5473d5931dd9e"
+  },
+  "createdAt": "2026-12-28T04:39:06.061563+00:00"
+}

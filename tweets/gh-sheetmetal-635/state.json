@@ -1,9 +1,9 @@
 {
   "version": 1,
   "id": "gh-sheetmetal-635",
-  "currentRevision": 1,
-  "revisionHash": "611a044bc3e913e4c02b4145bf9bbef342694bf3a640a3424aee8c087cf84554",
-  "status": "approved",
+  "currentRevision": 2,
+  "revisionHash": "9a631bfe637035793c48aaa03aada4c8a652c653e66111132e65adc1dc441d04",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 1,
@@ -12,14 +12,20 @@
       "decision": "accepted",
       "comment": "Owner approved this reviewed batch.",
       "reviewedAt": "2026-12-20T13:22:03.283334+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "9a631bfe637035793c48aaa03aada4c8a652c653e66111132e65adc1dc441d04",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the current Sketch-Cut Bracket Upright preview, FCL parameters, caption and links.",
+      "reviewedAt": "2026-12-28T04:39:06.345969+00:00"
     }
   ],
-  "approval": {
-    "kind": "human",
-    "revision": 1,
-    "revisionHash": "611a044bc3e913e4c02b4145bf9bbef342694bf3a640a3424aee8c087cf84554",
-    "approvedBy": "console-owner (batch)",
-    "approvedAt": "2026-12-20T13:23:57.9859268+00:00"
+  "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "9a631bfe637035793c48aaa03aada4c8a652c653e66111132e65adc1dc441d04"
   },
   "galleryApproval": {
     "kind": "human",

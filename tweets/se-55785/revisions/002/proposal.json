@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-55785",
+  "revision": 2,
+  "sourceId": "se-55785",
+  "text": "Trace the path from the cam to the spring. The roller lifts one end of the lever while the other end bears on the spring seat. Try a different pivot ratio. #FormulaCAD #Mechanisms https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-55785 https://engineering.stackexchange.com/questions/55785",
+  "notes": "Refreshed from the current published sample and preview.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cam-Follower Spring Counterbalance Assembly",
+    "description": "A cam and roller follower acting through a pivoted lever on a spring. Explore lift and pivot ratio as geometry. No spring force or balance calculation.",
+    "markdown": null,
+    "file": "Samples/FCL/se-55785-finish.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-55785-finish.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Mechanisms"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-20T13:28:53+00:00",
+    "sortOrder": null,
+    "series": "mechanical",
+    "featureOrder": null
+  },
+  "images": [
+    "tweets/se-55785/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "tweets/se-55785/revisions/002/images/01.png": "2b1defe2d3b537deff0eb3b9152530265bcfa9eeaf2065d9e16e760431113c06",
+    "Samples/FCL/se-55785-finish.fclasm": "ef6c1416d9654cc940f5a9cefd0de6397f7c75871540322fa6a8c45983eca51e",
+    "Samples/FCL/.formulacad/se-55785-finish.fclasm/thumb.png": "2b1defe2d3b537deff0eb3b9152530265bcfa9eeaf2065d9e16e760431113c06",
+    "Samples/FCL/.formulacad/se-55785-finish.fclasm/manifest.json": "1b4add80eb1b7f89c89302e488bcf801a7ed510151679ddeaae4101fc53abcc7",
+    "Samples/FCL/.formulacad/se-55785-finish.fclasm/build.zip": "4b6f148459ef8394467a124bb7d301022931686500cc1cf6c0777b66a07508d3",
+    "Samples/FCL/.formulacad/se-55785-finish.fclasm/cache.zip": "6949648c1d97876911c9db2b6952c7599dd009cec3aed3f61029da6bb431f560"
+  },
+  "createdAt": "2026-12-28T04:39:06.055055+00:00"
+}
