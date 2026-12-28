@@ -1,0 +1,475 @@
+#Env Assembly
+
+// Primary kinematic input: 15 deg (open daylight pose) to 75 deg (closed shading pose)
+param bladeTiltDeg:number=15 input=true name="Blade Tilt Angle" group="Kinematics" unit="deg" min=0 max=90 step=5 notes="Synchronous louver tilt: 15 deg open daylight pose, 75 deg closed shading pose"
+
+// Shared architectural frame and louver bay parameters (mm)
+params bayWidth=1200, bayHeight=1600
+params mullionW=60, mullionD=120, mullionWall=4
+params bladeCount=4, bladeLen=1120, bladeChord=240, bladeThk=28
+params bladePitch=320, firstBladeZ=320
+
+// Shared crank and linkage interface parameters (mm)
+params crankOffset=55, rodW=20, rodThk=10
+params pinD=12, clevisPinD=8
+params lowerPivotZ=160
+
+// Derived shared layout datums
+params halfBayW=@($bayWidth / 2)
+params transomLen=@($bayWidth - $mullionW)
+params halfBladeLen=@($bladeLen / 2)
+params innerFaceX=@($halfBayW - $mullionW / 2)
+params outerFaceX=@($halfBayW + $mullionW / 2)
+params crankX=@($outerFaceX + 12)
+params rodX=@($crankX + 12)
+params linkDY=@($crankOffset * @CosDeg($bladeTiltDeg))
+params linkDZ=@($crankOffset * @SinDeg($bladeTiltDeg))
+params chordScale=@($bladeChord / 240)
+params thkScale=@($bladeThk / 28)
+
+// =========================================================================
+// 1. FacadeFrame: 1200 x 1600 mm structural bay, transoms, bearing blocks
+// =========================================================================
+assy name=FacadeFrame
+
+    // Left and right 60 x 120 mm hollow vertical aluminum mullions (Z = 0..1600)
+    part name=VerticalMullion qty=2 material="AnodizedAluminium" color="#3B424D"
+        .translate = ((($index * 2 - 3) * $halfBayW, 0, 0))
+
+        sketch name=mullionSec
+            rect mode=2p point1=(-$mullionW/2, -$mullionD/2) point2=($mullionW/2, $mullionD/2) filletradius=4
+            rect mode=2p point1=(-$mullionW/2 + $mullionWall, -$mullionD/2 + $mullionWall) point2=($mullionW/2 - $mullionWall, $mullionD/2 - $mullionWall) filletradius=2
+        endsketch
+
+        extrude profile=#mullionSec distance=$bayHeight mode=add
+    endpart
+
+    // Bottom and top 60 x 120 mm hollow horizontal transoms spanning between mullions
+    part name=HorizontalTransom qty=2 material="AnodizedAluminium" color="#3B424D"
+        .ry = 90
+        .translate = ((-$transomLen/2, 0, ($index - 1) * ($bayHeight - $mullionW) + $mullionW/2))
+
+        sketch name=transomSec
+            rect mode=2p point1=(-$mullionW/2, -$mullionD/2) point2=($mullionW/2, $mullionD/2) filletradius=4
+            rect mode=2p point1=(-$mullionW/2 + $mullionWall, -$mullionD/2 + $mullionWall) point2=($mullionW/2 - $mullionWall, $mullionD/2 - $mullionWall) filletradius=2
+        endsketch
+
+        extrude profile=#transomSec distance=$transomLen mode=add
+    endpart
+
+    // Left mullion inner pivot bearing blocks (seated at blade Z levels)
+    part name=LeftBearingBlock qty=4 material="AnodizedAluminium" color="#4E5663"
+        .ry = 90
+        .translate = ((-$innerFaceX, 0, $firstBladeZ + ($index - 1) * $bladePitch))
+
+        sketch name=leftBlockSec
+            rect mode=2p point1=(-24, -24) point2=(24, 24) filletradius=4
+            circle mode=cr centre=(0, 0) radius=@($pinD / 2)
+            circle mode=cr centre=(0, 16) radius=3.2
+            circle mode=cr centre=(0, -16) radius=3.2
+        endsketch
+
+        extrude profile=#leftBlockSec distance=7 mode=add
+    endpart
+
+    // Right mullion inner pivot bearing blocks
+    part name=RightInnerBearingBlock qty=4 material="AnodizedAluminium" color="#4E5663"
+        .ry = 90
+        .translate = (($innerFaceX - 7, 0, $firstBladeZ + ($index - 1) * $bladePitch))
+
+        sketch name=rightInnerBlockSec
+            rect mode=2p point1=(-24, -24) point2=(24, 24) filletradius=4
+            circle mode=cr centre=(0, 0) radius=@($pinD / 2)
+            circle mode=cr centre=(0, 16) radius=3.2
+            circle mode=cr centre=(0, -16) radius=3.2
+        endsketch
+
+        extrude profile=#rightInnerBlockSec distance=7 mode=add
+    endpart
+
+    // Right mullion outer pivot bearing blocks supporting drive extensions
+    part name=RightOuterBearingBlock qty=4 material="AnodizedAluminium" color="#4E5663"
+        .ry = 90
+        .translate = (($outerFaceX, 0, $firstBladeZ + ($index - 1) * $bladePitch))
+
+        sketch name=rightOuterBlockSec
+            rect mode=2p point1=(-24, -24) point2=(24, 24) filletradius=4
+            circle mode=cr centre=(0, 0) radius=@($pinD / 2)
+            circle mode=cr centre=(0, 16) radius=3.2
+            circle mode=cr centre=(0, -16) radius=3.2
+        endsketch
+
+        extrude profile=#rightOuterBlockSec distance=8 mode=add
+    endpart
+
+    // StainlessSteel mounting fasteners for left bearing blocks (low-profile heads clear blade ends)
+    part name=LeftBearingFastener qty=8 material="StainlessSteel"
+        .ry = 90
+        .translate = ((-$innerFaceX - 5, (@Floor(($index - 1) / 4) * 2 - 1) * 16, $firstBladeZ + @Mod($index - 1, 4) * $bladePitch))
+
+        sketch name=lBoltShank
+            circle mode=cr centre=(0, 0) radius=3
+        endsketch
+        extrude profile=#lBoltShank distance=12 mode=add
+
+        sketch name=lBoltHead on=@PlaneVor(((0,0,1)), (0,0,12))
+            circle mode=cr centre=(0, 0) radius=4.8
+        endsketch
+        extrude profile=#lBoltHead distance=2 mode=add
+    endpart
+
+    // StainlessSteel mounting fasteners for right outer bearing blocks
+    part name=RightBearingFastener qty=8 material="StainlessSteel"
+        .ry = 90
+        .translate = (($outerFaceX - 4, (@Floor(($index - 1) / 4) * 2 - 1) * 16, $firstBladeZ + @Mod($index - 1, 4) * $bladePitch))
+
+        sketch name=rBoltShank
+            circle mode=cr centre=(0, 0) radius=3
+        endsketch
+        extrude profile=#rBoltShank distance=12 mode=add
+
+        sketch name=rBoltHead on=@PlaneVor(((0,0,1)), (0,0,12))
+            circle mode=cr centre=(0, 0) radius=5
+        endsketch
+        extrude profile=#rBoltHead distance=3 mode=add
+    endpart
+
+endassy
+
+// =========================================================================
+// 2. LouverBlades: four 1120 x 240 x 28 mm tapered airfoil blades + stepped pins
+// =========================================================================
+assy name=LouverBlades
+
+    // Tapered symmetric airfoil louver blades (bronze AnodizedAluminium)
+    part name=AirfoilBlade qty=$bladeCount material="AnodizedAluminium" color="#9E6B43"
+        .ry = 90
+        .rx = @(90 + $bladeTiltDeg)
+        .translate = ((-$halfBladeLen, 0, $firstBladeZ + ($index - 1) * $bladePitch))
+
+        sketch name=airfoilSec
+            pline closed=true pointlist=[
+                (@(120 * $chordScale), 0),
+                (@(114 * $chordScale), @(6.10 * $thkScale)),
+                (@(108 * $chordScale), @(8.30 * $thkScale)),
+                (@(96 * $chordScale), @(10.93 * $thkScale)),
+                (@(72 * $chordScale), @(13.39 * $thkScale)),
+                (@(48 * $chordScale), @(14.00 * $thkScale)),
+                (@(24 * $chordScale), @(13.54 * $thkScale)),
+                (0, @(12.35 * $thkScale)),
+                (@(-36 * $chordScale), @(9.64 * $thkScale)),
+                (@(-72 * $chordScale), @(6.12 * $thkScale)),
+                (@(-100.8 * $chordScale), @(2.79 * $thkScale)),
+                (@(-120 * $chordScale), @(0.80 * $thkScale)),
+                (@(-120 * $chordScale), @(-0.80 * $thkScale)),
+                (@(-100.8 * $chordScale), @(-2.79 * $thkScale)),
+                (@(-72 * $chordScale), @(-6.12 * $thkScale)),
+                (@(-36 * $chordScale), @(-9.64 * $thkScale)),
+                (0, @(-12.35 * $thkScale)),
+                (@(24 * $chordScale), @(-13.54 * $thkScale)),
+                (@(48 * $chordScale), @(-14.00 * $thkScale)),
+                (@(72 * $chordScale), @(-13.39 * $thkScale)),
+                (@(96 * $chordScale), @(-10.93 * $thkScale)),
+                (@(108 * $chordScale), @(-8.30 * $thkScale)),
+                (@(114 * $chordScale), @(-6.10 * $thkScale))
+            ]
+        endsketch
+
+        extrude profile=#airfoilSec distance=$bladeLen mode=add
+    endpart
+
+    // Left stepped end pivot pins seated into left mullion bearing blocks
+    part name=LeftPivotPin qty=$bladeCount material="StainlessSteel"
+        .ry = -90
+        .rx = $bladeTiltDeg
+        .translate = ((-$halfBladeLen, 0, $firstBladeZ + ($index - 1) * $bladePitch))
+
+        sketch name=lPinCollar
+            circle mode=cr centre=(0, 0) radius=11
+        endsketch
+        extrude profile=#lPinCollar distance=2 mode=add
+
+        sketch name=lPinJournal on=@PlaneVor(((0,0,1)), (0,0,1))
+            circle mode=cr centre=(0, 0) radius=@($pinD / 2)
+        endsketch
+        extrude profile=#lPinJournal distance=35 mode=add
+    endpart
+
+    // Right stepped end pivot pins passing through right mullion with keyed crank extension
+    part name=RightPivotPin qty=$bladeCount material="StainlessSteel"
+        .ry = 90
+        .rx = $bladeTiltDeg
+        .translate = (($halfBladeLen, 0, $firstBladeZ + ($index - 1) * $bladePitch))
+
+        sketch name=rPinCollar
+            circle mode=cr centre=(0, 0) radius=11
+        endsketch
+        extrude profile=#rPinCollar distance=2 mode=add
+
+        sketch name=rPinJournal on=@PlaneVor(((0,0,1)), (0,0,1))
+            circle mode=cr centre=(0, 0) radius=@($pinD / 2)
+        endsketch
+        extrude profile=#rPinJournal distance=80 mode=add
+
+        // 9 x 9 mm keyed drive tang engaging crank arm hub (X = 640.5..652.5)
+        sketch name=rPinTang on=@PlaneVor(((0,0,1)), (0,0,80.5))
+            rect mode=2p point1=(-4.5, -4.5) point2=(4.5, 4.5)
+        endsketch
+        extrude profile=#rPinTang distance=12 mode=add
+
+        // End retaining cap flange (X = 652..653.5, clears pushrod bar at X = 654)
+        sketch name=rPinRetainer on=@PlaneVor(((0,0,1)), (0,0,92))
+            circle mode=cr centre=(0, 0) radius=7.5
+        endsketch
+        extrude profile=#rPinRetainer distance=1.5 mode=add
+    endpart
+
+endassy
+
+// =========================================================================
+// 3. CrankArms: four 55 mm offset lever arms + flanged Brass bushings
+// =========================================================================
+assy name=CrankArms
+
+    // 55 mm offset crank lever arms keyed to right-hand pivot extensions
+    part name=CrankArm qty=$bladeCount material="Aluminium" color="#8C96A3"
+        .ry = 90
+        .rx = @(90 + $bladeTiltDeg)
+        .translate = (($crankX, 0, $firstBladeZ + ($index - 1) * $bladePitch))
+
+        sketch name=crankArmSec
+            pline closed=true pointlist=[
+                (0.65, 11.98),
+                (-6.00, 10.39),
+                (-10.39, 6.00),
+                (-12.00, 0.00),
+                (-10.39, -6.00),
+                (-6.00, -10.39),
+                (0.65, -11.98),
+                (@($crankOffset + 0.49), -8.99),
+                (@($crankOffset + 6.36), -6.36),
+                (@($crankOffset + 9.00), 0.00),
+                (@($crankOffset + 6.36), 6.36),
+                (@($crankOffset + 0.49), 8.99)
+            ]
+            rect mode=2p point1=(-4.5, -4.5) point2=(4.5, 4.5)
+            circle mode=cr centre=($crankOffset, 0) radius=6
+        endsketch
+
+        extrude profile=#crankArmSec distance=10 mode=add
+    endpart
+
+    // Flanged Brass bearing bushings pressed into crank-arm clevis eyes
+    part name=CrankArmBushing qty=$bladeCount material="Brass"
+        .ry = 90
+        .translate = (($crankX - 1.5, $linkDY, $firstBladeZ + ($index - 1) * $bladePitch + $linkDZ))
+
+        // Inboard thrust flange (OD 16 mm, proud 1.5 mm)
+        sketch name=bushFlangeIn
+            circle mode=cr centre=(0, 0) radius=8
+            circle mode=cr centre=(0, 0) radius=@($clevisPinD / 2)
+        endsketch
+        extrude profile=#bushFlangeIn distance=1.5 mode=add
+
+        // Bearing sleeve barrel inside crank-arm eye (OD 12 mm)
+        sketch name=bushSleeve on=@PlaneVor(((0,0,1)), (0,0,1))
+            circle mode=cr centre=(0, 0) radius=6
+            circle mode=cr centre=(0, 0) radius=@($clevisPinD / 2)
+        endsketch
+        extrude profile=#bushSleeve distance=11 mode=add
+
+        // Outboard thrust spacer flange between crank arm and pushrod (OD 16 mm, 2 mm thick)
+        sketch name=bushFlangeOut on=@PlaneVor(((0,0,1)), (0,0,11.5))
+            circle mode=cr centre=(0, 0) radius=8
+            circle mode=cr centre=(0, 0) radius=@($clevisPinD / 2)
+        endsketch
+        extrude profile=#bushFlangeOut distance=2 mode=add
+    endpart
+
+endassy
+
+// =========================================================================
+// 4. ActuationLinkage: 20 x 10 mm vertical pushrod, clevis pins, lower bracket
+// =========================================================================
+assy name=ActuationLinkage
+
+    // 20 x 10 mm vertical flat pushrod bar translating along 55 mm circular arc
+    part name=PushrodBar material="Aluminium" color="#8C96A3"
+        .ry = 90
+        .rx = 90
+        .translate = (($rodX, $linkDY, $firstBladeZ + $linkDZ))
+
+        sketch name=pushrodSec
+            rect mode=2p point1=(-$rodW/2, -175) point2=($rodW/2, 975) filletradius=4
+            circle mode=cr centre=(0, -160) radius=@($clevisPinD / 2)
+            circle mode=cr centre=(0, @($index - 1) * $bladePitch) radius=@($clevisPinD / 2) qty=$bladeCount
+        endsketch
+
+        extrude profile=#pushrodSec distance=$rodThk mode=add
+    endpart
+
+    // StainlessSteel clevis pins connecting pushrod bar to all four crank arms
+    part name=CrankClevisPin qty=$bladeCount material="StainlessSteel"
+        .ry = 90
+        .translate = (($crankX - 3, $linkDY, $firstBladeZ + ($index - 1) * $bladePitch + $linkDZ))
+
+        sketch name=cPinClip
+            circle mode=cr centre=(0, 0) radius=5.5
+        endsketch
+        extrude profile=#cPinClip distance=1.5 mode=add
+
+        sketch name=cPinShank on=@PlaneVor(((0,0,1)), (0,0,1))
+            circle mode=cr centre=(0, 0) radius=@($clevisPinD / 2)
+        endsketch
+        extrude profile=#cPinShank distance=26.5 mode=add
+
+        sketch name=cPinHead on=@PlaneVor(((0,0,1)), (0,0,27))
+            circle mode=cr centre=(0, 0) radius=6.5
+        endsketch
+        extrude profile=#cPinHead distance=2.5 mode=add
+    endpart
+
+    // Lower mounting clevis bracket bolted to right mullion outer face at Z = 160 mm
+    part name=LowerMountingClevisBracket material="AnodizedAluminium" color="#4E5663"
+        .ry = 90
+        .translate = (($outerFaceX, 0, $lowerPivotZ))
+
+        // Mullion mounting flange plate (X = 630..638)
+        sketch name=bracketBase
+            rect mode=2p point1=(-28, -22) point2=(28, 22) filletradius=4
+            circle mode=cr centre=(-18, 0) radius=3.2
+            circle mode=cr centre=(18, 0) radius=3.2
+        endsketch
+        extrude profile=#bracketBase distance=8 mode=add
+
+        // Lower bridge shelf linking inner and outer clevis ears (below link clearance)
+        sketch name=bracketShelf on=@PlaneVor(((0,0,1)), (0,0,7))
+            rect mode=2p point1=(16, -14) point2=(28, 14)
+        endsketch
+        extrude profile=#bracketShelf distance=20.5 mode=add
+
+        // Inner clevis ear (X = 637..640.5)
+        sketch name=bracketEarIn on=@PlaneVor(((0,0,1)), (0,0,7))
+            rect mode=2p point1=(-14, -14) point2=(17, 14) filletradius=4
+            circle mode=cr centre=(0, 0) radius=@($clevisPinD / 2)
+        endsketch
+        extrude profile=#bracketEarIn distance=3.5 mode=add
+
+        // Outer clevis ear (X = 654..657.5)
+        sketch name=bracketEarOut on=@PlaneVor(((0,0,1)), (0,0,24))
+            rect mode=2p point1=(-14, -14) point2=(17, 14) filletradius=4
+            circle mode=cr centre=(0, 0) radius=@($clevisPinD / 2)
+        endsketch
+        extrude profile=#bracketEarOut distance=3.5 mode=add
+    endpart
+
+    // StainlessSteel mounting bolts securing lower clevis bracket to right mullion
+    part name=LowerBracketBolt qty=2 material="StainlessSteel"
+        .ry = 90
+        .translate = (($outerFaceX - 4, 0, $lowerPivotZ + ($index * 2 - 3) * 18))
+
+        sketch name=bBoltShank
+            circle mode=cr centre=(0, 0) radius=3
+        endsketch
+        extrude profile=#bBoltShank distance=12 mode=add
+
+        sketch name=bBoltHead on=@PlaneVor(((0,0,1)), (0,0,12))
+            circle mode=cr centre=(0, 0) radius=5
+        endsketch
+        extrude profile=#bBoltHead distance=3 mode=add
+    endpart
+
+    // 55 mm lower drive/idler link connecting clevis bracket to bottom pushrod hole
+    part name=LowerDriveLink material="Aluminium" color="#8C96A3"
+        .ry = 90
+        .rx = @(90 + $bladeTiltDeg)
+        .translate = (($crankX, 0, $lowerPivotZ))
+
+        sketch name=lowerLinkSec
+            pline closed=true pointlist=[
+                (0.65, 11.98),
+                (-6.00, 10.39),
+                (-10.39, 6.00),
+                (-12.00, 0.00),
+                (-10.39, -6.00),
+                (-6.00, -10.39),
+                (0.65, -11.98),
+                (@($crankOffset + 0.49), -8.99),
+                (@($crankOffset + 6.36), -6.36),
+                (@($crankOffset + 9.00), 0.00),
+                (@($crankOffset + 6.36), 6.36),
+                (@($crankOffset + 0.49), 8.99)
+            ]
+            circle mode=cr centre=(0, 0) radius=6
+            circle mode=cr centre=($crankOffset, 0) radius=6
+        endsketch
+        extrude profile=#lowerLinkSec distance=10 mode=add
+    endpart
+
+    // Flanged Brass bushings in lower drive link
+    part name=LowerLinkBushing qty=2 material="Brass"
+        .ry = 90
+        .translate = (($crankX - 1.5, ($index - 1) * $linkDY, $lowerPivotZ + ($index - 1) * $linkDZ))
+
+        sketch name=lBushFlangeIn
+            circle mode=cr centre=(0, 0) radius=8
+            circle mode=cr centre=(0, 0) radius=@($clevisPinD / 2)
+        endsketch
+        extrude profile=#lBushFlangeIn distance=1.5 mode=add
+
+        sketch name=lBushSleeve on=@PlaneVor(((0,0,1)), (0,0,1))
+            circle mode=cr centre=(0, 0) radius=6
+            circle mode=cr centre=(0, 0) radius=@($clevisPinD / 2)
+        endsketch
+        extrude profile=#lBushSleeve distance=11 mode=add
+
+        sketch name=lBushFlangeOut on=@PlaneVor(((0,0,1)), (0,0,11.5))
+            circle mode=cr centre=(0, 0) radius=8
+            circle mode=cr centre=(0, 0) radius=@($clevisPinD / 2)
+        endsketch
+        extrude profile=#lBushFlangeOut distance=2 mode=add
+    endpart
+
+    // StainlessSteel clevis pin anchoring lower drive link in mounting clevis bracket
+    part name=LowerBracketClevisPin material="StainlessSteel"
+        .ry = 90
+        .translate = (($crankX - 6.5, 0, $lowerPivotZ))
+
+        sketch name=lbPinClip
+            circle mode=cr centre=(0, 0) radius=5.5
+        endsketch
+        extrude profile=#lbPinClip distance=1.5 mode=add
+
+        sketch name=lbPinShank on=@PlaneVor(((0,0,1)), (0,0,1))
+            circle mode=cr centre=(0, 0) radius=@($clevisPinD / 2)
+        endsketch
+        extrude profile=#lbPinShank distance=23.5 mode=add
+
+        sketch name=lbPinHead on=@PlaneVor(((0,0,1)), (0,0,24))
+            circle mode=cr centre=(0, 0) radius=6.5
+        endsketch
+        extrude profile=#lbPinHead distance=2.5 mode=add
+    endpart
+
+    // StainlessSteel clevis pin connecting lower drive link to pushrod bottom hole
+    part name=LowerRodClevisPin material="StainlessSteel"
+        .ry = 90
+        .translate = (($crankX - 3, $linkDY, $lowerPivotZ + $linkDZ))
+
+        sketch name=lrPinClip
+            circle mode=cr centre=(0, 0) radius=5.5
+        endsketch
+        extrude profile=#lrPinClip distance=1.5 mode=add
+
+        sketch name=lrPinShank on=@PlaneVor(((0,0,1)), (0,0,1))
+            circle mode=cr centre=(0, 0) radius=@($clevisPinD / 2)
+        endsketch
+        extrude profile=#lrPinShank distance=26.5 mode=add
+
+        sketch name=lrPinHead on=@PlaneVor(((0,0,1)), (0,0,27))
+            circle mode=cr centre=(0, 0) radius=6.5
+        endsketch
+        extrude profile=#lrPinHead distance=2.5 mode=add
+    endpart
+
+endassy
