@@ -1,0 +1,321 @@
+#Env Assembly
+
+param deploy_angle_deg:number=180 input=true name="Deployment Angle" group="Kinematics" unit="deg" min=0 max=180 step=15
+
+params adapter_thk=10
+params x_stow_plane=35
+params panel_len=344
+params panel_wid=320
+params panel_thk=14
+params frame_rim=15
+params backing_thk=8
+params cell_thk=2.5
+params cell_len=72
+params cell_wid=66
+params cell_gap=4
+params cell_margin_x=7
+params cell_margin_y=7
+params root_clevis_off=11
+params inter_clevis_off=6
+params z_hinge_off=-3
+params root_pin_r=3
+params inter_pin_r=2.5
+
+params x_root_hinge=@($x_stow_plane + $panel_thk)
+params z_root_hinge=0
+params x_h2_local=@($root_clevis_off + $panel_len + $inter_clevis_off)
+params ry_inner=@(-90 + 0.5 * $deploy_angle_deg)
+params ry_outer=@(90 - 0.5 * $deploy_angle_deg)
+params cos_in=@CosDeg($ry_inner)
+params sin_in=@SinDeg($ry_inner)
+params x_h2_world=@($x_root_hinge + $x_h2_local * $cos_in + $z_hinge_off * $sin_in)
+params z_h2_world=@($z_root_hinge - $x_h2_local * $sin_in + $z_hinge_off * $cos_in)
+
+assembly name=BusMountAndYoke
+    part name=BusSidePanel material="AnodizedAluminium" color="#65798B"
+        .ry = 90
+        .translate = ((-6, 0, 0))
+        sketch name=Support
+            rect mode=2p p1=(-385,-180) p2=(70,180) filletradius=10
+        endsketch
+        extrude profile=#Support distance=6 mode=add
+    endpart
+    part name=BusAdapterPlate material="AnodizedAluminium" color="#C8D0D8"
+        .ry = 90
+        sketch name=AdapterSk
+            rect mode=2p p1=(-55, -140) p2=(55, 140) filletradius=6
+            circle mode=cr c=(-38, -115 + ($index - 1) * 115) r=3.5 qty=3
+            circle mode=cr c=(38, -115 + ($index - 1) * 115) r=3.5 qty=3
+        endsketch
+        extrude profile=#AdapterSk distance=$adapter_thk mode=add
+    endpart
+
+    part name=AdapterBolts qty=6 material="Brass"
+        .ry = 90
+        .translate = (($adapter_thk, -115 + @Mod($index - 1, 3) * 115, -38 + @Floor(($index - 1) / 3) * 76))
+        cylinder radius=5.5 height=5
+    endpart
+
+    part name=YokeBaseFlange material="AnodizedAluminium" color="#C8D0D8"
+        .ry = 90
+        .translate = (($adapter_thk, 0, 0))
+        sketch name=FlangeSk
+            rect mode=2p p1=(-22, -125) p2=(22, 125) filletradius=4
+        endsketch
+        extrude profile=#FlangeSk distance=8 mode=add
+    endpart
+
+    part name=YokeClevisArms qty=4 material="AnodizedAluminium" color="#C8D0D8"
+        .rx = 90
+        .translate = ((0, @Choose($index, -108, -67, 73, 114), 0))
+        sketch name=YokeArmSk
+            pline closed=true pointlist=[(18, -18), ($x_root_hinge, -8), ($x_root_hinge, 8), (18, 10)]
+        endsketch
+        extrude profile=#YokeArmSk distance=6 mode=add
+        sketch name=YokeEarSk
+            circle mode=cr c=($x_root_hinge, 0) r=8
+        endsketch
+        extrude profile=#YokeEarSk distance=6 mode=add
+        sketch name=YokePinHoleSk
+            circle mode=cr c=($x_root_hinge, 0) r=$root_pin_r
+        endsketch
+        extrude profile=#YokePinHoleSk distance=6 mode=cut
+    endpart
+
+    part name=YokeLowerStopArms qty=2 material="AnodizedAluminium" color="#C8D0D8"
+        .rx = 90
+        .translate = ((0, @Choose($index, -45, 55), 0))
+        sketch name=StopArmSk
+            rect mode=2p p1=(18, -14) p2=(72, -4)
+        endsketch
+        extrude profile=#StopArmSk distance=10 mode=add
+    endpart
+
+    part name=RootStopBushings qty=2 material="Brass"
+        .rx = 90
+        .translate = ((0, @Choose($index, -45, 55), 0))
+        sketch name=RootStopSk
+            rect mode=2p p1=(60, -4) p2=(72, 0)
+        endsketch
+        extrude profile=#RootStopSk distance=10 mode=add
+    endpart
+endassembly
+
+assembly name=RootHingeHardware
+    part name=RootPivotPins qty=2 material="Brass"
+        .rx = -90
+        .translate = (($x_root_hinge, @Choose($index, -116, 65), $z_root_hinge))
+        cylinder radius=$root_pin_r height=51
+    endpart
+
+    part name=RootTorsionSprings qty=2 material="StainlessSteel"
+        .rx = -90
+        .translate = (($x_root_hinge, @Choose($index, -93, 75), $z_root_hinge))
+        curve name=RootSpringPath
+            helix radius=5.2 height=18 turns=5
+        endcurve
+        sketch name=RootWireProfile on=@CurvePlane(#RootSpringPath)
+            circle mode=cr centre=(0, 0) radius=0.9
+        endsketch
+        sweep name=RootSpringCoil profile=#RootWireProfile path=#RootSpringPath solid=true
+    endpart
+endassembly
+
+assembly name=InnerWingAssy
+    .ry = $ry_inner
+    .translate = (($x_root_hinge, 0, $z_root_hinge))
+
+    part name=InnerFrame material="CarbonFibre" color="#2E333A"
+        sketch name=InnerFrameSk
+            rect mode=2p p1=($root_clevis_off, -$panel_wid / 2) p2=($root_clevis_off + $panel_len, $panel_wid / 2) filletradius=3
+            rect mode=2p p1=($root_clevis_off + $frame_rim, -$panel_wid / 2 + $frame_rim) p2=($root_clevis_off + $panel_len - $frame_rim, $panel_wid / 2 - $frame_rim)
+        endsketch
+        extrude profile=#InnerFrameSk distance=$panel_thk mode=add
+    endpart
+
+    part name=InnerBacking material="CarbonFibre" color="#3A4048"
+        sketch name=InnerBackSk
+            rect mode=2p p1=($root_clevis_off + $frame_rim, -$panel_wid / 2 + $frame_rim) p2=($root_clevis_off + $panel_len - $frame_rim, $panel_wid / 2 - $frame_rim)
+        endsketch
+        extrude profile=#InnerBackSk distance=$backing_thk mode=add
+    endpart
+
+    part name=InnerSolarCells qty=16 material="GlossPaint" color="#12326B"
+        .translate = (($root_clevis_off + $frame_rim + $cell_margin_x + @Floor(($index - 1) / 4) * ($cell_len + $cell_gap), -$panel_wid / 2 + $frame_rim + $cell_margin_y + @Mod($index - 1, 4) * ($cell_wid + $cell_gap), $backing_thk))
+        sketch name=InnerCellSk
+            rect mode=2p p1=(0, 0) p2=($cell_len, $cell_wid)
+        endsketch
+        extrude profile=#InnerCellSk distance=$cell_thk mode=add
+    endpart
+
+    part name=InnerCellBusbars qty=8 material="Aluminium" color="#D8DFE6"
+        .translate = (($root_clevis_off + $frame_rim + $cell_margin_x, -$panel_wid / 2 + $frame_rim + $cell_margin_y + @Floor(($index - 1) / 2) * ($cell_wid + $cell_gap) + 22 + @Mod($index - 1, 2) * 22, $backing_thk + $cell_thk))
+        sketch name=InnerBusSk
+            rect mode=2p p1=(0, -0.6) p2=(4 * $cell_len + 3 * $cell_gap, 0.6)
+        endsketch
+        extrude profile=#InnerBusSk distance=0.3 mode=add
+    endpart
+
+    part name=InnerRootTangs qty=2 material="AnodizedAluminium" color="#C8D0D8"
+        .rx = 90
+        .translate = ((0, @Choose($index, -95, 107), 0))
+        sketch name=InnerRootTangSk
+            pline closed=true pointlist=[(0, -8), ($root_clevis_off, 0), ($root_clevis_off, 14), (0, 8)]
+        endsketch
+        extrude profile=#InnerRootTangSk distance=12 mode=add
+        sketch name=InnerRootLugSk
+            circle mode=cr c=(0, 0) r=8
+        endsketch
+        extrude profile=#InnerRootLugSk distance=12 mode=add
+        sketch name=InnerRootPinHoleSk
+            circle mode=cr c=(0, 0) r=$root_pin_r
+        endsketch
+        extrude profile=#InnerRootPinHoleSk distance=12 mode=cut
+    endpart
+
+    part name=InnerTipClevisForks qty=4 material="AnodizedAluminium" color="#C8D0D8"
+        .rx = 90
+        .translate = ((0, @Choose($index, -108, -67, 73, 114), 0))
+        sketch name=InnerTipArmSk
+            pline closed=true pointlist=[($root_clevis_off + $panel_len, 0), ($x_h2_local, $z_hinge_off - 5.5), ($x_h2_local, $z_hinge_off + 5.5), ($root_clevis_off + $panel_len, 11)]
+        endsketch
+        extrude profile=#InnerTipArmSk distance=6 mode=add
+        sketch name=InnerTipEarSk
+            circle mode=cr c=($x_h2_local, $z_hinge_off) r=5.5
+        endsketch
+        extrude profile=#InnerTipEarSk distance=6 mode=add
+        sketch name=InnerTipHoleSk
+            circle mode=cr c=($x_h2_local, $z_hinge_off) r=$inter_pin_r
+        endsketch
+        extrude profile=#InnerTipHoleSk distance=6 mode=cut
+    endpart
+
+    part name=InnerStopPads qty=2 material="Brass"
+        .translate = (($root_clevis_off + $panel_len, @Choose($index, -57, 43), 7))
+        sketch name=InnerStopPadSk
+            rect mode=2p p1=(0, 0) p2=($inter_clevis_off, 14)
+        endsketch
+        extrude profile=#InnerStopPadSk distance=6 mode=add
+    endpart
+endassembly
+
+assembly name=InterHingeHardware
+    .ry = $ry_inner
+    .translate = (($x_h2_world, 0, $z_h2_world))
+
+    part name=InterPivotPins qty=2 material="Brass"
+        .rx = -90
+        .translate = ((0, @Choose($index, -116, 65), 0))
+        cylinder radius=$inter_pin_r height=51
+    endpart
+
+    part name=InterTorsionSprings qty=2 material="StainlessSteel"
+        .rx = -90
+        .translate = ((0, @Choose($index, -93, 75), 0))
+        curve name=InterSpringPath
+            helix radius=4.6 height=18 turns=5
+        endcurve
+        sketch name=InterWireProfile on=@CurvePlane(#InterSpringPath)
+            circle mode=cr centre=(0, 0) radius=0.8
+        endsketch
+        sweep name=InterSpringCoil profile=#InterWireProfile path=#InterSpringPath solid=true
+    endpart
+endassembly
+
+assembly name=OuterWingAssy
+    .ry = $ry_outer
+    .translate = (($x_h2_world, 0, $z_h2_world))
+
+    part name=OuterFrame material="CarbonFibre" color="#2E333A"
+        .translate = ((0, 0, -$z_hinge_off))
+        sketch name=OuterFrameSk
+            rect mode=2p p1=($inter_clevis_off, -$panel_wid / 2) p2=($inter_clevis_off + $panel_len, $panel_wid / 2) filletradius=3
+            rect mode=2p p1=($inter_clevis_off + $frame_rim, -$panel_wid / 2 + $frame_rim) p2=($inter_clevis_off + $panel_len - $frame_rim, $panel_wid / 2 - $frame_rim)
+        endsketch
+        extrude profile=#OuterFrameSk distance=$panel_thk mode=add
+    endpart
+
+    part name=OuterBacking material="CarbonFibre" color="#3A4048"
+        .translate = ((0, 0, -$z_hinge_off))
+        sketch name=OuterBackSk
+            rect mode=2p p1=($inter_clevis_off + $frame_rim, -$panel_wid / 2 + $frame_rim) p2=($inter_clevis_off + $panel_len - $frame_rim, $panel_wid / 2 - $frame_rim)
+        endsketch
+        extrude profile=#OuterBackSk distance=$backing_thk mode=add
+    endpart
+
+    part name=OuterSolarCells qty=16 material="GlossPaint" color="#12326B"
+        .translate = (($inter_clevis_off + $frame_rim + $cell_margin_x + @Floor(($index - 1) / 4) * ($cell_len + $cell_gap), -$panel_wid / 2 + $frame_rim + $cell_margin_y + @Mod($index - 1, 4) * ($cell_wid + $cell_gap), -$z_hinge_off + $backing_thk))
+        sketch name=OuterCellSk
+            rect mode=2p p1=(0, 0) p2=($cell_len, $cell_wid)
+        endsketch
+        extrude profile=#OuterCellSk distance=$cell_thk mode=add
+    endpart
+
+    part name=OuterCellBusbars qty=8 material="Aluminium" color="#D8DFE6"
+        .translate = (($inter_clevis_off + $frame_rim + $cell_margin_x, -$panel_wid / 2 + $frame_rim + $cell_margin_y + @Floor(($index - 1) / 2) * ($cell_wid + $cell_gap) + 22 + @Mod($index - 1, 2) * 22, -$z_hinge_off + $backing_thk + $cell_thk))
+        sketch name=OuterBusSk
+            rect mode=2p p1=(0, -0.6) p2=(4 * $cell_len + 3 * $cell_gap, 0.6)
+        endsketch
+        extrude profile=#OuterBusSk distance=0.3 mode=add
+    endpart
+
+    part name=OuterRootTangs qty=2 material="AnodizedAluminium" color="#C8D0D8"
+        .rx = 90
+        .translate = ((0, @Choose($index, -95, 107), 0))
+        sketch name=OuterTangSk
+            pline closed=true pointlist=[(0, -5.5), ($inter_clevis_off, -$z_hinge_off), ($inter_clevis_off, -$z_hinge_off + 11), (0, 5.5)]
+        endsketch
+        extrude profile=#OuterTangSk distance=12 mode=add
+        sketch name=OuterLugSk
+            circle mode=cr c=(0, 0) r=5.5
+        endsketch
+        extrude profile=#OuterLugSk distance=12 mode=add
+        sketch name=OuterPinHoleSk
+            circle mode=cr c=(0, 0) r=$inter_pin_r
+        endsketch
+        extrude profile=#OuterPinHoleSk distance=12 mode=cut
+    endpart
+
+    part name=OuterStopPads qty=2 material="Brass"
+        .translate = ((0, @Choose($index, -57, 43), -$z_hinge_off + 7))
+        sketch name=OuterStopPadSk
+            rect mode=2p p1=(0, 0) p2=($inter_clevis_off, 14)
+        endsketch
+        extrude profile=#OuterStopPadSk distance=6 mode=add
+    endpart
+endassembly
+
+assembly name=LaunchHoldDowns
+    part name=HoldDownBaseFlanges qty=2 material="AnodizedAluminium" color="#C8D0D8"
+        .ry = 90
+        .translate = ((0, @Choose($index, -148, 148), $root_clevis_off + $panel_len - 10))
+        sketch name=HdBaseSk
+            rect mode=2p p1=(-18, -18) p2=(18, 18) filletradius=3
+        endsketch
+        extrude profile=#HdBaseSk distance=8 mode=add
+    endpart
+
+    part name=HoldDownStandoffs qty=2 material="AnodizedAluminium" color="#C8D0D8"
+        .ry = 90
+        .translate = ((8, @Choose($index, -148, 148), $root_clevis_off + $panel_len - 10))
+        sketch name=HdStandSk
+            rect mode=2p p1=(-12, -12) p2=(12, 12) filletradius=2
+        endsketch
+        extrude profile=#HdStandSk distance=@($x_stow_plane - 12) mode=add
+    endpart
+
+    part name=HoldDownSnubbers qty=2 material="Brass"
+        .ry = 90
+        .translate = (($x_stow_plane - 4, @Choose($index, -148, 148), $root_clevis_off + $panel_len - 10))
+        sketch name=HdSnubSk
+            rect mode=2p p1=(-10, -10) p2=(10, 10) filletradius=2
+        endsketch
+        extrude profile=#HdSnubSk distance=4 mode=add
+    endpart
+
+    part name=HoldDownBolts qty=4 material="Brass"
+        .ry = 90
+        .translate = ((8, @Choose($index, -158, -138, 138, 158), $root_clevis_off + $panel_len - 22))
+        cylinder radius=2.5 height=4
+    endpart
+endassembly

@@ -2343,6 +2343,28 @@
       "sortOrder": null,
       "series": "machinery",
       "featureOrder": null
+    },
+    "ib-337eb56834229cc40e1f86c669aa1391": {
+      "env": "Assy",
+      "name": "Parametric Hinged Satellite Solar Wing Deployment Assembly",
+      "description": "Fold two 344 x 320 mm solar panels against a satellite side panel. Compare a 6 mm gap between the stowed frames at 0 degrees with the extended wing at 180 degrees. Simplified hinge layout only. Deployment dynamics and electrical performance are untested.",
+      "markdown": null,
+      "file": "Samples/FCL/ib-337eb56834229cc40e1f86c669aa1391-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/ib-337eb56834229cc40e1f86c669aa1391-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-28T00:31:09.4240967+00:00",
+      "sortOrder": null,
+      "series": "infrastructure",
+      "featureOrder": null
     }
   }
 }
