@@ -164,5 +164,170 @@
       "Samples/FCL/.formulacad/x-2137216984685404551-r001.fclasm/outreach.json": "a00f25399b99105a4b81569db6a2eb5169df92b5151d0698a1b5697b48c8e7a3"
     },
     "createdAt": "2026-12-28T20:40:41.5081869+00:00"
+  },
+  "x-2136701909746766021": {
+    "capabilities": [
+      "Multi-component",
+      "Formulas",
+      "Sketch"
+    ],
+    "previewPending": true,
+    "context": {
+      "sourceUrl": "https://x.com/i/web/status/2136701909746766021",
+      "source": {
+        "provider": "X",
+        "id": "2136701909746766021",
+        "text": "Free, open-source AI text-to-CAD for 3D printing, running on your own Mac or PC. Your AI writes each design as a parametric CAD model; you get STL, 3MF and STEP back. AGPL-3.0, beta.\n\nhttps://t.co/gb2noEwT1i",
+        "query": "(\u0022text-to-CAD\u0022 OR \u0022AI CAD\u0022 OR \u0022code-first CAD\u0022) parametric",
+        "retrievedAt": "2026-12-28T20:31:52.1344952+00:00",
+        "createdAt": "2026-12-26T05:53:27+00:00",
+        "likes": 29,
+        "reposts": 7,
+        "replies": 4,
+        "quotes": 0,
+        "metricsAvailable": true
+      },
+      "selection": {
+        "series": "consumer",
+        "sampleIdentity": "",
+        "sampleReason": "Distinct from prior sheet-metal and extruded-heatsink enclosures because it models a 3D-printable polymer case with tapered cantilever snap-fit hooks, mating catch recesses, internal PCB standoffs, and silicone foot pockets.",
+        "name": "Parametric Snap-Fit Vented Electronics Case with Cantilever Clips",
+        "sourceId": "2136701909746766021",
+        "reason": "Strong recent X engagement (29 likes, 7 reposts, 4 replies) centered on local parametric CAD models exported for 3D printing. Fills an underrepresented consumer 3D-printable category by demonstrating mating print clearances, compliant cantilever latch geometry, and internal board standoffs rather than a generic box.",
+        "cadIdea": "Model a two-piece 3D-printable electronics housing Assembly consisting of an ABS lower base tray with four internal PCB mounting bosses, corner silicone foot recesses, and side I/O cutouts, mated to a vented upper PLA lid with four perimeter compliant cantilever snap-fit clips and matching catch pockets. Parameterize internal board_length_mm, board_width_mm, wall_thickness_mm, vent_slot_count, and snap_clearance_mm using formulas and constrained 2D clip-profile sketches so lid overhang, louver count, and boss spacing adapt automatically while keeping nominal print clearances explicit. Geometry study only; actual snap retention and print tolerances require test slicing.",
+        "environment": "Assembly"
+      },
+      "hashtags": [
+        {
+          "tag": "#Pentagon",
+          "sourceIds": [
+            "2137374917251199332"
+          ],
+          "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 1.992813214052119
+        },
+        {
+          "tag": "#vCenter",
+          "sourceIds": [
+            "2137374917251199332"
+          ],
+          "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 1.992813214037652
+        },
+        {
+          "tag": "#Coinbase",
+          "sourceIds": [
+            "2137374917251199332"
+          ],
+          "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 1.9928132140284458
+        },
+        {
+          "tag": "#Crypto",
+          "sourceIds": [
+            "2137374917251199332"
+          ],
+          "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 1.9928132139653165
+        },
+        {
+          "tag": "#MonsterIslandGazette",
+          "sourceIds": [
+            "2137374917251199332"
+          ],
+          "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 1.992813213956768
+        },
+        {
+          "tag": "#AI",
+          "sourceIds": [
+            "2137374917251199332",
+            "2137228262979830046"
+          ],
+          "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 1.9378946975242577
+        },
+        {
+          "tag": "#MCP",
+          "sourceIds": [
+            "2137228262979830046"
+          ],
+          "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0.747783749659943
+        },
+        {
+          "tag": "#CAD",
+          "sourceIds": [
+            "2137228262979830046",
+            "2137306165679927452"
+          ],
+          "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0.5287629602474924
+        },
+        {
+          "tag": "#FormulaCAD",
+          "sourceIds": [
+            "2137306165679927452"
+          ],
+          "lastSeen": "2026-12-28T20:31:51.003041+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        },
+        {
+          "tag": "#SheetMetal",
+          "sourceIds": [
+            "2137306165679927452"
+          ],
+          "lastSeen": "2026-12-28T20:31:51.003041+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        }
+      ],
+      "previewFailure": ""
+    },
+    "existingSample": null,
+    "version": 1,
+    "id": "x-2136701909746766021",
+    "revision": 1,
+    "sourceId": "2136701909746766021",
+    "text": "",
+    "notes": "",
+    "sample": {
+      "env": "Assy",
+      "name": "Parametric Snap-Fit Vented Electronics Case with Cantilever Clips",
+      "description": "Model a two-piece 3D-printable electronics housing Assembly consisting of an ABS lower base tray with four internal PCB mounting bosses, corner silicone foot recesses, and side I/O cutouts, mated to a vented upper PLA lid with four perimeter compliant cantilever snap-fit clips and matching catch pockets. Parameterize internal board_length_mm, board_width_mm, wall_thickness_mm, vent_slot_count, and snap_clearance_mm using formulas and constrained 2D clip-profile sketches so lid overhang, louver count, and boss spacing adapt automatically while keeping nominal print clearances explicit. Geometry study only; actual snap retention and print tolerances require test slicing.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2136701909746766021-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2136701909746766021-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
+    },
+    "images": [],
+    "sha256": {
+      "Samples/FCL/x-2136701909746766021-r001.fclasm": "49a1d7a72a9321151f5aeb4bf7080ef08e36c5e5bc728fdbbe384107d96dbfd1",
+      "Samples/FCL/.formulacad/x-2136701909746766021-r001.fclasm/manifest.json": "50d25e88f73bc256b1c09637d0e363743a1da59c3c059dfaeaf0a2ec487027da",
+      "Samples/FCL/.formulacad/x-2136701909746766021-r001.fclasm/build.zip": "b94706af6274f367eca76f7022f97cc34abbd5f7cd11d80d8c129c1d5e11c8a0",
+      "Samples/FCL/.formulacad/x-2136701909746766021-r001.fclasm/cache.zip": "b121a06a53b5123e46733baaa297eb2bb82d52e3ce7b004e631cb1e090955ad4",
+      "Samples/FCL/.formulacad/x-2136701909746766021-r001.fclasm/outreach.json": "65cfdc3b6b127feb973382663445c55eba8a704d2f4cd4b51ebf3554711b43ea"
+    },
+    "createdAt": "2026-12-28T20:47:53.2214342+00:00"
   }
 }

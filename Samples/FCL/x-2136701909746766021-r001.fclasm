@@ -1,0 +1,176 @@
+#Env Assembly
+
+param board_length_mm:number=100 input=true name="PCB Length" group="Board & Enclosure" unit="mm" min=60 max=240 step=5
+param board_width_mm:number=70 input=true name="PCB Width" group="Board & Enclosure" unit="mm" min=45 max=180 step=5
+param wall_thickness_mm:number=2.4 input=true name="Wall Thickness" group="Print & Wall" unit="mm" min=1.6 max=5.0 step=0.2
+param vent_slot_count:number=6 input=true name="Vent Slot Count" group="Lid & Vents" min=2 max=14 step=1
+param snap_clearance_mm:number=0.25 input=true name="Snap Fit Print Clearance" group="Snap Fit" unit="mm" min=0.10 max=0.60 step=0.05
+param lid_lift_mm:number=0 input=true name="Lid Lift Travel (0=Mated)" group="Assembly Check" unit="mm" min=0 max=40 step=1
+
+params pcb_clearance_mm=1.5
+params cavity_length_mm=@($board_length_mm + 2 * $pcb_clearance_mm)
+params cavity_width_mm=@($board_width_mm + 2 * $pcb_clearance_mm)
+params tray_outer_length_mm=@($cavity_length_mm + 2 * $wall_thickness_mm)
+params tray_outer_width_mm=@($cavity_width_mm + 2 * $wall_thickness_mm)
+params corner_radius_inner_mm=3.0
+params corner_radius_outer_mm=@($corner_radius_inner_mm + $wall_thickness_mm)
+
+params foot_recess_dia_mm=10.0
+params foot_recess_depth_mm=1.2
+params foot_recess_r_mm=@($foot_recess_dia_mm / 2 + $snap_clearance_mm)
+params floor_thickness_mm=@Max($wall_thickness_mm, $foot_recess_depth_mm + 1.4)
+params tray_height_mm=26.0
+
+params pcb_hole_inset_mm=4.0
+params boss_x_mm=@($board_length_mm / 2 - $pcb_hole_inset_mm)
+params boss_y_mm=@($board_width_mm / 2 - $pcb_hole_inset_mm)
+params boss_outer_r_mm=3.5
+params boss_hole_r_mm=1.25
+params boss_height_mm=6.0
+
+params foot_inset_mm=@($wall_thickness_mm + $foot_recess_dia_mm / 2 + 1.5)
+params foot_x_mm=@($tray_outer_length_mm / 2 - $foot_inset_mm)
+params foot_y_mm=@($tray_outer_width_mm / 2 - $foot_inset_mm)
+
+params io_front_width_mm=12.0
+params io_front_height_mm=6.5
+params io_side_width_mm=16.0
+params io_side_height_mm=8.0
+params io_z_bottom_mm=@($floor_thickness_mm + $boss_height_mm)
+
+params lid_thickness_mm=@Max(2.0, $wall_thickness_mm)
+params lid_overhang_mm=@($wall_thickness_mm * 0.5)
+params lid_outer_length_mm=@($tray_outer_length_mm + 2 * $lid_overhang_mm)
+params lid_outer_width_mm=@($tray_outer_width_mm + 2 * $lid_overhang_mm)
+params lid_corner_radius_mm=@($corner_radius_outer_mm + $lid_overhang_mm)
+params lid_rib_height_mm=3.0
+params lid_rib_thk_mm=@Max(1.4, $wall_thickness_mm * 0.6)
+
+params clip_x_offset_mm=@($board_length_mm * 0.25)
+params clip_width_mm=10.0
+params clip_beam_thk_mm=@Max(1.4, $wall_thickness_mm * 0.65)
+params clip_beam_len_mm=11.0
+params clip_hook_overhang_mm=@($wall_thickness_mm * 0.45)
+params clip_hook_top_drop_mm=5.5
+params clip_hook_flat_mm=1.8
+params clip_root_y_mm=@($cavity_width_mm / 2 - $snap_clearance_mm)
+
+params catch_width_mm=@($clip_width_mm + 2 * $snap_clearance_mm)
+params catch_z_bottom_mm=@($tray_height_mm - $clip_beam_len_mm + 0.5)
+params catch_z_top_mm=@($tray_height_mm - $clip_hook_top_drop_mm + $snap_clearance_mm)
+params catch_height_mm=@($catch_z_top_mm - $catch_z_bottom_mm)
+
+params vent_zone_len_mm=@($board_length_mm - 20.0)
+params vent_slot_len_mm=@($board_width_mm - 18.0)
+params vent_pitch_mm=@($vent_zone_len_mm / $vent_slot_count)
+params vent_slot_wid_mm=@Min(3.5, $vent_pitch_mm * 0.45)
+
+part name=BaseTray material="ABS"
+    bom
+        params descrip="Lower ABS Base Tray with PCB Bosses, Foot Recesses, I/O Cutouts, and Catch Pockets"
+        params material="ABS"
+    endbom
+
+    sketch name=TrayOuter
+        rect mode=2p point1=@Point(-$tray_outer_length_mm / 2, -$tray_outer_width_mm / 2) point2=@Point($tray_outer_length_mm / 2, $tray_outer_width_mm / 2) filletradius=$corner_radius_outer_mm
+    endsketch
+    extrude name=TraySolid profile=#TrayOuter distance=$tray_height_mm mode=add
+
+    sketch name=TrayCavity on=@PlaneVor(@Vector(0, 0, 1), @Point(0, 0, $floor_thickness_mm))
+        rect mode=2p point1=@Point(-$cavity_length_mm / 2, -$cavity_width_mm / 2) point2=@Point($cavity_length_mm / 2, $cavity_width_mm / 2) filletradius=$corner_radius_inner_mm
+    endsketch
+    extrude name=CavityCut profile=#TrayCavity distance=@($tray_height_mm - $floor_thickness_mm + 1.0) mode=cut
+
+    sketch name=PcbBosses on=@PlaneVor(@Vector(0, 0, 1), @Point(0, 0, $floor_thickness_mm - 0.5))
+        circle mode=cr centre=@Point(-$boss_x_mm, -$boss_y_mm) radius=$boss_outer_r_mm
+        circle mode=cr centre=@Point($boss_x_mm, -$boss_y_mm) radius=$boss_outer_r_mm
+        circle mode=cr centre=@Point(-$boss_x_mm, $boss_y_mm) radius=$boss_outer_r_mm
+        circle mode=cr centre=@Point($boss_x_mm, $boss_y_mm) radius=$boss_outer_r_mm
+    endsketch
+    extrude name=BossAdd profile=#PcbBosses distance=@($boss_height_mm + 0.5) mode=add
+
+    sketch name=PcbBossHoles on=@PlaneVor(@Vector(0, 0, 1), @Point(0, 0, $floor_thickness_mm + 0.5))
+        circle mode=cr centre=@Point(-$boss_x_mm, -$boss_y_mm) radius=$boss_hole_r_mm
+        circle mode=cr centre=@Point($boss_x_mm, -$boss_y_mm) radius=$boss_hole_r_mm
+        circle mode=cr centre=@Point(-$boss_x_mm, $boss_y_mm) radius=$boss_hole_r_mm
+        circle mode=cr centre=@Point($boss_x_mm, $boss_y_mm) radius=$boss_hole_r_mm
+    endsketch
+    extrude name=BossHoleCut profile=#PcbBossHoles distance=@($boss_height_mm + 0.5) mode=cut
+
+    sketch name=FootRecesses on=@PlaneVor(@Vector(0, 0, 1), @Point(0, 0, -0.5))
+        circle mode=cr centre=@Point(-$foot_x_mm, -$foot_y_mm) radius=$foot_recess_r_mm
+        circle mode=cr centre=@Point($foot_x_mm, -$foot_y_mm) radius=$foot_recess_r_mm
+        circle mode=cr centre=@Point(-$foot_x_mm, $foot_y_mm) radius=$foot_recess_r_mm
+        circle mode=cr centre=@Point($foot_x_mm, $foot_y_mm) radius=$foot_recess_r_mm
+    endsketch
+    extrude name=FootRecessCut profile=#FootRecesses distance=@($foot_recess_depth_mm + 0.5) mode=cut
+
+    sketch name=FrontIoCutSketch on=@PlaneVor(@Vector(0, 0, 1), @Point(0, 0, $io_z_bottom_mm))
+        rect mode=2p point1=@Point(-$io_front_width_mm / 2, -$tray_outer_width_mm / 2 - 1.0) point2=@Point($io_front_width_mm / 2, -$cavity_width_mm / 2 + 1.0)
+    endsketch
+    extrude name=FrontIoCut profile=#FrontIoCutSketch distance=$io_front_height_mm mode=cut
+
+    sketch name=SideIoCutSketch on=@PlaneVor(@Vector(0, 0, 1), @Point(0, 0, $io_z_bottom_mm))
+        rect mode=2p point1=@Point($cavity_length_mm / 2 - 1.0, -$io_side_width_mm / 2) point2=@Point($tray_outer_length_mm / 2 + 1.0, $io_side_width_mm / 2)
+    endsketch
+    extrude name=SideIoCut profile=#SideIoCutSketch distance=$io_side_height_mm mode=cut
+
+    sketch name=CatchPocketsSketch on=@PlaneVor(@Vector(0, 0, 1), @Point(0, 0, $catch_z_bottom_mm))
+        rect mode=2p point1=@Point(-$clip_x_offset_mm - $catch_width_mm / 2, $cavity_width_mm / 2 - 0.5) point2=@Point(-$clip_x_offset_mm + $catch_width_mm / 2, $tray_outer_width_mm / 2 + 0.5)
+        rect mode=2p point1=@Point($clip_x_offset_mm - $catch_width_mm / 2, $cavity_width_mm / 2 - 0.5) point2=@Point($clip_x_offset_mm + $catch_width_mm / 2, $tray_outer_width_mm / 2 + 0.5)
+        rect mode=2p point1=@Point(-$clip_x_offset_mm - $catch_width_mm / 2, -$tray_outer_width_mm / 2 - 0.5) point2=@Point(-$clip_x_offset_mm + $catch_width_mm / 2, -$cavity_width_mm / 2 + 0.5)
+        rect mode=2p point1=@Point($clip_x_offset_mm - $catch_width_mm / 2, -$tray_outer_width_mm / 2 - 0.5) point2=@Point($clip_x_offset_mm + $catch_width_mm / 2, -$cavity_width_mm / 2 + 0.5)
+    endsketch
+    extrude name=CatchPocketsCut profile=#CatchPocketsSketch distance=$catch_height_mm mode=cut
+endpart
+
+assembly name=UpperLid
+    .translate = @Vector(0, 0, $lid_lift_mm)
+
+    bom
+        params descrip="Vented Upper PLA Lid with Four Cantilever Snap-Fit Clips"
+        params material="PLA"
+    endbom
+
+    part name=LidPlate material="PLA"
+        sketch name=LidOuter on=@PlaneVor(@Vector(0, 0, 1), @Point(0, 0, $tray_height_mm))
+            rect mode=2p point1=@Point(-$lid_outer_length_mm / 2, -$lid_outer_width_mm / 2) point2=@Point($lid_outer_length_mm / 2, $lid_outer_width_mm / 2) filletradius=$lid_corner_radius_mm
+        endsketch
+        extrude name=LidSolid profile=#LidOuter distance=$lid_thickness_mm mode=add
+
+        sketch name=LidAlignRibs on=@PlaneVor(@Vector(0, 0, 1), @Point(0, 0, $tray_height_mm - $lid_rib_height_mm))
+            rect mode=2p point1=@Point(-$cavity_length_mm / 2 + $snap_clearance_mm, -($cavity_width_mm / 2 - $corner_radius_inner_mm - 2.0)) point2=@Point(-$cavity_length_mm / 2 + $snap_clearance_mm + $lid_rib_thk_mm, $cavity_width_mm / 2 - $corner_radius_inner_mm - 2.0)
+            rect mode=2p point1=@Point($cavity_length_mm / 2 - $snap_clearance_mm - $lid_rib_thk_mm, -($cavity_width_mm / 2 - $corner_radius_inner_mm - 2.0)) point2=@Point($cavity_length_mm / 2 - $snap_clearance_mm, $cavity_width_mm / 2 - $corner_radius_inner_mm - 2.0)
+        endsketch
+        extrude name=LidRibAdd profile=#LidAlignRibs distance=@($lid_rib_height_mm + 0.5) mode=add
+
+        sketch name=VentSlots on=@PlaneVor(@Vector(0, 0, 1), @Point(0, 0, $tray_height_mm - 0.5))
+            rect mode=plw point1=@Point(-$vent_zone_len_mm / 2 + ($index - 0.5) * $vent_pitch_mm - $vent_slot_wid_mm / 2, -$vent_slot_len_mm / 2) length=$vent_slot_wid_mm width=$vent_slot_len_mm filletradius=@($vent_slot_wid_mm * 0.45) qty=$vent_slot_count
+        endsketch
+        extrude name=VentSlotsCut profile=#VentSlots distance=@($lid_thickness_mm + 1.0) mode=cut
+    endpart
+
+    part name=SnapClipBack material="PLA" qty=2
+        .translate = @Vector(0, 0, -$clip_width_mm / 2)
+        .rx = 90
+        .rz = 90
+        .translate = @Vector(($index * 2 - 3) * $clip_x_offset_mm, $clip_root_y_mm, $tray_height_mm)
+
+        sketch name=ClipProfileBack
+            pline closed=true pointlist=[@Point(-$clip_beam_thk_mm, 0.5), @Point(0, 0.5), @Point(0, -$clip_hook_top_drop_mm), @Point($clip_hook_overhang_mm, -$clip_hook_top_drop_mm), @Point($clip_hook_overhang_mm, -($clip_hook_top_drop_mm + $clip_hook_flat_mm)), @Point(-0.2, -$clip_beam_len_mm), @Point(-$clip_beam_thk_mm, -$clip_beam_len_mm)]
+        endsketch
+        extrude name=ClipSolidBack profile=#ClipProfileBack distance=$clip_width_mm mode=add
+    endpart
+
+    part name=SnapClipFront material="PLA" qty=2
+        .translate = @Vector(0, 0, -$clip_width_mm / 2)
+        .rx = 90
+        .rz = -90
+        .translate = @Vector(($index * 2 - 3) * $clip_x_offset_mm, -$clip_root_y_mm, $tray_height_mm)
+
+        sketch name=ClipProfileFront
+            pline closed=true pointlist=[@Point(-$clip_beam_thk_mm, 0.5), @Point(0, 0.5), @Point(0, -$clip_hook_top_drop_mm), @Point($clip_hook_overhang_mm, -$clip_hook_top_drop_mm), @Point($clip_hook_overhang_mm, -($clip_hook_top_drop_mm + $clip_hook_flat_mm)), @Point(-0.2, -$clip_beam_len_mm), @Point(-$clip_beam_thk_mm, -$clip_beam_len_mm)]
+        endsketch
+        extrude name=ClipSolidFront profile=#ClipProfileFront distance=$clip_width_mm mode=add
+    endpart
+endassembly
