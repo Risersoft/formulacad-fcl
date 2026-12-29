@@ -1,0 +1,99 @@
+#Env Part
+
+param plate_width:number=420 input=true name="Plate Width (Y)" group="Baseplate" unit="mm" min=340 max=800 step=10
+param plate_extra:number=60 input=true name="Length Over Width" group="Baseplate" unit="mm" min=20 max=200 step=10
+param plate_thickness:number=28 input=true name="Plate Thickness" group="Baseplate" unit="mm" min=16 max=60 step=2
+param plate_corner_r:number=20 input=true name="Plate Corner Radius" group="Baseplate" unit="mm" min=0 max=40 step=2
+
+param bolt_pitch:number=360 input=true name="Bolt Pitch (X)" group="Anchors" unit="mm" min=240 max=700 step=10
+param bolt_slot_width:number=26 input=true name="Bolt Slot Width" group="Anchors" unit="mm" min=16 max=30 step=2
+param bolt_slot_length:number=44 input=true name="Bolt Slot Length" group="Anchors" unit="mm" min=36 max=70 step=2
+param washer_dia:number=72 input=true name="Washer Flat Dia" group="Anchors" unit="mm" min=44 max=96 step=2
+param washer_recess:number=4 input=true name="Washer Recess Depth" group="Anchors" unit="mm" min=2 max=10 step=1
+
+param column_width:number=180 input=true name="Column Stub Width" group="Column Collar" unit="mm" min=100 max=240 step=10
+param column_wall:number=12 input=true name="Column Wall Thickness" group="Column Collar" unit="mm" min=6 max=24 step=2
+param column_corner_r:number=18 input=true name="Column Corner Radius" group="Column Collar" unit="mm" min=8 max=32 step=2
+
+param gusset_height:number=110 input=true name="Gusset Height" group="Gussets" unit="mm" min=50 max=240 step=10
+param gusset_thickness:number=14 input=true name="Gusset Thickness" group="Gussets" unit="mm" min=8 max=28 step=2
+
+param grout_hole_dia:number=60 input=true name="Grout Port Dia" group="Inspection" unit="mm" min=30 max=100 step=5
+
+params plate_length:number=@($plate_width + $plate_extra)
+params bolt_pitch_y:number=@($bolt_pitch - $plate_extra)
+params collar_height:number=@($gusset_height + 30)
+params gusset_length:number=@(($plate_width - $column_width)/2 - 35)
+params column_inner_width:number=@($column_width - 2*$column_wall)
+params column_inner_r:number=@($column_corner_r - $column_wall)
+params slot_half_len:number=@($bolt_slot_length/2)
+params slot_half_wid:number=@($bolt_slot_width/2)
+params slot_corner_r:number=@($bolt_slot_width/2 - 0.1)
+params washer_r:number=@($washer_dia/2)
+params grout_r:number=@($grout_hole_dia/2)
+
+sketch name=BasePlateSketch
+  rect mode=2p p1=(-$plate_length/2, -$plate_width/2) p2=($plate_length/2, $plate_width/2) filletradius=$plate_corner_r
+  circle mode=cr c=(0,0) r=$grout_r
+  rect mode=2p p1=($bolt_pitch/2 - $slot_half_len, $bolt_pitch_y/2 - $slot_half_wid) p2=($bolt_pitch/2 + $slot_half_len, $bolt_pitch_y/2 + $slot_half_wid) filletradius=$slot_corner_r
+  rect mode=2p p1=(-$bolt_pitch/2 - $slot_half_len, $bolt_pitch_y/2 - $slot_half_wid) p2=(-$bolt_pitch/2 + $slot_half_len, $bolt_pitch_y/2 + $slot_half_wid) filletradius=$slot_corner_r
+  rect mode=2p p1=(-$bolt_pitch/2 - $slot_half_len, -$bolt_pitch_y/2 - $slot_half_wid) p2=(-$bolt_pitch/2 + $slot_half_len, -$bolt_pitch_y/2 + $slot_half_wid) filletradius=$slot_corner_r
+  rect mode=2p p1=($bolt_pitch/2 - $slot_half_len, -$bolt_pitch_y/2 - $slot_half_wid) p2=($bolt_pitch/2 + $slot_half_len, -$bolt_pitch_y/2 + $slot_half_wid) filletradius=$slot_corner_r
+endsketch
+
+extrude name=AnchorPlate profile=#BasePlateSketch distance=$plate_thickness mode=new material="PowderCoated" color="#3B5D7C"
+
+sketch name=ColumnCollarSketch on=@Plane(((0,0,1)), (0, 0, $plate_thickness - 2), ((1,0,0)))
+  rect mode=2p p1=(-$column_width/2, -$column_width/2) p2=($column_width/2, $column_width/2) filletradius=$column_corner_r
+  rect mode=2p p1=(-$column_inner_width/2, -$column_inner_width/2) p2=($column_inner_width/2, $column_inner_width/2) filletradius=$column_inner_r
+endsketch
+
+extrude name=ColumnCollar profile=#ColumnCollarSketch distance=@($collar_height + 2) mode=add material="PowderCoated" color="#3B5D7C"
+
+sketch name=GussetPosXSketch on=@Plane(((0,-1,0)), (0, $gusset_thickness/2, 0), ((1,0,0)))
+  polygon pointlist=[($column_width/2 - 2, $plate_thickness - 2), ($column_width/2 + $gusset_length, $plate_thickness - 2), ($column_width/2 + $gusset_length, $plate_thickness), ($column_width/2, $plate_thickness + $gusset_height), ($column_width/2 - 2, $plate_thickness + $gusset_height)]
+endsketch
+
+extrude name=GussetPosX profile=#GussetPosXSketch distance=$gusset_thickness mode=add material="PowderCoated" color="#3B5D7C"
+
+sketch name=GussetNegXSketch on=@Plane(((0,1,0)), (0, -$gusset_thickness/2, 0), ((-1,0,0)))
+  polygon pointlist=[($column_width/2 - 2, $plate_thickness - 2), ($column_width/2 + $gusset_length, $plate_thickness - 2), ($column_width/2 + $gusset_length, $plate_thickness), ($column_width/2, $plate_thickness + $gusset_height), ($column_width/2 - 2, $plate_thickness + $gusset_height)]
+endsketch
+
+extrude name=GussetNegX profile=#GussetNegXSketch distance=$gusset_thickness mode=add material="PowderCoated" color="#3B5D7C"
+
+sketch name=GussetPosYSketch on=@Plane(((1,0,0)), (-$gusset_thickness/2, 0, 0), ((0,1,0)))
+  polygon pointlist=[($column_width/2 - 2, $plate_thickness - 2), ($column_width/2 + $gusset_length, $plate_thickness - 2), ($column_width/2 + $gusset_length, $plate_thickness), ($column_width/2, $plate_thickness + $gusset_height), ($column_width/2 - 2, $plate_thickness + $gusset_height)]
+endsketch
+
+extrude name=GussetPosY profile=#GussetPosYSketch distance=$gusset_thickness mode=add material="PowderCoated" color="#3B5D7C"
+
+sketch name=GussetNegYSketch on=@Plane(((-1,0,0)), ($gusset_thickness/2, 0, 0), ((0,-1,0)))
+  polygon pointlist=[($column_width/2 - 2, $plate_thickness - 2), ($column_width/2 + $gusset_length, $plate_thickness - 2), ($column_width/2 + $gusset_length, $plate_thickness), ($column_width/2, $plate_thickness + $gusset_height), ($column_width/2 - 2, $plate_thickness + $gusset_height)]
+endsketch
+
+extrude name=GussetNegY profile=#GussetNegYSketch distance=$gusset_thickness mode=add material="PowderCoated" color="#3B5D7C"
+
+sketch name=WasherRecess1Sketch on=@Plane(((0,0,1)), (0, 0, $plate_thickness - $washer_recess), ((1,0,0)))
+  circle mode=cr c=($bolt_pitch/2, $bolt_pitch_y/2) r=$washer_r
+endsketch
+
+extrude name=WasherRecess1Cut profile=#WasherRecess1Sketch distance=@($washer_recess + 2) mode=cut
+
+sketch name=WasherRecess2Sketch on=@Plane(((0,0,1)), (0, 0, $plate_thickness - $washer_recess), ((1,0,0)))
+  circle mode=cr c=(-$bolt_pitch/2, $bolt_pitch_y/2) r=$washer_r
+endsketch
+
+extrude name=WasherRecess2Cut profile=#WasherRecess2Sketch distance=@($washer_recess + 2) mode=cut
+
+sketch name=WasherRecess3Sketch on=@Plane(((0,0,1)), (0, 0, $plate_thickness - $washer_recess), ((1,0,0)))
+  circle mode=cr c=(-$bolt_pitch/2, -$bolt_pitch_y/2) r=$washer_r
+endsketch
+
+extrude name=WasherRecess3Cut profile=#WasherRecess3Sketch distance=@($washer_recess + 2) mode=cut
+
+sketch name=WasherRecess4Sketch on=@Plane(((0,0,1)), (0, 0, $plate_thickness - $washer_recess), ((1,0,0)))
+  circle mode=cr c=($bolt_pitch/2, -$bolt_pitch_y/2) r=$washer_r
+endsketch
+
+extrude name=WasherRecess4Cut profile=#WasherRecess4Sketch distance=@($washer_recess + 2) mode=cut

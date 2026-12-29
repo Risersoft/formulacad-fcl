@@ -101,5 +101,105 @@
       "Samples/FCL/x-2137300568351580360-r001.fclpres": "48bb4c2030a1dad8e4faf515b59f64ee7a4472765e52f9a7e7489de346e76be7"
     },
     "createdAt": "2026-12-29T18:36:43.4959992+00:00"
+  },
+  "x-2137579420336771549": {
+    "capabilities": [
+      "Formulas",
+      "Sketch"
+    ],
+    "previewPending": true,
+    "context": {
+      "sourceUrl": "https://x.com/i/web/status/2137579420336771549",
+      "source": {
+        "provider": "X",
+        "id": "2137579420336771549",
+        "text": "\u505A\u673A\u68B0\u3001\u571F\u6728\u3001\u5EFA\u7B51\u4E8C\u7EF4\u56FE\u7684\u4EBA\u5148\u5B58\u8FD9\u4E2A\uFF1ASaturnCAD \u662F\u514D\u8D39\u5F00\u6E90\u7684 AI CAD \u7ED8\u56FE\u6280\u80FD\uFF0C\u73B0\u5728 612 \u661F\u3002\u6700\u6015 AI \u753B\u7684\u56FE\u770B\u7740\u5BF9\u3001\u6807\u6CE8\u5199 160 \u6BEB\u7C73\u5B9E\u9645\u53EA\u6709 158\uFF0C\u5B83\u4E13\u95E8\u7ED9 AI \u52A0\u4E86\u4E00\u628A\u4E0D\u4FE1 AI \u7684\u5C3A\u5B50\uFF0C\u753B\u5B8C\u81EA\u5DF1\u91CF\u4E00\u904D\u518D\u4EA4\u56FE\u3002\n\n\u4EE5\u524D\u8BA9 AI \u753B",
+        "query": "\u0022AI CAD\u0022 (agent OR parametric OR assembly OR \u00223D print\u0022)",
+        "retrievedAt": "2026-12-29T18:32:48.235994+00:00",
+        "createdAt": "2026-12-28T16:00:22+00:00",
+        "likes": 36,
+        "reposts": 6,
+        "replies": 2,
+        "quotes": 0,
+        "metricsAvailable": true
+      },
+      "selection": {
+        "series": "architecture",
+        "sampleIdentity": "",
+        "sampleReason": "Unlike bundled building and engineering samples or the prior machined shaft-support pedestal block, this is a civil/structural column anchor baseplate Part pairing gusseted weldment geometry with an associative dimensioned orthographic drawing.",
+        "name": "Parametric Gusseted Structural Column Baseplate",
+        "sourceId": "2137579420336771549",
+        "reason": "Strong recent X engagement (36 likes, 6 reposts, 2 replies) centered on verifying that 2D engineering drawings match true CAD dimensions across mechanical, civil, and architectural workflows. Provides a focused single-component Part with an associative 2D orthographic drawing and introduces civil/architectural variety absent from recent proposals.",
+        "cadIdea": "Create a single-component welded/cast steel structural column baseplate (Part, painted structural steel finish) with a rectangular anchor plate, four slotted corner anchor-bolt holes with recessed washer flats, a central hollow square column stub collar, four symmetric triangular stiffening gusset ribs, and a central grout inspection port. Drive plate_width, bolt_pitch, column_width, and gusset_height from shared sketch formulas, and pair the Part with an associative multi-view 2D orthographic drawing whose dimension callouts update directly from the model parameters to prevent geometry-to-annotation drift. Geometric and drawing study only; weld sizing, anchor pullout, and bearing loads are unverified.",
+        "environment": "Part"
+      },
+      "hashtags": [
+        {
+          "tag": "#AgenticAI",
+          "sourceIds": [
+            "2137550981332426841"
+          ],
+          "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        },
+        {
+          "tag": "#CAD",
+          "sourceIds": [
+            "2137550981332426841"
+          ],
+          "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        },
+        {
+          "tag": "#NoraVector",
+          "sourceIds": [
+            "2137550981332426841"
+          ],
+          "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        }
+      ],
+      "previewFailure": ""
+    },
+    "existingSample": null,
+    "version": 1,
+    "id": "x-2137579420336771549",
+    "revision": 1,
+    "sourceId": "2137579420336771549",
+    "text": "",
+    "notes": "",
+    "sample": {
+      "videoPending": true,
+      "env": "Part",
+      "name": "Parametric Gusseted Structural Column Baseplate",
+      "description": "Create a single-component welded/cast steel structural column baseplate (Part, painted structural steel finish) with a rectangular anchor plate, four slotted corner anchor-bolt holes with recessed washer flats, a central hollow square column stub collar, four symmetric triangular stiffening gusset ribs, and a central grout inspection port. Drive plate_width, bolt_pitch, column_width, and gusset_height from shared sketch formulas, and pair the Part with an associative multi-view 2D orthographic drawing whose dimension callouts update directly from the model parameters to prevent geometry-to-annotation drift. Geometric and drawing study only; weld sizing, anchor pullout, and bearing loads are unverified.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2137579420336771549-r001.fclpart",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2137579420336771549-r001.fclpart/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
+    },
+    "images": [],
+    "sha256": {
+      "Samples/FCL/x-2137579420336771549-r001.fclpart": "b3d15294cf5e610e9c22141058f27daf43522da8627a245656fd33fefca2cd98",
+      "Samples/FCL/.formulacad/x-2137579420336771549-r001.fclpart/manifest.json": "97b91ca1e1b4c98d167236f3f9b9b4e446b3dd42981107fa42ff9ddec399b7e4",
+      "Samples/FCL/.formulacad/x-2137579420336771549-r001.fclpart/build.zip": "ad29615e637f264ec6549ad5767ca24b4ca1bc90d9c85b8e2dc419eee97956ea",
+      "Samples/FCL/.formulacad/x-2137579420336771549-r001.fclpart/cache.zip": "8b45eb43a7524d61aa34f8910fa98de2ceed9b579eb48cb1e3711593cf2b24c1",
+      "Samples/FCL/.formulacad/x-2137579420336771549-r001.fclpart/outreach.json": "6a28bc2ef6781f02364982e3392dcffecefbdada0ae7800a7bfa691d4e195c22"
+    },
+    "createdAt": "2026-12-29T18:39:38.8178745+00:00"
   }
 }
