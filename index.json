@@ -2541,6 +2541,28 @@
       "sortOrder": null,
       "series": "architecture",
       "featureOrder": null
+    },
+    "x-2137216984685404551": {
+      "env": "Assy",
+      "name": "Parametric Sheet-Metal Gusseted CNC Router Gantry Bridge Assembly",
+      "description": "Build an inline multi-component Assembly of a desktop CNC router gantry bridge combining 4 mm powder-coated steel folded sheet-metal side uprights with flanged stiffener gussets, an extruded aluminum cross-beam, paired linear rail profiles with four sliding carriage blocks, and a 3D-printed ABS drag-chain bracket and spindle clamp mount. Drive span width (400 to 700 mm), gantry clearance height, and carriage X-position via top-level formulas so bolt hole arrays, rail lengths, and gusset flange sketches update together, paired with an associative multi-view orthographic drawing showing key envelope dimensions. Concept geometry for layout study only, without stiffness, FEA, or machining load claims.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2137216984685404551-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2137216984685404551-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-29T04:39:03.3949646+00:00",
+      "sortOrder": null,
+      "series": "machinery",
+      "featureOrder": null
     }
   }
 }

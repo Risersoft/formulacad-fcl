@@ -1,0 +1,269 @@
+#Env Assembly
+
+// Desktop CNC Router Gantry Bridge - Parametric Layout Study
+// Coordinates: Z-UP, X = Gantry Span (centered at 0), Y = Front(-)/Back(+), Z = Height (0 = bed)
+
+param span_width:number=550mm input=true name="Gantry Span Width" group="Envelope" unit="mm" min=400 max=700 step=10
+param clearance_h:number=160mm input=true name="Gantry Clearance Height" group="Envelope" unit="mm" min=120 max=240 step=10
+param carriage_x:number=0mm input=true name="Carriage X Position" group="Motion" unit="mm" min=-200 max=200 step=10
+
+// Structural and interface dimensions
+params sheet_thk=4, neg_sheet_thk=-4, bend_r=4
+params beam_h=90, beam_d=45
+params upright_depth=120, upright_half_d=60, foot_len=42, stiff_len=22, relief=12
+params upright_h=@($clearance_h + $beam_h)
+
+// Gusset dimensions driven by gantry clearance height
+params gusset_reach=70
+params gusset_drop=@($clearance_h * 0.45)
+
+// Linear rail and bolt-array formulas driven by span_width
+params rail_len=@($span_width - 10)
+params rail_pitch=60
+params rail_hole_count=@(@Floor(($rail_len - 40) / $rail_pitch) + 1)
+params rail_holes_span=@(($rail_hole_count - 1) * $rail_pitch)
+
+// Carriage travel envelope clamped safely inside uprights
+params carriage_w=130, end_margin=20
+params max_travel=@($span_width / 2 - $carriage_w / 2 - $end_margin)
+params eff_carriage_x=@Clamp($carriage_x, -$max_travel, $max_travel)
+
+// 1. Extruded Aluminum Cross-Beam (Bundled Library Member ALU.ALU45X90)
+child name=CrossBeam key="ALU.ALU45X90" span=$span_width
+    .translate = ((@(-$span_width / 2), 0, @($clearance_h + $beam_h / 2)))
+    .rotation = [[0,0,1],[1,0,0],[0,1,0]]
+
+// 2. Left 4 mm Folded Powder-Coated Steel Upright
+part name=LeftUpright material="PowderCoated" color="#2F3B48"
+    .translate = ((@(-$span_width / 2), 0, 0))
+    .ry = -90
+
+    sketch name=LeftWebSketch
+        polygon pointlist=[
+            (0, @(-$upright_half_d + $relief)),
+            (0, @($upright_half_d - $relief)),
+            ($relief, @($upright_half_d - $relief)),
+            ($relief, $upright_half_d),
+            ($upright_h, $upright_half_d),
+            ($upright_h, -$upright_half_d),
+            ($relief, -$upright_half_d),
+            ($relief, @(-$upright_half_d + $relief))
+        ]
+    endsketch
+
+    sheetmetal name=LeftWeb profile=#LeftWebSketch thickness=$sheet_thk density=7850
+
+    flange name=LeftFootFlange parent=#LeftWeb edge="faces.top[0].edges.left[0]" length=$foot_len angle=90 radius=$bend_r direction="up" kfactor=0.4
+    flange name=LeftFrontStiffener parent=#LeftWeb edge="faces.top[0].edges.front[0]" length=$stiff_len angle=90 radius=$bend_r direction="up" kfactor=0.4
+    flange name=LeftBackStiffener parent=#LeftWeb edge="faces.top[0].edges.back[0]" length=$stiff_len angle=90 radius=$bend_r direction="up" kfactor=0.4
+
+    sketch name=LeftWebCutSketch
+        rect mode=2p point1=(35, -24) point2=(@($clearance_h - 25), 24) fr=8
+        circle mode=cr centre=(@($clearance_h + 22.5 + ($index - 1) * 45), 0) r=3.3 qty=2
+    endsketch
+
+    extrude name=LeftWebCut profile=#LeftWebCutSketch panel=#LeftWeb distance=$neg_sheet_thk mode=cut
+endpart
+
+// 3. Right 4 mm Folded Powder-Coated Steel Upright
+part name=RightUpright material="PowderCoated" color="#2F3B48"
+    .translate = ((@($span_width / 2), 0, 0))
+    .rotation = [[0,0,1],[0,-1,0],[1,0,0]]
+
+    sketch name=RightWebSketch
+        polygon pointlist=[
+            (0, @(-$upright_half_d + $relief)),
+            (0, @($upright_half_d - $relief)),
+            ($relief, @($upright_half_d - $relief)),
+            ($relief, $upright_half_d),
+            ($upright_h, $upright_half_d),
+            ($upright_h, -$upright_half_d),
+            ($relief, -$upright_half_d),
+            ($relief, @(-$upright_half_d + $relief))
+        ]
+    endsketch
+
+    sheetmetal name=RightWeb profile=#RightWebSketch thickness=$sheet_thk density=7850
+
+    flange name=RightFootFlange parent=#RightWeb edge="faces.top[0].edges.left[0]" length=$foot_len angle=90 radius=$bend_r direction="up" kfactor=0.4
+    flange name=RightFrontStiffener parent=#RightWeb edge="faces.top[0].edges.front[0]" length=$stiff_len angle=90 radius=$bend_r direction="up" kfactor=0.4
+    flange name=RightBackStiffener parent=#RightWeb edge="faces.top[0].edges.back[0]" length=$stiff_len angle=90 radius=$bend_r direction="up" kfactor=0.4
+
+    sketch name=RightWebCutSketch
+        rect mode=2p point1=(35, -24) point2=(@($clearance_h - 25), 24) fr=8
+        circle mode=cr centre=(@($clearance_h + 22.5 + ($index - 1) * 45), 0) r=3.3 qty=2
+    endsketch
+
+    extrude name=RightWebCut profile=#RightWebCutSketch panel=#RightWeb distance=$neg_sheet_thk mode=cut
+endpart
+
+// 4. Left Flanged Sheet-Metal Stiffener Gusset
+part name=LeftGusset material="PowderCoated" color="#3B4A59"
+    .translate = ((@(-$span_width / 2), 22.5, @($clearance_h - $sheet_thk)))
+    .rotation = [[0,1,0],[0,0,-1],[-1,0,0]]
+
+    sketch name=LeftGussetSketch
+        polygon pointlist=[
+            (0, 0),
+            (0, $gusset_reach),
+            (16, $gusset_reach),
+            ($gusset_drop, 16),
+            ($gusset_drop, 0)
+        ]
+    endsketch
+
+    sheetmetal name=LeftGussetWeb profile=#LeftGussetSketch thickness=$sheet_thk density=7850
+    flange name=LeftGussetFlange parent=#LeftGussetWeb edge="faces.top[0].edges.left[0]" length=28 angle=90 radius=$bend_r direction="up" kfactor=0.4
+
+    sketch name=LeftGussetCutSketch
+        circle mode=cr centre=(@($gusset_drop * 0.36), @($gusset_reach * 0.36)) r=@($gusset_drop * 0.14)
+    endsketch
+
+    extrude name=LeftGussetCut profile=#LeftGussetCutSketch panel=#LeftGussetWeb distance=$neg_sheet_thk mode=cut
+endpart
+
+// 5. Right Flanged Sheet-Metal Stiffener Gusset
+part name=RightGusset material="PowderCoated" color="#3B4A59"
+    .translate = ((@($span_width / 2), 18.5, @($clearance_h - $sheet_thk)))
+    .rotation = [[0,-1,0],[0,0,1],[-1,0,0]]
+
+    sketch name=RightGussetSketch
+        polygon pointlist=[
+            (0, 0),
+            (0, $gusset_reach),
+            (16, $gusset_reach),
+            ($gusset_drop, 16),
+            ($gusset_drop, 0)
+        ]
+    endsketch
+
+    sheetmetal name=RightGussetWeb profile=#RightGussetSketch thickness=$sheet_thk density=7850
+    flange name=RightGussetFlange parent=#RightGussetWeb edge="faces.top[0].edges.left[0]" length=28 angle=90 radius=$bend_r direction="down" kfactor=0.4
+
+    sketch name=RightGussetCutSketch
+        circle mode=cr centre=(@($gusset_drop * 0.36), @($gusset_reach * 0.36)) r=@($gusset_drop * 0.14)
+    endsketch
+
+    extrude name=RightGussetCut profile=#RightGussetCutSketch panel=#RightGussetWeb distance=$neg_sheet_thk mode=cut
+endpart
+
+// 6. Paired Stepped Linear Rails with Parametric M4 Mounting Holes
+part name=LinearRail qty=2 newdef=true material="StainlessSteel" color="#C8D0D8"
+    .translate = ((0, -22.5, @($clearance_h + 22.5 + ($index - 1) * 45)))
+    .rx = 90
+
+    sketch name=RailBaseSketch
+        rect mode=2p point1=(@(-$rail_len / 2), -7.5) point2=(@($rail_len / 2), 7.5)
+        circle mode=cr centre=(@(-$rail_holes_span / 2 + ($index - 1) * $rail_pitch), 0) r=2.2 qty=$rail_hole_count
+    endsketch
+    extrude name=RailBase profile=#RailBaseSketch distance=6 mode=add
+
+    sketch name=RailNeckSketch on=@PlaneVor(((0,0,1)), (0,0,5.5))
+        rect mode=2p point1=(@(-$rail_len / 2), -5.5) point2=(@($rail_len / 2), 5.5)
+        circle mode=cr centre=(@(-$rail_holes_span / 2 + ($index - 1) * $rail_pitch), 0) r=2.2 qty=$rail_hole_count
+    endsketch
+    extrude name=RailNeck profile=#RailNeckSketch distance=5 mode=add
+
+    sketch name=RailCrownSketch on=@PlaneVor(((0,0,1)), (0,0,10))
+        rect mode=2p point1=(@(-$rail_len / 2), -7.5) point2=(@($rail_len / 2), 7.5)
+        circle mode=cr centre=(@(-$rail_holes_span / 2 + ($index - 1) * $rail_pitch), 0) r=3.8 qty=$rail_hole_count
+    endsketch
+    extrude name=RailCrown profile=#RailCrownSketch distance=5 mode=add
+endpart
+
+// 7. Four Sliding Linear Carriage Blocks
+part name=CarriageBlock qty=4 material="Steel" color="#245C46"
+    .translate = ((@($eff_carriage_x + (@Mod($index, 2) * 2 - 1) * 38 - 24), -46.5, @($clearance_h + 22.5 + @Floor(($index - 1) / 2) * 45)))
+    .rotation = [[0,0,1],[1,0,0],[0,1,0]]
+
+    sketch name=BlockProfile
+        polygon pointlist=[
+            (0, -17),
+            (21.5, -17),
+            (21.5, -8.2),
+            (8, -8.2),
+            (8, 8.2),
+            (21.5, 8.2),
+            (21.5, 17),
+            (0, 17)
+        ]
+    endsketch
+    extrude name=BlockBody profile=#BlockProfile distance=48 mode=add
+endpart
+
+// 8. Anodized Aluminum Carriage Adapter Plate
+part name=CarriagePlate material="AnodizedAluminium" color="#3A6EA5"
+    .translate = (($eff_carriage_x, -46.5, @($clearance_h + 45)))
+    .rx = 90
+
+    sketch name=CarriagePlateSketch
+        rect mode=2p point1=(-65, -50) point2=(65, 50) fr=5
+        circle mode=cr centre=(@(-38 + (@Mod($index, 2) * 2 - 1) * 13), @(-22.5 + @Floor(($index - 1) / 2) * 26 - 13)) r=2.4 qty=4
+        circle mode=cr centre=(@(38 + (@Mod($index, 2) * 2 - 1) * 13), @(-22.5 + @Floor(($index - 1) / 2) * 26 - 13)) r=2.4 qty=4
+        circle mode=cr centre=(@(-38 + (@Mod($index, 2) * 2 - 1) * 13), @(22.5 + @Floor(($index - 1) / 2) * 26 - 13)) r=2.4 qty=4
+        circle mode=cr centre=(@(38 + (@Mod($index, 2) * 2 - 1) * 13), @(22.5 + @Floor(($index - 1) / 2) * 26 - 13)) r=2.4 qty=4
+        circle mode=cr centre=(@((@Mod($index, 2) * 2 - 1) * 44), @((@Floor(($index - 1) / 2) * 2 - 1) * 18)) r=3.3 qty=4
+    endsketch
+    extrude name=CarriagePlateBody profile=#CarriagePlateSketch distance=12 mode=add
+endpart
+
+// 9. 3D-Printed ABS Split-Ring Spindle Clamp Mount (65 mm Bore)
+part name=SpindleClamp material="ABS" color="#D96B27"
+    .translate = (($eff_carriage_x, -58.5, @($clearance_h + 18)))
+
+    sketch name=SpindleClampSketch
+        polygon pointlist=[
+            (-55, 0),
+            (55, 0),
+            (55, -14),
+            (42.5, -14),
+            (42.5, -52),
+            (34, -84),
+            (14, -92),
+            (14, -110),
+            (2, -110),
+            (2, -84.5),
+            (-2, -84.5),
+            (-2, -110),
+            (-14, -110),
+            (-14, -92),
+            (-34, -84),
+            (-42.5, -52),
+            (-42.5, -14),
+            (-55, -14)
+        ]
+        circle mode=cr centre=(0, -52) r=32.5
+    endsketch
+    extrude name=SpindleClampBody profile=#SpindleClampSketch distance=54 mode=add
+endpart
+
+// 10. 3D-Printed ABS Carriage Drag-Chain Bracket
+part name=CarriageDragBracket material="ABS" color="#D96B27"
+    .translate = (($eff_carriage_x, -58.5, @($clearance_h + 95)))
+
+    sketch name=DragBaseSketch
+        rect mode=2p point1=(-25, 0) point2=(25, 48) fr=4
+        circle mode=cr centre=(@(-15 + ($index - 1) * 30), 6) r=2.6 qty=2
+    endsketch
+    extrude name=DragBase profile=#DragBaseSketch distance=6 mode=add
+
+    sketch name=DragLipSketch
+        rect mode=2p point1=(-25, 42) point2=(25, 48)
+    endsketch
+    extrude name=DragLip profile=#DragLipSketch distance=22 mode=add
+endpart
+
+// 11. 3D-Printed ABS Stationary Upright Drag-Chain Anchor Bracket
+part name=UprightDragBracket material="ABS" color="#D96B27"
+    .translate = ((@(-$span_width / 2 + 25), -22.5, @($clearance_h + 90)))
+
+    sketch name=UprightDragBaseSketch
+        rect mode=2p point1=(-25, 0) point2=(25, 45) fr=4
+    endsketch
+    extrude name=UprightDragBase profile=#UprightDragBaseSketch distance=6 mode=add
+
+    sketch name=UprightDragLipSketch
+        rect mode=2p point1=(-25, 39) point2=(25, 45)
+    endsketch
+    extrude name=UprightDragLip profile=#UprightDragLipSketch distance=22 mode=add
+endpart
