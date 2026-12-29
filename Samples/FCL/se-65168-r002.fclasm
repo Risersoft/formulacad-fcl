@@ -1,0 +1,260 @@
+#Env Assembly
+
+param cabinet_width:number=600 input=true name='Cabinet Width' group='Enclosure' unit='mm' min=400 max=1000 step=20
+param cabinet_height:number=900 input=true name='Cabinet Height' group='Enclosure' unit='mm' min=600 max=1400 step=20
+param cabinet_depth:number=320 input=true name='Cabinet Depth' group='Enclosure' unit='mm' min=240 max=500 step=20
+param louver_count:number=4 input=true name='Louver Count' group='Ventilation' min=2 max=7 step=1
+param door_open_deg:number=0 input=true name='Door Open Angle' group='Motion' unit='deg' min=0 max=110 step=5
+
+params sheet_thk=1.5, bend_r=2.0, plinth_h=100, plinth_inset=15
+params door_margin=8, door_gap=6
+params body_flange_len=@($cabinet_depth - $sheet_thk - $bend_r)
+params inner_w=@($cabinet_width - 2 * $sheet_thk - 2 * $bend_r), bot_d=@($cabinet_depth - $sheet_thk)
+params door_w=@($cabinet_width - 2 * $door_margin), door_h=@($cabinet_height - 2 * $door_margin)
+params door_flange_len=24, door_bend_r=2.0
+
+params hood_slope_deg=8, hood_overhang=24, hood_drop=22, hood_bend_r=3.0
+params hood_w=@($cabinet_width + 2 * $hood_overhang), hood_depth=@($cabinet_depth + 2 * $hood_overhang)
+
+params vent_w=@($cabinet_width * 0.56), slot_h=10, louver_pitch=22
+params vent_h=@(($louver_count - 1) * $louver_pitch + $slot_h)
+params vent_x0=@(($door_w - $vent_w) / 2)
+params lower_vent_y0=75, upper_vent_y0=@($door_h - 75 - $vent_h), hood_proj=26
+
+params standoff_len=25, subpanel_thk=2.0
+params sub_w=@($cabinet_width - 70), sub_h=@($cabinet_height - 90)
+params sub_x=@(($cabinet_width - $sub_w) / 2), sub_y=@(-$standoff_len - $sheet_thk), sub_z=@($plinth_h + ($cabinet_height - $sub_h) / 2)
+params door_hinge_x=0, door_hinge_y=@(-$cabinet_depth - $door_gap), door_hinge_z=@($plinth_h + $door_margin)
+
+part name=PlinthFrame material=PowderCoated color='#3A3F45'
+    .translate = ((0, 0, 0))
+    sketch name=PlinthSketch
+        rect mode=2p point1=($plinth_inset, -$cabinet_depth + $plinth_inset) point2=($cabinet_width - $plinth_inset, -$plinth_inset)
+        rect mode=2p point1=($plinth_inset + 30, -$cabinet_depth + $plinth_inset + 30) point2=($cabinet_width - $plinth_inset - 30, -$plinth_inset - 30)
+    endsketch
+    extrude profile=#PlinthSketch distance=$plinth_h mode=add
+endpart
+
+part name=CabinetBody material=PowderCoated color='#D4D8DC'
+    .translate = ((0, 0, $plinth_h))
+    .rx = 90
+    sketch name=BodyBackSketch
+        rect mode=2p point1=(0, 0) point2=($cabinet_width, $cabinet_height)
+    endsketch
+    sheetmetal name=BodyBack profile=#BodyBackSketch thickness=$sheet_thk
+    flange name=LeftWall parent=#BodyBack edge='faces.top[0].edges.left[0]' direction=up angle=90 length=$body_flange_len radius=$bend_r kfactor=0.5
+    flange name=RightWall parent=#BodyBack edge='faces.top[0].edges.right[0]' direction=up angle=90 length=$body_flange_len radius=$bend_r kfactor=0.5
+endpart
+
+part name=CabinetBottomPan material=PowderCoated color='#C8CDD3'
+    .translate = (($sheet_thk + $bend_r, -$cabinet_depth, $plinth_h))
+    sketch name=BottomPanSketch
+        rect mode=2p point1=(0, 0) point2=($inner_w, $bot_d)
+    endsketch
+    sheetmetal name=BottomPan profile=#BottomPanSketch thickness=$sheet_thk
+    flange name=BottomFrontLip parent=#BottomPan edge='faces.top[0].edges.front[0]' direction=up angle=90 length=16 radius=$bend_r kfactor=0.5
+endpart
+
+part name=RainHood material=PowderCoated color='#BFC5CC'
+    .translate = ((-$hood_overhang, -$cabinet_depth - $hood_overhang, $plinth_h + $cabinet_height + 2))
+    .rx = $hood_slope_deg
+    sketch name=HoodRoofSketch
+        rect mode=2p point1=(0, 0) point2=($hood_w, $hood_depth)
+    endsketch
+    sheetmetal name=HoodRoof profile=#HoodRoofSketch thickness=$sheet_thk
+    flange name=HoodDripLip parent=#HoodRoof edge='faces.top[0].edges.front[0]' direction=down angle=78 length=$hood_drop radius=$hood_bend_r kfactor=0.5
+endpart
+
+assy name=DoorAssembly
+    .translate = (($door_hinge_x, $door_hinge_y, $door_hinge_z))
+    .rz = @(-$door_open_deg)
+
+    part name=CabinetDoor material=PowderCoated color='#DCE0E5'
+        .translate = (($door_margin, 0, 0))
+        .rx = 90
+        sketch name=DoorPanelSketch
+            rect mode=2p point1=(0, 0) point2=($door_w, $door_h)
+        endsketch
+        sheetmetal name=DoorBase profile=#DoorPanelSketch thickness=$sheet_thk
+        flange name=DoorLeftFlange parent=#DoorBase edge='faces.top[0].edges.left[0]' direction=down angle=90 length=$door_flange_len radius=$door_bend_r kfactor=0.5
+        flange name=DoorRightFlange parent=#DoorBase edge='faces.top[0].edges.right[0]' direction=down angle=90 length=$door_flange_len radius=$door_bend_r kfactor=0.5
+        sketch name=LowerVentOpening
+            rect mode=plw point1=($vent_x0, $lower_vent_y0) length=$vent_w width=$vent_h
+        endsketch
+        extrude profile=#LowerVentOpening distance=@(-$sheet_thk) mode=cut panel=#DoorBase
+        sketch name=UpperVentOpening
+            rect mode=plw point1=($vent_x0, $upper_vent_y0) length=$vent_w width=$vent_h
+        endsketch
+        extrude profile=#UpperVentOpening distance=@(-$sheet_thk) mode=cut panel=#DoorBase
+    endpart
+
+    part name=LowerVentMeshBar qty=$louver_count material=GalvanizedSteel color='#858E98'
+        .translate = (($door_margin + $vent_x0, -$sheet_thk, $lower_vent_y0 + ($index - 1) * $louver_pitch + 10))
+        .rx = 90
+        sketch name=LowerBarSketch
+            rect mode=2p point1=(0, 0) point2=($vent_w, 4)
+        endsketch
+        extrude profile=#LowerBarSketch distance=$sheet_thk mode=add
+    endpart
+
+    part name=UpperVentMeshBar qty=$louver_count material=GalvanizedSteel color='#858E98'
+        .translate = (($door_margin + $vent_x0, -$sheet_thk, $upper_vent_y0 + ($index - 1) * $louver_pitch + 10))
+        .rx = 90
+        sketch name=UpperBarSketch
+            rect mode=2p point1=(0, 0) point2=($vent_w, 4)
+        endsketch
+        extrude profile=#UpperBarSketch distance=$sheet_thk mode=add
+    endpart
+
+    part name=DoorLatch material=StainlessSteel color='#2A2E33'
+        .translate = (($door_margin + $door_w - 32, -14, $door_h * 0.5 - 45))
+        sketch name=LatchBody
+            rect mode=2p point1=(0, 0) point2=(22, 14)
+        endsketch
+        extrude profile=#LatchBody distance=90 mode=add
+    endpart
+
+    part name=LowerVentShroud material=PowderCoated color='#C8CDD3'
+        .translate = (($door_margin + $vent_x0 - 12, -$sheet_thk - $hood_proj, $lower_vent_y0 - 12))
+        .ry = 90
+        sketch name=LowerShroudProfile
+            pline closed=true pointlist=[(0, 0), ($hood_proj, 0), ($hood_proj, $vent_h + 24), (0, $vent_h + 12)]
+        endsketch
+        extrude profile=#LowerShroudProfile distance=@($vent_w + 24) mode=add
+    endpart
+
+    part name=LowerLouverSlat qty=$louver_count material=GalvanizedSteel color='#9BA3AB'
+        .translate = (($door_margin + $vent_x0 - 4, -$sheet_thk - 16, $lower_vent_y0 + ($index - 1) * $louver_pitch + 2))
+        .rx = -35
+        sketch name=LowerSlatSketch
+            rect mode=2p point1=(0, 0) point2=($vent_w + 8, 16)
+        endsketch
+        extrude profile=#LowerSlatSketch distance=1.5 mode=add
+    endpart
+
+    part name=UpperVentShroud material=PowderCoated color='#C8CDD3'
+        .translate = (($door_margin + $vent_x0 - 12, -$sheet_thk - $hood_proj, $upper_vent_y0 - 12))
+        .ry = 90
+        sketch name=UpperShroudProfile
+            pline closed=true pointlist=[(0, 0), ($hood_proj, 0), ($hood_proj, $vent_h + 24), (0, $vent_h + 12)]
+        endsketch
+        extrude profile=#UpperShroudProfile distance=@($vent_w + 24) mode=add
+    endpart
+
+    part name=UpperLouverSlat qty=$louver_count material=GalvanizedSteel color='#9BA3AB'
+        .translate = (($door_margin + $vent_x0 - 4, -$sheet_thk - 16, $upper_vent_y0 + ($index - 1) * $louver_pitch + 2))
+        .rx = -35
+        sketch name=UpperSlatSketch
+            rect mode=2p point1=(0, 0) point2=($vent_w + 8, 16)
+        endsketch
+        extrude profile=#UpperSlatSketch distance=1.5 mode=add
+    endpart
+endassy
+
+part name=DoorHinge qty=2 material=StainlessSteel color='#7A828A'
+    params hinge_z1=@($plinth_h + 110), hinge_z2=@($plinth_h + $cabinet_height - 110)
+    .translate = ((-$sheet_thk - 4, $door_hinge_y, $hinge_z1 + ($index - 1) * ($hinge_z2 - $hinge_z1)))
+    cylinder radius=5 height=36
+endpart
+
+part name=SubPanelStandoff qty=4 material=Brass color='#B89546'
+    params sx1=@($sub_x + 25), sx2=@($sub_x + $sub_w - 25)
+    params sz1=@($sub_z + 25), sz2=@($sub_z + $sub_h - 25)
+    .translate = (($sx1 + (($index - 1) - 2 * @Floor(($index - 1) / 2)) * ($sx2 - $sx1), -$sheet_thk, $sz1 + @Floor(($index - 1) / 2) * ($sz2 - $sz1)))
+    .rx = 90
+    cylinder radius=8 height=$standoff_len
+endpart
+
+part name=SubPanel material=GalvanizedSteel color='#A8B2BC'
+    .translate = (($sub_x, $sub_y, $sub_z))
+    .rx = 90
+    params perf_x1=@($sub_w * 0.25), perf_x2=@($sub_w * 0.75)
+    params perf_y1=@($sub_h * 0.25), perf_y2=@($sub_h * 0.75)
+    params perf_r=9
+    sketch name=SubPanelBaseSketch
+        rect mode=2p point1=(0, 0) point2=($sub_w, $sub_h)
+    endsketch
+    sheetmetal name=SubPanelBase profile=#SubPanelBaseSketch thickness=$subpanel_thk
+    sketch name=SubPanelPerf1
+        circle mode=cr centre=($perf_x1, $perf_y1) radius=$perf_r
+    endsketch
+    extrude profile=#SubPanelPerf1 distance=@(-$subpanel_thk) mode=cut panel=#SubPanelBase
+    sketch name=SubPanelPerf2
+        circle mode=cr centre=($perf_x2, $perf_y1) radius=$perf_r
+    endsketch
+    extrude profile=#SubPanelPerf2 distance=@(-$subpanel_thk) mode=cut panel=#SubPanelBase
+    sketch name=SubPanelPerf3
+        circle mode=cr centre=($perf_x1, $perf_y2) radius=$perf_r
+    endsketch
+    extrude profile=#SubPanelPerf3 distance=@(-$subpanel_thk) mode=cut panel=#SubPanelBase
+    sketch name=SubPanelPerf4
+        circle mode=cr centre=($perf_x2, $perf_y2) radius=$perf_r
+    endsketch
+    extrude profile=#SubPanelPerf4 distance=@(-$subpanel_thk) mode=cut panel=#SubPanelBase
+endpart
+
+part name=DinRail material=GalvanizedSteel color='#C2CBD4'
+    params rail_len=@($sub_w - 60), rail_x=@($sub_x + 30), rail_y=@($sub_y - $subpanel_thk), rail_z=@($plinth_h + $cabinet_height * 0.56)
+    .translate = (($rail_x, $rail_y, $rail_z))
+    .ry = 90
+    sketch name=DinRailProfile
+        pline closed=true pointlist=[(-17.5, 0), (-12.5, 0), (-12.5, -7.5), (12.5, -7.5), (12.5, 0), (17.5, 0), (17.5, 1.5), (11.0, 1.5), (11.0, -6.0), (-11.0, -6.0), (-11.0, 1.5), (-17.5, 1.5)]
+    endsketch
+    extrude profile=#DinRailProfile distance=$rail_len mode=add
+endpart
+
+assy name=ConvectionHeater
+    params heater_w=@($sub_w * 0.42), heater_d=75, heater_h=115, fin_count=4
+    .translate = (($cabinet_width / 2 - $heater_w / 2, $sub_y - $subpanel_thk - $heater_d, $sub_z + 35))
+    part name=HeaterChassis material=AnodizedAluminium color='#4A525D'
+        .translate = ((0, 25, 0))
+        sketch name=HeaterBlock
+            rect mode=2p point1=(0, 0) point2=($heater_w, $heater_d - 25)
+        endsketch
+        extrude profile=#HeaterBlock distance=$heater_h mode=add
+    endpart
+    part name=HeaterFin qty=$fin_count material=AnodizedAluminium color='#6A7482'
+        params fin_pitch=@($heater_w / ($fin_count + 1))
+        .translate = (($index * $fin_pitch - 2, 0, 0))
+        sketch name=FinSketch
+            rect mode=2p point1=(0, 0) point2=(4, 25)
+        endsketch
+        extrude profile=#FinSketch distance=$heater_h mode=add
+    endpart
+endassy
+
+assy name=ExhaustFanAssembly
+    params fan_size=120, fan_shroud_d=38, fan_r=46, fan_z=@($plinth_h + $cabinet_height - 95)
+    .translate = (($cabinet_width / 2, $sub_y - $subpanel_thk - $fan_shroud_d, $fan_z))
+    part name=FanShroud material=ABS color='#23272D'
+        .rx = -90
+        sketch name=FanHousingSketch
+            rect mode=2p point1=(-$fan_size / 2, -$fan_size / 2) point2=($fan_size / 2, $fan_size / 2)
+            circle mode=cr centre=(0, 0) radius=@($fan_r + 3)
+        endsketch
+        extrude profile=#FanHousingSketch distance=$fan_shroud_d mode=add
+    endpart
+    assy name=FanImpeller
+        .translate = ((0, 9, 0))
+        part name=FanHub material=Nylon color='#181A1E'
+            .rx = -90
+            cylinder radius=16 height=20
+        endpart
+        part name=FanBlade qty=4 material=Nylon color='#30353D'
+            .ry = @(($index - 1) * 90)
+            sketch name=BladeSketch
+                rect mode=2p point1=(14, 4) point2=($fan_r, 16)
+            endsketch
+            extrude profile=#BladeSketch distance=4 mode=add
+        endpart
+    endassy
+endassy
+
+// @pres step name=OpenDoorAndRunFan mode=parallel
+// @pres rotate target=#DoorAssembly axis=((0,0,1)) center=(0,-326,108) angle=-100 duration=3
+// @pres rotate target=#ExhaustFanAssembly.FanImpeller axis=((0,1,0)) center=(300,-57.5,905) angle=1080 duration=3
+// @pres endstep
+// @pres step name=CloseDoor mode=parallel
+// @pres rotate target=#DoorAssembly axis=((0,0,1)) center=(0,-326,108) angle=100 duration=2.5
+// @pres rotate target=#ExhaustFanAssembly.FanImpeller axis=((0,1,0)) center=(300,-57.5,905) angle=900 duration=2.5
+// @pres endstep
