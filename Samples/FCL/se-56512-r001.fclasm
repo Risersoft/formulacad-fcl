@@ -1,0 +1,842 @@
+#Env Assembly
+
+// Parametric 3-Stage Cartridge Filter Skid (950 x 380 x 720 mm)
+// Packaging and service-clearance study only; pressure rating and flow drop are unverified.
+
+param stage2_lift_mm:number=0 input=true name="Stage 2 Drop" group="Service" unit="mm" min=0 max=280 step=10
+param housing_od:number=130 input=true name="Housing OD" group="Filter" unit="mm" min=110 max=150 step=5
+param radial_annulus:number=6 input=true name="Flow Annulus" group="Filter" unit="mm" min=4 max=10 step=1
+
+// Skid envelope & structural section dimensions (mm)
+params skid_len=950, skid_wid=380, skid_ht=720
+params upn65_h=65, upn65_b=42
+params upn50_h=50, upn50_b=38
+params shs40_a=40
+params rear_rail_y=@($skid_wid/2 - $upn65_b/2)
+params front_rail_y=@(-$skid_wid/2 + $upn65_b/2)
+params end_cross_span=@($skid_wid - 2*$upn65_b)
+params rear_col_h=@($skid_ht - 2*$upn65_h)
+params mid_col_h=@(570 - $upn65_h)
+params top_arm_span=@($skid_wid/2 - $upn65_b + 75)
+
+// Filter stage & cartridge geometry (mm)
+params stage_pitch=260
+params bowl_wall=5
+params bowl_id=@($housing_od - 2*$bowl_wall)
+params cart_r=@($bowl_id/2 - $radial_annulus)
+params cart_core_r=14
+params z_bowl_bot=355, bowl_ht=205
+params z_head_bot=@($z_bowl_bot + $bowl_ht)
+params head_ht=85
+params z_head_top=@($z_head_bot + $head_ht)
+params z_pipe=@($z_head_bot + $head_ht/2)
+
+// DN25 piping & flange dimensions (mm)
+params pipe_od=33.7, pipe_t=3.2
+params pipe_id=@($pipe_od - 2*$pipe_t)
+params flange_od=115, flange_thk=14, flange_pcd=85, bolt_r=7
+params pcd_xy=@($flange_pcd/2 * @CosDeg(45))
+params nozzle_stub=25
+params jumper_len=@($stage_pitch - $housing_od - 2*$nozzle_stub)
+params bulkhead_thk=10
+params valve_len=@($skid_len/2 - $stage_pitch - $housing_od/2 - $nozzle_stub - $flange_thk - $bulkhead_thk)
+params x_inlet_flange=@(-$skid_len/2 + $flange_thk)
+params x_inlet_valve=@($x_inlet_flange + $bulkhead_thk)
+params x_outlet_valve=@($skid_len/2 - $flange_thk - $bulkhead_thk - $valve_len)
+params x_outlet_plate=@($skid_len/2 - $flange_thk - $bulkhead_thk)
+
+// ---------------------------------------------------------------------------
+// 1. WELDED-CHANNEL FLOOR SKID (EN.UPN65, EN.UPN50, EN.SHS40X3)
+// ---------------------------------------------------------------------------
+assembly name=Skid
+    child name=FrontRail key="EN.UPN65" span=$skid_len
+        .rz = 90
+        .ry = 90
+        .translate = ((@(-$skid_len/2), $front_rail_y, @($upn65_h/2)))
+
+    child name=RearRail key="EN.UPN65" span=$skid_len
+        .rz = -90
+        .ry = -90
+        .translate = ((@($skid_len/2), $rear_rail_y, @($upn65_h/2)))
+
+    child name=LeftEndRail key="EN.UPN65" span=$end_cross_span
+        .rx = -90
+        .translate = ((@(-$skid_len/2 + $upn65_b/2), @(-$end_cross_span/2), @($upn65_h/2)))
+
+    child name=RightEndRail key="EN.UPN65" span=$end_cross_span
+        .rx = -90
+        .rz = 180
+        .translate = ((@($skid_len/2 - $upn65_b/2), @($end_cross_span/2), @($upn65_h/2)))
+
+    child name=MidCrossL key="EN.UPN65" span=$end_cross_span
+        .rx = -90
+        .translate = ((@(-$stage_pitch/2), @(-$end_cross_span/2), @($upn65_h/2)))
+
+    child name=MidCrossR key="EN.UPN65" span=$end_cross_span
+        .rx = -90
+        .rz = 180
+        .translate = ((@($stage_pitch/2), @($end_cross_span/2), @($upn65_h/2)))
+
+    child name=RearColL key="EN.UPN65" span=$rear_col_h
+        .rz = -90
+        .translate = ((@(-$skid_len/2 + $upn65_h/2), $rear_rail_y, $upn65_h))
+
+    child name=RearColR key="EN.UPN65" span=$rear_col_h
+        .rz = -90
+        .translate = ((@($skid_len/2 - $upn65_h/2), $rear_rail_y, $upn65_h))
+
+    child name=MidRearColL key="EN.SHS40X3" span=$mid_col_h
+        .translate = ((@(-$stage_pitch/2), @($skid_wid/2 - $shs40_a/2), $upn65_h))
+
+    child name=MidRearColR key="EN.SHS40X3" span=$mid_col_h
+        .translate = ((@($stage_pitch/2), @($skid_wid/2 - $shs40_a/2), $upn65_h))
+
+    child name=RearMidBeam key="EN.UPN65" span=@($skid_len - 2*$upn65_h)
+        .rz = -90
+        .ry = -90
+        .translate = ((@($skid_len/2 - $upn65_h), $rear_rail_y, $z_pipe))
+
+    child name=TopRearBeam key="EN.UPN65" span=$skid_len
+        .rz = -90
+        .ry = -90
+        .translate = ((@($skid_len/2), $rear_rail_y, @($skid_ht - $upn65_h/2)))
+
+    child name=LeftTopArm key="EN.UPN50" span=$top_arm_span
+        .rx = 90
+        .translate = ((@(-$skid_len/2 + $upn50_b/2), @($skid_wid/2 - $upn65_b), @($skid_ht - $upn50_h/2)))
+
+    child name=RightTopArm key="EN.UPN50" span=$top_arm_span
+        .rx = -90
+        .rz = 180
+        .translate = ((@($skid_len/2 - $upn50_b/2), @($skid_wid/2 - $upn65_b), @($skid_ht - $upn50_h/2)))
+
+    part name=FootPads material="PowderCoated" color="#3B4D5E"
+        sketch name=PadFL
+            rect mode=2p p1=(@(-$skid_len/2 + $upn65_b), @(-$skid_wid/2 + $upn65_b)) p2=(@(-$skid_len/2 + $upn65_b + 70), @(-$skid_wid/2 + $upn65_b + 70))
+            circle mode=cr c=(@(-$skid_len/2 + $upn65_b + 35), @(-$skid_wid/2 + $upn65_b + 35)) r=7
+        endsketch
+        extrude profile=#PadFL distance=10 mode=add
+
+        sketch name=PadFR
+            rect mode=2p p1=(@($skid_len/2 - $upn65_b - 70), @(-$skid_wid/2 + $upn65_b)) p2=(@($skid_len/2 - $upn65_b), @(-$skid_wid/2 + $upn65_b + 70))
+            circle mode=cr c=(@($skid_len/2 - $upn65_b - 35), @(-$skid_wid/2 + $upn65_b + 35)) r=7
+        endsketch
+        extrude profile=#PadFR distance=10 mode=add
+
+        sketch name=PadRL
+            rect mode=2p p1=(@(-$skid_len/2 + $upn65_b), @($skid_wid/2 - $upn65_b - 70)) p2=(@(-$skid_len/2 + $upn65_b + 70), @($skid_wid/2 - $upn65_b))
+            circle mode=cr c=(@(-$skid_len/2 + $upn65_b + 35), @($skid_wid/2 - $upn65_b - 35)) r=7
+        endsketch
+        extrude profile=#PadRL distance=10 mode=add
+
+        sketch name=PadRR
+            rect mode=2p p1=(@($skid_len/2 - $upn65_b - 70), @($skid_wid/2 - $upn65_b - 70)) p2=(@($skid_len/2 - $upn65_b), @($skid_wid/2 - $upn65_b))
+            circle mode=cr c=(@($skid_len/2 - $upn65_b - 35), @($skid_wid/2 - $upn65_b - 35)) r=7
+        endsketch
+        extrude profile=#PadRR distance=10 mode=add
+    endpart
+
+    part name=InletBulkheadPlate material="PowderCoated" color="#3B4D5E"
+        sketch name=InPlateSk on=@Plane(((1,0,0)), ($x_inlet_flange, 0, $z_pipe), ((0,1,0)))
+            rect mode=2p p1=(-75, -67.5) p2=(75, 67.5)
+            circle mode=cr c=(0, 0) r=@($pipe_od/2)
+        endsketch
+        extrude profile=#InPlateSk distance=$bulkhead_thk mode=add
+    endpart
+
+    part name=OutletBulkheadPlate material="PowderCoated" color="#3B4D5E"
+        sketch name=OutPlateSk on=@Plane(((1,0,0)), ($x_outlet_plate, 0, $z_pipe), ((0,1,0)))
+            rect mode=2p p1=(-75, -67.5) p2=(75, 67.5)
+            circle mode=cr c=(0, 0) r=@($pipe_od/2)
+        endsketch
+        extrude profile=#OutPlateSk distance=$bulkhead_thk mode=add
+    endpart
+endassembly
+
+// ---------------------------------------------------------------------------
+// 2. DN25 SERIES PIPING, BULKHEADS & ISOLATION BALL VALVES
+// ---------------------------------------------------------------------------
+assembly name=Piping
+    child name=InletBulkheadPipe key="EN.CHS33P7X3P2" span=@($flange_thk + $bulkhead_thk)
+        .ry = 90
+        .translate = ((@(-$skid_len/2), 0, $z_pipe))
+
+    part name=InletBulkheadFlange material="StainlessSteel"
+        sketch name=InBlkFlg on=@Plane(((1,0,0)), (@(-$skid_len/2), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($flange_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_od/2)
+            circle mode=cr c=($pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, -$pcd_xy) r=$bolt_r
+            circle mode=cr c=($pcd_xy, -$pcd_xy) r=$bolt_r
+        endsketch
+        extrude profile=#InBlkFlg distance=$flange_thk mode=add
+    endpart
+
+    assembly name=InletValve
+        part name=Body material="StainlessSteel"
+            sketch name=IVFlgL on=@Plane(((1,0,0)), ($x_inlet_valve, 0, $z_pipe), ((0,1,0)))
+                circle mode=cr c=(0,0) r=@($flange_od/2)
+                circle mode=cr c=(0,0) r=@($pipe_id/2)
+                circle mode=cr c=($pcd_xy, $pcd_xy) r=$bolt_r
+                circle mode=cr c=(-$pcd_xy, $pcd_xy) r=$bolt_r
+                circle mode=cr c=(-$pcd_xy, -$pcd_xy) r=$bolt_r
+                circle mode=cr c=($pcd_xy, -$pcd_xy) r=$bolt_r
+            endsketch
+            extrude profile=#IVFlgL distance=$flange_thk mode=add
+
+            sketch name=IVFlgR on=@Plane(((1,0,0)), (@($x_inlet_valve + $valve_len - $flange_thk), 0, $z_pipe), ((0,1,0)))
+                circle mode=cr c=(0,0) r=@($flange_od/2)
+                circle mode=cr c=(0,0) r=@($pipe_id/2)
+                circle mode=cr c=($pcd_xy, $pcd_xy) r=$bolt_r
+                circle mode=cr c=(-$pcd_xy, $pcd_xy) r=$bolt_r
+                circle mode=cr c=(-$pcd_xy, -$pcd_xy) r=$bolt_r
+                circle mode=cr c=($pcd_xy, -$pcd_xy) r=$bolt_r
+            endsketch
+            extrude profile=#IVFlgR distance=$flange_thk mode=add
+
+            sketch name=IVSpool on=@Plane(((1,0,0)), (@($x_inlet_valve + $flange_thk), 0, $z_pipe), ((0,1,0)))
+                circle mode=cr c=(0,0) r=22
+                circle mode=cr c=(0,0) r=@($pipe_id/2)
+            endsketch
+            extrude profile=#IVSpool distance=@($valve_len - 2*$flange_thk) mode=add
+
+            sketch name=IVChamber on=@Plane(((1,0,0)), (@($x_inlet_valve + $valve_len/2 - 22), 0, $z_pipe), ((0,1,0)))
+                circle mode=cr c=(0,0) r=31
+            endsketch
+            extrude profile=#IVChamber distance=44 mode=add
+
+            sketch name=IVStemBoss on=@Plane(((0,0,1)), (@($x_inlet_valve + $valve_len/2), 0, $z_pipe), ((1,0,0)))
+                circle mode=cr c=(0,0) r=14
+            endsketch
+            extrude profile=#IVStemBoss distance=42.5 mode=add
+        endpart
+
+        part name=Handle material="PowderCoated" color="#C8372D"
+            sketch name=IVStem on=@Plane(((0,0,1)), (@($x_inlet_valve + $valve_len/2), 0, @($z_pipe + 42.5)), ((1,0,0)))
+                circle mode=cr c=(0,0) r=6
+            endsketch
+            extrude profile=#IVStem distance=13 mode=add
+
+            sketch name=IVHub on=@Plane(((0,0,1)), (@($x_inlet_valve + $valve_len/2), 0, @($z_pipe + 51.5)), ((1,0,0)))
+                circle mode=cr c=(0,0) r=11
+            endsketch
+            extrude profile=#IVHub distance=8 mode=add
+
+            sketch name=IVLever on=@Plane(((0,0,1)), (@($x_inlet_valve + $valve_len/2), 0, @($z_pipe + 52.5)), ((1,0,0)))
+                rect mode=2p p1=(0, -7) p2=(80, 7) filletradius=3
+            endsketch
+            extrude profile=#IVLever distance=6 mode=add
+        endpart
+    endassembly
+
+    child name=Jumper12Pipe key="EN.CHS33P7X3P2" span=$jumper_len
+        .ry = 90
+        .translate = ((@(-$stage_pitch + $housing_od/2 + $nozzle_stub), 0, $z_pipe))
+
+    part name=Jumper12Flanges material="StainlessSteel"
+        sketch name=J12L on=@Plane(((1,0,0)), (@(-$stage_pitch + $housing_od/2 + $nozzle_stub), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($flange_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_od/2)
+            circle mode=cr c=($pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, -$pcd_xy) r=$bolt_r
+            circle mode=cr c=($pcd_xy, -$pcd_xy) r=$bolt_r
+        endsketch
+        extrude profile=#J12L distance=$flange_thk mode=add
+
+        sketch name=J12R on=@Plane(((1,0,0)), (@(-$housing_od/2 - $nozzle_stub - $flange_thk), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($flange_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_od/2)
+            circle mode=cr c=($pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, -$pcd_xy) r=$bolt_r
+            circle mode=cr c=($pcd_xy, -$pcd_xy) r=$bolt_r
+        endsketch
+        extrude profile=#J12R distance=$flange_thk mode=add
+    endpart
+
+    child name=Jumper23Pipe key="EN.CHS33P7X3P2" span=$jumper_len
+        .ry = 90
+        .translate = ((@($housing_od/2 + $nozzle_stub), 0, $z_pipe))
+
+    part name=Jumper23Flanges material="StainlessSteel"
+        sketch name=J23L on=@Plane(((1,0,0)), (@($housing_od/2 + $nozzle_stub), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($flange_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_od/2)
+            circle mode=cr c=($pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, -$pcd_xy) r=$bolt_r
+            circle mode=cr c=($pcd_xy, -$pcd_xy) r=$bolt_r
+        endsketch
+        extrude profile=#J23L distance=$flange_thk mode=add
+
+        sketch name=J23R on=@Plane(((1,0,0)), (@($stage_pitch - $housing_od/2 - $nozzle_stub - $flange_thk), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($flange_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_od/2)
+            circle mode=cr c=($pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, -$pcd_xy) r=$bolt_r
+            circle mode=cr c=($pcd_xy, -$pcd_xy) r=$bolt_r
+        endsketch
+        extrude profile=#J23R distance=$flange_thk mode=add
+    endpart
+
+    assembly name=OutletValve
+        part name=Body material="StainlessSteel"
+            sketch name=OVFlgL on=@Plane(((1,0,0)), ($x_outlet_valve, 0, $z_pipe), ((0,1,0)))
+                circle mode=cr c=(0,0) r=@($flange_od/2)
+                circle mode=cr c=(0,0) r=@($pipe_id/2)
+                circle mode=cr c=($pcd_xy, $pcd_xy) r=$bolt_r
+                circle mode=cr c=(-$pcd_xy, $pcd_xy) r=$bolt_r
+                circle mode=cr c=(-$pcd_xy, -$pcd_xy) r=$bolt_r
+                circle mode=cr c=($pcd_xy, -$pcd_xy) r=$bolt_r
+            endsketch
+            extrude profile=#OVFlgL distance=$flange_thk mode=add
+
+            sketch name=OVFlgR on=@Plane(((1,0,0)), (@($x_outlet_valve + $valve_len - $flange_thk), 0, $z_pipe), ((0,1,0)))
+                circle mode=cr c=(0,0) r=@($flange_od/2)
+                circle mode=cr c=(0,0) r=@($pipe_id/2)
+                circle mode=cr c=($pcd_xy, $pcd_xy) r=$bolt_r
+                circle mode=cr c=(-$pcd_xy, $pcd_xy) r=$bolt_r
+                circle mode=cr c=(-$pcd_xy, -$pcd_xy) r=$bolt_r
+                circle mode=cr c=($pcd_xy, -$pcd_xy) r=$bolt_r
+            endsketch
+            extrude profile=#OVFlgR distance=$flange_thk mode=add
+
+            sketch name=OVSpool on=@Plane(((1,0,0)), (@($x_outlet_valve + $flange_thk), 0, $z_pipe), ((0,1,0)))
+                circle mode=cr c=(0,0) r=22
+                circle mode=cr c=(0,0) r=@($pipe_id/2)
+            endsketch
+            extrude profile=#OVSpool distance=@($valve_len - 2*$flange_thk) mode=add
+
+            sketch name=OVChamber on=@Plane(((1,0,0)), (@($x_outlet_valve + $valve_len/2 - 22), 0, $z_pipe), ((0,1,0)))
+                circle mode=cr c=(0,0) r=31
+            endsketch
+            extrude profile=#OVChamber distance=44 mode=add
+
+            sketch name=OVStemBoss on=@Plane(((0,0,1)), (@($x_outlet_valve + $valve_len/2), 0, $z_pipe), ((1,0,0)))
+                circle mode=cr c=(0,0) r=14
+            endsketch
+            extrude profile=#OVStemBoss distance=42.5 mode=add
+        endpart
+
+        part name=Handle material="PowderCoated" color="#C8372D"
+            sketch name=OVStem on=@Plane(((0,0,1)), (@($x_outlet_valve + $valve_len/2), 0, @($z_pipe + 42.5)), ((1,0,0)))
+                circle mode=cr c=(0,0) r=6
+            endsketch
+            extrude profile=#OVStem distance=13 mode=add
+
+            sketch name=OVHub on=@Plane(((0,0,1)), (@($x_outlet_valve + $valve_len/2), 0, @($z_pipe + 51.5)), ((1,0,0)))
+                circle mode=cr c=(0,0) r=11
+            endsketch
+            extrude profile=#OVHub distance=8 mode=add
+
+            sketch name=OVLever on=@Plane(((0,0,1)), (@($x_outlet_valve + $valve_len/2), 0, @($z_pipe + 52.5)), ((1,0,0)))
+                rect mode=2p p1=(-80, -7) p2=(0, 7) filletradius=3
+            endsketch
+            extrude profile=#OVLever distance=6 mode=add
+        endpart
+    endassembly
+
+    child name=OutletBulkheadPipe key="EN.CHS33P7X3P2" span=@($flange_thk + $bulkhead_thk)
+        .ry = 90
+        .translate = (($x_outlet_plate, 0, $z_pipe))
+
+    part name=OutletBulkheadFlange material="StainlessSteel"
+        sketch name=OutBlkFlg on=@Plane(((1,0,0)), (@($skid_len/2 - $flange_thk), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($flange_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_od/2)
+            circle mode=cr c=($pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, -$pcd_xy) r=$bolt_r
+            circle mode=cr c=($pcd_xy, -$pcd_xy) r=$bolt_r
+        endsketch
+        extrude profile=#OutBlkFlg distance=$flange_thk mode=add
+    endpart
+endassembly
+
+// ---------------------------------------------------------------------------
+// 3. FILTER STAGES (STAGE 1, STAGE 2, STAGE 3 IN SERIES)
+// ---------------------------------------------------------------------------
+assembly name=Stage1
+    .translate = ((@(-$stage_pitch), 0, 0))
+
+    part name=Head material="StainlessSteel"
+        sketch name=HeadCyl on=@Plane(((0,0,1)), (0, 0, $z_head_bot), ((1,0,0)))
+            circle mode=cr c=(0,0) r=@($housing_od/2)
+        endsketch
+        extrude profile=#HeadCyl distance=$head_ht mode=add
+
+        sketch name=NeckCyl on=@Plane(((0,0,1)), (0, 0, @($z_head_bot - 12)), ((1,0,0)))
+            circle mode=cr c=(0,0) r=@($housing_od/2 - 4)
+            circle mode=cr c=(0,0) r=@($housing_od/2 - 11)
+        endsketch
+        extrude profile=#NeckCyl distance=12 mode=add
+
+        sketch name=SpigotCyl on=@Plane(((0,0,1)), (0, 0, @($z_head_bot - 10)), ((1,0,0)))
+            circle mode=cr c=(0,0) r=14
+            circle mode=cr c=(0,0) r=10
+        endsketch
+        extrude profile=#SpigotCyl distance=12 mode=add
+
+        sketch name=LNoz on=@Plane(((1,0,0)), (@(-$housing_od/2 - $nozzle_stub), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($pipe_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_id/2)
+        endsketch
+        extrude profile=#LNoz distance=@($nozzle_stub + 2) mode=add
+
+        sketch name=LFlg on=@Plane(((1,0,0)), (@(-$housing_od/2 - $nozzle_stub), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($flange_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_id/2)
+            circle mode=cr c=($pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, -$pcd_xy) r=$bolt_r
+            circle mode=cr c=($pcd_xy, -$pcd_xy) r=$bolt_r
+        endsketch
+        extrude profile=#LFlg distance=$flange_thk mode=add
+
+        sketch name=RNoz on=@Plane(((1,0,0)), (@($housing_od/2 - 2), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($pipe_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_id/2)
+        endsketch
+        extrude profile=#RNoz distance=@($nozzle_stub + 2) mode=add
+
+        sketch name=RFlg on=@Plane(((1,0,0)), (@($housing_od/2 + $nozzle_stub - $flange_thk), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($flange_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_id/2)
+            circle mode=cr c=($pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, -$pcd_xy) r=$bolt_r
+            circle mode=cr c=($pcd_xy, -$pcd_xy) r=$bolt_r
+        endsketch
+        extrude profile=#RFlg distance=$flange_thk mode=add
+
+        sketch name=RearArm on=@Plane(((0,0,1)), (0, 0, @($z_head_bot + 20)), ((1,0,0)))
+            rect mode=2p p1=(-40, @($housing_od/2 - 5)) p2=(40, @($skid_wid/2 - $upn65_b))
+        endsketch
+        extrude profile=#RearArm distance=45 mode=add
+
+        sketch name=RearPad on=@Plane(((0,0,1)), (0, 0, @($z_head_bot + 10)), ((1,0,0)))
+            rect mode=2p p1=(-55, @($skid_wid/2 - $upn65_b - 10)) p2=(55, @($skid_wid/2 - $upn65_b))
+        endsketch
+        extrude profile=#RearPad distance=65 mode=add
+
+        sketch name=BleedBoss on=@Plane(((0,0,1)), (0, 0, $z_head_top), ((1,0,0)))
+            circle mode=cr c=(0,0) r=12
+            circle mode=cr c=(0,0) r=4
+        endsketch
+        extrude profile=#BleedBoss distance=13 mode=add
+    endpart
+
+    part name=BleedValve material="Brass"
+        sketch name=BVBody on=@Plane(((0,0,1)), (0, 0, @($z_head_top + 13)), ((1,0,0)))
+            circle mode=cr c=(0,0) r=10
+        endsketch
+        extrude profile=#BVBody distance=14 mode=add
+
+        sketch name=BVStem on=@Plane(((0,0,1)), (0, 0, @($z_head_top + 27)), ((1,0,0)))
+            circle mode=cr c=(0,0) r=5
+        endsketch
+        extrude profile=#BVStem distance=18 mode=add
+
+        sketch name=BVTee on=@Plane(((0,0,1)), (0, 0, @($z_head_top + 39)), ((1,0,0)))
+            rect mode=2p p1=(-16, -3) p2=(16, 3) filletradius=1.5
+        endsketch
+        extrude profile=#BVTee distance=6 mode=add
+    endpart
+
+    assembly name=BowlAssy
+        part name=Bowl material="Acrylic"
+            sketch name=BowlWall on=@Plane(((0,-1,0)), (0, 0, 0), ((1,0,0)))
+                pline name=sec closed=true pointlist=[
+                    (0, $z_bowl_bot),
+                    (@($housing_od/2 - 10), $z_bowl_bot),
+                    (@($housing_od/2), @($z_bowl_bot + 13)),
+                    (@($housing_od/2), @($z_head_bot - 30)),
+                    (@($housing_od/2 - 0.5), @($z_head_bot - 30)),
+                    (@($housing_od/2 - 0.5), @($z_head_bot - 20)),
+                    (@($housing_od/2 - 4), @($z_head_bot - 20)),
+                    (@($housing_od/2 - 4), @($z_head_bot - 14)),
+                    (@($housing_od/2 - 0.5), @($z_head_bot - 14)),
+                    (@($housing_od/2 - 0.5), @($z_head_bot - 2)),
+                    (@($bowl_id/2), @($z_head_bot - 2)),
+                    (@($bowl_id/2), @($z_bowl_bot + 17)),
+                    (@($bowl_id/2 - 8), @($z_bowl_bot + 7)),
+                    (0, @($z_bowl_bot + 7))
+                ]
+            endsketch
+            revolve profile=#BowlWall axis=((0,0,1)) angle=360 mode=add
+        endpart
+
+        part name=ORing material="Rubber"
+            sketch name=ORingSec on=@Plane(((0,-1,0)), (0, 0, 0), ((1,0,0)))
+                circle mode=cr c=(@($housing_od/2 - 2), @($z_head_bot - 17)) r=2.6
+            endsketch
+            revolve profile=#ORingSec axis=((0,0,1)) angle=360 mode=add
+        endpart
+
+        part name=CollarCap material="AnodizedAluminium" color="#2B5B84"
+            sketch name=CollarRing on=@Plane(((0,0,1)), (0, 0, @($z_head_bot - 32)), ((1,0,0)))
+                polygon pointlist=@StarProfile(12, @($housing_od/2 + 9), @($housing_od/2 + 5))
+                circle mode=cr c=(0,0) r=@($housing_od/2 - 2)
+            endsketch
+            extrude profile=#CollarRing distance=36 mode=add
+        endpart
+
+        part name=Cartridge material="Nylon" color="#EFE7D6"
+            sketch name=CapBot on=@Plane(((0,0,1)), (0, 0, @($z_bowl_bot + 15)), ((1,0,0)))
+                circle mode=cr c=(0,0) r=$cart_r
+                circle mode=cr c=(0,0) r=$cart_core_r
+            endsketch
+            extrude profile=#CapBot distance=12 mode=add
+
+            sketch name=PleatMedia on=@Plane(((0,0,1)), (0, 0, @($z_bowl_bot + 27)), ((1,0,0)))
+                polygon pointlist=@StarProfile(24, $cart_r, @($cart_r - 5))
+                circle mode=cr c=(0,0) r=$cart_core_r
+            endsketch
+            extrude profile=#PleatMedia distance=@($bowl_ht - 45) mode=add
+
+            sketch name=CapTop on=@Plane(((0,0,1)), (0, 0, @($z_head_bot - 18)), ((1,0,0)))
+                circle mode=cr c=(0,0) r=$cart_r
+                circle mode=cr c=(0,0) r=$cart_core_r
+            endsketch
+            extrude profile=#CapTop distance=12 mode=add
+
+            sketch name=TopSpigotNeck on=@Plane(((0,0,1)), (0, 0, @($z_head_bot - 6)), ((1,0,0)))
+                circle mode=cr c=(0,0) r=@($cart_core_r + 3)
+                circle mode=cr c=(0,0) r=@($cart_core_r - 2)
+            endsketch
+            extrude profile=#TopSpigotNeck distance=14 mode=add
+        endpart
+    endassembly
+endassembly
+
+assembly name=Stage2
+    .translate = ((0, 0, 0))
+
+    part name=Head material="StainlessSteel"
+        sketch name=HeadCyl on=@Plane(((0,0,1)), (0, 0, $z_head_bot), ((1,0,0)))
+            circle mode=cr c=(0,0) r=@($housing_od/2)
+        endsketch
+        extrude profile=#HeadCyl distance=$head_ht mode=add
+
+        sketch name=NeckCyl on=@Plane(((0,0,1)), (0, 0, @($z_head_bot - 12)), ((1,0,0)))
+            circle mode=cr c=(0,0) r=@($housing_od/2 - 4)
+            circle mode=cr c=(0,0) r=@($housing_od/2 - 11)
+        endsketch
+        extrude profile=#NeckCyl distance=12 mode=add
+
+        sketch name=SpigotCyl on=@Plane(((0,0,1)), (0, 0, @($z_head_bot - 10)), ((1,0,0)))
+            circle mode=cr c=(0,0) r=14
+            circle mode=cr c=(0,0) r=10
+        endsketch
+        extrude profile=#SpigotCyl distance=12 mode=add
+
+        sketch name=LNoz on=@Plane(((1,0,0)), (@(-$housing_od/2 - $nozzle_stub), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($pipe_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_id/2)
+        endsketch
+        extrude profile=#LNoz distance=@($nozzle_stub + 2) mode=add
+
+        sketch name=LFlg on=@Plane(((1,0,0)), (@(-$housing_od/2 - $nozzle_stub), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($flange_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_id/2)
+            circle mode=cr c=($pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, -$pcd_xy) r=$bolt_r
+            circle mode=cr c=($pcd_xy, -$pcd_xy) r=$bolt_r
+        endsketch
+        extrude profile=#LFlg distance=$flange_thk mode=add
+
+        sketch name=RNoz on=@Plane(((1,0,0)), (@($housing_od/2 - 2), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($pipe_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_id/2)
+        endsketch
+        extrude profile=#RNoz distance=@($nozzle_stub + 2) mode=add
+
+        sketch name=RFlg on=@Plane(((1,0,0)), (@($housing_od/2 + $nozzle_stub - $flange_thk), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($flange_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_id/2)
+            circle mode=cr c=($pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, -$pcd_xy) r=$bolt_r
+            circle mode=cr c=($pcd_xy, -$pcd_xy) r=$bolt_r
+        endsketch
+        extrude profile=#RFlg distance=$flange_thk mode=add
+
+        sketch name=RearArm on=@Plane(((0,0,1)), (0, 0, @($z_head_bot + 20)), ((1,0,0)))
+            rect mode=2p p1=(-40, @($housing_od/2 - 5)) p2=(40, @($skid_wid/2 - $upn65_b))
+        endsketch
+        extrude profile=#RearArm distance=45 mode=add
+
+        sketch name=RearPad on=@Plane(((0,0,1)), (0, 0, @($z_head_bot + 10)), ((1,0,0)))
+            rect mode=2p p1=(-55, @($skid_wid/2 - $upn65_b - 10)) p2=(55, @($skid_wid/2 - $upn65_b))
+        endsketch
+        extrude profile=#RearPad distance=65 mode=add
+
+        sketch name=BleedBoss on=@Plane(((0,0,1)), (0, 0, $z_head_top), ((1,0,0)))
+            circle mode=cr c=(0,0) r=12
+            circle mode=cr c=(0,0) r=4
+        endsketch
+        extrude profile=#BleedBoss distance=13 mode=add
+    endpart
+
+    part name=BleedValve material="Brass"
+        sketch name=BVBody on=@Plane(((0,0,1)), (0, 0, @($z_head_top + 13)), ((1,0,0)))
+            circle mode=cr c=(0,0) r=10
+        endsketch
+        extrude profile=#BVBody distance=14 mode=add
+
+        sketch name=BVStem on=@Plane(((0,0,1)), (0, 0, @($z_head_top + 27)), ((1,0,0)))
+            circle mode=cr c=(0,0) r=5
+        endsketch
+        extrude profile=#BVStem distance=18 mode=add
+
+        sketch name=BVTee on=@Plane(((0,0,1)), (0, 0, @($z_head_top + 39)), ((1,0,0)))
+            rect mode=2p p1=(-16, -3) p2=(16, 3) filletradius=1.5
+        endsketch
+        extrude profile=#BVTee distance=6 mode=add
+    endpart
+
+    assembly name=BowlAssy
+        .translate = ((0, 0, -$stage2_lift_mm))
+
+        part name=Bowl material="Acrylic"
+            sketch name=BowlWall on=@Plane(((0,-1,0)), (0, 0, 0), ((1,0,0)))
+                pline name=sec closed=true pointlist=[
+                    (0, $z_bowl_bot),
+                    (@($housing_od/2 - 10), $z_bowl_bot),
+                    (@($housing_od/2), @($z_bowl_bot + 13)),
+                    (@($housing_od/2), @($z_head_bot - 30)),
+                    (@($housing_od/2 - 0.5), @($z_head_bot - 30)),
+                    (@($housing_od/2 - 0.5), @($z_head_bot - 20)),
+                    (@($housing_od/2 - 4), @($z_head_bot - 20)),
+                    (@($housing_od/2 - 4), @($z_head_bot - 14)),
+                    (@($housing_od/2 - 0.5), @($z_head_bot - 14)),
+                    (@($housing_od/2 - 0.5), @($z_head_bot - 2)),
+                    (@($bowl_id/2), @($z_head_bot - 2)),
+                    (@($bowl_id/2), @($z_bowl_bot + 17)),
+                    (@($bowl_id/2 - 8), @($z_bowl_bot + 7)),
+                    (0, @($z_bowl_bot + 7))
+                ]
+            endsketch
+            revolve profile=#BowlWall axis=((0,0,1)) angle=360 mode=add
+        endpart
+
+        part name=ORing material="Rubber"
+            sketch name=ORingSec on=@Plane(((0,-1,0)), (0, 0, 0), ((1,0,0)))
+                circle mode=cr c=(@($housing_od/2 - 2), @($z_head_bot - 17)) r=2.6
+            endsketch
+            revolve profile=#ORingSec axis=((0,0,1)) angle=360 mode=add
+        endpart
+
+        part name=CollarCap material="AnodizedAluminium" color="#2B5B84"
+            sketch name=CollarRing on=@Plane(((0,0,1)), (0, 0, @($z_head_bot - 32)), ((1,0,0)))
+                polygon pointlist=@StarProfile(12, @($housing_od/2 + 9), @($housing_od/2 + 5))
+                circle mode=cr c=(0,0) r=@($housing_od/2 - 2)
+            endsketch
+            extrude profile=#CollarRing distance=36 mode=add
+        endpart
+
+        part name=Cartridge material="WhiteLaminate" color="#F5F7FA"
+            sketch name=CapBot on=@Plane(((0,0,1)), (0, 0, @($z_bowl_bot + 15)), ((1,0,0)))
+                circle mode=cr c=(0,0) r=$cart_r
+                circle mode=cr c=(0,0) r=$cart_core_r
+            endsketch
+            extrude profile=#CapBot distance=12 mode=add
+
+            sketch name=PleatMedia on=@Plane(((0,0,1)), (0, 0, @($z_bowl_bot + 27)), ((1,0,0)))
+                polygon pointlist=@StarProfile(32, $cart_r, @($cart_r - 4))
+                circle mode=cr c=(0,0) r=$cart_core_r
+            endsketch
+            extrude profile=#PleatMedia distance=@($bowl_ht - 45) mode=add
+
+            sketch name=CapTop on=@Plane(((0,0,1)), (0, 0, @($z_head_bot - 18)), ((1,0,0)))
+                circle mode=cr c=(0,0) r=$cart_r
+                circle mode=cr c=(0,0) r=$cart_core_r
+            endsketch
+            extrude profile=#CapTop distance=12 mode=add
+
+            sketch name=TopSpigotNeck on=@Plane(((0,0,1)), (0, 0, @($z_head_bot - 6)), ((1,0,0)))
+                circle mode=cr c=(0,0) r=@($cart_core_r + 3)
+                circle mode=cr c=(0,0) r=@($cart_core_r - 2)
+            endsketch
+            extrude profile=#TopSpigotNeck distance=14 mode=add
+        endpart
+    endassembly
+endassembly
+
+assembly name=Stage3
+    .translate = (($stage_pitch, 0, 0))
+
+    part name=Head material="StainlessSteel"
+        sketch name=HeadCyl on=@Plane(((0,0,1)), (0, 0, $z_head_bot), ((1,0,0)))
+            circle mode=cr c=(0,0) r=@($housing_od/2)
+        endsketch
+        extrude profile=#HeadCyl distance=$head_ht mode=add
+
+        sketch name=NeckCyl on=@Plane(((0,0,1)), (0, 0, @($z_head_bot - 12)), ((1,0,0)))
+            circle mode=cr c=(0,0) r=@($housing_od/2 - 4)
+            circle mode=cr c=(0,0) r=@($housing_od/2 - 11)
+        endsketch
+        extrude profile=#NeckCyl distance=12 mode=add
+
+        sketch name=SpigotCyl on=@Plane(((0,0,1)), (0, 0, @($z_head_bot - 10)), ((1,0,0)))
+            circle mode=cr c=(0,0) r=14
+            circle mode=cr c=(0,0) r=10
+        endsketch
+        extrude profile=#SpigotCyl distance=12 mode=add
+
+        sketch name=LNoz on=@Plane(((1,0,0)), (@(-$housing_od/2 - $nozzle_stub), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($pipe_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_id/2)
+        endsketch
+        extrude profile=#LNoz distance=@($nozzle_stub + 2) mode=add
+
+        sketch name=LFlg on=@Plane(((1,0,0)), (@(-$housing_od/2 - $nozzle_stub), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($flange_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_id/2)
+            circle mode=cr c=($pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, -$pcd_xy) r=$bolt_r
+            circle mode=cr c=($pcd_xy, -$pcd_xy) r=$bolt_r
+        endsketch
+        extrude profile=#LFlg distance=$flange_thk mode=add
+
+        sketch name=RNoz on=@Plane(((1,0,0)), (@($housing_od/2 - 2), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($pipe_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_id/2)
+        endsketch
+        extrude profile=#RNoz distance=@($nozzle_stub + 2) mode=add
+
+        sketch name=RFlg on=@Plane(((1,0,0)), (@($housing_od/2 + $nozzle_stub - $flange_thk), 0, $z_pipe), ((0,1,0)))
+            circle mode=cr c=(0,0) r=@($flange_od/2)
+            circle mode=cr c=(0,0) r=@($pipe_id/2)
+            circle mode=cr c=($pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, $pcd_xy) r=$bolt_r
+            circle mode=cr c=(-$pcd_xy, -$pcd_xy) r=$bolt_r
+            circle mode=cr c=($pcd_xy, -$pcd_xy) r=$bolt_r
+        endsketch
+        extrude profile=#RFlg distance=$flange_thk mode=add
+
+        sketch name=RearArm on=@Plane(((0,0,1)), (0, 0, @($z_head_bot + 20)), ((1,0,0)))
+            rect mode=2p p1=(-40, @($housing_od/2 - 5)) p2=(40, @($skid_wid/2 - $upn65_b))
+        endsketch
+        extrude profile=#RearArm distance=45 mode=add
+
+        sketch name=RearPad on=@Plane(((0,0,1)), (0, 0, @($z_head_bot + 10)), ((1,0,0)))
+            rect mode=2p p1=(-55, @($skid_wid/2 - $upn65_b - 10)) p2=(55, @($skid_wid/2 - $upn65_b))
+        endsketch
+        extrude profile=#RearPad distance=65 mode=add
+
+        sketch name=BleedBoss on=@Plane(((0,0,1)), (0, 0, $z_head_top), ((1,0,0)))
+            circle mode=cr c=(0,0) r=12
+            circle mode=cr c=(0,0) r=4
+        endsketch
+        extrude profile=#BleedBoss distance=13 mode=add
+    endpart
+
+    part name=BleedValve material="Brass"
+        sketch name=BVBody on=@Plane(((0,0,1)), (0, 0, @($z_head_top + 13)), ((1,0,0)))
+            circle mode=cr c=(0,0) r=10
+        endsketch
+        extrude profile=#BVBody distance=14 mode=add
+
+        sketch name=BVStem on=@Plane(((0,0,1)), (0, 0, @($z_head_top + 27)), ((1,0,0)))
+            circle mode=cr c=(0,0) r=5
+        endsketch
+        extrude profile=#BVStem distance=18 mode=add
+
+        sketch name=BVTee on=@Plane(((0,0,1)), (0, 0, @($z_head_top + 39)), ((1,0,0)))
+            rect mode=2p p1=(-16, -3) p2=(16, 3) filletradius=1.5
+        endsketch
+        extrude profile=#BVTee distance=6 mode=add
+    endpart
+
+    assembly name=BowlAssy
+        part name=Bowl material="Acrylic"
+            sketch name=BowlWall on=@Plane(((0,-1,0)), (0, 0, 0), ((1,0,0)))
+                pline name=sec closed=true pointlist=[
+                    (0, $z_bowl_bot),
+                    (@($housing_od/2 - 10), $z_bowl_bot),
+                    (@($housing_od/2), @($z_bowl_bot + 13)),
+                    (@($housing_od/2), @($z_head_bot - 30)),
+                    (@($housing_od/2 - 0.5), @($z_head_bot - 30)),
+                    (@($housing_od/2 - 0.5), @($z_head_bot - 20)),
+                    (@($housing_od/2 - 4), @($z_head_bot - 20)),
+                    (@($housing_od/2 - 4), @($z_head_bot - 14)),
+                    (@($housing_od/2 - 0.5), @($z_head_bot - 14)),
+                    (@($housing_od/2 - 0.5), @($z_head_bot - 2)),
+                    (@($bowl_id/2), @($z_head_bot - 2)),
+                    (@($bowl_id/2), @($z_bowl_bot + 17)),
+                    (@($bowl_id/2 - 8), @($z_bowl_bot + 7)),
+                    (0, @($z_bowl_bot + 7))
+                ]
+            endsketch
+            revolve profile=#BowlWall axis=((0,0,1)) angle=360 mode=add
+        endpart
+
+        part name=ORing material="Rubber"
+            sketch name=ORingSec on=@Plane(((0,-1,0)), (0, 0, 0), ((1,0,0)))
+                circle mode=cr c=(@($housing_od/2 - 2), @($z_head_bot - 17)) r=2.6
+            endsketch
+            revolve profile=#ORingSec axis=((0,0,1)) angle=360 mode=add
+        endpart
+
+        part name=CollarCap material="AnodizedAluminium" color="#2B5B84"
+            sketch name=CollarRing on=@Plane(((0,0,1)), (0, 0, @($z_head_bot - 32)), ((1,0,0)))
+                polygon pointlist=@StarProfile(12, @($housing_od/2 + 9), @($housing_od/2 + 5))
+                circle mode=cr c=(0,0) r=@($housing_od/2 - 2)
+            endsketch
+            extrude profile=#CollarRing distance=36 mode=add
+        endpart
+
+        part name=Cartridge material="MattePaint" color="#484E56"
+            sketch name=CapBot on=@Plane(((0,0,1)), (0, 0, @($z_bowl_bot + 15)), ((1,0,0)))
+                circle mode=cr c=(0,0) r=$cart_r
+                circle mode=cr c=(0,0) r=$cart_core_r
+            endsketch
+            extrude profile=#CapBot distance=12 mode=add
+
+            sketch name=CarbonBlock on=@Plane(((0,0,1)), (0, 0, @($z_bowl_bot + 27)), ((1,0,0)))
+                circle mode=cr c=(0,0) r=$cart_r
+                circle mode=cr c=(0,0) r=$cart_core_r
+            endsketch
+            extrude profile=#CarbonBlock distance=@($bowl_ht - 45) mode=add
+
+            sketch name=CapTop on=@Plane(((0,0,1)), (0, 0, @($z_head_bot - 18)), ((1,0,0)))
+                circle mode=cr c=(0,0) r=$cart_r
+                circle mode=cr c=(0,0) r=$cart_core_r
+            endsketch
+            extrude profile=#CapTop distance=12 mode=add
+
+            sketch name=TopSpigotNeck on=@Plane(((0,0,1)), (0, 0, @($z_head_bot - 6)), ((1,0,0)))
+                circle mode=cr c=(0,0) r=@($cart_core_r + 3)
+                circle mode=cr c=(0,0) r=@($cart_core_r - 2)
+            endsketch
+            extrude profile=#TopSpigotNeck distance=14 mode=add
+        endpart
+    endassembly
+endassembly
+
+// @pres step name=CloseValves mode=parallel
+// @pres rotate target=#Model.Piping.InletValve.Handle axis=((0,0,1)) center=(-400.5,0,658) angle=-90 duration=0.8
+// @pres rotate target=#Model.Piping.OutletValve.Handle axis=((0,0,1)) center=(400.5,0,658) angle=90 duration=0.8
+// @pres endstep
+// @pres step name=DropStage2 mode=parallel
+// @pres explode target=#Model.Stage2.BowlAssy direction=((0,0,-1)) distance=280 duration=1.6
+// @pres endstep
+// @pres step name=PullOutStage2 mode=parallel
+// @pres explode target=#Model.Stage2.BowlAssy direction=((0,-1,0)) distance=280 duration=1.6
+// @pres endstep
+// @pres step name=ReturnStage2 mode=parallel
+// @pres explode target=#Model.Stage2.BowlAssy direction=((0,1,0)) distance=280 duration=1.4
+// @pres endstep
+// @pres step name=ReinstallStage2 mode=parallel
+// @pres explode target=#Model.Stage2.BowlAssy direction=((0,0,1)) distance=280 duration=1.4
+// @pres endstep
+// @pres step name=OpenValves mode=parallel
+// @pres rotate target=#Model.Piping.InletValve.Handle axis=((0,0,1)) center=(-400.5,0,658) angle=90 duration=0.8
+// @pres rotate target=#Model.Piping.OutletValve.Handle axis=((0,0,1)) center=(400.5,0,658) angle=-90 duration=0.8
+// @pres endstep

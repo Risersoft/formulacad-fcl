@@ -1,0 +1,23 @@
+#Env Pres
+#refer "se-56512-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=CloseValves mode=parallel
+rotate target=#ParametricThreeStageWaterFilterSkidWithRemovableCartridges.Piping.InletValve.Handle axis=((0,0,1)) center=(-400.5,0,658) angle=-90 duration=0.8
+rotate target=#ParametricThreeStageWaterFilterSkidWithRemovableCartridges.Piping.OutletValve.Handle axis=((0,0,1)) center=(400.5,0,658) angle=90 duration=0.8
+endstep
+step name=DropStage2 mode=parallel
+explode target=#ParametricThreeStageWaterFilterSkidWithRemovableCartridges.Stage2.BowlAssy direction=((0,0,-1)) distance=280 duration=1.6
+endstep
+step name=PullOutStage2 mode=parallel
+explode target=#ParametricThreeStageWaterFilterSkidWithRemovableCartridges.Stage2.BowlAssy direction=((0,-1,0)) distance=280 duration=1.6
+endstep
+step name=ReturnStage2 mode=parallel
+explode target=#ParametricThreeStageWaterFilterSkidWithRemovableCartridges.Stage2.BowlAssy direction=((0,1,0)) distance=280 duration=1.4
+endstep
+step name=ReinstallStage2 mode=parallel
+explode target=#ParametricThreeStageWaterFilterSkidWithRemovableCartridges.Stage2.BowlAssy direction=((0,0,1)) distance=280 duration=1.4
+endstep
+step name=OpenValves mode=parallel
+rotate target=#ParametricThreeStageWaterFilterSkidWithRemovableCartridges.Piping.InletValve.Handle axis=((0,0,1)) center=(-400.5,0,658) angle=90 duration=0.8
+rotate target=#ParametricThreeStageWaterFilterSkidWithRemovableCartridges.Piping.OutletValve.Handle axis=((0,0,1)) center=(400.5,0,658) angle=-90 duration=0.8
+endstep
