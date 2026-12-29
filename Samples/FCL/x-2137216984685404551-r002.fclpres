@@ -1,0 +1,21 @@
+#Env Pres
+#refer "x-2137216984685404551-r002.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Extend mode=parallel
+explode target=#ParametricSheetMetalGussetedCNCRouterGantryBridgeAssembly.CarriageBlock[1] direction=((1,0,0)) distance=155 duration=2.5
+explode target=#ParametricSheetMetalGussetedCNCRouterGantryBridgeAssembly.CarriageBlock[2] direction=((1,0,0)) distance=155 duration=2.5
+explode target=#ParametricSheetMetalGussetedCNCRouterGantryBridgeAssembly.CarriageBlock[3] direction=((1,0,0)) distance=155 duration=2.5
+explode target=#ParametricSheetMetalGussetedCNCRouterGantryBridgeAssembly.CarriageBlock[4] direction=((1,0,0)) distance=155 duration=2.5
+explode target=#ParametricSheetMetalGussetedCNCRouterGantryBridgeAssembly.CarriagePlate direction=((1,0,0)) distance=155 duration=2.5
+explode target=#ParametricSheetMetalGussetedCNCRouterGantryBridgeAssembly.SpindleClamp direction=((1,0,0)) distance=155 duration=2.5
+explode target=#ParametricSheetMetalGussetedCNCRouterGantryBridgeAssembly.CarriageDragBracket direction=((1,0,0)) distance=155 duration=2.5
+endstep
+step name=Return mode=parallel
+explode target=#ParametricSheetMetalGussetedCNCRouterGantryBridgeAssembly.CarriageBlock[1] direction=((1,0,0)) distance=-155 duration=2.5
+explode target=#ParametricSheetMetalGussetedCNCRouterGantryBridgeAssembly.CarriageBlock[2] direction=((1,0,0)) distance=-155 duration=2.5
+explode target=#ParametricSheetMetalGussetedCNCRouterGantryBridgeAssembly.CarriageBlock[3] direction=((1,0,0)) distance=-155 duration=2.5
+explode target=#ParametricSheetMetalGussetedCNCRouterGantryBridgeAssembly.CarriageBlock[4] direction=((1,0,0)) distance=-155 duration=2.5
+explode target=#ParametricSheetMetalGussetedCNCRouterGantryBridgeAssembly.CarriagePlate direction=((1,0,0)) distance=-155 duration=2.5
+explode target=#ParametricSheetMetalGussetedCNCRouterGantryBridgeAssembly.SpindleClamp direction=((1,0,0)) distance=-155 duration=2.5
+explode target=#ParametricSheetMetalGussetedCNCRouterGantryBridgeAssembly.CarriageDragBracket direction=((1,0,0)) distance=-155 duration=2.5
+endstep
