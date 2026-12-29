@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-38880",
+  "revision": 5,
+  "sourceId": "se-38880",
+  "text": "How much rail stays engaged when the drawer opens? A 260 mm pull leaves 251 mm of overlap on the full-size bench. Switch to compact and compare the fit. #FormulaCAD #FurnitureDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-38880 https://engineering.stackexchange.com/questions/38880",
+  "notes": "Checked both bench sizes, drawer travel, side gaps and nominal rail overlap. No load rating.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Steel-and-Hardwood Drawer Workbench Assembly",
+    "description": "Two-drawer workbench with a tubular frame, folded trays and paired slide rails. Switch compact_cfg to change the top, side gaps and upper drawer extension. Geometry study only, without load ratings.",
+    "markdown": null,
+    "file": "Samples/FCL/se-38880-finish-r003.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-38880-finish-r003.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "FurnitureDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-26T05:15:43+00:00",
+    "sortOrder": null,
+    "series": "furniture",
+    "featureOrder": 3
+  },
+  "video": "tweets/se-38880/revisions/005/video.mp4",
+  "images": [
+    "tweets/se-38880/revisions/004/images/01.png",
+    "tweets/se-38880/revisions/004/images/02.png"
+  ],
+  "sha256": {
+    "Samples/FCL/.formulacad/se-38880-finish-r003.fclasm/thumb.png": "74e5e0743369d5432311435f4a6fdf717accb381ba1650500b4ebbd019c11030",
+    "tweets/se-38880/revisions/004/images/02.png": "24b79f67f97787753deb257b32ab018df8a656cc76dbf7caba628bb9409adbe8",
+    "Samples/FCL/se-38880-finish-r003.fclasm": "b5b50e133bf88324f61035ea714d3b26ff8d611e6570bad3fd64774de5dfe58b",
+    "tweets/se-38880/revisions/004/images/01.png": "74e5e0743369d5432311435f4a6fdf717accb381ba1650500b4ebbd019c11030",
+    "Samples/FCL/.formulacad/se-38880-finish-r003.fclasm/manifest.json": "5dd739d0a9a35354c485833ae71c558e55c7baab2d95cb0612dcca4d63fc1f49",
+    "Samples/FCL/.formulacad/se-38880-finish-r003.fclasm/build.zip": "6ab44340140fa7ecedfb0500bd19acb2990124f557913ba4e773927f465cd0bb",
+    "Samples/FCL/.formulacad/se-38880-finish-r003.fclasm/cache.zip": "b817123dbccc1e39c7f13602a389e13c725701fcdf5186f17fe384f6a0c75785",
+    "tweets/se-38880/revisions/005/video.mp4": "71080a8d5afad5ab9677afdfd58cffd6144d44a6131112055283ba534d2c8a5d"
+  },
+  "createdAt": "2026-12-29T06:29:44.7637469+00:00"
+}

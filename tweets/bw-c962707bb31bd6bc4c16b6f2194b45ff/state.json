@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "bw-c962707bb31bd6bc4c16b6f2194b45ff",
-  "currentRevision": 2,
-  "revisionHash": "6d0abab4a0f0bdd87cbf58362a8d3864b46b8ee4e47a945681e01f8f21a233b5",
+  "currentRevision": 3,
+  "revisionHash": "c0812c999208fed968fe6c37fb8f0f400ce99711d94d15c8b617816071f2bcc2",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed the current Parametric Cutaway Electric Quarter-Turn Ball Valve Actuator Assembly preview, FCL parameters, caption and links.",
       "reviewedAt": "2026-12-28T04:39:06.3278648+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "c0812c999208fed968fe6c37fb8f0f400ce99711d94d15c8b617816071f2bcc2",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Electric Quarter-Turn Ball Valve Actuator Assembly.",
+      "reviewedAt": "2026-12-29T06:29:41.2362828+00:00"
     }
   ],
   "approval": null,

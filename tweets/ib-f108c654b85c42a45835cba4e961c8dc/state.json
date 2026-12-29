@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "ib-f108c654b85c42a45835cba4e961c8dc",
-  "currentRevision": 2,
-  "revisionHash": "d90a296a9fc0e489b725fd3d1850df941da4a0b64219cdb9cdd5624b0c8dab7f",
+  "currentRevision": 3,
+  "revisionHash": "e6cfca5ec034056afe4d009708dd6f6f586b6229512b1f9dbaa9683a9a7e3cd2",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed the current Parametric Cutaway Servo Rotary Indexing Table Assembly preview, FCL parameters, caption and links.",
       "reviewedAt": "2026-12-28T04:39:06.3485409+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "e6cfca5ec034056afe4d009708dd6f6f586b6229512b1f9dbaa9683a9a7e3cd2",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Servo Rotary Indexing Table Assembly.",
+      "reviewedAt": "2026-12-29T06:29:42.1287906+00:00"
     }
   ],
   "approval": null,

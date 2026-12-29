@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "bw-4aee5635ab518881ecba95608309a2f1",
-  "currentRevision": 2,
-  "revisionHash": "dc3ed0a5b2fcc97a749fdfb1b5b64a4b32bebb2516b93730e22f503ff7c81f1e",
+  "currentRevision": 3,
+  "revisionHash": "c629da8c0c3ac5cbace4a1a1ace297790be367b1d2f401db4f968a09a6bfefb7",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed the current Parametric Cutaway Helical Screw Conveyor Assembly preview, FCL parameters, caption and links.",
       "reviewedAt": "2026-12-28T04:39:06.3047079+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "c629da8c0c3ac5cbace4a1a1ace297790be367b1d2f401db4f968a09a6bfefb7",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Helical Screw Conveyor Assembly.",
+      "reviewedAt": "2026-12-29T06:29:40.3615412+00:00"
     }
   ],
   "approval": null,

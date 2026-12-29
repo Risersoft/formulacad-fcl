@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "ib-b1f35b1fefc864e776a55be3abaca0e6",
-  "currentRevision": 2,
-  "revisionHash": "27cd7a9cb363c0db8610eca96086802965de8c439b948923c5bcc55cbad9d5de",
+  "currentRevision": 3,
+  "revisionHash": "9d8a2df265ebfdf48c0b8e4c100b5c0da0e79ce4824a96956ef9b0c80622b5a2",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -14,15 +14,27 @@
       "reviewedAt": "2026-12-25T09:06:36.7773696+00:00"
     },
     {
-      "decision": "accepted",
       "revision": 2,
-      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00",
-      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "revisionHash": "27cd7a9cb363c0db8610eca96086802965de8c439b948923c5bcc55cbad9d5de",
       "reviewer": "codex",
-      "revisionHash": "27cd7a9cb363c0db8610eca96086802965de8c439b948923c5bcc55cbad9d5de"
+      "decision": "accepted",
+      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "9d8a2df265ebfdf48c0b8e4c100b5c0da0e79ce4824a96956ef9b0c80622b5a2",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Grinding Spindle and Sheet-Metal Wheel Guard Assembly.",
+      "reviewedAt": "2026-12-29T06:29:43.0158077+00:00"
     }
   ],
   "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "27cd7a9cb363c0db8610eca96086802965de8c439b948923c5bcc55cbad9d5de"
+  },
   "galleryApproval": {
     "kind": "human",
     "revision": 1,
@@ -32,9 +44,5 @@
   },
   "publication": {
     "attempts": []
-  },
-  "galleryRevision": {
-    "revision": 2,
-    "revisionHash": "27cd7a9cb363c0db8610eca96086802965de8c439b948923c5bcc55cbad9d5de"
   }
 }

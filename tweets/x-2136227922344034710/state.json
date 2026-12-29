@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2136227922344034710",
-  "currentRevision": 3,
-  "revisionHash": "de61ef4d4c908c13e73c71b16586ab6c85f8302579ec83940c3e95a2db8e6f3f",
+  "currentRevision": 4,
+  "revisionHash": "76634a6376c4abb1c5e8ed48725dd689e362a4dfda07243382de189f3bcbca1b",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed the current Parametric Crank-Rocker Four-Bar Transmission Study Assembly preview, FCL parameters, caption and links.",
       "reviewedAt": "2026-12-28T04:39:06.3777946+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "76634a6376c4abb1c5e8ed48725dd689e362a4dfda07243382de189f3bcbca1b",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Crank-Rocker Four-Bar Transmission Study Assembly.",
+      "reviewedAt": "2026-12-29T06:29:45.6095322+00:00"
     }
   ],
   "approval": null,

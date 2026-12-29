@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "bw-cf77f1431373f69fef0cc62fe19356fb",
-  "currentRevision": 2,
-  "revisionHash": "c89b76a02bc3dfda188d9f84d527a6f46f9bad09228bb8fd55973a262dd161c5",
+  "currentRevision": 3,
+  "revisionHash": "648651f8aa29857b68576058432aae72a967ec18a33b0a6835731274aaaad3cd",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -14,15 +14,27 @@
       "reviewedAt": "2026-12-25T09:06:31.4866204+00:00"
     },
     {
-      "decision": "accepted",
       "revision": 2,
-      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00",
-      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "revisionHash": "c89b76a02bc3dfda188d9f84d527a6f46f9bad09228bb8fd55973a262dd161c5",
       "reviewer": "codex",
-      "revisionHash": "c89b76a02bc3dfda188d9f84d527a6f46f9bad09228bb8fd55973a262dd161c5"
+      "decision": "accepted",
+      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "648651f8aa29857b68576058432aae72a967ec18a33b0a6835731274aaaad3cd",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Decanter Centrifuge Assembly.",
+      "reviewedAt": "2026-12-29T06:29:43.8836703+00:00"
     }
   ],
   "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "c89b76a02bc3dfda188d9f84d527a6f46f9bad09228bb8fd55973a262dd161c5"
+  },
   "galleryApproval": {
     "kind": "human",
     "revision": 1,
@@ -32,9 +44,5 @@
   },
   "publication": {
     "attempts": []
-  },
-  "galleryRevision": {
-    "revision": 2,
-    "revisionHash": "c89b76a02bc3dfda188d9f84d527a6f46f9bad09228bb8fd55973a262dd161c5"
   }
 }
