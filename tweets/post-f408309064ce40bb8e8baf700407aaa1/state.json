@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-f408309064ce40bb8e8baf700407aaa1",
-  "currentRevision": 2,
-  "revisionHash": "b311f2c1bd4cb5849275a46bfe56bd369e6adce96d39287a17bcc896f47162c3",
+  "currentRevision": 3,
+  "revisionHash": "01d06c0f658d9866e8b6fd123345b92b05dacadf94cfa07503834af27bb20077",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Hinged Satellite Solar Wing Deployment Assembly.",
       "reviewedAt": "2026-12-29T06:31:19.7826587+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "01d06c0f658d9866e8b6fd123345b92b05dacadf94cfa07503834af27bb20077",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:19:50.6459992+00:00"
     }
   ],
   "approval": null,

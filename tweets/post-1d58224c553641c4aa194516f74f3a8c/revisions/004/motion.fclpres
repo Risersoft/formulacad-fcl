@@ -1,0 +1,11 @@
+#Env Pres
+#refer "se-16751-r002.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+explode target=#ParametricFiveDrawerRollingToolCabinetAssembly.DrawerUnit[2] direction=((0,1,0)) distance=220 duration=2.5
+explode target=#ParametricFiveDrawerRollingToolCabinetAssembly.DrawerUnit[4] direction=((0,1,0)) distance=-165 duration=2.5
+endstep
+step name=Move2 mode=parallel
+explode target=#ParametricFiveDrawerRollingToolCabinetAssembly.DrawerUnit[2] direction=((0,1,0)) distance=-220 duration=2.5
+explode target=#ParametricFiveDrawerRollingToolCabinetAssembly.DrawerUnit[4] direction=((0,1,0)) distance=165 duration=2.5
+endstep

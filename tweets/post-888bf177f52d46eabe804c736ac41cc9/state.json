@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-888bf177f52d46eabe804c736ac41cc9",
-  "currentRevision": 3,
-  "revisionHash": "a401a77eb30d9065bbcb37e6ef9205dc603a2e527869421b55940aeebf66850a",
+  "currentRevision": 4,
+  "revisionHash": "12d38d09649bcc29a8ee2469f3bcdf02764b00bb1a704bba786668853aa565d5",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Inclined Belt Conveyor and Tracking Idler Assembly.",
       "reviewedAt": "2026-12-29T06:30:30.5645281+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "12d38d09649bcc29a8ee2469f3bcdf02764b00bb1a704bba786668853aa565d5",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:19:47.1214189+00:00"
     }
   ],
   "approval": null,

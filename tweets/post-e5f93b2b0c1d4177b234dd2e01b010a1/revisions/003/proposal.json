@@ -1,0 +1,114 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "sourceUrl": "https://engineering.stackexchange.com/questions/45720",
+    "source": {
+      "provider": "Engineering Stack Exchange",
+      "id": "se-45720",
+      "text": "Server rack modifications - strong enough?",
+      "query": "rack",
+      "retrievedAt": "2026-12-27T20:46:12.364182+00:00",
+      "createdAt": "2021-08-23T02:12:59+00:00",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "series": "electrical",
+      "sampleIdentity": "",
+      "sampleReason": "No 19-inch server rack or adjustable EIA mounting-rail frame exists in the catalog or recent proposals; unlike the prior empty electrical panel cabinet and VFD heatsink enclosure, this focuses on internal rail setback, slotted U-pitch patterns, and bolted frame bracing.",
+      "name": "Parametric 19-Inch Server Rack Frame and Adjustable Rail Assembly",
+      "sourceId": "se-45720",
+      "reason": "Tied for highest Engineering Stack Exchange score (1 like, 1 reply) while directly inspiring a practical electrical-enclosure structural layout study. Selected for underrepresented electrical infrastructure coverage and strong suitability for sheet-metal channel forming, hole-pattern formulas, and associative layout verification.",
+      "cadIdea": "Design a multi-component Assembly of a 19-inch equipment rack frame featuring folded steel base and top rings, four perforated corner posts, four adjustable vertical EIA mounting rails with formula-driven 1U (44.45 mm) slot arrays, bolted horizontal and diagonal stiffener braces, and a removable louvered side panel. Parameterize rack_units (12U to 24U), cabinet_depth (600 to 800 mm), rail_setback, and sheet_thickness (1.5 to 2.5 mm) to evaluate equipment clearance and rail-bracket overlap when relocating mounting rails or adding side cutouts. Suggest matte powder-coated steel frame panels with zinc-plated mounting rails. Illustrative geometry and packaging study only; structural load capacity, tip stability, and seismic ratings are unverified.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#AI",
+        "sourceIds": [
+          "2137228262979830046"
+        ],
+        "lastSeen": "2026-12-27T20:46:11.4634299+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.016416350036129
+      },
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2137228262979830046"
+        ],
+        "lastSeen": "2026-12-27T20:46:11.4634299+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.0164163500200176
+      },
+      {
+        "tag": "#MCP",
+        "sourceIds": [
+          "2137228262979830046"
+        ],
+        "lastSeen": "2026-12-27T20:46:11.4634299+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.0164163500139758
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "github:samples/fcl/se-45720.fclasm",
+    "fingerprint": "1197eaa0be95886bfaa825f19ba799723c85721c71d0bb05c72b9aec8e57338f",
+    "kind": "github",
+    "key": "se-45720",
+    "file": "Samples/FCL/se-45720-r002.fclasm",
+    "name": "Parametric 19-Inch Server Rack Frame and Adjustable Rail Assembly",
+    "description": "Design a multi-component Assembly of a 19-inch equipment rack frame featuring folded steel base and top rings, four perforated corner posts, four adjustable vertical EIA mounting rails with formula-driven 1U (44.45 mm) slot arrays, bolted horizontal and diagonal stiffener braces, and a removable louvered side panel. Parameterize rack_units (12U to 24U), cabinet_depth (600 to 800 mm), rail_setback, and sheet_thickness (1.5 to 2.5 mm) to evaluate equipment clearance and rail-bracket overlap when relocating mounting rails or adding side cutouts. Suggest matte powder-coated steel frame panels with zinc-plated mounting rails. Illustrative geometry and packaging study only; structural load capacity, tip stability, and seismic ratings are unverified.",
+    "url": "https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-45720",
+    "imageUrl": "https://raw.githubusercontent.com/Risersoft/formulacad-fcl/15b1865dda3864dd08ddad8d9de1697c671879b7/Samples/FCL/.formulacad/se-45720-r002.fclasm/thumb.png"
+  },
+  "version": 1,
+  "id": "post-e5f93b2b0c1d4177b234dd2e01b010a1",
+  "revision": 3,
+  "sourceId": "se-45720",
+  "text": "Checking 19-inch server rack clearances? Vary rack_units (12U\u201324U) and rail_setback against the 1U rails and braces (geometry study, loads unverified). Explore the live model! #FormulaCAD #CAD #SheetMetal https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-45720 https://engineering.stackexchange.com/questions/45720",
+  "notes": "Existing published sample; review contextual copy and media. Gallery selection.",
+  "sample": {
+    "env": null,
+    "name": "Parametric 19-Inch Server Rack Frame and Adjustable Rail Assembly",
+    "description": "Design a multi-component Assembly of a 19-inch equipment rack frame featuring folded steel base and top rings, four perforated corner posts, four adjustable vertical EIA mounting rails with formula-driven 1U (44.45 mm) slot arrays, bolted horizontal and diagonal stiffener braces, and a removable louvered side panel. Parameterize rack_units (12U to 24U), cabinet_depth (600 to 800 mm), rail_setback, and sheet_thickness (1.5 to 2.5 mm) to evaluate equipment clearance and rail-bracket overlap when relocating mounting rails or adding side cutouts. Suggest matte powder-coated steel frame panels with zinc-plated mounting rails. Illustrative geometry and packaging study only; structural load capacity, tip stability, and seismic ratings are unverified.",
+    "markdown": null,
+    "file": "Samples/FCL/se-45720-r002.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "video": "tweets/post-e5f93b2b0c1d4177b234dd2e01b010a1/revisions/003/video.mp4",
+  "presentation": "tweets/post-e5f93b2b0c1d4177b234dd2e01b010a1/revisions/003/motion.fclpres",
+  "images": [
+    "tweets/post-e5f93b2b0c1d4177b234dd2e01b010a1/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/post-e5f93b2b0c1d4177b234dd2e01b010a1/revisions/001/images/01.png": "af20b5e2b949ed9ad70db228775db3ab250a903bcd328b7f64b566173ca46617",
+    "tweets/post-e5f93b2b0c1d4177b234dd2e01b010a1/revisions/003/video.mp4": "167fd2b30c9456bc021ad9ded1ff96418043a9e00565121c906c16379298927a",
+    "tweets/post-e5f93b2b0c1d4177b234dd2e01b010a1/revisions/003/motion.fclpres": "e32cdb5f67d95662d78cd3eaae038c20322f1c8447dbf0c4b8777f90f98885b7"
+  },
+  "createdAt": "2026-12-29T09:19:49.7711736+00:00"
+}

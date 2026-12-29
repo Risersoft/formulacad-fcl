@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-32c84d6185de45c389124ad26a725e72",
-  "currentRevision": 3,
-  "revisionHash": "6292967345a7b537d92435248f58125762142dc2e0e4380f5f577b9259f1f1cb",
+  "currentRevision": 4,
+  "revisionHash": "c097f872ffed6d9f07c63a20a2be41cf1d8c9bd7c9aa8c91bfd70215b9630c02",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Extruded-Heatsink Variable Frequency Drive Enclosure Assembly.",
       "reviewedAt": "2026-12-29T06:30:32.4601213+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "c097f872ffed6d9f07c63a20a2be41cf1d8c9bd7c9aa8c91bfd70215b9630c02",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:19:47.9926646+00:00"
     }
   ],
   "approval": null,

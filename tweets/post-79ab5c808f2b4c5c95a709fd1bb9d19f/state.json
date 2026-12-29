@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-79ab5c808f2b4c5c95a709fd1bb9d19f",
-  "currentRevision": 3,
-  "revisionHash": "e5409c2e628393e22d5e4c3f93fabb58b907f5cee1fe966936ebf33aa745ea48",
+  "currentRevision": 4,
+  "revisionHash": "e7c8401a1b282f720dcfb5b66ccdd482129753c89e28170bf3ded48d029896a8",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Centrifugal Bucket Elevator Assembly.",
       "reviewedAt": "2026-12-29T06:31:11.6861421+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "e7c8401a1b282f720dcfb5b66ccdd482129753c89e28170bf3ded48d029896a8",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:19:48.9037969+00:00"
     }
   ],
   "approval": null,

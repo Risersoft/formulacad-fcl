@@ -1,0 +1,35 @@
+#Env Pres
+#refer "ib-6aee69e4e7b0fa3dd55ff4b64a60b39d-r003.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.UpperShroud direction=((0,0,1)) distance=50 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.KeypadBezel direction=((0,1,0)) distance=55 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.DisplayScreen direction=((0,1,0)) distance=55 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.KeypadMembrane direction=((0,1,0)) distance=55 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.RunButton direction=((0,1,0)) distance=55 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.StopButton direction=((0,1,0)) distance=55 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.SpeedPotDial direction=((0,1,0)) distance=55 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.LowerFanTray direction=((0,0,1)) distance=-35 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.FanHousing[1] direction=((0,0,1)) distance=-35 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.FanHousing[2] direction=((0,0,1)) distance=-35 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.FanSpindle[1] direction=((0,0,1)) distance=-35 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.FanSpindle[2] direction=((0,0,1)) distance=-35 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.FanRotor[1] direction=((0,0,1)) distance=-35 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.FanRotor[2] direction=((0,0,1)) distance=-35 duration=2.5
+endstep
+step name=Move2 mode=parallel
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.UpperShroud direction=((0,0,1)) distance=-50 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.KeypadBezel direction=((0,1,0)) distance=-55 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.DisplayScreen direction=((0,1,0)) distance=-55 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.KeypadMembrane direction=((0,1,0)) distance=-55 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.RunButton direction=((0,1,0)) distance=-55 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.StopButton direction=((0,1,0)) distance=-55 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.SpeedPotDial direction=((0,1,0)) distance=-55 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.LowerFanTray direction=((0,0,1)) distance=35 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.FanHousing[1] direction=((0,0,1)) distance=35 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.FanHousing[2] direction=((0,0,1)) distance=35 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.FanSpindle[1] direction=((0,0,1)) distance=35 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.FanSpindle[2] direction=((0,0,1)) distance=35 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.FanRotor[1] direction=((0,0,1)) distance=35 duration=2.5
+explode target=#ParametricExtrudedHeatsinkVariableFrequencyDriveEnclosureAssembly.FanRotor[2] direction=((0,0,1)) distance=35 duration=2.5
+endstep

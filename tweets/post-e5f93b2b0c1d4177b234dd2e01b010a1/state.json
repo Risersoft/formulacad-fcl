@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-e5f93b2b0c1d4177b234dd2e01b010a1",
-  "currentRevision": 2,
-  "revisionHash": "dbb7b8927a69cdec88d8d4078f288ee209d31e1bdcc4d0771e20ec5243b9dd58",
+  "currentRevision": 3,
+  "revisionHash": "2d924ff6b5cf76dafc0cc87a42faa80e962daed1c8dc7c7ca7a1b4ef8f1f0a89",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric 19-Inch Server Rack Frame and Adjustable Rail Assembly.",
       "reviewedAt": "2026-12-29T06:31:18.8854309+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "2d924ff6b5cf76dafc0cc87a42faa80e962daed1c8dc7c7ca7a1b4ef8f1f0a89",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:19:49.7713474+00:00"
     }
   ],
   "approval": null,

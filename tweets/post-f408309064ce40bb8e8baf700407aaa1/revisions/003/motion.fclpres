@@ -1,0 +1,163 @@
+#Env Pres
+#refer "ib-337eb56834229cc40e1f86c669aa1391-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=linear
+step name=Move1 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(770.229642,0,20.761414) angle=4.25 duration=0.1875
+endstep
+step name=Move2 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(766.707797,0,74.153564) angle=4.25 duration=0.1875
+endstep
+step name=Move3 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(759.238825,0,127.137897) angle=4.25 duration=0.1875
+endstep
+step name=Move4 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(747.863802,0,179.423018) angle=4.25 duration=0.1875
+endstep
+step name=Move5 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(732.645287,0,230.721379) angle=4.25 duration=0.1875
+endstep
+step name=Move6 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(713.666976,0,280.750858) angle=4.25 duration=0.1875
+endstep
+step name=Move7 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(691.033242,0,329.236311) angle=4.25 duration=0.1875
+endstep
+step name=Move8 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(664.868564,0,375.911087) angle=4.25 duration=0.1875
+endstep
+step name=Move9 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(635.316836,0,420.51849) angle=4.25 duration=0.1875
+endstep
+step name=Move10 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(602.540583,0,462.813198) angle=4.25 duration=0.1875
+endstep
+step name=Move11 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(566.720062,0,502.562604) angle=4.25 duration=0.1875
+endstep
+step name=Move12 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(528.052271,0,539.548102) angle=4.25 duration=0.1875
+endstep
+step name=Move13 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(486.749871,0,573.566285) angle=4.25 duration=0.1875
+endstep
+step name=Move14 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(443.040009,0,604.430066) angle=4.25 duration=0.1875
+endstep
+step name=Move15 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(397.163072,0,631.969705) angle=4.25 duration=0.1875
+endstep
+step name=Move16 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=-4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(349.371367,0,656.033745) angle=4.25 duration=0.1875
+endstep
+step name=Move17 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(349.371367,0,656.033745) angle=-4.25 duration=0.1875
+endstep
+step name=Move18 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(397.163072,0,631.969705) angle=-4.25 duration=0.1875
+endstep
+step name=Move19 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(443.040009,0,604.430066) angle=-4.25 duration=0.1875
+endstep
+step name=Move20 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(486.749871,0,573.566285) angle=-4.25 duration=0.1875
+endstep
+step name=Move21 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(528.052271,0,539.548102) angle=-4.25 duration=0.1875
+endstep
+step name=Move22 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(566.720062,0,502.562604) angle=-4.25 duration=0.1875
+endstep
+step name=Move23 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(602.540583,0,462.813198) angle=-4.25 duration=0.1875
+endstep
+step name=Move24 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(635.316836,0,420.51849) angle=-4.25 duration=0.1875
+endstep
+step name=Move25 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(664.868564,0,375.911087) angle=-4.25 duration=0.1875
+endstep
+step name=Move26 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(691.033242,0,329.236311) angle=-4.25 duration=0.1875
+endstep
+step name=Move27 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(713.666976,0,280.750858) angle=-4.25 duration=0.1875
+endstep
+step name=Move28 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(732.645287,0,230.721379) angle=-4.25 duration=0.1875
+endstep
+step name=Move29 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(747.863802,0,179.423018) angle=-4.25 duration=0.1875
+endstep
+step name=Move30 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(759.238825,0,127.137897) angle=-4.25 duration=0.1875
+endstep
+step name=Move31 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(766.707797,0,74.153564) angle=-4.25 duration=0.1875
+endstep
+step name=Move32 mode=parallel
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InnerWingAssy axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.InterHingeHardware axis=((0,1,0)) center=(49,0,0) angle=4.25 duration=0.1875
+rotate target=#ParametricHingedSatelliteSolarWingDeploymentAssembly.OuterWingAssy axis=((0,1,0)) center=(770.229642,0,20.761414) angle=-4.25 duration=0.1875
+endstep
