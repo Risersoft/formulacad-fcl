@@ -30,13 +30,14 @@ params eff_carriage_x=@Clamp($carriage_x, -$max_travel, $max_travel)
 
 // 1. Extruded Aluminum Cross-Beam (Bundled Library Member ALU.ALU45X90)
 child name=CrossBeam key="ALU.ALU45X90" span=$span_width
+    .rx = 90
+    .rz = 90
     .translate = ((@(-$span_width / 2), 0, @($clearance_h + $beam_h / 2)))
-    .rotation = [[0,0,1],[1,0,0],[0,1,0]]
 
 // 2. Left 4 mm Folded Powder-Coated Steel Upright
 part name=LeftUpright material="PowderCoated" color="#2F3B48"
-    .translate = ((@(-$span_width / 2), 0, 0))
     .ry = -90
+    .translate = ((@(-$span_width / 2), 0, 0))
 
     sketch name=LeftWebSketch
         polygon pointlist=[
@@ -67,8 +68,9 @@ endpart
 
 // 3. Right 4 mm Folded Powder-Coated Steel Upright
 part name=RightUpright material="PowderCoated" color="#2F3B48"
+    .rx = 180
+    .ry = -90
     .translate = ((@($span_width / 2), 0, 0))
-    .rotation = [[0,0,1],[0,-1,0],[1,0,0]]
 
     sketch name=RightWebSketch
         polygon pointlist=[
@@ -99,8 +101,9 @@ endpart
 
 // 4. Left Flanged Sheet-Metal Stiffener Gusset
 part name=LeftGusset material="PowderCoated" color="#3B4A59"
+    .ry = 90
+    .rz = -90
     .translate = ((@(-$span_width / 2), 22.5, @($clearance_h - $sheet_thk)))
-    .rotation = [[0,1,0],[0,0,-1],[-1,0,0]]
 
     sketch name=LeftGussetSketch
         polygon pointlist=[
@@ -124,8 +127,9 @@ endpart
 
 // 5. Right Flanged Sheet-Metal Stiffener Gusset
 part name=RightGusset material="PowderCoated" color="#3B4A59"
+    .ry = 90
+    .rz = 90
     .translate = ((@($span_width / 2), 18.5, @($clearance_h - $sheet_thk)))
-    .rotation = [[0,-1,0],[0,0,1],[-1,0,0]]
 
     sketch name=RightGussetSketch
         polygon pointlist=[
@@ -149,8 +153,8 @@ endpart
 
 // 6. Paired Stepped Linear Rails with Parametric M4 Mounting Holes
 part name=LinearRail qty=2 newdef=true material="StainlessSteel" color="#C8D0D8"
-    .translate = ((0, -22.5, @($clearance_h + 22.5 + ($index - 1) * 45)))
     .rx = 90
+    .translate = ((0, -22.5, @($clearance_h + 22.5 + ($index - 1) * 45)))
 
     sketch name=RailBaseSketch
         rect mode=2p point1=(@(-$rail_len / 2), -7.5) point2=(@($rail_len / 2), 7.5)
@@ -173,8 +177,9 @@ endpart
 
 // 7. Four Sliding Linear Carriage Blocks
 part name=CarriageBlock qty=4 material="Steel" color="#245C46"
+    .rx = 90
+    .rz = 90
     .translate = ((@($eff_carriage_x + (@Mod($index, 2) * 2 - 1) * 38 - 24), -46.5, @($clearance_h + 22.5 + @Floor(($index - 1) / 2) * 45)))
-    .rotation = [[0,0,1],[1,0,0],[0,1,0]]
 
     sketch name=BlockProfile
         polygon pointlist=[
@@ -193,8 +198,8 @@ endpart
 
 // 8. Anodized Aluminum Carriage Adapter Plate
 part name=CarriagePlate material="AnodizedAluminium" color="#3A6EA5"
-    .translate = (($eff_carriage_x, -46.5, @($clearance_h + 45)))
     .rx = 90
+    .translate = (($eff_carriage_x, -46.5, @($clearance_h + 45)))
 
     sketch name=CarriagePlateSketch
         rect mode=2p point1=(-65, -50) point2=(65, 50) fr=5
