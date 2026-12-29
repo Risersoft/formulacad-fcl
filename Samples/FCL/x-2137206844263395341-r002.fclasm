@@ -1,0 +1,332 @@
+#Env Assembly
+
+// Interactive Engine & Kinematic Parameters
+param crank_angle_deg:number=30 input=true name="Crank Angle" group="Kinematics" unit="deg" min=0 max=720 step=5
+param bore:number=90 input=true name="Cylinder Bore" group="Engine Geometry" unit="mm" min=76 max=98 step=1
+param stroke:number=84 input=true name="Stroke" group="Engine Geometry" unit="mm" min=64 max=88 step=2
+param rod_len:number=148 input=true name="Connecting Rod Length" group="Engine Geometry" unit="mm" min=144 max=168 step=2
+
+// Derived Layout & Clearance Constants
+params crank_r=@($stroke / 2), bore_r=@($bore / 2), bank_angle=45
+params cyl_pitch=112, main_r=28, main_len=26, pin_r=22, pin_len=50
+params web_thk=18, cw_r=72, bulk_thk=22
+params rod_big_w=22, rod_gap=2
+params dx_L=@(-($rod_big_w / 2 + $rod_gap / 2)), dx_R=@($rod_big_w / 2 + $rod_gap / 2)
+params wrist_r=11, wrist_len=82
+params piston_r=@($bore_r - 0.5), skirt_drop=24, comp_h=32, crown_h=4
+params liner_bot=82, deck_h=227, bank_h=@($deck_h - $liner_bot)
+
+// ==========================================================================
+// 1. CUTAWAY CAST-ALUMINUM 90-DEGREE V8 CYLINDER BLOCK
+// ==========================================================================
+assy name=CylinderBlock
+
+    // Five transverse main bearing bulkheads at x = 0, 112, 224, 336, 448
+    part name=MainBulkhead qty=5 material="Aluminium" color="#AEB9C4"
+        .ry = 90
+        .translate = (( ($index - 1) * $cyl_pitch - $bulk_thk / 2, 0, 0 ))
+
+        sketch name=BulkheadProfile
+            polygon pointlist=[(42,-96), (-20,-96), (-92,-20), (-92,20), (-20,96), (42,96)] fr=4
+            circle c=(0,0) r=$main_r mode=cr
+        endsketch
+        extrude profile=#BulkheadProfile distance=$bulk_thk mode=add
+    endpart
+
+    // Longitudinal crankcase skirts (front-left skirt omitted for cutaway view) and V-valley bridge
+    part name=CrankcaseRails material="Aluminium" color="#AEB9C4"
+        .ry = 90
+        .translate = ((-16, 0, 0))
+
+        sketch name=RightRail
+            rect p1=(-22,84) p2=(42,99) mode=2p
+        endsketch
+        extrude profile=#RightRail distance=480 mode=add
+
+        sketch name=LeftRearRail on=@PlaneVor(((0,0,1)), (0,0,228))
+            rect p1=(-22,-99) p2=(42,-84) mode=2p
+        endsketch
+        extrude profile=#LeftRearRail distance=252 mode=add
+
+        sketch name=ValleyBridge
+            rect p1=(-96,-24) p2=(-78,24) mode=2p
+        endsketch
+        extrude profile=#ValleyBridge distance=480 mode=add
+    endpart
+
+    // Left Bank (+45 deg around X, tilted toward -Y) with Cylinders 1-2 cutaway
+    part name=LeftBank material="Aluminium" color="#B6C1CC"
+        .rx = $bank_angle
+        .translate = (( 0, -$liner_bot * @SinDeg($bank_angle), $liner_bot * @CosDeg($bank_angle) ))
+
+        sketch name=LeftBankSolid
+            rect p1=(-16,-58) p2=(464,58) fr=6 mode=2p
+            circle c=(($index - 0.5) * $cyl_pitch + $dx_L, 0) r=$bore_r mode=cr qty=4
+        endsketch
+        extrude profile=#LeftBankSolid distance=$bank_h mode=add
+
+        sketch name=LeftCutaway
+            rect p1=(-20,-64) p2=(212,-12) mode=2p
+        endsketch
+        extrude profile=#LeftCutaway distance=$bank_h mode=cut
+    endpart
+
+    // Right Bank (-45 deg around X, tilted toward +Y) with Cylinders 1-3 cutaway
+    part name=RightBank material="Aluminium" color="#B6C1CC"
+        .rx = @(-$bank_angle)
+        .translate = (( 0, $liner_bot * @SinDeg($bank_angle), $liner_bot * @CosDeg($bank_angle) ))
+
+        sketch name=RightBankSolid
+            rect p1=(-16,-58) p2=(464,58) fr=6 mode=2p
+            circle c=(($index - 0.5) * $cyl_pitch + $dx_R, 0) r=$bore_r mode=cr qty=4
+        endsketch
+        extrude profile=#RightBankSolid distance=$bank_h mode=add
+
+        sketch name=RightCutaway
+            rect p1=(-20,12) p2=(348,64) mode=2p
+        endsketch
+        extrude profile=#RightCutaway distance=$bank_h mode=cut
+    endpart
+
+endassembly
+
+// ==========================================================================
+// 2. STEPPED STEEL CROSS-PLANE CRANKSHAFT (0, 90, 270, 180 DEG)
+// ==========================================================================
+assy name=Crankshaft
+    .rx = $crank_angle_deg
+
+    // Stepped front damper/timing snout + Main Journal 1
+    part name=CrankSnout material="Steel" color="#8C98A5"
+        sketch name=SnoutProfile
+            pline pointlist=[(-54,0), (-54,15), (-36,15), (-36,22), (-13,22), (-13,28), (13,28), (13,0)] closed=true
+        endsketch
+        revolve profile=#SnoutProfile axis=((1,0,0)) angle=360 mode=add
+    endpart
+
+    // Main Journals 2..5
+    part name=MainJournal qty=4 material="Steel" color="#AEB9C6"
+        .ry = 90
+        .translate = (( $index * $cyl_pitch - $main_len / 2, 0, 0 ))
+        cylinder radius=$main_r height=$main_len
+    endpart
+
+    // Stepped rear flywheel flange
+    part name=CrankFlange material="Steel" color="#8C98A5"
+        sketch name=FlangeProfile
+            pline pointlist=[(461,0), (461,34), (474,34), (474,48), (486,48), (486,0)] closed=true
+        endsketch
+        revolve profile=#FlangeProfile axis=((1,0,0)) angle=360 mode=add
+    endpart
+
+    // Four cross-plane crankpins phased at 0, 90, 270, 180 deg
+    part name=Crankpin qty=4 newdef=true material="Steel" color="#BAC5D1"
+        params phi=@Choose($index, 0, 90, 270, 180)
+        .ry = 90
+        .translate = (( ($index - 0.5) * $cyl_pitch - $pin_len / 2, -$crank_r * @SinDeg($phi), $crank_r * @CosDeg($phi) ))
+        cylinder radius=$pin_r height=$pin_len
+    endpart
+
+    // Four front counterweight webs (sketch-based forged profile)
+    part name=CounterweightFront qty=4 newdef=true material="Steel" color="#788390"
+        params phi=@Choose($index, 0, 90, 270, 180)
+        .ry = 90
+        .rx = $phi
+        .translate = (( ($index - 0.5) * $cyl_pitch - $pin_len / 2 - $web_thk, 0, 0 ))
+
+        sketch name=WebProfile
+            polygon pointlist=[(-$crank_r-28,-18), (-$crank_r,-32), (-8,-32), (24,-68), (56,-45), ($cw_r,0), (56,45), (24,68), (-8,32), (-$crank_r,32), (-$crank_r-28,18)] fr=8
+        endsketch
+        extrude profile=#WebProfile distance=$web_thk mode=add
+    endpart
+
+    // Four rear counterweight webs (sketch-based forged profile)
+    part name=CounterweightRear qty=4 newdef=true material="Steel" color="#788390"
+        params phi=@Choose($index, 0, 90, 270, 180)
+        .ry = 90
+        .rx = $phi
+        .translate = (( ($index - 0.5) * $cyl_pitch + $pin_len / 2, 0, 0 ))
+
+        sketch name=WebProfile
+            polygon pointlist=[(-$crank_r-28,-18), (-$crank_r,-32), (-8,-32), (24,-68), (56,-45), ($cw_r,0), (56,45), (24,68), (-8,32), (-$crank_r,32), (-$crank_r-28,18)] fr=8
+        endsketch
+        extrude profile=#WebProfile distance=$web_thk mode=add
+    endpart
+
+endassembly
+
+// ==========================================================================
+// 3. EIGHT FORGED STEEL I-BEAM CONNECTING RODS (SLIDER-CRANK KINEMATICS)
+// ==========================================================================
+assy name=ConnectingRods
+
+    // Left Bank Connecting Rods (1L..4L)
+    part name=ConRodL qty=4 newdef=true material="MildSteel" color="#667382"
+        params phi=@Choose($index, 0, 90, 270, 180)
+        params theta=@($crank_angle_deg + $phi)
+        params psi=@($theta - $bank_angle)
+        params gamma=@(-@ASinDeg(($crank_r / $rod_len) * @SinDeg($psi)))
+        params rod_rx=@($bank_angle + $gamma)
+        params x_rod=@(($index - 0.5) * $cyl_pitch + $dx_L - $rod_big_w / 2)
+        params y_pin=@(-$crank_r * @SinDeg($theta))
+        params z_pin=@($crank_r * @CosDeg($theta))
+
+        .ry = 90
+        .rx = @(90 + $rod_rx)
+        .translate = (( $x_rod, $y_pin, $z_pin ))
+
+        sketch name=BigEnd
+            circle c=(0,0) r=32 mode=cr
+        endsketch
+        extrude profile=#BigEnd distance=$rod_big_w mode=add
+
+        sketch name=SmallEnd on=@PlaneVor(((0,0,1)), (0,0,3))
+            circle c=(0,$rod_len) r=17 mode=cr
+        endsketch
+        extrude profile=#SmallEnd distance=16 mode=add
+
+        sketch name=ShankBody on=@PlaneVor(((0,0,1)), (0,0,4))
+            polygon pointlist=[(-13,26), (13,26), (9,$rod_len-14), (-9,$rod_len-14)] fr=2
+        endsketch
+        extrude profile=#ShankBody distance=14 mode=add
+
+        sketch name=IBeamPocketFront on=@PlaneVor(((0,0,1)), (0,0,4))
+            polygon pointlist=[(-8,36), (8,36), (5,$rod_len-24), (-5,$rod_len-24)] fr=2
+        endsketch
+        extrude profile=#IBeamPocketFront distance=4.5 mode=cut
+
+        sketch name=IBeamPocketRear on=@PlaneVor(((0,0,1)), (0,0,13.5))
+            polygon pointlist=[(-8,36), (8,36), (5,$rod_len-24), (-5,$rod_len-24)] fr=2
+        endsketch
+        extrude profile=#IBeamPocketRear distance=4.5 mode=cut
+
+        sketch name=PinBores
+            circle c=(0,0) r=$pin_r mode=cr
+            circle c=(0,$rod_len) r=$wrist_r mode=cr
+        endsketch
+        extrude profile=#PinBores distance=$rod_big_w mode=cut
+    endpart
+
+    // Right Bank Connecting Rods (1R..4R)
+    part name=ConRodR qty=4 newdef=true material="MildSteel" color="#667382"
+        params phi=@Choose($index, 0, 90, 270, 180)
+        params theta=@($crank_angle_deg + $phi)
+        params psi=@($theta + $bank_angle)
+        params gamma=@(-@ASinDeg(($crank_r / $rod_len) * @SinDeg($psi)))
+        params rod_rx=@(-$bank_angle + $gamma)
+        params x_rod=@(($index - 0.5) * $cyl_pitch + $dx_R - $rod_big_w / 2)
+        params y_pin=@(-$crank_r * @SinDeg($theta))
+        params z_pin=@($crank_r * @CosDeg($theta))
+
+        .ry = 90
+        .rx = @(90 + $rod_rx)
+        .translate = (( $x_rod, $y_pin, $z_pin ))
+
+        sketch name=BigEnd
+            circle c=(0,0) r=32 mode=cr
+        endsketch
+        extrude profile=#BigEnd distance=$rod_big_w mode=add
+
+        sketch name=SmallEnd on=@PlaneVor(((0,0,1)), (0,0,3))
+            circle c=(0,$rod_len) r=17 mode=cr
+        endsketch
+        extrude profile=#SmallEnd distance=16 mode=add
+
+        sketch name=ShankBody on=@PlaneVor(((0,0,1)), (0,0,4))
+            polygon pointlist=[(-13,26), (13,26), (9,$rod_len-14), (-9,$rod_len-14)] fr=2
+        endsketch
+        extrude profile=#ShankBody distance=14 mode=add
+
+        sketch name=IBeamPocketFront on=@PlaneVor(((0,0,1)), (0,0,4))
+            polygon pointlist=[(-8,36), (8,36), (5,$rod_len-24), (-5,$rod_len-24)] fr=2
+        endsketch
+        extrude profile=#IBeamPocketFront distance=4.5 mode=cut
+
+        sketch name=IBeamPocketRear on=@PlaneVor(((0,0,1)), (0,0,13.5))
+            polygon pointlist=[(-8,36), (8,36), (5,$rod_len-24), (-5,$rod_len-24)] fr=2
+        endsketch
+        extrude profile=#IBeamPocketRear distance=4.5 mode=cut
+
+        sketch name=PinBores
+            circle c=(0,0) r=$pin_r mode=cr
+            circle c=(0,$rod_len) r=$wrist_r mode=cr
+        endsketch
+        extrude profile=#PinBores distance=$rod_big_w mode=cut
+    endpart
+
+endassembly
+
+// ==========================================================================
+// 4. EIGHT CROWNED ALUMINUM PISTONS & STAINLESS WRIST PINS
+// ==========================================================================
+assy name=Pistons
+
+    // Left Bank Pistons (1L..4L)
+    part name=PistonL qty=4 newdef=true material="Aluminium" color="#DCE3EB"
+        params phi=@Choose($index, 0, 90, 270, 180)
+        params psi=@($crank_angle_deg + $phi - $bank_angle)
+        params s=@($crank_r * @CosDeg($psi) + @Sqrt($rod_len * $rod_len - $crank_r * $crank_r * @SinDeg($psi) * @SinDeg($psi)))
+        params x_cyl=@(($index - 0.5) * $cyl_pitch + $dx_L)
+
+        .ry = -90
+        .rx = $bank_angle
+        .translate = (( $x_cyl, -$s * @SinDeg($bank_angle), $s * @CosDeg($bank_angle) ))
+
+        sketch name=PistonProfile
+            pline pointlist=[(-$skirt_drop,32), (-$skirt_drop,$piston_r), ($comp_h-10,$piston_r), ($comp_h-10,$piston_r-3), ($comp_h-8,$piston_r-3), ($comp_h-8,$piston_r), ($comp_h-6,$piston_r), ($comp_h-6,$piston_r-3), ($comp_h-4,$piston_r-3), ($comp_h-4,$piston_r), ($comp_h,$piston_r), ($comp_h,$piston_r-6), ($comp_h+$crown_h,$piston_r-16), ($comp_h+$crown_h,0), ($comp_h-12,0), ($comp_h-12,32)] closed=true
+        endsketch
+        revolve profile=#PistonProfile axis=((1,0,0)) angle=360 mode=add
+
+        sketch name=WristPinHole on=@PlaneVor(((0,0,1)), (0,0,-50))
+            circle c=(0,0) r=$wrist_r mode=cr
+        endsketch
+        extrude profile=#WristPinHole distance=100 mode=cut
+    endpart
+
+    // Right Bank Pistons (1R..4R)
+    part name=PistonR qty=4 newdef=true material="Aluminium" color="#DCE3EB"
+        params phi=@Choose($index, 0, 90, 270, 180)
+        params psi=@($crank_angle_deg + $phi + $bank_angle)
+        params s=@($crank_r * @CosDeg($psi) + @Sqrt($rod_len * $rod_len - $crank_r * $crank_r * @SinDeg($psi) * @SinDeg($psi)))
+        params x_cyl=@(($index - 0.5) * $cyl_pitch + $dx_R)
+
+        .ry = -90
+        .rx = @(-$bank_angle)
+        .translate = (( $x_cyl, $s * @SinDeg($bank_angle), $s * @CosDeg($bank_angle) ))
+
+        sketch name=PistonProfile
+            pline pointlist=[(-$skirt_drop,32), (-$skirt_drop,$piston_r), ($comp_h-10,$piston_r), ($comp_h-10,$piston_r-3), ($comp_h-8,$piston_r-3), ($comp_h-8,$piston_r), ($comp_h-6,$piston_r), ($comp_h-6,$piston_r-3), ($comp_h-4,$piston_r-3), ($comp_h-4,$piston_r), ($comp_h,$piston_r), ($comp_h,$piston_r-6), ($comp_h+$crown_h,$piston_r-16), ($comp_h+$crown_h,0), ($comp_h-12,0), ($comp_h-12,32)] closed=true
+        endsketch
+        revolve profile=#PistonProfile axis=((1,0,0)) angle=360 mode=add
+
+        sketch name=WristPinHole on=@PlaneVor(((0,0,1)), (0,0,-50))
+            circle c=(0,0) r=$wrist_r mode=cr
+        endsketch
+        extrude profile=#WristPinHole distance=100 mode=cut
+    endpart
+
+    // Left Bank Wrist Pins (1L..4L)
+    part name=WristPinL qty=4 newdef=true material="StainlessSteel" color="#E2E7EC"
+        params phi=@Choose($index, 0, 90, 270, 180)
+        params psi=@($crank_angle_deg + $phi - $bank_angle)
+        params s=@($crank_r * @CosDeg($psi) + @Sqrt($rod_len * $rod_len - $crank_r * $crank_r * @SinDeg($psi) * @SinDeg($psi)))
+        params x_cyl=@(($index - 0.5) * $cyl_pitch + $dx_L)
+
+        .ry = 90
+        .translate = (( $x_cyl - $wrist_len / 2, -$s * @SinDeg($bank_angle), $s * @CosDeg($bank_angle) ))
+        cylinder radius=$wrist_r height=$wrist_len
+    endpart
+
+    // Right Bank Wrist Pins (1R..4R)
+    part name=WristPinR qty=4 newdef=true material="StainlessSteel" color="#E2E7EC"
+        params phi=@Choose($index, 0, 90, 270, 180)
+        params psi=@($crank_angle_deg + $phi + $bank_angle)
+        params s=@($crank_r * @CosDeg($psi) + @Sqrt($rod_len * $rod_len - $crank_r * $crank_r * @SinDeg($psi) * @SinDeg($psi)))
+        params x_cyl=@(($index - 0.5) * $cyl_pitch + $dx_R)
+
+        .ry = 90
+        .translate = (( $x_cyl - $wrist_len / 2, $s * @SinDeg($bank_angle), $s * @CosDeg($bank_angle) ))
+        cylinder radius=$wrist_r height=$wrist_len
+    endpart
+
+endassembly

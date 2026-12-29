@@ -1,0 +1,121 @@
+{
+  "sourceUrl": "https://x.com/i/web/status/2137206844263395341",
+  "source": {
+    "provider": "X",
+    "id": "2137206844263395341",
+    "text": "SOLIDWORKS IS COOKED\n\nthis is f*cking unreal - 8 GitHub repos you can pair with Claude Opus 5.6 to build your own V8 engine in 3D\n\n8 pistons, 8 connecting rods, 1 crankshaft and hundreds of mechanical components\n\nhere\u0027s the open-source stack I\u0027d use to build an editable version https://t.co/eLtdrh1KdP https://t.co/LLnqkLWmYL",
+    "query": "(\u0022Zoo CAD\u0022 OR Zookeeper OR \u0022Adam CAD\u0022 OR CADAM) CAD",
+    "retrievedAt": "2026-12-28T20:31:51.5551359+00:00",
+    "createdAt": "2026-12-27T15:19:53+00:00",
+    "likes": 135,
+    "reposts": 16,
+    "replies": 9,
+    "quotes": 0,
+    "metricsAvailable": true
+  },
+  "selection": {
+    "series": "mechanical",
+    "sampleIdentity": "",
+    "sampleReason": "Distinguished from the bundled samples and prior Radial Engine or single-cylinder Piston, Connecting Rod, and Wrist Pin proposals by its 90-degree dual-bank cutaway block and four-throw cross-plane crankshaft phasing eight articulated pistons simultaneously.",
+    "name": "Parametric Cross-Plane V8 Crankshaft and Dual-Bank Cutaway Assembly",
+    "sourceId": "2137206844263395341",
+    "reason": "Second-highest engagement X post (135 likes, 16 reposts, 9 replies) highlighting multi-part V8 engine CAD assemblies with eight pistons, eight connecting rods, and one crankshaft. Tradeoff: engine subassemblies exist in prior proposals, so this design focuses specifically on 90-degree V-bank architecture, cross-plane crank throw phasing, and formula-driven multi-cylinder articulation.",
+    "cadIdea": "Create a multi-component Assembly featuring a cutaway cast-aluminum 90-degree V8 cylinder block, a stepped steel cross-plane crankshaft with four crankpins phased at 0, 90, 270, and 180 degrees plus counterweights, eight steel connecting rods, and eight crowned aluminum pistons arranged across left and right banks at \u002B/-45 degrees. Drive all eight piston strokes and connecting-rod swing angles simultaneously from a single crank_angle_deg parameter and bore/stroke formulas using exact slider-crank trigonometry, with sketch-based counterweight and rod I-beam profiles. Illustrative kinematic geometry only, omitting bearings, fasteners, combustion loads, and dynamic balancing.",
+    "environment": "Assembly"
+  },
+  "hashtags": [
+    {
+      "tag": "#Pentagon",
+      "sourceIds": [
+        "2137374917251199332"
+      ],
+      "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.992813218009525
+    },
+    {
+      "tag": "#vCenter",
+      "sourceIds": [
+        "2137374917251199332"
+      ],
+      "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.992813217987167
+    },
+    {
+      "tag": "#Coinbase",
+      "sourceIds": [
+        "2137374917251199332"
+      ],
+      "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.9928132179773028
+    },
+    {
+      "tag": "#Crypto",
+      "sourceIds": [
+        "2137374917251199332"
+      ],
+      "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.9928132179299558
+    },
+    {
+      "tag": "#MonsterIslandGazette",
+      "sourceIds": [
+        "2137374917251199332"
+      ],
+      "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.9928132179214073
+    },
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2137374917251199332",
+        "2137228262979830046"
+      ],
+      "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.9378947011680638
+    },
+    {
+      "tag": "#MCP",
+      "sourceIds": [
+        "2137228262979830046"
+      ],
+      "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.7477837508650959
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2137228262979830046",
+        "2137306165679927452"
+      ],
+      "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.52876296110094
+    },
+    {
+      "tag": "#FormulaCAD",
+      "sourceIds": [
+        "2137306165679927452"
+      ],
+      "lastSeen": "2026-12-28T20:31:51.003041+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#SheetMetal",
+      "sourceIds": [
+        "2137306165679927452"
+      ],
+      "lastSeen": "2026-12-28T20:31:51.003041+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "previewFailure": ""
+}
