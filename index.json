@@ -3952,8 +3952,16 @@
       "images": [
         "Samples/FCL/.formulacad/x-2135383369760297193-r001.fclasm/thumb.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2135383369760297193-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/x-2135383369760297193-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T21:41:55.1886542+00:00",
+          "duration": 6
+        }
+      ],
       "presentation": "Samples/FCL/x-2135383369760297193-r001.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Hinged Twin-Ribbon Ruby Bangle",
       "description": "Two offset ribbons frame an oval ruby with graduated accent stones. Inspect the catch and hinged band, then vary the wrist dimensions and pin clearance. This jewelry concept leaves stone retention, clasp flex and manufacturing tolerances for a jeweler to verify.",
