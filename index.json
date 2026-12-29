@@ -2631,6 +2631,16 @@
       "featureOrder": null
     },
     "x-2137206844263395341": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2137206844263395341-r002.fclasm/video.mp4",
+          "presentation": "Samples/FCL/x-2137206844263395341-r002.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T10:58:23.2678173+00:00",
+          "duration": 4
+        }
+      ],
+      "presentation": "Samples/FCL/x-2137206844263395341-r002.fclpres",
       "env": "Assy",
       "name": "Parametric Cross-Plane V8 Crankshaft and Dual-Bank Cutaway Assembly",
       "description": "Create a multi-component Assembly featuring a cutaway cast-aluminum 90-degree V8 cylinder block, a stepped steel cross-plane crankshaft with four crankpins phased at 0, 90, 270, and 180 degrees plus counterweights, eight steel connecting rods, and eight crowned aluminum pistons arranged across left and right banks at \u002B/-45 degrees. Drive all eight piston strokes and connecting-rod swing angles simultaneously from a single crank_angle_deg parameter and bore/stroke formulas using exact slider-crank trigonometry, with sketch-based counterweight and rod I-beam profiles. Illustrative kinematic geometry only, omitting bearings, fasteners, combustion loads, and dynamic balancing.",
