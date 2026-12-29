@@ -1,0 +1,134 @@
+#Env Assembly
+
+// Parametric Electrical Control Cabinet Corner Junction (Pure Sheet-Metal Assembly)
+param sheet_thickness_mm:number=2 input=true name="Sheet Thickness" group="Sheet Metal" unit="mm" min=1.5 max=3 step=0.5
+param panel_height_mm:number=200 input=true name="Panel Height" group="Cabinet Corner" unit="mm" min=120 max=320 step=20
+param tab_count:number=2 input=true name="Tabs per Wall Flange" group="Tab & Slot" min=1 max=4 step=1
+param tab_clearance_mm:number=0.4 input=true name="Tab-to-Slot Clearance" group="Tab & Slot" unit="mm" min=0.2 max=1.2 step=0.1
+param roof_lift_mm:number=0 input=true name="Roof Inspection Lift" group="Inspection" unit="mm" min=0 max=60 step=10
+
+// Shared Sheet-Metal & Interface Geometry
+params bend_r=$sheet_thickness_mm, k_factor=0.4
+params wall_len=160, flange_w=28, stub_len=3, tab_w=14
+params relief=@($sheet_thickness_mm + $bend_r + 2)
+params wall_start=@($sheet_thickness_mm + $bend_r)
+params x_flange_in=@($wall_start + $flange_w)
+params x_tab_stub=@($x_flange_in + $stub_len)
+params x_tab_in=@($x_tab_stub + $bend_r)
+params x_tab_out=@($x_tab_in + $sheet_thickness_mm)
+params x_B_start=@($x_flange_in + 2)
+
+params z_wall_top_flange=@($panel_height_mm - 2*$sheet_thickness_mm - $bend_r)
+params wall_drop=@($panel_height_mm - 2*$sheet_thickness_mm - 2*$bend_r)
+params tab_len=@(2*$sheet_thickness_mm + 3)
+params z_gusset=@($panel_height_mm - $sheet_thickness_mm)
+params z_roof=@($panel_height_mm + $roof_lift_mm)
+
+params roof_overhang=12, roof_skirt_len=22, gusset_flange_len=18
+params span_start=48, span_end=148
+params tab_pitch=@(($span_end - $span_start) / $tab_count), half_tab=@($tab_w / 2)
+params c1=@($span_start + 0.5*$tab_pitch)
+params c2=@($span_start + 1.5*$tab_pitch)
+params c3=@($span_start + 2.5*$tab_pitch)
+params c4=@($span_start + 3.5*$tab_pitch)
+
+// ------------------------------------------------------------
+// 1. Folded Wall Panel A (Along X=0, Y=4..160)
+// ------------------------------------------------------------
+part name=WallPanelA material="PowderCoated"
+    .translate = @vector(0, 0, $z_wall_top_flange)
+
+    sketch name=WallASketch
+        pline name=WallAProf1 closed=true evalif=@($tab_count == 1) pointlist=[($wall_start+$relief, $wall_start), ($x_flange_in, $wall_start), ($x_flange_in, $c1-$half_tab), ($x_tab_stub, $c1-$half_tab), ($x_tab_stub, $c1+$half_tab), ($x_flange_in, $c1+$half_tab), ($x_flange_in, $wall_len), ($wall_start+$relief, $wall_len), ($wall_start+$relief, $wall_len-$relief), ($wall_start, $wall_len-$relief), ($wall_start, $wall_start+$relief), ($wall_start+$relief, $wall_start+$relief)]
+        pline name=WallAProf2 closed=true evalif=@($tab_count == 2) pointlist=[($wall_start+$relief, $wall_start), ($x_flange_in, $wall_start), ($x_flange_in, $c1-$half_tab), ($x_tab_stub, $c1-$half_tab), ($x_tab_stub, $c1+$half_tab), ($x_flange_in, $c1+$half_tab), ($x_flange_in, $c2-$half_tab), ($x_tab_stub, $c2-$half_tab), ($x_tab_stub, $c2+$half_tab), ($x_flange_in, $c2+$half_tab), ($x_flange_in, $wall_len), ($wall_start+$relief, $wall_len), ($wall_start+$relief, $wall_len-$relief), ($wall_start, $wall_len-$relief), ($wall_start, $wall_start+$relief), ($wall_start+$relief, $wall_start+$relief)]
+        pline name=WallAProf3 closed=true evalif=@($tab_count == 3) pointlist=[($wall_start+$relief, $wall_start), ($x_flange_in, $wall_start), ($x_flange_in, $c1-$half_tab), ($x_tab_stub, $c1-$half_tab), ($x_tab_stub, $c1+$half_tab), ($x_flange_in, $c1+$half_tab), ($x_flange_in, $c2-$half_tab), ($x_tab_stub, $c2-$half_tab), ($x_tab_stub, $c2+$half_tab), ($x_flange_in, $c2+$half_tab), ($x_flange_in, $c3-$half_tab), ($x_tab_stub, $c3-$half_tab), ($x_tab_stub, $c3+$half_tab), ($x_flange_in, $c3+$half_tab), ($x_flange_in, $wall_len), ($wall_start+$relief, $wall_len), ($wall_start+$relief, $wall_len-$relief), ($wall_start, $wall_len-$relief), ($wall_start, $wall_start+$relief), ($wall_start+$relief, $wall_start+$relief)]
+        pline name=WallAProf4 closed=true evalif=@($tab_count == 4) pointlist=[($wall_start+$relief, $wall_start), ($x_flange_in, $wall_start), ($x_flange_in, $c1-$half_tab), ($x_tab_stub, $c1-$half_tab), ($x_tab_stub, $c1+$half_tab), ($x_flange_in, $c1+$half_tab), ($x_flange_in, $c2-$half_tab), ($x_tab_stub, $c2-$half_tab), ($x_tab_stub, $c2+$half_tab), ($x_flange_in, $c2+$half_tab), ($x_flange_in, $c3-$half_tab), ($x_tab_stub, $c3-$half_tab), ($x_tab_stub, $c3+$half_tab), ($x_flange_in, $c3+$half_tab), ($x_flange_in, $c4-$half_tab), ($x_tab_stub, $c4-$half_tab), ($x_tab_stub, $c4+$half_tab), ($x_flange_in, $c4+$half_tab), ($x_flange_in, $wall_len), ($wall_start+$relief, $wall_len), ($wall_start+$relief, $wall_len-$relief), ($wall_start, $wall_len-$relief), ($wall_start, $wall_start+$relief), ($wall_start+$relief, $wall_start+$relief)]
+    endsketch
+
+    sheetmetal name=WallA_Base profile=#WallASketch thickness=$sheet_thickness_mm density=7850
+
+    flange name=WallA_MainWall parent=#WallA_Base edge="faces.top[0].edges.left[0]" length=$wall_drop angle=90 radius=$bend_r direction="down" kfactor=$k_factor
+    flange name=WallA_CornerFlange parent=#WallA_Base edge="faces.top[0].edges.front[0]" length=$wall_drop angle=90 radius=$bend_r direction="down" kfactor=$k_factor
+    flange name=WallA_OuterFlange parent=#WallA_Base edge="faces.top[0].edges.back[0]" length=$wall_drop angle=90 radius=$bend_r direction="down" kfactor=$k_factor
+
+    flange name=WallA_Tab1 parent=#WallA_Base edge="faces.top[0].edges.right[0]" length=$tab_len angle=90 radius=$bend_r direction="up" kfactor=$k_factor evalif=@($tab_count >= 1)
+    flange name=WallA_Tab2 parent=#WallA_Base edge="faces.top[0].edges.right[1]" length=$tab_len angle=90 radius=$bend_r direction="up" kfactor=$k_factor evalif=@($tab_count >= 2)
+    flange name=WallA_Tab3 parent=#WallA_Base edge="faces.top[0].edges.right[2]" length=$tab_len angle=90 radius=$bend_r direction="up" kfactor=$k_factor evalif=@($tab_count >= 3)
+    flange name=WallA_Tab4 parent=#WallA_Base edge="faces.top[0].edges.right[3]" length=$tab_len angle=90 radius=$bend_r direction="up" kfactor=$k_factor evalif=@($tab_count >= 4)
+endpart
+
+// ------------------------------------------------------------
+// 2. Folded Wall Panel B (Along Y=0, X=34..160)
+// ------------------------------------------------------------
+part name=WallPanelB material="PowderCoated"
+    .translate = @vector(0, 0, $z_wall_top_flange)
+
+    sketch name=WallBSketch
+        pline name=WallBProf1 closed=true evalif=@($tab_count == 1) pointlist=[($x_B_start+$relief, $wall_start), ($wall_len-$relief, $wall_start), ($wall_len-$relief, $wall_start+$relief), ($wall_len, $wall_start+$relief), ($wall_len, $x_flange_in), ($c1+$half_tab, $x_flange_in), ($c1+$half_tab, $x_tab_stub), ($c1-$half_tab, $x_tab_stub), ($c1-$half_tab, $x_flange_in), ($x_B_start, $x_flange_in), ($x_B_start, $wall_start+$relief), ($x_B_start+$relief, $wall_start+$relief)]
+        pline name=WallBProf2 closed=true evalif=@($tab_count == 2) pointlist=[($x_B_start+$relief, $wall_start), ($wall_len-$relief, $wall_start), ($wall_len-$relief, $wall_start+$relief), ($wall_len, $wall_start+$relief), ($wall_len, $x_flange_in), ($c2+$half_tab, $x_flange_in), ($c2+$half_tab, $x_tab_stub), ($c2-$half_tab, $x_tab_stub), ($c2-$half_tab, $x_flange_in), ($c1+$half_tab, $x_flange_in), ($c1+$half_tab, $x_tab_stub), ($c1-$half_tab, $x_tab_stub), ($c1-$half_tab, $x_flange_in), ($x_B_start, $x_flange_in), ($x_B_start, $wall_start+$relief), ($x_B_start+$relief, $wall_start+$relief)]
+        pline name=WallBProf3 closed=true evalif=@($tab_count == 3) pointlist=[($x_B_start+$relief, $wall_start), ($wall_len-$relief, $wall_start), ($wall_len-$relief, $wall_start+$relief), ($wall_len, $wall_start+$relief), ($wall_len, $x_flange_in), ($c3+$half_tab, $x_flange_in), ($c3+$half_tab, $x_tab_stub), ($c3-$half_tab, $x_tab_stub), ($c3-$half_tab, $x_flange_in), ($c2+$half_tab, $x_flange_in), ($c2+$half_tab, $x_tab_stub), ($c2-$half_tab, $x_tab_stub), ($c2-$half_tab, $x_flange_in), ($c1+$half_tab, $x_flange_in), ($c1+$half_tab, $x_tab_stub), ($c1-$half_tab, $x_tab_stub), ($c1-$half_tab, $x_flange_in), ($x_B_start, $x_flange_in), ($x_B_start, $wall_start+$relief), ($x_B_start+$relief, $wall_start+$relief)]
+        pline name=WallBProf4 closed=true evalif=@($tab_count == 4) pointlist=[($x_B_start+$relief, $wall_start), ($wall_len-$relief, $wall_start), ($wall_len-$relief, $wall_start+$relief), ($wall_len, $wall_start+$relief), ($wall_len, $x_flange_in), ($c4+$half_tab, $x_flange_in), ($c4+$half_tab, $x_tab_stub), ($c4-$half_tab, $x_tab_stub), ($c4-$half_tab, $x_flange_in), ($c3+$half_tab, $x_flange_in), ($c3+$half_tab, $x_tab_stub), ($c3-$half_tab, $x_tab_stub), ($c3-$half_tab, $x_flange_in), ($c2+$half_tab, $x_flange_in), ($c2+$half_tab, $x_tab_stub), ($c2-$half_tab, $x_tab_stub), ($c2-$half_tab, $x_flange_in), ($c1+$half_tab, $x_flange_in), ($c1+$half_tab, $x_tab_stub), ($c1-$half_tab, $x_tab_stub), ($c1-$half_tab, $x_flange_in), ($x_B_start, $x_flange_in), ($x_B_start, $wall_start+$relief), ($x_B_start+$relief, $wall_start+$relief)]
+    endsketch
+
+    sheetmetal name=WallB_Base profile=#WallBSketch thickness=$sheet_thickness_mm density=7850
+
+    flange name=WallB_MainWall parent=#WallB_Base edge="faces.top[0].edges.front[0]" length=$wall_drop angle=90 radius=$bend_r direction="down" kfactor=$k_factor
+    flange name=WallB_CornerFlange parent=#WallB_Base edge="faces.top[0].edges.left[0]" length=$wall_drop angle=90 radius=$bend_r direction="down" kfactor=$k_factor
+    flange name=WallB_OuterFlange parent=#WallB_Base edge="faces.top[0].edges.right[0]" length=$wall_drop angle=90 radius=$bend_r direction="down" kfactor=$k_factor
+
+    flange name=WallB_Tab1 parent=#WallB_Base edge="faces.top[0].edges.back[0]" length=$tab_len angle=90 radius=$bend_r direction="up" kfactor=$k_factor evalif=@($tab_count >= 1)
+    flange name=WallB_Tab2 parent=#WallB_Base edge="faces.top[0].edges.back[1]" length=$tab_len angle=90 radius=$bend_r direction="up" kfactor=$k_factor evalif=@($tab_count >= 2)
+    flange name=WallB_Tab3 parent=#WallB_Base edge="faces.top[0].edges.back[2]" length=$tab_len angle=90 radius=$bend_r direction="up" kfactor=$k_factor evalif=@($tab_count >= 3)
+    flange name=WallB_Tab4 parent=#WallB_Base edge="faces.top[0].edges.back[3]" length=$tab_len angle=90 radius=$bend_r direction="up" kfactor=$k_factor evalif=@($tab_count >= 4)
+endpart
+
+// ------------------------------------------------------------
+// 3. Internal Corner Gusset Plate (Galvanized Steel)
+// ------------------------------------------------------------
+part name=CornerGusset material="GalvanizedSteel"
+    .translate = @vector(0, 0, $z_gusset)
+
+    sketch name=GussetSketch
+        pline name=GussetOuter closed=true pointlist=[($wall_start+$relief, $wall_start), (156, $wall_start), (156, 52), (52, 156), ($wall_start, 156), ($wall_start, $wall_start+$relief), ($wall_start+$relief, $wall_start+$relief)]
+    endsketch
+
+    sheetmetal name=GussetBase profile=#GussetSketch thickness=$sheet_thickness_mm density=7850
+
+    flange name=GussetStiffener parent=#GussetBase edge="faces.top[0].edges.right[1]" length=$gusset_flange_len angle=90 radius=$bend_r direction="down" kfactor=$k_factor
+
+    sketch name=GussetSlotsA
+        rect mode=2p qty=$tab_count p1=($x_tab_in - $tab_clearance_mm, $span_start + ($index - 0.5)*$tab_pitch - $half_tab - $tab_clearance_mm) p2=($x_tab_out + $tab_clearance_mm, $span_start + ($index - 0.5)*$tab_pitch + $half_tab + $tab_clearance_mm)
+    endsketch
+    extrude name=CutGussetSlotsA profile=#GussetSlotsA distance=@(-$sheet_thickness_mm) mode=cut panel=#GussetBase
+
+    sketch name=GussetSlotsB
+        rect mode=2p qty=$tab_count p1=($span_start + ($index - 0.5)*$tab_pitch - $half_tab - $tab_clearance_mm, $x_tab_in - $tab_clearance_mm) p2=($span_start + ($index - 0.5)*$tab_pitch + $half_tab + $tab_clearance_mm, $x_tab_out + $tab_clearance_mm)
+    endsketch
+    extrude name=CutGussetSlotsB profile=#GussetSlotsB distance=@(-$sheet_thickness_mm) mode=cut panel=#GussetBase
+endpart
+
+// ------------------------------------------------------------
+// 4. Folded Top Roof Panel (Contrasting Slate Powder Coat)
+// ------------------------------------------------------------
+part name=RoofPanel material="PowderCoated" color="#4A5560"
+    .translate = @vector(0, 0, $z_roof)
+
+    sketch name=RoofSketch
+        pline name=RoofOuter closed=true pointlist=[(-$roof_overhang+$relief, -$roof_overhang), ($wall_len+6, -$roof_overhang), ($wall_len+6, $wall_len+6), (-$roof_overhang, $wall_len+6), (-$roof_overhang, -$roof_overhang+$relief), (-$roof_overhang+$relief, -$roof_overhang+$relief)]
+    endsketch
+
+    sheetmetal name=RoofBase profile=#RoofSketch thickness=$sheet_thickness_mm density=7850
+
+    flange name=RoofSkirtA parent=#RoofBase edge="faces.top[0].edges.left[0]" length=$roof_skirt_len angle=90 radius=$bend_r direction="down" kfactor=$k_factor
+    flange name=RoofSkirtB parent=#RoofBase edge="faces.top[0].edges.front[0]" length=$roof_skirt_len angle=90 radius=$bend_r direction="down" kfactor=$k_factor
+
+    sketch name=RoofSlotsA
+        rect mode=2p qty=$tab_count p1=($x_tab_in - $tab_clearance_mm, $span_start + ($index - 0.5)*$tab_pitch - $half_tab - $tab_clearance_mm) p2=($x_tab_out + $tab_clearance_mm, $span_start + ($index - 0.5)*$tab_pitch + $half_tab + $tab_clearance_mm)
+    endsketch
+    extrude name=CutRoofSlotsA profile=#RoofSlotsA distance=@(-$sheet_thickness_mm) mode=cut panel=#RoofBase
+
+    sketch name=RoofSlotsB
+        rect mode=2p qty=$tab_count p1=($span_start + ($index - 0.5)*$tab_pitch - $half_tab - $tab_clearance_mm, $x_tab_in - $tab_clearance_mm) p2=($span_start + ($index - 0.5)*$tab_pitch + $half_tab + $tab_clearance_mm, $x_tab_out + $tab_clearance_mm)
+    endsketch
+    extrude name=CutRoofSlotsB profile=#RoofSlotsB distance=@(-$sheet_thickness_mm) mode=cut panel=#RoofBase
+endpart
