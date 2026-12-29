@@ -2455,6 +2455,16 @@
       "featureOrder": null
     },
     "gc-df55a88ccf8d5029504caf6a7cf91b75": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/gc-df55a88ccf8d5029504caf6a7cf91b75-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/gc-df55a88ccf8d5029504caf6a7cf91b75-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T10:59:02.3420073+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/gc-df55a88ccf8d5029504caf6a7cf91b75-r001.fclpres",
       "env": "Assy",
       "name": "Parametric Swiveling Pillar Jib Crane and Trolley Assembly",
       "description": "Move the rolling trolley from 450 to 1350 mm on a 1.8 m jib. Explore the collar, tie rod, end stops and clevis at a fixed 30 degree swivel angle. Concept layout only, with no hoist drive, load rating or structural verification.",

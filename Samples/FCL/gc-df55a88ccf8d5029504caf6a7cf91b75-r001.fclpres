@@ -1,0 +1,9 @@
+#Env Pres
+#refer "gc-df55a88ccf8d5029504caf6a7cf91b75-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Extend mode=parallel
+explode target=#ParametricSwivelingPillarJibCraneAndTrolleyAssembly.TravelingTrolley direction=((0.8660254,0.5,0)) distance=900 duration=2.5
+endstep
+step name=Return mode=parallel
+explode target=#ParametricSwivelingPillarJibCraneAndTrolleyAssembly.TravelingTrolley direction=((0.8660254,0.5,0)) distance=-900 duration=2.5
+endstep
