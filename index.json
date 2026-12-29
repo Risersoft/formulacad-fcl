@@ -3779,9 +3779,10 @@
       ],
       "videos": [
         {
-          "file": "Samples/FCL/.formulacad/se-62886-r001.fclasm/video.mp4",
-          "animationType": "automatic",
-          "publishedOn": "2026-12-29T21:08:33.4110524+00:00",
+          "file": "Samples/FCL/.formulacad/se-62886-r001.fclasm/video-4b1b8b52c533228274b2ba7a68703ccc6596ac35907ba764b397639717d0b202.mp4",
+          "presentation": "Samples/FCL/se-62886-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T21:13:14.0067763+00:00",
           "duration": 6
         }
       ],
