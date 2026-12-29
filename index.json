@@ -378,7 +378,7 @@
       ],
       "env": "Assy",
       "name": "Virtual Pivot Monitor Tilt",
-      "description": "Parametric monitor mount concept with a 200 × 200 mm VESA plate and two pins following a curved guide centred on the lower rear edge. Shown at 20° tilt.",
+      "description": "Parametric monitor mount concept with a 200 \u00D7 200 mm VESA plate and two pins following a curved guide centred on the lower rear edge. Shown at 20\u00B0 tilt.",
       "markdown": null,
       "file": "Samples/FCL/virtual-pivot-monitor-tilt-materials.fclasm",
       "build": null,
@@ -1589,6 +1589,13 @@
           "duration": 6
         }
       ],
+      "tweets": [
+        {
+          "id": "2137980794794918283",
+          "url": "https://x.com/i/web/status/2137980794794918283",
+          "publishedOn": "2026-12-29T18:35:18.1886998+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Two-Bend Cable Guard",
       "description": "A cable guard formed from a base, upright and return. The second flange uses an edge of the first. Adjust the height and cover reach separately.",
@@ -1940,7 +1947,7 @@
           "file": "Samples/FCL/.formulacad/ib-b1f35b1fefc864e776a55be3abaca0e6-finish-r002.fclasm/video-a77a5a48c5ead1eec6ae2937731b31e460d44aa1a71dd906375b8e7b46f7a111.mp4",
           "presentation": "Samples/FCL/ib-b1f35b1fefc864e776a55be3abaca0e6-finish-r002.fclpres",
           "animationType": "presentation",
-          "publishedOn": "2026-12-29T12:16:31.415310+00:00",
+          "publishedOn": "2026-12-29T12:16:31.41531+00:00",
           "duration": 6
         }
       ],
@@ -2817,7 +2824,7 @@
     "x-2136948721430491484": {
       "env": "Assy",
       "name": "Parametric Open-Display Bottle and Drawer Cabinet Assembly",
-      "description": "Explore an 840 ├ù 420 ├ù 1360 mm walnut display cabinet with bottle cubbies, stemware rails and a pull-out drawer. Vary the door swing and drawer extension independently. Simplified hardware for layout studies only. Load capacity and tip stability are unverified.",
+      "description": "Explore an 840 \u251C\u00F9 420 \u251C\u00F9 1360 mm walnut display cabinet with bottle cubbies, stemware rails and a pull-out drawer. Vary the door swing and drawer extension independently. Simplified hardware for layout studies only. Load capacity and tip stability are unverified.",
       "markdown": null,
       "file": "Samples/FCL/x-2136948721430491484-r002.fclasm",
       "build": null,
@@ -3142,7 +3149,7 @@
           "file": "Samples/FCL/.formulacad/se-25877-r001.fclasm/video-d1cff338c3b6df139a3f53fc6edfdbffbb785bfd0e0db6a2749d6916bd9b54cd.mp4",
           "presentation": "Samples/FCL/se-25877-r001.fclpres",
           "animationType": "presentation",
-          "publishedOn": "2026-12-29T12:16:32.941700+00:00",
+          "publishedOn": "2026-12-29T12:16:32.9417+00:00",
           "duration": 5
         }
       ],
@@ -3502,12 +3509,13 @@
       "videos": [
         {
           "file": "Samples/FCL/.formulacad/x-2133242670835237319-r001.fclasm/video-aedcc973d204ec75f1e3f56a6af37a9f7a78d36938ac74d4681afaa439f1903a.mp4",
+          "presentation": "Samples/FCL/x-2133242670835237319-r001.fclpres",
           "animationType": "presentation",
           "publishedOn": "2026-12-29T12:16:33.701565+00:00",
-          "duration": 5,
-          "presentation": "Samples/FCL/x-2133242670835237319-r001.fclpres"
+          "duration": 5
         }
       ],
+      "presentation": "Samples/FCL/x-2133242670835237319-r001.fclpres",
       "env": "Assy",
       "name": "Parametric Articulated Folded-Shade Desk Lamp Assembly",
       "description": "Move the articulated desk lamp from a reading position to a low task position. The vented shade uses four folded flanges around a diffuser. This is a reach study with simplified joints. Balance, wiring and heat dissipation are untested.",
@@ -3527,19 +3535,19 @@
       "publishedAt": "2026-12-29T04:45:12.6509515+00:00",
       "sortOrder": null,
       "series": "consumer",
-      "featureOrder": null,
-      "presentation": "Samples/FCL/x-2133242670835237319-r001.fclpres"
+      "featureOrder": null
     },
     "x-2135840265789190632": {
       "videos": [
         {
           "file": "Samples/FCL/.formulacad/x-2135840265789190632-r001.fclasm/video-5db7a7fd69008fbf40f475477503b978ff3468cd3b4c4df9f5480efadb4209a6.mp4",
+          "presentation": "Samples/FCL/x-2135840265789190632-r001.fclpres",
           "animationType": "presentation",
           "publishedOn": "2026-12-29T11:59:45.902404+00:00",
-          "duration": 6,
-          "presentation": "Samples/FCL/x-2135840265789190632-r001.fclpres"
+          "duration": 6
         }
       ],
+      "presentation": "Samples/FCL/x-2135840265789190632-r001.fclpres",
       "env": "Assy",
       "name": "Parametric Benchtop Tablet and PCB Inspection Stand Assembly",
       "description": "Tilt the tablet cradle above the PCB reference bed and adjust the four brass pins along the slots. Compare 25 and 60 degree poses. Simplified stand geometry only, without a tablet, optics or load verification.",
@@ -3559,8 +3567,7 @@
       "publishedAt": "2026-12-29T04:50:39.931345+00:00",
       "sortOrder": null,
       "series": "consumer",
-      "featureOrder": null,
-      "presentation": "Samples/FCL/x-2135840265789190632-r001.fclpres"
+      "featureOrder": null
     },
     "x-2137206844263395341": {
       "videos": [
@@ -3575,7 +3582,7 @@
       "presentation": "Samples/FCL/x-2137206844263395341-r002.fclpres",
       "env": "Assy",
       "name": "Parametric Cross-Plane V8 Crankshaft and Dual-Bank Cutaway Assembly",
-      "description": "Create a multi-component Assembly featuring a cutaway cast-aluminum 90-degree V8 cylinder block, a stepped steel cross-plane crankshaft with four crankpins phased at 0, 90, 270, and 180 degrees plus counterweights, eight steel connecting rods, and eight crowned aluminum pistons arranged across left and right banks at +/-45 degrees. Drive all eight piston strokes and connecting-rod swing angles simultaneously from a single crank_angle_deg parameter and bore/stroke formulas using exact slider-crank trigonometry, with sketch-based counterweight and rod I-beam profiles. Illustrative kinematic geometry only, omitting bearings, fasteners, combustion loads, and dynamic balancing.",
+      "description": "Create a multi-component Assembly featuring a cutaway cast-aluminum 90-degree V8 cylinder block, a stepped steel cross-plane crankshaft with four crankpins phased at 0, 90, 270, and 180 degrees plus counterweights, eight steel connecting rods, and eight crowned aluminum pistons arranged across left and right banks at \u002B/-45 degrees. Drive all eight piston strokes and connecting-rod swing angles simultaneously from a single crank_angle_deg parameter and bore/stroke formulas using exact slider-crank trigonometry, with sketch-based counterweight and rod I-beam profiles. Illustrative kinematic geometry only, omitting bearings, fasteners, combustion loads, and dynamic balancing.",
       "markdown": null,
       "file": "Samples/FCL/x-2137206844263395341-r002.fclasm",
       "build": null,
