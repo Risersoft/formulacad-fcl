@@ -1,0 +1,890 @@
+#Env Assembly
+
+// ============================================================================
+// Sculptural Asymmetric Twin-Ribbon Bypass Bangle (60 x 50 mm Inner Ellipse)
+// Visual & Kinematic Concept Study — Polished WhiteGold, Platinum, Ruby & Diamond
+// ============================================================================
+
+param wristMajor:number=60 input=true name="Wrist Major Axis" group="Wrist Sizing" unit="mm" min=50 max=75 step=1
+param wristMinor:number=50 input=true name="Wrist Minor Axis" group="Wrist Sizing" unit="mm" min=40 max=65 step=1
+param bandThk:number=3.4 input=true name="Nominal Band Thickness" group="Band Profile" unit="mm" min=2.8 max=4.5 step=0.1
+param bandWidth:number=5.4 input=true name="Lower Band Width" group="Band Profile" unit="mm" min=4.5 max=7.0 step=0.1
+param terminalSpan:number=11.0 input=true name="Bypass Terminal Span" group="Band Profile" unit="mm" min=9.0 max=14.0 step=0.5
+param pinDia:number=1.4 input=true name="Hinge Pin Diameter" group="Hinge & Clasp" unit="mm" min=1.0 max=2.0 step=0.1
+param pinClearance:number=0.12 input=true name="Hinge Radial Clearance" group="Hinge & Clasp" unit="mm" min=0.06 max=0.25 step=0.02
+param rubyLength:number=8.0 input=true name="Ruby Major Length" group="Gemstones" unit="mm" min=6.0 max=10.0 step=0.5
+param rubyWidth:number=6.0 input=true name="Ruby Minor Width" group="Gemstones" unit="mm" min=4.5 max=8.0 step=0.5
+param accentMaxDia:number=1.8 input=true name="Max Accent Diamond Dia" group="Gemstones" unit="mm" min=1.2 max=2.4 step=0.1
+
+// Derived Master Geometry
+params rxIn=@($wristMajor / 2), ryIn=@($wristMinor / 2)
+params rxOut=@($rxIn + $bandThk), ryOut=@($ryIn + $bandThk)
+params rxMid=@($rxIn + $bandThk / 2), ryMid=@($ryIn + $bandThk / 2)
+params pinR=@($pinDia / 2), boreR=@($pinDia / 2 + $pinClearance)
+params hingeX=@(-$rxIn - 2.0), claspX=@($rxIn + $bandThk / 2)
+params knuckleR=1.9, knuckleGap=0.10
+params ribbonW=3.2
+params zTip=@(($terminalSpan - $ribbonW) / 2)
+params xTip=@($rxMid * @CosDeg(68))
+params tanA=@($zTip / ($xTip + $rxMid))
+params cosA=@(1 / @Sqrt(1 + $tanA * $tanA))
+params sinA=@($tanA * $cosA)
+params rubyRx=@($rubyLength / 2), rubyRz=@($rubyWidth / 2)
+params crownY=@($ryMid)
+
+// ----------------------------------------------------------------------------
+// 1. STATIONARY LOWER HALF-HOOP (with Integral 2 Outer Knuckles & Clasp Box)
+// ----------------------------------------------------------------------------
+assembly name=Bangle
+    .rz = 180
+part name=LowerHoop material="WhiteGold"
+    // Smooth 4-deg closed elliptical lower half-hoop (t = 186 to 354 deg)
+    sketch name=LowerBandProfile on=@Plane(((0,0,1)), (0,0,-$bandWidth/2), ((1,0,0)))
+        pline closed=true pointlist=[
+            ($rxOut*@CosDeg(186), $ryOut*@SinDeg(186)),
+            ($rxOut*@CosDeg(190), $ryOut*@SinDeg(190)),
+            ($rxOut*@CosDeg(194), $ryOut*@SinDeg(194)),
+            ($rxOut*@CosDeg(198), $ryOut*@SinDeg(198)),
+            ($rxOut*@CosDeg(202), $ryOut*@SinDeg(202)),
+            ($rxOut*@CosDeg(206), $ryOut*@SinDeg(206)),
+            ($rxOut*@CosDeg(210), $ryOut*@SinDeg(210)),
+            ($rxOut*@CosDeg(214), $ryOut*@SinDeg(214)),
+            ($rxOut*@CosDeg(218), $ryOut*@SinDeg(218)),
+            ($rxOut*@CosDeg(222), $ryOut*@SinDeg(222)),
+            ($rxOut*@CosDeg(226), $ryOut*@SinDeg(226)),
+            ($rxOut*@CosDeg(230), $ryOut*@SinDeg(230)),
+            ($rxOut*@CosDeg(234), $ryOut*@SinDeg(234)),
+            ($rxOut*@CosDeg(238), $ryOut*@SinDeg(238)),
+            ($rxOut*@CosDeg(242), $ryOut*@SinDeg(242)),
+            ($rxOut*@CosDeg(246), $ryOut*@SinDeg(246)),
+            ($rxOut*@CosDeg(250), $ryOut*@SinDeg(250)),
+            ($rxOut*@CosDeg(254), $ryOut*@SinDeg(254)),
+            ($rxOut*@CosDeg(258), $ryOut*@SinDeg(258)),
+            ($rxOut*@CosDeg(262), $ryOut*@SinDeg(262)),
+            ($rxOut*@CosDeg(266), $ryOut*@SinDeg(266)),
+            ($rxOut*@CosDeg(270), $ryOut*@SinDeg(270)),
+            ($rxOut*@CosDeg(274), $ryOut*@SinDeg(274)),
+            ($rxOut*@CosDeg(278), $ryOut*@SinDeg(278)),
+            ($rxOut*@CosDeg(282), $ryOut*@SinDeg(282)),
+            ($rxOut*@CosDeg(286), $ryOut*@SinDeg(286)),
+            ($rxOut*@CosDeg(290), $ryOut*@SinDeg(290)),
+            ($rxOut*@CosDeg(294), $ryOut*@SinDeg(294)),
+            ($rxOut*@CosDeg(298), $ryOut*@SinDeg(298)),
+            ($rxOut*@CosDeg(302), $ryOut*@SinDeg(302)),
+            ($rxOut*@CosDeg(306), $ryOut*@SinDeg(306)),
+            ($rxOut*@CosDeg(310), $ryOut*@SinDeg(310)),
+            ($rxOut*@CosDeg(314), $ryOut*@SinDeg(314)),
+            ($rxOut*@CosDeg(318), $ryOut*@SinDeg(318)),
+            ($rxOut*@CosDeg(322), $ryOut*@SinDeg(322)),
+            ($rxOut*@CosDeg(326), $ryOut*@SinDeg(326)),
+            ($rxOut*@CosDeg(330), $ryOut*@SinDeg(330)),
+            ($rxOut*@CosDeg(334), $ryOut*@SinDeg(334)),
+            ($rxOut*@CosDeg(338), $ryOut*@SinDeg(338)),
+            ($rxOut*@CosDeg(342), $ryOut*@SinDeg(342)),
+            ($rxOut*@CosDeg(346), $ryOut*@SinDeg(346)),
+            ($rxOut*@CosDeg(350), $ryOut*@SinDeg(350)),
+            ($rxOut*@CosDeg(354), $ryOut*@SinDeg(354)),
+            ($rxIn*@CosDeg(354), $ryIn*@SinDeg(354)),
+            ($rxIn*@CosDeg(350), $ryIn*@SinDeg(350)),
+            ($rxIn*@CosDeg(346), $ryIn*@SinDeg(346)),
+            ($rxIn*@CosDeg(342), $ryIn*@SinDeg(342)),
+            ($rxIn*@CosDeg(338), $ryIn*@SinDeg(338)),
+            ($rxIn*@CosDeg(334), $ryIn*@SinDeg(334)),
+            ($rxIn*@CosDeg(330), $ryIn*@SinDeg(330)),
+            ($rxIn*@CosDeg(326), $ryIn*@SinDeg(326)),
+            ($rxIn*@CosDeg(322), $ryIn*@SinDeg(322)),
+            ($rxIn*@CosDeg(318), $ryIn*@SinDeg(318)),
+            ($rxIn*@CosDeg(314), $ryIn*@SinDeg(314)),
+            ($rxIn*@CosDeg(310), $ryIn*@SinDeg(310)),
+            ($rxIn*@CosDeg(306), $ryIn*@SinDeg(306)),
+            ($rxIn*@CosDeg(302), $ryIn*@SinDeg(302)),
+            ($rxIn*@CosDeg(298), $ryIn*@SinDeg(298)),
+            ($rxIn*@CosDeg(294), $ryIn*@SinDeg(294)),
+            ($rxIn*@CosDeg(290), $ryIn*@SinDeg(290)),
+            ($rxIn*@CosDeg(286), $ryIn*@SinDeg(286)),
+            ($rxIn*@CosDeg(282), $ryIn*@SinDeg(282)),
+            ($rxIn*@CosDeg(278), $ryIn*@SinDeg(278)),
+            ($rxIn*@CosDeg(274), $ryIn*@SinDeg(274)),
+            ($rxIn*@CosDeg(270), $ryIn*@SinDeg(270)),
+            ($rxIn*@CosDeg(266), $ryIn*@SinDeg(266)),
+            ($rxIn*@CosDeg(262), $ryIn*@SinDeg(262)),
+            ($rxIn*@CosDeg(258), $ryIn*@SinDeg(258)),
+            ($rxIn*@CosDeg(254), $ryIn*@SinDeg(254)),
+            ($rxIn*@CosDeg(250), $ryIn*@SinDeg(250)),
+            ($rxIn*@CosDeg(246), $ryIn*@SinDeg(246)),
+            ($rxIn*@CosDeg(242), $ryIn*@SinDeg(242)),
+            ($rxIn*@CosDeg(238), $ryIn*@SinDeg(238)),
+            ($rxIn*@CosDeg(234), $ryIn*@SinDeg(234)),
+            ($rxIn*@CosDeg(230), $ryIn*@SinDeg(230)),
+            ($rxIn*@CosDeg(226), $ryIn*@SinDeg(226)),
+            ($rxIn*@CosDeg(222), $ryIn*@SinDeg(222)),
+            ($rxIn*@CosDeg(218), $ryIn*@SinDeg(218)),
+            ($rxIn*@CosDeg(214), $ryIn*@SinDeg(214)),
+            ($rxIn*@CosDeg(210), $ryIn*@SinDeg(210)),
+            ($rxIn*@CosDeg(206), $ryIn*@SinDeg(206)),
+            ($rxIn*@CosDeg(202), $ryIn*@SinDeg(202)),
+            ($rxIn*@CosDeg(198), $ryIn*@SinDeg(198)),
+            ($rxIn*@CosDeg(194), $ryIn*@SinDeg(194)),
+            ($rxIn*@CosDeg(190), $ryIn*@SinDeg(190)),
+            ($rxIn*@CosDeg(186), $ryIn*@SinDeg(186))
+        ]
+    endsketch
+    extrude name=LowerBand profile=#LowerBandProfile distance=$bandWidth mode=Add
+
+    // Seamless left hinge shoulder transition
+    sketch name=LHingeShoulder on=@Plane(((0,0,1)), (0,0,-$bandWidth/2), ((1,0,0)))
+        rect mode=2p p1=(-$rxOut, -3.3) p2=(-$rxIn, -1.7) fr=0.2
+    endsketch
+    extrude name=AddLHingeShoulder profile=#LHingeShoulder distance=$bandWidth mode=Add
+
+    // Bottom outer hinge knuckle (Z: -2.7 to -1.0)
+    sketch name=KnuckleBotNeck on=@Plane(((0,0,1)), (0,0,-$bandWidth/2), ((1,0,0)))
+        rect mode=2p p1=(-$rxOut+0.15, -2.4) p2=(-$rxIn-0.15, 0.0)
+    endsketch
+    extrude name=AddKnuckleBotNeck profile=#KnuckleBotNeck distance=@($bandWidth/2 - 0.9 - $knuckleGap) mode=Add
+
+    sketch name=KnuckleBotCyl on=@Plane(((0,0,1)), (0,0,-$bandWidth/2), ((1,0,0)))
+        circle mode=cr c=($hingeX, 0) r=$knuckleR
+    endsketch
+    extrude name=AddKnuckleBotCyl profile=#KnuckleBotCyl distance=@($bandWidth/2 - 0.9 - $knuckleGap) mode=Add
+
+    // Top outer hinge knuckle (Z: +1.0 to +2.7)
+    sketch name=KnuckleTopNeck on=@Plane(((0,0,1)), (0,0,0.9+$knuckleGap), ((1,0,0)))
+        rect mode=2p p1=(-$rxOut+0.15, -2.4) p2=(-$rxIn-0.15, 0.0)
+    endsketch
+    extrude name=AddKnuckleTopNeck profile=#KnuckleTopNeck distance=@($bandWidth/2 - 0.9 - $knuckleGap) mode=Add
+
+    sketch name=KnuckleTopCyl on=@Plane(((0,0,1)), (0,0,0.9+$knuckleGap), ((1,0,0)))
+        circle mode=cr c=($hingeX, 0) r=$knuckleR
+    endsketch
+    extrude name=AddKnuckleTopCyl profile=#KnuckleTopCyl distance=@($bandWidth/2 - 0.9 - $knuckleGap) mode=Add
+
+    // Cut continuous 1.64 mm hinge bore (0.12 mm radial clearance on 1.4 mm pin)
+    sketch name=LowerPinBore on=@Plane(((0,0,1)), (0,0,-$bandWidth/2-0.2), ((1,0,0)))
+        circle mode=cr c=($hingeX, 0) r=$boreR
+    endsketch
+    extrude name=CutLowerPinBore profile=#LowerPinBore distance=@($bandWidth+0.4) mode=cut
+
+    // Right lower box clasp housing
+    sketch name=LowerClaspBody on=@Plane(((0,0,1)), (0,0,-$bandWidth/2), ((1,0,0)))
+        rect mode=2p p1=($rxIn, -3.3) p2=($rxOut, 0.0) fr=0.2
+    endsketch
+    extrude name=AddLowerClaspBody profile=#LowerClaspBody distance=$bandWidth mode=Add
+
+    // Central pocket for notched snap tongue
+    sketch name=TonguePocket on=@Plane(((0,0,1)), (0,0,-1.1), ((1,0,0)))
+        rect mode=2p p1=($rxIn+0.8, -2.4) p2=($rxIn+2.65, 0.2)
+    endsketch
+    extrude name=CutTonguePocket profile=#TonguePocket distance=2.2 mode=cut
+
+    // Side detent catch window on outer clasp wall
+    sketch name=DetentSlot on=@Plane(((0,0,1)), (0,0,-0.9), ((1,0,0)))
+        rect mode=2p p1=($rxIn+2.45, -1.65) p2=($rxOut+0.2, -0.85)
+    endsketch
+    extrude name=CutDetentSlot profile=#DetentSlot distance=1.8 mode=cut
+
+    // Front (+Z) safety catch pivot boss
+    sketch name=SafetyPivotBoss on=@Plane(((0,0,1)), (0,0,$bandWidth/2), ((1,0,0)))
+        circle mode=cr c=($claspX, -2.1) r=0.58
+    endsketch
+    extrude name=AddSafetyPivotBoss profile=#SafetyPivotBoss distance=0.85 mode=Add
+endpart
+
+// ----------------------------------------------------------------------------
+// 2. HINGE PIN (1.40 mm Cylindrical Pin, 0.12 mm Radial Clearance)
+// ----------------------------------------------------------------------------
+part name=HingePin material="Platinum"
+    .translate = (($hingeX, 0, -$bandWidth/2))
+    cylinder r=$pinR h=$bandWidth
+endpart
+
+// ----------------------------------------------------------------------------
+// 3. SIDE SAFETY CATCH (Pivoting C-Hook Latch on Lower Clasp Boss)
+// ----------------------------------------------------------------------------
+part name=SideSafetyCatch material="WhiteGold"
+    sketch name=CatchBody on=@Plane(((0,0,1)), (0,0,$bandWidth/2+0.05), ((1,0,0)))
+        pline closed=true pointlist=[
+            ($claspX-0.95, -2.1),
+            ($claspX-0.65, -2.95),
+            ($claspX+0.95, -2.95),
+            ($claspX+1.45, -1.5),
+            ($claspX+1.45, 2.50),
+            ($claspX-0.55, 2.50),
+            ($claspX-0.55, 1.85),
+            ($claspX+0.70, 1.85),
+            ($claspX+0.70, 0.75),
+            ($claspX-0.45, 0.75),
+            ($claspX-0.45, -1.3),
+            ($claspX-0.95, -1.55)
+        ]
+    endsketch
+    extrude name=ExtrudeCatch profile=#CatchBody distance=0.75 mode=Add
+
+    sketch name=CatchPivotHole on=@Plane(((0,0,1)), (0,0,$bandWidth/2), ((1,0,0)))
+        circle mode=cr c=($claspX, -2.1) r=0.62
+    endsketch
+    extrude name=CutCatchPivotHole profile=#CatchPivotHole distance=0.9 mode=cut
+endpart
+
+// ----------------------------------------------------------------------------
+// 4. ARTICULATED UPPER BYPASS HALF ASSEMBLY (Pivots 35 deg Open on Hinge Pin)
+// ----------------------------------------------------------------------------
+assembly name=UpperHalf
+
+    // 4a. Upper Center Hinge Knuckle & Shoulder
+    part name=UpperHingeKnuckle material="WhiteGold"
+        sketch name=CenterKnuckleCyl on=@Plane(((0,0,1)), (0,0,-0.9), ((1,0,0)))
+            circle mode=cr c=($hingeX, 0) r=$knuckleR
+        endsketch
+        extrude name=AddCenterKnuckle profile=#CenterKnuckleCyl distance=1.8 mode=Add
+
+        sketch name=CenterKnuckleNeck on=@Plane(((0,0,1)), (0,0,-0.9), ((1,0,0)))
+            rect mode=2p p1=(-$rxOut+0.15, 0.0) p2=(-$rxIn-0.15, 2.5)
+        endsketch
+        extrude name=AddCenterNeck profile=#CenterKnuckleNeck distance=1.8 mode=Add
+
+        sketch name=UpperHingeShoulder on=@Plane(((0,0,1)), (0,0,-2.0), ((1,0,0)))
+            rect mode=2p p1=(-$rxOut, 2.1) p2=(-$rxIn, 4.6) fr=0.3
+        endsketch
+        extrude name=AddUpperHingeShoulder profile=#UpperHingeShoulder distance=4.0 mode=Add
+
+        sketch name=UpperPinBore on=@Plane(((0,0,1)), (0,0,-1.1), ((1,0,0)))
+            circle mode=cr c=($hingeX, 0) r=$boreR
+        endsketch
+        extrude name=CutUpperPinBore profile=#UpperPinBore distance=2.2 mode=cut
+    endpart
+
+    // 4b. Upper Clasp Cap & Safety Stud
+    part name=UpperClaspBox material="WhiteGold"
+        sketch name=UClaspBody on=@Plane(((0,0,1)), (0,0,-$bandWidth/2), ((1,0,0)))
+            rect mode=2p p1=($rxIn, 0.0) p2=($rxOut, 4.6) fr=0.2
+        endsketch
+        extrude name=AddUClaspBody profile=#UClaspBody distance=$bandWidth mode=Add
+
+        sketch name=UClaspSlot on=@Plane(((0,0,1)), (0,0,-1.1), ((1,0,0)))
+            rect mode=2p p1=($rxIn+0.8, -0.1) p2=($rxOut+0.2, 1.4)
+        endsketch
+        extrude name=CutUClaspSlot profile=#UClaspSlot distance=2.2 mode=cut
+
+        sketch name=UpperCatchStud on=@Plane(((0,0,1)), (0,0,$bandWidth/2), ((1,0,0)))
+            circle mode=cr c=($claspX, 1.3) r=0.52
+        endsketch
+        extrude name=AddUpperCatchStud profile=#UpperCatchStud distance=0.85 mode=Add
+    endpart
+
+    // 4c. Notched Snap Tongue (Spring-Flex Platinum Catch)
+    part name=SnapTongue material="Platinum"
+        sketch name=TongueShape on=@Plane(((0,0,1)), (0,0,-0.95), ((1,0,0)))
+            pline closed=true pointlist=[
+                ($rxIn+1.0, 1.2),
+                ($rxIn+1.0, -2.15),
+                ($rxIn+2.20, -2.15),
+                ($rxIn+2.60, -1.35),
+                ($rxIn+2.30, -1.10),
+                ($rxIn+2.30, 0.25),
+                ($rxOut+0.50, 0.25),
+                ($rxOut+0.50, 1.2)
+            ]
+        endsketch
+        extrude name=ExtrudeTongue profile=#TongueShape distance=1.9 mode=Add
+
+        sketch name=TongueSpringRelief on=@Plane(((0,0,1)), (0,0,-1.05), ((1,0,0)))
+            rect mode=2p p1=($rxIn+1.45, -1.75) p2=($rxIn+1.90, 0.5)
+        endsketch
+        extrude name=CutSpringRelief profile=#TongueSpringRelief distance=2.1 mode=cut
+    endpart
+
+    // 4d. Left Sweeping Bypass Ribbon (+Z Tilted Plane to +5.5 mm Outer Edge, 6 Pockets)
+    part name=LeftBypassRibbon material="WhiteGold"
+        params t1=96.0, d1=$accentMaxDia, z1=@(($rxMid*@CosDeg($t1)+$rxMid)*$tanA), nx1=@($ryMid*@CosDeg($t1)), ny1=@($rxMid*@SinDeg($t1)), nl1=@Sqrt($nx1*$nx1+$ny1*$ny1), ux1=@($nx1/$nl1), uy1=@($ny1/$nl1)
+        params t2=101.5, d2=@($accentMaxDia-0.10), z2=@(($rxMid*@CosDeg($t2)+$rxMid)*$tanA), nx2=@($ryMid*@CosDeg($t2)), ny2=@($rxMid*@SinDeg($t2)), nl2=@Sqrt($nx2*$nx2+$ny2*$ny2), ux2=@($nx2/$nl2), uy2=@($ny2/$nl2)
+        params t3=107.0, d3=@($accentMaxDia-0.20), z3=@(($rxMid*@CosDeg($t3)+$rxMid)*$tanA), nx3=@($ryMid*@CosDeg($t3)), ny3=@($rxMid*@SinDeg($t3)), nl3=@Sqrt($nx3*$nx3+$ny3*$ny3), ux3=@($nx3/$nl3), uy3=@($ny3/$nl3)
+        params t4=112.5, d4=@($accentMaxDia-0.30), z4=@(($rxMid*@CosDeg($t4)+$rxMid)*$tanA), nx4=@($ryMid*@CosDeg($t4)), ny4=@($rxMid*@SinDeg($t4)), nl4=@Sqrt($nx4*$nx4+$ny4*$ny4), ux4=@($nx4/$nl4), uy4=@($ny4/$nl4)
+        params t5=118.0, d5=@($accentMaxDia-0.40), z5=@(($rxMid*@CosDeg($t5)+$rxMid)*$tanA), nx5=@($ryMid*@CosDeg($t5)), ny5=@($rxMid*@SinDeg($t5)), nl5=@Sqrt($nx5*$nx5+$ny5*$ny5), ux5=@($nx5/$nl5), uy5=@($ny5/$nl5)
+        params t6=123.5, d6=@($accentMaxDia-0.50), z6=@(($rxMid*@CosDeg($t6)+$rxMid)*$tanA), nx6=@($ryMid*@CosDeg($t6)), ny6=@($rxMid*@SinDeg($t6)), nl6=@Sqrt($nx6*$nx6+$ny6*$ny6), ux6=@($nx6/$nl6), uy6=@($ny6/$nl6)
+
+        sketch name=LeftRibProfile on=@Plane(((-$sinA, 0, $cosA)), (-$rxMid + ($ribbonW/2)*$sinA, 0, -($ribbonW/2)*$cosA), (($cosA, 0, $sinA)))
+            pline closed=true pointlist=[
+                (($rxOut*@CosDeg(173)+$rxMid)/$cosA, $ryOut*@SinDeg(173)),
+                (($rxOut*@CosDeg(170)+$rxMid)/$cosA, $ryOut*@SinDeg(170)),
+                (($rxOut*@CosDeg(167)+$rxMid)/$cosA, $ryOut*@SinDeg(167)),
+                (($rxOut*@CosDeg(164)+$rxMid)/$cosA, $ryOut*@SinDeg(164)),
+                (($rxOut*@CosDeg(161)+$rxMid)/$cosA, $ryOut*@SinDeg(161)),
+                (($rxOut*@CosDeg(158)+$rxMid)/$cosA, $ryOut*@SinDeg(158)),
+                (($rxOut*@CosDeg(155)+$rxMid)/$cosA, $ryOut*@SinDeg(155)),
+                (($rxOut*@CosDeg(152)+$rxMid)/$cosA, $ryOut*@SinDeg(152)),
+                (($rxOut*@CosDeg(149)+$rxMid)/$cosA, $ryOut*@SinDeg(149)),
+                (($rxOut*@CosDeg(146)+$rxMid)/$cosA, $ryOut*@SinDeg(146)),
+                (($rxOut*@CosDeg(143)+$rxMid)/$cosA, $ryOut*@SinDeg(143)),
+                (($rxOut*@CosDeg(140)+$rxMid)/$cosA, $ryOut*@SinDeg(140)),
+                (($rxOut*@CosDeg(137)+$rxMid)/$cosA, $ryOut*@SinDeg(137)),
+                (($rxOut*@CosDeg(134)+$rxMid)/$cosA, $ryOut*@SinDeg(134)),
+                (($rxOut*@CosDeg(131)+$rxMid)/$cosA, $ryOut*@SinDeg(131)),
+                (($rxOut*@CosDeg(128)+$rxMid)/$cosA, $ryOut*@SinDeg(128)),
+                (($rxOut*@CosDeg(125)+$rxMid)/$cosA, $ryOut*@SinDeg(125)),
+                (($rxOut*@CosDeg(122)+$rxMid)/$cosA, $ryOut*@SinDeg(122)),
+                (($rxOut*@CosDeg(119)+$rxMid)/$cosA, $ryOut*@SinDeg(119)),
+                (($rxOut*@CosDeg(116)+$rxMid)/$cosA, $ryOut*@SinDeg(116)),
+                (($rxOut*@CosDeg(113)+$rxMid)/$cosA, $ryOut*@SinDeg(113)),
+                (($rxOut*@CosDeg(110)+$rxMid)/$cosA, $ryOut*@SinDeg(110)),
+                (($rxOut*@CosDeg(107)+$rxMid)/$cosA, $ryOut*@SinDeg(107)),
+                (($rxOut*@CosDeg(104)+$rxMid)/$cosA, $ryOut*@SinDeg(104)),
+                (($rxOut*@CosDeg(101)+$rxMid)/$cosA, $ryOut*@SinDeg(101)),
+                (($rxOut*@CosDeg(98)+$rxMid)/$cosA, $ryOut*@SinDeg(98)),
+                (($rxOut*@CosDeg(95)+$rxMid)/$cosA, $ryOut*@SinDeg(95)),
+                (($rxOut*@CosDeg(92)+$rxMid)/$cosA, $ryOut*@SinDeg(92)),
+                (($rxOut*@CosDeg(89)+$rxMid)/$cosA, $ryOut*@SinDeg(89)),
+                (($rxOut*@CosDeg(86)+$rxMid)/$cosA, $ryOut*@SinDeg(86)),
+                (($rxOut*@CosDeg(83)+$rxMid)/$cosA, $ryOut*@SinDeg(83)),
+                (($rxOut*@CosDeg(80)+$rxMid)/$cosA, $ryOut*@SinDeg(80)),
+                (($rxOut*@CosDeg(77)+$rxMid)/$cosA, $ryOut*@SinDeg(77)),
+                (($rxOut*@CosDeg(74)+$rxMid)/$cosA, $ryOut*@SinDeg(74)),
+                ((($rxIn+3.1)*@CosDeg(71)+$rxMid)/$cosA, ($ryIn+3.1)*@SinDeg(71)),
+                ((($rxIn+2.3)*@CosDeg(68)+$rxMid)/$cosA, ($ryIn+2.3)*@SinDeg(68)),
+                ((($rxIn+1.4)*@CosDeg(65.5)+$rxMid)/$cosA, ($ryIn+1.4)*@SinDeg(65.5)),
+                ((($rxIn+0.5)*@CosDeg(68)+$rxMid)/$cosA, ($ryIn+0.5)*@SinDeg(68)),
+                ((($rxIn+0.1)*@CosDeg(71)+$rxMid)/$cosA, ($ryIn+0.1)*@SinDeg(71)),
+                (($rxIn*@CosDeg(74)+$rxMid)/$cosA, $ryIn*@SinDeg(74)),
+                (($rxIn*@CosDeg(77)+$rxMid)/$cosA, $ryIn*@SinDeg(77)),
+                (($rxIn*@CosDeg(80)+$rxMid)/$cosA, $ryIn*@SinDeg(80)),
+                (($rxIn*@CosDeg(83)+$rxMid)/$cosA, $ryIn*@SinDeg(83)),
+                (($rxIn*@CosDeg(86)+$rxMid)/$cosA, $ryIn*@SinDeg(86)),
+                (($rxIn*@CosDeg(89)+$rxMid)/$cosA, $ryIn*@SinDeg(89)),
+                (($rxIn*@CosDeg(92)+$rxMid)/$cosA, $ryIn*@SinDeg(92)),
+                (($rxIn*@CosDeg(95)+$rxMid)/$cosA, $ryIn*@SinDeg(95)),
+                (($rxIn*@CosDeg(98)+$rxMid)/$cosA, $ryIn*@SinDeg(98)),
+                (($rxIn*@CosDeg(101)+$rxMid)/$cosA, $ryIn*@SinDeg(101)),
+                (($rxIn*@CosDeg(104)+$rxMid)/$cosA, $ryIn*@SinDeg(104)),
+                (($rxIn*@CosDeg(107)+$rxMid)/$cosA, $ryIn*@SinDeg(107)),
+                (($rxIn*@CosDeg(110)+$rxMid)/$cosA, $ryIn*@SinDeg(110)),
+                (($rxIn*@CosDeg(113)+$rxMid)/$cosA, $ryIn*@SinDeg(113)),
+                (($rxIn*@CosDeg(116)+$rxMid)/$cosA, $ryIn*@SinDeg(116)),
+                (($rxIn*@CosDeg(119)+$rxMid)/$cosA, $ryIn*@SinDeg(119)),
+                (($rxIn*@CosDeg(122)+$rxMid)/$cosA, $ryIn*@SinDeg(122)),
+                (($rxIn*@CosDeg(125)+$rxMid)/$cosA, $ryIn*@SinDeg(125)),
+                (($rxIn*@CosDeg(128)+$rxMid)/$cosA, $ryIn*@SinDeg(128)),
+                (($rxIn*@CosDeg(131)+$rxMid)/$cosA, $ryIn*@SinDeg(131)),
+                (($rxIn*@CosDeg(134)+$rxMid)/$cosA, $ryIn*@SinDeg(134)),
+                (($rxIn*@CosDeg(137)+$rxMid)/$cosA, $ryIn*@SinDeg(137)),
+                (($rxIn*@CosDeg(140)+$rxMid)/$cosA, $ryIn*@SinDeg(140)),
+                (($rxIn*@CosDeg(143)+$rxMid)/$cosA, $ryIn*@SinDeg(143)),
+                (($rxIn*@CosDeg(146)+$rxMid)/$cosA, $ryIn*@SinDeg(146)),
+                (($rxIn*@CosDeg(149)+$rxMid)/$cosA, $ryIn*@SinDeg(149)),
+                (($rxIn*@CosDeg(152)+$rxMid)/$cosA, $ryIn*@SinDeg(152)),
+                (($rxIn*@CosDeg(155)+$rxMid)/$cosA, $ryIn*@SinDeg(155)),
+                (($rxIn*@CosDeg(158)+$rxMid)/$cosA, $ryIn*@SinDeg(158)),
+                (($rxIn*@CosDeg(161)+$rxMid)/$cosA, $ryIn*@SinDeg(161)),
+                (($rxIn*@CosDeg(164)+$rxMid)/$cosA, $ryIn*@SinDeg(164)),
+                (($rxIn*@CosDeg(167)+$rxMid)/$cosA, $ryIn*@SinDeg(167)),
+                (($rxIn*@CosDeg(170)+$rxMid)/$cosA, $ryIn*@SinDeg(170)),
+                (($rxIn*@CosDeg(173)+$rxMid)/$cosA, $ryIn*@SinDeg(173))
+            ]
+        endsketch
+        extrude name=LeftRibSolid profile=#LeftRibProfile distance=$ribbonW mode=Add
+
+        // 6 Graded Bead-Set Channel Pockets along Left Shoulder
+        sketch name=LChan1 on=@Plane(((-$ux1,-$uy1,0)), ($rxMid*@CosDeg($t1)+($bandThk/2+0.4)*$ux1, $ryMid*@SinDeg($t1)+($bandThk/2+0.4)*$uy1, $z1), ((0,0,1)))
+            rect mode=plw p1=(-($d1+0.35)/2, -1.075) length=@($d1+0.35) width=2.15 fr=0.4
+        endsketch
+        extrude name=CutLChan1 profile=#LChan1 distance=0.95 mode=cut
+        sketch name=LSeat1 on=@Plane(((-$ux1,-$uy1,0)), ($rxMid*@CosDeg($t1)+($bandThk/2+0.4)*$ux1, $ryMid*@SinDeg($t1)+($bandThk/2+0.4)*$uy1, $z1), ((0,0,1)))
+            circle mode=cr c=(0,0) r=@($d1/2+0.08)
+        endsketch
+        extrude name=CutLSeat1 profile=#LSeat1 distance=1.40 mode=cut
+
+        sketch name=LChan2 on=@Plane(((-$ux2,-$uy2,0)), ($rxMid*@CosDeg($t2)+($bandThk/2+0.4)*$ux2, $ryMid*@SinDeg($t2)+($bandThk/2+0.4)*$uy2, $z2), ((0,0,1)))
+            rect mode=plw p1=(-($d2+0.35)/2, -1.075) length=@($d2+0.35) width=2.15 fr=0.4
+        endsketch
+        extrude name=CutLChan2 profile=#LChan2 distance=0.95 mode=cut
+        sketch name=LSeat2 on=@Plane(((-$ux2,-$uy2,0)), ($rxMid*@CosDeg($t2)+($bandThk/2+0.4)*$ux2, $ryMid*@SinDeg($t2)+($bandThk/2+0.4)*$uy2, $z2), ((0,0,1)))
+            circle mode=cr c=(0,0) r=@($d2/2+0.08)
+        endsketch
+        extrude name=CutLSeat2 profile=#LSeat2 distance=1.40 mode=cut
+
+        sketch name=LChan3 on=@Plane(((-$ux3,-$uy3,0)), ($rxMid*@CosDeg($t3)+($bandThk/2+0.4)*$ux3, $ryMid*@SinDeg($t3)+($bandThk/2+0.4)*$uy3, $z3), ((0,0,1)))
+            rect mode=plw p1=(-($d3+0.35)/2, -1.075) length=@($d3+0.35) width=2.15 fr=0.4
+        endsketch
+        extrude name=CutLChan3 profile=#LChan3 distance=0.95 mode=cut
+        sketch name=LSeat3 on=@Plane(((-$ux3,-$uy3,0)), ($rxMid*@CosDeg($t3)+($bandThk/2+0.4)*$ux3, $ryMid*@SinDeg($t3)+($bandThk/2+0.4)*$uy3, $z3), ((0,0,1)))
+            circle mode=cr c=(0,0) r=@($d3/2+0.08)
+        endsketch
+        extrude name=CutLSeat3 profile=#LSeat3 distance=1.40 mode=cut
+
+        sketch name=LChan4 on=@Plane(((-$ux4,-$uy4,0)), ($rxMid*@CosDeg($t4)+($bandThk/2+0.4)*$ux4, $ryMid*@SinDeg($t4)+($bandThk/2+0.4)*$uy4, $z4), ((0,0,1)))
+            rect mode=plw p1=(-($d4+0.35)/2, -1.075) length=@($d4+0.35) width=2.15 fr=0.4
+        endsketch
+        extrude name=CutLChan4 profile=#LChan4 distance=0.95 mode=cut
+        sketch name=LSeat4 on=@Plane(((-$ux4,-$uy4,0)), ($rxMid*@CosDeg($t4)+($bandThk/2+0.4)*$ux4, $ryMid*@SinDeg($t4)+($bandThk/2+0.4)*$uy4, $z4), ((0,0,1)))
+            circle mode=cr c=(0,0) r=@($d4/2+0.08)
+        endsketch
+        extrude name=CutLSeat4 profile=#LSeat4 distance=1.40 mode=cut
+
+        sketch name=LChan5 on=@Plane(((-$ux5,-$uy5,0)), ($rxMid*@CosDeg($t5)+($bandThk/2+0.4)*$ux5, $ryMid*@SinDeg($t5)+($bandThk/2+0.4)*$uy5, $z5), ((0,0,1)))
+            rect mode=plw p1=(-($d5+0.35)/2, -1.075) length=@($d5+0.35) width=2.15 fr=0.4
+        endsketch
+        extrude name=CutLChan5 profile=#LChan5 distance=0.95 mode=cut
+        sketch name=LSeat5 on=@Plane(((-$ux5,-$uy5,0)), ($rxMid*@CosDeg($t5)+($bandThk/2+0.4)*$ux5, $ryMid*@SinDeg($t5)+($bandThk/2+0.4)*$uy5, $z5), ((0,0,1)))
+            circle mode=cr c=(0,0) r=@($d5/2+0.08)
+        endsketch
+        extrude name=CutLSeat5 profile=#LSeat5 distance=1.40 mode=cut
+
+        sketch name=LChan6 on=@Plane(((-$ux6,-$uy6,0)), ($rxMid*@CosDeg($t6)+($bandThk/2+0.4)*$ux6, $ryMid*@SinDeg($t6)+($bandThk/2+0.4)*$uy6, $z6), ((0,0,1)))
+            rect mode=plw p1=(-($d6+0.35)/2, -1.075) length=@($d6+0.35) width=2.15 fr=0.4
+        endsketch
+        extrude name=CutLChan6 profile=#LChan6 distance=0.95 mode=cut
+        sketch name=LSeat6 on=@Plane(((-$ux6,-$uy6,0)), ($rxMid*@CosDeg($t6)+($bandThk/2+0.4)*$ux6, $ryMid*@SinDeg($t6)+($bandThk/2+0.4)*$uy6, $z6), ((0,0,1)))
+            circle mode=cr c=(0,0) r=@($d6/2+0.08)
+        endsketch
+        extrude name=CutLSeat6 profile=#LSeat6 distance=1.40 mode=cut
+    endpart
+
+    // 4e. Right Sweeping Bypass Ribbon (-Z Tilted Plane to -5.5 mm Outer Edge, 6 Pockets)
+    part name=RightBypassRibbon material="WhiteGold"
+        params t1=84.0, d1=$accentMaxDia, z1=@(-($rxMid-$rxMid*@CosDeg($t1))*$tanA), nx1=@($ryMid*@CosDeg($t1)), ny1=@($rxMid*@SinDeg($t1)), nl1=@Sqrt($nx1*$nx1+$ny1*$ny1), ux1=@($nx1/$nl1), uy1=@($ny1/$nl1)
+        params t2=78.5, d2=@($accentMaxDia-0.10), z2=@(-($rxMid-$rxMid*@CosDeg($t2))*$tanA), nx2=@($ryMid*@CosDeg($t2)), ny2=@($rxMid*@SinDeg($t2)), nl2=@Sqrt($nx2*$nx2+$ny2*$ny2), ux2=@($nx2/$nl2), uy2=@($ny2/$nl2)
+        params t3=73.0, d3=@($accentMaxDia-0.20), z3=@(-($rxMid-$rxMid*@CosDeg($t3))*$tanA), nx3=@($ryMid*@CosDeg($t3)), ny3=@($rxMid*@SinDeg($t3)), nl3=@Sqrt($nx3*$nx3+$ny3*$ny3), ux3=@($nx3/$nl3), uy3=@($ny3/$nl3)
+        params t4=67.5, d4=@($accentMaxDia-0.30), z4=@(-($rxMid-$rxMid*@CosDeg($t4))*$tanA), nx4=@($ryMid*@CosDeg($t4)), ny4=@($rxMid*@SinDeg($t4)), nl4=@Sqrt($nx4*$nx4+$ny4*$ny4), ux4=@($nx4/$nl4), uy4=@($ny4/$nl4)
+        params t5=62.0, d5=@($accentMaxDia-0.40), z5=@(-($rxMid-$rxMid*@CosDeg($t5))*$tanA), nx5=@($ryMid*@CosDeg($t5)), ny5=@($rxMid*@SinDeg($t5)), nl5=@Sqrt($nx5*$nx5+$ny5*$ny5), ux5=@($nx5/$nl5), uy5=@($ny5/$nl5)
+        params t6=56.5, d6=@($accentMaxDia-0.50), z6=@(-($rxMid-$rxMid*@CosDeg($t6))*$tanA), nx6=@($ryMid*@CosDeg($t6)), ny6=@($rxMid*@SinDeg($t6)), nl6=@Sqrt($nx6*$nx6+$ny6*$ny6), ux6=@($nx6/$nl6), uy6=@($ny6/$nl6)
+
+        sketch name=RightRibProfile on=@Plane((($sinA, 0, -$cosA)), ($rxMid - ($ribbonW/2)*$sinA, 0, ($ribbonW/2)*$cosA), ((-$cosA, 0, -$sinA)))
+            pline closed=true pointlist=[
+                (($rxMid-$rxOut*@CosDeg(7))/$cosA, $ryOut*@SinDeg(7)),
+                (($rxMid-$rxOut*@CosDeg(10))/$cosA, $ryOut*@SinDeg(10)),
+                (($rxMid-$rxOut*@CosDeg(13))/$cosA, $ryOut*@SinDeg(13)),
+                (($rxMid-$rxOut*@CosDeg(16))/$cosA, $ryOut*@SinDeg(16)),
+                (($rxMid-$rxOut*@CosDeg(19))/$cosA, $ryOut*@SinDeg(19)),
+                (($rxMid-$rxOut*@CosDeg(22))/$cosA, $ryOut*@SinDeg(22)),
+                (($rxMid-$rxOut*@CosDeg(25))/$cosA, $ryOut*@SinDeg(25)),
+                (($rxMid-$rxOut*@CosDeg(28))/$cosA, $ryOut*@SinDeg(28)),
+                (($rxMid-$rxOut*@CosDeg(31))/$cosA, $ryOut*@SinDeg(31)),
+                (($rxMid-$rxOut*@CosDeg(34))/$cosA, $ryOut*@SinDeg(34)),
+                (($rxMid-$rxOut*@CosDeg(37))/$cosA, $ryOut*@SinDeg(37)),
+                (($rxMid-$rxOut*@CosDeg(40))/$cosA, $ryOut*@SinDeg(40)),
+                (($rxMid-$rxOut*@CosDeg(43))/$cosA, $ryOut*@SinDeg(43)),
+                (($rxMid-$rxOut*@CosDeg(46))/$cosA, $ryOut*@SinDeg(46)),
+                (($rxMid-$rxOut*@CosDeg(49))/$cosA, $ryOut*@SinDeg(49)),
+                (($rxMid-$rxOut*@CosDeg(52))/$cosA, $ryOut*@SinDeg(52)),
+                (($rxMid-$rxOut*@CosDeg(55))/$cosA, $ryOut*@SinDeg(55)),
+                (($rxMid-$rxOut*@CosDeg(58))/$cosA, $ryOut*@SinDeg(58)),
+                (($rxMid-$rxOut*@CosDeg(61))/$cosA, $ryOut*@SinDeg(61)),
+                (($rxMid-$rxOut*@CosDeg(64))/$cosA, $ryOut*@SinDeg(64)),
+                (($rxMid-$rxOut*@CosDeg(67))/$cosA, $ryOut*@SinDeg(67)),
+                (($rxMid-$rxOut*@CosDeg(70))/$cosA, $ryOut*@SinDeg(70)),
+                (($rxMid-$rxOut*@CosDeg(73))/$cosA, $ryOut*@SinDeg(73)),
+                (($rxMid-$rxOut*@CosDeg(76))/$cosA, $ryOut*@SinDeg(76)),
+                (($rxMid-$rxOut*@CosDeg(79))/$cosA, $ryOut*@SinDeg(79)),
+                (($rxMid-$rxOut*@CosDeg(82))/$cosA, $ryOut*@SinDeg(82)),
+                (($rxMid-$rxOut*@CosDeg(85))/$cosA, $ryOut*@SinDeg(85)),
+                (($rxMid-$rxOut*@CosDeg(88))/$cosA, $ryOut*@SinDeg(88)),
+                (($rxMid-$rxOut*@CosDeg(91))/$cosA, $ryOut*@SinDeg(91)),
+                (($rxMid-$rxOut*@CosDeg(94))/$cosA, $ryOut*@SinDeg(94)),
+                (($rxMid-$rxOut*@CosDeg(97))/$cosA, $ryOut*@SinDeg(97)),
+                (($rxMid-$rxOut*@CosDeg(100))/$cosA, $ryOut*@SinDeg(100)),
+                (($rxMid-$rxOut*@CosDeg(103))/$cosA, $ryOut*@SinDeg(103)),
+                (($rxMid-$rxOut*@CosDeg(106))/$cosA, $ryOut*@SinDeg(106)),
+                (($rxMid-($rxIn+3.1)*@CosDeg(109))/$cosA, ($ryIn+3.1)*@SinDeg(109)),
+                (($rxMid-($rxIn+2.3)*@CosDeg(112))/$cosA, ($ryIn+2.3)*@SinDeg(112)),
+                (($rxMid-($rxIn+1.4)*@CosDeg(114.5))/$cosA, ($ryIn+1.4)*@SinDeg(114.5)),
+                (($rxMid-($rxIn+0.5)*@CosDeg(112))/$cosA, ($ryIn+0.5)*@SinDeg(112)),
+                (($rxMid-($rxIn+0.1)*@CosDeg(109))/$cosA, ($ryIn+0.1)*@SinDeg(109)),
+                (($rxMid-$rxIn*@CosDeg(106))/$cosA, $ryIn*@SinDeg(106)),
+                (($rxMid-$rxIn*@CosDeg(103))/$cosA, $ryIn*@SinDeg(103)),
+                (($rxMid-$rxIn*@CosDeg(100))/$cosA, $ryIn*@SinDeg(100)),
+                (($rxMid-$rxIn*@CosDeg(97))/$cosA, $ryIn*@SinDeg(97)),
+                (($rxMid-$rxIn*@CosDeg(94))/$cosA, $ryIn*@SinDeg(94)),
+                (($rxMid-$rxIn*@CosDeg(91))/$cosA, $ryIn*@SinDeg(91)),
+                (($rxMid-$rxIn*@CosDeg(88))/$cosA, $ryIn*@SinDeg(88)),
+                (($rxMid-$rxIn*@CosDeg(85))/$cosA, $ryIn*@SinDeg(85)),
+                (($rxMid-$rxIn*@CosDeg(82))/$cosA, $ryIn*@SinDeg(82)),
+                (($rxMid-$rxIn*@CosDeg(79))/$cosA, $ryIn*@SinDeg(79)),
+                (($rxMid-$rxIn*@CosDeg(76))/$cosA, $ryIn*@SinDeg(76)),
+                (($rxMid-$rxIn*@CosDeg(73))/$cosA, $ryIn*@SinDeg(73)),
+                (($rxMid-$rxIn*@CosDeg(70))/$cosA, $ryIn*@SinDeg(70)),
+                (($rxMid-$rxIn*@CosDeg(67))/$cosA, $ryIn*@SinDeg(67)),
+                (($rxMid-$rxIn*@CosDeg(64))/$cosA, $ryIn*@SinDeg(64)),
+                (($rxMid-$rxIn*@CosDeg(61))/$cosA, $ryIn*@SinDeg(61)),
+                (($rxMid-$rxIn*@CosDeg(58))/$cosA, $ryIn*@SinDeg(58)),
+                (($rxMid-$rxIn*@CosDeg(55))/$cosA, $ryIn*@SinDeg(55)),
+                (($rxMid-$rxIn*@CosDeg(52))/$cosA, $ryIn*@SinDeg(52)),
+                (($rxMid-$rxIn*@CosDeg(49))/$cosA, $ryIn*@SinDeg(49)),
+                (($rxMid-$rxIn*@CosDeg(46))/$cosA, $ryIn*@SinDeg(46)),
+                (($rxMid-$rxIn*@CosDeg(43))/$cosA, $ryIn*@SinDeg(43)),
+                (($rxMid-$rxIn*@CosDeg(40))/$cosA, $ryIn*@SinDeg(40)),
+                (($rxMid-$rxIn*@CosDeg(37))/$cosA, $ryIn*@SinDeg(37)),
+                (($rxMid-$rxIn*@CosDeg(34))/$cosA, $ryIn*@SinDeg(34)),
+                (($rxMid-$rxIn*@CosDeg(31))/$cosA, $ryIn*@SinDeg(31)),
+                (($rxMid-$rxIn*@CosDeg(28))/$cosA, $ryIn*@SinDeg(28)),
+                (($rxMid-$rxIn*@CosDeg(25))/$cosA, $ryIn*@SinDeg(25)),
+                (($rxMid-$rxIn*@CosDeg(22))/$cosA, $ryIn*@SinDeg(22)),
+                (($rxMid-$rxIn*@CosDeg(19))/$cosA, $ryIn*@SinDeg(19)),
+                (($rxMid-$rxIn*@CosDeg(16))/$cosA, $ryIn*@SinDeg(16)),
+                (($rxMid-$rxIn*@CosDeg(13))/$cosA, $ryIn*@SinDeg(13)),
+                (($rxMid-$rxIn*@CosDeg(10))/$cosA, $ryIn*@SinDeg(10)),
+                (($rxMid-$rxIn*@CosDeg(7))/$cosA, $ryIn*@SinDeg(7))
+            ]
+        endsketch
+        extrude name=RightRibSolid profile=#RightRibProfile distance=$ribbonW mode=Add
+
+        // 6 Graded Bead-Set Channel Pockets along Right Shoulder
+        sketch name=RChan1 on=@Plane(((-$ux1,-$uy1,0)), ($rxMid*@CosDeg($t1)+($bandThk/2+0.4)*$ux1, $ryMid*@SinDeg($t1)+($bandThk/2+0.4)*$uy1, $z1), ((0,0,1)))
+            rect mode=plw p1=(-($d1+0.35)/2, -1.075) length=@($d1+0.35) width=2.15 fr=0.4
+        endsketch
+        extrude name=CutRChan1 profile=#RChan1 distance=0.95 mode=cut
+        sketch name=RSeat1 on=@Plane(((-$ux1,-$uy1,0)), ($rxMid*@CosDeg($t1)+($bandThk/2+0.4)*$ux1, $ryMid*@SinDeg($t1)+($bandThk/2+0.4)*$uy1, $z1), ((0,0,1)))
+            circle mode=cr c=(0,0) r=@($d1/2+0.08)
+        endsketch
+        extrude name=CutRSeat1 profile=#RSeat1 distance=1.40 mode=cut
+
+        sketch name=RChan2 on=@Plane(((-$ux2,-$uy2,0)), ($rxMid*@CosDeg($t2)+($bandThk/2+0.4)*$ux2, $ryMid*@SinDeg($t2)+($bandThk/2+0.4)*$uy2, $z2), ((0,0,1)))
+            rect mode=plw p1=(-($d2+0.35)/2, -1.075) length=@($d2+0.35) width=2.15 fr=0.4
+        endsketch
+        extrude name=CutRChan2 profile=#RChan2 distance=0.95 mode=cut
+        sketch name=RSeat2 on=@Plane(((-$ux2,-$uy2,0)), ($rxMid*@CosDeg($t2)+($bandThk/2+0.4)*$ux2, $ryMid*@SinDeg($t2)+($bandThk/2+0.4)*$uy2, $z2), ((0,0,1)))
+            circle mode=cr c=(0,0) r=@($d2/2+0.08)
+        endsketch
+        extrude name=CutRSeat2 profile=#RSeat2 distance=1.40 mode=cut
+
+        sketch name=RChan3 on=@Plane(((-$ux3,-$uy3,0)), ($rxMid*@CosDeg($t3)+($bandThk/2+0.4)*$ux3, $ryMid*@SinDeg($t3)+($bandThk/2+0.4)*$uy3, $z3), ((0,0,1)))
+            rect mode=plw p1=(-($d3+0.35)/2, -1.075) length=@($d3+0.35) width=2.15 fr=0.4
+        endsketch
+        extrude name=CutRChan3 profile=#RChan3 distance=0.95 mode=cut
+        sketch name=RSeat3 on=@Plane(((-$ux3,-$uy3,0)), ($rxMid*@CosDeg($t3)+($bandThk/2+0.4)*$ux3, $ryMid*@SinDeg($t3)+($bandThk/2+0.4)*$uy3, $z3), ((0,0,1)))
+            circle mode=cr c=(0,0) r=@($d3/2+0.08)
+        endsketch
+        extrude name=CutRSeat3 profile=#RSeat3 distance=1.40 mode=cut
+
+        sketch name=RChan4 on=@Plane(((-$ux4,-$uy4,0)), ($rxMid*@CosDeg($t4)+($bandThk/2+0.4)*$ux4, $ryMid*@SinDeg($t4)+($bandThk/2+0.4)*$uy4, $z4), ((0,0,1)))
+            rect mode=plw p1=(-($d4+0.35)/2, -1.075) length=@($d4+0.35) width=2.15 fr=0.4
+        endsketch
+        extrude name=CutRChan4 profile=#RChan4 distance=0.95 mode=cut
+        sketch name=RSeat4 on=@Plane(((-$ux4,-$uy4,0)), ($rxMid*@CosDeg($t4)+($bandThk/2+0.4)*$ux4, $ryMid*@SinDeg($t4)+($bandThk/2+0.4)*$uy4, $z4), ((0,0,1)))
+            circle mode=cr c=(0,0) r=@($d4/2+0.08)
+        endsketch
+        extrude name=CutRSeat4 profile=#RSeat4 distance=1.40 mode=cut
+
+        sketch name=RChan5 on=@Plane(((-$ux5,-$uy5,0)), ($rxMid*@CosDeg($t5)+($bandThk/2+0.4)*$ux5, $ryMid*@SinDeg($t5)+($bandThk/2+0.4)*$uy5, $z5), ((0,0,1)))
+            rect mode=plw p1=(-($d5+0.35)/2, -1.075) length=@($d5+0.35) width=2.15 fr=0.4
+        endsketch
+        extrude name=CutRChan5 profile=#RChan5 distance=0.95 mode=cut
+        sketch name=RSeat5 on=@Plane(((-$ux5,-$uy5,0)), ($rxMid*@CosDeg($t5)+($bandThk/2+0.4)*$ux5, $ryMid*@SinDeg($t5)+($bandThk/2+0.4)*$uy5, $z5), ((0,0,1)))
+            circle mode=cr c=(0,0) r=@($d5/2+0.08)
+        endsketch
+        extrude name=CutRSeat5 profile=#RSeat5 distance=1.40 mode=cut
+
+        sketch name=RChan6 on=@Plane(((-$ux6,-$uy6,0)), ($rxMid*@CosDeg($t6)+($bandThk/2+0.4)*$ux6, $ryMid*@SinDeg($t6)+($bandThk/2+0.4)*$uy6, $z6), ((0,0,1)))
+            rect mode=plw p1=(-($d6+0.35)/2, -1.075) length=@($d6+0.35) width=2.15 fr=0.4
+        endsketch
+        extrude name=CutRChan6 profile=#RChan6 distance=0.95 mode=cut
+        sketch name=RSeat6 on=@Plane(((-$ux6,-$uy6,0)), ($rxMid*@CosDeg($t6)+($bandThk/2+0.4)*$ux6, $ryMid*@SinDeg($t6)+($bandThk/2+0.4)*$uy6, $z6), ((0,0,1)))
+            circle mode=cr c=(0,0) r=@($d6/2+0.08)
+        endsketch
+        extrude name=CutRSeat6 profile=#RSeat6 distance=1.40 mode=cut
+    endpart
+
+    // 4f. Elevated Pierced Gallery Seat Bridging the Bypass Crossover
+    part name=GallerySeat material="WhiteGold"
+        params rxGOut=@($rubyRx+0.35), rzGOut=@($rubyRz+0.35)
+        params rxGIn=@($rubyRx-0.85), rzGIn=@($rubyRz-0.75)
+        params rxGRim=@($rubyRx-0.15), rzGRim=@($rubyRz-0.15)
+
+        sketch name=GalleryOuter on=@Plane(((0,1,0)), (0,$crownY+0.9,0), ((1,0,0)))
+            pline closed=true pointlist=[
+                ($rxGOut*@CosDeg(0), $rzGOut*@SinDeg(0)),
+                ($rxGOut*@CosDeg(22.5), $rzGOut*@SinDeg(22.5)),
+                ($rxGOut*@CosDeg(45), $rzGOut*@SinDeg(45)),
+                ($rxGOut*@CosDeg(67.5), $rzGOut*@SinDeg(67.5)),
+                ($rxGOut*@CosDeg(90), $rzGOut*@SinDeg(90)),
+                ($rxGOut*@CosDeg(112.5), $rzGOut*@SinDeg(112.5)),
+                ($rxGOut*@CosDeg(135), $rzGOut*@SinDeg(135)),
+                ($rxGOut*@CosDeg(157.5), $rzGOut*@SinDeg(157.5)),
+                ($rxGOut*@CosDeg(180), $rzGOut*@SinDeg(180)),
+                ($rxGOut*@CosDeg(202.5), $rzGOut*@SinDeg(202.5)),
+                ($rxGOut*@CosDeg(225), $rzGOut*@SinDeg(225)),
+                ($rxGOut*@CosDeg(247.5), $rzGOut*@SinDeg(247.5)),
+                ($rxGOut*@CosDeg(270), $rzGOut*@SinDeg(270)),
+                ($rxGOut*@CosDeg(292.5), $rzGOut*@SinDeg(292.5)),
+                ($rxGOut*@CosDeg(315), $rzGOut*@SinDeg(315)),
+                ($rxGOut*@CosDeg(337.5), $rzGOut*@SinDeg(337.5))
+            ]
+        endsketch
+        extrude name=ExtrudeSkirt profile=#GalleryOuter distance=2.7 mode=Add
+
+        sketch name=GalleryPavHole on=@Plane(((0,1,0)), (0,$crownY+0.8,0), ((1,0,0)))
+            pline closed=true pointlist=[
+                ($rxGIn*@CosDeg(0), $rzGIn*@SinDeg(0)),
+                ($rxGIn*@CosDeg(22.5), $rzGIn*@SinDeg(22.5)),
+                ($rxGIn*@CosDeg(45), $rzGIn*@SinDeg(45)),
+                ($rxGIn*@CosDeg(67.5), $rzGIn*@SinDeg(67.5)),
+                ($rxGIn*@CosDeg(90), $rzGIn*@SinDeg(90)),
+                ($rxGIn*@CosDeg(112.5), $rzGIn*@SinDeg(112.5)),
+                ($rxGIn*@CosDeg(135), $rzGIn*@SinDeg(135)),
+                ($rxGIn*@CosDeg(157.5), $rzGIn*@SinDeg(157.5)),
+                ($rxGIn*@CosDeg(180), $rzGIn*@SinDeg(180)),
+                ($rxGIn*@CosDeg(202.5), $rzGIn*@SinDeg(202.5)),
+                ($rxGIn*@CosDeg(225), $rzGIn*@SinDeg(225)),
+                ($rxGIn*@CosDeg(247.5), $rzGIn*@SinDeg(247.5)),
+                ($rxGIn*@CosDeg(270), $rzGIn*@SinDeg(270)),
+                ($rxGIn*@CosDeg(292.5), $rzGIn*@SinDeg(292.5)),
+                ($rxGIn*@CosDeg(315), $rzGIn*@SinDeg(315)),
+                ($rxGIn*@CosDeg(337.5), $rzGIn*@SinDeg(337.5))
+            ]
+        endsketch
+        extrude name=CutGalleryPav profile=#GalleryPavHole distance=2.9 mode=cut
+
+        sketch name=GalleryRimSeat on=@Plane(((0,1,0)), (0,$crownY+3.0,0), ((1,0,0)))
+            pline closed=true pointlist=[
+                ($rxGRim*@CosDeg(0), $rzGRim*@SinDeg(0)),
+                ($rxGRim*@CosDeg(22.5), $rzGRim*@SinDeg(22.5)),
+                ($rxGRim*@CosDeg(45), $rzGRim*@SinDeg(45)),
+                ($rxGRim*@CosDeg(67.5), $rzGRim*@SinDeg(67.5)),
+                ($rxGRim*@CosDeg(90), $rzGRim*@SinDeg(90)),
+                ($rxGRim*@CosDeg(112.5), $rzGRim*@SinDeg(112.5)),
+                ($rxGRim*@CosDeg(135), $rzGRim*@SinDeg(135)),
+                ($rxGRim*@CosDeg(157.5), $rzGRim*@SinDeg(157.5)),
+                ($rxGRim*@CosDeg(180), $rzGRim*@SinDeg(180)),
+                ($rxGRim*@CosDeg(202.5), $rzGRim*@SinDeg(202.5)),
+                ($rxGRim*@CosDeg(225), $rzGRim*@SinDeg(225)),
+                ($rxGRim*@CosDeg(247.5), $rzGRim*@SinDeg(247.5)),
+                ($rxGRim*@CosDeg(270), $rzGRim*@SinDeg(270)),
+                ($rxGRim*@CosDeg(292.5), $rzGRim*@SinDeg(292.5)),
+                ($rxGRim*@CosDeg(315), $rzGRim*@SinDeg(315)),
+                ($rxGRim*@CosDeg(337.5), $rzGRim*@SinDeg(337.5))
+            ]
+        endsketch
+        extrude name=CutGalleryRimSeat profile=#GalleryRimSeat distance=0.80 mode=cut
+
+        // Pierced +/-X end gallery windows
+        sketch name=WindowX on=@Plane(((1,0,0)), (-$rubyRx-0.8, $crownY+2.25, 0), ((0,0,1)))
+            rect mode=plw p1=(-1.5, -0.48) length=3.0 width=0.96 fr=0.35
+        endsketch
+        extrude name=CutWindowX profile=#WindowX distance=@(2*$rubyRx+1.6) mode=cut
+
+        // Pierced +/-Z under-bezel light arches
+        sketch name=WindowZ on=@Plane(((0,0,1)), (0, $crownY+2.25, -$rubyRz-0.8), ((1,0,0)))
+            rect mode=plw p1=(-2.3, -0.48) length=4.6 width=0.96 fr=0.35
+        endsketch
+        extrude name=CutWindowZ profile=#WindowZ distance=@(2*$rubyRz+1.6) mode=cut
+    endpart
+
+    // 4g. Four Sculpted Claw Prongs Cradling the Elevated 8 x 6 mm Oval Ruby
+    part name=ProngFR material="WhiteGold"
+        curve name=PathFR
+            spline pointlist=[(3.28, $crownY+0.8, 2.28), (3.28, $crownY+2.7, 2.28), (3.16, $crownY+3.95, 2.16), (2.86, $crownY+4.75, 1.94), (2.42, $crownY+5.25, 1.62)]
+        endcurve
+        sketch name=SecFR on=@Plane(((0,1,0)), (3.28, $crownY+0.8, 2.28), ((1,0,0)))
+            circle mode=cr c=(0,0) r=0.50
+        endsketch
+        sweep name=SweepFR profile=#SecFR path=#PathFR solid=true
+    endpart
+
+    part name=ProngFL material="WhiteGold"
+        curve name=PathFL
+            spline pointlist=[(-3.28, $crownY+0.8, 2.28), (-3.28, $crownY+2.7, 2.28), (-3.16, $crownY+3.95, 2.16), (-2.86, $crownY+4.75, 1.94), (-2.42, $crownY+5.25, 1.62)]
+        endcurve
+        sketch name=SecFL on=@Plane(((0,1,0)), (-3.28, $crownY+0.8, 2.28), ((1,0,0)))
+            circle mode=cr c=(0,0) r=0.50
+        endsketch
+        sweep name=SweepFL profile=#SecFL path=#PathFL solid=true
+    endpart
+
+    part name=ProngBR material="WhiteGold"
+        curve name=PathBR
+            spline pointlist=[(3.28, $crownY+0.8, -2.28), (3.28, $crownY+2.7, -2.28), (3.16, $crownY+3.95, -2.16), (2.86, $crownY+4.75, -1.94), (2.42, $crownY+5.25, -1.62)]
+        endcurve
+        sketch name=SecBR on=@Plane(((0,1,0)), (3.28, $crownY+0.8, -2.28), ((1,0,0)))
+            circle mode=cr c=(0,0) r=0.50
+        endsketch
+        sweep name=SweepBR profile=#SecBR path=#PathBR solid=true
+    endpart
+
+    part name=ProngBL material="WhiteGold"
+        curve name=PathBL
+            spline pointlist=[(-3.28, $crownY+0.8, -2.28), (-3.28, $crownY+2.7, -2.28), (-3.16, $crownY+3.95, -2.16), (-2.86, $crownY+4.75, -1.94), (-2.42, $crownY+5.25, -1.62)]
+        endcurve
+        sketch name=SecBL on=@Plane(((0,1,0)), (-3.28, $crownY+0.8, -2.28), ((1,0,0)))
+            circle mode=cr c=(0,0) r=0.50
+        endsketch
+        sweep name=SweepBL profile=#SecBL path=#PathBL solid=true
+    endpart
+
+    // 4h. 8 x 6 mm Faceted Oval Ruby Centre Stone (16-gon Extrusion + 16 Facet Cuts)
+    part name=CentreRuby material="Ruby"
+        .rx = -90
+        .translate = ((0, $crownY+4.0, 0))
+
+        sketch name=RubyBlank on=@Plane(((0,0,1)), (0,0,-2.15), ((1,0,0)))
+            pline closed=true pointlist=[
+                ($rubyRx*@CosDeg(0), $rubyRz*@SinDeg(0)),
+                ($rubyRx*@CosDeg(22.5), $rubyRz*@SinDeg(22.5)),
+                ($rubyRx*@CosDeg(45), $rubyRz*@SinDeg(45)),
+                ($rubyRx*@CosDeg(67.5), $rubyRz*@SinDeg(67.5)),
+                ($rubyRx*@CosDeg(90), $rubyRz*@SinDeg(90)),
+                ($rubyRx*@CosDeg(112.5), $rubyRz*@SinDeg(112.5)),
+                ($rubyRx*@CosDeg(135), $rubyRz*@SinDeg(135)),
+                ($rubyRx*@CosDeg(157.5), $rubyRz*@SinDeg(157.5)),
+                ($rubyRx*@CosDeg(180), $rubyRz*@SinDeg(180)),
+                ($rubyRx*@CosDeg(202.5), $rubyRz*@SinDeg(202.5)),
+                ($rubyRx*@CosDeg(225), $rubyRz*@SinDeg(225)),
+                ($rubyRx*@CosDeg(247.5), $rubyRz*@SinDeg(247.5)),
+                ($rubyRx*@CosDeg(270), $rubyRz*@SinDeg(270)),
+                ($rubyRx*@CosDeg(292.5), $rubyRz*@SinDeg(292.5)),
+                ($rubyRx*@CosDeg(315), $rubyRz*@SinDeg(315)),
+                ($rubyRx*@CosDeg(337.5), $rubyRz*@SinDeg(337.5))
+            ]
+        endsketch
+        extrude name=ExtrudeRubyBlank profile=#RubyBlank distance=3.5 mode=Add
+
+        // 8 Planar Crown Facet Cuts
+        sketch name=CFacPX on=@Plane(((1.20, 0, 1.80)), ($rubyRx*0.78, 0, 0.75), ((0,1,0)))
+            rect mode=2p p1=(-5,-5) p2=(5,5)
+        endsketch
+        extrude name=CutCFacPX profile=#CFacPX distance=4 mode=cut
+
+        sketch name=CFacNX on=@Plane(((-1.20, 0, 1.80)), (-$rubyRx*0.78, 0, 0.75), ((0,1,0)))
+            rect mode=2p p1=(-5,-5) p2=(5,5)
+        endsketch
+        extrude name=CutCFacNX profile=#CFacNX distance=4 mode=cut
+
+        sketch name=CFacPY on=@Plane(((0, 1.20, 1.35)), (0, $rubyRz*0.775, 0.75), ((1,0,0)))
+            rect mode=2p p1=(-5,-5) p2=(5,5)
+        endsketch
+        extrude name=CutCFacPY profile=#CFacPY distance=4 mode=cut
+
+        sketch name=CFacNY on=@Plane(((0, -1.20, 1.35)), (0, -$rubyRz*0.775, 0.75), ((1,0,0)))
+            rect mode=2p p1=(-5,-5) p2=(5,5)
+        endsketch
+        extrude name=CutCFacNY profile=#CFacNY distance=4 mode=cut
+
+        sketch name=CFacPP on=@Plane(((0.72, 0.96, 1.52)), ($rubyRx*0.55, $rubyRz*0.55, 0.75), ((-1,1,0)))
+            rect mode=2p p1=(-5,-5) p2=(5,5)
+        endsketch
+        extrude name=CutCFacPP profile=#CFacPP distance=4 mode=cut
+
+        sketch name=CFacNP on=@Plane(((-0.72, 0.96, 1.52)), (-$rubyRx*0.55, $rubyRz*0.55, 0.75), ((1,1,0)))
+            rect mode=2p p1=(-5,-5) p2=(5,5)
+        endsketch
+        extrude name=CutCFacNP profile=#CFacNP distance=4 mode=cut
+
+        sketch name=CFacPN on=@Plane(((0.72, -0.96, 1.52)), ($rubyRx*0.55, -$rubyRz*0.55, 0.75), ((1,1,0)))
+            rect mode=2p p1=(-5,-5) p2=(5,5)
+        endsketch
+        extrude name=CutCFacPN profile=#CFacPN distance=4 mode=cut
+
+        sketch name=CFacNN on=@Plane(((-0.72, -0.96, 1.52)), (-$rubyRx*0.55, -$rubyRz*0.55, 0.75), ((-1,1,0)))
+            rect mode=2p p1=(-5,-5) p2=(5,5)
+        endsketch
+        extrude name=CutCFacNN profile=#CFacNN distance=4 mode=cut
+
+        // 8 Planar Pavilion Facet Cuts
+        sketch name=PFacPX on=@Plane(((2.00, 0, -3.65)), ($rubyRx*0.54, 0, -1.15), ((0,1,0)))
+            rect mode=2p p1=(-5,-5) p2=(5,5)
+        endsketch
+        extrude name=CutPFacPX profile=#PFacPX distance=4 mode=cut
+
+        sketch name=PFacNX on=@Plane(((-2.00, 0, -3.65)), (-$rubyRx*0.54, 0, -1.15), ((0,1,0)))
+            rect mode=2p p1=(-5,-5) p2=(5,5)
+        endsketch
+        extrude name=CutPFacNX profile=#PFacNX distance=4 mode=cut
+
+        sketch name=PFacPY on=@Plane(((0, 2.00, -2.75)), (0, $rubyRz*0.54, -1.15), ((1,0,0)))
+            rect mode=2p p1=(-5,-5) p2=(5,5)
+        endsketch
+        extrude name=CutPFacPY profile=#PFacPY distance=4 mode=cut
+
+        sketch name=PFacNY on=@Plane(((0, -2.00, -2.75)), (0, -$rubyRz*0.54, -1.15), ((1,0,0)))
+            rect mode=2p p1=(-5,-5) p2=(5,5)
+        endsketch
+        extrude name=CutPFacNY profile=#PFacNY distance=4 mode=cut
+
+        sketch name=PFacPP on=@Plane(((1.20, 1.60, -3.10)), ($rubyRx*0.385, $rubyRz*0.385, -1.15), ((-1,1,0)))
+            rect mode=2p p1=(-5,-5) p2=(5,5)
+        endsketch
+        extrude name=CutPFacPP profile=#PFacPP distance=4 mode=cut
+
+        sketch name=PFacNP on=@Plane(((-1.20, 1.60, -3.10)), (-$rubyRx*0.385, $rubyRz*0.385, -1.15), ((1,1,0)))
+            rect mode=2p p1=(-5,-5) p2=(5,5)
+        endsketch
+        extrude name=CutPFacNP profile=#PFacNP distance=4 mode=cut
+
+        sketch name=PFacPN on=@Plane(((1.20, -1.60, -3.10)), ($rubyRx*0.385, -$rubyRz*0.385, -1.15), ((1,1,0)))
+            rect mode=2p p1=(-5,-5) p2=(5,5)
+        endsketch
+        extrude name=CutPFacPN profile=#PFacPN distance=4 mode=cut
+
+        sketch name=PFacNN on=@Plane(((-1.20, -1.60, -3.10)), (-$rubyRx*0.385, -$rubyRz*0.385, -1.15), ((-1,1,0)))
+            rect mode=2p p1=(-5,-5) p2=(5,5)
+        endsketch
+        extrude name=CutPFacNN profile=#PFacNN distance=4 mode=cut
+    endpart
+
+    // 4i. Graded 1.8 -> 1.3 mm Circular Diamond Accents (Left Shoulder Ribbon)
+    part name=DiamondL qty=6 newdef=true material="Diamond"
+        params t=@(96.0 + ($index - 1) * 5.5)
+        params d=@($accentMaxDia - ($index - 1) * 0.10)
+        params r=@($d / 2)
+        params xm=@($rxMid * @CosDeg($t))
+        params ym=@($ryMid * @SinDeg($t))
+        params z=@(($xm + $rxMid) * $tanA)
+        params nx=@($ryMid * @CosDeg($t)), ny=@($rxMid * @SinDeg($t))
+        params nl=@Sqrt($nx*$nx + $ny*$ny)
+        params ux=@($nx / $nl), uy=@($ny / $nl)
+        params surfOff=@($bandThk / 2)
+        params px=@($xm + $surfOff * $ux)
+        params py=@($ym + $surfOff * $uy)
+        params ang=@ATan2Deg($uy, $ux)
+
+        .ry = 90
+        .rz = $ang
+        .translate = (($px, $py, $z))
+
+        sketch name=DiaLProf on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[(0, -$d*0.43), ($r*0.58, -$d*0.18), ($r, -$d*0.03), ($r, $d*0.03), ($r*0.68, $d*0.16), ($r*0.55, $d*0.21), (0, $d*0.21)]
+        endsketch
+        revolve name=DiaLSolid profile=#DiaLProf axis=((0,0,1)) angle=360 mode=Add
+    endpart
+
+    // 4j. Graded 1.8 -> 1.3 mm Circular Diamond Accents (Right Shoulder Ribbon)
+    part name=DiamondR qty=6 newdef=true material="Diamond"
+        params t=@(84.0 - ($index - 1) * 5.5)
+        params d=@($accentMaxDia - ($index - 1) * 0.10)
+        params r=@($d / 2)
+        params xm=@($rxMid * @CosDeg($t))
+        params ym=@($ryMid * @SinDeg($t))
+        params z=@(-($rxMid - $xm) * $tanA)
+        params nx=@($ryMid * @CosDeg($t)), ny=@($rxMid * @SinDeg($t))
+        params nl=@Sqrt($nx*$nx + $ny*$ny)
+        params ux=@($nx / $nl), uy=@($ny / $nl)
+        params surfOff=@($bandThk / 2)
+        params px=@($xm + $surfOff * $ux)
+        params py=@($ym + $surfOff * $uy)
+        params ang=@ATan2Deg($uy, $ux)
+
+        .ry = 90
+        .rz = $ang
+        .translate = (($px, $py, $z))
+
+        sketch name=DiaRProf on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[(0, -$d*0.43), ($r*0.58, -$d*0.18), ($r, -$d*0.03), ($r, $d*0.03), ($r*0.68, $d*0.16), ($r*0.55, $d*0.21), (0, $d*0.21)]
+        endsketch
+        revolve name=DiaRSolid profile=#DiaRProf axis=((0,0,1)) angle=360 mode=Add
+    endpart
+
+endassembly
+
+// ============================================================================
+// Presentation Motion Plan (8.0 s): Unlatch -> Open 35 deg -> Inspect Seats -> Close
+// ============================================================================
+endassembly
+// @pres step name=UnlatchSafetyCatch mode=parallel
+// @pres rotate target=#Model.Bangle.SideSafetyCatch axis=((0,0,1)) center=(-31.7,2.1,0) angle=-65 duration=1
+// @pres endstep
+// @pres step name=PivotUpperHalfOpen mode=parallel
+// @pres rotate target=#Model.Bangle.UpperHalf axis=((0,0,1)) center=(32,0,0) angle=35 duration=2.2
+// @pres endstep
+// @pres step name=CloseUpperHalf mode=parallel
+// @pres rotate target=#Model.Bangle.UpperHalf axis=((0,0,1)) center=(32,0,0) angle=-35 duration=1.6
+// @pres endstep
+// @pres step name=RelatchSafetyCatch mode=parallel
+// @pres rotate target=#Model.Bangle.SideSafetyCatch axis=((0,0,1)) center=(-31.7,2.1,0) angle=65 duration=0.8
+// @pres endstep

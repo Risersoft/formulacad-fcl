@@ -3947,6 +3947,33 @@
       "sortOrder": null,
       "series": "process",
       "featureOrder": null
+    },
+    "x-2135383369760297193": {
+      "images": [
+        "Samples/FCL/.formulacad/x-2135383369760297193-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/x-2135383369760297193-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Hinged Twin-Ribbon Ruby Bangle",
+      "description": "Two offset ribbons frame an oval ruby with graduated accent stones. Inspect the catch and hinged band, then vary the wrist dimensions and pin clearance. This jewelry concept leaves stone retention, clasp flex and manufacturing tolerances for a jeweler to verify.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2135383369760297193-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2135383369760297193-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-29T21:40:45.2132861+00:00",
+      "sortOrder": null,
+      "series": "jewellery",
+      "featureOrder": null
     }
   }
 }

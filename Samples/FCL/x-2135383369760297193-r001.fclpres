@@ -1,0 +1,15 @@
+#Env Pres
+#refer "x-2135383369760297193-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=UnlatchSafetyCatch mode=parallel
+rotate target=#ParametricHingedTwinRibbonRubyBangle.Bangle.SideSafetyCatch axis=((0,0,1)) center=(-31.7,2.1,0) angle=-65 duration=1
+endstep
+step name=PivotUpperHalfOpen mode=parallel
+rotate target=#ParametricHingedTwinRibbonRubyBangle.Bangle.UpperHalf axis=((0,0,1)) center=(32,0,0) angle=35 duration=2.2
+endstep
+step name=CloseUpperHalf mode=parallel
+rotate target=#ParametricHingedTwinRibbonRubyBangle.Bangle.UpperHalf axis=((0,0,1)) center=(32,0,0) angle=-35 duration=1.6
+endstep
+step name=RelatchSafetyCatch mode=parallel
+rotate target=#ParametricHingedTwinRibbonRubyBangle.Bangle.SideSafetyCatch axis=((0,0,1)) center=(-31.7,2.1,0) angle=65 duration=0.8
+endstep
