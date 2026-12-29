@@ -4,31 +4,61 @@
   "continuedFromRunId": "run-20261229-194214-e64f01356b9f494d880ef87a8da1887c",
   "continuedFromRevision": 0,
   "id": "run-20261229-204225-852f5bac2082468d957e2dc9839b1c7a",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-29T20:42:25.0301727+00:00",
   "startedAt": "2026-12-29T20:42:26.6270056+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-29T20:42:26.7486609+00:00",
+  "finishedAt": "2026-12-29T20:54:01.8393183+00:00",
+  "updatedAt": "2026-12-29T20:54:01.8919898+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
   "candidatesRead": 0,
   "candidatesConsidered": 0,
   "selectedSourceId": "se-65168",
-  "selectionReason": "",
+  "selectionReason": "Most recent Engineering Stack Exchange candidate (created 2025-12-30, 0 likes, 1 reply; prioritized over older 2021 question se-42261 with 1 like and 3 replies for recency and to add electrical enclosure variety alongside furniture, architecture, and consumer). Addresses outdoor cabinet heating and airflow packaging with sheet-metal construction and formula-driven louver/component layout.",
   "bundledSamplesChecked": 0,
   "gallerySamplesChecked": 0,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
+  "sampleSelectionReason": "Unlike the empty hinged electrical panel cabinet and the compact extruded-heatsink VFD enclosure in prior proposals, this outdoor sheet-metal cabinet integrates a sloped rain hood, louvered intake/exhaust hoods, a finned heater module, and an axial fan layout.",
+  "hashtags": [
+    {
+      "tag": "#AgenticAI",
+      "sourceIds": [
+        "2137550981332426841"
+      ],
+      "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2137550981332426841"
+      ],
+      "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#NoraVector",
+      "sourceIds": [
+        "2137550981332426841"
+      ],
+      "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "proposalIds": [
+    "se-65168"
+  ],
   "readsReserved": 0,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 21,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 1.799225100,
+  "admittedAt": "2026-12-29T20:42:26.9859393+00:00",
+  "admissionDay": "2026-12-30",
   "failure": ""
 }
