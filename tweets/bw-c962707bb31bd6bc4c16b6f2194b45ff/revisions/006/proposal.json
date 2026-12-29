@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "bw-c962707bb31bd6bc4c16b6f2194b45ff",
+  "revision": 6,
+  "sourceId": "bw-item/ball-valve-actuator",
+  "text": "How many turns drive a quarter turn? With a 20:1 reduction, the worm makes five revolutions for 90\u00B0 at the stem. See how the ball port lines up with the pipe in this cutaway. #FormulaCAD #Valves #Gearing https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/bw-c962707bb31bd6bc4c16b6f2194b45ff https://bomwiki.com/item/ball-valve-actuator",
+  "notes": "Refreshed from the current published sample and preview.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cutaway Electric Quarter-Turn Ball Valve Actuator Assembly",
+    "description": "Electric quarter-turn ball valve layout with a 50 mm bore and linked worm and stem rotation. Rebuilt at 30 and 90 degrees. Illustrative gear geometry without torque, contact or shutoff verification.",
+    "markdown": null,
+    "file": "Samples/FCL/bw-c962707bb31bd6bc4c16b6f2194b45ff-finish.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/bw-c962707bb31bd6bc4c16b6f2194b45ff-finish.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Valves",
+      "Gearing"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-25T09:08:17+00:00",
+    "sortOrder": null,
+    "series": "process",
+    "featureOrder": null
+  },
+  "video": "Samples/FCL/.formulacad/bw-c962707bb31bd6bc4c16b6f2194b45ff-finish.fclasm/video-94978fdcf5ee08326ad9049143d3faeb0fbb3f525551413a0cb400ccdb001662.mp4",
+  "images": [
+    "tweets/bw-c962707bb31bd6bc4c16b6f2194b45ff/revisions/006/images/01.png"
+  ],
+  "sha256": {
+    "tweets/bw-c962707bb31bd6bc4c16b6f2194b45ff/revisions/006/images/01.png": "8404737318e52965e302694ca5996d4e67c4c38b705b33cea7d4155edfe015ff",
+    "Samples/FCL/bw-c962707bb31bd6bc4c16b6f2194b45ff-finish.fclasm": "454cfea20489a9a6e3c57527cc4bc6e5370d0b8d1f70bc94fc6dc053956e9e25",
+    "Samples/FCL/.formulacad/bw-c962707bb31bd6bc4c16b6f2194b45ff-finish.fclasm/thumb.png": "8404737318e52965e302694ca5996d4e67c4c38b705b33cea7d4155edfe015ff",
+    "Samples/FCL/.formulacad/bw-c962707bb31bd6bc4c16b6f2194b45ff-finish.fclasm/manifest.json": "273e21c2a7ca1f159a3abbd7f303812ae5e1c45f4c5ec405f7d75f54158f0332",
+    "Samples/FCL/.formulacad/bw-c962707bb31bd6bc4c16b6f2194b45ff-finish.fclasm/build.zip": "77c9c85d5498876a340553b6dc2bc6dd2235ddd8cb9a17d5b2408abfb1b08cc8",
+    "Samples/FCL/.formulacad/bw-c962707bb31bd6bc4c16b6f2194b45ff-finish.fclasm/cache.zip": "90236a8a3adebdbbbfc32c4ce344fae3fe2c4c8942910a3fc06f49ba6e89e485",
+    "Samples/FCL/.formulacad/bw-c962707bb31bd6bc4c16b6f2194b45ff-finish.fclasm/video-94978fdcf5ee08326ad9049143d3faeb0fbb3f525551413a0cb400ccdb001662.mp4": "94978fdcf5ee08326ad9049143d3faeb0fbb3f525551413a0cb400ccdb001662"
+  },
+  "createdAt": "2026-12-29T12:02:25.9360501+00:00"
+}

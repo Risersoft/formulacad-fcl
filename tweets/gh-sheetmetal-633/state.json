@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gh-sheetmetal-633",
-  "currentRevision": 4,
-  "revisionHash": "e2562b889799435bcd61bc56fd595043813212cd1f7a1261c4da3c17eb66669c",
+  "currentRevision": 5,
+  "revisionHash": "eedd1cfb9825d4d377c00ac53db5e5a838ba9c8f8d105c952fa4bd8e197dbb39",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -36,6 +36,14 @@
       "decision": "accepted",
       "comment": "Verified the same reviewed video and caption after moving media to the model.",
       "reviewedAt": "2026-12-29T11:10:37.4029504+00:00"
+    },
+    {
+      "revision": 5,
+      "revisionHash": "eedd1cfb9825d4d377c00ac53db5e5a838ba9c8f8d105c952fa4bd8e197dbb39",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed CAD motion, framing and matching gallery poster against the retained caption.",
+      "reviewedAt": "2026-12-29T12:02:25.9245333+00:00"
     }
   ],
   "approval": null,

@@ -15,7 +15,7 @@ param tip_clearance:number=0.20 input=true name="Radial Tip Clearance" group="Cl
 param drive_angle:number=0 input=true name="Drive Rotation" group="Kinematics" unit="deg" min=0 max=60 step=5
 
 // --- Derived Gear, Clearance & Housing Parameters ---
-params pa_deg=20
+params pa_deg=25
 params center_dist=@($mod * $z_teeth)
 params pitch_rad=@($center_dist / 2)
 params tip_rad=@($mod * ($z_teeth / 2 + 1))
@@ -85,7 +85,7 @@ params flange_bolt_bc=@($port_neck_r + 7.5)
 params flange_bolt_hole_r=@Max(2.2, @Round(@($mod * 0.85), 1))
 
 // --- Kinematic Mesh Phase ---
-params idler_mesh_offset=@If(@Eq(@Mod($z_teeth, 2), 0, 0.001), 180 / $z_teeth, 0)
+params idler_mesh_offset=@(180 / $z_teeth)
 params idler_angle=@($idler_mesh_offset - $drive_angle)
 
 // ============================================================================

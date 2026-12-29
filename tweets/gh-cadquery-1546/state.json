@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gh-cadquery-1546",
-  "currentRevision": 7,
-  "revisionHash": "de7252c20f084a8d33dfcba2bb57217e3a7031ae4f6626e4cf73476249609d8d",
+  "currentRevision": 8,
+  "revisionHash": "36f41126985ffabf670803d941cc1a4919c20c77c8dc56ba093d6a5883b070bc",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -44,6 +44,14 @@
       "decision": "accepted",
       "comment": "Verified the same reviewed video and caption after moving media to the model.",
       "reviewedAt": "2026-12-29T11:11:15.8505534+00:00"
+    },
+    {
+      "revision": 8,
+      "revisionHash": "36f41126985ffabf670803d941cc1a4919c20c77c8dc56ba093d6a5883b070bc",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed CAD motion, framing and matching gallery poster against the retained caption.",
+      "reviewedAt": "2026-12-29T12:02:25.9653661+00:00"
     }
   ],
   "approval": null,

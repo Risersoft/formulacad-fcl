@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gc-13c685872eb48f6d0d48f986a6cb5a78",
+  "revision": 6,
+  "sourceId": "gc-library/toggle-clamp-assembly-5",
+  "text": "The arm is 85 mm long, but the clamp reach is 65 mm. Move the spindle along the paired arms to see why those dimensions differ. #FormulaCAD #FixtureDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gc-13c685872eb48f6d0d48f986a6cb5a78 https://grabcad.com/library/toggle-clamp-assembly-5",
+  "notes": "Refreshed from the current published sample and preview.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Vertical Toggle Clamp Assembly",
+    "description": "A vertical toggle clamp with a pivoting handle, paired arms and adjustable spindle position. Compare reach and stroke angle as a static study without a force or locking analysis.",
+    "markdown": null,
+    "file": "Samples/FCL/gc-13c685872eb48f6d0d48f986a6cb5a78-finish.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gc-13c685872eb48f6d0d48f986a6cb5a78-finish.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "FixtureDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-20T13:28:53+00:00",
+    "sortOrder": null,
+    "series": "mechanical",
+    "featureOrder": null
+  },
+  "video": "Samples/FCL/.formulacad/gc-13c685872eb48f6d0d48f986a6cb5a78-finish.fclasm/video-7efe5c152c27b94d6203a85a5e6d75ef51f7162ed6a2fc536a52450380f46595.mp4",
+  "images": [
+    "tweets/gc-13c685872eb48f6d0d48f986a6cb5a78/revisions/006/images/01.png"
+  ],
+  "sha256": {
+    "tweets/gc-13c685872eb48f6d0d48f986a6cb5a78/revisions/006/images/01.png": "e85104fa088115dfd967306ad44cb280e46dc9c3829aceb269e3a945e70f986d",
+    "Samples/FCL/gc-13c685872eb48f6d0d48f986a6cb5a78-finish.fclasm": "d6cfd98a2cb7a3af1749756d2ede02834c4aab139a7b74e0e71b476561f0a40d",
+    "Samples/FCL/.formulacad/gc-13c685872eb48f6d0d48f986a6cb5a78-finish.fclasm/thumb.png": "e85104fa088115dfd967306ad44cb280e46dc9c3829aceb269e3a945e70f986d",
+    "Samples/FCL/.formulacad/gc-13c685872eb48f6d0d48f986a6cb5a78-finish.fclasm/manifest.json": "d10f341c105ab3d14b5ca406312a37ff40ea97176c9bd867702365e9944dba2b",
+    "Samples/FCL/.formulacad/gc-13c685872eb48f6d0d48f986a6cb5a78-finish.fclasm/build.zip": "19f69025403155654794ebd8956e38a7c1e1bdc03c91a5ac415bced894e89c77",
+    "Samples/FCL/.formulacad/gc-13c685872eb48f6d0d48f986a6cb5a78-finish.fclasm/cache.zip": "daf664499cf6fb29734d304efa085c79bbaed57fafe89450f052b7835a6b7d9f",
+    "Samples/FCL/.formulacad/gc-13c685872eb48f6d0d48f986a6cb5a78-finish.fclasm/video-7efe5c152c27b94d6203a85a5e6d75ef51f7162ed6a2fc536a52450380f46595.mp4": "7efe5c152c27b94d6203a85a5e6d75ef51f7162ed6a2fc536a52450380f46595"
+  },
+  "createdAt": "2026-12-29T12:02:25.905903+00:00"
+}

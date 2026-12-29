@@ -2,8 +2,8 @@
 #refer "x-2136701909746766021-r002.fclasm"
 setup units=mm timeunits=s angleunits=deg easing=smooth
 step name=Extend mode=parallel
-explode target=#ParametricSnapFitVentedElectronicsCaseWithCantileverClips.UpperLid direction=((0,0,1)) distance=48 duration=2.5
+explode target=#ParametricSnapFitVentedElectronicsCaseWithCantileverClips.UpperLid direction=((0,0,1)) distance=32 duration=2.5
 endstep
 step name=Return mode=parallel
-explode target=#ParametricSnapFitVentedElectronicsCaseWithCantileverClips.UpperLid direction=((0,0,1)) distance=-48 duration=2.5
+explode target=#ParametricSnapFitVentedElectronicsCaseWithCantileverClips.UpperLid direction=((0,0,1)) distance=-32 duration=2.5
 endstep

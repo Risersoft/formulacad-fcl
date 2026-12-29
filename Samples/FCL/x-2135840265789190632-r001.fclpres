@@ -1,0 +1,9 @@
+#Env Pres
+#refer "x-2135840265789190632-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Tilt mode=parallel
+rotate target=#ParametricBenchtopTabletAndPCBInspectionStandAssembly.tilting_tablet_cradle axis=((1,0,0)) center=(0,54,336) angle=-35 duration=3
+endstep
+step name=Return mode=parallel
+rotate target=#ParametricBenchtopTabletAndPCBInspectionStandAssembly.tilting_tablet_cradle axis=((1,0,0)) center=(0,54,336) angle=35 duration=3
+endstep

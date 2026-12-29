@@ -2,13 +2,13 @@
 #refer "ib-b1f35b1fefc864e776a55be3abaca0e6-finish-r002.fclasm"
 setup units=mm timeunits=s angleunits=deg easing=smooth
 step name=Move1 mode=parallel
-explode target=#ParametricGrindingSpindleAndSheetMetalWheelGuardAssembly.FoldedHood direction=((0,0,1)) distance=-50 duration=2.5
+explode target=#ParametricGrindingSpindleAndSheetMetalWheelGuardAssembly.FoldedHood direction=((0,0,1)) distance=50 duration=2.5
 explode target=#ParametricGrindingSpindleAndSheetMetalWheelGuardAssembly.OuterCollar direction=((1,0,0)) distance=85 duration=2.5
 explode target=#ParametricGrindingSpindleAndSheetMetalWheelGuardAssembly.Nut direction=((1,0,0)) distance=85 duration=2.5
 explode target=#ParametricGrindingSpindleAndSheetMetalWheelGuardAssembly.Wheel direction=((1,0,0)) distance=40 duration=2.5
 endstep
 step name=Move2 mode=parallel
-explode target=#ParametricGrindingSpindleAndSheetMetalWheelGuardAssembly.FoldedHood direction=((0,0,1)) distance=50 duration=2.5
+explode target=#ParametricGrindingSpindleAndSheetMetalWheelGuardAssembly.FoldedHood direction=((0,0,1)) distance=-50 duration=2.5
 explode target=#ParametricGrindingSpindleAndSheetMetalWheelGuardAssembly.OuterCollar direction=((1,0,0)) distance=-85 duration=2.5
 explode target=#ParametricGrindingSpindleAndSheetMetalWheelGuardAssembly.Nut direction=((1,0,0)) distance=-85 duration=2.5
 explode target=#ParametricGrindingSpindleAndSheetMetalWheelGuardAssembly.Wheel direction=((1,0,0)) distance=-40 duration=2.5

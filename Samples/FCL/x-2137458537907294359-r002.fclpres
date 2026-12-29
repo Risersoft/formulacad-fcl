@@ -2,8 +2,8 @@
 #refer "x-2137458537907294359-r002.fclasm"
 setup units=mm timeunits=s angleunits=deg easing=smooth
 step name=Extend mode=parallel
-explode target=#ParametricTabAndSlotSheetMetalControlCabinetCornerAssembly.RoofPanel direction=((0,0,1)) distance=58 duration=2.5
+explode target=#ParametricTabAndSlotSheetMetalControlCabinetCornerAssembly.RoofPanel direction=((0,0,1)) distance=31 duration=2.5
 endstep
 step name=Return mode=parallel
-explode target=#ParametricTabAndSlotSheetMetalControlCabinetCornerAssembly.RoofPanel direction=((0,0,1)) distance=-58 duration=2.5
+explode target=#ParametricTabAndSlotSheetMetalControlCabinetCornerAssembly.RoofPanel direction=((0,0,1)) distance=-31 duration=2.5
 endstep

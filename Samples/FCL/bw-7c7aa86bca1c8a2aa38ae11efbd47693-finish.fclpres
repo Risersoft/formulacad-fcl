@@ -1,6 +1,8 @@
 #Env Pres
 #refer "bw-7c7aa86bca1c8a2aa38ae11efbd47693-finish.fclasm"
 setup units=mm timeunits=s angleunits=deg easing=linear
+appearance target=#ParametricCutawayExternalSpurGearPumpAssembly.FrontCover opacity=0.15
+appearance target=#ParametricCutawayExternalSpurGearPumpAssembly.PumpCasing opacity=0.15
 step name=Move1 mode=parallel
 rotate target=#ParametricCutawayExternalSpurGearPumpAssembly.DriveGear axis=((0,1,0)) center=(0,0,21) angle=360 duration=6
 rotate target=#ParametricCutawayExternalSpurGearPumpAssembly.DriveShaft axis=((0,1,0)) center=(0,0,21) angle=360 duration=6

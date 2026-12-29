@@ -1,10 +1,10 @@
 #Env Assembly
 
-// Single-stage planetary gearbox — lightweight geometric packaging and disassembly study
+// Single-stage planetary gearbox — six equally spaced involute planets, fixed internal ring. Use sun and planet counts whose sum is divisible by 3.
 // Primary parametric inputs
 param module:number=2 input=true name="Module" group="Gear Geometry" unit="mm" min=1 max=4 step=0.5
-param z_sun:number=16 input=true name="Sun Teeth" group="Gear Geometry" min=12 max=24 step=2
-param z_planet:number=16 input=true name="Planet Teeth" group="Gear Geometry" min=12 max=24 step=2
+param z_sun:number=24 input=true name="Sun Teeth" group="Gear Geometry" min=24 max=36 step=6
+param z_planet:number=12 input=true name="Planet Teeth" group="Gear Geometry" min=12 max=18 step=6
 param gear_face_width:number=18 input=true name="Gear Face Width" group="Gear Geometry" unit="mm" min=10 max=30 step=2
 param explode_offset:number=0 input=true name="Explode Offset" group="Inspection" unit="mm" min=0 max=45 step=5
 param carrier_angle:number=0 input=true name="Carrier Angle" group="Inspection" unit="deg" min=-180 max=180 step=15
@@ -18,8 +18,8 @@ params r_orbit=@(($d_sun + $d_planet) / 2)
 
 // Housing, flange, shaft, and carrier sizing
 params r_ring_root=@($r_ring_pitch + 1.25 * $module)
-params r_ring_band_od=@($r_ring_root + 2)
-params r_housing_od=@($r_ring_root + 10)
+params r_ring_band_od=@($r_ring_root + 3)
+params r_housing_od=@($r_ring_root + 13)
 params r_flange_od=@($r_housing_od + 16)
 params r_bolt_circle=@($r_housing_od + 8)
 params r_sun_shaft=@($d_sun * 0.25)
@@ -65,14 +65,15 @@ endpart
 part name=HousingBarrel material="CastIron" color="#3D4249"
     .translate = ((0, 0, -7))
     sketch name=BarrelSec
-        pline closed=true pointlist=[($r_housing_od * $c0, $r_housing_od * $s0), ($r_housing_od * $c1, $r_housing_od * $s1), ($r_housing_od * $c2, $r_housing_od * $s2), ($r_housing_od * $c3, $r_housing_od * $s3), ($r_housing_od * $c4, $r_housing_od * $s4), ($r_housing_od * $c5, $r_housing_od * $s5), ($r_housing_od * $c6, $r_housing_od * $s6), ($r_housing_od * $c7, $r_housing_od * $s7), ($r_housing_od * $c8, $r_housing_od * $s8), ($r_housing_od * $c9, $r_housing_od * $s9), ($r_housing_od * $c10, $r_housing_od * $s10), ($r_housing_od * $c11, $r_housing_od * $s11), ($r_housing_od * $c12, $r_housing_od * $s12), ($r_ring_root * $c12, $r_ring_root * $s12), ($r_ring_root * $c11, $r_ring_root * $s11), ($r_ring_root * $c10, $r_ring_root * $s10), ($r_ring_root * $c9, $r_ring_root * $s9), ($r_ring_root * $c8, $r_ring_root * $s8), ($r_ring_root * $c7, $r_ring_root * $s7), ($r_ring_root * $c6, $r_ring_root * $s6), ($r_ring_root * $c5, $r_ring_root * $s5), ($r_ring_root * $c4, $r_ring_root * $s4), ($r_ring_root * $c3, $r_ring_root * $s3), ($r_ring_root * $c2, $r_ring_root * $s2), ($r_ring_root * $c1, $r_ring_root * $s1), ($r_ring_root * $c0, $r_ring_root * $s0)]
+        pline closed=true pointlist=[($r_housing_od * $c0, $r_housing_od * $s0), ($r_housing_od * $c1, $r_housing_od * $s1), ($r_housing_od * $c2, $r_housing_od * $s2), ($r_housing_od * $c3, $r_housing_od * $s3), ($r_housing_od * $c4, $r_housing_od * $s4), ($r_housing_od * $c5, $r_housing_od * $s5), ($r_housing_od * $c6, $r_housing_od * $s6), ($r_housing_od * $c7, $r_housing_od * $s7), ($r_housing_od * $c8, $r_housing_od * $s8), ($r_housing_od * $c9, $r_housing_od * $s9), ($r_housing_od * $c10, $r_housing_od * $s10), ($r_housing_od * $c11, $r_housing_od * $s11), ($r_housing_od * $c12, $r_housing_od * $s12), ($r_ring_band_od * $c12, $r_ring_band_od * $s12), ($r_ring_band_od * $c11, $r_ring_band_od * $s11), ($r_ring_band_od * $c10, $r_ring_band_od * $s10), ($r_ring_band_od * $c9, $r_ring_band_od * $s9), ($r_ring_band_od * $c8, $r_ring_band_od * $s8), ($r_ring_band_od * $c7, $r_ring_band_od * $s7), ($r_ring_band_od * $c6, $r_ring_band_od * $s6), ($r_ring_band_od * $c5, $r_ring_band_od * $s5), ($r_ring_band_od * $c4, $r_ring_band_od * $s4), ($r_ring_band_od * $c3, $r_ring_band_od * $s3), ($r_ring_band_od * $c2, $r_ring_band_od * $s2), ($r_ring_band_od * $c1, $r_ring_band_od * $s1), ($r_ring_band_od * $c0, $r_ring_band_od * $s0)]
     endsketch
     extrude profile=#BarrelSec distance=$barrel_len mode=add
 endpart
 
 part name=HousingRingBand material="CastIron" color="#4B525B"
     sketch name=RingBandSec
-        pline closed=true pointlist=[($r_ring_band_od * $c0, $r_ring_band_od * $s0), ($r_ring_band_od * $c1, $r_ring_band_od * $s1), ($r_ring_band_od * $c2, $r_ring_band_od * $s2), ($r_ring_band_od * $c3, $r_ring_band_od * $s3), ($r_ring_band_od * $c4, $r_ring_band_od * $s4), ($r_ring_band_od * $c5, $r_ring_band_od * $s5), ($r_ring_band_od * $c6, $r_ring_band_od * $s6), ($r_ring_band_od * $c7, $r_ring_band_od * $s7), ($r_ring_band_od * $c8, $r_ring_band_od * $s8), ($r_ring_band_od * $c9, $r_ring_band_od * $s9), ($r_ring_band_od * $c10, $r_ring_band_od * $s10), ($r_ring_band_od * $c11, $r_ring_band_od * $s11), ($r_ring_band_od * $c12, $r_ring_band_od * $s12), ($r_ring_pitch * $c12, $r_ring_pitch * $s12), ($r_ring_pitch * $c11, $r_ring_pitch * $s11), ($r_ring_pitch * $c10, $r_ring_pitch * $s10), ($r_ring_pitch * $c9, $r_ring_pitch * $s9), ($r_ring_pitch * $c8, $r_ring_pitch * $s8), ($r_ring_pitch * $c7, $r_ring_pitch * $s7), ($r_ring_pitch * $c6, $r_ring_pitch * $s6), ($r_ring_pitch * $c5, $r_ring_pitch * $s5), ($r_ring_pitch * $c4, $r_ring_pitch * $s4), ($r_ring_pitch * $c3, $r_ring_pitch * $s3), ($r_ring_pitch * $c2, $r_ring_pitch * $s2), ($r_ring_pitch * $c1, $r_ring_pitch * $s1), ($r_ring_pitch * $c0, $r_ring_pitch * $s0)]
+        circle mode=cr c=(0,0) r=$r_ring_band_od
+        pline closed=true pointlist=@GearProfile($z_ring, $module, 25, true)
     endsketch
     extrude profile=#RingBandSec distance=$gear_face_width mode=add
 endpart
@@ -80,7 +81,7 @@ endpart
 part name=HousingLip material="CastIron" color="#3D4249"
     .translate = ((0, 0, $gear_face_width + 1))
     sketch name=LipSec
-        pline closed=true pointlist=[($r_flange_od * $c0, $r_flange_od * $s0), ($r_flange_od * $c1, $r_flange_od * $s1), ($r_flange_od * $c2, $r_flange_od * $s2), ($r_flange_od * $c3, $r_flange_od * $s3), ($r_flange_od * $c4, $r_flange_od * $s4), ($r_flange_od * $c5, $r_flange_od * $s5), ($r_flange_od * $c6, $r_flange_od * $s6), ($r_flange_od * $c7, $r_flange_od * $s7), ($r_flange_od * $c8, $r_flange_od * $s8), ($r_flange_od * $c9, $r_flange_od * $s9), ($r_flange_od * $c10, $r_flange_od * $s10), ($r_flange_od * $c11, $r_flange_od * $s11), ($r_flange_od * $c12, $r_flange_od * $s12), ($r_ring_root * $c12, $r_ring_root * $s12), ($r_ring_root * $c11, $r_ring_root * $s11), ($r_ring_root * $c10, $r_ring_root * $s10), ($r_ring_root * $c9, $r_ring_root * $s9), ($r_ring_root * $c8, $r_ring_root * $s8), ($r_ring_root * $c7, $r_ring_root * $s7), ($r_ring_root * $c6, $r_ring_root * $s6), ($r_ring_root * $c5, $r_ring_root * $s5), ($r_ring_root * $c4, $r_ring_root * $s4), ($r_ring_root * $c3, $r_ring_root * $s3), ($r_ring_root * $c2, $r_ring_root * $s2), ($r_ring_root * $c1, $r_ring_root * $s1), ($r_ring_root * $c0, $r_ring_root * $s0)]
+        pline closed=true pointlist=[($r_flange_od * $c0, $r_flange_od * $s0), ($r_flange_od * $c1, $r_flange_od * $s1), ($r_flange_od * $c2, $r_flange_od * $s2), ($r_flange_od * $c3, $r_flange_od * $s3), ($r_flange_od * $c4, $r_flange_od * $s4), ($r_flange_od * $c5, $r_flange_od * $s5), ($r_flange_od * $c6, $r_flange_od * $s6), ($r_flange_od * $c7, $r_flange_od * $s7), ($r_flange_od * $c8, $r_flange_od * $s8), ($r_flange_od * $c9, $r_flange_od * $s9), ($r_flange_od * $c10, $r_flange_od * $s10), ($r_flange_od * $c11, $r_flange_od * $s11), ($r_flange_od * $c12, $r_flange_od * $s12), ($r_ring_band_od * $c12, $r_ring_band_od * $s12), ($r_ring_band_od * $c11, $r_ring_band_od * $s11), ($r_ring_band_od * $c10, $r_ring_band_od * $s10), ($r_ring_band_od * $c9, $r_ring_band_od * $s9), ($r_ring_band_od * $c8, $r_ring_band_od * $s8), ($r_ring_band_od * $c7, $r_ring_band_od * $s7), ($r_ring_band_od * $c6, $r_ring_band_od * $s6), ($r_ring_band_od * $c5, $r_ring_band_od * $s5), ($r_ring_band_od * $c4, $r_ring_band_od * $s4), ($r_ring_band_od * $c3, $r_ring_band_od * $s3), ($r_ring_band_od * $c2, $r_ring_band_od * $s2), ($r_ring_band_od * $c1, $r_ring_band_od * $s1), ($r_ring_band_od * $c0, $r_ring_band_od * $s0)]
     endsketch
     extrude profile=#LipSec distance=5 mode=add
 endpart
@@ -104,33 +105,35 @@ part name=CarrierRearPlate material="AnodizedAluminium" color="#D6A032"
     extrude profile=#RearPlateSec distance=5 mode=add
 endpart
 
-// 3. Six Carrier Pins (shared definition)
-part name=CarrierPin qty=6 material="Steel" color="#96A3B0"
-    .translate = (($r_orbit * @CosDeg($carrier_angle + ($index - 1) * 60), $r_orbit * @SinDeg($carrier_angle + ($index - 1) * 60), -3 + $explode_offset * 0.7))
-    sketch name=PinSec
-        circle mode=cr c=(0,0) r=$r_pin
-    endsketch
-    extrude profile=#PinSec distance=$pin_len mode=add
-endpart
-
-// 4. Six Planet Gears (shared definition, simplified pitch-cylinder blank with timing hole)
-part name=PlanetGear qty=6 material="Silver" color="#D4DCE3"
-    .rz = @(($index - 1) * 60 + (1 - $z_ring / $z_planet) * $carrier_angle)
-    .translate = (($r_orbit * @CosDeg($carrier_angle + ($index - 1) * 60), $r_orbit * @SinDeg($carrier_angle + ($index - 1) * 60), 0.5 + $explode_offset * 1.2))
-    sketch name=PlanetSec
-        circle mode=cr c=(0,0) r=$r_planet_pitch
-        circle mode=cr c=(0,0) r=$r_pin_bore
-        circle mode=cr c=($r_planet_timing, 0) r=$r_timing_hole
-    endsketch
-    extrude profile=#PlanetSec distance=$gear_len mode=add
-endpart
+// Orbit the pins as a unit. Each planet spins locally relative to its own pin.
+assembly name=Orbit qty=6
+    .rz = @($carrier_angle + ($index - 1) * 60)
+    part name=CarrierPin material="Steel" color="#96A3B0"
+        .translate = (($r_orbit, 0, -3 + $explode_offset * 0.7))
+        sketch name=PinSec
+            circle mode=cr c=(0,0) r=$r_pin
+        endsketch
+        extrude profile=#PinSec distance=$pin_len mode=add
+    endpart
+    part name=PlanetGear material="Silver" color="#D4DCE3"
+        params phase=@(180 / $z_planet - $z_ring / $z_planet * $carrier_angle)
+        .translate = (($r_orbit * @CosDeg($phase), -$r_orbit * @SinDeg($phase), 0.5 + $explode_offset * 1.2))
+        .rz = $phase
+        sketch name=PlanetSec
+            pline closed=true pointlist=@GearProfile($z_planet, $module, 25, false)
+            circle mode=cr c=(0,0) r=$r_pin_bore
+            circle mode=cr c=($r_planet_timing, 0) r=$r_timing_hole
+        endsketch
+        extrude profile=#PlanetSec distance=$gear_len mode=add
+    endpart
+endassembly
 
 // 5. Input Sun Gear & Sun Shaft (brushed steel)
 part name=SunGear material="Steel" color="#AEBAC6"
     .rz = @((1 + $z_ring / $z_sun) * $carrier_angle)
     .translate = ((0, 0, 0.5 + $explode_offset * 1.7))
     sketch name=SunGearSec
-        circle mode=cr c=(0,0) r=$r_sun_pitch
+        pline closed=true pointlist=@GearProfile($z_sun, $module, 25, false)
         circle mode=cr c=($r_sun_timing, 0) r=$r_timing_hole
     endsketch
     extrude profile=#SunGearSec distance=$gear_len mode=add

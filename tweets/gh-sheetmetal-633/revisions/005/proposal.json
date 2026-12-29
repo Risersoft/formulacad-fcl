@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "Sheet metal",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gh-sheetmetal-633",
+  "revision": 5,
+  "sourceId": "gh-sheetmetal-633",
+  "text": "The first fold creates a wall. The second starts on that wall and brings the cover back over the base. Follow both bends in this cable guard. #FormulaCAD #SheetMetal https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gh-sheetmetal-633 https://github.com/shaise/FreeCAD_SheetMetal/issues/633",
+  "notes": "Refreshed from the current published sample and preview.",
+  "sample": {
+    "env": "Part",
+    "name": "Two-Bend Cable Guard",
+    "description": "A cable guard formed from a base, upright and return. The second flange uses an edge of the first. Adjust the height and cover reach separately.",
+    "markdown": null,
+    "file": "Samples/FCL/gh-sheetmetal-633-r001.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gh-sheetmetal-633-r001.fclpart/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "SheetMetal"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-20T13:28:53+00:00",
+    "sortOrder": null,
+    "series": "electrical",
+    "featureOrder": null
+  },
+  "video": "Samples/FCL/.formulacad/gh-sheetmetal-633-r001.fclpart/video.mp4",
+  "images": [
+    "tweets/gh-sheetmetal-633/revisions/005/images/01.png"
+  ],
+  "sha256": {
+    "tweets/gh-sheetmetal-633/revisions/005/images/01.png": "ea417d4bdcf1c822b551ad102be96564869ac29bf16d747377b852fe3eff7e19",
+    "Samples/FCL/gh-sheetmetal-633-r001.fclpart": "100532550e50aa8fc08b4e794b768ed67b8b67d2e0ae8f689a18a7d3f79219a1",
+    "Samples/FCL/.formulacad/gh-sheetmetal-633-r001.fclpart/thumb.png": "ea417d4bdcf1c822b551ad102be96564869ac29bf16d747377b852fe3eff7e19",
+    "Samples/FCL/.formulacad/gh-sheetmetal-633-r001.fclpart/manifest.json": "0f59f6fd559cb8d9e7ea1b642b49faa10762ad2cedce457027310c879864ee8c",
+    "Samples/FCL/.formulacad/gh-sheetmetal-633-r001.fclpart/build.zip": "318bb9a075606b463710e8b95527de35bb2f70783b279c47329591ac0d0254d3",
+    "Samples/FCL/.formulacad/gh-sheetmetal-633-r001.fclpart/cache.zip": "9e54811f720fc849f5a35571bd377cf3a115e789138b41087b1da708d0960503",
+    "Samples/FCL/.formulacad/gh-sheetmetal-633-r001.fclpart/video.mp4": "31d4a38a6a2b6e13fb29227f8b8e9db62a3e05935d4153b9ab3ca09640a0672c"
+  },
+  "createdAt": "2026-12-29T12:02:25.9244446+00:00"
+}
