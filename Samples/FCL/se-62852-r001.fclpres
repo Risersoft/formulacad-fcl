@@ -1,0 +1,23 @@
+#Env Pres
+#refer "se-62852-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Extend mode=parallel
+explode target=#ParametricSlidingJawBenchViseAssembly.SlidingJaw direction=((1,0,0)) distance=85 duration=2.5
+explode target=#ParametricSlidingJawBenchViseAssembly.SlidingJawFrontCollar direction=((1,0,0)) distance=85 duration=2.5
+explode target=#ParametricSlidingJawBenchViseAssembly.JawPlates_MovablePlate direction=((1,0,0)) distance=85 duration=2.5
+explode target=#ParametricSlidingJawBenchViseAssembly.JawPlates_MovableScrew[1] direction=((1,0,0)) distance=85 duration=2.5
+explode target=#ParametricSlidingJawBenchViseAssembly.JawPlates_MovableScrew[2] direction=((1,0,0)) distance=85 duration=2.5
+explode target=#ParametricSlidingJawBenchViseAssembly.LeadscrewDrive_ThrustCollar direction=((1,0,0)) distance=85 duration=2.5
+explode target=#ParametricSlidingJawBenchViseAssembly.LeadscrewDrive_Spindle direction=((1,0,0)) distance=85 duration=2.5
+explode target=#ParametricSlidingJawBenchViseAssembly.LeadscrewDrive_TBarHandle direction=((1,0,0)) distance=85 duration=2.5
+endstep
+step name=Return mode=parallel
+explode target=#ParametricSlidingJawBenchViseAssembly.SlidingJaw direction=((1,0,0)) distance=-85 duration=2.5
+explode target=#ParametricSlidingJawBenchViseAssembly.SlidingJawFrontCollar direction=((1,0,0)) distance=-85 duration=2.5
+explode target=#ParametricSlidingJawBenchViseAssembly.JawPlates_MovablePlate direction=((1,0,0)) distance=-85 duration=2.5
+explode target=#ParametricSlidingJawBenchViseAssembly.JawPlates_MovableScrew[1] direction=((1,0,0)) distance=-85 duration=2.5
+explode target=#ParametricSlidingJawBenchViseAssembly.JawPlates_MovableScrew[2] direction=((1,0,0)) distance=-85 duration=2.5
+explode target=#ParametricSlidingJawBenchViseAssembly.LeadscrewDrive_ThrustCollar direction=((1,0,0)) distance=-85 duration=2.5
+explode target=#ParametricSlidingJawBenchViseAssembly.LeadscrewDrive_Spindle direction=((1,0,0)) distance=-85 duration=2.5
+explode target=#ParametricSlidingJawBenchViseAssembly.LeadscrewDrive_TBarHandle direction=((1,0,0)) distance=-85 duration=2.5
+endstep

@@ -2487,6 +2487,16 @@
       "featureOrder": null
     },
     "se-62852": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/se-62852-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/se-62852-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T10:59:41.8241375+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/se-62852-r001.fclpres",
       "env": "Assy",
       "name": "Parametric Sliding-Jaw Bench Vise Assembly",
       "description": "Adjust the opening between 125 mm bench vise jaws and watch the box slide, spindle and T-handle move together. Compare 25 and 110 mm openings for workholding layouts. Threads, fastener interfaces and drive engagement are simplified. Clamping force is unverified.",
