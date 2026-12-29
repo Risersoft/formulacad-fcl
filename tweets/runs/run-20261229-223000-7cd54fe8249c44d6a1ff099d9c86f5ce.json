@@ -4,12 +4,12 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261229-223000-7cd54fe8249c44d6a1ff099d9c86f5ce",
-  "status": "running",
-  "stage": "admission",
+  "status": "failed",
+  "stage": "sample-catalogs",
   "scheduledAt": "2026-12-29T22:30:00.1413735+00:00",
   "startedAt": "2026-12-29T22:30:02.1431601+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-29T22:30:02.2806462+00:00",
+  "finishedAt": "2026-12-29T22:31:24.3468869+00:00",
+  "updatedAt": "2026-12-29T22:31:24.405187+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
@@ -28,7 +28,7 @@
   "geminiCallsDispatched": 0,
   "geminiCostReservedUsd": 0,
   "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
-  "failure": ""
+  "admittedAt": "2026-12-29T22:30:02.3867106+00:00",
+  "admissionDay": "2026-12-30",
+  "failure": "Preparation sample-catalogs failed (KeyNotFoundException)."
 }
