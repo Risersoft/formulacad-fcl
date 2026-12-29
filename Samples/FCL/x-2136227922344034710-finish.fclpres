@@ -1,0 +1,483 @@
+#Env Pres
+#refer "x-2136227922344034710-finish.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=linear
+step name=Move1 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=2.651833 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=2.651833 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=2.651833 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=2.651833 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(77.684753,138.206364,0) angle=-2.64399 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(77.684753,138.206364,0) angle=-2.64399 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(77.684753,138.206364,0) angle=-2.64399 duration=0.1875
+endstep
+step name=Move2 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=3.72546 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=3.72546 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=3.72546 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=3.72546 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(64.387767,204.454881,0) angle=-2.08421 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(64.387767,204.454881,0) angle=-2.08421 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(64.387767,204.454881,0) angle=-2.08421 duration=0.1875
+endstep
+step name=Move3 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=4.519748 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=4.519748 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=4.519748 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=4.519748 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(35.959333,290.928644,0) angle=-1.595441 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(35.959333,290.928644,0) angle=-1.595441 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(35.959333,290.928644,0) angle=-1.595441 duration=0.1875
+endstep
+step name=Move4 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=5.072122 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=5.072122 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=5.072122 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=5.072122 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(-18.218003,412.52608,0) angle=-1.165101 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(-18.218003,412.52608,0) angle=-1.165101 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(-18.218003,412.52608,0) angle=-1.165101 duration=0.1875
+endstep
+step name=Move5 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=5.415814 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=5.415814 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=5.415814 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=5.415814 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(-125.840648,616.184977,0) angle=-0.773939 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(-125.840648,616.184977,0) angle=-0.773939 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(-125.840648,616.184977,0) angle=-0.773939 duration=0.1875
+endstep
+step name=Move6 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=5.574042 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=5.574042 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=5.574042 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=5.574042 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(-415.480501,1133.269048,0) angle=-0.401171 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(-415.480501,1133.269048,0) angle=-0.401171 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(-415.480501,1133.269048,0) angle=-0.401171 duration=0.1875
+endstep
+step name=Move7 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=5.559328 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=5.559328 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=5.559328 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=5.559328 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(-8497.105141,15748.971758,0) angle=-0.026425 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(-8497.105141,15748.971758,0) angle=-0.026425 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(-8497.105141,15748.971758,0) angle=-0.026425 duration=0.1875
+endstep
+step name=Move8 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=5.375485 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=5.375485 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=5.375485 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=5.375485 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(722.168458,-987.512031,0) angle=0.369155 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(722.168458,-987.512031,0) angle=0.369155 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(722.168458,-987.512031,0) angle=0.369155 duration=0.1875
+endstep
+step name=Move9 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=5.021832 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=5.021832 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=5.021832 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=5.021832 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(360.922944,-379.08389,0) angle=0.801029 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(360.922944,-379.08389,0) angle=0.801029 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(360.922944,-379.08389,0) angle=0.801029 duration=0.1875
+endstep
+step name=Move10 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=4.50009 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=4.50009 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=4.50009 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=4.50009 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(226.777182,-186.354619,0) angle=1.277552 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(226.777182,-186.354619,0) angle=1.277552 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(226.777182,-186.354619,0) angle=1.277552 duration=0.1875
+endstep
+step name=Move11 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=3.823464 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=3.823464 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=3.823464 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=3.823464 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(149.536822,-96.168994,0) angle=1.794549 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(149.536822,-96.168994,0) angle=1.794549 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(149.536822,-96.168994,0) angle=1.794549 duration=0.1875
+endstep
+step name=Move12 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=3.024349 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=3.024349 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=3.024349 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=3.024349 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(97.810221,-47.739933,0) angle=2.330633 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(97.810221,-47.739933,0) angle=2.330633 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(97.810221,-47.739933,0) angle=2.330633 duration=0.1875
+endstep
+step name=Move13 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=2.154109 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=2.154109 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=2.154109 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=2.154109 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(61.221571,-19.863735,0) angle=2.847826 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(61.221571,-19.863735,0) angle=2.847826 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(61.221571,-19.863735,0) angle=2.847826 duration=0.1875
+endstep
+step name=Move14 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=1.271172 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=1.271172 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=1.271172 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=1.271172 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(34.757091,-2.649057,0) angle=3.300087 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(34.757091,-2.649057,0) angle=3.300087 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(34.757091,-2.649057,0) angle=3.300087 duration=0.1875
+endstep
+step name=Move15 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=0.423218 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=0.423218 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=0.423218 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=0.423218 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(15.215087,9.272324,0) angle=3.645755 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(15.215087,9.272324,0) angle=3.645755 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(15.215087,9.272324,0) angle=3.645755 duration=0.1875
+endstep
+step name=Move16 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=-0.364923 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=-0.364923 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=-0.364923 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=-0.364923 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(0.226919,19.068312,0) angle=3.855879 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(0.226919,19.068312,0) angle=3.855879 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(0.226919,19.068312,0) angle=3.855879 duration=0.1875
+endstep
+step name=Move17 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=-1.09188 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=-1.09188 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=-1.09188 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=-1.09188 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(-12.093427,28.811335,0) angle=3.914449 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(-12.093427,28.811335,0) angle=3.914449 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(-12.093427,28.811335,0) angle=3.914449 duration=0.1875
+endstep
+step name=Move18 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=-1.772538 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=-1.772538 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=-1.772538 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=-1.772538 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(-23.407312,40.201841,0) angle=3.813215 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(-23.407312,40.201841,0) angle=3.813215 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(-23.407312,40.201841,0) angle=3.813215 duration=0.1875
+endstep
+step name=Move19 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=-2.429397 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=-2.429397 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=-2.429397 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=-2.429397 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(-35.525613,55.274358,0) angle=3.545816 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(-35.525613,55.274358,0) angle=3.545816 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(-35.525613,55.274358,0) angle=3.545816 duration=0.1875
+endstep
+step name=Move20 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=-3.085675 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=-3.085675 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=-3.085675 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=-3.085675 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(-51.204416,77.609403,0) angle=3.104078 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(-51.204416,77.609403,0) angle=3.104078 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(-51.204416,77.609403,0) angle=3.104078 duration=0.1875
+endstep
+step name=Move21 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=-3.759755 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=-3.759755 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=-3.759755 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=-3.759755 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(-76.563908,115.869842,0) angle=2.477467 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(-76.563908,115.869842,0) angle=2.477467 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(-76.563908,115.869842,0) angle=2.477467 duration=0.1875
+endstep
+step name=Move22 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=-4.458829 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=-4.458829 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=-4.458829 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=-4.458829 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(-132.535796,200.525358,0) angle=1.656361 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(-132.535796,200.525358,0) angle=1.656361 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(-132.535796,200.525358,0) angle=1.656361 duration=0.1875
+endstep
+step name=Move23 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=-5.169128 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=-5.169128 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=-5.169128 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=-5.169128 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(-389.463818,580.641712,0) angle=0.640542 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(-389.463818,580.641712,0) angle=0.640542 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(-389.463818,580.641712,0) angle=0.640542 duration=0.1875
+endstep
+step name=Move24 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=-5.8411 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=-5.8411 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=-5.8411 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=-5.8411 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(513.351304,-733.067592,0) angle=-0.545277 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(513.351304,-733.067592,0) angle=-0.545277 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(513.351304,-733.067592,0) angle=-0.545277 duration=0.1875
+endstep
+step name=Move25 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=-6.372162 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=-6.372162 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=-6.372162 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=-6.372162 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(169.614628,-222.081213,0) angle=-1.829512 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(169.614628,-222.081213,0) angle=-1.829512 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(169.614628,-222.081213,0) angle=-1.829512 duration=0.1875
+endstep
+step name=Move26 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=-6.600687 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=-6.600687 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=-6.600687 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=-6.600687 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(110.121993,-124.001122,0) angle=-3.075114 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(110.121993,-124.001122,0) angle=-3.075114 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(110.121993,-124.001122,0) angle=-3.075114 duration=0.1875
+endstep
+step name=Move27 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=-6.338838 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=-6.338838 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=-6.338838 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=-6.338838 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(88.341928,-77.605725,0) angle=-4.089364 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(88.341928,-77.605725,0) angle=-4.089364 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(88.341928,-77.605725,0) angle=-4.089364 duration=0.1875
+endstep
+step name=Move28 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=-5.463041 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=-5.463041 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=-5.463041 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=-5.463041 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(79.682713,-45.954529,0) angle=-4.688036 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(79.682713,-45.954529,0) angle=-4.688036 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(79.682713,-45.954529,0) angle=-4.688036 duration=0.1875
+endstep
+step name=Move29 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=-4.018027 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=-4.018027 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=-4.018027 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=-4.018027 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(77.487761,-18.261655,0) angle=-4.793032 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(77.487761,-18.261655,0) angle=-4.793032 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(77.487761,-18.261655,0) angle=-4.793032 duration=0.1875
+endstep
+step name=Move30 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=-2.22943 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=-2.22943 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=-2.22943 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=-2.22943 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(78.736565,10.69197,0) angle=-4.478903 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(78.736565,10.69197,0) angle=-4.478903 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(78.736565,10.69197,0) angle=-4.478903 duration=0.1875
+endstep
+step name=Move31 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=-0.390157 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=-0.390157 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=-0.390157 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=-0.390157 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(81.069052,44.472002,0) angle=-3.915729 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(81.069052,44.472002,0) angle=-3.915729 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(81.069052,44.472002,0) angle=-3.915729 duration=0.1875
+endstep
+step name=Move32 mode=parallel
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankArm axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKeyedHub axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankKey axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CrankThumbKnob axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[1] axis=((0,0,1)) center=(-62,-32,0) angle=11.25 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerArm axis=((0,0,1)) center=(78,-32,0) angle=1.273501 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.RockerPointer axis=((0,0,1)) center=(78,-32,0) angle=1.273501 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingPin[2] axis=((0,0,1)) center=(78,-32,0) angle=1.273501 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.FloatingRetainingCollar[2] axis=((0,0,1)) center=(78,-32,0) angle=1.273501 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerLink axis=((0,0,1)) center=(81.826009,86.034955,0) angle=-3.269149 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[1] axis=((0,0,1)) center=(81.826009,86.034955,0) angle=-3.269149 duration=0.1875
+rotate target=#ParametricCrankRockerFourBarTransmissionStudyAssembly.CouplerBushing[2] axis=((0,0,1)) center=(81.826009,86.034955,0) angle=-3.269149 duration=0.1875
+endstep

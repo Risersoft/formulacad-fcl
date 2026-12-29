@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2136139902773297659",
-  "currentRevision": 3,
-  "revisionHash": "484f8d23c1a07c0f96928646f279b211254b5f8a384bd7ecb3276e86413f90cc",
+  "currentRevision": 4,
+  "revisionHash": "66e50ed8e54a6f73cc926c90d71305666ddac465d9a97acb4e9e8124c8525c8e",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed all four drawing sheets and checked the caption for Small Office \u2014 Draw.",
       "reviewedAt": "2026-12-29T06:28:59.5116288+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "66e50ed8e54a6f73cc926c90d71305666ddac465d9a97acb4e9e8124c8525c8e",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the same reviewed video and caption after moving media to the model.",
+      "reviewedAt": "2026-12-29T11:10:52.7057453+00:00"
     }
   ],
   "approval": null,

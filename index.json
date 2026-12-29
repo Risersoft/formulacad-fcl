@@ -19,6 +19,162 @@
     "art": "Art and decorative design"
   },
   "balanceSeries": true,
+  "linkedTweets": {
+    "https://formulacad.com/Sample/View/bionic": [
+      {
+        "id": "2133531847984615544",
+        "url": "https://x.com/i/web/status/2133531847984615544",
+        "publishedOn": "2026-12-17T11:56:46.6696389+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/gear": [
+      {
+        "id": "2133714874282946769",
+        "url": "https://x.com/i/web/status/2133714874282946769",
+        "publishedOn": "2026-12-18T00:04:03.5089278+00:00"
+      }
+    ],
+    "https://formulacad.com/repo/view/github/akshicodez/buildandbloom/phone-stand": [
+      {
+        "id": "2133856701887692815",
+        "url": "https://x.com/i/web/status/2133856701887692815",
+        "publishedOn": "2026-12-18T09:27:37.9102383+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/aluminium-gantry-workstation": [
+      {
+        "id": "2133994087380611308",
+        "url": "https://x.com/i/web/status/2133994087380611308",
+        "publishedOn": "2026-12-18T18:33:33.1001599+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/drone-drawing": [
+      {
+        "id": "2134042135162921028",
+        "url": "https://x.com/i/web/status/2134042135162921028",
+        "publishedOn": "2026-12-18T21:44:28.6435955+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/pipe-assembly": [
+      {
+        "id": "2134090125969858719",
+        "url": "https://x.com/i/web/status/2134090125969858719",
+        "publishedOn": "2026-12-19T00:55:10.4653396+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/drone": [
+      {
+        "id": "2136737109709029780",
+        "url": "https://x.com/i/web/status/2136737109709029780",
+        "publishedOn": "2026-12-26T08:13:20.5710466+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/sheet-metal-angled-bracket": [
+      {
+        "id": "2134645986815594541",
+        "url": "https://x.com/i/web/status/2134645986815594541",
+        "publishedOn": "2026-12-20T13:43:58.0249652+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/engineering-drawingfixture-fcldraw": [
+      {
+        "id": "2134696083532234821",
+        "url": "https://x.com/i/web/status/2134696083532234821",
+        "publishedOn": "2026-12-20T17:03:02.0273756+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/helical-spring": [
+      {
+        "id": "2134746603215004113",
+        "url": "https://x.com/i/web/status/2134746603215004113",
+        "publishedOn": "2026-12-20T20:23:46.841649+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/sheet-metal-channel-drawing": [
+      {
+        "id": "2134797100043190539",
+        "url": "https://x.com/i/web/status/2134797100043190539",
+        "publishedOn": "2026-12-20T23:44:26.2252211+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/fixture-presentation": [
+      {
+        "id": "2134847599417135396",
+        "url": "https://x.com/i/web/status/2134847599417135396",
+        "publishedOn": "2026-12-21T03:05:06.2212639+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/sheet-metal-channel": [
+      {
+        "id": "2134898038678466650",
+        "url": "https://x.com/i/web/status/2134898038678466650",
+        "publishedOn": "2026-12-21T06:25:31.8766464+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/table-frame": [
+      {
+        "id": "2134948613705048345",
+        "url": "https://x.com/i/web/status/2134948613705048345",
+        "publishedOn": "2026-12-21T09:46:29.9076749+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/building-industrialhall-draw": [
+      {
+        "id": "2135085410632269871",
+        "url": "https://x.com/i/web/status/2135085410632269871",
+        "publishedOn": "2026-12-21T18:50:04.8159594+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/fan": [
+      {
+        "id": "2135135693706002814",
+        "url": "https://x.com/i/web/status/2135135693706002814",
+        "publishedOn": "2026-12-21T22:09:53.2756961+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/component-line": [
+      {
+        "id": "2135185942080332205",
+        "url": "https://x.com/i/web/status/2135185942080332205",
+        "publishedOn": "2026-12-22T01:29:33.3748168+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/base-frame-assy": [
+      {
+        "id": "2135236512581398649",
+        "url": "https://x.com/i/web/status/2135236512581398649",
+        "publishedOn": "2026-12-22T04:50:30.3399773+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/angle-bracket": [
+      {
+        "id": "2135287058147221957",
+        "url": "https://x.com/i/web/status/2135287058147221957",
+        "publishedOn": "2026-12-22T08:11:21.3346249+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/bottom-tank": [
+      {
+        "id": "2135446256734589425",
+        "url": "https://x.com/i/web/status/2135446256734589425",
+        "publishedOn": "2026-12-22T18:43:57.2828128+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/rosette-grille": [
+      {
+        "id": "2135496679927513417",
+        "url": "https://x.com/i/web/status/2135496679927513417",
+        "publishedOn": "2026-12-22T22:04:19.0969706+00:00"
+      }
+    ],
+    "https://formulacad.com/Sample/View/fixture-presentation-drawing": [
+      {
+        "id": "2137013613185704130",
+        "url": "https://x.com/i/web/status/2137013613185704130",
+        "publishedOn": "2026-12-27T02:32:04.1421998+00:00"
+      }
+    ]
+  },
   "items": {
     "reinforced-bracket": {
       "env": "Part",
@@ -48,6 +204,13 @@
       "featureOrder": null
     },
     "x-2132152175891742787": {
+      "tweets": [
+        {
+          "id": "2132200128056643867",
+          "url": "https://x.com/i/web/status/2132200128056643867",
+          "publishedOn": "2026-12-13T19:44:59.895963+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Parametric Pillow-Block Bearing Mount",
       "description": "Environment: Part. Build a parametric pillow-block bearing mount (80 x 30 x 48 mm base-to-top) with a central H7-clearance bore (e.g., 22 mm OD for a 608 bearing), 4 mm retaining shoulder, two slotted M6 mounting ears (6.5 x 14 mm slots on a 60 mm pitch), and 3 mm base-to-tower fillets. Value: Demonstrates single-body parametric regeneration where changing the bearing diameter or shaft centerline height automatically updates slot clearances and wall thickness without breaking geometry checks.",
@@ -74,6 +237,13 @@
       "featureOrder": null
     },
     "x-2131540012499882079": {
+      "tweets": [
+        {
+          "id": "2133577556309979190",
+          "url": "https://x.com/i/web/status/2133577556309979190",
+          "publishedOn": "2026-12-17T14:58:24.3774235+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Parametric Gusseted L-Bracket",
       "description": "Environment: Part. Model a single-body 90-degree L-bracket (e.g., 80 x 60 mm legs, 8 mm wall thickness, two M6 mounting bores per flange) with a parameterized triangular corner gusset rib (thickness, leg length) and root fillet, plus tagged mounting and load faces so downstream FEM can compare peak corner stress with and without the gusset before exporting STEP/STL.",
@@ -100,6 +270,13 @@
       "featureOrder": null
     },
     "x-2132771463979794495": {
+      "tweets": [
+        {
+          "id": "2133623151368237420",
+          "url": "https://x.com/i/web/status/2133623151368237420",
+          "publishedOn": "2026-12-17T17:59:35.0917011+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Parametric Gusseted L-Mounting Bracket",
       "description": "Environment: Part. Build a single-body parametric aluminum L-mounting bracket featuring a 100x60x5mm base plate with four corner mounting holes, an upright mounting flange with clearance holes, two triangular reinforcing gussets joining the plates, and edge fillets so users can measure hole clearances, wall thickness, and rib stiffness directly from text parameters.",
@@ -126,6 +303,13 @@
       "featureOrder": null
     },
     "x-2132031747181457674": {
+      "tweets": [
+        {
+          "id": "2133669005856854190",
+          "url": "https://x.com/i/web/status/2133669005856854190",
+          "publishedOn": "2026-12-17T21:01:47.6864577+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Parametric Bike Saddle Shell",
       "description": "Environment: Part. Build a single-body contoured B-rep bike saddle shell using lofted cross-sections and boolean cutouts, parameterized by sit-bone width, overall length, shell thickness, nose taper, and underside twin rail-mount bosses. Provides measurable clearances and clean STEP output for downstream rail-clamp fit checks.",
@@ -152,6 +336,13 @@
       "featureOrder": null
     },
     "x-2132555829840912472": {
+      "tweets": [
+        {
+          "id": "2133809539598455148",
+          "url": "https://x.com/i/web/status/2133809539598455148",
+          "publishedOn": "2026-12-18T06:20:13.5465012+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Parametric Gusseted Mounting Boss with Root Fillets",
       "description": "Environment: Part. Model a single-body flanged mounting boss with two stiffening gussets, a through-bore (12 mm diameter), four M5 mounting holes on a 70x50 mm base plate (8 mm thick), and parametric root fillets (3 mm radius) at the boss-to-base and gusset-to-boss junctions using deterministic face-and-edge selectors so fillet radii remain measurable and regenerable without brittle edge indices.",
@@ -178,6 +369,13 @@
       "featureOrder": null
     },
     "virtual-pivot-monitor-tilt": {
+      "tweets": [
+        {
+          "id": "2133939954636243217",
+          "url": "https://x.com/i/web/status/2133939954636243217",
+          "publishedOn": "2026-12-18T14:58:26.9079965+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Virtual Pivot Monitor Tilt",
       "description": "Parametric monitor mount concept with a 200 \u00D7 200 mm VESA plate and two pins following a curved guide centred on the lower rear edge. Shown at 20\u00B0 tilt.",
@@ -204,6 +402,13 @@
       "featureOrder": null
     },
     "x-2134051487861121202": {
+      "tweets": [
+        {
+          "id": "2134190973924368648",
+          "url": "https://x.com/i/web/status/2134190973924368648",
+          "publishedOn": "2026-12-19T07:35:54.5342146+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Bicycle Crankset Assembly",
       "description": "Build a multi-component Assembly with a bottom-bracket spindle, left and right crank arms driven by a crankLength parameter (170 to 175 mm), a 5-arm spider, chainring bolts, and a parametric chainring whose pitch radius and radial tooth cutouts (qty=toothCount, 46T to 50T) recalculate cleanly from toothCount and chainPitch formulas.",
@@ -230,6 +435,16 @@
       "featureOrder": null
     },
     "gc-d8fd650e8950f143060b10ed008269cd": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/gc-d8fd650e8950f143060b10ed008269cd-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/gc-d8fd650e8950f143060b10ed008269cd-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:16:16.874488+00:00",
+          "duration": 6
+        }
+      ],
+      "presentation": "Samples/FCL/gc-d8fd650e8950f143060b10ed008269cd-finish.fclpres",
       "env": "Assy",
       "name": "Parametric Six-Slot Geneva Indexing Mechanism",
       "description": "A six-slot Geneva indexing layout with a crank, drive pin and slotted wheel. Change crank radius or angle to study a static position. Motion and interference are unverified.",
@@ -255,6 +470,13 @@
       "featureOrder": null
     },
     "se-65379": {
+      "tweets": [
+        {
+          "id": "2135544737813967009",
+          "url": "https://x.com/i/web/status/2135544737813967009",
+          "publishedOn": "2026-12-23T01:15:17.0451095+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Parametric Serpentine Channel Plate",
       "description": "A plate with a serpentine channel made from a single sketch and cut. Adjust the wave pitch, number of cycles and groove width to study the return bends.",
@@ -280,6 +502,16 @@
       "featureOrder": null
     },
     "gc-9d4e9a04622c71c0b7479f748592f724": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/gc-9d4e9a04622c71c0b7479f748592f724-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/gc-9d4e9a04622c71c0b7479f748592f724-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:16:17.7926907+00:00",
+          "duration": 7
+        }
+      ],
+      "presentation": "Samples/FCL/gc-9d4e9a04622c71c0b7479f748592f724-finish.fclpres",
       "env": "Assy",
       "name": "Parametric Scotch Yoke Reciprocating Mechanism",
       "description": "A Scotch yoke on a slotted base with a crank disc, pin and guided slider. Adjust crank radius and angle to compare static positions.",
@@ -305,6 +537,13 @@
       "featureOrder": null
     },
     "x-2133620897625858545": {
+      "tweets": [
+        {
+          "id": "2136530706075730387",
+          "url": "https://x.com/i/web/status/2136530706075730387",
+          "publishedOn": "2026-12-25T18:33:10.1576495+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Cycloidal Speed Reducer Assembly",
       "description": "An eleven-lobe disk inside a ring of twelve pins, with an eccentric and output carrier. The profile uses sampled points. This layout does not verify running clearances.",
@@ -330,6 +569,13 @@
       "featureOrder": null
     },
     "gh-sheetmetal-635": {
+      "tweets": [
+        {
+          "id": "2137418805345464324",
+          "url": "https://x.com/i/web/status/2137418805345464324",
+          "publishedOn": "2026-12-28T05:22:09.5013142+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Sketch-Cut Bracket Upright",
       "description": "A folded mounting bracket with a window and two round holes cut on the upright. Vary the window width and wall height independently.",
@@ -355,6 +601,13 @@
       "featureOrder": null
     },
     "x-2133276301196763521": {
+      "tweets": [
+        {
+          "id": "2136687292643455143",
+          "url": "https://x.com/i/web/status/2136687292643455143",
+          "publishedOn": "2026-12-26T04:55:23.2981148+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Piano Key Balance Rail Study",
       "description": "A simplified piano balance rail with three keys. Adjust the middle key angle to compare travel on either side of the support. The hammer and damper action is omitted.",
@@ -380,6 +633,13 @@
       "featureOrder": null
     },
     "gh-sheetmetal-643": {
+      "tweets": [
+        {
+          "id": "2137466265258336663",
+          "url": "https://x.com/i/web/status/2137466265258336663",
+          "publishedOn": "2026-12-28T08:30:44.8457285+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Short Return Flange Study",
       "description": "An asymmetric channel with a short lip, a taller wall and a slotted web. Change the two flange lengths independently. Minimum formable lengths depend on tooling.",
@@ -405,6 +665,13 @@
       "featureOrder": null
     },
     "se-65595": {
+      "tweets": [
+        {
+          "id": "2136892912701149679",
+          "url": "https://x.com/i/web/status/2136892912701149679",
+          "publishedOn": "2026-12-26T18:32:26.9630975+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Offset Round to Elliptical Loft",
       "description": "A solid loft between a circular section and an offset ellipse. Adjust the centre shift, rise and two outlet radii to explore the exterior transition.",
@@ -430,6 +697,13 @@
       "featureOrder": null
     },
     "gh-freecad-28338": {
+      "tweets": [
+        {
+          "id": "2136961087857918274",
+          "url": "https://x.com/i/web/status/2136961087857918274",
+          "publishedOn": "2026-12-26T23:03:21.1638831+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Perforated Spur Gear with Core Bevel",
       "description": "An 18-tooth spur gear with sampled involute flanks and six web holes. The bevel is applied to the core before adding the teeth. No slicing or mesh validation.",
@@ -455,6 +729,13 @@
       "featureOrder": null
     },
     "se-65685": {
+      "tweets": [
+        {
+          "id": "2136578701269881005",
+          "url": "https://x.com/i/web/status/2136578701269881005",
+          "publishedOn": "2026-12-25T21:43:53.0995076+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric 6S4P Battery Pack Holder Assembly",
       "description": "A six-by-four array of cylindrical cell envelopes with two perforated spacers. Vary spacing to study packaging. No cooling, safety or electrical analysis.",
@@ -480,6 +761,16 @@
       "featureOrder": null
     },
     "gc-13c685872eb48f6d0d48f986a6cb5a78": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/gc-13c685872eb48f6d0d48f986a6cb5a78-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/gc-13c685872eb48f6d0d48f986a6cb5a78-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:16:18.720994+00:00",
+          "duration": 6
+        }
+      ],
+      "presentation": "Samples/FCL/gc-13c685872eb48f6d0d48f986a6cb5a78-finish.fclpres",
       "env": "Assy",
       "name": "Parametric Vertical Toggle Clamp Assembly",
       "description": "A vertical toggle clamp with a pivoting handle, paired arms and adjustable spindle position. Compare reach and stroke angle as a static study without a force or locking analysis.",
@@ -505,6 +796,13 @@
       "featureOrder": null
     },
     "gh-freecad-33405": {
+      "tweets": [
+        {
+          "id": "2135592006370152671",
+          "url": "https://x.com/i/web/status/2135592006370152671",
+          "publishedOn": "2026-12-23T04:23:06.7352215+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Belt-Drive Idler and Tensioner Assembly",
       "description": "Explore pulley spacing and swing-arm angle on a slotted mounting plate. The static layout shows the grooved drive pulley and pivoting idler. Belt and motion simulation are outside the model.",
@@ -530,6 +828,13 @@
       "featureOrder": null
     },
     "se-62926": {
+      "tweets": [
+        {
+          "id": "2135639992953401645",
+          "url": "https://x.com/i/web/status/2135639992953401645",
+          "publishedOn": "2026-12-23T07:33:47.58979+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Parametric Serrated-Flange Hex Locknut",
       "description": "Hex flange nut with adjustable wrench flats and a circular pattern of angled teeth. The bore is smooth. Thread geometry and locking performance are outside this example.",
@@ -555,6 +860,13 @@
       "featureOrder": null
     },
     "gc-e312a2a6fe0f3dc35b7c891403b8175b": {
+      "tweets": [
+        {
+          "id": "2137256779520393349",
+          "url": "https://x.com/i/web/status/2137256779520393349",
+          "publishedOn": "2026-12-27T18:38:19.5710636+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Piston, Connecting Rod, and Wrist Pin Assembly",
       "description": "A piston and connecting rod with a hollow wrist pin, ring grooves and split big end. Adjust bore, pin size or crank angle to study the layout without a dynamics solver.",
@@ -580,6 +892,13 @@
       "featureOrder": null
     },
     "x-2133635542658994560": {
+      "tweets": [
+        {
+          "id": "2135997482761138607",
+          "url": "https://x.com/i/web/status/2135997482761138607",
+          "publishedOn": "2026-12-24T07:14:19.8075425+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Press-Brake Punch and V-Die Assembly",
       "description": "A press-brake punch, V-die and folded workpiece in a static assembly. Vary the sheet thickness and target angle to explore the geometry. No tooling or force calculations.",
@@ -605,6 +924,13 @@
       "featureOrder": null
     },
     "gh-sheetmetal-577": {
+      "tweets": [
+        {
+          "id": "2137511706209501433",
+          "url": "https://x.com/i/web/status/2137511706209501433",
+          "publishedOn": "2026-12-28T11:31:18.8434129+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Multi-Angle Sheet Metal Hopper",
       "description": "A sheet metal panel with clipped corners and four independently angled flanges. Each signed angle sets the direction and magnitude of its own bend. Open corners are intentional.",
@@ -630,6 +956,13 @@
       "featureOrder": null
     },
     "se-23865": {
+      "tweets": [
+        {
+          "id": "2137617779503284230",
+          "url": "https://x.com/i/web/status/2137617779503284230",
+          "publishedOn": "2026-12-28T18:32:48.7057994+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Split Nut Screw Release Study",
       "description": "A split nut layout with sliding halves and a smooth reference shaft. Explore the separation needed for release. Threads and the return mechanism are omitted.",
@@ -655,6 +988,16 @@
       "featureOrder": null
     },
     "gc-d1949feb8932890f70febb35fd3f5db7": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/gc-d1949feb8932890f70febb35fd3f5db7-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/gc-d1949feb8932890f70febb35fd3f5db7-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:16:19.6123113+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/gc-d1949feb8932890f70febb35fd3f5db7-finish.fclpres",
       "env": "Assy",
       "name": "Parametric Hinged Tri-Clover Sanitary Clamp Assembly",
       "description": "A hinged clamp around two pipe ends with a wing nut and gasket. Study the opening angle and flange geometry. Illustrative dimensions only, without sealing or pressure certification.",
@@ -680,6 +1023,13 @@
       "featureOrder": null
     },
     "se-65672": {
+      "tweets": [
+        {
+          "id": "2137663248745033823",
+          "url": "https://x.com/i/web/status/2137663248745033823",
+          "publishedOn": "2026-12-28T21:33:29.4103133+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Coaxial Probe and Disk Alignment Fixture",
       "description": "A bridge and guide bushing hold a probe over a small disk. Vary the axial gap and diameters to inspect nominal alignment. No tolerance or contact analysis.",
@@ -705,6 +1055,13 @@
       "featureOrder": null
     },
     "se-31098": {
+      "tweets": [
+        {
+          "id": "2135806686346813885",
+          "url": "https://x.com/i/web/status/2135806686346813885",
+          "publishedOn": "2026-12-23T18:36:10.4481666+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Flanged Rail Wheel and Track Segment Assembly",
       "description": "A revolved railway wheel and short rail section for studying the flange, tread and rail head in a static assembly. No contact or running simulation.",
@@ -730,6 +1087,13 @@
       "featureOrder": null
     },
     "gh-sheetmetal-616": {
+      "tweets": [
+        {
+          "id": "2135854704290943194",
+          "url": "https://x.com/i/web/status/2135854704290943194",
+          "publishedOn": "2026-12-23T21:46:58.810059+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Parametric Rounded-Corner Sheet-Metal Retaining Flange",
       "description": "Folded retaining panel with rounded corners, reliefs and a pair of flanges. Adjust the angle and inside radius to study the straight bend regions.",
@@ -755,6 +1119,13 @@
       "featureOrder": null
     },
     "se-54032": {
+      "tweets": [
+        {
+          "id": "2136169223710027863",
+          "url": "https://x.com/i/web/status/2136169223710027863",
+          "publishedOn": "2026-12-24T18:36:46.022537+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Tapped Collar and Bolt Pullout Assembly",
       "description": "A cutaway bolt and collar assembly for comparing nominal diameter, pitch and engagement length. Threads are simplified. No pullout or joint strength calculation.",
@@ -780,6 +1151,13 @@
       "featureOrder": null
     },
     "x-2133580087417078197": {
+      "tweets": [
+        {
+          "id": "2137142124311380222",
+          "url": "https://x.com/i/web/status/2137142124311380222",
+          "publishedOn": "2026-12-27T11:02:43.637592+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Multi-Part Sheet-Metal Stapler Assembly",
       "description": "A folded stapler handle, channel and base around a common pivot. Vary the opening angle to inspect static positions. The drive and feed system are simplified.",
@@ -805,6 +1183,16 @@
       "featureOrder": null
     },
     "gc-de4df86b83ecd490e5f779ca32a090d3": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/gc-de4df86b83ecd490e5f779ca32a090d3-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/gc-de4df86b83ecd490e5f779ca32a090d3-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:16:20.7328559+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/gc-de4df86b83ecd490e5f779ca32a090d3-finish.fclpres",
       "env": "Assy",
       "name": "Parametric Clevis-and-Tongue Hinge Pin Joint Assembly",
       "description": "A clevis, tongue, stepped pin and collar with separate inputs for radial and axial clearance. Static geometry for studying the joint, without load or wear analysis.",
@@ -830,6 +1218,13 @@
       "featureOrder": null
     },
     "gh-sheetmetal-516": {
+      "tweets": [
+        {
+          "id": "2135902682846240772",
+          "url": "https://x.com/i/web/status/2135902682846240772",
+          "publishedOn": "2026-12-24T00:57:37.788219+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Parametric Sheet-Metal Offset Z-Bracket with Bend Reliefs",
       "description": "Slotted sheet metal Z-bracket with opposing bends and reliefs at the ends. Change the plate thickness, flange lengths and relief dimensions to explore the offset geometry.",
@@ -855,6 +1250,13 @@
       "featureOrder": null
     },
     "gh-freecad-18361": {
+      "tweets": [
+        {
+          "id": "2135950694406582527",
+          "url": "https://x.com/i/web/status/2135950694406582527",
+          "publishedOn": "2026-12-24T04:08:24.6061789+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Involute Rack-and-Pinion Linear Drive Assembly",
       "description": "An involute pinion above a rack on a slotted guide. Module and tooth count set the pitch geometry. Static layout without contact or motion analysis.",
@@ -880,6 +1282,13 @@
       "featureOrder": null
     },
     "se-43057": {
+      "tweets": [
+        {
+          "id": "2136217219139002696",
+          "url": "https://x.com/i/web/status/2136217219139002696",
+          "publishedOn": "2026-12-24T21:47:29.0425709+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Multi-Sheave Step Cone Pulley Pair Assembly",
       "description": "Two opposing four-step pulleys with adjustable spacing, step width and ratio. A geometric layout without a physical belt or speed certification.",
@@ -905,6 +1314,13 @@
       "featureOrder": null
     },
     "gh-sheetmetal-391": {
+      "tweets": [
+        {
+          "id": "2136265175405834589",
+          "url": "https://x.com/i/web/status/2136265175405834589",
+          "publishedOn": "2026-12-25T00:58:02.6936147+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Parametric Folded Sheet-Metal Electronics Chassis with Bend Reliefs",
       "description": "A folded electronics chassis with four side walls, reliefs and six slotted holes. Change the common bend angle, wall height or sheet thickness to compare layouts.",
@@ -930,6 +1346,13 @@
       "featureOrder": null
     },
     "x-2133967419915833769": {
+      "tweets": [
+        {
+          "id": "2136313164627423578",
+          "url": "https://x.com/i/web/status/2136313164627423578",
+          "publishedOn": "2026-12-25T04:08:44.2233767+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Hinged Electrical Panel Cabinet Assembly",
       "description": "An empty 500 by 700 by 200 mm enclosure with hinges and a latch. Adjust the door opening angle and cabinet dimensions to study access. No electrical equipment or protection rating is specified.",
@@ -955,6 +1378,13 @@
       "featureOrder": null
     },
     "se-28089": {
+      "tweets": [
+        {
+          "id": "2136639406308299024",
+          "url": "https://x.com/i/web/status/2136639406308299024",
+          "publishedOn": "2026-12-26T01:45:06.3082113+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Shaft-Basis Fit Zones and Collar Assembly",
       "description": "A common shaft carrying a hub, collar and sleeve. Compare independently specified radial offsets at each bore. Idealized fits without deformation or tolerance analysis.",
@@ -980,6 +1410,13 @@
       "featureOrder": null
     },
     "x-2133985066405577199": {
+      "tweets": [
+        {
+          "id": "2137708696922984482",
+          "url": "https://x.com/i/web/status/2137708696922984482",
+          "publishedOn": "2026-12-29T00:34:05.0839921+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Walking Leg Linkage and Foot Layout",
       "description": "A walking-leg layout with eleven links in three planes and eight pivot pins. Change the scale or pin radius to inspect a single pose. No walking trajectory is simulated.",
@@ -1005,6 +1442,16 @@
       "featureOrder": null
     },
     "gc-e8ffb9b11f660c2c9e3b8550d2837ed2": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:16:21.5955197+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-finish.fclpres",
       "env": "Assy",
       "name": "C-Clamp Frame and Spindle Layout",
       "description": "C-clamp layout with separate throat and opening controls. Adjust the pad position along the smooth spindle. Thread detail and structural checks are omitted.",
@@ -1030,6 +1477,13 @@
       "featureOrder": null
     },
     "x-2133876438126285165": {
+      "tweets": [
+        {
+          "id": "2136360250148307161",
+          "url": "https://x.com/i/web/status/2136360250148307161",
+          "publishedOn": "2026-12-25T07:15:50.2811179+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Parametric Sheet-Metal Hemmed Inspection Cover with Bend Reliefs",
       "description": "Folded inspection cover with a front hem, side flanges and four mounting slots. Adjust the hem gap and relief width for a visual design review. Tooling feasibility is outside the model.",
@@ -1055,6 +1509,13 @@
       "featureOrder": null
     },
     "se-55785": {
+      "tweets": [
+        {
+          "id": "2137754166361796762",
+          "url": "https://x.com/i/web/status/2137754166361796762",
+          "publishedOn": "2026-12-29T03:34:45.8642679+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Cam-Follower Spring Counterbalance Assembly",
       "description": "A cam and roller follower acting through a pivoted lever on a spring. Explore lift and pivot ratio as geometry. No spring force or balance calculation.",
@@ -1080,6 +1541,21 @@
       "featureOrder": null
     },
     "se-65321": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/se-65321-finish.fclasm/video.mp4",
+          "animationType": "automatic",
+          "publishedOn": "2026-12-29T05:32:56.9728662+00:00",
+          "duration": 10
+        }
+      ],
+      "tweets": [
+        {
+          "id": "2137800263213961370",
+          "url": "https://x.com/i/web/status/2137800263213961370",
+          "publishedOn": "2026-12-29T06:37:56.148738+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Three-Port Plenum Layout",
       "description": "An open-bottom plenum layout with three equal ports. Change port diameter and spacing to compare envelopes. Airflow and pressure loss are outside the model.",
@@ -1105,6 +1581,14 @@
       "featureOrder": null
     },
     "gh-sheetmetal-633": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/gh-sheetmetal-633-r001.fclpart/video.mp4",
+          "animationType": "automatic",
+          "publishedOn": "2026-12-29T06:28:13.0283146+00:00",
+          "duration": 6
+        }
+      ],
       "env": "Part",
       "name": "Two-Bend Cable Guard",
       "description": "A cable guard formed from a base, upright and return. The second flange uses an edge of the first. Adjust the height and cover reach separately.",
@@ -1130,6 +1614,16 @@
       "featureOrder": null
     },
     "ib-b519e7965afb4ec3a268471ac2721c2d": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/ib-b519e7965afb4ec3a268471ac2721c2d-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/ib-b519e7965afb4ec3a268471ac2721c2d-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:17:12.1249611+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/ib-b519e7965afb4ec3a268471ac2721c2d-finish.fclpres",
       "env": "Assy",
       "name": "Parametric CNC Ball-Screw Linear Slide Assembly",
       "description": "A 250 mm stroke CNC slide with twin rails, four runner blocks and a 16 mm screw. Reviewed at 35% and full travel. Simplified screw and bearing geometry for layout study.",
@@ -1156,6 +1650,16 @@
       "featureOrder": null
     },
     "bw-3798113c13efeab44cab4a60e49bf73a": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/bw-3798113c13efeab44cab4a60e49bf73a-finish-r002.fclasm/video.mp4",
+          "presentation": "Samples/FCL/bw-3798113c13efeab44cab4a60e49bf73a-finish-r002.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:18:59.8651067+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/bw-3798113c13efeab44cab4a60e49bf73a-finish-r002.fclpres",
       "env": "Assy",
       "name": "Parametric Powered Roller Conveyor Module Assembly",
       "description": "Conveyor layout with 60 mm rollers at 120 mm pitch. The requested length sets the largest whole roller pattern that fits. Checked 1200 and 800 mm targets. Simplified drive and guard.",
@@ -1181,6 +1685,16 @@
       "featureOrder": null
     },
     "ib-fdb78618799b11974bd26eb332d1d23c": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/ib-fdb78618799b11974bd26eb332d1d23c-finish-r002.fclasm/video.mp4",
+          "presentation": "Samples/FCL/ib-fdb78618799b11974bd26eb332d1d23c-finish-r002.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:17:12.9845127+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/ib-fdb78618799b11974bd26eb332d1d23c-finish-r002.fclpres",
       "env": "Assy",
       "name": "Parametric Cutaway Pneumatic Diaphragm Valve Actuator Assembly",
       "description": "Sectioned pneumatic valve concept with a 50 mm bore and 20 mm stroke. Local rebuilds at half and full travel show plug lift and spring compression. Simplified flow passages and diaphragm, without fluid or force analysis.",
@@ -1207,6 +1721,16 @@
       "featureOrder": null
     },
     "bw-7c7aa86bca1c8a2aa38ae11efbd47693": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/bw-7c7aa86bca1c8a2aa38ae11efbd47693-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/bw-7c7aa86bca1c8a2aa38ae11efbd47693-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:17:13.8987905+00:00",
+          "duration": 6
+        }
+      ],
+      "presentation": "Samples/FCL/bw-7c7aa86bca1c8a2aa38ae11efbd47693-finish.fclpres",
       "env": "Assy",
       "name": "Parametric Cutaway External Spur Gear Pump Assembly",
       "description": "Sectioned spur gear pump with linked gear centres, housing bores and shaft supports. Checked 14 and 18 teeth at module 3. Concept geometry without hydraulic or tooth contact analysis.",
@@ -1233,6 +1757,16 @@
       "featureOrder": 2
     },
     "ib-5a12936ee69601fc75cb7fd46013c151": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/ib-5a12936ee69601fc75cb7fd46013c151-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/ib-5a12936ee69601fc75cb7fd46013c151-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:17:14.7823557+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/ib-5a12936ee69601fc75cb7fd46013c151-finish.fclpres",
       "env": "Assy",
       "name": "Parametric Cutaway Fluted Shaft Bearing and Seal Housing Assembly",
       "description": "Water-lubricated bearing concept with an 80 mm sleeve, fluted liner and face seal. Set the sleeve offset to 0 for the assembled view or 180 mm for the exploded view. Layout study only, without seal or lubrication analysis.",
@@ -1259,6 +1793,16 @@
       "featureOrder": null
     },
     "bw-4aee5635ab518881ecba95608309a2f1": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/bw-4aee5635ab518881ecba95608309a2f1-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/bw-4aee5635ab518881ecba95608309a2f1-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:17:16.5707729+00:00",
+          "duration": 6
+        }
+      ],
+      "presentation": "Samples/FCL/bw-4aee5635ab518881ecba95608309a2f1-finish.fclpres",
       "env": "Assy",
       "name": "Parametric Cutaway Helical Screw Conveyor Assembly",
       "description": "Cutaway of a 2.4 m screw conveyor with two helical flight sections and a central hanger. Compared 250 and 180 mm pitch at fixed trough length. Layout only, without material flow or capacity calculations.",
@@ -1284,6 +1828,16 @@
       "featureOrder": null
     },
     "bw-c962707bb31bd6bc4c16b6f2194b45ff": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/bw-c962707bb31bd6bc4c16b6f2194b45ff-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/bw-c962707bb31bd6bc4c16b6f2194b45ff-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:18:00.0847025+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/bw-c962707bb31bd6bc4c16b6f2194b45ff-finish.fclpres",
       "env": "Assy",
       "name": "Parametric Cutaway Electric Quarter-Turn Ball Valve Actuator Assembly",
       "description": "Electric quarter-turn ball valve layout with a 50 mm bore and linked worm and stem rotation. Rebuilt at 30 and 90 degrees. Illustrative gear geometry without torque, contact or shutoff verification.",
@@ -1310,6 +1864,16 @@
       "featureOrder": null
     },
     "bw-cf77f1431373f69fef0cc62fe19356fb": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/bw-cf77f1431373f69fef0cc62fe19356fb-finish-r002.fclasm/video.mp4",
+          "presentation": "Samples/FCL/bw-cf77f1431373f69fef0cc62fe19356fb-finish-r002.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:18:02.2331472+00:00",
+          "duration": 6
+        }
+      ],
+      "presentation": "Samples/FCL/bw-cf77f1431373f69fef0cc62fe19356fb-finish-r002.fclpres",
       "env": "Assy",
       "name": "Parametric Cutaway Decanter Centrifuge Assembly",
       "description": "Decanter cutaway with a 320 mm bowl, tapered beach and simplified scroll represented by swept bands. Compared 95 and 130 mm pitch. Concept geometry only, without flow, balance or speed analysis.",
@@ -1335,6 +1899,16 @@
       "featureOrder": null
     },
     "ib-f108c654b85c42a45835cba4e961c8dc": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/ib-f108c654b85c42a45835cba4e961c8dc-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/ib-f108c654b85c42a45835cba4e961c8dc-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:18:01.3568738+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/ib-f108c654b85c42a45835cba4e961c8dc-finish.fclpres",
       "env": "Assy",
       "name": "Parametric Cutaway Servo Rotary Indexing Table Assembly",
       "description": "Servo indexing table layout with a 280 mm slotted platen, sectioned race and simplified 40-tooth drive. Compared 75 mm lift and seated views. Illustrative drive geometry without gear contact or positioning accuracy analysis.",
@@ -1361,6 +1935,16 @@
       "featureOrder": null
     },
     "ib-b1f35b1fefc864e776a55be3abaca0e6": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/ib-b1f35b1fefc864e776a55be3abaca0e6-finish-r002.fclasm/video.mp4",
+          "presentation": "Samples/FCL/ib-b1f35b1fefc864e776a55be3abaca0e6-finish-r002.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:19:00.7689435+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/ib-b1f35b1fefc864e776a55be3abaca0e6-finish-r002.fclpres",
       "env": "Assy",
       "name": "Parametric Grinding Spindle and Sheet-Metal Wheel Guard Assembly",
       "description": "Sectioned spindle layout with a lifted sheet-metal hood and adjustable rest. Checked 250 and 320 mm wheel diameters. A packaging study only. Guard containment, safe gaps and operating speeds are not validated.",
@@ -1387,6 +1971,13 @@
       "featureOrder": null
     },
     "x-2134735114240459155": {
+      "tweets": [
+        {
+          "id": "2137306165679927452",
+          "url": "https://x.com/i/web/status/2137306165679927452",
+          "publishedOn": "2026-12-27T21:54:34.159239+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Parametric Sheet-Metal Electronics Enclosure Base",
       "description": "Vented sheet-metal enclosure base with integral mounting tabs and folded sides. Adjust the blank size, relief gaps and slot pitch to explore the layout. Manufacturing allowances require separate validation.",
@@ -1413,6 +2004,14 @@
       "featureOrder": null
     },
     "gh-sheetmetal-326": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/gh-sheetmetal-326-r003.fclpart/video.mp4",
+          "animationType": "automatic",
+          "publishedOn": "2026-12-29T06:28:58.6339219+00:00",
+          "duration": 6
+        }
+      ],
       "env": "Part",
       "name": "Parametric Sheet-Metal Perimeter Flange Panel",
       "description": "Sheet-metal panel with four return flanges and mounting holes. Change the panel dimensions to see how the hole spacing adapts. Illustrative geometry only.",
@@ -1439,6 +2038,16 @@
       "featureOrder": null
     },
     "x-2134555652962054371": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2134555652962054371-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/x-2134555652962054371-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:16:22.5050774+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/x-2134555652962054371-finish.fclpres",
       "env": "Assy",
       "name": "Parametric Stepper Actuator and Gusseted Joint Mount",
       "description": "NEMA-17 motor mount with gusseted sides, slotted feet and a coupler. Explore the mounting pattern and wall thickness. Nominal geometry only.",
@@ -1465,6 +2074,13 @@
       "featureOrder": null
     },
     "x-2132553703970283709": {
+      "tweets": [
+        {
+          "id": "2137076301265764576",
+          "url": "https://x.com/i/web/status/2137076301265764576",
+          "publishedOn": "2026-12-27T06:41:10.1987766+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Parametric Screw-On Dripper Holder Bracket",
       "description": "Screw-on dripper bracket with adjustable collar, projection and mounting holes. Measure the intended attachment before adapting the dimensions.",
@@ -1491,6 +2107,16 @@
       "featureOrder": null
     },
     "x-2135096255714136338": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2135096255714136338-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/x-2135096255714136338-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:16:24.5087527+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/x-2135096255714136338-finish.fclpres",
       "env": "Assy",
       "name": "Parametric 6207 Ball Bearing and Stepped Shaft Assembly",
       "description": "Bearing and stepped shaft based on a 35 x 72 x 17 mm envelope. Vary the bore or ball count to examine the layout. This simplified example omits the cage and load calculations.",
@@ -1517,6 +2143,16 @@
       "featureOrder": null
     },
     "x-2134672454496997686": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2134672454496997686-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/x-2134672454496997686-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:17:10.3505347+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/x-2134672454496997686-finish.fclpres",
       "env": "Assy",
       "name": "Parametric Timing-Belt Idler Tensioner Assembly",
       "description": "Timing-belt idler with an adjustable slider, slotted bracket and nut pocket. Compare the middle and end of the 20 mm travel range. Check print tolerances before fabrication.",
@@ -1543,6 +2179,16 @@
       "featureOrder": null
     },
     "x-2136142302598902074": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2136142302598902074-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/x-2136142302598902074-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:17:15.6758321+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/x-2136142302598902074-finish.fclpres",
       "env": "Assy",
       "name": "Parametric 4-DOF Articulated Robot Arm Assembly",
       "description": "Four-joint robot arm with nested transformations. Compare the shoulder at 25 and 40 degrees. Static geometry only.",
@@ -1569,6 +2215,16 @@
       "featureOrder": 1
     },
     "se-38880": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/se-38880-finish-r003.fclasm/video.mp4",
+          "presentation": "Samples/FCL/se-38880-finish-r003.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:18:03.1319071+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/se-38880-finish-r003.fclpres",
       "env": "Assy",
       "name": "Parametric Steel-and-Hardwood Drawer Workbench Assembly",
       "description": "Two-drawer workbench with a tubular frame, folded trays and paired slide rails. Switch compact_cfg to change the top, side gaps and upper drawer extension. Geometry study only, without load ratings.",
@@ -1594,6 +2250,16 @@
       "featureOrder": 3
     },
     "x-2136227922344034710": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2136227922344034710-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/x-2136227922344034710-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:18:04.0004561+00:00",
+          "duration": 6
+        }
+      ],
+      "presentation": "Samples/FCL/x-2136227922344034710-finish.fclpres",
       "env": "Assy",
       "name": "Parametric Crank-Rocker Four-Bar Transmission Study Assembly",
       "description": "Crank-rocker assembly with slotted base, offset coupler and rocker scale. Change theta2 to compare poses and read mu_deg for the included angle. Nominal fits, no force analysis.",
@@ -1619,6 +2285,16 @@
       "featureOrder": null
     },
     "ib-5bcbad7105d71760fbbf93bfad85d613": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/ib-5bcbad7105d71760fbbf93bfad85d613-finish-r002.fclasm/video.mp4",
+          "presentation": "Samples/FCL/ib-5bcbad7105d71760fbbf93bfad85d613-finish-r002.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:18:04.9075524+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/ib-5bcbad7105d71760fbbf93bfad85d613-finish-r002.fclpres",
       "env": "Assy",
       "name": "Parametric Cutaway Crawler Track Undercarriage Assembly",
       "description": "Crawler cutaway with return rollers, spring pocket and idler fork. Switch config_mode from 1 to 2 to widen the shoes and extend the frame. The shoe path is illustrative and does not simulate chain engagement.",
@@ -1644,6 +2320,16 @@
       "featureOrder": null
     },
     "bw-8b9deb56c40d98d386fd312176d71819": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/bw-8b9deb56c40d98d386fd312176d71819-finish-r002.fclasm/video.mp4",
+          "presentation": "Samples/FCL/bw-8b9deb56c40d98d386fd312176d71819-finish-r002.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:19:01.7982754+00:00",
+          "duration": 6
+        }
+      ],
+      "presentation": "Samples/FCL/bw-8b9deb56c40d98d386fd312176d71819-finish-r002.fclpres",
       "env": "Assy",
       "name": "Parametric Cutaway Hydronic Air Handler Module Assembly",
       "description": "Hydronic air handler with removable panel, damper, filter, coil and centrifugal fan. Change config_idx to compare service and compact layouts. Illustrative coil connections and fan geometry. No airflow or capacity rating.",
@@ -1669,6 +2355,16 @@
       "featureOrder": 4
     },
     "x-2135270164820308338": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2135270164820308338-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/x-2135270164820308338-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:19:02.7395473+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/x-2135270164820308338-finish.fclpres",
       "env": "Assy",
       "name": "Parametric Cathedral Split-Shank Prong Ring Assembly",
       "description": "Split-shank cathedral ring with a stepped gallery, notched seat and faceted centre stone. Switch config_preset between four and six prongs. Concept model with nominal clearances, for visual study only.",
@@ -1694,6 +2390,16 @@
       "featureOrder": null
     },
     "x-2135801151182573688": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2135801151182573688-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/x-2135801151182573688-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:18:05.747189+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/x-2135801151182573688-finish.fclpres",
       "env": "Assy",
       "name": "Parametric Cutaway Guide-Rail Pallet Shuttle Track Assembly",
       "description": "Pallet shuttle loop with V rollers and partial guard. Change config_id to compare three and four carriages on different bends. Static layout study, without drive or motion simulation.",
@@ -1719,6 +2425,16 @@
       "featureOrder": null
     },
     "gh-cadquery-1546": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/gh-cadquery-1546-finish.fclasm/video.mp4",
+          "presentation": "Samples/FCL/gh-cadquery-1546-finish.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:19:03.6139719+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/gh-cadquery-1546-finish.fclpres",
       "env": "Assy",
       "name": "Parametric Hinged Enclosure Door and Frame Assembly",
       "description": "Hinged enclosure with a folded door, frame, hinge pins and a rotating cam. Compare the closed door with a 110 degree open position. Check intermediate clearances before fabrication.",
@@ -2015,6 +2731,14 @@
       "featureOrder": null
     },
     "x-2136814033294733561": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2136814033294733561-r002.fclpart/video.mp4",
+          "animationType": "automatic",
+          "publishedOn": "2026-12-29T06:30:31.5009918+00:00",
+          "duration": 6
+        }
+      ],
       "env": "Part",
       "name": "Parametric Machined Shaft-Support Pedestal Block",
       "description": "A CNC-machined cast-iron or aluminum shaft-support pedestal block (Part) with a slotted mounting base, four counterbored anchor holes, a tapered vertical web with symmetric side gussets, a bored cylindrical bearing boss, and an associative multi-view 2D technical drawing (front, top, right, and section views with driving dimensions). Formula parameters bore_d (25 to 35 mm), center_height (55 to 75 mm), and mounting_span (90 to 120 mm) update boss wall thickness, bolt spacing, and drawing callouts automatically. Illustrative geometry only, without bearing-fit or load certification.",
@@ -2059,6 +2783,16 @@
       "featureOrder": null
     },
     "ib-6aee69e4e7b0fa3dd55ff4b64a60b39d": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/ib-6aee69e4e7b0fa3dd55ff4b64a60b39d-r003.fclasm/video.mp4",
+          "presentation": "Samples/FCL/ib-6aee69e4e7b0fa3dd55ff4b64a60b39d-r003.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:19:47.9925422+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/ib-6aee69e4e7b0fa3dd55ff4b64a60b39d-r003.fclpres",
       "env": "Assy",
       "name": "Parametric Extruded-Heatsink Variable Frequency Drive Enclosure Assembly",
       "description": "A multi-component Assembly built around a rear extruded aluminum multi-fin heatsink with panel mounting flanges, a folded sheet-metal vented upper shroud with side cooling slots, twin bottom axial fan housings with intake grilles, a front polymer keypad bezel, and a recessed lower insulated terminal barrier block with copper lugs. Formula parameters drive_width_mm (140 vs 190 mm), fin_count, and cover_offset_mm (0 mm assembled vs 80 mm inspection view) rescale the enclosure cleanly. Illustrative packaging study only, without thermal or electrical rating.",
@@ -2147,6 +2881,16 @@
       "featureOrder": null
     },
     "gc-26f4f3ce1bc27478e515c6969079e66e": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/gc-26f4f3ce1bc27478e515c6969079e66e-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/gc-26f4f3ce1bc27478e515c6969079e66e-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:18:56.2999071+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/gc-26f4f3ce1bc27478e515c6969079e66e-r001.fclpres",
       "env": "Assy",
       "name": "Parametric Double-Hung Vertical Sliding Window Assembly",
       "description": "Slide the lower sash from closed to a 500 mm opening to explore the two tracks, parting beads and meeting rails. The upper sash stays fixed in this study. Balances, seals and lock operation are simplified.",
@@ -2169,6 +2913,16 @@
       "featureOrder": null
     },
     "se-63292": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/se-63292-r002.fclasm/video.mp4",
+          "presentation": "Samples/FCL/se-63292-r002.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:19:47.1209785+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/se-63292-r002.fclpres",
       "env": "Assy",
       "name": "Parametric Inclined Belt Conveyor and Tracking Idler Assembly",
       "description": "Explore a 12-degree inclined belt conveyor with a return tracking idler, crowned pulleys and adjustable tail take-up. Switch between 400 and 600 mm belts. This study shows adjustment geometry only. Belt drift, tension and drive sizing are unverified.",
@@ -2191,6 +2945,16 @@
       "featureOrder": null
     },
     "se-16751": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/se-16751-r002.fclasm/video.mp4",
+          "presentation": "Samples/FCL/se-16751-r002.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:19:45.7870406+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/se-16751-r002.fclpres",
       "env": "Assy",
       "name": "Parametric Five-Drawer Rolling Tool Cabinet Assembly",
       "description": "Compare a 720 or 960 mm five-drawer rolling tool cabinet. Extend drawers two and four to inspect the dividers and slide layout. Drawer loads, caster ratings and tip stability are unverified.",
@@ -2213,6 +2977,16 @@
       "featureOrder": null
     },
     "gh-freecad-6154": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/gh-freecad-6154-r004.fclasm/video.mp4",
+          "presentation": "Samples/FCL/gh-freecad-6154-r004.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:18:06.6668077+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/gh-freecad-6154-r004.fclpres",
       "env": "Assy",
       "name": "Parametric Multi-Flight Switchback Staircase with Steel Stringers",
       "description": "Choose 2 to 6 flights. Every pair climbs one storey. Adjust floor height, flight width and risers to explore alternating landings, inclined ISMB150 stringers and gusseted landing brackets and steel seats under oak treads. Architectural layout only. Structural capacity and code compliance are unverified.",
@@ -2235,6 +3009,16 @@
       "featureOrder": null
     },
     "se-45720": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/se-45720-r002.fclasm/video.mp4",
+          "presentation": "Samples/FCL/se-45720-r002.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:19:49.7711736+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/se-45720-r002.fclpres",
       "env": "Assy",
       "name": "Parametric 19-Inch Server Rack Frame and Adjustable Rail Assembly",
       "description": "Design a multi-component Assembly of a 19-inch equipment rack frame featuring folded steel base and top rings, four perforated corner posts, four adjustable vertical EIA mounting rails with formula-driven 1U (44.45 mm) slot arrays, bolted horizontal and diagonal stiffener braces, and a removable louvered side panel. Parameterize rack_units (12U to 24U), cabinet_depth (600 to 800 mm), rail_setback, and sheet_thickness (1.5 to 2.5 mm) to evaluate equipment clearance and rail-bracket overlap when relocating mounting rails or adding side cutouts. Suggest matte powder-coated steel frame panels with zinc-plated mounting rails. Illustrative geometry and packaging study only; structural load capacity, tip stability, and seismic ratings are unverified.",
@@ -2257,6 +3041,16 @@
       "featureOrder": null
     },
     "x-2136933628357828884": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2136933628357828884-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/x-2136933628357828884-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:18:55.3980976+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/x-2136933628357828884-r001.fclpres",
       "env": "Assy",
       "name": "Parametric Modular Grid-Base Drawer Organizer Tray and Bin Assembly",
       "description": "Switch between three bins on a 146 x 104 mm tray and six bins with dividers on a 230 x 146 mm tray. The 42 mm grid leaves 0.3 mm per side at each locating foot and 0.6 mm between bins. Print fit and clip retention are untested.",
@@ -2279,6 +3073,16 @@
       "featureOrder": null
     },
     "se-31279": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/se-31279-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/se-31279-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:18:08.8274745+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/se-31279-r001.fclpres",
       "env": "Assy",
       "name": "Parametric Flanged Pipe Elbow and Adjustable Saddle Support Assembly",
       "description": "Compare DN80 and DN150 elbow layouts on a lined saddle. The 90-degree bend meets separate tangent legs and the flanges switch from four to eight bolts with 1 mm radial clearance. Mating flanges are omitted. No pressure or structural rating.",
@@ -2301,6 +3105,16 @@
       "featureOrder": null
     },
     "x-2136594306974588997": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2136594306974588997-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/x-2136594306974588997-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:18:07.9669886+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/x-2136594306974588997-r001.fclpres",
       "env": "Assy",
       "name": "Parametric Hinged Spice and Pantry Storage Cabinet Assembly",
       "description": "Open the 480 mm pantry cabinet from 0 to 105 degrees to see three door trays swing past the adjustable shelves. At closure the trays leave 15 mm to the shelf fronts. Hinge and wall mounting details are simplified for layout study.",
@@ -2323,6 +3137,16 @@
       "featureOrder": null
     },
     "se-25877": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/se-25877-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/se-25877-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:19:48.9033876+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/se-25877-r001.fclpres",
       "env": "Assy",
       "name": "Parametric Cutaway Centrifugal Bucket Elevator Assembly",
       "description": "Follow the bucket chain from the boot to the discharge chute through the open casing. Switching pitch from 180 to 260 mm changes the 4680 mm loop from 26 buckets to 18 and the straight-run gap from 80 to 120 mm. Layout study only. Flow and chain loads are untested.",
@@ -2345,6 +3169,16 @@
       "featureOrder": null
     },
     "ib-337eb56834229cc40e1f86c669aa1391": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/ib-337eb56834229cc40e1f86c669aa1391-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/ib-337eb56834229cc40e1f86c669aa1391-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:19:50.6456964+00:00",
+          "duration": 6
+        }
+      ],
+      "presentation": "Samples/FCL/ib-337eb56834229cc40e1f86c669aa1391-r001.fclpres",
       "env": "Assy",
       "name": "Parametric Hinged Satellite Solar Wing Deployment Assembly",
       "description": "Fold two 344 x 320 mm solar panels against a satellite side panel. Compare a 6 mm gap between the stowed frames at 0 degrees with the extended wing at 180 degrees. Simplified hinge layout only. Deployment dynamics and electrical performance are untested.",
@@ -2389,6 +3223,16 @@
       "featureOrder": null
     },
     "x-2137233161956249814": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2137233161956249814-r002.fclasm/video.mp4",
+          "presentation": "Samples/FCL/x-2137233161956249814-r002.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:18:59.0042806+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/x-2137233161956249814-r002.fclpres",
       "env": "Assy",
       "name": "Parametric E-Paper Reader Multi-Layer Case Assembly",
       "description": "Create a multi-component Assembly for a stacked 3D-printable e-paper reader case sized around a nominal 7.5-inch display envelope (170 x 111 mm active window). Include a chamfered front bezel, a mid display-retention spacer with ribbon pass-through slot, a microcontroller carrier tray with cylindrical PCB standoffs and side USB/SD cutouts, a snap-fit rear backplate, and a four-button tactile side bar. Parameterize window_w, window_h, wall_thickness (2.4 mm), bezel_lip, and fit_clearance (0.25 mm) so makers can scale tolerances for different printers or display revisions. Suggest matte slate PLA outer shells with natural translucent mid-spacer and contrasting ABS button caps. Layout and print-clearance model only, without drop or ingress protection claims.",
@@ -2433,6 +3277,16 @@
       "featureOrder": null
     },
     "x-2137240029042725280": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2137240029042725280-r002.fclasm/video.mp4",
+          "presentation": "Samples/FCL/x-2137240029042725280-r002.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:18:58.0815545+00:00",
+          "duration": 6
+        }
+      ],
+      "presentation": "Samples/FCL/x-2137240029042725280-r002.fclpres",
       "env": "Assy",
       "name": "Parametric Cutaway Planetary Gearbox and Carrier Assembly",
       "description": "Build a multi-component Assembly of a single-stage planetary gearbox with a sectioned outer ring-gear housing, bolted front flange, input sun shaft, six-pin planet carrier cage, and six planet gears. Drive pitch diameters and center distances with formulas (e.g., module 2 mm, 16-tooth sun, 16-tooth planets, 48-tooth internal ring, satisfying ring = sun \u002B 2*planet) and add an axial explode_offset parameter (0 to 45 mm) plus carrier_angle to inspect disassembly clearances and tooth alignment. Suggest brushed steel sun/shafts, anodized gold carrier plates, silver steel planets, and a dark cast-iron cutaway housing. Geometric packaging and disassembly study only, without tooth-contact, bearing-life, or torque ratings.",
@@ -2549,6 +3403,16 @@
       "featureOrder": null
     },
     "se-64003": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/se-64003-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/se-64003-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T09:18:57.227279+00:00",
+          "duration": 6
+        }
+      ],
+      "presentation": "Samples/FCL/se-64003-r001.fclpres",
       "env": "Assy",
       "name": "Parametric Kinetic Louver Sunshade Facade Assembly",
       "description": "Tilt four sunshade blades together using a 55 mm crank and a shared side link. Compare the 15 and 75 degree positions in a 1.2 m facade bay. Kinematic layout only. Drive, wind loads and shading performance are outside scope.",

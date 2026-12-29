@@ -1,0 +1,9 @@
+#Env Pres
+#refer "bw-4aee5635ab518881ecba95608309a2f1-finish.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=linear
+step name=Move1 mode=parallel
+rotate target=#ParametricCutawayHelicalScrewConveyorAssembly.CentralDriveShaft axis=((1,0,0)) center=(0,0,0) angle=720 duration=6
+rotate target=#ParametricCutawayHelicalScrewConveyorAssembly.DriveShaftKey axis=((1,0,0)) center=(0,0,0) angle=720 duration=6
+rotate target=#ParametricCutawayHelicalScrewConveyorAssembly.AugerFlights[1] axis=((1,0,0)) center=(0,0,0) angle=720 duration=6
+rotate target=#ParametricCutawayHelicalScrewConveyorAssembly.AugerFlights[2] axis=((1,0,0)) center=(0,0,0) angle=720 duration=6
+endstep

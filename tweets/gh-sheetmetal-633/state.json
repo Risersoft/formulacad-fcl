@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gh-sheetmetal-633",
-  "currentRevision": 3,
-  "revisionHash": "fec1b1de51afd4411ffc2165c0325113ce768f387e57bfa5ac19042686ad1b64",
+  "currentRevision": 4,
+  "revisionHash": "e2562b889799435bcd61bc56fd595043813212cd1f7a1261c4da3c17eb66669c",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Two-Bend Cable Guard.",
       "reviewedAt": "2026-12-29T06:28:13.0353546+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "e2562b889799435bcd61bc56fd595043813212cd1f7a1261c4da3c17eb66669c",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the same reviewed video and caption after moving media to the model.",
+      "reviewedAt": "2026-12-29T11:10:37.4029504+00:00"
     }
   ],
   "approval": null,

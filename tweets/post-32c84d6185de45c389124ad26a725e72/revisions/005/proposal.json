@@ -1,0 +1,133 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "sourceUrl": "https://indiabuild.wiki/power-energy/variable-frequency-drives-vfds-and-motor-drives",
+    "source": {
+      "provider": "IndiaBUILD",
+      "id": "ib-power-energy/variable-frequency-drives-vfds-and-motor-drives",
+      "text": "variable frequency drives vfds and motor drives",
+      "query": "stair",
+      "retrievedAt": "2026-12-26T20:45:22.8564014+00:00",
+      "createdAt": null,
+      "likes": 0,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": false
+    },
+    "selection": {
+      "series": "electrical",
+      "sampleIdentity": "",
+      "sampleReason": "Unlike empty sheet-metal cabinets and enclosure blanks in recent proposals, this VFD module combines an extruded finned heatsink, axial fans, terminal lugs, and a removable vented shroud.",
+      "name": "Parametric Extruded-Heatsink Variable Frequency Drive Enclosure Assembly",
+      "sourceId": "ib-power-energy/variable-frequency-drives-vfds-and-motor-drives",
+      "reason": "Addresses the underrepresented electrical equipment category with concrete industrial drive hardware from IndiaBUILD (no engagement metrics are available for IndiaBUILD candidates; chosen over generic cleantech topics for clear FCL manufacturability and zero transformer overlap). Showcases multi-component assembly, sketch-driven fin arrays, sheet-metal shroud folding, and formula-driven frame scaling.",
+      "cadIdea": "A multi-component Assembly built around a rear extruded aluminum multi-fin heatsink with panel mounting flanges, a folded sheet-metal vented upper shroud with side cooling slots, twin bottom axial fan housings with intake grilles, a front polymer keypad bezel, and a recessed lower insulated terminal barrier block with copper lugs. Formula parameters drive_width_mm (140 vs 190 mm), fin_count, and cover_offset_mm (0 mm assembled vs 80 mm inspection view) rescale the enclosure cleanly. Illustrative packaging study only, without thermal or electrical rating.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2136824358614053165",
+          "2136614151061684641"
+        ],
+        "lastSeen": "2026-12-26T20:45:18.1614548+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Domains",
+        "sourceIds": [
+          "2136824358614053165"
+        ],
+        "lastSeen": "2026-12-26T20:45:18.1614548+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#DIY",
+        "sourceIds": [
+          "2136614151061684641"
+        ],
+        "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#FreeCAD",
+        "sourceIds": [
+          "2136614151061684641"
+        ],
+        "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Muse",
+        "sourceIds": [
+          "2136614151061684641"
+        ],
+        "lastSeen": "2026-12-26T20:45:17.0893237+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "github:samples/fcl/ib-6aee69e4e7b0fa3dd55ff4b64a60b39d.fclasm",
+    "fingerprint": "abe6d04abf512e691bd14604a3897c3d4361bb4f603648e629ff39867c79c95b",
+    "kind": "github",
+    "key": "ib-6aee69e4e7b0fa3dd55ff4b64a60b39d",
+    "file": "Samples/FCL/ib-6aee69e4e7b0fa3dd55ff4b64a60b39d-r003.fclasm",
+    "name": "Parametric Extruded-Heatsink Variable Frequency Drive Enclosure Assembly",
+    "description": "A multi-component Assembly built around a rear extruded aluminum multi-fin heatsink with panel mounting flanges, a folded sheet-metal vented upper shroud with side cooling slots, twin bottom axial fan housings with intake grilles, a front polymer keypad bezel, and a recessed lower insulated terminal barrier block with copper lugs. Formula parameters drive_width_mm (140 vs 190 mm), fin_count, and cover_offset_mm (0 mm assembled vs 80 mm inspection view) rescale the enclosure cleanly. Illustrative packaging study only, without thermal or electrical rating.",
+    "url": "https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/ib-6aee69e4e7b0fa3dd55ff4b64a60b39d",
+    "imageUrl": "https://raw.githubusercontent.com/Risersoft/formulacad-fcl/5ca066d148e6958557eb32c839d875171e0324fb/Samples/FCL/.formulacad/ib-6aee69e4e7b0fa3dd55ff4b64a60b39d-r003.fclasm/thumb.png"
+  },
+  "version": 1,
+  "id": "post-32c84d6185de45c389124ad26a725e72",
+  "revision": 5,
+  "sourceId": "ib-power-energy/variable-frequency-drives-vfds-and-motor-drives",
+  "text": "Packaging a VFD means balancing heatsink fins and shroud access. Scale drive width (140/190 mm), fin count, and shroud offset in this unrated layout study. Explore the live model! #FormulaCAD #CAD #VFD https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/ib-6aee69e4e7b0fa3dd55ff4b64a60b39d https://indiabuild.wiki/power-energy/variable-frequency-drives-vfds-and-motor-drives",
+  "notes": "Existing published sample; review contextual copy and media. Gallery selection.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Extruded-Heatsink Variable Frequency Drive Enclosure Assembly",
+    "description": "A multi-component Assembly built around a rear extruded aluminum multi-fin heatsink with panel mounting flanges, a folded sheet-metal vented upper shroud with side cooling slots, twin bottom axial fan housings with intake grilles, a front polymer keypad bezel, and a recessed lower insulated terminal barrier block with copper lugs. Formula parameters drive_width_mm (140 vs 190 mm), fin_count, and cover_offset_mm (0 mm assembled vs 80 mm inspection view) rescale the enclosure cleanly. Illustrative packaging study only, without thermal or electrical rating.",
+    "markdown": null,
+    "file": "Samples/FCL/ib-6aee69e4e7b0fa3dd55ff4b64a60b39d-r003.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/ib-6aee69e4e7b0fa3dd55ff4b64a60b39d-r003.fclasm/thumb.png",
+    "doc": null,
+    "tags": [],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-26T21:41:57.7270046+00:00",
+    "sortOrder": null,
+    "series": "electrical",
+    "featureOrder": null
+  },
+  "video": "Samples/FCL/.formulacad/ib-6aee69e4e7b0fa3dd55ff4b64a60b39d-r003.fclasm/video.mp4",
+  "images": [
+    "tweets/post-32c84d6185de45c389124ad26a725e72/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "tweets/post-32c84d6185de45c389124ad26a725e72/revisions/002/images/01.png": "8ce53de434eaf5297e550bbe245284dfa1bcc80389efbbb66fbde0914c7d97a9",
+    "Samples/FCL/.formulacad/ib-6aee69e4e7b0fa3dd55ff4b64a60b39d-r003.fclasm/video.mp4": "c1b5a17e0ea3058e3dd052786dacecb86cfffb89ff578c59a91d8683e7d5e62f"
+  },
+  "createdAt": "2026-12-29T11:11:22.5870831+00:00"
+}

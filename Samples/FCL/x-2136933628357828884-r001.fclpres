@@ -1,0 +1,23 @@
+#Env Pres
+#refer "x-2136933628357828884-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+explode target=#ParametricModularGridBaseDrawerOrganizerTrayAndBinAssembly.FullBin2x2[1] direction=((0,0,1)) distance=42 duration=2.5
+explode target=#ParametricModularGridBaseDrawerOrganizerTrayAndBinAssembly.FullBin2x2[2] direction=((0,0,1)) distance=42 duration=2.5
+explode target=#ParametricModularGridBaseDrawerOrganizerTrayAndBinAssembly.FullBin1x2 direction=((0,0,1)) distance=42 duration=2.5
+explode target=#ParametricModularGridBaseDrawerOrganizerTrayAndBinAssembly.SnapDivider2Row[1] direction=((0,0,1)) distance=88 duration=2.5
+explode target=#ParametricModularGridBaseDrawerOrganizerTrayAndBinAssembly.SnapDivider2Row[2] direction=((0,0,1)) distance=88 duration=2.5
+explode target=#ParametricModularGridBaseDrawerOrganizerTrayAndBinAssembly.SnapDivider1x2 direction=((0,0,1)) distance=88 duration=2.5
+explode target=#ParametricModularGridBaseDrawerOrganizerTrayAndBinAssembly.SnapDivider1Row[1] direction=((0,0,1)) distance=44 duration=2.5
+explode target=#ParametricModularGridBaseDrawerOrganizerTrayAndBinAssembly.SnapDivider1Row[2] direction=((0,0,1)) distance=44 duration=2.5
+endstep
+step name=Move2 mode=parallel
+explode target=#ParametricModularGridBaseDrawerOrganizerTrayAndBinAssembly.FullBin2x2[1] direction=((0,0,1)) distance=-42 duration=2.5
+explode target=#ParametricModularGridBaseDrawerOrganizerTrayAndBinAssembly.FullBin2x2[2] direction=((0,0,1)) distance=-42 duration=2.5
+explode target=#ParametricModularGridBaseDrawerOrganizerTrayAndBinAssembly.FullBin1x2 direction=((0,0,1)) distance=-42 duration=2.5
+explode target=#ParametricModularGridBaseDrawerOrganizerTrayAndBinAssembly.SnapDivider2Row[1] direction=((0,0,1)) distance=-88 duration=2.5
+explode target=#ParametricModularGridBaseDrawerOrganizerTrayAndBinAssembly.SnapDivider2Row[2] direction=((0,0,1)) distance=-88 duration=2.5
+explode target=#ParametricModularGridBaseDrawerOrganizerTrayAndBinAssembly.SnapDivider1x2 direction=((0,0,1)) distance=-88 duration=2.5
+explode target=#ParametricModularGridBaseDrawerOrganizerTrayAndBinAssembly.SnapDivider1Row[1] direction=((0,0,1)) distance=-44 duration=2.5
+explode target=#ParametricModularGridBaseDrawerOrganizerTrayAndBinAssembly.SnapDivider1Row[2] direction=((0,0,1)) distance=-44 duration=2.5
+endstep

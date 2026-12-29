@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "bw-cf77f1431373f69fef0cc62fe19356fb",
+  "revision": 5,
+  "sourceId": "bw-item/decanter-centrifuge",
+  "text": "Count the turns inside the decanter. Increasing the scroll pitch from 95 to 130 mm takes it from eight full turns to six. See how the flights narrow toward the tapered end. #FormulaCAD #ProcessEngineering https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/bw-cf77f1431373f69fef0cc62fe19356fb https://bomwiki.com/item/decanter-centrifuge",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cutaway Decanter Centrifuge Assembly",
+    "description": "Decanter cutaway with a 320 mm bowl, tapered beach and simplified scroll represented by swept bands. Compared 95 and 130 mm pitch. Concept geometry only, without flow, balance or speed analysis.",
+    "markdown": null,
+    "file": "Samples/FCL/bw-cf77f1431373f69fef0cc62fe19356fb-finish-r002.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/bw-cf77f1431373f69fef0cc62fe19356fb-finish-r002.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "ProcessEngineering"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-25T09:08:17+00:00",
+    "sortOrder": null,
+    "series": "process",
+    "featureOrder": null
+  },
+  "video": "Samples/FCL/.formulacad/bw-cf77f1431373f69fef0cc62fe19356fb-finish-r002.fclasm/video.mp4",
+  "images": [
+    "tweets/bw-cf77f1431373f69fef0cc62fe19356fb/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/bw-cf77f1431373f69fef0cc62fe19356fb-finish-r002.fclasm": "56937719f3cc40921c35326c0ffab32d35a85c03f931fa2fce7fbc87850a5dfd",
+    "tweets/bw-cf77f1431373f69fef0cc62fe19356fb/revisions/002/images/01.png": "e723bf996a5bffb0a96ea86f7032e85042a53514bb723cb7d158a2e6d805ff13",
+    "Samples/FCL/.formulacad/bw-cf77f1431373f69fef0cc62fe19356fb-finish-r002.fclasm/manifest.json": "aece46c183c010ceb926855b8c45a619fe08451d82fbf977634aa320b9b510a2",
+    "Samples/FCL/.formulacad/bw-cf77f1431373f69fef0cc62fe19356fb-finish-r002.fclasm/cache.zip": "50fe8ac3d5937f35044e7f2cdcaf229aec46ca36fe59c781991f0e7de6e95539",
+    "Samples/FCL/.formulacad/bw-cf77f1431373f69fef0cc62fe19356fb-finish-r002.fclasm/build.zip": "0b018a124507d465adf5e5b5588840bcb7ba6347a08b3efc819beebe16173809",
+    "Samples/FCL/.formulacad/bw-cf77f1431373f69fef0cc62fe19356fb-finish-r002.fclasm/thumb.png": "e723bf996a5bffb0a96ea86f7032e85042a53514bb723cb7d158a2e6d805ff13",
+    "Samples/FCL/.formulacad/bw-cf77f1431373f69fef0cc62fe19356fb-finish-r002.fclasm/video.mp4": "5d34e101388b3f3fc6316b71ca81925c5b0769acd9f13f10c8b7d04c8435f623"
+  },
+  "createdAt": "2026-12-29T11:11:07.3515615+00:00"
+}

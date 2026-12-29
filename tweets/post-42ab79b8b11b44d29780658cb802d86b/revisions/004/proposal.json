@@ -1,0 +1,111 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "sourceUrl": "https://x.com/i/web/status/2137233161956249814",
+    "source": {
+      "provider": "X",
+      "id": "2137233161956249814",
+      "text": "Pi Reader is open source: a DIY e-ink book reader built on a Raspberry Pi Pico 2 W and a 7.5\u0022 @waveshare00 e-Paper display.\n\nA PC or local gateway pre-renders EPUB, PDF, or text into pages, so the Pico only decodes and shows them from SD. The 3D-printed case stacks in 7 layers, https://t.co/rZ6vcDEQNF",
+      "query": "(CadQuery OR build123d OR OpenSCAD OR \u0022Zoo CAD\u0022) (parametric OR assembly)",
+      "retrievedAt": "2026-12-27T20:46:10.936865+00:00",
+      "createdAt": "2026-12-27T17:04:28+00:00",
+      "likes": 8,
+      "reposts": 2,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "series": "consumer",
+      "sampleIdentity": "",
+      "sampleReason": "No e-paper reader or multi-layer stacked 3D-printable display housing exists in the catalog or recent proposals; this design highlights consumer snap-fit tolerance stacking and PCB standoff placement rather than industrial sheet-metal cabinets.",
+      "name": "Parametric E-Paper Reader Multi-Layer Case Assembly",
+      "sourceId": "2137233161956249814",
+      "reason": "Solid recent X engagement (8 likes, 2 reposts, 2 replies) on an open-source DIY 7.5-inch e-paper book reader using a layered 3D-printed enclosure. Represents the 3D-printable consumer product focus area with clear, measurable display and PCB packaging constraints suited to sketch cutouts, parametric clearances, and stacked assembly constraints.",
+      "cadIdea": "Create a multi-component Assembly for a stacked 3D-printable e-paper reader case sized around a nominal 7.5-inch display envelope (170 x 111 mm active window). Include a chamfered front bezel, a mid display-retention spacer with ribbon pass-through slot, a microcontroller carrier tray with cylindrical PCB standoffs and side USB/SD cutouts, a snap-fit rear backplate, and a four-button tactile side bar. Parameterize window_w, window_h, wall_thickness (2.4 mm), bezel_lip, and fit_clearance (0.25 mm) so makers can scale tolerances for different printers or display revisions. Suggest matte slate PLA outer shells with natural translucent mid-spacer and contrasting ABS button caps. Layout and print-clearance model only, without drop or ingress protection claims.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#AI",
+        "sourceIds": [
+          "2137228262979830046"
+        ],
+        "lastSeen": "2026-12-27T20:46:11.4634299+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.0164163503603703
+      },
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2137228262979830046"
+        ],
+        "lastSeen": "2026-12-27T20:46:11.4634299+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.0164163503457693
+      },
+      {
+        "tag": "#MCP",
+        "sourceIds": [
+          "2137228262979830046"
+        ],
+        "lastSeen": "2026-12-27T20:46:11.4634299+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.0164163503291543
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "github:samples/fcl/x-2137233161956249814.fclasm",
+    "fingerprint": "6ec2a9d3a7f0be46714e28da01537bb3c0791dd7548d4459e5331293230a19aa",
+    "kind": "github",
+    "key": "x-2137233161956249814",
+    "file": "Samples/FCL/x-2137233161956249814-r002.fclasm",
+    "name": "Parametric E-Paper Reader Multi-Layer Case Assembly",
+    "description": "Create a multi-component Assembly for a stacked 3D-printable e-paper reader case sized around a nominal 7.5-inch display envelope (170 x 111 mm active window). Include a chamfered front bezel, a mid display-retention spacer with ribbon pass-through slot, a microcontroller carrier tray with cylindrical PCB standoffs and side USB/SD cutouts, a snap-fit rear backplate, and a four-button tactile side bar. Parameterize window_w, window_h, wall_thickness (2.4 mm), bezel_lip, and fit_clearance (0.25 mm) so makers can scale tolerances for different printers or display revisions. Suggest matte slate PLA outer shells with natural translucent mid-spacer and contrasting ABS button caps. Layout and print-clearance model only, without drop or ingress protection claims.",
+    "url": "https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2137233161956249814",
+    "imageUrl": "https://raw.githubusercontent.com/Risersoft/formulacad-fcl/15b1865dda3864dd08ddad8d9de1697c671879b7/Samples/FCL/.formulacad/x-2137233161956249814-r002.fclasm/thumb.png"
+  },
+  "version": 1,
+  "id": "post-42ab79b8b11b44d29780658cb802d86b",
+  "revision": 4,
+  "sourceId": "2137233161956249814",
+  "text": "Designing a 7.5-inch e-reader case? Tune wall_thickness and fit_clearance across the snap-fit shells, or slide exploded_gap (clearance study only). Explore the live model! #FormulaCAD #CAD #ProductDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2137233161956249814 https://x.com/i/web/status/2137233161956249814",
+  "notes": "Existing published sample; review contextual copy and media. Gallery selection.",
+  "sample": {
+    "env": null,
+    "name": "Parametric E-Paper Reader Multi-Layer Case Assembly",
+    "description": "Create a multi-component Assembly for a stacked 3D-printable e-paper reader case sized around a nominal 7.5-inch display envelope (170 x 111 mm active window). Include a chamfered front bezel, a mid display-retention spacer with ribbon pass-through slot, a microcontroller carrier tray with cylindrical PCB standoffs and side USB/SD cutouts, a snap-fit rear backplate, and a four-button tactile side bar. Parameterize window_w, window_h, wall_thickness (2.4 mm), bezel_lip, and fit_clearance (0.25 mm) so makers can scale tolerances for different printers or display revisions. Suggest matte slate PLA outer shells with natural translucent mid-spacer and contrasting ABS button caps. Layout and print-clearance model only, without drop or ingress protection claims.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2137233161956249814-r002.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "video": "Samples/FCL/.formulacad/x-2137233161956249814-r002.fclasm/video.mp4",
+  "images": [
+    "tweets/post-42ab79b8b11b44d29780658cb802d86b/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/post-42ab79b8b11b44d29780658cb802d86b/revisions/001/images/01.png": "359c12b815e000af297e93097e70eb4616a18810e0546c7f202538586b857580",
+    "Samples/FCL/.formulacad/x-2137233161956249814-r002.fclasm/video.mp4": "e9467e05083c9941544cc3dd24ccad446a72838d714a9e7a5edc1c241f570e1e"
+  },
+  "createdAt": "2026-12-29T11:11:33.4224233+00:00"
+}

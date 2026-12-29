@@ -1,0 +1,33 @@
+#Env Pres
+#refer "ib-fdb78618799b11974bd26eb332d1d23c-finish-r002.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.UpperActuatorCase direction=((0,0,1)) distance=86 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.CaseClampBolt[1] direction=((0,0,1)) distance=86 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.CaseClampBolt[2] direction=((0,0,1)) distance=86 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.CaseClampBolt[3] direction=((0,0,1)) distance=86 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.CaseClampBolt[4] direction=((0,0,1)) distance=86 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.CaseClampBolt[5] direction=((0,0,1)) distance=86 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.CaseClampBolt[6] direction=((0,0,1)) distance=86 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.CaseClampBolt[7] direction=((0,0,1)) distance=86 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.ReturnSpring[1] direction=((0,0,1)) distance=45 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.ReturnSpring[2] direction=((0,0,1)) distance=45 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.ReturnSpring[3] direction=((0,0,1)) distance=45 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.ReturnSpring[4] direction=((0,0,1)) distance=45 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.DiaphragmMembrane direction=((0,0,1)) distance=18 duration=2.5
+endstep
+step name=Move2 mode=parallel
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.UpperActuatorCase direction=((0,0,1)) distance=-86 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.CaseClampBolt[1] direction=((0,0,1)) distance=-86 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.CaseClampBolt[2] direction=((0,0,1)) distance=-86 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.CaseClampBolt[3] direction=((0,0,1)) distance=-86 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.CaseClampBolt[4] direction=((0,0,1)) distance=-86 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.CaseClampBolt[5] direction=((0,0,1)) distance=-86 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.CaseClampBolt[6] direction=((0,0,1)) distance=-86 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.CaseClampBolt[7] direction=((0,0,1)) distance=-86 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.ReturnSpring[1] direction=((0,0,1)) distance=-45 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.ReturnSpring[2] direction=((0,0,1)) distance=-45 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.ReturnSpring[3] direction=((0,0,1)) distance=-45 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.ReturnSpring[4] direction=((0,0,1)) distance=-45 duration=2.5
+explode target=#ParametricCutawayPneumaticDiaphragmValveActuatorAssembly.DiaphragmMembrane direction=((0,0,1)) distance=-18 duration=2.5
+endstep

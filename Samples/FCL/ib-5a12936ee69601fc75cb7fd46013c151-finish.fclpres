@@ -1,0 +1,11 @@
+#Env Pres
+#refer "ib-5a12936ee69601fc75cb7fd46013c151-finish.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+explode target=#ParametricCutawayFlutedShaftBearingAndSealHousingAssembly.StainlessShaftSleeve direction=((1,0,0)) distance=-180 duration=2.5
+explode target=#ParametricCutawayFlutedShaftBearingAndSealHousingAssembly.RotatingSealFace direction=((1,0,0)) distance=-180 duration=2.5
+endstep
+step name=Move2 mode=parallel
+explode target=#ParametricCutawayFlutedShaftBearingAndSealHousingAssembly.StainlessShaftSleeve direction=((1,0,0)) distance=180 duration=2.5
+explode target=#ParametricCutawayFlutedShaftBearingAndSealHousingAssembly.RotatingSealFace direction=((1,0,0)) distance=180 duration=2.5
+endstep

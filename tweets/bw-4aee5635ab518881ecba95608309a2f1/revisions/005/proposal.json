@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "bw-4aee5635ab518881ecba95608309a2f1",
+  "revision": 5,
+  "sourceId": "bw-item/screw-conveyor",
+  "text": "Why is there a gap in the helix? A hanger bearing supports the shaft between the flights. Change the pitch from 250 to 180 mm and watch more turns fit on each side. #FormulaCAD #BulkHandling https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/bw-4aee5635ab518881ecba95608309a2f1 https://bomwiki.com/item/screw-conveyor",
+  "notes": "Refreshed from the current published sample and preview.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cutaway Helical Screw Conveyor Assembly",
+    "description": "Cutaway of a 2.4 m screw conveyor with two helical flight sections and a central hanger. Compared 250 and 180 mm pitch at fixed trough length. Layout only, without material flow or capacity calculations.",
+    "markdown": null,
+    "file": "Samples/FCL/bw-4aee5635ab518881ecba95608309a2f1-finish.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/bw-4aee5635ab518881ecba95608309a2f1-finish.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "BulkHandling"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-25T09:08:17+00:00",
+    "sortOrder": null,
+    "series": "machinery",
+    "featureOrder": null
+  },
+  "video": "Samples/FCL/.formulacad/bw-4aee5635ab518881ecba95608309a2f1-finish.fclasm/video.mp4",
+  "images": [
+    "tweets/bw-4aee5635ab518881ecba95608309a2f1/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "tweets/bw-4aee5635ab518881ecba95608309a2f1/revisions/002/images/01.png": "5780516669906ebb69253152d8e22f007fe203e869dc99273a4af919af6f7b1e",
+    "Samples/FCL/bw-4aee5635ab518881ecba95608309a2f1-finish.fclasm": "1cab696d982f861fb2e52c450b534c8217a761d2a7b0b751fc74cdbd89df3287",
+    "Samples/FCL/.formulacad/bw-4aee5635ab518881ecba95608309a2f1-finish.fclasm/thumb.png": "5780516669906ebb69253152d8e22f007fe203e869dc99273a4af919af6f7b1e",
+    "Samples/FCL/.formulacad/bw-4aee5635ab518881ecba95608309a2f1-finish.fclasm/manifest.json": "c41524a80b7e3e1f3eff5b31a1b1dfdabcd40424daa0a67119c58feec81a72c5",
+    "Samples/FCL/.formulacad/bw-4aee5635ab518881ecba95608309a2f1-finish.fclasm/build.zip": "ee6fd4800babdc3d1224510b3d624e2a51827392c611558f1d5f3c756e5e91ae",
+    "Samples/FCL/.formulacad/bw-4aee5635ab518881ecba95608309a2f1-finish.fclasm/cache.zip": "5c30c4b3e9a999b372527ebf5e3b9a38c686b3ce8b28884c5da955c62f66b43d",
+    "Samples/FCL/.formulacad/bw-4aee5635ab518881ecba95608309a2f1-finish.fclasm/video.mp4": "d3f2b0458f9d9e3710257a33b14f070ffa2e1292784702b55cfc92adb177f572"
+  },
+  "createdAt": "2026-12-29T11:11:02.3233752+00:00"
+}

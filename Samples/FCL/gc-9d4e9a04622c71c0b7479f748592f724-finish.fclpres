@@ -1,0 +1,219 @@
+#Env Pres
+#refer "gc-9d4e9a04622c71c0b7479f748592f724-finish.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=linear
+step name=Move1 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-5.042037 duration=0.166667
+endstep
+step name=Move2 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-6.008866 duration=0.166667
+endstep
+step name=Move3 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-6.793118 duration=0.166667
+endstep
+step name=Move4 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-7.370965 duration=0.166667
+endstep
+step name=Move5 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-7.724849 duration=0.166667
+endstep
+step name=Move6 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-7.844017 duration=0.166667
+endstep
+step name=Move7 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-7.724849 duration=0.166667
+endstep
+step name=Move8 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-7.370965 duration=0.166667
+endstep
+step name=Move9 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-6.793118 duration=0.166667
+endstep
+step name=Move10 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-6.008866 duration=0.166667
+endstep
+step name=Move11 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-5.042037 duration=0.166667
+endstep
+step name=Move12 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-3.922008 duration=0.166667
+endstep
+step name=Move13 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-2.682812 duration=0.166667
+endstep
+step name=Move14 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-1.362099 duration=0.166667
+endstep
+step name=Move15 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=0 duration=0.166667
+endstep
+step name=Move16 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=1.362099 duration=0.166667
+endstep
+step name=Move17 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=2.682812 duration=0.166667
+endstep
+step name=Move18 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=3.922008 duration=0.166667
+endstep
+step name=Move19 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=5.042037 duration=0.166667
+endstep
+step name=Move20 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=6.008866 duration=0.166667
+endstep
+step name=Move21 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=6.793118 duration=0.166667
+endstep
+step name=Move22 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=7.370965 duration=0.166667
+endstep
+step name=Move23 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=7.724849 duration=0.166667
+endstep
+step name=Move24 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=7.844017 duration=0.166667
+endstep
+step name=Move25 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=7.724849 duration=0.166667
+endstep
+step name=Move26 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=7.370965 duration=0.166667
+endstep
+step name=Move27 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=6.793118 duration=0.166667
+endstep
+step name=Move28 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=6.008866 duration=0.166667
+endstep
+step name=Move29 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=5.042037 duration=0.166667
+endstep
+step name=Move30 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=3.922008 duration=0.166667
+endstep
+step name=Move31 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=2.682812 duration=0.166667
+endstep
+step name=Move32 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=1.362099 duration=0.166667
+endstep
+step name=Move33 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=0 duration=0.166667
+endstep
+step name=Move34 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-1.362099 duration=0.166667
+endstep
+step name=Move35 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-2.682812 duration=0.166667
+endstep
+step name=Move36 mode=parallel
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankShaft axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.CrankDisc axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+rotate target=#ParametricScotchYokeReciprocatingMechanism.DrivePin axis=((0,0,1)) center=(0,0,0) angle=10 duration=0.166667
+explode target=#ParametricScotchYokeReciprocatingMechanism.ReciprocatingYoke direction=((1,0,0)) distance=-3.922008 duration=0.166667
+endstep

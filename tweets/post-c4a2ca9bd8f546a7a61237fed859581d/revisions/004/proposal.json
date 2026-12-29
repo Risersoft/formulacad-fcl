@@ -1,0 +1,1138 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "sourceUrl": "https://engineering.stackexchange.com/questions/31279",
+    "source": {
+      "provider": "Engineering Stack Exchange",
+      "id": "se-31279",
+      "text": "Find Torque and Force on Pipe with Bend",
+      "query": "bend",
+      "retrievedAt": "2026-12-19T14:48:32.3800667+05:30",
+      "createdAt": "2019-09-25T17:32:10+05:30",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "series": "process",
+      "sampleIdentity": "",
+      "sampleReason": "New swept pipe-bend and stanchion support assembly; distinct from prior ball-valve, diaphragm-valve, and rectangular plenum layouts.",
+      "name": "Parametric Flanged Pipe Elbow and Adjustable Saddle Support Assembly",
+      "sourceId": "se-31279",
+      "reason": "Strong Engineering Stack Exchange engagement (score 1, 2 answers) addressing reaction loads at a pipe bend, making it a concrete piping engineering problem rather than a generic hardware post. Prioritized within Engineering Stack Exchange for combining active peer answers with a clean multi-part piping assembly. Demonstrates swept tubular geometry, polar bolt-pattern formulas, concentric flange mating, and height-linked support stanchions in FCL.",
+      "cadIdea": "Self-contained metric Assembly of a flanged 90-degree process pipe bend on a guided support stanchion, organized into four functional groups: (1) a Swept 90-Degree Pipe Elbow Spool with straight inlet and outlet tangent legs; (2) Raised-Face Weld-Neck Flanges, concentric Ring Gaskets, and Hex Bolt-Nut Fastener Arrays seated coaxially at both pipe ends; (3) a Two-Piece Cushioned U-Bolt Pipe Saddle Clamp embracing the lower horizontal pipe barrel; and (4) a Telescoping Welded Base Stanchion with a square four-hole anchor footplate and gusseted collar. Coordinate datum sets the anchor footplate underside at Z=0, pipe centerline at Z=320 mm, inlet leg aligned along \u002BX, and outlet leg turning 90 degrees toward \u002BY. Contrasting finishes: BrushedStainlessSteel pipe spool and flanges, MatteBlackRubber gaskets and clamp liner, GalvanizedSteel U-bolt and fasteners, and PowderCoatedYellow support stanchion. A single parameter pipe_dn_mm drives two explicit configurations: pipe_dn_mm=80 (88.9 mm OD spool, 150 mm centerline bend radius, 4-bolt DN80 flanges, compact saddle) and pipe_dn_mm=150 (168.3 mm OD spool, 228.6 mm bend radius, 8-bolt DN150 flanges, widened cradle and thicker footplate). Layout and envelope geometry study only, without fluid, pressure, or stress validation. Plan functional groups and interfaces first. Drive mating parts, placements and repeat counts from shared inputs. Check clearances and travel at two configurations. Keep the assembly readable and describe any untested assumptions.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#Bioprinting",
+        "sourceIds": [
+          "2135450532890509486"
+        ],
+        "lastSeen": "2026-12-27T04:21:57.7253574+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 1.1147840280428323
+      },
+      {
+        "tag": "#Biotech",
+        "sourceIds": [
+          "2135450532890509486"
+        ],
+        "lastSeen": "2026-12-27T04:21:57.7253574+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 1.114784028039599
+      },
+      {
+        "tag": "#TissueEngineering",
+        "sourceIds": [
+          "2135450532890509486"
+        ],
+        "lastSeen": "2026-12-27T04:21:57.7253574+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 1.1147840280380348
+      },
+      {
+        "tag": "#DeepTech",
+        "sourceIds": [
+          "2135450532890509486"
+        ],
+        "lastSeen": "2026-12-27T04:21:57.7253574+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 1.1147840280358445
+      },
+      {
+        "tag": "#AI",
+        "sourceIds": [
+          "2133276301196763521",
+          "2131682973598798262"
+        ],
+        "lastSeen": "2026-12-19T14:49:12.3918812+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.6520315070114229
+      },
+      {
+        "tag": "#RectangularGuideRail",
+        "sourceIds": [
+          "2135801151182573688",
+          "2136250513872339405"
+        ],
+        "lastSeen": "2026-12-27T04:21:54.936791+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.6023487966654106
+      },
+      {
+        "tag": "#CircularGuideRail",
+        "sourceIds": [
+          "2135801151182573688",
+          "2136250513872339405"
+        ],
+        "lastSeen": "2026-12-27T04:21:54.936791+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.6023487966641414
+      },
+      {
+        "tag": "#TrackSystem",
+        "sourceIds": [
+          "2135801151182573688",
+          "2136250513872339405"
+        ],
+        "lastSeen": "2026-12-27T04:21:54.936791+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.6023487966628722
+      },
+      {
+        "tag": "#DiamondRings",
+        "sourceIds": [
+          "2135270164820308338"
+        ],
+        "lastSeen": "2026-12-26T02:08:20.9798162+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.5362358140913365
+      },
+      {
+        "tag": "#Jsquarediamond",
+        "sourceIds": [
+          "2135270164820308338"
+        ],
+        "lastSeen": "2026-12-26T02:08:20.9798162+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.5362358140891078
+      },
+      {
+        "tag": "#metalworking",
+        "sourceIds": [
+          "2133553175340744822"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.4626397+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.530175637357355
+      },
+      {
+        "tag": "#Festool",
+        "sourceIds": [
+          "2136594306974588997"
+        ],
+        "lastSeen": "2026-12-27T04:21:56.3174238+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.3982359749495975
+      },
+      {
+        "tag": "#sheetmetal",
+        "sourceIds": [
+          "2133553175340744822",
+          "2133242670835237319",
+          "2133805484318527817",
+          "2133514597478916594",
+          "2133505235197067723",
+          "2133459968376311990",
+          "2130224630535209400"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.4626397+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.3773157403182126
+      },
+      {
+        "tag": "#fabrication",
+        "sourceIds": [
+          "2133553175340744822",
+          "2133459968376311990"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.4626397+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.37489078839490564
+      },
+      {
+        "tag": "#AIJobs",
+        "sourceIds": [
+          "2133925611278094664"
+        ],
+        "lastSeen": "2026-12-19T14:49:08.8269596+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.3407685314764843
+      },
+      {
+        "tag": "#RemoteWork",
+        "sourceIds": [
+          "2133925611278094664"
+        ],
+        "lastSeen": "2026-12-19T14:49:08.8269596+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.3407685314761238
+      },
+      {
+        "tag": "#CNC",
+        "sourceIds": [
+          "2132989158423462109"
+        ],
+        "lastSeen": "2026-12-19T14:49:10.1349146+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.3049606903163106
+      },
+      {
+        "tag": "#Tashvi",
+        "sourceIds": [
+          "2135513002569048467"
+        ],
+        "lastSeen": "2026-12-26T02:08:20.9798162+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.2826624773150343
+      },
+      {
+        "tag": "#JewelleryCAD",
+        "sourceIds": [
+          "2135513002569048467"
+        ],
+        "lastSeen": "2026-12-26T02:08:20.9798162+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.28266247731465344
+      },
+      {
+        "tag": "#ClaudeAI",
+        "sourceIds": [
+          "2135513002569048467"
+        ],
+        "lastSeen": "2026-12-26T02:08:20.9798162+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.28266247731424543
+      },
+      {
+        "tag": "#cad",
+        "sourceIds": [
+          "2133242670835237319",
+          "2132989158423462109",
+          "2137013613185704130",
+          "2136162238322926031",
+          "2133957712123728205",
+          "2133940367577743412",
+          "2133860997521952831",
+          "2130224630535209400",
+          "2131682973598798262",
+          "2132029979202289896"
+        ],
+        "lastSeen": "2026-12-28T04:03:58.3561862+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.2765965540902743
+      },
+      {
+        "tag": "#TradeCVD",
+        "sourceIds": [
+          "2134898565898224019"
+        ],
+        "lastSeen": "2026-12-26T02:08:21.5245895+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.24964956323579218
+      },
+      {
+        "tag": "#JewelleryCADDesign",
+        "sourceIds": [
+          "2134898565898224019"
+        ],
+        "lastSeen": "2026-12-26T02:08:21.5245895+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.24964956323551107
+      },
+      {
+        "tag": "#JewelleryDesign",
+        "sourceIds": [
+          "2134898565898224019"
+        ],
+        "lastSeen": "2026-12-26T02:08:21.5245895+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.24964956323479892
+      },
+      {
+        "tag": "#India",
+        "sourceIds": [
+          "2134282602769227791"
+        ],
+        "lastSeen": "2026-12-26T02:08:21.5245895+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.2259765911171993
+      },
+      {
+        "tag": "#Woodworking",
+        "sourceIds": [
+          "2136594306974588997",
+          "2137018844367708482",
+          "2136912951630352433",
+          "2136879758252122403",
+          "2136810326020456960",
+          "2136789150657351807",
+          "2136607940295446634"
+        ],
+        "lastSeen": "2026-12-28T04:03:57.2862005+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.1780965422133139
+      },
+      {
+        "tag": "#CustomJewellery",
+        "sourceIds": [
+          "2134898565898224019",
+          "2134218779618160795"
+        ],
+        "lastSeen": "2026-12-26T02:08:21.5245895+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0.17652889908385114
+      },
+      {
+        "tag": "#BIM",
+        "sourceIds": [
+          "2135445973082276103"
+        ],
+        "lastSeen": "2026-12-28T04:03:58.7519228+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#buildinpublic",
+        "sourceIds": [
+          "2135445973082276103"
+        ],
+        "lastSeen": "2026-12-28T04:03:58.7519228+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#GeoAI",
+        "sourceIds": [
+          "2135445973082276103"
+        ],
+        "lastSeen": "2026-12-28T04:03:58.7519228+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#GIS",
+        "sourceIds": [
+          "2135445973082276103"
+        ],
+        "lastSeen": "2026-12-28T04:03:58.7519228+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#FormulaCAD",
+        "sourceIds": [
+          "2137013613185704130"
+        ],
+        "lastSeen": "2026-12-28T04:03:58.3561862+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#TechnicalDrawing",
+        "sourceIds": [
+          "2137013613185704130"
+        ],
+        "lastSeen": "2026-12-28T04:03:58.3561862+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#HomeLighting",
+        "sourceIds": [
+          "2137294821668921708",
+          "2137051867872202867"
+        ],
+        "lastSeen": "2026-12-28T04:03:57.2862005+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#TrioHome",
+        "sourceIds": [
+          "2137294821668921708",
+          "2137051867872202867"
+        ],
+        "lastSeen": "2026-12-28T04:03:57.2862005+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#bedroom",
+        "sourceIds": [
+          "2137078314707939488"
+        ],
+        "lastSeen": "2026-12-28T04:03:57.2862005+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#coastaltropical",
+        "sourceIds": [
+          "2137078314707939488"
+        ],
+        "lastSeen": "2026-12-28T04:03:57.2862005+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#downrod",
+        "sourceIds": [
+          "2137078314707939488"
+        ],
+        "lastSeen": "2026-12-28T04:03:57.2862005+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#etsy",
+        "sourceIds": [
+          "2137078314707939488"
+        ],
+        "lastSeen": "2026-12-28T04:03:57.2862005+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#EtsyShop",
+        "sourceIds": [
+          "2137018844367708482"
+        ],
+        "lastSeen": "2026-12-28T04:03:57.2862005+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#glass",
+        "sourceIds": [
+          "2137078314707939488"
+        ],
+        "lastSeen": "2026-12-28T04:03:57.2862005+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#gold",
+        "sourceIds": [
+          "2137078314707939488"
+        ],
+        "lastSeen": "2026-12-28T04:03:57.2862005+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#hardwired",
+        "sourceIds": [
+          "2137078314707939488"
+        ],
+        "lastSeen": "2026-12-28T04:03:57.2862005+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#LaserCutFiles",
+        "sourceIds": [
+          "2137018844367708482"
+        ],
+        "lastSeen": "2026-12-28T04:03:57.2862005+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#milkglass",
+        "sourceIds": [
+          "2137078314707939488"
+        ],
+        "lastSeen": "2026-12-28T04:03:57.2862005+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#mothersday",
+        "sourceIds": [
+          "2137078314707939488"
+        ],
+        "lastSeen": "2026-12-28T04:03:57.2862005+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#SVGFiles",
+        "sourceIds": [
+          "2137018844367708482"
+        ],
+        "lastSeen": "2026-12-28T04:03:57.2862005+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#yes",
+        "sourceIds": [
+          "2137078314707939488"
+        ],
+        "lastSeen": "2026-12-28T04:03:57.2862005+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#growlights",
+        "sourceIds": [
+          "2137293624844906775"
+        ],
+        "lastSeen": "2026-12-28T04:03:56.9277118+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#hydroponics",
+        "sourceIds": [
+          "2137293624844906775"
+        ],
+        "lastSeen": "2026-12-28T04:03:56.9277118+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#plantcare",
+        "sourceIds": [
+          "2137293624844906775"
+        ],
+        "lastSeen": "2026-12-28T04:03:56.9277118+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#SolidWorks",
+        "sourceIds": [
+          "2136162238322926031",
+          "2133957712123728205",
+          "2133860997521952831",
+          "2133505235197067723",
+          "2130224630535209400"
+        ],
+        "lastSeen": "2026-12-27T04:21:57.341419+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#PCBEnclosure",
+        "sourceIds": [
+          "2136162238322926031"
+        ],
+        "lastSeen": "2026-12-27T04:21:57.341419+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#ProductDesign",
+        "sourceIds": [
+          "2136162238322926031"
+        ],
+        "lastSeen": "2026-12-27T04:21:57.341419+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#DIY",
+        "sourceIds": [
+          "2136879758252122403",
+          "2136810326020456960",
+          "2136789150657351807",
+          "2136607940295446634"
+        ],
+        "lastSeen": "2026-12-27T04:21:56.3174238+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#ad",
+        "sourceIds": [
+          "2136842222486077852",
+          "2136661025520816537"
+        ],
+        "lastSeen": "2026-12-27T04:21:56.3174238+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#CanadaDeals",
+        "sourceIds": [
+          "2136842222486077852",
+          "2136661025520816537"
+        ],
+        "lastSeen": "2026-12-27T04:21:56.3174238+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#AmazonDeals",
+        "sourceIds": [
+          "2136661025520816537"
+        ],
+        "lastSeen": "2026-12-27T04:21:56.3174238+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#EtsyFinds",
+        "sourceIds": [
+          "2136810326020456960"
+        ],
+        "lastSeen": "2026-12-27T04:21:56.3174238+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Gardening",
+        "sourceIds": [
+          "2136810326020456960"
+        ],
+        "lastSeen": "2026-12-27T04:21:56.3174238+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#PlanterBox",
+        "sourceIds": [
+          "2136810326020456960"
+        ],
+        "lastSeen": "2026-12-27T04:21:56.3174238+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#KitchenDeals",
+        "sourceIds": [
+          "2136842222486077852"
+        ],
+        "lastSeen": "2026-12-27T04:21:55.9576337+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#SafeLead",
+        "sourceIds": [
+          "2136912951630352433"
+        ],
+        "lastSeen": "2026-12-27T04:21:55.9576337+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#DiamondSupplier",
+        "sourceIds": [
+          "2134218779618160795"
+        ],
+        "lastSeen": "2026-12-26T02:08:21.5245895+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#LabGrownDiamonds",
+        "sourceIds": [
+          "2134218779618160795"
+        ],
+        "lastSeen": "2026-12-26T02:08:21.5245895+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#CADDesign",
+        "sourceIds": [
+          "2135383369760297193",
+          "2134170150404510080",
+          "2132787901587230765"
+        ],
+        "lastSeen": "2026-12-26T02:08:20.9798162+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#BohoBoulevard",
+        "sourceIds": [
+          "2135389803780997234"
+        ],
+        "lastSeen": "2026-12-26T02:08:20.9798162+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#CoralineFanArt",
+        "sourceIds": [
+          "2135389803780997234"
+        ],
+        "lastSeen": "2026-12-26T02:08:20.9798162+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#GemstonesPK",
+        "sourceIds": [
+          "2135383369760297193"
+        ],
+        "lastSeen": "2026-12-26T02:08:20.9798162+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#HandPaintedArt",
+        "sourceIds": [
+          "2135389803780997234"
+        ],
+        "lastSeen": "2026-12-26T02:08:20.9798162+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#HighJewellery",
+        "sourceIds": [
+          "2135383369760297193"
+        ],
+        "lastSeen": "2026-12-26T02:08:20.9798162+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Robotics",
+        "sourceIds": [
+          "2135179145881743653"
+        ],
+        "lastSeen": "2026-12-26T02:08:20.9798162+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#RUBELLE",
+        "sourceIds": [
+          "2135383369760297193"
+        ],
+        "lastSeen": "2026-12-26T02:08:20.9798162+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#FreeCAD",
+        "sourceIds": [
+          "2134170150404510080",
+          "2133859596376645785",
+          "2132178767464300887"
+        ],
+        "lastSeen": "2026-12-19T14:49:12.7467683+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Onshape",
+        "sourceIds": [
+          "2132787901587230765"
+        ],
+        "lastSeen": "2026-12-19T14:49:12.7467683+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#OnshapeTutorial",
+        "sourceIds": [
+          "2132787901587230765"
+        ],
+        "lastSeen": "2026-12-19T14:49:12.7467683+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#TopDownAssembly",
+        "sourceIds": [
+          "2132787901587230765"
+        ],
+        "lastSeen": "2026-12-19T14:49:12.7467683+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Mechanicalengineering",
+        "sourceIds": [
+          "2133860997521952831",
+          "2133859596376645785",
+          "2132029979202289896"
+        ],
+        "lastSeen": "2026-12-19T14:49:12.3918812+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Autodesk",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-19T14:49:12.3918812+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Catia",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-19T14:49:12.3918812+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#FreeCADTutorial",
+        "sourceIds": [
+          "2134170150404510080"
+        ],
+        "lastSeen": "2026-12-19T14:49:12.3918812+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Fusion360",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-19T14:49:12.3918812+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#opentwork",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-19T14:49:12.3918812+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Siemens",
+        "sourceIds": [
+          "2133860997521952831"
+        ],
+        "lastSeen": "2026-12-19T14:49:12.3918812+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#MadeInUSA",
+        "sourceIds": [
+          "2133459968376311990"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.4626397+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Metalwork",
+        "sourceIds": [
+          "2133459968376311990"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.4626397+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#NoCAD",
+        "sourceIds": [
+          "2133459968376311990"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.4626397+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#perforatedmetal",
+        "sourceIds": [
+          "2133514597478916594"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.4626397+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#solidworkschampions",
+        "sourceIds": [
+          "2133580194770256160"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.4626397+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#solidworkstopten",
+        "sourceIds": [
+          "2133580194770256160"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.4626397+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Welding",
+        "sourceIds": [
+          "2133459968376311990"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.4626397+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Manufacturing",
+        "sourceIds": [
+          "2133940358618939628",
+          "2133104029828055123"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.0993584+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#engineeringfabrication",
+        "sourceIds": [
+          "2134130225097416928"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.0993584+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#FabricationTips",
+        "sourceIds": [
+          "2133940358618939628"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.0993584+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#MetalBending",
+        "sourceIds": [
+          "2133940358618939628"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.0993584+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#oemmetal",
+        "sourceIds": [
+          "2134130225097416928"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.0993584+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#precisionmetalwork",
+        "sourceIds": [
+          "2134130225097416928"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.0993584+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#SheetMetalFabrication",
+        "sourceIds": [
+          "2133940358618939628"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.0993584+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#stainlesssteelsheetmetal",
+        "sourceIds": [
+          "2134130225097416928"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.0993584+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#TurboCAD",
+        "sourceIds": [
+          "2133805484318527817"
+        ],
+        "lastSeen": "2026-12-19T14:49:11.0993584+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#DFM",
+        "sourceIds": [
+          "2133104029828055123"
+        ],
+        "lastSeen": "2026-12-19T14:49:10.1349146+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#PrecisionEngineering",
+        "sourceIds": [
+          "2133104029828055123"
+        ],
+        "lastSeen": "2026-12-19T14:49:10.1349146+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Mechanicaldesign",
+        "sourceIds": [
+          "2133859596376645785",
+          "2130224630535209400"
+        ],
+        "lastSeen": "2026-12-19T14:49:08.8269596+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#ReverseEngineering",
+        "sourceIds": [
+          "2133929199929024552"
+        ],
+        "lastSeen": "2026-12-19T14:49:08.8269596+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#AIAgents",
+        "sourceIds": [
+          "2133940367577743412"
+        ],
+        "lastSeen": "2026-12-19T14:49:08.4633463+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Grok",
+        "sourceIds": [
+          "2133957712123728205"
+        ],
+        "lastSeen": "2026-12-19T14:49:08.4633463+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#MCP",
+        "sourceIds": [
+          "2133957712123728205"
+        ],
+        "lastSeen": "2026-12-19T14:49:08.4633463+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Engineering",
+        "sourceIds": [
+          "2130224630535209400"
+        ],
+        "lastSeen": "2026-12-13T14:03:09.0380571+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#AnotherOne",
+        "sourceIds": [
+          "2132029979202289896"
+        ],
+        "lastSeen": "2026-12-13T14:03:08.5437019+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#AutodeskInventor",
+        "sourceIds": [
+          "2132029979202289896"
+        ],
+        "lastSeen": "2026-12-13T14:03:08.5437019+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#EngineeringStudent",
+        "sourceIds": [
+          "2132029979202289896"
+        ],
+        "lastSeen": "2026-12-13T14:03:08.5437019+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#WeGoAgain",
+        "sourceIds": [
+          "2132029979202289896"
+        ],
+        "lastSeen": "2026-12-13T14:03:08.5437019+05:30",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "github:samples/fcl/se-31279.fclasm",
+    "fingerprint": "ff467d7274b26222b5f3967c66a919b73adc14024c65bd979c9ab147ccda2ed5",
+    "kind": "github",
+    "key": "se-31279",
+    "file": "Samples/FCL/se-31279-r001.fclasm",
+    "name": "Parametric Flanged Pipe Elbow and Adjustable Saddle Support Assembly",
+    "description": "Compare DN80 and DN150 elbow layouts on a lined saddle. The 90-degree bend meets separate tangent legs and the flanges switch from four to eight bolts with 1 mm radial clearance. Mating flanges are omitted. No pressure or structural rating.",
+    "url": "https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-31279",
+    "imageUrl": "https://raw.githubusercontent.com/Risersoft/formulacad-fcl/24b767133eb36b0966e96f8e8edae6a0919a110d/Samples/FCL/.formulacad/se-31279-r001.fclasm/thumb.png"
+  },
+  "version": 1,
+  "id": "post-c4a2ca9bd8f546a7a61237fed859581d",
+  "revision": 4,
+  "sourceId": "se-31279",
+  "text": "Laying out a 90\u00B0 pipe bend? Switch DN80 to DN150 to resize the elbow, saddle support, and 4-to-8 bolt flanges. No pressure or load rating\u2014explore the live model! #FormulaCAD #CAD #Mechanicaldesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-31279 https://engineering.stackexchange.com/questions/31279",
+  "notes": "Existing published sample; review contextual copy and media. Gallery selection.",
+  "sample": {
+    "env": null,
+    "name": "Parametric Flanged Pipe Elbow and Adjustable Saddle Support Assembly",
+    "description": "Compare DN80 and DN150 elbow layouts on a lined saddle. The 90-degree bend meets separate tangent legs and the flanges switch from four to eight bolts with 1 mm radial clearance. Mating flanges are omitted. No pressure or structural rating.",
+    "markdown": null,
+    "file": "Samples/FCL/se-31279-r001.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "video": "Samples/FCL/.formulacad/se-31279-r001.fclasm/video.mp4",
+  "images": [
+    "tweets/post-c4a2ca9bd8f546a7a61237fed859581d/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/post-c4a2ca9bd8f546a7a61237fed859581d/revisions/001/images/01.png": "41ac6bc15638006c1d00f7ec518e45c0c3bc3df20fa79466a612a79807d84afe",
+    "Samples/FCL/.formulacad/se-31279-r001.fclasm/video.mp4": "1b69b37647b6a28c0a51a292155841ba96939884585223788212767d5f1d63fb"
+  },
+  "createdAt": "2026-12-29T11:11:26.326499+00:00"
+}

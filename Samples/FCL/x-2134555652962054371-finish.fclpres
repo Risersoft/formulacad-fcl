@@ -1,0 +1,13 @@
+#Env Pres
+#refer "x-2134555652962054371-finish.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+explode target=#ParametricStepperActuatorAndGussetedJointMount.ShaftCoupler direction=((1,0,0)) distance=-32 duration=2.5
+explode target=#ParametricStepperActuatorAndGussetedJointMount.BaseRail[1] direction=((0,0,1)) distance=-15 duration=2.5
+explode target=#ParametricStepperActuatorAndGussetedJointMount.BaseRail[2] direction=((0,0,1)) distance=-15 duration=2.5
+endstep
+step name=Move2 mode=parallel
+explode target=#ParametricStepperActuatorAndGussetedJointMount.ShaftCoupler direction=((1,0,0)) distance=32 duration=2.5
+explode target=#ParametricStepperActuatorAndGussetedJointMount.BaseRail[1] direction=((0,0,1)) distance=15 duration=2.5
+explode target=#ParametricStepperActuatorAndGussetedJointMount.BaseRail[2] direction=((0,0,1)) distance=15 duration=2.5
+endstep

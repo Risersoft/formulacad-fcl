@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gh-sheetmetal-326",
-  "currentRevision": 4,
-  "revisionHash": "2285d5d6b1c35e5f258edb8e7974ac6a867c05adde968b3432735ae0e23c6c48",
+  "currentRevision": 5,
+  "revisionHash": "1996b97cc02db3172261149a044778fc64345138ad8ebebdea93d202e3fb7e0b",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Sheet-Metal Perimeter Flange Panel.",
       "reviewedAt": "2026-12-29T06:28:58.6340571+00:00"
+    },
+    {
+      "revision": 5,
+      "revisionHash": "1996b97cc02db3172261149a044778fc64345138ad8ebebdea93d202e3fb7e0b",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the same reviewed video and caption after moving media to the model.",
+      "reviewedAt": "2026-12-29T11:10:52.2104077+00:00"
     }
   ],
   "approval": null,

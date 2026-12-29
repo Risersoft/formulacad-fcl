@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-92793f5fcd2a421d961544b9df553c75",
-  "currentRevision": 3,
-  "revisionHash": "bcf84aaf31741e603e2b35d87142f888f726a6556ec9014442d96a45e30b6e52",
+  "currentRevision": 4,
+  "revisionHash": "75d54ae3eb9c8c60b4026044404aee9ad3c5761f65fbe07e87e55c17f1e0aed9",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Machined Shaft-Support Pedestal Block.",
       "reviewedAt": "2026-12-29T06:30:31.5011545+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "75d54ae3eb9c8c60b4026044404aee9ad3c5761f65fbe07e87e55c17f1e0aed9",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the same reviewed video and caption after moving media to the model.",
+      "reviewedAt": "2026-12-29T11:11:21.4992577+00:00"
     }
   ],
   "approval": null,

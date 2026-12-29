@@ -1,0 +1,25 @@
+#Env Pres
+#refer "bw-c962707bb31bd6bc4c16b6f2194b45ff-finish.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.PortedBall axis=((0,0,1)) center=(0,0,0) angle=58 duration=2.5
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.ValveStem axis=((0,0,1)) center=(0,0,0) angle=58 duration=2.5
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.SplinedSleeve axis=((0,0,1)) center=(0,0,0) angle=58 duration=2.5
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.SectorGear axis=((0,0,1)) center=(0,0,0) angle=58 duration=2.5
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.IndicatorRotor axis=((0,0,1)) center=(0,0,0) angle=58 duration=2.5
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.WormShaft axis=((1,0,0)) center=(0,68.87,179.79) angle=1160 duration=2.5
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.WormThread axis=((1,0,0)) center=(0,68.87,179.79) angle=1160 duration=2.5
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.ManualHandwheel axis=((1,0,0)) center=(0,68.87,179.79) angle=1160 duration=2.5
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.HandwheelKnob axis=((1,0,0)) center=(0,68.87,179.79) angle=1160 duration=2.5
+endstep
+step name=Move2 mode=parallel
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.PortedBall axis=((0,0,1)) center=(0,0,0) angle=-58 duration=2.5
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.ValveStem axis=((0,0,1)) center=(0,0,0) angle=-58 duration=2.5
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.SplinedSleeve axis=((0,0,1)) center=(0,0,0) angle=-58 duration=2.5
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.SectorGear axis=((0,0,1)) center=(0,0,0) angle=-58 duration=2.5
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.IndicatorRotor axis=((0,0,1)) center=(0,0,0) angle=-58 duration=2.5
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.WormShaft axis=((1,0,0)) center=(0,68.87,179.79) angle=-1160 duration=2.5
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.WormThread axis=((1,0,0)) center=(0,68.87,179.79) angle=-1160 duration=2.5
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.ManualHandwheel axis=((1,0,0)) center=(0,68.87,179.79) angle=-1160 duration=2.5
+rotate target=#ParametricCutawayElectricQuarterTurnBallValveActuatorAssembly.HandwheelKnob axis=((1,0,0)) center=(0,68.87,179.79) angle=-1160 duration=2.5
+endstep

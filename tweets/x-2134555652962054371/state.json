@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2134555652962054371",
-  "currentRevision": 6,
-  "revisionHash": "a085ba54bd84339a1f57f6696e9c92c5fdb860db2c06c583135d321f29eb06b1",
+  "currentRevision": 7,
+  "revisionHash": "2d1e21e3f945f1a418660b74d4bc25a414b24a77d7a0d4bd92b5d91297ed03da",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -36,6 +36,14 @@
       "decision": "accepted",
       "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
       "reviewedAt": "2026-12-29T09:16:22.5102189+00:00"
+    },
+    {
+      "revision": 7,
+      "revisionHash": "2d1e21e3f945f1a418660b74d4bc25a414b24a77d7a0d4bd92b5d91297ed03da",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the same reviewed video and caption after moving media to the model.",
+      "reviewedAt": "2026-12-29T11:10:45.2507529+00:00"
     }
   ],
   "approval": null,

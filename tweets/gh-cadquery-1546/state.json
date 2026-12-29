@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gh-cadquery-1546",
-  "currentRevision": 6,
-  "revisionHash": "029ef0e003ac7a30c659505cd2a7f4e51db06d706247955503157f11a22d7c73",
+  "currentRevision": 7,
+  "revisionHash": "de7252c20f084a8d33dfcba2bb57217e3a7031ae4f6626e4cf73476249609d8d",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -36,6 +36,14 @@
       "decision": "accepted",
       "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
       "reviewedAt": "2026-12-29T09:19:03.6140858+00:00"
+    },
+    {
+      "revision": 7,
+      "revisionHash": "de7252c20f084a8d33dfcba2bb57217e3a7031ae4f6626e4cf73476249609d8d",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the same reviewed video and caption after moving media to the model.",
+      "reviewedAt": "2026-12-29T11:11:15.8505534+00:00"
     }
   ],
   "approval": null,

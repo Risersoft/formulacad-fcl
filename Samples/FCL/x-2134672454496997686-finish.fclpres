@@ -1,0 +1,11 @@
+#Env Pres
+#refer "x-2134672454496997686-finish.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+explode target=#ParametricTimingBeltIdlerTensionerAssembly.TensionBlock direction=((1,0,0)) distance=-10 duration=2.5
+explode target=#ParametricTimingBeltIdlerTensionerAssembly.IdlerPulley direction=((1,0,0)) distance=-10 duration=2.5
+endstep
+step name=Move2 mode=parallel
+explode target=#ParametricTimingBeltIdlerTensionerAssembly.TensionBlock direction=((1,0,0)) distance=10 duration=2.5
+explode target=#ParametricTimingBeltIdlerTensionerAssembly.IdlerPulley direction=((1,0,0)) distance=10 duration=2.5
+endstep

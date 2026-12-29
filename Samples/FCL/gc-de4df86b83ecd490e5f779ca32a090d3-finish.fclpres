@@ -1,0 +1,9 @@
+#Env Pres
+#refer "gc-de4df86b83ecd490e5f779ca32a090d3-finish.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+rotate target=#ParametricClevisAndTongueHingePinJointAssembly.TonguePlate axis=((0,0,1)) center=(0,0,0) angle=-75 duration=2.5
+endstep
+step name=Move2 mode=parallel
+rotate target=#ParametricClevisAndTongueHingePinJointAssembly.TonguePlate axis=((0,0,1)) center=(0,0,0) angle=75 duration=2.5
+endstep

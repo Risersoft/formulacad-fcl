@@ -1,0 +1,543 @@
+#Env Pres
+#refer "se-64003-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=linear
+step name=Move1 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,-2.373986,6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,-2.373986,6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,-2.373986,6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,-2.373986,6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,-2.373986,6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,-2.373986,6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,-2.373986,6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,-2.373986,6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,-2.373986,6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,-2.373986,6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,-2.373986,6.960262)) distance=7.353983 duration=0.333333
+endstep
+step name=Move2 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,-3.281331,6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,-3.281331,6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,-3.281331,6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,-3.281331,6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,-3.281331,6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,-3.281331,6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,-3.281331,6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,-3.281331,6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,-3.281331,6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,-3.281331,6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,-3.281331,6.581332)) distance=7.353983 duration=0.333333
+endstep
+step name=Move3 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,-4.130012,6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,-4.130012,6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,-4.130012,6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,-4.130012,6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,-4.130012,6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,-4.130012,6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,-4.130012,6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,-4.130012,6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,-4.130012,6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,-4.130012,6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,-4.130012,6.08474)) distance=7.353983 duration=0.333333
+endstep
+step name=Move4 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,-4.904857,5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,-4.904857,5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,-4.904857,5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,-4.904857,5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,-4.904857,5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,-4.904857,5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,-4.904857,5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,-4.904857,5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,-4.904857,5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,-4.904857,5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,-4.904857,5.479365)) distance=7.353983 duration=0.333333
+endstep
+step name=Move5 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,-5.592012,4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,-5.592012,4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,-5.592012,4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,-5.592012,4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,-5.592012,4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,-5.592012,4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,-5.592012,4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,-5.592012,4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,-5.592012,4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,-5.592012,4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,-5.592012,4.77603)) distance=7.353983 duration=0.333333
+endstep
+step name=Move6 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,-6.179193,3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,-6.179193,3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,-6.179193,3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,-6.179193,3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,-6.179193,3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,-6.179193,3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,-6.179193,3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,-6.179193,3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,-6.179193,3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,-6.179193,3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,-6.179193,3.987308)) distance=7.353983 duration=0.333333
+endstep
+step name=Move7 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,-6.655903,3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,-6.655903,3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,-6.655903,3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,-6.655903,3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,-6.655903,3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,-6.655903,3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,-6.655903,3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,-6.655903,3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,-6.655903,3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,-6.655903,3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,-6.655903,3.127302)) distance=7.353983 duration=0.333333
+endstep
+step name=Move8 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,-7.013618,2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,-7.013618,2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,-7.013618,2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,-7.013618,2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,-7.013618,2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,-7.013618,2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,-7.013618,2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,-7.013618,2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,-7.013618,2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,-7.013618,2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,-7.013618,2.211385)) distance=7.353983 duration=0.333333
+endstep
+step name=Move9 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,-7.245943,1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,-7.245943,1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,-7.245943,1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,-7.245943,1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,-7.245943,1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,-7.245943,1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,-7.245943,1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,-7.245943,1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,-7.245943,1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,-7.245943,1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,-7.245943,1.255933)) distance=7.353983 duration=0.333333
+endstep
+step name=Move10 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=-7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,7.245943,-1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,7.245943,-1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,7.245943,-1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,7.245943,-1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,7.245943,-1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,7.245943,-1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,7.245943,-1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,7.245943,-1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,7.245943,-1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,7.245943,-1.255933)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,7.245943,-1.255933)) distance=7.353983 duration=0.333333
+endstep
+step name=Move11 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=-7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,7.013618,-2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,7.013618,-2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,7.013618,-2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,7.013618,-2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,7.013618,-2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,7.013618,-2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,7.013618,-2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,7.013618,-2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,7.013618,-2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,7.013618,-2.211385)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,7.013618,-2.211385)) distance=7.353983 duration=0.333333
+endstep
+step name=Move12 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=-7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,6.655903,-3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,6.655903,-3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,6.655903,-3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,6.655903,-3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,6.655903,-3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,6.655903,-3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,6.655903,-3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,6.655903,-3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,6.655903,-3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,6.655903,-3.127302)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,6.655903,-3.127302)) distance=7.353983 duration=0.333333
+endstep
+step name=Move13 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=-7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,6.179193,-3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,6.179193,-3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,6.179193,-3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,6.179193,-3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,6.179193,-3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,6.179193,-3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,6.179193,-3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,6.179193,-3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,6.179193,-3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,6.179193,-3.987308)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,6.179193,-3.987308)) distance=7.353983 duration=0.333333
+endstep
+step name=Move14 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=-7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,5.592012,-4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,5.592012,-4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,5.592012,-4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,5.592012,-4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,5.592012,-4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,5.592012,-4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,5.592012,-4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,5.592012,-4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,5.592012,-4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,5.592012,-4.77603)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,5.592012,-4.77603)) distance=7.353983 duration=0.333333
+endstep
+step name=Move15 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=-7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,4.904857,-5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,4.904857,-5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,4.904857,-5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,4.904857,-5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,4.904857,-5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,4.904857,-5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,4.904857,-5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,4.904857,-5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,4.904857,-5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,4.904857,-5.479365)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,4.904857,-5.479365)) distance=7.353983 duration=0.333333
+endstep
+step name=Move16 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=-7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,4.130012,-6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,4.130012,-6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,4.130012,-6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,4.130012,-6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,4.130012,-6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,4.130012,-6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,4.130012,-6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,4.130012,-6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,4.130012,-6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,4.130012,-6.08474)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,4.130012,-6.08474)) distance=7.353983 duration=0.333333
+endstep
+step name=Move17 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=-7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,3.281331,-6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,3.281331,-6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,3.281331,-6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,3.281331,-6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,3.281331,-6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,3.281331,-6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,3.281331,-6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,3.281331,-6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,3.281331,-6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,3.281331,-6.581332)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,3.281331,-6.581332)) distance=7.353983 duration=0.333333
+endstep
+step name=Move18 mode=parallel
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[1] axis=((1,0,0)) center=(0,0,320) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[2] axis=((1,0,0)) center=(0,0,640) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[3] axis=((1,0,0)) center=(0,0,960) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.AirfoilBlade[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.LeftPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.LouverBlades.RightPivotPin[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArm[4] axis=((1,0,0)) center=(0,0,1280) angle=-7.666667 duration=0.333333
+rotate target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerDriveLink axis=((1,0,0)) center=(0,0,160) angle=-7.666667 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[1] direction=((0,2.373986,-6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[2] direction=((0,2.373986,-6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[3] direction=((0,2.373986,-6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.CrankArms.CrankArmBushing[4] direction=((0,2.373986,-6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.PushrodBar direction=((0,2.373986,-6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[1] direction=((0,2.373986,-6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[2] direction=((0,2.373986,-6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[3] direction=((0,2.373986,-6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.CrankClevisPin[4] direction=((0,2.373986,-6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerLinkBushing[2] direction=((0,2.373986,-6.960262)) distance=7.353983 duration=0.333333
+explode target=#ParametricKineticLouverSunshadeFacadeAssembly.ActuationLinkage.LowerRodClevisPin direction=((0,2.373986,-6.960262)) distance=7.353983 duration=0.333333
+endstep

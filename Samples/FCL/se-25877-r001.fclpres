@@ -1,0 +1,13 @@
+#Env Pres
+#refer "se-25877-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+explode target=#ParametricCutawayCentrifugalBucketElevatorAssembly.Head_Roof direction=((0,0,1)) distance=360 duration=2.5
+explode target=#ParametricCutawayCentrifugalBucketElevatorAssembly.Head_LeftWall direction=((1,0,0)) distance=-220 duration=2.5
+explode target=#ParametricCutawayCentrifugalBucketElevatorAssembly.Head_RightWall_Upper direction=((1,0,0)) distance=220 duration=2.5
+endstep
+step name=Move2 mode=parallel
+explode target=#ParametricCutawayCentrifugalBucketElevatorAssembly.Head_Roof direction=((0,0,1)) distance=-360 duration=2.5
+explode target=#ParametricCutawayCentrifugalBucketElevatorAssembly.Head_LeftWall direction=((1,0,0)) distance=220 duration=2.5
+explode target=#ParametricCutawayCentrifugalBucketElevatorAssembly.Head_RightWall_Upper direction=((1,0,0)) distance=-220 duration=2.5
+endstep

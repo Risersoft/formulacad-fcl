@@ -1,0 +1,27 @@
+#Env Pres
+#refer "ib-f108c654b85c42a45835cba4e961c8dc-finish.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.UpperRace axis=((0,0,1)) center=(0,0,0) angle=45 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.TableHub axis=((0,0,1)) center=(0,0,0) angle=45 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.DrivenGear axis=((0,0,1)) center=(0,0,0) angle=45 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.Platen axis=((0,0,1)) center=(0,0,0) angle=45 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.DriveShaft axis=((1,0,0)) center=(0,-125.9,64) angle=-1800 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.WormCore axis=((1,0,0)) center=(0,-125.9,64) angle=-1800 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.Thread axis=((1,0,0)) center=(0,-125.9,64) angle=-1800 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.JawHub axis=((1,0,0)) center=(0,-125.9,64) angle=-1800 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.ServoRotor axis=((1,0,0)) center=(0,-125.9,64) angle=-1800 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.DriveSpigot axis=((1,0,0)) center=(0,-125.9,64) angle=-1800 duration=2.5
+endstep
+step name=Move2 mode=parallel
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.UpperRace axis=((0,0,1)) center=(0,0,0) angle=-45 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.TableHub axis=((0,0,1)) center=(0,0,0) angle=-45 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.DrivenGear axis=((0,0,1)) center=(0,0,0) angle=-45 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.Platen axis=((0,0,1)) center=(0,0,0) angle=-45 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.DriveShaft axis=((1,0,0)) center=(0,-125.9,64) angle=1800 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.WormCore axis=((1,0,0)) center=(0,-125.9,64) angle=1800 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.Thread axis=((1,0,0)) center=(0,-125.9,64) angle=1800 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.JawHub axis=((1,0,0)) center=(0,-125.9,64) angle=1800 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.ServoRotor axis=((1,0,0)) center=(0,-125.9,64) angle=1800 duration=2.5
+rotate target=#ParametricCutawayServoRotaryIndexingTableAssembly.DriveSpigot axis=((1,0,0)) center=(0,-125.9,64) angle=1800 duration=2.5
+endstep

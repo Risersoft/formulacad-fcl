@@ -1,0 +1,9 @@
+#Env Pres
+#refer "gc-26f4f3ce1bc27478e515c6969079e66e-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+explode target=#ParametricDoubleHungVerticalSlidingWindowAssembly.LowerSash direction=((0,0,1)) distance=-340 duration=2.5
+endstep
+step name=Move2 mode=parallel
+explode target=#ParametricDoubleHungVerticalSlidingWindowAssembly.LowerSash direction=((0,0,1)) distance=340 duration=2.5
+endstep

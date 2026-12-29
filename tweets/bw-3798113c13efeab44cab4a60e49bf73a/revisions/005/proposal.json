@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "bw-3798113c13efeab44cab4a60e49bf73a",
+  "revision": 5,
+  "sourceId": "bw-item/roller-conveyor-powered",
+  "text": "Why does a 1,200 mm conveyor target give a 1,180 mm frame? Ten rollers span nine 120 mm pitches, with 50 mm to spare at each end. Try an 800 mm target and count again. #FormulaCAD #MaterialHandling https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/bw-3798113c13efeab44cab4a60e49bf73a https://bomwiki.com/item/roller-conveyor-powered",
+  "notes": "Interactive proposal prepared for review.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Powered Roller Conveyor Module Assembly",
+    "description": "Conveyor layout with 60 mm rollers at 120 mm pitch. The requested length sets the largest whole roller pattern that fits. Checked 1200 and 800 mm targets. Simplified drive and guard.",
+    "markdown": null,
+    "file": "Samples/FCL/bw-3798113c13efeab44cab4a60e49bf73a-finish-r002.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/bw-3798113c13efeab44cab4a60e49bf73a-finish-r002.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "MaterialHandling"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-25T09:08:17+00:00",
+    "sortOrder": null,
+    "series": "machinery",
+    "featureOrder": null
+  },
+  "video": "Samples/FCL/.formulacad/bw-3798113c13efeab44cab4a60e49bf73a-finish-r002.fclasm/video.mp4",
+  "images": [
+    "tweets/bw-3798113c13efeab44cab4a60e49bf73a/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "Samples/FCL/.formulacad/bw-3798113c13efeab44cab4a60e49bf73a-finish-r002.fclasm/thumb.png": "8337f1b49b5e015f2960fa0c3eb4d945e2220bf5237c2622ba06ba18266fcd63",
+    "tweets/bw-3798113c13efeab44cab4a60e49bf73a/revisions/002/images/01.png": "8337f1b49b5e015f2960fa0c3eb4d945e2220bf5237c2622ba06ba18266fcd63",
+    "Samples/FCL/.formulacad/bw-3798113c13efeab44cab4a60e49bf73a-finish-r002.fclasm/manifest.json": "a2b10911d0af47b0aecf14c8c33781e06bf15431a39056c36aee6337c50b7cf2",
+    "Samples/FCL/.formulacad/bw-3798113c13efeab44cab4a60e49bf73a-finish-r002.fclasm/cache.zip": "795cf5eba6572600e1e84852e97a8a3113380f59b6c19a791be75280d983c305",
+    "Samples/FCL/bw-3798113c13efeab44cab4a60e49bf73a-finish-r002.fclasm": "801464a06154f8f96d95756bdb09196893ba876ff5968b55c46979f3d21a0076",
+    "Samples/FCL/.formulacad/bw-3798113c13efeab44cab4a60e49bf73a-finish-r002.fclasm/build.zip": "1fb6d77aa9b6637b93401b62759ff913de0d3dd6144de6383f343afd26684071",
+    "Samples/FCL/.formulacad/bw-3798113c13efeab44cab4a60e49bf73a-finish-r002.fclasm/video.mp4": "1f9b05c0bdc59c56b63f5486300e97cf87971e051b979dea1d9aa371f39b4683"
+  },
+  "createdAt": "2026-12-29T11:10:56.3065151+00:00"
+}

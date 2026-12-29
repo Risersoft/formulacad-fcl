@@ -1,0 +1,99 @@
+#Env Pres
+#refer "gc-d8fd650e8950f143060b10ed008269cd-finish.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=linear
+step name=Move1 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=-5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=4.169587 duration=0.25
+endstep
+step name=Move2 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=-5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=4.769134 duration=0.25
+endstep
+step name=Move3 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=-5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=5.205245 duration=0.25
+endstep
+step name=Move4 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=-5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=5.39928 duration=0.25
+endstep
+step name=Move5 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=-5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=5.311838 duration=0.25
+endstep
+step name=Move6 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=-5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=4.961019 duration=0.25
+endstep
+step name=Move7 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=-5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=4.413823 duration=0.25
+endstep
+step name=Move8 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=-5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=3.757547 duration=0.25
+endstep
+step name=Move9 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=-5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=3.071261 duration=0.25
+endstep
+step name=Move10 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=-5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=2.410904 duration=0.25
+endstep
+step name=Move11 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=-5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=1.808002 duration=0.25
+endstep
+step name=Move12 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=-5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=1.275398 duration=0.25
+endstep
+step name=Move13 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=-1.275398 duration=0.25
+endstep
+step name=Move14 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=-1.808002 duration=0.25
+endstep
+step name=Move15 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=-2.410904 duration=0.25
+endstep
+step name=Move16 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=-3.071261 duration=0.25
+endstep
+step name=Move17 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=-3.757547 duration=0.25
+endstep
+step name=Move18 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=-4.413823 duration=0.25
+endstep
+step name=Move19 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=-4.961019 duration=0.25
+endstep
+step name=Move20 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=-5.311838 duration=0.25
+endstep
+step name=Move21 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=-5.39928 duration=0.25
+endstep
+step name=Move22 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=-5.205245 duration=0.25
+endstep
+step name=Move23 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=-4.769134 duration=0.25
+endstep
+step name=Move24 mode=parallel
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.DriveCrank axis=((0,0,1)) center=(140,0,0) angle=5.416667 duration=0.25
+rotate target=#ParametricSixSlotGenevaIndexingMechanism.GenevaWheel axis=((0,0,1)) center=(0,0,0) angle=-4.169587 duration=0.25
+endstep
