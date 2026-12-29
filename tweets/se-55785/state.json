@@ -3,7 +3,7 @@
   "id": "se-55785",
   "currentRevision": 2,
   "revisionHash": "21d91b9dda9da439ecc7c0402890f7ab90c986a635dc7a91354a3030de64ef75",
-  "status": "readyForApproval",
+  "status": "publishing",
   "reviews": [
     {
       "revision": 1,
@@ -22,7 +22,13 @@
       "reviewedAt": "2026-12-28T04:39:06.349853+00:00"
     }
   ],
-  "approval": null,
+  "approval": {
+    "kind": "codex",
+    "revision": 2,
+    "revisionHash": "21d91b9dda9da439ecc7c0402890f7ab90c986a635dc7a91354a3030de64ef75",
+    "approvedBy": "codex",
+    "approvedAt": "2026-12-29T03:34:22.1771052+00:00"
+  },
   "galleryRevision": {
     "revision": 2,
     "revisionHash": "21d91b9dda9da439ecc7c0402890f7ab90c986a635dc7a91354a3030de64ef75"
@@ -35,6 +41,19 @@
     "approvedAt": "2026-12-20T13:27:58.9049419+00:00"
   },
   "publication": {
-    "attempts": []
+    "attempts": [
+      {
+        "traceId": "4326838effca6ed936153a5125805c0e",
+        "id": "32a6bf6bc11748a1ad95d0d8bad520f3",
+        "revision": 2,
+        "revisionHash": "21d91b9dda9da439ecc7c0402890f7ab90c986a635dc7a91354a3030de64ef75",
+        "status": "publishing",
+        "startedAt": "2026-12-29T03:34:24.9486808+00:00",
+        "completedAt": null,
+        "postId": "",
+        "postUrl": "",
+        "error": ""
+      }
+    ]
   }
 }
