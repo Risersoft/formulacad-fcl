@@ -3,8 +3,17 @@
   "id": "post-4777635bee54416cb8580367de6def3b",
   "currentRevision": 1,
   "revisionHash": "0b5cfef4cd8aa83e00c2f09d0c1798a6cccb4a56aa233735602cd8e569a06701",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "0b5cfef4cd8aa83e00c2f09d0c1798a6cccb4a56aa233735602cd8e569a06701",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified four linked blades, 55 mm cranks and both stated tilt settings in the live FCL. The preview and caption match the kinematic study.",
+      "reviewedAt": "2026-12-29T01:30:06.8247743+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
