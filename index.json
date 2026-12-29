@@ -2563,6 +2563,28 @@
       "sortOrder": null,
       "series": "machinery",
       "featureOrder": null
+    },
+    "x-2136701909746766021": {
+      "env": "Assy",
+      "name": "Parametric Snap-Fit Vented Electronics Case with Cantilever Clips",
+      "description": "Model a two-piece 3D-printable electronics housing Assembly consisting of an ABS lower base tray with four internal PCB mounting bosses, corner silicone foot recesses, and side I/O cutouts, mated to a vented upper PLA lid with four perimeter compliant cantilever snap-fit clips and matching catch pockets. Parameterize internal board_length_mm, board_width_mm, wall_thickness_mm, vent_slot_count, and snap_clearance_mm using formulas and constrained 2D clip-profile sketches so lid overhang, louver count, and boss spacing adapt automatically while keeping nominal print clearances explicit. Geometry study only; actual snap retention and print tolerances require test slicing.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2136701909746766021-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2136701909746766021-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-29T04:39:48.6606597+00:00",
+      "sortOrder": null,
+      "series": "consumer",
+      "featureOrder": null
     }
   }
 }
