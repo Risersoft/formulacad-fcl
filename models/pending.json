@@ -1,1 +1,106 @@
-{}
+{
+  "se-65168": {
+    "capabilities": [
+      "Multi-component",
+      "Sheet metal",
+      "Formulas",
+      "Sketch"
+    ],
+    "previewPending": true,
+    "context": {
+      "sourceUrl": "https://engineering.stackexchange.com/questions/65168",
+      "source": {
+        "provider": "Engineering Stack Exchange",
+        "id": "se-65168",
+        "text": "Heater Sizing and CFM in an Outdoor Cabinet",
+        "query": "cabinet",
+        "retrievedAt": "2026-12-29T18:32:49.0387226+00:00",
+        "createdAt": "2025-12-30T22:43:21+00:00",
+        "likes": 0,
+        "reposts": 0,
+        "replies": 1,
+        "quotes": 0,
+        "metricsAvailable": true
+      },
+      "selection": {
+        "series": "electrical",
+        "sampleIdentity": "",
+        "sampleReason": "Unlike the empty hinged electrical panel cabinet and the compact extruded-heatsink VFD enclosure in prior proposals, this outdoor sheet-metal cabinet integrates a sloped rain hood, louvered intake/exhaust hoods, a finned heater module, and an axial fan layout.",
+        "name": "Parametric Outdoor Vented Thermal-Control Cabinet Assembly",
+        "sourceId": "se-65168",
+        "reason": "Most recent Engineering Stack Exchange candidate (created 2025-12-30, 0 likes, 1 reply; prioritized over older 2021 question se-42261 with 1 like and 3 replies for recency and to add electrical enclosure variety alongside furniture, architecture, and consumer). Addresses outdoor cabinet heating and airflow packaging with sheet-metal construction and formula-driven louver/component layout.",
+        "cadIdea": "Create a multi-component Assembly of a wall- or plinth-mounted outdoor electrical control cabinet featuring a powder-coated sheet-metal body with a sloped rain-shedding hood, folded door flanges, upper and lower louvered vent hoods with internal mesh-style cutouts, a perforated internal mounting sub-panel, a bottom finned convection heater unit, an upper axial exhaust fan shroud, and a DIN-rail strip. Drive cabinet_width, cabinet_height, and louver_count from formulas so vent patterns and internal component clearances scale cleanly. Packaging and clearance study only; thermal sizing, CFM airflow, and ingress protection ratings are outside the model.",
+        "environment": "Assembly"
+      },
+      "hashtags": [
+        {
+          "tag": "#AgenticAI",
+          "sourceIds": [
+            "2137550981332426841"
+          ],
+          "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        },
+        {
+          "tag": "#CAD",
+          "sourceIds": [
+            "2137550981332426841"
+          ],
+          "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        },
+        {
+          "tag": "#NoraVector",
+          "sourceIds": [
+            "2137550981332426841"
+          ],
+          "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        }
+      ],
+      "previewFailure": ""
+    },
+    "existingSample": null,
+    "version": 1,
+    "id": "se-65168",
+    "revision": 1,
+    "sourceId": "se-65168",
+    "text": "",
+    "notes": "",
+    "sample": {
+      "presentation": "Samples/FCL/se-65168-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Outdoor Vented Thermal-Control Cabinet Assembly",
+      "description": "Create a multi-component Assembly of a wall- or plinth-mounted outdoor electrical control cabinet featuring a powder-coated sheet-metal body with a sloped rain-shedding hood, folded door flanges, upper and lower louvered vent hoods with internal mesh-style cutouts, a perforated internal mounting sub-panel, a bottom finned convection heater unit, an upper axial exhaust fan shroud, and a DIN-rail strip. Drive cabinet_width, cabinet_height, and louver_count from formulas so vent patterns and internal component clearances scale cleanly. Packaging and clearance study only; thermal sizing, CFM airflow, and ingress protection ratings are outside the model.",
+      "markdown": null,
+      "file": "Samples/FCL/se-65168-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/se-65168-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
+    },
+    "images": [],
+    "sha256": {
+      "Samples/FCL/se-65168-r001.fclasm": "6ce9612f651b276b2bcd158b507b279071bcfb23ee4eb2977fb34cb6f6adf206",
+      "Samples/FCL/.formulacad/se-65168-r001.fclasm/manifest.json": "c646c95fbffba2c47aa2ce23ab783412eb81f0bfd148020baeba1665c1bb0caa",
+      "Samples/FCL/.formulacad/se-65168-r001.fclasm/build.zip": "342ea55969cfcbf12094989e387a8522b31a87b10d992f34d5c4e8a9f6936f8e",
+      "Samples/FCL/.formulacad/se-65168-r001.fclasm/cache.zip": "e34ea4c1320058c747c58e2aa7addc0650f40e8365357d9bae7caefa1254a2d3",
+      "Samples/FCL/.formulacad/se-65168-r001.fclasm/outreach.json": "18b723ec0c711e4f053d0eaae22cb3c07d6127cee94f2090abe181b4fa3a4a23",
+      "Samples/FCL/se-65168-r001.fclpres": "f0f7aaf48f8e5ef9dc2d72fbee8fea9eeeea06f59d770dfa85336cbd3689eef1"
+    },
+    "createdAt": "2026-12-29T20:53:44.5946121+00:00"
+  }
+}

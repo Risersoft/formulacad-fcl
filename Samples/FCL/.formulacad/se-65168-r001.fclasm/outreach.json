@@ -1,0 +1,56 @@
+{
+  "sourceUrl": "https://engineering.stackexchange.com/questions/65168",
+  "source": {
+    "provider": "Engineering Stack Exchange",
+    "id": "se-65168",
+    "text": "Heater Sizing and CFM in an Outdoor Cabinet",
+    "query": "cabinet",
+    "retrievedAt": "2026-12-29T18:32:49.0387226+00:00",
+    "createdAt": "2025-12-30T22:43:21+00:00",
+    "likes": 0,
+    "reposts": 0,
+    "replies": 1,
+    "quotes": 0,
+    "metricsAvailable": true
+  },
+  "selection": {
+    "series": "electrical",
+    "sampleIdentity": "",
+    "sampleReason": "Unlike the empty hinged electrical panel cabinet and the compact extruded-heatsink VFD enclosure in prior proposals, this outdoor sheet-metal cabinet integrates a sloped rain hood, louvered intake/exhaust hoods, a finned heater module, and an axial fan layout.",
+    "name": "Parametric Outdoor Vented Thermal-Control Cabinet Assembly",
+    "sourceId": "se-65168",
+    "reason": "Most recent Engineering Stack Exchange candidate (created 2025-12-30, 0 likes, 1 reply; prioritized over older 2021 question se-42261 with 1 like and 3 replies for recency and to add electrical enclosure variety alongside furniture, architecture, and consumer). Addresses outdoor cabinet heating and airflow packaging with sheet-metal construction and formula-driven louver/component layout.",
+    "cadIdea": "Create a multi-component Assembly of a wall- or plinth-mounted outdoor electrical control cabinet featuring a powder-coated sheet-metal body with a sloped rain-shedding hood, folded door flanges, upper and lower louvered vent hoods with internal mesh-style cutouts, a perforated internal mounting sub-panel, a bottom finned convection heater unit, an upper axial exhaust fan shroud, and a DIN-rail strip. Drive cabinet_width, cabinet_height, and louver_count from formulas so vent patterns and internal component clearances scale cleanly. Packaging and clearance study only; thermal sizing, CFM airflow, and ingress protection ratings are outside the model.",
+    "environment": "Assembly"
+  },
+  "hashtags": [
+    {
+      "tag": "#AgenticAI",
+      "sourceIds": [
+        "2137550981332426841"
+      ],
+      "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2137550981332426841"
+      ],
+      "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#NoraVector",
+      "sourceIds": [
+        "2137550981332426841"
+      ],
+      "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "previewFailure": ""
+}
