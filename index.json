@@ -3811,8 +3811,15 @@
         "Samples/FCL/.formulacad/se-65168-r002.fclasm/thumb.png",
         "Samples/FCL/.formulacad/se-65168-r002.fclasm/view-2.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/se-65168-r002.fclasm/video.mp4",
+          "animationType": "automatic",
+          "publishedOn": "2026-12-29T21:09:14.4714144+00:00",
+          "duration": 6
+        }
+      ],
       "presentation": "Samples/FCL/se-65168-r002.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Outdoor Vented Thermal-Control Cabinet Assembly",
       "description": "Create a multi-component Assembly of a wall- or plinth-mounted outdoor electrical control cabinet featuring a powder-coated sheet-metal body with a sloped rain-shedding hood, folded door flanges, upper and lower louvered vent hoods with internal mesh-style cutouts, a perforated internal mounting sub-panel, a bottom finned convection heater unit, an upper axial exhaust fan shroud, and a DIN-rail strip. Drive cabinet_width, cabinet_height, and louver_count from formulas so vent patterns and internal component clearances scale cleanly. Packaging and clearance study only; thermal sizing, CFM airflow, and ingress protection ratings are outside the model.",
