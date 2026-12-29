@@ -445,6 +445,13 @@
         }
       ],
       "presentation": "Samples/FCL/gc-d8fd650e8950f143060b10ed008269cd-finish.fclpres",
+      "tweets": [
+        {
+          "id": "2138028152786141242",
+          "url": "https://x.com/i/web/status/2138028152786141242",
+          "publishedOn": "2026-12-29T21:43:29.2182211+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Six-Slot Geneva Indexing Mechanism",
       "description": "A six-slot Geneva indexing layout with a crank, drive pin and slotted wheel. Change crank radius or angle to study a static position. Motion and interference are unverified.",
