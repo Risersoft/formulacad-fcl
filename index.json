@@ -3869,6 +3869,33 @@
       "sortOrder": null,
       "series": "process",
       "featureOrder": null
+    },
+    "gc-9b0abf6eb47b57bb66297f430627995b": {
+      "images": [
+        "Samples/FCL/.formulacad/gc-9b0abf6eb47b57bb66297f430627995b-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/gc-9b0abf6eb47b57bb66297f430627995b-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Folding-Toe Two-Wheel Hand Truck Assembly",
+      "description": "Fold the ribbed toe plate upright or deploy it through 90 degrees on a tubular hand truck. Inspect the clevis pins, wheel guards and 4 mm ground clearance. This is a movement study without a payload or strength rating.",
+      "markdown": null,
+      "file": "Samples/FCL/gc-9b0abf6eb47b57bb66297f430627995b-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/gc-9b0abf6eb47b57bb66297f430627995b-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-29T21:15:42.2353915+00:00",
+      "sortOrder": null,
+      "series": "machinery",
+      "featureOrder": null
     }
   }
 }

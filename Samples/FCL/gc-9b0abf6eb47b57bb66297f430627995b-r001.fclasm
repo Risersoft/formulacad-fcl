@@ -1,0 +1,316 @@
+#Env Assembly
+
+param toe_fold_deg:number=90 input=true name="Toe Plate Fold Angle" group="Kinematics" unit="deg" min=0 max=90 step=5
+
+params width=520, depth=480, height=1180
+params rail_span=370, rail_od=28, rail_id=23
+params brace_od=22, brace_id=18, brace_z0=200, brace_pitch=240
+params axle_d=22, wheel_d=250, wheel_w=42, axle_cap_thk=4
+params toe_w=360, toe_l=260, toe_thk=8, toe_rib_h=4, toe_ground_clear=4, toe_heel=10
+params pin_d=12, piv_x=30
+params piv_z=@($toe_ground_clear + $toe_thk + $toe_rib_h + 4)
+params axle_z=@($wheel_d / 2)
+params axle_x=@($piv_x + ($toe_l - $toe_heel) - $depth + $wheel_d / 2)
+params wheel_y=@($width / 2 - 2 - $wheel_w / 2)
+
+part name=SideRail qty=2 material="PowderCoated" color="#C83228"
+    .translate = ((0, ($index * 2 - 3) * $rail_span / 2, 0))
+
+    curve name=RailPath
+        spline pointlist=[
+            (0, 0, 24),
+            (0, 0, 200),
+            (0, 0, 400),
+            (0, 0, 600),
+            (0, 0, 720),
+            (-10, 0, 810),
+            (-32, 0, 895),
+            (-64, 0, 972),
+            (-105, 0, 1040)
+        ]
+    endcurve
+
+    sketch name=RailSec on=@CurvePlane(#RailPath)
+        circle mode=cr centre=(0,0) radius=@($rail_od/2)
+        circle mode=cr centre=(0,0) radius=@($rail_id/2)
+    endsketch
+
+    sweep name=RailBody profile=#RailSec path=#RailPath solid=true
+endpart
+
+part name=RailPlug qty=2 material="Rubber" color="#2C3036"
+    .translate = ((0, ($index * 2 - 3) * $rail_span / 2, 18))
+
+    sketch name=PlugHead
+        circle mode=cr centre=(0,0) radius=@($rail_od/2)
+    endsketch
+
+    extrude profile=#PlugHead distance=6 mode=add
+endpart
+
+part name=TopPushHandle material="PowderCoated" color="#C83228"
+    curve name=HandlePath
+        spline pointlist=[
+            (-105, -$rail_span/2, 1040),
+            (-125.5, -$rail_span/2, 1074),
+            (-145, -172, 1116),
+            (-157, -135, 1148),
+            (-160, -75, 1165),
+            (-160, 0, $height - $rail_od/2),
+            (-160, 75, 1165),
+            (-157, 135, 1148),
+            (-145, 172, 1116),
+            (-125.5, $rail_span/2, 1074),
+            (-105, $rail_span/2, 1040)
+        ]
+    endcurve
+
+    sketch name=HandleSec on=@CurvePlane(#HandlePath)
+        circle mode=cr centre=(0,0) radius=@($rail_od/2)
+        circle mode=cr centre=(0,0) radius=@($rail_id/2)
+    endsketch
+
+    sweep name=HandleBody profile=#HandleSec path=#HandlePath solid=true
+endpart
+
+part name=CrossBrace qty=3 material="PowderCoated" color="#C83228"
+    .translate = ((0, 0, $brace_z0 + ($index - 1) * $brace_pitch))
+
+    curve name=BracePath
+        arc mode=3p point1=(0, -$rail_span/2 + 5) point2=(-38, 0) point3=(0, $rail_span/2 - 5)
+    endcurve
+
+    sketch name=BraceSec on=@CurvePlane(#BracePath)
+        circle mode=cr centre=(0,0) radius=@($brace_od/2)
+        circle mode=cr centre=(0,0) radius=@($brace_id/2)
+    endsketch
+
+    sweep name=BraceBody profile=#BraceSec path=#BracePath solid=true
+endpart
+
+part name=WheelGuardBracket qty=2 newdef=true material="PowderCoated" color="#64707D"
+    params side=@($index * 2 - 3)
+
+    sketch name=BracketWeb on=@Plane(((0,1,0)), (0, $side * 198 - 3, 0), ((0,0,1)))
+        polygon pointlist=[
+            (80, -100),
+            (80, 12),
+            (264, 12),
+            (264, -155),
+            (175, -145)
+        ] filletradius=10
+    endsketch
+
+    extrude profile=#BracketWeb distance=6 mode=add
+
+    sketch name=AxleBoss on=@Plane(((0,1,0)), (0, $side * 203 - 8, 0), ((0,0,1)))
+        circle mode=cr centre=($axle_z, $axle_x) radius=@($axle_d/2 + 8)
+        circle mode=cr centre=($axle_z, $axle_x) radius=@($axle_d/2)
+    endsketch
+
+    extrude profile=#AxleBoss distance=16 mode=add
+
+    sketch name=WebAxleHole on=@Plane(((0,1,0)), (0, $side * 198 - 5, 0), ((0,0,1)))
+        circle mode=cr centre=($axle_z, $axle_x) radius=@($axle_d/2)
+    endsketch
+
+    extrude profile=#WebAxleHole distance=10 mode=cut
+
+    sketch name=TopFlange on=@Plane(((0,1,0)), (0, $side * 226.5 - 31.5, 0), ((0,0,1)))
+        rect mode=2p p1=(258, -155) p2=(264, 12)
+    endsketch
+
+    extrude profile=#TopFlange distance=63 mode=add
+endpart
+
+part name=ClevisBracket qty=2 material="PowderCoated" color="#64707D"
+    .translate = ((0, ($index * 2 - 3) * 170, 0))
+
+    sketch name=BackSketch on=@Plane(((0,1,0)), (0, -18, 0), ((0,0,1)))
+        rect mode=2p p1=(7, 0) p2=(36, 15)
+    endsketch
+
+    extrude profile=#BackSketch distance=36 mode=add
+
+    sketch name=Ear1Body on=@Plane(((0,1,0)), (0, -18, 0), ((0,0,1)))
+        rect mode=2p p1=(7, 8) p2=(36, 30)
+    endsketch
+
+    extrude profile=#Ear1Body distance=8 mode=add
+
+    sketch name=Ear1Nose on=@Plane(((0,1,0)), (0, -18, 0), ((0,0,1)))
+        circle mode=cr centre=($piv_z, $piv_x) radius=13
+    endsketch
+
+    extrude profile=#Ear1Nose distance=8 mode=add
+
+    sketch name=Ear2Body on=@Plane(((0,1,0)), (0, 10, 0), ((0,0,1)))
+        rect mode=2p p1=(7, 8) p2=(36, 30)
+    endsketch
+
+    extrude profile=#Ear2Body distance=8 mode=add
+
+    sketch name=Ear2Nose on=@Plane(((0,1,0)), (0, 10, 0), ((0,0,1)))
+        circle mode=cr centre=($piv_z, $piv_x) radius=13
+    endsketch
+
+    extrude profile=#Ear2Nose distance=8 mode=add
+
+    sketch name=PinBore on=@Plane(((0,1,0)), (0, -20, 0), ((0,0,1)))
+        circle mode=cr centre=($piv_z, $piv_x) radius=@($pin_d/2)
+    endsketch
+
+    extrude profile=#PinBore distance=40 mode=cut
+endpart
+
+part name=StopLug qty=2 material="PowderCoated" color="#64707D"
+    .translate = ((0, ($index * 2 - 3) * 145, 0))
+
+    sketch name=LugProfile on=@Plane(((0,1,0)), (0, -7, 0), ((0,0,1)))
+        rect mode=2p p1=($toe_ground_clear + $toe_thk, 12) p2=(28, 28)
+    endsketch
+
+    extrude profile=#LugProfile distance=14 mode=add
+endpart
+
+part name=PivotPin qty=2 material="StainlessSteel"
+    .rz = @(($index - 1) * 180)
+    .translate = (($piv_x, ($index * 2 - 3) * 170, $piv_z))
+
+    sketch name=PinShaft on=@Plane(((0,1,0)), (0, -22, 0), ((0,0,1)))
+        circle mode=cr centre=(0,0) radius=@($pin_d/2)
+    endsketch
+
+    extrude profile=#PinShaft distance=44 mode=add
+
+    sketch name=PinHead on=@Plane(((0,1,0)), (0, -23, 0), ((0,0,1)))
+        circle mode=cr centre=(0,0) radius=@($pin_d/2 + 2)
+    endsketch
+
+    extrude profile=#PinHead distance=4 mode=add
+endpart
+
+part name=FoldingToePlate material="GalvanizedSteel"
+    .ry = $toe_fold_deg
+    .translate = (($piv_x, 0, $piv_z))
+
+    sketch name=MainPlate on=@Plane(((1,0,0)), ($piv_z - $toe_ground_clear - $toe_thk, 0, 0), ((0,1,0)))
+        rect mode=2p p1=(-$toe_w/2, 14) p2=($toe_w/2, $toe_l - $toe_heel)
+    endsketch
+
+    extrude profile=#MainPlate distance=$toe_thk mode=add
+
+    sketch name=HeelTongue on=@Plane(((1,0,0)), ($piv_z - $toe_ground_clear - $toe_thk, 0, 0), ((0,1,0)))
+        rect mode=2p p1=(-150, -$toe_heel) p2=(150, 16)
+    endsketch
+
+    extrude profile=#HeelTongue distance=$toe_thk mode=add
+
+    sketch name=Ribs on=@Plane(((1,0,0)), ($piv_z - $toe_ground_clear - $toe_thk - $toe_rib_h, 0, 0), ((0,1,0)))
+        rect mode=plw point1=(-146 + ($index - 1) * 70, 20) length=12 width=216 qty=5
+    endsketch
+
+    extrude profile=#Ribs distance=@($toe_rib_h + 1) mode=add
+
+    sketch name=LeftKnuckleNeck on=@Plane(((0,1,0)), (0, -179, 0), ((0,0,1)))
+        rect mode=2p p1=(0, 8) p2=(18, 16)
+    endsketch
+
+    extrude profile=#LeftKnuckleNeck distance=18 mode=add
+
+    sketch name=LeftKnuckleBoss on=@Plane(((0,1,0)), (0, -179, 0), ((0,0,1)))
+        circle mode=cr centre=(0, 0) radius=12
+    endsketch
+
+    extrude profile=#LeftKnuckleBoss distance=18 mode=add
+
+    sketch name=RightKnuckleNeck on=@Plane(((0,1,0)), (0, 161, 0), ((0,0,1)))
+        rect mode=2p p1=(0, 8) p2=(18, 16)
+    endsketch
+
+    extrude profile=#RightKnuckleNeck distance=18 mode=add
+
+    sketch name=RightKnuckleBoss on=@Plane(((0,1,0)), (0, 161, 0), ((0,0,1)))
+        circle mode=cr centre=(0, 0) radius=12
+    endsketch
+
+    extrude profile=#RightKnuckleBoss distance=18 mode=add
+
+    sketch name=KnucklePinBore on=@Plane(((0,1,0)), (0, -185, 0), ((0,0,1)))
+        circle mode=cr centre=(0, 0) radius=@($pin_d/2)
+    endsketch
+
+    extrude profile=#KnucklePinBore distance=370 mode=cut
+endpart
+
+part name=Axle material="StainlessSteel"
+    .translate = (($axle_x, 0, $axle_z))
+
+    sketch name=AxleSec on=@Plane(((0,1,0)), (0, -$width/2 + $axle_cap_thk, 0), ((0,0,1)))
+        circle mode=cr centre=(0,0) radius=@($axle_d/2)
+    endsketch
+
+    extrude profile=#AxleSec distance=@($width - 2 * $axle_cap_thk) mode=add
+endpart
+
+part name=AxleCap qty=2 material="StainlessSteel"
+    .translate = (($axle_x, ($index * 2 - 3) * ($width / 2 - $axle_cap_thk / 2), $axle_z))
+
+    sketch name=CapSec on=@Plane(((0,1,0)), (0, -$axle_cap_thk/2, 0), ((0,0,1)))
+        circle mode=cr centre=(0,0) radius=@($axle_d/2 + 4)
+    endsketch
+
+    extrude profile=#CapSec distance=$axle_cap_thk mode=add
+endpart
+
+assembly name=Wheel qty=2
+    .translate = (($axle_x, ($index * 2 - 3) * $wheel_y, $axle_z))
+
+    part name=WheelBody material="PowderCoated" color="#D03A2E"
+        sketch name=HubSec on=@Plane(((0,1,0)), (0, -$wheel_w/2, 0), ((0,0,1)))
+            circle mode=cr centre=(0,0) radius=27
+            circle mode=cr centre=(0,0) radius=@($axle_d/2)
+        endsketch
+
+        extrude profile=#HubSec distance=$wheel_w mode=add
+
+        sketch name=RimSec on=@Plane(((0,1,0)), (0, -($wheel_w - 6)/2, 0), ((0,0,1)))
+            circle mode=cr centre=(0,0) radius=98
+            circle mode=cr centre=(0,0) radius=90
+        endsketch
+
+        extrude profile=#RimSec distance=@($wheel_w - 6) mode=add
+    endpart
+
+    part name=WheelSpoke qty=6 material="PowderCoated" color="#D03A2E"
+        .ry = @(($index - 1) * 60)
+
+        sketch name=SpokeSec on=@Plane(((0,1,0)), (0, -7, 0), ((0,0,1)))
+            rect mode=plw point1=(25, -8) length=67 width=16
+        endsketch
+
+        extrude profile=#SpokeSec distance=14 mode=add
+    endpart
+
+    part name=WheelTire material="Rubber" color="#2C3036"
+        sketch name=TireSec on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[
+                (97.5, -$wheel_w/2),
+                ($wheel_d/2 - 4, -$wheel_w/2),
+                ($wheel_d/2, -$wheel_w/2 + 4),
+                ($wheel_d/2, $wheel_w/2 - 4),
+                ($wheel_d/2 - 4, $wheel_w/2),
+                (97.5, $wheel_w/2)
+            ]
+        endsketch
+
+        revolve profile=#TireSec axis=((0,1,0)) angle=360 mode=add
+    endpart
+endassembly
+
+// @pres step name=StowToePlate mode=parallel
+// @pres rotate target=#Model.FoldingToePlate axis=((0,1,0)) center=(30,0,20) angle=-90 duration=2.5
+// @pres endstep
+// @pres step name=DeployToePlate mode=parallel
+// @pres rotate target=#Model.FoldingToePlate axis=((0,1,0)) center=(30,0,20) angle=90 duration=2.5
+// @pres endstep
