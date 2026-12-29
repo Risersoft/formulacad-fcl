@@ -1,0 +1,17 @@
+#Env Pres
+#refer "x-2137690661793260004-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=OpenClamp mode=parallel
+explode target=#Parametric3DPrintableDeskEdgeHeadphoneAndCableClamp.ScrewTravel direction=((0,0,-1)) distance=8 duration=2.5
+rotate target=#Parametric3DPrintableDeskEdgeHeadphoneAndCableClamp.ScrewTravel.ClampScrew axis=((0,0,1)) center=(-24,0,0) angle=720 duration=2.5
+endstep
+step name=SlideSaddleOut mode=parallel
+explode target=#Parametric3DPrintableDeskEdgeHeadphoneAndCableClamp.HeadphoneSaddle direction=((0,1,0)) distance=35 duration=1.5
+endstep
+step name=SlideSaddleIn mode=parallel
+explode target=#Parametric3DPrintableDeskEdgeHeadphoneAndCableClamp.HeadphoneSaddle direction=((0,-1,0)) distance=35 duration=1.5
+endstep
+step name=CloseClamp mode=parallel
+explode target=#Parametric3DPrintableDeskEdgeHeadphoneAndCableClamp.ScrewTravel direction=((0,0,1)) distance=8 duration=2.5
+rotate target=#Parametric3DPrintableDeskEdgeHeadphoneAndCableClamp.ScrewTravel.ClampScrew axis=((0,0,1)) center=(-24,0,0) angle=-720 duration=2.5
+endstep

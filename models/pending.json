@@ -201,5 +201,108 @@
       "Samples/FCL/.formulacad/x-2137579420336771549-r001.fclpart/outreach.json": "6a28bc2ef6781f02364982e3392dcffecefbdada0ae7800a7bfa691d4e195c22"
     },
     "createdAt": "2026-12-29T18:39:38.8178745+00:00"
+  },
+  "x-2137690661793260004": {
+    "capabilities": [
+      "Multi-component",
+      "Formulas",
+      "Sketch"
+    ],
+    "previewPending": true,
+    "context": {
+      "sourceUrl": "https://x.com/i/web/status/2137690661793260004",
+      "source": {
+        "provider": "X",
+        "id": "2137690661793260004",
+        "text": "Give your AI CAD eyes: build123d-mcp is an MCP server that lets Claude, Cursor or Codex CLI drive build123d parametric CAD - build a part step by step, render previews, measure geometry, check printability, export STEP/STL/DXF. Apache-2.0, Python 3.11\u002B.\n\nhttps://t.co/EP26MPaOeU",
+        "query": "\u0022AI CAD\u0022 (agent OR parametric OR assembly OR \u00223D print\u0022)",
+        "retrievedAt": "2026-12-29T18:32:48.235994+00:00",
+        "createdAt": "2026-12-28T23:22:24+00:00",
+        "likes": 22,
+        "reposts": 6,
+        "replies": 5,
+        "quotes": 2,
+        "metricsAvailable": true
+      },
+      "selection": {
+        "series": "consumer",
+        "sampleIdentity": "",
+        "sampleReason": "Distinct from bundled samples and prior consumer proposals\u2014a multi-layer e-paper reader case and a grid-base drawer organizer\u2014by modeling a print-oriented desk-edge clamp mechanism with threaded-style adjuster clearance and cable management.",
+        "name": "Parametric 3D-Printable Desk-Edge Headphone and Cable Clamp",
+        "sourceId": "2137690661793260004",
+        "reason": "Active X discussion (22 likes, 6 reposts, 5 replies, 2 quotes) on step-by-step agentic parametric CAD with geometry measurement, printability checks, and STEP/STL/DXF export. Adds a practical 3D-printable consumer product design to balance the predominantly industrial recent proposals.",
+        "cadIdea": "Build a multi-component Assembly of a 3D-printable desk-edge headphone and cable clamp using matte ABS/PLA for the structural parts and a contrasting silicone pad finish. Include a C-shaped clamp frame oriented with flat side faces for support-free printing, a knurled clamping screw with a hex thumbwheel and captive swivel pressure pad, and a curved headphone saddle with rear cable-routing slots. Parametric inputs desk_thickness (18 to 45 mm), cradle_width, and radial_clearance update jaw opening, screw travel, and printable clearance gaps automatically. Printability and packaging geometry study only; clamp force and material creep are untested.",
+        "environment": "Assembly"
+      },
+      "hashtags": [
+        {
+          "tag": "#AgenticAI",
+          "sourceIds": [
+            "2137550981332426841"
+          ],
+          "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        },
+        {
+          "tag": "#CAD",
+          "sourceIds": [
+            "2137550981332426841"
+          ],
+          "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        },
+        {
+          "tag": "#NoraVector",
+          "sourceIds": [
+            "2137550981332426841"
+          ],
+          "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        }
+      ],
+      "previewFailure": ""
+    },
+    "existingSample": null,
+    "version": 1,
+    "id": "x-2137690661793260004",
+    "revision": 1,
+    "sourceId": "2137690661793260004",
+    "text": "",
+    "notes": "",
+    "sample": {
+      "presentation": "Samples/FCL/x-2137690661793260004-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric 3D-Printable Desk-Edge Headphone and Cable Clamp",
+      "description": "Build a multi-component Assembly of a 3D-printable desk-edge headphone and cable clamp using matte ABS/PLA for the structural parts and a contrasting silicone pad finish. Include a C-shaped clamp frame oriented with flat side faces for support-free printing, a knurled clamping screw with a hex thumbwheel and captive swivel pressure pad, and a curved headphone saddle with rear cable-routing slots. Parametric inputs desk_thickness (18 to 45 mm), cradle_width, and radial_clearance update jaw opening, screw travel, and printable clearance gaps automatically. Printability and packaging geometry study only; clamp force and material creep are untested.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2137690661793260004-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2137690661793260004-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
+    },
+    "images": [],
+    "sha256": {
+      "Samples/FCL/x-2137690661793260004-r001.fclasm": "b41943d8c15dd633bd1ac551210a7b6485708ca99736b721f6686a6e4f71715a",
+      "Samples/FCL/.formulacad/x-2137690661793260004-r001.fclasm/manifest.json": "44dea44c0a47162b34817fe02f032550fb77bb106ffa2d6b16bcc0e4b8a1a7f4",
+      "Samples/FCL/.formulacad/x-2137690661793260004-r001.fclasm/build.zip": "53a83cfdc0a3bb485d4f86a72e7e2b1cdf3d5075ef275bbea69cf17f0a6d4212",
+      "Samples/FCL/.formulacad/x-2137690661793260004-r001.fclasm/cache.zip": "3d555b1b121c43bce3fa2a1eba6ff9f58db89c70049e5d5743a9da49a8e1a67a",
+      "Samples/FCL/.formulacad/x-2137690661793260004-r001.fclasm/outreach.json": "1ff608f957ac8a88cea9f9e793b135bfc6da61bce2597d2f5ba9736ba3065a1b",
+      "Samples/FCL/x-2137690661793260004-r001.fclpres": "b986b344ff37b3b34c7780366c91f3c52e2706227f3791872b3cf98c220823ed"
+    },
+    "createdAt": "2026-12-29T18:44:24.8687337+00:00"
   }
 }
