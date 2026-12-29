@@ -3742,8 +3742,15 @@
       "images": [
         "Samples/FCL/.formulacad/x-2137479213414273396-r001.fclasm/thumb.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2137479213414273396-r001.fclasm/video.mp4",
+          "animationType": "automatic",
+          "publishedOn": "2026-12-29T21:07:51.5360727+00:00",
+          "duration": 6
+        }
+      ],
       "presentation": "Samples/FCL/x-2137479213414273396-r001.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Lateral Filing Cabinet with Suspended Folders Assembly",
       "description": "Extend the third drawer of this 900 mm wide steel cabinet to see eleven hanging folders on twin rails. Compare 0 and 360 mm travel and inspect the folded case and recessed pulls. This layout does not assess tip stability or slide capacity.",
