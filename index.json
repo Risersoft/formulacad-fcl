@@ -2519,6 +2519,14 @@
       "featureOrder": null
     },
     "bw-0644242a7764af871be4bec344933835": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/bw-0644242a7764af871be4bec344933835-r001.fclasm/video.mp4",
+          "animationType": "automatic",
+          "publishedOn": "2026-12-29T11:00:19.862064+00:00",
+          "duration": 6
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Frame-Mounted Cyclone Dust Separator Assembly",
       "description": "Compare 300 and 400 mm cyclone barrels on the same braced frame. Follow the tangential inlet, outlet and cone to the removable collection drum. Concept geometry only. Airflow, separation efficiency, sealing and structural loads are unverified.",
