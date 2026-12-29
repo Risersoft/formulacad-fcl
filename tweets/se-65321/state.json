@@ -3,7 +3,7 @@
   "id": "se-65321",
   "currentRevision": 3,
   "revisionHash": "b06b07bc19034517314d5f870a76e147c7f51ab3cdc8528dbbb3fec1a8824f2f",
-  "status": "pendingReview",
+  "status": "readyForApproval",
   "reviews": [
     {
       "revision": 1,
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed the current Three-Port Plenum Layout preview, FCL parameters, caption and links.",
       "reviewedAt": "2026-12-28T04:39:06.3504699+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "b06b07bc19034517314d5f870a76e147c7f51ab3cdc8528dbbb3fec1a8824f2f",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the 10-second three-port plenum animation and verified the uploaded MP4 checksum. The clear diameter stays at 305 mm as pitch changes from 365 to 460 mm and box width from 1110 to 1300 mm. Checked the caption, gallery model and source reference.",
+      "reviewedAt": "2026-12-29T05:47:23.2215406+00:00"
     }
   ],
   "approval": null,
