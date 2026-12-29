@@ -3847,8 +3847,16 @@
       "images": [
         "Samples/FCL/.formulacad/se-56512-r001.fclasm/thumb.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/se-56512-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/se-56512-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T21:17:41.3234369+00:00",
+          "duration": 8
+        }
+      ],
       "presentation": "Samples/FCL/se-56512-r001.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Three-Stage Water Filter Skid with Removable Cartridges",
       "description": "Follow three filter stages on a 950 mm skid and lower the middle bowl to inspect the cartridge. The presentation shows valve handles and the service path. Sealing, pressure limits and filtration performance are outside this layout study.",
