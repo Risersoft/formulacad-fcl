@@ -2635,6 +2635,14 @@
       "featureOrder": null
     },
     "x-2133242670835237319": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2133242670835237319-r001.fclasm/video.mp4",
+          "animationType": "automatic",
+          "publishedOn": "2026-12-29T11:02:15.5456864+00:00",
+          "duration": 6
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Articulated Folded-Shade Desk Lamp Assembly",
       "description": "Move the articulated desk lamp from a reading position to a low task position. The vented shade uses four folded flanges around a diffuser. This is a reach study with simplified joints. Balance, wiring and heat dissipation are untested.",
