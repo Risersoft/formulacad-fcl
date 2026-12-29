@@ -3744,10 +3744,11 @@
       ],
       "videos": [
         {
-          "file": "Samples/FCL/.formulacad/x-2137479213414273396-r001.fclasm/video.mp4",
-          "animationType": "automatic",
-          "publishedOn": "2026-12-29T21:07:51.5360727+00:00",
-          "duration": 6
+          "file": "Samples/FCL/.formulacad/x-2137479213414273396-r001.fclasm/video-467388e9839b01b9fa9a6db7017e92e5853a48f3c113135c4b5f7c15d8150722.mp4",
+          "presentation": "Samples/FCL/x-2137479213414273396-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T21:11:22.1428716+00:00",
+          "duration": 5
         }
       ],
       "presentation": "Samples/FCL/x-2137479213414273396-r001.fclpres",
