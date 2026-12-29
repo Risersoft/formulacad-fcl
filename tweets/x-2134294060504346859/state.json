@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2134294060504346859",
-  "currentRevision": 3,
-  "revisionHash": "805f58785bb02c4688b0d22ad6645877ad3fd24d624be7a0cfa2ad3d45a67cb3",
+  "currentRevision": 4,
+  "revisionHash": "8cb5824a833a070cc32f41ec0befe6ef16849fa064919932b557e376d9d364b1",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Bracket Array.",
       "reviewedAt": "2026-12-29T06:28:20.0267074+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "8cb5824a833a070cc32f41ec0befe6ef16849fa064919932b557e376d9d364b1",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:16:23.4122215+00:00"
     }
   ],
   "approval": null,

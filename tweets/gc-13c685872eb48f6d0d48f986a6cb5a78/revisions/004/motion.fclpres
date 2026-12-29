@@ -1,0 +1,303 @@
+#Env Pres
+#refer "gc-13c685872eb48f6d0d48f986a6cb5a78-finish.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=linear
+step name=Move1 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=-7.444661 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=-7.444661 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=-7.444661 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-28.722658,0,42.620352) angle=5.207013 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-28.722658,0,42.620352) angle=5.207013 duration=0.3
+endstep
+step name=Move2 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=-5.645385 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=-5.645385 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=-5.645385 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-31.039515,0,39.499485) angle=4.426422 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-31.039515,0,39.499485) angle=4.426422 duration=0.3
+endstep
+step name=Move3 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=-4.402649 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=-4.402649 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=-4.402649 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-31.922917,0,36.188512) angle=4.074917 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-31.922917,0,36.188512) angle=4.074917 duration=0.3
+endstep
+step name=Move4 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=-3.355914 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=-3.355914 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=-3.355914 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-31.737269,0,32.91685) angle=3.918946 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-31.737269,0,32.91685) angle=3.918946 duration=0.3
+endstep
+step name=Move5 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=-2.37423 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=-2.37423 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=-2.37423 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-30.747447,0,29.825233) angle=3.871523 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-30.747447,0,29.825233) angle=3.871523 duration=0.3
+endstep
+step name=Move6 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=-1.399176 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=-1.399176 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=-1.399176 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-29.181429,0,26.981894) angle=3.886424 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-29.181429,0,26.981894) angle=3.886424 duration=0.3
+endstep
+step name=Move7 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=-0.406931 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=-0.406931 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=-0.406931 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-27.238907,0,24.390793) angle=3.929697 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-27.238907,0,24.390793) angle=3.929697 duration=0.3
+endstep
+step name=Move8 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=0.602772 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=0.602772 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=0.602772 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-25.087606,0,21.99876) angle=3.969152 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-25.087606,0,21.99876) angle=3.969152 duration=0.3
+endstep
+step name=Move9 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=1.610564 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=1.610564 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=1.610564 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-22.85826,0,19.700953) angle=3.970681 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-22.85826,0,19.700953) angle=3.970681 duration=0.3
+endstep
+step name=Move10 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=-5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=2.581372 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=2.581372 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=2.581372 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-20.642027,0,17.340453) angle=3.899099 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-20.642027,0,17.340453) angle=3.899099 duration=0.3
+endstep
+step name=Move11 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=-2.581372 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=-2.581372 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=-2.581372 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-20.642027,0,17.340453) angle=-3.899099 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-20.642027,0,17.340453) angle=-3.899099 duration=0.3
+endstep
+step name=Move12 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=-1.610564 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=-1.610564 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=-1.610564 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-22.85826,0,19.700953) angle=-3.970681 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-22.85826,0,19.700953) angle=-3.970681 duration=0.3
+endstep
+step name=Move13 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=-0.602772 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=-0.602772 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=-0.602772 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-25.087606,0,21.99876) angle=-3.969152 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-25.087606,0,21.99876) angle=-3.969152 duration=0.3
+endstep
+step name=Move14 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=0.406931 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=0.406931 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=0.406931 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-27.238907,0,24.390793) angle=-3.929697 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-27.238907,0,24.390793) angle=-3.929697 duration=0.3
+endstep
+step name=Move15 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=1.399176 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=1.399176 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=1.399176 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-29.181429,0,26.981894) angle=-3.886424 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-29.181429,0,26.981894) angle=-3.886424 duration=0.3
+endstep
+step name=Move16 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=2.37423 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=2.37423 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=2.37423 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-30.747447,0,29.825233) angle=-3.871523 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-30.747447,0,29.825233) angle=-3.871523 duration=0.3
+endstep
+step name=Move17 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=3.355914 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=3.355914 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=3.355914 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-31.737269,0,32.91685) angle=-3.918946 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-31.737269,0,32.91685) angle=-3.918946 duration=0.3
+endstep
+step name=Move18 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=4.402649 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=4.402649 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=4.402649 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-31.922917,0,36.188512) angle=-4.074917 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-31.922917,0,36.188512) angle=-4.074917 duration=0.3
+endstep
+step name=Move19 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=5.645385 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=5.645385 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=5.645385 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-31.039515,0,39.499485) angle=-4.426422 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-31.039515,0,39.499485) angle=-4.426422 duration=0.3
+endstep
+step name=Move20 mode=parallel
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSideBar[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.ArmSpindleBlock axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinC axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleShaft axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[1] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.SpindleNut[2] axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.RubberTip axis=((0,1,0)) center=(0,0,44) angle=5.5 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleBar axis=((0,1,0)) center=(-18,0,14) angle=7.444661 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.HandleGrip axis=((0,1,0)) center=(-18,0,14) angle=7.444661 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.PinD axis=((0,1,0)) center=(-18,0,14) angle=7.444661 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[1] axis=((0,1,0)) center=(-28.722658,0,42.620352) angle=-5.207013 duration=0.3
+rotate target=#ParametricVerticalToggleClampAssembly.LinkBar[2] axis=((0,1,0)) center=(-28.722658,0,42.620352) angle=-5.207013 duration=0.3
+endstep

@@ -1,0 +1,13 @@
+#Env Pres
+#refer "gc-e8ffb9b11f660c2c9e3b8550d2837ed2-finish.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+explode target=#CClampFrameAndSpindleLayout.Spindle direction=((0,1,0)) distance=-30 duration=2.5
+explode target=#CClampFrameAndSpindleLayout.Pad direction=((0,1,0)) distance=-30 duration=2.5
+explode target=#CClampFrameAndSpindleLayout.Handle direction=((0,1,0)) distance=-30 duration=2.5
+endstep
+step name=Move2 mode=parallel
+explode target=#CClampFrameAndSpindleLayout.Spindle direction=((0,1,0)) distance=30 duration=2.5
+explode target=#CClampFrameAndSpindleLayout.Pad direction=((0,1,0)) distance=30 duration=2.5
+explode target=#CClampFrameAndSpindleLayout.Handle direction=((0,1,0)) distance=30 duration=2.5
+endstep

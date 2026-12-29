@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2134555652962054371",
-  "currentRevision": 5,
-  "revisionHash": "5b32e3399c3219945453e8309f78b7a354b90f5e531610166589c03821d6b15a",
+  "currentRevision": 6,
+  "revisionHash": "a085ba54bd84339a1f57f6696e9c92c5fdb860db2c06c583135d321f29eb06b1",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Stepper Actuator and Gusseted Joint Mount.",
       "reviewedAt": "2026-12-29T06:28:19.1418879+00:00"
+    },
+    {
+      "revision": 6,
+      "revisionHash": "a085ba54bd84339a1f57f6696e9c92c5fdb860db2c06c583135d321f29eb06b1",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:16:22.5102189+00:00"
     }
   ],
   "approval": null,

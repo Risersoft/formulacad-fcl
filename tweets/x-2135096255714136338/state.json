@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2135096255714136338",
-  "currentRevision": 5,
-  "revisionHash": "63709340fbedf87f1664f07f9735743e3cd47c5563c660fd313ca43e3f215c7b",
+  "currentRevision": 6,
+  "revisionHash": "70131834cd367a08b16f117b18b1e0a56d30ca58d3f1a7fd74cba081564d925e",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric 6207 Ball Bearing and Stepped Shaft Assembly.",
       "reviewedAt": "2026-12-29T06:28:20.9478212+00:00"
+    },
+    {
+      "revision": 6,
+      "revisionHash": "70131834cd367a08b16f117b18b1e0a56d30ca58d3f1a7fd74cba081564d925e",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:16:24.5089146+00:00"
     }
   ],
   "approval": null,

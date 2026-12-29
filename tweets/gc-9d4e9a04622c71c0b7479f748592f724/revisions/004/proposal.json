@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gc-9d4e9a04622c71c0b7479f748592f724",
+  "revision": 4,
+  "sourceId": "gc-library/scotch-yoke-mechanism-6",
+  "text": "The pin follows a circle. The slider follows a straight line. Change the crank angle in this Scotch yoke and watch where the pin sits in the slot. #FormulaCAD #Mechanisms https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gc-9d4e9a04622c71c0b7479f748592f724 https://grabcad.com/library/scotch-yoke-mechanism-6",
+  "notes": "Refreshed from the current published sample and preview.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Scotch Yoke Reciprocating Mechanism",
+    "description": "A Scotch yoke on a slotted base with a crank disc, pin and guided slider. Adjust crank radius and angle to compare static positions.",
+    "markdown": null,
+    "file": "Samples/FCL/gc-9d4e9a04622c71c0b7479f748592f724-finish.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gc-9d4e9a04622c71c0b7479f748592f724-finish.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Mechanisms"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-20T13:28:53+00:00",
+    "sortOrder": null,
+    "series": "machinery",
+    "featureOrder": null
+  },
+  "video": "tweets/gc-9d4e9a04622c71c0b7479f748592f724/revisions/004/video.mp4",
+  "presentation": "tweets/gc-9d4e9a04622c71c0b7479f748592f724/revisions/004/motion.fclpres",
+  "images": [
+    "tweets/gc-9d4e9a04622c71c0b7479f748592f724/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "tweets/gc-9d4e9a04622c71c0b7479f748592f724/revisions/002/images/01.png": "64ce94fbf0eca04a3f4bf62c391cb2b89e32c1b044fd77743e57504141dc5cc2",
+    "Samples/FCL/gc-9d4e9a04622c71c0b7479f748592f724-finish.fclasm": "35d90f4a45f1527a18ccde7363e48cc25f4169ee2d6666f68eee3326c6f936b3",
+    "Samples/FCL/.formulacad/gc-9d4e9a04622c71c0b7479f748592f724-finish.fclasm/thumb.png": "64ce94fbf0eca04a3f4bf62c391cb2b89e32c1b044fd77743e57504141dc5cc2",
+    "Samples/FCL/.formulacad/gc-9d4e9a04622c71c0b7479f748592f724-finish.fclasm/manifest.json": "6967da928f837c5314bb78afb3c775f55f65dd29d64f567b071e8a79e3afac4b",
+    "Samples/FCL/.formulacad/gc-9d4e9a04622c71c0b7479f748592f724-finish.fclasm/build.zip": "4064fa09f481e26b3f36e0fc041d0d3fc309f148312d724409f5ac4f3d78369f",
+    "Samples/FCL/.formulacad/gc-9d4e9a04622c71c0b7479f748592f724-finish.fclasm/cache.zip": "37ed84726f7c450b1a180a67dcfa62f0d084403ed9ef5af651cc0fd13860d0f6",
+    "tweets/gc-9d4e9a04622c71c0b7479f748592f724/revisions/004/video.mp4": "2ded37b37ebac80db472de7356d4c9d63dc1786db08f80bae5d59e2bdce2b9c2",
+    "tweets/gc-9d4e9a04622c71c0b7479f748592f724/revisions/004/motion.fclpres": "eca81235160c3827145aba8e60eaa494eaded715a77233e8f46d1f83cdd8c60a"
+  },
+  "createdAt": "2026-12-29T09:16:17.7926907+00:00"
+}

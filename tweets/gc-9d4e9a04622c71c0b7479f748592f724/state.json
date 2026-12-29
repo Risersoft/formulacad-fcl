@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gc-9d4e9a04622c71c0b7479f748592f724",
-  "currentRevision": 3,
-  "revisionHash": "4d7576a707a8f0712c892beb6843dd1e81fcf03fc2db82af9d6aeea9a14da759",
+  "currentRevision": 4,
+  "revisionHash": "f3a871c5ad8ba94822915dc8dc32f12dbb956b972ca429d14ba91df272cfd298",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Scotch Yoke Reciprocating Mechanism.",
       "reviewedAt": "2026-12-29T06:28:14.805794+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "f3a871c5ad8ba94822915dc8dc32f12dbb956b972ca429d14ba91df272cfd298",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:16:17.7928142+00:00"
     }
   ],
   "approval": null,

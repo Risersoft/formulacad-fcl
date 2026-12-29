@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gc-d1949feb8932890f70febb35fd3f5db7",
-  "currentRevision": 3,
-  "revisionHash": "75781d7aa23acae1a02ea5fac8be2c20c99456e9cf75dc02b511a21856a79ea6",
+  "currentRevision": 4,
+  "revisionHash": "a782e7b5b21491aebec7ebec9f2da4a12db4f3a5f40881888b4237e2c2b440b0",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Hinged Tri-Clover Sanitary Clamp Assembly.",
       "reviewedAt": "2026-12-29T06:28:16.5430267+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "a782e7b5b21491aebec7ebec9f2da4a12db4f3a5f40881888b4237e2c2b440b0",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:16:19.6123844+00:00"
     }
   ],
   "approval": null,

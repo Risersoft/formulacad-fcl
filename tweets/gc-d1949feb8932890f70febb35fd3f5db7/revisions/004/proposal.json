@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gc-d1949feb8932890f70febb35fd3f5db7",
+  "revision": 4,
+  "sourceId": "gc-library/1-1-1-slash-2-tri-clover-sanitary-fitting-clamp",
+  "text": "How does a split clamp clear the pipe flanges when it opens? Start at the hinge, then change the opening angle and follow the opposite end near the wing nut. #FormulaCAD #MechanicalDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gc-d1949feb8932890f70febb35fd3f5db7 https://grabcad.com/library/1-1-1-slash-2-tri-clover-sanitary-fitting-clamp",
+  "notes": "Refreshed from the current published sample and preview.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Hinged Tri-Clover Sanitary Clamp Assembly",
+    "description": "A hinged clamp around two pipe ends with a wing nut and gasket. Study the opening angle and flange geometry. Illustrative dimensions only, without sealing or pressure certification.",
+    "markdown": null,
+    "file": "Samples/FCL/gc-d1949feb8932890f70febb35fd3f5db7-finish.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gc-d1949feb8932890f70febb35fd3f5db7-finish.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "MechanicalDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-20T13:28:53+00:00",
+    "sortOrder": null,
+    "series": "process",
+    "featureOrder": null
+  },
+  "video": "tweets/gc-d1949feb8932890f70febb35fd3f5db7/revisions/004/video.mp4",
+  "presentation": "tweets/gc-d1949feb8932890f70febb35fd3f5db7/revisions/004/motion.fclpres",
+  "images": [
+    "tweets/gc-d1949feb8932890f70febb35fd3f5db7/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "tweets/gc-d1949feb8932890f70febb35fd3f5db7/revisions/002/images/01.png": "35e20160b55b9c0e56e6b9070ef43bd8c6f2d4f5905d59c63083856c30ee3d76",
+    "Samples/FCL/gc-d1949feb8932890f70febb35fd3f5db7-finish.fclasm": "59c4c0971bdfc302f5f6c0422cc1eefea7d346a575ddeda58e16d28e7736598b",
+    "Samples/FCL/.formulacad/gc-d1949feb8932890f70febb35fd3f5db7-finish.fclasm/thumb.png": "35e20160b55b9c0e56e6b9070ef43bd8c6f2d4f5905d59c63083856c30ee3d76",
+    "Samples/FCL/.formulacad/gc-d1949feb8932890f70febb35fd3f5db7-finish.fclasm/manifest.json": "0da457b6b6f4b4016d49146234ba00257d22c4e60621c34daf2558a939326e9e",
+    "Samples/FCL/.formulacad/gc-d1949feb8932890f70febb35fd3f5db7-finish.fclasm/build.zip": "20f0d8a11bd477b19b7612faf5a5d5323ca94747a30c1e6e8b82ae0952f84920",
+    "Samples/FCL/.formulacad/gc-d1949feb8932890f70febb35fd3f5db7-finish.fclasm/cache.zip": "bfb2a7fcc3a81fa8477902c4cd9826545ddc8912afff384d94f288ad77fa74ae",
+    "tweets/gc-d1949feb8932890f70febb35fd3f5db7/revisions/004/video.mp4": "ec373dbb4c4e2df638fa9be43f67910ec156685a2bad01504e7d7fb895627498",
+    "tweets/gc-d1949feb8932890f70febb35fd3f5db7/revisions/004/motion.fclpres": "90511023a8a01982bdb62862b3bc9697c9303891780289b7cc301674291e05a8"
+  },
+  "createdAt": "2026-12-29T09:16:19.6123113+00:00"
+}

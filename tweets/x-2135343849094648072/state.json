@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2135343849094648072",
-  "currentRevision": 3,
-  "revisionHash": "a6b070e05df961324367c0164f72eaf9a988e5a4fde5a83cd2058bb97845778d",
+  "currentRevision": 4,
+  "revisionHash": "1148d734f9858ba51af9c48306bb8d45b7916814d7f0ef4574bef12e010870ca",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Impeller.",
       "reviewedAt": "2026-12-29T06:28:55.0291574+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "1148d734f9858ba51af9c48306bb8d45b7916814d7f0ef4574bef12e010870ca",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:16:25.3905571+00:00"
     }
   ],
   "approval": null,

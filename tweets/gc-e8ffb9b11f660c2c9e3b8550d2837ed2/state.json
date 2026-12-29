@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gc-e8ffb9b11f660c2c9e3b8550d2837ed2",
-  "currentRevision": 3,
-  "revisionHash": "681070027136442b885648692d30eeca2988cfe1d60c9c1e5e12815ccbb38dfa",
+  "currentRevision": 4,
+  "revisionHash": "98a6997618e01dbb1ff5d435221cd7c13cb7d35fe424b5a4c3adc2ff77cf1531",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for C-Clamp Frame and Spindle Layout.",
       "reviewedAt": "2026-12-29T06:28:18.2680062+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "98a6997618e01dbb1ff5d435221cd7c13cb7d35fe424b5a4c3adc2ff77cf1531",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:16:21.5956087+00:00"
     }
   ],
   "approval": null,

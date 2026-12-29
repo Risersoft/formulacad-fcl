@@ -1,0 +1,13 @@
+#Env Pres
+#refer "BracketArray.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+explode target=#BracketArray.Column direction=((0,0,1)) distance=105 duration=2.5
+explode target=#BracketArray.Gusset[1] direction=((0,0,1)) distance=46 duration=2.5
+explode target=#BracketArray.Gusset[2] direction=((0,0,1)) distance=46 duration=2.5
+endstep
+step name=Move2 mode=parallel
+explode target=#BracketArray.Column direction=((0,0,1)) distance=-105 duration=2.5
+explode target=#BracketArray.Gusset[1] direction=((0,0,1)) distance=-46 duration=2.5
+explode target=#BracketArray.Gusset[2] direction=((0,0,1)) distance=-46 duration=2.5
+endstep

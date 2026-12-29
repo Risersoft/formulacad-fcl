@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gc-13c685872eb48f6d0d48f986a6cb5a78",
-  "currentRevision": 3,
-  "revisionHash": "4471708dca7b74565ca933e431837f8143716aea0c22c6f0936ec1d2fe833a64",
+  "currentRevision": 4,
+  "revisionHash": "18218c226698a503dc9e298d51e392ad858f6f1c62b4986938737447436e23a5",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Vertical Toggle Clamp Assembly.",
       "reviewedAt": "2026-12-29T06:28:15.7024532+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "18218c226698a503dc9e298d51e392ad858f6f1c62b4986938737447436e23a5",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:16:18.7211012+00:00"
     }
   ],
   "approval": null,

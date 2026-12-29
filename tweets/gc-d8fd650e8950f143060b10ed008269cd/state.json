@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gc-d8fd650e8950f143060b10ed008269cd",
-  "currentRevision": 3,
-  "revisionHash": "0d3fe66dbd922f23a361b51e29882c9760ae45fffeae356cdc817e891091ab1c",
+  "currentRevision": 4,
+  "revisionHash": "3eaa01d6be6ff28ac5d670936137dce520923c6cf378844f46c9e3efdc05a40e",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Six-Slot Geneva Indexing Mechanism.",
       "reviewedAt": "2026-12-29T06:28:13.91357+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "3eaa01d6be6ff28ac5d670936137dce520923c6cf378844f46c9e3efdc05a40e",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:16:16.8826397+00:00"
     }
   ],
   "approval": null,
