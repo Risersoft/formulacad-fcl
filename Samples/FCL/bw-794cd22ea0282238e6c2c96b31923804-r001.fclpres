@@ -1,0 +1,12 @@
+#Env Pres
+#refer "bw-794cd22ea0282238e6c2c96b31923804-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=InspectOpen
+explode target=#ParametricSectionedTunnelVentilationFanAssembly.IntakeCone direction=((-1,0,0)) distance=180 duration=2
+endstep
+step name=RotorSpin
+rotate target=#ParametricSectionedTunnelVentilationFanAssembly.RotorGroup axis=((1,0,0)) center=(245,0,420) angle=360 duration=5
+endstep
+step name=InspectClose
+explode target=#ParametricSectionedTunnelVentilationFanAssembly.IntakeCone direction=((1,0,0)) distance=180 duration=2
+endstep

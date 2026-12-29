@@ -1,0 +1,251 @@
+#Env Assembly
+
+// --- Adjustable Engineering Inputs ---
+param ductID:number=600 input=true name="Duct Inner Diameter" group="Duct & Flanges" unit="mm" min=400 max=1000 step=20
+param ductWall:number=6 input=true name="Duct Wall Thickness" group="Duct & Flanges" unit="mm" min=4 max=16 step=1
+param ductLength:number=900 input=true name="Overall Duct Length" group="Duct & Flanges" unit="mm" min=700 max=1400 step=20
+param flangeOD:number=700 input=true name="End Flange Outer Diameter" group="Duct & Flanges" unit="mm" min=500 max=1150 step=10
+param boltCount:number=12 input=true name="Flange Bolt Count" group="Duct & Flanges" min=6 max=24 step=2
+
+param pitchAngle:number=28 input=true name="Blade Pitch Angle" group="Rotor & Blades" unit="deg" min=5 max=55 step=1
+param hubSpinDeg:number=0 input=true name="Rotor Spin Angle" group="Rotor & Blades" unit="deg" min=0 max=360 step=5
+param bladeCount:number=8 input=true name="Rotor Blade Count" group="Rotor & Blades" min=4 max=12 step=1
+param tipClearance:number=6 input=true name="Blade Tip Clearance" group="Rotor & Blades" unit="mm" min=2 max=15 step=1
+param hubOD:number=210 input=true name="Hub & Pod Outer Diameter" group="Rotor & Blades" unit="mm" min=150 max=300 step=10
+
+param podLength:number=380 input=true name="Motor Pod Cylinder Length" group="Motor Pod & Stator" unit="mm" min=280 max=500 step=10
+param intakeGap:number=0 input=true name="Intake Inspection Gap" group="Inspection" unit="mm" min=0 max=240 step=10
+
+// --- Derived Shared Dimensions ---
+params ductIR = @($ductID / 2), ductOR = @($ductID / 2 + $ductWall)
+params flangeOR = @($flangeOD / 2), flangeThk = 8, flangeLegLen = 45
+params boltCircleR = @($ductOR + ($flangeOR - $ductOR) * 0.58), boltHoleR = 7, boltHeadR = 11
+params centerZ = @($flangeOR + 70)
+
+params footWid = 680, footLen = 160, footThk = 12, saddleThk = 16, saddleBaseHalfW = 260, saddleHalfAng = 45
+params saddleTopY = @($ductOR * @SinDeg($saddleHalfAng)), saddleTopZ = @($centerZ - $ductOR * @CosDeg($saddleHalfAng))
+params footX1 = @($ductLength * 0.2), footX2 = @($ductLength * 0.8)
+params slotX = 48, slotY = 290, slotR = 9, slotHalfSpan = 9
+params gussetY = 140, gussetThk = 10
+
+params hubOR = @($hubOD / 2), hubLen = 140, rotorCenterX = 245
+params bladeTipR = @($ductIR - $tipClearance), bladeChord = 96, bladeRootR = 18
+params bladeArcZ = @Sqrt($bladeTipR * $bladeTipR - $bladeChord * $bladeChord)
+
+params podOR = @($hubOD / 2), podStartX = 330, podTailLen = 150
+params podTailArcR = @(($podOR * $podOR + $podTailLen * $podTailLen) / (2 * $podOR))
+params podTailHalfAng = @(@ASinDeg($podTailLen / $podTailArcR) / 2)
+params podTailMidR = @(($podOR - $podTailArcR) + $podTailArcR * @CosDeg($podTailHalfAng))
+params podTailMidZ = @($podLength + $podTailArcR * @SinDeg($podTailHalfAng))
+
+params strutChord = 140, strutStartX = 445, strutSpan = @($ductIR + 3 - ($podOR - 3))
+params intakeLen = 120, intakeInletIR = 340
+
+// --- 1. 240-Degree Sectioned Cylindrical Steel Duct (150 deg to 390 deg, top open) ---
+part name=DuctShell material="PowderCoated" color="#F2B705"
+    sketch name=DuctSection on=@Plane(((1,0,0)), (0, 0, $centerZ), ((0,1,0)))
+        arc mode=3p p1=($ductIR * @CosDeg(150), $ductIR * @SinDeg(150)) p2=($ductIR * @CosDeg(210), $ductIR * @SinDeg(210)) p3=($ductIR * @CosDeg(270), $ductIR * @SinDeg(270))
+        arc mode=3p p1=($ductIR * @CosDeg(270), $ductIR * @SinDeg(270)) p2=($ductIR * @CosDeg(330), $ductIR * @SinDeg(330)) p3=($ductIR * @CosDeg(30), $ductIR * @SinDeg(30))
+        line mode=2p p1=($ductIR * @CosDeg(30), $ductIR * @SinDeg(30)) p2=($ductOR * @CosDeg(30), $ductOR * @SinDeg(30))
+        arc mode=3p p1=($ductOR * @CosDeg(30), $ductOR * @SinDeg(30)) p2=($ductOR * @CosDeg(330), $ductOR * @SinDeg(330)) p3=($ductOR * @CosDeg(270), $ductOR * @SinDeg(270))
+        arc mode=3p p1=($ductOR * @CosDeg(270), $ductOR * @SinDeg(270)) p2=($ductOR * @CosDeg(210), $ductOR * @SinDeg(210)) p3=($ductOR * @CosDeg(150), $ductOR * @SinDeg(150))
+        line mode=2p p1=($ductOR * @CosDeg(150), $ductOR * @SinDeg(150)) p2=($ductIR * @CosDeg(150), $ductIR * @SinDeg(150))
+    endsketch
+    extrude name=DuctBody profile=#DuctSection distance=$ductLength mode=add
+endpart
+
+// --- 2. Rolled Angle-Ring End Flanges (700 mm OD, 12-bolt circular pattern) ---
+part name=EndFlange qty=2 material="Steel" color="#AEB7C0"
+    .ry = @Choose($index, 90, -90)
+    .translate = ((@Choose($index, 0, $ductLength), 0, $centerZ))
+
+    sketch name=FlangeFaceSketch
+        circle mode=cr c=(0, 0) r=$ductOR
+        circle mode=cr c=(0, 0) r=$flangeOR
+        circle mode=cr c=($boltCircleR * @CosDeg(($index - 1) * (360 / $boltCount)), $boltCircleR * @SinDeg(($index - 1) * (360 / $boltCount))) r=$boltHoleR qty=$boltCount
+    endsketch
+    extrude name=FlangeFace profile=#FlangeFaceSketch distance=$flangeThk mode=add
+
+    sketch name=FlangeCollarSketch
+        circle mode=cr c=(0, 0) r=$ductOR
+        circle mode=cr c=(0, 0) r=@($ductOR + $flangeThk)
+    endsketch
+    extrude name=FlangeCollar profile=#FlangeCollarSketch distance=$flangeLegLen mode=add
+endpart
+
+// --- 2b. Flange Hex Bolts & Nuts ---
+part name=FlangeBoltUp qty=$boltCount material="Steel" color="#68737E"
+    .ry = 90
+    .translate = ((0, $boltCircleR * @CosDeg(($index - 1) * (360 / $boltCount)), $centerZ + $boltCircleR * @SinDeg(($index - 1) * (360 / $boltCount))))
+
+    sketch name=BoltHeadSketch on=@Plane(((0,0,1)), (0, 0, -2 * $flangeThk + 1), ((1,0,0)))
+        polygon pointlist=[@Polar($boltHeadR, 0), @Polar($boltHeadR, 60), @Polar($boltHeadR, 120), @Polar($boltHeadR, 180), @Polar($boltHeadR, 240), @Polar($boltHeadR, 300)]
+    endsketch
+    extrude name=BoltHead profile=#BoltHeadSketch distance=@($flangeThk - 1) mode=add
+
+    sketch name=BoltShankSketch on=@Plane(((0,0,1)), (0, 0, -$flangeThk - 1), ((1,0,0)))
+        circle mode=cr c=(0, 0) r=@($boltHoleR - 1)
+    endsketch
+    extrude name=BoltShank profile=#BoltShankSketch distance=@(3 * $flangeThk + 3) mode=add
+
+    sketch name=BoltNutSketch on=@Plane(((0,0,1)), (0, 0, $flangeThk), ((1,0,0)))
+        polygon pointlist=[@Polar($boltHeadR, 0), @Polar($boltHeadR, 60), @Polar($boltHeadR, 120), @Polar($boltHeadR, 180), @Polar($boltHeadR, 240), @Polar($boltHeadR, 300)]
+    endsketch
+    extrude name=BoltNut profile=#BoltNutSketch distance=8 mode=add
+endpart
+
+part name=FlangeBoltDown qty=$boltCount material="Steel" color="#68737E"
+    .ry = 90
+    .translate = (($ductLength - $flangeThk, $boltCircleR * @CosDeg(($index - 1) * (360 / $boltCount)), $centerZ + $boltCircleR * @SinDeg(($index - 1) * (360 / $boltCount))))
+
+    sketch name=BoltHeadSketch on=@Plane(((0,0,1)), (0, 0, -7), ((1,0,0)))
+        polygon pointlist=[@Polar($boltHeadR, 0), @Polar($boltHeadR, 60), @Polar($boltHeadR, 120), @Polar($boltHeadR, 180), @Polar($boltHeadR, 240), @Polar($boltHeadR, 300)]
+    endsketch
+    extrude name=BoltHead profile=#BoltHeadSketch distance=7 mode=add
+
+    sketch name=BoltShankSketch on=@Plane(((0,0,1)), (0, 0, -2), ((1,0,0)))
+        circle mode=cr c=(0, 0) r=@($boltHoleR - 1)
+    endsketch
+    extrude name=BoltShank profile=#BoltShankSketch distance=20 mode=add
+
+    sketch name=BoltNutSketch on=@Plane(((0,0,1)), (0, 0, $flangeThk), ((1,0,0)))
+        polygon pointlist=[@Polar($boltHeadR, 0), @Polar($boltHeadR, 60), @Polar($boltHeadR, 120), @Polar($boltHeadR, 180), @Polar($boltHeadR, 240), @Polar($boltHeadR, 300)]
+    endsketch
+    extrude name=BoltNut profile=#BoltNutSketch distance=8 mode=add
+endpart
+
+// --- 3. Trapezoidal Saddle-Plate Mounting Feet (680 x 160 x 12 mm + 4 M16 slots) ---
+part name=MountingFoot qty=2 material="Steel" color="#AEB7C0"
+    .translate = ((@Choose($index, $footX1, $footX2), 0, 0))
+
+    sketch name=FootPlateSketch
+        rect mode=2p p1=(-$footLen/2, -$footWid/2) p2=($footLen/2, $footWid/2) fr=15
+
+        arc mode=3p p1=(-$slotX - $slotR, ($index * 2 - 3) * $slotY - $slotHalfSpan) p2=(-$slotX, ($index * 2 - 3) * $slotY - $slotHalfSpan - $slotR) p3=(-$slotX + $slotR, ($index * 2 - 3) * $slotY - $slotHalfSpan) qty=2
+        line mode=2p p1=(-$slotX + $slotR, ($index * 2 - 3) * $slotY - $slotHalfSpan) p2=(-$slotX + $slotR, ($index * 2 - 3) * $slotY + $slotHalfSpan) qty=2
+        arc mode=3p p1=(-$slotX + $slotR, ($index * 2 - 3) * $slotY + $slotHalfSpan) p2=(-$slotX, ($index * 2 - 3) * $slotY + $slotHalfSpan + $slotR) p3=(-$slotX - $slotR, ($index * 2 - 3) * $slotY + $slotHalfSpan) qty=2
+        line mode=2p p1=(-$slotX - $slotR, ($index * 2 - 3) * $slotY + $slotHalfSpan) p2=(-$slotX - $slotR, ($index * 2 - 3) * $slotY - $slotHalfSpan) qty=2
+
+        arc mode=3p p1=($slotX - $slotR, ($index * 2 - 3) * $slotY - $slotHalfSpan) p2=($slotX, ($index * 2 - 3) * $slotY - $slotHalfSpan - $slotR) p3=($slotX + $slotR, ($index * 2 - 3) * $slotY - $slotHalfSpan) qty=2
+        line mode=2p p1=($slotX + $slotR, ($index * 2 - 3) * $slotY - $slotHalfSpan) p2=($slotX + $slotR, ($index * 2 - 3) * $slotY + $slotHalfSpan) qty=2
+        arc mode=3p p1=($slotX + $slotR, ($index * 2 - 3) * $slotY + $slotHalfSpan) p2=($slotX, ($index * 2 - 3) * $slotY + $slotHalfSpan + $slotR) p3=($slotX - $slotR, ($index * 2 - 3) * $slotY + $slotHalfSpan) qty=2
+        line mode=2p p1=($slotX - $slotR, ($index * 2 - 3) * $slotY + $slotHalfSpan) p2=($slotX - $slotR, ($index * 2 - 3) * $slotY - $slotHalfSpan) qty=2
+    endsketch
+    extrude name=FootPlate profile=#FootPlateSketch distance=$footThk mode=add
+
+    sketch name=SaddleSketch on=@Plane(((1,0,0)), (-$saddleThk/2, 0, 0), ((0,1,0)))
+        line mode=2p p1=(-$saddleBaseHalfW, $footThk - 2) p2=($saddleBaseHalfW, $footThk - 2)
+        line mode=2p p1=($saddleBaseHalfW, $footThk - 2) p2=($saddleTopY, $saddleTopZ)
+        arc mode=3p p1=($saddleTopY, $saddleTopZ) p2=(0, $centerZ - $ductOR) p3=(-$saddleTopY, $saddleTopZ)
+        line mode=2p p1=(-$saddleTopY, $saddleTopZ) p2=(-$saddleBaseHalfW, $footThk - 2)
+    endsketch
+    extrude name=SaddlePlate profile=#SaddleSketch distance=$saddleThk mode=add
+
+    sketch name=GussetLeft on=@Plane(((0,1,0)), (0, -$gussetY - $gussetThk/2, 0), ((1,0,0)))
+        polygon pointlist=[(-65, $footThk - 2), (65, $footThk - 2), (0, 125)]
+    endsketch
+    extrude name=GussetRibLeft profile=#GussetLeft distance=$gussetThk mode=add
+
+    sketch name=GussetRight on=@Plane(((0,1,0)), (0, $gussetY - $gussetThk/2, 0), ((1,0,0)))
+        polygon pointlist=[(-65, $footThk - 2), (65, $footThk - 2), (0, 125)]
+    endsketch
+    extrude name=GussetRibRight profile=#GussetRight distance=$gussetThk mode=add
+endpart
+
+// --- 4. Upstream Intake Cone Ring (Inspection Travel Target) ---
+part name=IntakeCone material="StainlessSteel" color="#C4CCD2"
+    .ry = -90
+    .translate = ((-$intakeGap, 0, $centerZ))
+
+    sketch name=ConeProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+        line mode=2p p1=($ductIR, 0) p2=($flangeOR, 0)
+        line mode=2p p1=($flangeOR, 0) p2=($flangeOR, $flangeThk)
+        line mode=2p p1=($flangeOR, $flangeThk) p2=($ductOR, $flangeThk)
+        line mode=2p p1=($ductOR, $flangeThk) p2=($intakeInletIR + $ductWall, $intakeLen)
+        line mode=2p p1=($intakeInletIR + $ductWall, $intakeLen) p2=($intakeInletIR, $intakeLen)
+        line mode=2p p1=($intakeInletIR, $intakeLen) p2=($ductIR, 0)
+    endsketch
+    revolve name=ConeBody profile=#ConeProfile axis=((0,0,1)) angle=360 mode=add
+
+    sketch name=ConeBoltHoles on=@Plane(((0,0,1)), (0, 0, -1), ((1,0,0)))
+        circle mode=cr c=($boltCircleR * @CosDeg(($index - 1) * (360 / $boltCount)), $boltCircleR * @SinDeg(($index - 1) * (360 / $boltCount))) r=$boltHoleR qty=$boltCount
+    endsketch
+    extrude name=ConeFlangeHoles profile=#ConeBoltHoles distance=@($flangeThk + 3) mode=cut
+endpart
+
+// --- 5. Central Motor Pod (210 mm OD, 380 mm length + bullet-nose tail fairing) ---
+part name=MotorPod material="AnodizedAluminium" color="#5C7085"
+    .ry = 90
+    .translate = (($podStartX, 0, $centerZ))
+
+    sketch name=PodProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+        line mode=2p p1=(0, 0) p2=($podOR, 0)
+        line mode=2p p1=($podOR, 0) p2=($podOR, $podLength)
+        arc mode=3p p1=($podOR, $podLength) p2=($podTailMidR, $podTailMidZ) p3=(0, $podLength + $podTailLen)
+        line mode=2p p1=(0, $podLength + $podTailLen) p2=(0, 0)
+    endsketch
+    revolve name=PodBody profile=#PodProfile axis=((0,0,1)) angle=360 mode=add
+endpart
+
+// --- 6. Four Streamlined Radial Stator Struts (bridging shell at 15, 165, 230, 310 deg) ---
+part name=StatorStrut qty=4 material="Steel" color="#8D99A6"
+    .translate = ((0, 0, $podOR - 3))
+    .rx = @Choose($index, -75, 75, 140, 220)
+    .translate = (($strutStartX, 0, $centerZ))
+
+    sketch name=StrutFoil
+        pline closed=true pointlist=@NACAProfile("0018", $strutChord)
+    endsketch
+    extrude name=StrutBody profile=#StrutFoil distance=$strutSpan mode=add
+endpart
+
+// --- 7. Rotating Rigid Functional Group (Machined Hub + 8 Pitched Airfoil Blades) ---
+assembly name=RotorGroup
+    .rx = $hubSpinDeg
+    .translate = (($rotorCenterX, 0, $centerZ))
+
+    part name=RotorHub material="Aluminium" color="#A6B2BE"
+        .ry = 90
+        .translate = ((-$hubLen / 2 - $hubOR, 0, 0))
+
+        sketch name=HubProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            arc mode=3p p1=(0, 0) p2=($hubOR * @CosDeg(45), $hubOR * (1 - @SinDeg(45))) p3=($hubOR, $hubOR)
+            line mode=2p p1=($hubOR, $hubOR) p2=($hubOR, $hubOR + $hubLen)
+            line mode=2p p1=($hubOR, $hubOR + $hubLen) p2=(0, $hubOR + $hubLen)
+            line mode=2p p1=(0, $hubOR + $hubLen) p2=(0, 0)
+        endsketch
+        revolve name=HubBody profile=#HubProfile axis=((0,0,1)) angle=360 mode=add
+    endpart
+
+    part name=RotorBlade qty=$bladeCount material="Aluminium" color="#D6DFE8"
+        .rx = @(($index - 1) * (360 / $bladeCount))
+
+        sketch name=RootSketch on=@Plane(((0,0,1)), (0, 0, $hubOR - 3), ((1,0,0)))
+            circle mode=cr c=(0, 0) r=$bladeRootR
+        endsketch
+        extrude name=RootCollar profile=#RootSketch distance=9 mode=add
+
+        sketch name=BladeFoil on=@Plane(((0,0,1)), (-0.42 * $bladeChord * @SinDeg($pitchAngle) + 0.04 * $bladeChord * @CosDeg($pitchAngle), -0.42 * $bladeChord * @CosDeg($pitchAngle) - 0.04 * $bladeChord * @SinDeg($pitchAngle), $hubOR - 3), ((@SinDeg($pitchAngle), @CosDeg($pitchAngle), 0)))
+            pline closed=true pointlist=@NACAProfile("4412", $bladeChord)
+        endsketch
+        extrude name=BladeBody profile=#BladeFoil distance=@($bladeTipR - $hubOR + 16) mode=add
+
+        sketch name=TipTrim on=@Plane(((1,0,0)), (-$bladeChord, 0, 0), ((0,1,0)))
+            arc mode=3p p1=(-$bladeChord, $bladeArcZ) p2=(0, $bladeTipR) p3=($bladeChord, $bladeArcZ)
+            line mode=2p p1=($bladeChord, $bladeArcZ) p2=($bladeChord, $bladeTipR + 30)
+            line mode=2p p1=($bladeChord, $bladeTipR + 30) p2=(-$bladeChord, $bladeTipR + 30)
+            line mode=2p p1=(-$bladeChord, $bladeTipR + 30) p2=(-$bladeChord, $bladeArcZ)
+        endsketch
+        extrude name=BladeTipCut profile=#TipTrim distance=@(2 * $bladeChord) mode=cut
+    endpart
+endassembly
+
+// @pres step name=InspectOpen
+// @pres explode target=#Model.IntakeCone direction=((-1,0,0)) distance=180 duration=2
+// @pres endstep
+// @pres step name=RotorSpin
+// @pres rotate target=#Model.RotorGroup axis=((1,0,0)) center=(245,0,420) angle=360 duration=5
+// @pres endstep
+// @pres step name=InspectClose
+// @pres explode target=#Model.IntakeCone direction=((1,0,0)) distance=180 duration=2
+// @pres endstep

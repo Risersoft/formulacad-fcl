@@ -3912,6 +3912,33 @@
       "sortOrder": null,
       "series": "machinery",
       "featureOrder": null
+    },
+    "bw-794cd22ea0282238e6c2c96b31923804": {
+      "images": [
+        "Samples/FCL/.formulacad/bw-794cd22ea0282238e6c2c96b31923804-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/bw-794cd22ea0282238e6c2c96b31923804-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Sectioned Tunnel Ventilation Fan Assembly",
+      "description": "Explore an eight-blade rotor inside a sectioned 600 mm duct. Change blade pitch and rotor angle, or draw the intake cone forward to inspect the hub. The default geometry leaves 6 mm at the tips. Airflow and structural performance are outside the model.",
+      "markdown": null,
+      "file": "Samples/FCL/bw-794cd22ea0282238e6c2c96b31923804-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/bw-794cd22ea0282238e6c2c96b31923804-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-29T21:29:30.8454819+00:00",
+      "sortOrder": null,
+      "series": "process",
+      "featureOrder": null
     }
   }
 }
