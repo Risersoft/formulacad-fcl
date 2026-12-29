@@ -1,0 +1,17 @@
+#Env Pres
+#refer "se-31279-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+explode target=#ParametricFlangedPipeElbowAndAdjustableSaddleSupportAssembly.UBolt direction=((0,0,1)) distance=160 duration=2.5
+explode target=#ParametricFlangedPipeElbowAndAdjustableSaddleSupportAssembly.UBoltPosts direction=((0,0,1)) distance=160 duration=2.5
+explode target=#ParametricFlangedPipeElbowAndAdjustableSaddleSupportAssembly.UpperRubberCushion direction=((0,0,1)) distance=65 duration=2.5
+explode target=#ParametricFlangedPipeElbowAndAdjustableSaddleSupportAssembly.UBoltNut[1] direction=((0,0,1)) distance=-75 duration=2.5
+explode target=#ParametricFlangedPipeElbowAndAdjustableSaddleSupportAssembly.UBoltNut[2] direction=((0,0,1)) distance=-75 duration=2.5
+endstep
+step name=Move2 mode=parallel
+explode target=#ParametricFlangedPipeElbowAndAdjustableSaddleSupportAssembly.UBolt direction=((0,0,1)) distance=-160 duration=2.5
+explode target=#ParametricFlangedPipeElbowAndAdjustableSaddleSupportAssembly.UBoltPosts direction=((0,0,1)) distance=-160 duration=2.5
+explode target=#ParametricFlangedPipeElbowAndAdjustableSaddleSupportAssembly.UpperRubberCushion direction=((0,0,1)) distance=-65 duration=2.5
+explode target=#ParametricFlangedPipeElbowAndAdjustableSaddleSupportAssembly.UBoltNut[1] direction=((0,0,1)) distance=75 duration=2.5
+explode target=#ParametricFlangedPipeElbowAndAdjustableSaddleSupportAssembly.UBoltNut[2] direction=((0,0,1)) distance=75 duration=2.5
+endstep

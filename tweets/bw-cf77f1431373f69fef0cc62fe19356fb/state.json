@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "bw-cf77f1431373f69fef0cc62fe19356fb",
-  "currentRevision": 3,
-  "revisionHash": "648651f8aa29857b68576058432aae72a967ec18a33b0a6835731274aaaad3cd",
+  "currentRevision": 4,
+  "revisionHash": "869782a9aae6659611ee896058547eb6076fff6e2a31f86a401ace6b8608efd7",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Decanter Centrifuge Assembly.",
       "reviewedAt": "2026-12-29T06:29:43.8836703+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "869782a9aae6659611ee896058547eb6076fff6e2a31f86a401ace6b8608efd7",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:18:02.2332383+00:00"
     }
   ],
   "approval": null,

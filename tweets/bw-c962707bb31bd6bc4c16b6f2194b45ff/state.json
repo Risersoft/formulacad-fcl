@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "bw-c962707bb31bd6bc4c16b6f2194b45ff",
-  "currentRevision": 3,
-  "revisionHash": "c0812c999208fed968fe6c37fb8f0f400ce99711d94d15c8b617816071f2bcc2",
+  "currentRevision": 4,
+  "revisionHash": "307d204bf4550b339e6dbee9eaa688ce69aedfeaf3b010f365427a4020d7839f",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Electric Quarter-Turn Ball Valve Actuator Assembly.",
       "reviewedAt": "2026-12-29T06:29:41.2362828+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "307d204bf4550b339e6dbee9eaa688ce69aedfeaf3b010f365427a4020d7839f",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:18:00.0926596+00:00"
     }
   ],
   "approval": null,

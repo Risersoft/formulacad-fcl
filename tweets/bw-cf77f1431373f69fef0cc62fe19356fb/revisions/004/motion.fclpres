@@ -1,0 +1,48 @@
+#Env Pres
+#refer "bw-cf77f1431373f69fef0cc62fe19356fb-finish-r002.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=linear
+step name=Move1 mode=parallel
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.RotatingBowl axis=((1,0,0)) center=(0,0,420) angle=360 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollBush axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollHub axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand1[1] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand1[2] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand1[3] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand1[4] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand1[5] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand1[6] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand1[7] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand1[8] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand2[1] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand2[2] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand2[3] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand2[4] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand2[5] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand2[6] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand2[7] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand2[8] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand3[1] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand3[2] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand3[3] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand3[4] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand3[5] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand3[6] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand3[7] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand3[8] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand4[1] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand4[2] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand4[3] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand4[4] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand4[5] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand4[6] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand4[7] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand4[8] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand5[1] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand5[2] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand5[3] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand5[4] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand5[5] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand5[6] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand5[7] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+rotate target=#ParametricCutawayDecanterCentrifugeAssembly.ScrollFlightBand5[8] axis=((1,0,0)) center=(0,0,420) angle=390 duration=6
+endstep

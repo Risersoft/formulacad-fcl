@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "ib-f108c654b85c42a45835cba4e961c8dc",
-  "currentRevision": 3,
-  "revisionHash": "e6cfca5ec034056afe4d009708dd6f6f586b6229512b1f9dbaa9683a9a7e3cd2",
+  "currentRevision": 4,
+  "revisionHash": "4ab23e6835834281bc3269b0463b50eb17977a27a93295411b432ebf942aedde",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Servo Rotary Indexing Table Assembly.",
       "reviewedAt": "2026-12-29T06:29:42.1287906+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "4ab23e6835834281bc3269b0463b50eb17977a27a93295411b432ebf942aedde",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:18:01.3569872+00:00"
     }
   ],
   "approval": null,

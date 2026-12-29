@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2136227922344034710",
-  "currentRevision": 4,
-  "revisionHash": "76634a6376c4abb1c5e8ed48725dd689e362a4dfda07243382de189f3bcbca1b",
+  "currentRevision": 5,
+  "revisionHash": "0c348c11d53fa541ab0230609cb89de0d0081bf399ae98d77a36cb4bee050466",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Crank-Rocker Four-Bar Transmission Study Assembly.",
       "reviewedAt": "2026-12-29T06:29:45.6095322+00:00"
+    },
+    {
+      "revision": 5,
+      "revisionHash": "0c348c11d53fa541ab0230609cb89de0d0081bf399ae98d77a36cb4bee050466",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:18:04.0005366+00:00"
     }
   ],
   "approval": null,

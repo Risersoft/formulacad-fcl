@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-40e96654a90344a5b683deb1e2904af3",
-  "currentRevision": 2,
-  "revisionHash": "1a86fb7e8fcf4960d0d6a080d61e6dab33950c94ff648865239bc3222ab9407c",
+  "currentRevision": 3,
+  "revisionHash": "e13f39a56d19f9c8e470323c7a14cbf5ff81777de012c24749d0d4f9c1d4bcdc",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Hinged Spice and Pantry Storage Cabinet Assembly.",
       "reviewedAt": "2026-12-29T06:31:12.8125367+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "e13f39a56d19f9c8e470323c7a14cbf5ff81777de012c24749d0d4f9c1d4bcdc",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:18:07.9677773+00:00"
     }
   ],
   "approval": null,

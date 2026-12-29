@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2135801151182573688",
-  "currentRevision": 4,
-  "revisionHash": "c26fe7d2af7b050bb81c57e7628c2fd9b2b05649589d5ecbc6ac7a008cf5f79f",
+  "currentRevision": 5,
+  "revisionHash": "a36a6b73c02b4a246bba8940df5ec3caa354d6727c6598f0ae9cb12678b53630",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Guide-Rail Pallet Shuttle Track Assembly.",
       "reviewedAt": "2026-12-29T06:30:26.8157144+00:00"
+    },
+    {
+      "revision": 5,
+      "revisionHash": "a36a6b73c02b4a246bba8940df5ec3caa354d6727c6598f0ae9cb12678b53630",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:18:05.7472609+00:00"
     }
   ],
   "approval": null,

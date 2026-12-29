@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "se-38880",
-  "currentRevision": 5,
-  "revisionHash": "7c02dae6a897f7e468aaf92a1a22f2eb7579f0141f7de75e619b7f4b498b796f",
+  "currentRevision": 6,
+  "revisionHash": "4110949ef7a2c60d20e3a59b5b4697083d0dd6f35430e05be41c3abf61e0505b",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -36,6 +36,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Steel-and-Hardwood Drawer Workbench Assembly.",
       "reviewedAt": "2026-12-29T06:29:44.7638204+00:00"
+    },
+    {
+      "revision": 6,
+      "revisionHash": "4110949ef7a2c60d20e3a59b5b4697083d0dd6f35430e05be41c3abf61e0505b",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:18:03.1323392+00:00"
     }
   ],
   "approval": null,

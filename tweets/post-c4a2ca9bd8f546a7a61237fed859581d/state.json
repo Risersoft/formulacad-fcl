@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-c4a2ca9bd8f546a7a61237fed859581d",
-  "currentRevision": 2,
-  "revisionHash": "0fec305e2a51141cf4c9c18aaf8bd9729c1fd287141432c466f715206ab9c755",
+  "currentRevision": 3,
+  "revisionHash": "8e4ed4094baffb14f8741379bd85b71612eca7261bfcb64cacc1bb7fc9b6e738",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Flanged Pipe Elbow and Adjustable Saddle Support Assembly.",
       "reviewedAt": "2026-12-29T06:31:13.6752241+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "8e4ed4094baffb14f8741379bd85b71612eca7261bfcb64cacc1bb7fc9b6e738",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:18:08.827796+00:00"
     }
   ],
   "approval": null,

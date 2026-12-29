@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "x-2135801151182573688",
+  "revision": 5,
+  "sourceId": "2135801151182573688",
+  "text": "Shorter straights, wider turns, one more pallet. Switch from three to four carriages and see how the roller spacing sets the plate position on each bend. #FormulaCAD #MaterialHandling https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/x-2135801151182573688 https://x.com/i/web/status/2135801151182573688",
+  "notes": "Refreshed from the current published sample and preview.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cutaway Guide-Rail Pallet Shuttle Track Assembly",
+    "description": "Pallet shuttle loop with V rollers and partial guard. Change config_id to compare three and four carriages on different bends. Static layout study, without drive or motion simulation.",
+    "markdown": null,
+    "file": "Samples/FCL/x-2135801151182573688-finish.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/x-2135801151182573688-finish.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "MaterialHandling"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-26T05:19:57+00:00",
+    "sortOrder": null,
+    "series": "machinery",
+    "featureOrder": null
+  },
+  "video": "tweets/x-2135801151182573688/revisions/005/video.mp4",
+  "presentation": "tweets/x-2135801151182573688/revisions/005/motion.fclpres",
+  "images": [
+    "tweets/x-2135801151182573688/revisions/003/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2135801151182573688/revisions/003/images/01.png": "900b6afd8c3333b2082b2410838babfa86eba9a5a76ac9508aac5dcefa839f37",
+    "Samples/FCL/x-2135801151182573688-finish.fclasm": "bda4299914c01987b99976d391fa5d84fdcdc57a6f59c552e43d8cf6eff57006",
+    "Samples/FCL/.formulacad/x-2135801151182573688-finish.fclasm/thumb.png": "900b6afd8c3333b2082b2410838babfa86eba9a5a76ac9508aac5dcefa839f37",
+    "Samples/FCL/.formulacad/x-2135801151182573688-finish.fclasm/manifest.json": "8e185e64bbb8c038187ee506052a8835d6dea80faab5bf2be59fae14af85b0f6",
+    "Samples/FCL/.formulacad/x-2135801151182573688-finish.fclasm/build.zip": "73a6c4187afff217cb90c18c084f02ed0e4beea74e3f2e0de96be57399b545c8",
+    "Samples/FCL/.formulacad/x-2135801151182573688-finish.fclasm/cache.zip": "de6798033d66ec04c91e7878a52894be950f70d4d63c28908cbb4d467f310cf7",
+    "tweets/x-2135801151182573688/revisions/005/video.mp4": "37304ba6173f0014a6d08df4103d910531e0e69e2ffba1a2e92bce23b40c9798",
+    "tweets/x-2135801151182573688/revisions/005/motion.fclpres": "0eeb47e117d159e6662374592a3f7746456a07a8a65fbb7c4b42fa1ce383b88c"
+  },
+  "createdAt": "2026-12-29T09:18:05.747189+00:00"
+}
