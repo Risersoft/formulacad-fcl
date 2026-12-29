@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "se-65321",
+  "revision": 3,
+  "sourceId": "se-65321",
+  "text": "How much width do three duct connections need? Start with 305 mm openings on 365 mm centres and vary the pitch to compare box sizes before airflow analysis. #FormulaCAD #HVAC https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-65321 https://engineering.stackexchange.com/questions/65321",
+  "notes": "Refreshed from the current published sample and preview.",
+  "sample": {
+    "env": "Assy",
+    "name": "Three-Port Plenum Layout",
+    "description": "An open-bottom plenum layout with three equal ports. Change port diameter and spacing to compare envelopes. Airflow and pressure loss are outside the model.",
+    "markdown": null,
+    "file": "Samples/FCL/se-65321-finish.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/se-65321-finish.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "HVAC"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-20T13:28:53+00:00",
+    "sortOrder": null,
+    "series": "process",
+    "featureOrder": null
+  },
+  "video": "tweets/se-65321/revisions/003/video.mp4",
+  "images": [
+    "tweets/se-65321/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "tweets/se-65321/revisions/002/images/01.png": "22a9aa2ba9fd833d021dd9917c7badd2b0088ae8607243294c2a5c7ae86a9d40",
+    "Samples/FCL/se-65321-finish.fclasm": "4f136b814f17f6c481be45b0526dc0a577c03da7cb17113f7e7ac7372c1bd0c2",
+    "Samples/FCL/.formulacad/se-65321-finish.fclasm/thumb.png": "22a9aa2ba9fd833d021dd9917c7badd2b0088ae8607243294c2a5c7ae86a9d40",
+    "Samples/FCL/.formulacad/se-65321-finish.fclasm/manifest.json": "ffed9c4fa07236b7d5e1e6e278acd3621dbc53316e694edd57eea969cd6aaf1b",
+    "Samples/FCL/.formulacad/se-65321-finish.fclasm/build.zip": "90e6e1dbf110f4ad459511ab9845a32fca54105f282fbff9b77c2f1b67af74fa",
+    "Samples/FCL/.formulacad/se-65321-finish.fclasm/cache.zip": "588748629fcf24cd6d1cf2ac5cd63d0045e79244444fcaca38b92cef11aca1bb",
+    "tweets/se-65321/revisions/003/video.mp4": "5ac3c8a712cc6a46a6eb874e0f23e60d5afc1839410adbeb957f2d3555598dc1"
+  },
+  "createdAt": "2026-12-29T05:32:56.9728662+00:00"
+}

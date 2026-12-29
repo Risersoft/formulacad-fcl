@@ -1,9 +1,9 @@
 {
   "version": 1,
   "id": "se-65321",
-  "currentRevision": 2,
-  "revisionHash": "309451b72992e5d1f05858ea36f9a8392bb25e091d3589c503904a8f565cac0f",
-  "status": "readyForApproval",
+  "currentRevision": 3,
+  "revisionHash": "b06b07bc19034517314d5f870a76e147c7f51ab3cdc8528dbbb3fec1a8824f2f",
+  "status": "pendingReview",
   "reviews": [
     {
       "revision": 1,
