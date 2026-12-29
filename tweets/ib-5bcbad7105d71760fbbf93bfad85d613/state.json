@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "ib-5bcbad7105d71760fbbf93bfad85d613",
-  "currentRevision": 3,
-  "revisionHash": "f796ed0b24e4104ed2ee2b691a9ce9fd2cac035c97bd8b498159388ef0efc13e",
+  "currentRevision": 4,
+  "revisionHash": "66060387ceaeef8fdb49ec225f9c1a567088a72edfa17079174683a2f1aa9b9d",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -14,12 +14,20 @@
       "reviewedAt": "2026-12-26T05:24:12.8109937+00:00"
     },
     {
-      "decision": "accepted",
       "revision": 3,
-      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00",
-      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "revisionHash": "f796ed0b24e4104ed2ee2b691a9ce9fd2cac035c97bd8b498159388ef0efc13e",
       "reviewer": "codex",
-      "revisionHash": "f796ed0b24e4104ed2ee2b691a9ce9fd2cac035c97bd8b498159388ef0efc13e"
+      "decision": "accepted",
+      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "66060387ceaeef8fdb49ec225f9c1a567088a72edfa17079174683a2f1aa9b9d",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Crawler Track Undercarriage Assembly.",
+      "reviewedAt": "2026-12-29T06:30:24.076737+00:00"
     }
   ],
   "approval": null,

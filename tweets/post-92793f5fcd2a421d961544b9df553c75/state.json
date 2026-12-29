@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-92793f5fcd2a421d961544b9df553c75",
-  "currentRevision": 2,
-  "revisionHash": "0a4be161e9855321394da750d885d99ad4672089b7fe4e89012222ccef6a17c4",
+  "currentRevision": 3,
+  "revisionHash": "bcf84aaf31741e603e2b35d87142f888f726a6556ec9014442d96a45e30b6e52",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,6 +12,14 @@
       "decision": "accepted",
       "comment": "Verified the 3D pedestal preview, FCL controls and links. The revised caption describes bore, height and mounting span without promising drawings or fit.",
       "reviewedAt": "2026-12-27T07:35:48.8616648+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "bcf84aaf31741e603e2b35d87142f888f726a6556ec9014442d96a45e30b6e52",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Machined Shaft-Support Pedestal Block.",
+      "reviewedAt": "2026-12-29T06:30:31.5011545+00:00"
     }
   ],
   "approval": null,

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-9ac75cfc06fc41b89cf3e89ed449c31c",
-  "currentRevision": 4,
-  "revisionHash": "1f1abacb1ef36bb227a6564d71b71eaf582cead6554110882b22d21c498f457a",
+  "currentRevision": 5,
+  "revisionHash": "0af17e4215b7c6ffefca605a1e28fa9e72dd75b8dc8d2f0b26991887de180e4f",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Verified revised preview, landing bearing geometry and matching gallery source and caption.",
       "reviewedAt": "2026-12-27T09:12:16.0225561+00:00"
+    },
+    {
+      "revision": 5,
+      "revisionHash": "0af17e4215b7c6ffefca605a1e28fa9e72dd75b8dc8d2f0b26991887de180e4f",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Multi-Flight Switchback Staircase with Steel Stringers.",
+      "reviewedAt": "2026-12-29T06:30:28.6032453+00:00"
     }
   ],
   "approval": null,

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2135801151182573688",
-  "currentRevision": 3,
-  "revisionHash": "40efadc5cf088a46023428eda4a875034212d4ae8000f08c5fd43216d4d32961",
+  "currentRevision": 4,
+  "revisionHash": "c26fe7d2af7b050bb81c57e7628c2fd9b2b05649589d5ecbc6ac7a008cf5f79f",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed the current Parametric Cutaway Guide-Rail Pallet Shuttle Track Assembly preview, FCL parameters, caption and links.",
       "reviewedAt": "2026-12-28T04:39:06.3760527+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "c26fe7d2af7b050bb81c57e7628c2fd9b2b05649589d5ecbc6ac7a008cf5f79f",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Guide-Rail Pallet Shuttle Track Assembly.",
+      "reviewedAt": "2026-12-29T06:30:26.8157144+00:00"
     }
   ],
   "approval": null,

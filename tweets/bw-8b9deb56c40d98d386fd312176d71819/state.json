@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "bw-8b9deb56c40d98d386fd312176d71819",
-  "currentRevision": 4,
-  "revisionHash": "ec95bf02e50757149f3aea2146fc719211ce64918c2a3e362529dadb2a9015b8",
+  "currentRevision": 5,
+  "revisionHash": "7f734b4baaa3030f34ea5429180159549fa5800e4bf97750ac0c7f1c9287b06d",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -22,12 +22,20 @@
       "reviewedAt": "2026-12-26T10:22:34.7466343+00:00"
     },
     {
-      "decision": "accepted",
       "revision": 4,
-      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00",
-      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "revisionHash": "ec95bf02e50757149f3aea2146fc719211ce64918c2a3e362529dadb2a9015b8",
       "reviewer": "codex",
-      "revisionHash": "ec95bf02e50757149f3aea2146fc719211ce64918c2a3e362529dadb2a9015b8"
+      "decision": "accepted",
+      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00"
+    },
+    {
+      "revision": 5,
+      "revisionHash": "7f734b4baaa3030f34ea5429180159549fa5800e4bf97750ac0c7f1c9287b06d",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Hydronic Air Handler Module Assembly.",
+      "reviewedAt": "2026-12-29T06:30:25.0456882+00:00"
     }
   ],
   "approval": null,

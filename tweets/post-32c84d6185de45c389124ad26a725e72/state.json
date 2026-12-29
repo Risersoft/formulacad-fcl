@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-32c84d6185de45c389124ad26a725e72",
-  "currentRevision": 2,
-  "revisionHash": "1c841fd65821268b3ff7b2c7e5c46f64f98ef6115639aea43358a9db0c128781",
+  "currentRevision": 3,
+  "revisionHash": "6292967345a7b537d92435248f58125762142dc2e0e4380f5f577b9259f1f1cb",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -14,12 +14,20 @@
       "reviewedAt": "2026-12-27T07:28:52.7487594+00:00"
     },
     {
-      "decision": "accepted",
       "revision": 2,
-      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00",
-      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "revisionHash": "1c841fd65821268b3ff7b2c7e5c46f64f98ef6115639aea43358a9db0c128781",
       "reviewer": "codex",
-      "revisionHash": "1c841fd65821268b3ff7b2c7e5c46f64f98ef6115639aea43358a9db0c128781"
+      "decision": "accepted",
+      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "6292967345a7b537d92435248f58125762142dc2e0e4380f5f577b9259f1f1cb",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Extruded-Heatsink Variable Frequency Drive Enclosure Assembly.",
+      "reviewedAt": "2026-12-29T06:30:32.4601213+00:00"
     }
   ],
   "approval": null,

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2135270164820308338",
-  "currentRevision": 3,
-  "revisionHash": "8bdd1bbf14562bd91ee07971f24dff223d1e8d88d694de40eaefb63fc3a817df",
+  "currentRevision": 4,
+  "revisionHash": "56cf0f6cb91cd122e3dcbc9b84426db13449be1de9311394c5cc3aa9ce9bc9ac",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed the current Parametric Cathedral Split-Shank Prong Ring Assembly preview, FCL parameters, caption and links.",
       "reviewedAt": "2026-12-28T04:39:06.3748946+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "56cf0f6cb91cd122e3dcbc9b84426db13449be1de9311394c5cc3aa9ce9bc9ac",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cathedral Split-Shank Prong Ring Assembly.",
+      "reviewedAt": "2026-12-29T06:30:25.9275375+00:00"
     }
   ],
   "approval": null,

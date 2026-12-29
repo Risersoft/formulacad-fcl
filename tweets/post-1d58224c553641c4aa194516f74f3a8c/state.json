@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-1d58224c553641c4aa194516f74f3a8c",
-  "currentRevision": 2,
-  "revisionHash": "b910dc3822816e3f337fe47268d98ab34e1a4cddd166c8292e7c29cd3b3f22cf",
+  "currentRevision": 3,
+  "revisionHash": "e7fe48bfa1c6b9f56ec3e55fcfdd26c48b1de16db578e755d23662b48f95fa99",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -14,12 +14,20 @@
       "reviewedAt": "2026-12-27T07:28:25.9985498+00:00"
     },
     {
-      "decision": "accepted",
       "revision": 2,
-      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00",
-      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "revisionHash": "b910dc3822816e3f337fe47268d98ab34e1a4cddd166c8292e7c29cd3b3f22cf",
       "reviewer": "codex",
-      "revisionHash": "b910dc3822816e3f337fe47268d98ab34e1a4cddd166c8292e7c29cd3b3f22cf"
+      "decision": "accepted",
+      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "e7fe48bfa1c6b9f56ec3e55fcfdd26c48b1de16db578e755d23662b48f95fa99",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Five-Drawer Rolling Tool Cabinet Assembly.",
+      "reviewedAt": "2026-12-29T06:30:29.6835547+00:00"
     }
   ],
   "approval": null,

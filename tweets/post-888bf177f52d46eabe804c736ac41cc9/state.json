@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-888bf177f52d46eabe804c736ac41cc9",
-  "currentRevision": 2,
-  "revisionHash": "8e7575224dac9e9eb410e62392a0d9bad6df498b0ac3f30db5af77aeca31d193",
+  "currentRevision": 3,
+  "revisionHash": "a401a77eb30d9065bbcb37e6ef9205dc603a2e527869421b55940aeebf66850a",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,6 +12,14 @@
       "decision": "accepted",
       "comment": "Checked the updated conveyor preview, belt widths, take-up travel and source. No claim of belt simulation.",
       "reviewedAt": "2026-12-27T07:47:24.2428522+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "a401a77eb30d9065bbcb37e6ef9205dc603a2e527869421b55940aeebf66850a",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Inclined Belt Conveyor and Tracking Idler Assembly.",
+      "reviewedAt": "2026-12-29T06:30:30.5645281+00:00"
     }
   ],
   "approval": null,
