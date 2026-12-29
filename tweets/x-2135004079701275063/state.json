@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2135004079701275063",
-  "currentRevision": 3,
-  "revisionHash": "6f233b71d09633630cc88ff24ee464a381f082606beec2fed680099fce9806bd",
+  "currentRevision": 4,
+  "revisionHash": "d97f00d406f0b57678d54e8dc2e79949250a4f580894d6bf3c6de718405b010e",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Jet Turbofan Stage.",
       "reviewedAt": "2026-12-29T06:28:56.8765872+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "d97f00d406f0b57678d54e8dc2e79949250a4f580894d6bf3c6de718405b010e",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:17:09.4739872+00:00"
     }
   ],
   "approval": null,

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "ib-fdb78618799b11974bd26eb332d1d23c",
-  "currentRevision": 3,
-  "revisionHash": "1a104ea196dda21b86d7763fb2784e2d6d62688520cc6e912757a27f976969a6",
+  "currentRevision": 4,
+  "revisionHash": "0750af459329dc10e08132fe000e7f075ad61770234c167a8b91d0176951c55e",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Pneumatic Diaphragm Valve Actuator Assembly.",
       "reviewedAt": "2026-12-29T06:29:03.1039943+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "0750af459329dc10e08132fe000e7f075ad61770234c167a8b91d0176951c55e",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:17:12.9845812+00:00"
     }
   ],
   "approval": null,

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2133552291206856881",
-  "currentRevision": 3,
-  "revisionHash": "7425a1902c44c6ba3dfc7eabc8495a0c3d45b6a59ed95a8171600e8d4508c6f5",
+  "currentRevision": 4,
+  "revisionHash": "035117430b8445eab5ad5675c13ff0dfc2e5fd55f4a67d9f982e4364ed74cb43",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Cyber Bike.",
       "reviewedAt": "2026-12-29T06:28:55.9443511+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "035117430b8445eab5ad5675c13ff0dfc2e5fd55f4a67d9f982e4364ed74cb43",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:17:08.6012897+00:00"
     }
   ],
   "approval": null,

@@ -1,0 +1,29 @@
+#Env Pres
+#refer "ib-b519e7965afb4ec3a268471ac2721c2d-finish.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+explode target=#ParametricCNCBallScrewLinearSlideAssembly.RunnerBlock[1] direction=((1,0,0)) distance=135 duration=2.5
+explode target=#ParametricCNCBallScrewLinearSlideAssembly.RunnerBlock[2] direction=((1,0,0)) distance=135 duration=2.5
+explode target=#ParametricCNCBallScrewLinearSlideAssembly.RunnerBlock[3] direction=((1,0,0)) distance=135 duration=2.5
+explode target=#ParametricCNCBallScrewLinearSlideAssembly.RunnerBlock[4] direction=((1,0,0)) distance=135 duration=2.5
+explode target=#ParametricCNCBallScrewLinearSlideAssembly.FlangedBallNut direction=((1,0,0)) distance=135 duration=2.5
+explode target=#ParametricCNCBallScrewLinearSlideAssembly.MachinedCarriage direction=((1,0,0)) distance=135 duration=2.5
+rotate target=#ParametricCNCBallScrewLinearSlideAssembly.MotorInputShaft axis=((1,0,0)) center=(0,0,45) angle=9720 duration=2.5
+rotate target=#ParametricCNCBallScrewLinearSlideAssembly.JawCouplingDriveHub axis=((1,0,0)) center=(0,0,45) angle=9720 duration=2.5
+rotate target=#ParametricCNCBallScrewLinearSlideAssembly.JawCouplingSpider axis=((1,0,0)) center=(0,0,45) angle=9720 duration=2.5
+rotate target=#ParametricCNCBallScrewLinearSlideAssembly.JawCouplingDrivenHub axis=((1,0,0)) center=(0,0,45) angle=9720 duration=2.5
+rotate target=#ParametricCNCBallScrewLinearSlideAssembly.BallScrewShaft axis=((1,0,0)) center=(0,0,45) angle=9720 duration=2.5
+endstep
+step name=Move2 mode=parallel
+explode target=#ParametricCNCBallScrewLinearSlideAssembly.RunnerBlock[1] direction=((1,0,0)) distance=-135 duration=2.5
+explode target=#ParametricCNCBallScrewLinearSlideAssembly.RunnerBlock[2] direction=((1,0,0)) distance=-135 duration=2.5
+explode target=#ParametricCNCBallScrewLinearSlideAssembly.RunnerBlock[3] direction=((1,0,0)) distance=-135 duration=2.5
+explode target=#ParametricCNCBallScrewLinearSlideAssembly.RunnerBlock[4] direction=((1,0,0)) distance=-135 duration=2.5
+explode target=#ParametricCNCBallScrewLinearSlideAssembly.FlangedBallNut direction=((1,0,0)) distance=-135 duration=2.5
+explode target=#ParametricCNCBallScrewLinearSlideAssembly.MachinedCarriage direction=((1,0,0)) distance=-135 duration=2.5
+rotate target=#ParametricCNCBallScrewLinearSlideAssembly.MotorInputShaft axis=((1,0,0)) center=(0,0,45) angle=-9720 duration=2.5
+rotate target=#ParametricCNCBallScrewLinearSlideAssembly.JawCouplingDriveHub axis=((1,0,0)) center=(0,0,45) angle=-9720 duration=2.5
+rotate target=#ParametricCNCBallScrewLinearSlideAssembly.JawCouplingSpider axis=((1,0,0)) center=(0,0,45) angle=-9720 duration=2.5
+rotate target=#ParametricCNCBallScrewLinearSlideAssembly.JawCouplingDrivenHub axis=((1,0,0)) center=(0,0,45) angle=-9720 duration=2.5
+rotate target=#ParametricCNCBallScrewLinearSlideAssembly.BallScrewShaft axis=((1,0,0)) center=(0,0,45) angle=-9720 duration=2.5
+endstep

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2135835760083263555",
-  "currentRevision": 3,
-  "revisionHash": "4e4e3614b5d66260ec7334c7869d087c429aec4bbd494b997f636c0d0dd940bf",
+  "currentRevision": 4,
+  "revisionHash": "cafc7d3d0e5f29dfd4d09cfe89b9de7c181f39477c4c8c0473b5071858571b11",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Radial Engine.",
       "reviewedAt": "2026-12-29T06:29:00.4148673+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "cafc7d3d0e5f29dfd4d09cfe89b9de7c181f39477c4c8c0473b5071858571b11",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:17:11.2205233+00:00"
     }
   ],
   "approval": null,

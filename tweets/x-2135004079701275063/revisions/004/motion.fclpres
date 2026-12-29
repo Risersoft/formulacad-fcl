@@ -1,0 +1,57 @@
+#Env Pres
+#refer "JetTurboFan.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+explode target=#JetTurboFan.Spinner direction=((0,0,1)) distance=48 duration=2.5
+explode target=#JetTurboFan.RotorBank[1] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[2] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[3] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[4] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[5] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[6] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[7] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[8] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[9] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[10] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[11] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[12] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[13] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[14] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[15] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[16] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[17] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[18] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[19] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[20] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[21] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[22] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[23] direction=((0,0,1)) distance=20 duration=2.5
+explode target=#JetTurboFan.RotorBank[24] direction=((0,0,1)) distance=20 duration=2.5
+endstep
+step name=Move2 mode=parallel
+explode target=#JetTurboFan.Spinner direction=((0,0,1)) distance=-48 duration=2.5
+explode target=#JetTurboFan.RotorBank[1] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[2] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[3] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[4] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[5] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[6] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[7] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[8] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[9] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[10] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[11] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[12] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[13] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[14] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[15] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[16] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[17] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[18] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[19] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[20] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[21] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[22] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[23] direction=((0,0,1)) distance=-20 duration=2.5
+explode target=#JetTurboFan.RotorBank[24] direction=((0,0,1)) distance=-20 duration=2.5
+endstep

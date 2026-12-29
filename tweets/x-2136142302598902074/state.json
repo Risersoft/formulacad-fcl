@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2136142302598902074",
-  "currentRevision": 5,
-  "revisionHash": "b253f95f4d81ed7ef6e83d01f9bc1cc11364fe84e2837618587a20ae133fd009",
+  "currentRevision": 6,
+  "revisionHash": "9d3898bcc760a8dac27cbec2632ad0c0d06b9f75e92cb73fd19cabc59ad19a92",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric 4-DOF Articulated Robot Arm Assembly.",
       "reviewedAt": "2026-12-29T06:29:39.5041784+00:00"
+    },
+    {
+      "revision": 6,
+      "revisionHash": "9d3898bcc760a8dac27cbec2632ad0c0d06b9f75e92cb73fd19cabc59ad19a92",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:17:15.675966+00:00"
     }
   ],
   "approval": null,

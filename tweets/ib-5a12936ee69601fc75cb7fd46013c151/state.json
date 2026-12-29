@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "ib-5a12936ee69601fc75cb7fd46013c151",
-  "currentRevision": 3,
-  "revisionHash": "f49447182e0d8f84263aa60102f37d6d1242fd15c2a0f717091e0a0982ae7800",
+  "currentRevision": 4,
+  "revisionHash": "b9b72f6d91c157f5d5ae21e459b6d26b64eeda086b86c11c6e29307487aa356a",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Fluted Shaft Bearing and Seal Housing Assembly.",
       "reviewedAt": "2026-12-29T06:29:38.1724929+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "b9b72f6d91c157f5d5ae21e459b6d26b64eeda086b86c11c6e29307487aa356a",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:17:14.7828973+00:00"
     }
   ],
   "approval": null,

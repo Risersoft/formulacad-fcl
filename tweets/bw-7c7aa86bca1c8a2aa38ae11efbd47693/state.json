@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "bw-7c7aa86bca1c8a2aa38ae11efbd47693",
-  "currentRevision": 3,
-  "revisionHash": "91208122aeb739cca24a047a406d7a71728c3f565dc10548130524bfe1d0aed6",
+  "currentRevision": 4,
+  "revisionHash": "5c3f2543a5af94bb2e8c39b7756ee0639d848c17ab29308b272c43102b9d3a8e",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway External Spur Gear Pump Assembly.",
       "reviewedAt": "2026-12-29T06:29:37.1863916+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "5c3f2543a5af94bb2e8c39b7756ee0639d848c17ab29308b272c43102b9d3a8e",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:17:13.898885+00:00"
     }
   ],
   "approval": null,

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2134672454496997686",
-  "currentRevision": 5,
-  "revisionHash": "9e60f5a786045ecec11559509cb5882cbe80b9a612b56ef6de8f3ed83402a55e",
+  "currentRevision": 6,
+  "revisionHash": "e2569e1e78961393fcc44bc55d4f3a804f327a9e2245a6f911d37dee025d94e5",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Timing-Belt Idler Tensioner Assembly.",
       "reviewedAt": "2026-12-29T06:28:57.7512433+00:00"
+    },
+    {
+      "revision": 6,
+      "revisionHash": "e2569e1e78961393fcc44bc55d4f3a804f327a9e2245a6f911d37dee025d94e5",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:17:10.3506893+00:00"
     }
   ],
   "approval": null,

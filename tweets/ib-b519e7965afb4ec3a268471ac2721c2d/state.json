@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "ib-b519e7965afb4ec3a268471ac2721c2d",
-  "currentRevision": 3,
-  "revisionHash": "3224a2bd8de99e835d325a0c8abf71ccbdf15de13ebdd9e17cac4bbcd7ea638f",
+  "currentRevision": 4,
+  "revisionHash": "2fca9b296c377a5c5a03c3eca53c130f78fccf25c32bcf139fadbe6c19dcf777",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric CNC Ball-Screw Linear Slide Assembly.",
       "reviewedAt": "2026-12-29T06:29:01.3258668+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "2fca9b296c377a5c5a03c3eca53c130f78fccf25c32bcf139fadbe6c19dcf777",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:17:12.1250662+00:00"
     }
   ],
   "approval": null,

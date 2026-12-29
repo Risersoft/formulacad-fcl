@@ -1,0 +1,21 @@
+#Env Pres
+#refer "engine.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+explode target=#engine.RadialArm[1] direction=((0.62349,0.781832,0)) distance=95 duration=2.5
+explode target=#engine.RadialArm[2] direction=((-0.222521,0.974928,0)) distance=95 duration=2.5
+explode target=#engine.RadialArm[3] direction=((-0.900969,0.433884,0)) distance=95 duration=2.5
+explode target=#engine.RadialArm[4] direction=((-0.900969,-0.433884,0)) distance=95 duration=2.5
+explode target=#engine.RadialArm[5] direction=((-0.222521,-0.974928,0)) distance=95 duration=2.5
+explode target=#engine.RadialArm[6] direction=((0.62349,-0.781832,0)) distance=95 duration=2.5
+explode target=#engine.RadialArm[7] direction=((1,0,0)) distance=95 duration=2.5
+endstep
+step name=Move2 mode=parallel
+explode target=#engine.RadialArm[1] direction=((0.62349,0.781832,0)) distance=-95 duration=2.5
+explode target=#engine.RadialArm[2] direction=((-0.222521,0.974928,0)) distance=-95 duration=2.5
+explode target=#engine.RadialArm[3] direction=((-0.900969,0.433884,0)) distance=-95 duration=2.5
+explode target=#engine.RadialArm[4] direction=((-0.900969,-0.433884,0)) distance=-95 duration=2.5
+explode target=#engine.RadialArm[5] direction=((-0.222521,-0.974928,0)) distance=-95 duration=2.5
+explode target=#engine.RadialArm[6] direction=((0.62349,-0.781832,0)) distance=-95 duration=2.5
+explode target=#engine.RadialArm[7] direction=((1,0,0)) distance=-95 duration=2.5
+endstep

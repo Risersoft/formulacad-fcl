@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "bw-4aee5635ab518881ecba95608309a2f1",
-  "currentRevision": 3,
-  "revisionHash": "c629da8c0c3ac5cbace4a1a1ace297790be367b1d2f401db4f968a09a6bfefb7",
+  "currentRevision": 4,
+  "revisionHash": "aa49adb6d597fbe649cf1e77eae24c0f992d0c4bf13251838a8936b713690b50",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Helical Screw Conveyor Assembly.",
       "reviewedAt": "2026-12-29T06:29:40.3615412+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "aa49adb6d597fbe649cf1e77eae24c0f992d0c4bf13251838a8936b713690b50",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:17:16.5708607+00:00"
     }
   ],
   "approval": null,

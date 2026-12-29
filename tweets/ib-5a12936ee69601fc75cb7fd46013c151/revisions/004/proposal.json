@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "ib-5a12936ee69601fc75cb7fd46013c151",
+  "revision": 4,
+  "sourceId": "ib-power-energy/water-lubricated-bearing-and-seal-technology",
+  "text": "The shaft hides the most interesting part of this bearing. Slide the sleeve aside to see the long grooves between the staves. Set the offset to zero to put it back. #FormulaCAD #Bearings #MachineDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/ib-5a12936ee69601fc75cb7fd46013c151 https://indiabuild.wiki/power-energy/water-lubricated-bearing-and-seal-technology",
+  "notes": "Refreshed from the current published sample and preview.",
+  "sample": {
+    "env": "Assy",
+    "name": "Parametric Cutaway Fluted Shaft Bearing and Seal Housing Assembly",
+    "description": "Water-lubricated bearing concept with an 80 mm sleeve, fluted liner and face seal. Set the sleeve offset to 0 for the assembled view or 180 mm for the exploded view. Layout study only, without seal or lubrication analysis.",
+    "markdown": null,
+    "file": "Samples/FCL/ib-5a12936ee69601fc75cb7fd46013c151-finish.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/ib-5a12936ee69601fc75cb7fd46013c151-finish.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "Bearings",
+      "MachineDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-25T09:08:17+00:00",
+    "sortOrder": null,
+    "series": "mechanical",
+    "featureOrder": null
+  },
+  "video": "tweets/ib-5a12936ee69601fc75cb7fd46013c151/revisions/004/video.mp4",
+  "presentation": "tweets/ib-5a12936ee69601fc75cb7fd46013c151/revisions/004/motion.fclpres",
+  "images": [
+    "tweets/ib-5a12936ee69601fc75cb7fd46013c151/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "tweets/ib-5a12936ee69601fc75cb7fd46013c151/revisions/002/images/01.png": "82ff3023fc12cfccd68f6228c5b2f02184b3574708f42b02e4af29d28a341b48",
+    "Samples/FCL/ib-5a12936ee69601fc75cb7fd46013c151-finish.fclasm": "b3cada1fac8532f7227e0f147d1da0501386479d78eec7d474288f7063d6f31e",
+    "Samples/FCL/.formulacad/ib-5a12936ee69601fc75cb7fd46013c151-finish.fclasm/thumb.png": "82ff3023fc12cfccd68f6228c5b2f02184b3574708f42b02e4af29d28a341b48",
+    "Samples/FCL/.formulacad/ib-5a12936ee69601fc75cb7fd46013c151-finish.fclasm/manifest.json": "670115390ac6c99d0f7553bebb980fa402a1b9d803294fce2636f6243595df97",
+    "Samples/FCL/.formulacad/ib-5a12936ee69601fc75cb7fd46013c151-finish.fclasm/build.zip": "e419d41b5e408d1167726bec535a8f859daf877c716ad0b3aa56464be67a645f",
+    "Samples/FCL/.formulacad/ib-5a12936ee69601fc75cb7fd46013c151-finish.fclasm/cache.zip": "e5d35840cb944687baf92a7f7519658d4778c726242b4269f1e6fa81d5bf6f9e",
+    "tweets/ib-5a12936ee69601fc75cb7fd46013c151/revisions/004/video.mp4": "491fb64e4ea08d3cdbf1891c7c8081746a3f29c8b97f3c3ab2a3f772ee0db0e4",
+    "tweets/ib-5a12936ee69601fc75cb7fd46013c151/revisions/004/motion.fclpres": "3c4fee7b08e45bf893ab9a8eba251c1082370764d3b159045cd0d9d07b3c490a"
+  },
+  "createdAt": "2026-12-29T09:17:14.7823557+00:00"
+}

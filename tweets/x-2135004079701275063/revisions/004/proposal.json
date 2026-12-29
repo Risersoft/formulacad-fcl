@@ -1,0 +1,147 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "sourceUrl": null,
+    "source": {
+      "provider": "X",
+      "id": "2135004079701275063",
+      "text": "We forked Blender 5.3.1, added an AI agent, Parametric B-Rep CAD, 3D Gaussian Splatting, two-way Unreal/Unity/Godot Live-Link, VRM facial mocap, and 80\u002B built-in studios\u2026\n\nAnd somehow made it 52% smaller and WAY FASTER than stock Blender.\n\nAngelo 3.2 is out \u2014 free \u0026amp; open source: https://t.co/LChOswtuAv https://t.co/Xqk22WvlQ9",
+      "query": "(\u0022AI CAD\u0022 OR \u0022text-to-CAD\u0022 OR \u0022CAD agent\u0022) (parametric OR mechanical)",
+      "retrievedAt": "2026-12-23T19:50:12.5909425+00:00",
+      "createdAt": "2026-12-21T13:26:53+00:00",
+      "likes": 665,
+      "reposts": 72,
+      "replies": 34,
+      "quotes": 12,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "sampleIdentity": "bundled:fcl/jetturbofan.fclasm",
+      "sampleReason": "Reuses the existing bundled Jet Turbofan Stage assembly (bundled:fcl/jetturbofan.fclasm), which directly illustrates B-Rep solid generation from airfoil sketches, radial assembly transforms, and formula-coupled shroud clearances in text form.",
+      "name": "Jet Turbofan Stage",
+      "sourceId": "2135004079701275063",
+      "reason": "Highest engagement in the X pool (665 likes, 72 reposts, 34 replies, 12 quotes) and directly relevant to AI-assisted parametric B-Rep workflows. While the post highlights integrating a B-Rep agent into a historically mesh-focused 3D suite, this example showcases how concise, formula-driven text scripts construct true B-Rep solid assemblies with editable engineering parameters.",
+      "cadIdea": "Demonstrate how a readable parametric script builds a multi-part turbofan stage from NACA 4412 airfoil sketch profiles, a revolved-style spinner assembly, a radially arrayed rotor bank with pitch control, and an outer shroud whose inner radius automatically updates from hub radius, blade span, and tip clearance.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#Maker",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-23T19:50:12.5909425+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.4761604657953206
+      },
+      {
+        "tag": "#aicad",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-23T19:50:12.5909425+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.4761604657332932
+      },
+      {
+        "tag": "#cad",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-23T19:50:12.5909425+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.4761604657301723
+      },
+      {
+        "tag": "#sparkohai",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-23T19:50:12.5909425+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.4761604657275716
+      },
+      {
+        "tag": "#Arko",
+        "sourceIds": [
+          "2135420104204771661"
+        ],
+        "lastSeen": "2026-12-23T19:50:12.5909425+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.4761604657144379
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "bundled:fcl/jetturbofan.fclasm",
+    "fingerprint": "1d9f37ec4231790eb2007e6fcf949c817153f28bbdb8387cc71df05f065ed83a",
+    "kind": "bundled",
+    "key": "jet-turbo-fan",
+    "file": "fcl/JetTurboFan.fclasm",
+    "name": "Jet Turbofan Stage",
+    "description": "Blade array using airfoil profiles.",
+    "url": "https://formulacad.com/Sample/View/jet-turbo-fan",
+    "imageUrl": "https://formulacad.com/samples/images/jetturbofan.png"
+  },
+  "version": 1,
+  "id": "x-2135004079701275063",
+  "revision": 4,
+  "sourceId": "2135004079701275063",
+  "text": "In text-based CAD, you can couple shroud clearances directly to radial blade array transforms and airfoil B-Rep solids. Explore the live Jet Turbofan Stage model. #FormulaCAD #CAD #aicad https://formulacad.com/Sample/View/jet-turbo-fan https://x.com/i/web/status/2135004079701275063",
+  "notes": "Existing published sample; review contextual copy and media. Reuses the existing bundled Jet Turbofan Stage assembly (bundled:fcl/jetturbofan.fclasm), which directly illustrates B-Rep solid generation from airfoil sketches, radial assembly transforms, and formula-coupled shroud clearances in text form.",
+  "sample": {
+    "env": "Assy",
+    "name": "Jet Turbofan Stage",
+    "description": "Blade array using airfoil profiles.",
+    "markdown": "The titanium blades use the NACA 4412 airfoil profile. They seat in a cylindrical hub beneath the tapered spinner, with clearance to the stationary shroud.",
+    "file": "fcl/JetTurboFan.fclasm",
+    "build": "build/jet-turbo-fan.json.zip",
+    "native": "build/jet-turbo-fan/cache.zip",
+    "sourceHash": "80d15e53a1cbd250e10c394541df4021d9b4029aa106b32da7cef80eba938772",
+    "buildId": "eb888a97-58e5-453d-b8d4-b66630dbdc51",
+    "image": "images/jetturbofan.png",
+    "doc": null,
+    "tags": [
+      "aerospace",
+      "jet",
+      "turbofan",
+      "airfoil",
+      "advanced"
+    ],
+    "features": [
+      "NACAProfile",
+      "assembly",
+      "qty",
+      "$index",
+      "rx",
+      "ry",
+      "rz",
+      "cone",
+      "sphere",
+      "extrude"
+    ],
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": 4
+  },
+  "video": "tweets/x-2135004079701275063/revisions/004/video.mp4",
+  "presentation": "tweets/x-2135004079701275063/revisions/004/motion.fclpres",
+  "images": [
+    "tweets/x-2135004079701275063/revisions/002/images/01.png"
+  ],
+  "sha256": {
+    "tweets/x-2135004079701275063/revisions/002/images/01.png": "34746fc54b95bd236ccac65e6a7bec2685899a7f93713c0143f32dfb7750ba95",
+    "tweets/x-2135004079701275063/revisions/004/video.mp4": "125486d6bcf8f3fdefe8fc89586ecbde30dc1a88f3776a0725cc2183f06371bc",
+    "tweets/x-2135004079701275063/revisions/004/motion.fclpres": "acba83ceea99f0d430c34712ceb4ce18bc3fc053dd9094d4ead2abce949fb60a"
+  },
+  "createdAt": "2026-12-29T09:17:09.4733893+00:00"
+}

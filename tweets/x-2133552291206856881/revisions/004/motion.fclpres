@@ -1,0 +1,8 @@
+#Env Pres
+#refer "CyberBike.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=linear
+step name=Move1 mode=parallel
+rotate target=#CyberBike.TrackBike.RearWheel axis=((0,1,0)) center=(0,0,0) angle=720 duration=6
+rotate target=#CyberBike.TrackBike.FrontWheel axis=((0,1,0)) center=(1050,0,0) angle=720 duration=6
+rotate target=#CyberBike.TrackBike.Crankset axis=((0,1,0)) center=(400,0,-50) angle=360 duration=6
+endstep
