@@ -1,0 +1,274 @@
+#Env Assembly
+
+// Primary configuration driver
+param cradle_tilt_deg:number=25 input=true name="Cradle Tilt Angle" group="Configuration" unit="deg" min=0 max=80 step=5 notes="25 deg: angled reference pose; 60 deg: steep overhead board-inspection pose"
+param pin_x_offset:number=0 input=true name="Locating Pin X Offset" group="PCB Reference Bed" unit="mm" min=-15 max=15 step=5 notes="Adjusts brass corner locating pins along the 40 mm slotted tracks"
+
+// Weighted base parameters (mm)
+params base_w=260, base_d=210, base_thk=12, base_corner_r=10, base_chamfer=1.5
+params foot_h=4, foot_r=11, foot_inset=22
+
+// PCB reference bed parameters (mm)
+params bed_w=200, bed_d=150, bed_thk=4, bed_center_y=-22
+params pocket_clearance=2, pocket_depth=2
+params pocket_w=@($bed_w + $pocket_clearance), pocket_d=@($bed_d + $pocket_clearance)
+params slot_len=40, slot_w=6.2, slot_corner_x=64, slot_corner_y=50
+
+// Dual upright posts parameters (mm)
+params post_height=310, post_half_spacing=105, post_y=78
+params clevis_flange_thk=6, clevis_collar_h=20, clevis_bolt_offset=16
+params clevis_seat_z=@($foot_h + $base_thk + $clevis_flange_thk)
+params rail_top_z=@($clevis_seat_z + $post_height)
+
+// Tilting tablet cradle & hinge parameters (mm)
+params pivot_y=54, pivot_z=@($rail_top_z + 4)
+params tablet_w=250, tablet_h=175, tablet_clearance=1
+params frame_wall=10, frame_back_thk=6, pocket_lip_h=9, jaw_thk=3
+params frame_w=@($tablet_w + 2*$frame_wall), frame_h=@($tablet_h + 2*$frame_wall)
+params cradle_pivot_offset=16
+params lug_x_offset=84, lug_thk=12
+params washer_inner_x=90, washer_thk=2
+params bracket_outer_x=118, spacer_len=19
+params pin_inner_x=75, knob_x=137
+
+// ============================================================
+// 1. WEIGHTED BASE
+// ============================================================
+assembly name=weighted_base
+    part name=SiliconeFoot qty=4 material="Silicone" color="#3E434A"
+        .translate = (( @If(@Mod($index, 2)==1, -1, 1) * (@($base_w/2 - $foot_inset)), @If($index<=2, -1, 1) * (@($base_d/2 - $foot_inset)), 0 ))
+
+        cylinder radius=$foot_r height=$foot_h
+    endpart
+
+    part name=BasePlate material="AnodizedAluminium" color="#9AA2AB"
+        .translate = ((0, 0, $foot_h))
+
+        sketch name=PlateOuter
+            rect mode=plw point1=(@(-$base_w/2), @(-$base_d/2)) length=$base_w width=$base_d filletradius=$base_corner_r
+        endsketch
+
+        extrude profile=#PlateOuter distance=$base_thk mode=add
+
+        chamfer3d edge="edges.top[0]" distance=$base_chamfer
+
+        sketch name=PadPocket on=@PlaneVor(((0,0,1)), (0,0,@($base_thk - $pocket_depth)))
+            rect mode=plw point1=(@(-$pocket_w/2), @($bed_center_y - $pocket_d/2)) length=$pocket_w width=$pocket_d filletradius=3
+        endsketch
+
+        extrude profile=#PadPocket distance=@($pocket_depth + 1) mode=cut
+
+        sketch name=ClevisMountHoles on=@PlaneVor(((0,0,1)), (0,0,-1))
+            circle mode=cr centre=(@(-$post_half_spacing - $clevis_bolt_offset), $post_y) radius=2.75
+            circle mode=cr centre=(@(-$post_half_spacing + $clevis_bolt_offset), $post_y) radius=2.75
+            circle mode=cr centre=(@($post_half_spacing - $clevis_bolt_offset), $post_y) radius=2.75
+            circle mode=cr centre=(@($post_half_spacing + $clevis_bolt_offset), $post_y) radius=2.75
+        endsketch
+
+        extrude profile=#ClevisMountHoles distance=@($base_thk + 2) mode=cut
+    endpart
+endassembly
+
+// ============================================================
+// 2. PCB REFERENCE BED
+// ============================================================
+assembly name=pcb_reference_bed
+    part name=EsdMat material="Silicone" color="#3E434A"
+        .translate = ((0, $bed_center_y, @($foot_h + $base_thk - $pocket_depth)))
+
+        sketch name=MatProfile
+            rect mode=plw point1=(@(-$bed_w/2), @(-$bed_d/2)) length=$bed_w width=$bed_d filletradius=2.5
+            rect mode=plw point1=(@(-$slot_corner_x - $slot_len/2), @(-$slot_corner_y - $slot_w/2)) length=$slot_len width=$slot_w filletradius=@($slot_w/2 - 0.1)
+            rect mode=plw point1=(@($slot_corner_x - $slot_len/2), @(-$slot_corner_y - $slot_w/2)) length=$slot_len width=$slot_w filletradius=@($slot_w/2 - 0.1)
+            rect mode=plw point1=(@(-$slot_corner_x - $slot_len/2), @($slot_corner_y - $slot_w/2)) length=$slot_len width=$slot_w filletradius=@($slot_w/2 - 0.1)
+            rect mode=plw point1=(@($slot_corner_x - $slot_len/2), @($slot_corner_y - $slot_w/2)) length=$slot_len width=$slot_w filletradius=@($slot_w/2 - 0.1)
+        endsketch
+
+        extrude profile=#MatProfile distance=$bed_thk mode=add
+    endpart
+
+    part name=LocatingPin qty=4 material="Brass" color="#D6B15C"
+        .translate = (( @If(@Mod($index, 2)==1, -1, 1) * (@($slot_corner_x + $pin_x_offset)), @($bed_center_y + @If($index<=2, -1, 1) * $slot_corner_y), @($foot_h + $base_thk - $pocket_depth) ))
+
+        sketch name=PinShank
+            circle mode=cr centre=(0,0) radius=3.0
+        endsketch
+        extrude profile=#PinShank distance=$bed_thk mode=add
+
+        sketch name=PinCollar on=@PlaneVor(((0,0,1)), (0,0,$bed_thk))
+            circle mode=cr centre=(0,0) radius=5.5
+        endsketch
+        extrude profile=#PinCollar distance=2.0 mode=add
+
+        sketch name=PinTip on=@PlaneVor(((0,0,1)), (0,0,@($bed_thk + 2.0)))
+            circle mode=cr centre=(0,0) radius=2.5
+        endsketch
+        extrude profile=#PinTip distance=8.0 mode=add
+
+        chamfer3d edge="edges.top[0]" distance=0.5
+    endpart
+endassembly
+
+// ============================================================
+// 3. DUAL UPRIGHT POSTS
+// ============================================================
+assembly name=dual_upright_posts
+    part name=ClevisBlock qty=2 material="AnodizedAluminium" color="#7D8690"
+        .translate = (( (2*$index - 3) * $post_half_spacing, $post_y, @($foot_h + $base_thk) ))
+
+        sketch name=ClevisFlange
+            rect mode=plw point1=(-22, -17) length=44 width=34 filletradius=4
+            circle mode=cr centre=(-$clevis_bolt_offset, 0) radius=2.75
+            circle mode=cr centre=($clevis_bolt_offset, 0) radius=2.75
+        endsketch
+        extrude profile=#ClevisFlange distance=$clevis_flange_thk mode=add
+
+        sketch name=ClevisCollar on=@PlaneVor(((0,0,1)), (0,0,$clevis_flange_thk))
+            rect mode=plw point1=(-15, -15) length=30 width=30 filletradius=3
+            rect mode=plw point1=(-10.2, -10.2) length=20.4 width=20.4 filletradius=0.5
+        endsketch
+        extrude profile=#ClevisCollar distance=$clevis_collar_h mode=add
+    endpart
+
+    part name=ClevisBolt qty=4 material="StainlessSteel" color="#D4DBE2"
+        .translate = (( @If($index<=2, -$post_half_spacing, $post_half_spacing) + @If(@Mod($index, 2)==1, -$clevis_bolt_offset, $clevis_bolt_offset), $post_y, @($foot_h + $base_thk + $clevis_flange_thk) ))
+
+        cylinder radius=4.25 height=5
+        chamfer3d edge="edges.top[0]" distance=0.6
+    endpart
+
+    child name=UprightRail key="ALU.ALU20X20" qty=2 span=$post_height
+        .translate = (( (2*$index - 3) * $post_half_spacing, $post_y, $clevis_seat_z ))
+
+    part name=UpperPivotBracket qty=2 material="AnodizedAluminium" color="#7D8690"
+        .translate = ((0, 0, -13))
+        .ry = -90
+        .translate = (( (2*$index - 3) * $post_half_spacing, $pivot_y, $pivot_z ))
+
+        sketch name=BracketSideProfile
+            polygon pointlist=[(-10, -10), (-10, 11), (-22, 11), (-22, 37), (10, 37), (10, -10)] filletradius=4
+            circle mode=cr centre=(0, 0) radius=4.1
+        endsketch
+        extrude profile=#BracketSideProfile distance=26 mode=add
+
+        sketch name=BracketSocket on=@PlaneVor(((0,0,1)), (0,0,2.8))
+            rect mode=2p point1=(-24, 13.9) point2=(-4, 34.1)
+        endsketch
+        extrude profile=#BracketSocket distance=20.4 mode=cut
+    endpart
+endassembly
+
+// ============================================================
+// 4. TILTING TABLET CRADLE
+// ============================================================
+assembly name=tilting_tablet_cradle
+    part name=CradleFrame material="ABS" color="#2C3036"
+        .translate = ((0, 0, $cradle_pivot_offset))
+        .rx = @(90 - $cradle_tilt_deg)
+        .translate = ((0, $pivot_y, $pivot_z))
+
+        sketch name=CradleBackPlate
+            rect mode=plw point1=(@(-$frame_w/2), @(-$frame_h/2)) length=$frame_w width=$frame_h filletradius=8
+            rect mode=plw point1=(-70, -45) length=140 width=90 filletradius=6
+        endsketch
+        extrude profile=#CradleBackPlate distance=$frame_back_thk mode=add
+
+        sketch name=CradleBezel on=@PlaneVor(((0,0,1)), (0,0,$frame_back_thk))
+            rect mode=plw point1=(@(-$frame_w/2), @(-$frame_h/2)) length=$frame_w width=$frame_h filletradius=8
+            rect mode=plw point1=(@(-($tablet_w + $tablet_clearance)/2), @(-($tablet_h + $tablet_clearance)/2)) length=@($tablet_w + $tablet_clearance) width=@($tablet_h + $tablet_clearance) filletradius=4
+        endsketch
+        extrude profile=#CradleBezel distance=$pocket_lip_h mode=add
+
+        sketch name=CradleClampJaws on=@PlaneVor(((0,0,1)), (0,0,@($frame_back_thk + $pocket_lip_h)))
+            rect mode=plw point1=(-75, @($tablet_h/2 - 5)) length=150 width=@($frame_wall + 5) filletradius=3
+            rect mode=plw point1=(-75, @(-$frame_h/2)) length=150 width=@($frame_wall + 5) filletradius=3
+        endsketch
+        extrude profile=#CradleClampJaws distance=$jaw_thk mode=add
+    endpart
+
+    part name=ClampPad qty=4 material="Silicone" color="#4A5058"
+        .translate = (( @If(@Mod($index, 2)==1, -1, 1) * 108, @If($index<=2, -1, 1) * 76, @($frame_back_thk + $cradle_pivot_offset) ))
+        .rx = @(90 - $cradle_tilt_deg)
+        .translate = ((0, $pivot_y, $pivot_z))
+
+        sketch name=PadRect
+            rect mode=plw point1=(-12, -7) length=24 width=14 filletradius=2
+        endsketch
+        extrude profile=#PadRect distance=1.5 mode=add
+    endpart
+
+    part name=CradlePivotLug qty=2 material="ABS" color="#2C3036"
+        .translate = ((0, 0, @(-$lug_thk/2)))
+        .ry = -90
+        .translate = (( (2*$index - 3) * $lug_x_offset, 0, 0 ))
+        .rx = @(90 - $cradle_tilt_deg)
+        .translate = ((0, $pivot_y, $pivot_z))
+
+        sketch name=LugProfile
+            polygon pointlist=[(-11, -11), (-11, 11), (18, 15), (18, -15)] filletradius=4
+            circle mode=cr centre=(0, 0) radius=4.1
+        endsketch
+        extrude profile=#LugProfile distance=$lug_thk mode=add
+    endpart
+
+    part name=PivotWasher qty=2 material="Brass" color="#D6B15C"
+        .ry = @((2*$index - 3) * 90)
+        .translate = (( (2*$index - 3) * $washer_inner_x, $pivot_y, $pivot_z ))
+
+        sketch name=WasherProfile
+            circle mode=cr centre=(0,0) radius=9.0
+            circle mode=cr centre=(0,0) radius=4.1
+        endsketch
+        extrude profile=#WasherProfile distance=$washer_thk mode=add
+    endpart
+
+    part name=KnobSpacer qty=2 material="StainlessSteel" color="#D4DBE2"
+        .ry = @((2*$index - 3) * 90)
+        .translate = (( (2*$index - 3) * $bracket_outer_x, $pivot_y, $pivot_z ))
+
+        sketch name=SpacerProfile
+            circle mode=cr centre=(0,0) radius=6.5
+            circle mode=cr centre=(0,0) radius=4.1
+        endsketch
+        extrude profile=#SpacerProfile distance=$spacer_len mode=add
+    endpart
+
+    part name=HingePin qty=2 material="StainlessSteel" color="#D4DBE2"
+        .ry = @((2*$index - 3) * 90)
+        .translate = (( (2*$index - 3) * $pin_inner_x, $pivot_y, $pivot_z ))
+
+        sketch name=PinHead
+            circle mode=cr centre=(0,0) radius=6.0
+        endsketch
+        extrude profile=#PinHead distance=3.0 mode=add
+
+        sketch name=PinShaft on=@PlaneVor(((0,0,1)), (0,0,3.0))
+            circle mode=cr centre=(0,0) radius=4.0
+        endsketch
+        extrude profile=#PinShaft distance=79.0 mode=add
+    endpart
+
+    part name=LockingKnob qty=2 material="ABS" color="#2C3036"
+        .rz = $cradle_tilt_deg
+        .ry = @((2*$index - 3) * 90)
+        .translate = (( (2*$index - 3) * $knob_x, $pivot_y, $pivot_z ))
+
+        sketch name=KnobCollar
+            circle mode=cr centre=(0,0) radius=11.5
+            circle mode=cr centre=(0,0) radius=4.1
+        endsketch
+        extrude profile=#KnobCollar distance=4.0 mode=add
+
+        sketch name=KnobKnurledGrip on=@PlaneVor(((0,0,1)), (0,0,4.0))
+            polygon pointlist=@StarProfile(24, 14.5, 13.2)
+            circle mode=cr centre=(0,0) radius=4.1
+        endsketch
+        extrude profile=#KnobKnurledGrip distance=12.0 mode=add
+
+        sketch name=KnobCap on=@PlaneVor(((0,0,1)), (0,0,16.0))
+            circle mode=cr centre=(0,0) radius=11.0
+            circle mode=cr centre=(0,0) radius=4.1
+        endsketch
+        extrude profile=#KnobCap distance=2.0 mode=add
+    endpart
+endassembly

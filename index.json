@@ -2607,6 +2607,28 @@
       "sortOrder": null,
       "series": "consumer",
       "featureOrder": null
+    },
+    "x-2135840265789190632": {
+      "env": "Assy",
+      "name": "Parametric Benchtop Tablet and PCB Inspection Stand Assembly",
+      "description": "Tilt the tablet cradle above the PCB reference bed and adjust the four brass pins along the slots. Compare 25 and 60 degree poses. Simplified stand geometry only, without a tablet, optics or load verification.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2135840265789190632-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2135840265789190632-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-29T04:50:39.931345+00:00",
+      "sortOrder": null,
+      "series": "consumer",
+      "featureOrder": null
     }
   }
 }
