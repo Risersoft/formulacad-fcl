@@ -3660,6 +3660,33 @@
       "sortOrder": null,
       "series": "furniture",
       "featureOrder": null
+    },
+    "x-2137579420336771549": {
+      "images": [
+        "Samples/FCL/.formulacad/x-2137579420336771549-r002.fclpart/thumb.png",
+        "Samples/FCL/.formulacad/x-2137579420336771549-r002.fclpart/view-2.png"
+      ],
+      "videoPending": true,
+      "env": "Part",
+      "name": "Parametric Gusseted Structural Column Baseplate",
+      "description": "Create a single-component welded/cast steel structural column baseplate (Part, painted structural steel finish) with a rectangular anchor plate, four slotted corner anchor-bolt holes with recessed washer flats, a central hollow square column stub collar, four symmetric triangular stiffening gusset ribs, and a central grout inspection port. Drive plate_width, bolt_pitch, column_width, and gusset_height from shared sketch formulas, and pair the Part with an associative multi-view 2D orthographic drawing whose dimension callouts update directly from the model parameters to prevent geometry-to-annotation drift. Geometric and drawing study only; weld sizing, anchor pullout, and bearing loads are unverified.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2137579420336771549-r002.fclpart",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2137579420336771549-r002.fclpart/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-29T19:01:07.5794656+00:00",
+      "sortOrder": null,
+      "series": "architecture",
+      "featureOrder": null
     }
   }
 }
