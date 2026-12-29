@@ -2727,6 +2727,16 @@
       "featureOrder": null
     },
     "x-2137458537907294359": {
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2137458537907294359-r002.fclasm/video.mp4",
+          "presentation": "Samples/FCL/x-2137458537907294359-r002.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-29T11:03:34.6370756+00:00",
+          "duration": 5
+        }
+      ],
+      "presentation": "Samples/FCL/x-2137458537907294359-r002.fclpres",
       "env": "Assy",
       "name": "Parametric Tab-and-Slot Sheet-Metal Control Cabinet Corner Assembly",
       "description": "Create a multi-panel sheet-metal Assembly representing a corner junction of a powder-coated steel electrical control cabinet: two perpendicular folded wall panels with return flanges, a folded top roof panel, and an internal corner gusset plate. Use formulas driven by sheet_thickness_mm, panel_height_mm, tab_count, and tab_clearance_mm to generate rectangular locating tabs along the wall flanges and matching laser-cut alignment slots with corner bend reliefs in the mating roof and gusset panels, accompanied by a flat-pattern-ready flange layout. Nominal manufacturing clearance only, without bending-allowance validation or enclosure ingress rating.",
