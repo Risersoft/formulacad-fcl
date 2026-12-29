@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "ib-b1f35b1fefc864e776a55be3abaca0e6",
-  "currentRevision": 6,
-  "revisionHash": "48d13c21953dea48dcdd8d7ed1e2cb3b633e43d3d988fd20f1584abff8e1627d",
+  "currentRevision": 7,
+  "revisionHash": "557c33b48c15adf3bac2ddf4e6801985dfaaebf6b4c1bdff6d676cde975f3e20",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -52,6 +52,14 @@
       "decision": "accepted",
       "comment": "Reviewed CAD motion, framing and matching gallery poster against the retained caption.",
       "reviewedAt": "2026-12-29T12:02:25.9445617+00:00"
+    },
+    {
+      "revision": 7,
+      "revisionHash": "557c33b48c15adf3bac2ddf4e6801985dfaaebf6b4c1bdff6d676cde975f3e20",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed CAD motion, framing and matching gallery poster against the retained caption.",
+      "reviewedAt": "2026-12-29T12:17:59.2097498+00:00"
     }
   ],
   "approval": null,

@@ -269,7 +269,7 @@ assembly name=InclinedBed
         .translate = ((900, 0, 0 - $belt_r_out - 34))
 
         sketch name=IdlerHalf
-            pline closed=true pointlist=[(0, 0 - $roller_face / 2), (31, 0 - $roller_face / 2), (34, 0), (31, $roller_face / 2), (0, $roller_face / 2)]
+            pline closed=true pointlist=[(8, -$roller_face / 2), (31, -$roller_face / 2), (34, -$belt_width_mm / 2 + 6), (34, -$belt_width_mm / 2 + 11), (15, -$belt_width_mm / 2 + 11), (15, $belt_width_mm / 2 - 11), (34, $belt_width_mm / 2 - 11), (34, $belt_width_mm / 2 - 6), (31, $roller_face / 2), (8, $roller_face / 2)]
         endsketch
         revolve profile=#IdlerHalf axis=((0, 1, 0)) angle=360 mode=add
     endpart
@@ -413,6 +413,15 @@ assembly name=InclinedBed
         endsketch
         extrude profile=#PostProf distance=50 mode=add
     endpart
+
+// A carton shows the transport direction and bearing surface.
+part name=TransitCarton color="#CC9253"
+    .translate = ((375, 0, $belt_r_out))
+    sketch name=CartonFootprint
+        rect mode=2p p1=(0, -0.5 * 0.58 * $belt_width_mm) p2=(165, 0.5 * 0.58 * $belt_width_mm)
+    endsketch
+    extrude profile=#CartonFootprint distance=126 mode=add
+endpart
 endassembly
 
 // ============================================================================

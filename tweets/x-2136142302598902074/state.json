@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2136142302598902074",
-  "currentRevision": 7,
-  "revisionHash": "ef4fb31b61da5b1c03f57bb7542835ed04cfe78e8c1b34cf8c837e1ca6c07fa2",
+  "currentRevision": 8,
+  "revisionHash": "b3dae89a325eaccf37392e308c999bdce270ac4beecd0634e7a6cf7e8b6f2ae6",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -44,6 +44,14 @@
       "decision": "accepted",
       "comment": "Verified the same reviewed video and caption after moving media to the model.",
       "reviewedAt": "2026-12-29T11:11:00.9426291+00:00"
+    },
+    {
+      "revision": 8,
+      "revisionHash": "b3dae89a325eaccf37392e308c999bdce270ac4beecd0634e7a6cf7e8b6f2ae6",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed CAD motion, framing and matching gallery poster against the retained caption.",
+      "reviewedAt": "2026-12-29T12:17:59.2263853+00:00"
     }
   ],
   "approval": null,

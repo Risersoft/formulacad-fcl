@@ -18,6 +18,7 @@ part name=Nut material="Bronze"
  endsketch
  extrude profile=#Barrel distance=20 mode=add
 endpart
+assembly name=ScrewTravel
 part name=Spindle material="StainlessSteel"
  .rx = -90
  .translate = (($throat,$opening+6,0))
@@ -41,3 +42,5 @@ part name=Handle material="Steel"
  endsketch
  extrude name=HandleSolid profile=#HandleProfile distance=10 mode=add
 endpart
+
+endassembly

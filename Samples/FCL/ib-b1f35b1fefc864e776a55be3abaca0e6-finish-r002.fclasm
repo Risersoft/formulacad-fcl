@@ -215,3 +215,13 @@ part name=Stand material="PowderCoated" color="#3B4853"
     extrude profile=#Vertical distance=@($z-40) mode=add
 endpart
 
+
+// Thin paint stripe on the abrasive face makes rotation visible.
+part name=RotationStripe color="#215999"
+    .ry = 90
+    .translate = ((40 + $wheel_w,0,$z))
+    sketch name=Paint
+        rect mode=2p p1=(60,-6) p2=($wr - 9,6)
+    endsketch
+    extrude profile=#Paint distance=0.08 mode=add
+endpart

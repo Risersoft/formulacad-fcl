@@ -1,17 +1,18 @@
 #Env Pres
 #refer "bw-3798113c13efeab44cab4a60e49bf73a-finish-r002.fclasm"
-setup units=mm timeunits=s angleunits=deg easing=smooth
-step name=Move1 mode=parallel
-explode target=#ParametricPoweredRollerConveyorModuleAssembly.ChainGuardUpper direction=((0,0,1)) distance=184 duration=2.5
-explode target=#ParametricPoweredRollerConveyorModuleAssembly.GuardSplice[1] direction=((0,0,1)) distance=184 duration=2.5
-explode target=#ParametricPoweredRollerConveyorModuleAssembly.GuardSplice[2] direction=((0,0,1)) distance=184 duration=2.5
-explode target=#ParametricPoweredRollerConveyorModuleAssembly.ChainGuardDriveDrop direction=((0,0,1)) distance=184 duration=2.5
-explode target=#ParametricPoweredRollerConveyorModuleAssembly.RightIdlerSideFrame direction=((0,1,0)) distance=85 duration=2.5
-endstep
-step name=Move2 mode=parallel
-explode target=#ParametricPoweredRollerConveyorModuleAssembly.ChainGuardUpper direction=((0,0,1)) distance=-184 duration=2.5
-explode target=#ParametricPoweredRollerConveyorModuleAssembly.GuardSplice[1] direction=((0,0,1)) distance=-184 duration=2.5
-explode target=#ParametricPoweredRollerConveyorModuleAssembly.GuardSplice[2] direction=((0,0,1)) distance=-184 duration=2.5
-explode target=#ParametricPoweredRollerConveyorModuleAssembly.ChainGuardDriveDrop direction=((0,0,1)) distance=-184 duration=2.5
-explode target=#ParametricPoweredRollerConveyorModuleAssembly.RightIdlerSideFrame direction=((0,1,0)) distance=-85 duration=2.5
+setup units=mm timeunits=s angleunits=deg easing=linear
+appearance target=[#ParametricPoweredRollerConveyorModuleAssembly.ChainGuardUpper,#ParametricPoweredRollerConveyorModuleAssembly.ChainGuardDriveDrop] opacity=0.25
+step name=Convey mode=parallel
+explode target=#ParametricPoweredRollerConveyorModuleAssembly.TransitCarton direction=((1,0,0)) distance=720 duration=5
+rotate target=[#ParametricPoweredRollerConveyorModuleAssembly.CarrierRoller[1],#ParametricPoweredRollerConveyorModuleAssembly.DriveStubShaft[1],#ParametricPoweredRollerConveyorModuleAssembly.IdlerStubShaft[1],#ParametricPoweredRollerConveyorModuleAssembly.RollerSprocket[1]] axis=((0,1,0)) center=(50,0,112) angle=1375.09870831 duration=5
+rotate target=[#ParametricPoweredRollerConveyorModuleAssembly.CarrierRoller[2],#ParametricPoweredRollerConveyorModuleAssembly.DriveStubShaft[2],#ParametricPoweredRollerConveyorModuleAssembly.IdlerStubShaft[2],#ParametricPoweredRollerConveyorModuleAssembly.RollerSprocket[2]] axis=((0,1,0)) center=(170,0,112) angle=1375.09870831 duration=5
+rotate target=[#ParametricPoweredRollerConveyorModuleAssembly.CarrierRoller[3],#ParametricPoweredRollerConveyorModuleAssembly.DriveStubShaft[3],#ParametricPoweredRollerConveyorModuleAssembly.IdlerStubShaft[3],#ParametricPoweredRollerConveyorModuleAssembly.RollerSprocket[3]] axis=((0,1,0)) center=(290,0,112) angle=1375.09870831 duration=5
+rotate target=[#ParametricPoweredRollerConveyorModuleAssembly.CarrierRoller[4],#ParametricPoweredRollerConveyorModuleAssembly.DriveStubShaft[4],#ParametricPoweredRollerConveyorModuleAssembly.IdlerStubShaft[4],#ParametricPoweredRollerConveyorModuleAssembly.RollerSprocket[4]] axis=((0,1,0)) center=(410,0,112) angle=1375.09870831 duration=5
+rotate target=[#ParametricPoweredRollerConveyorModuleAssembly.CarrierRoller[5],#ParametricPoweredRollerConveyorModuleAssembly.DriveStubShaft[5],#ParametricPoweredRollerConveyorModuleAssembly.IdlerStubShaft[5],#ParametricPoweredRollerConveyorModuleAssembly.RollerSprocket[5]] axis=((0,1,0)) center=(530,0,112) angle=1375.09870831 duration=5
+rotate target=[#ParametricPoweredRollerConveyorModuleAssembly.CarrierRoller[6],#ParametricPoweredRollerConveyorModuleAssembly.DriveStubShaft[6],#ParametricPoweredRollerConveyorModuleAssembly.IdlerStubShaft[6],#ParametricPoweredRollerConveyorModuleAssembly.RollerSprocket[6]] axis=((0,1,0)) center=(650,0,112) angle=1375.09870831 duration=5
+rotate target=[#ParametricPoweredRollerConveyorModuleAssembly.CarrierRoller[7],#ParametricPoweredRollerConveyorModuleAssembly.DriveStubShaft[7],#ParametricPoweredRollerConveyorModuleAssembly.IdlerStubShaft[7],#ParametricPoweredRollerConveyorModuleAssembly.RollerSprocket[7]] axis=((0,1,0)) center=(770,0,112) angle=1375.09870831 duration=5
+rotate target=[#ParametricPoweredRollerConveyorModuleAssembly.CarrierRoller[8],#ParametricPoweredRollerConveyorModuleAssembly.DriveStubShaft[8],#ParametricPoweredRollerConveyorModuleAssembly.IdlerStubShaft[8],#ParametricPoweredRollerConveyorModuleAssembly.RollerSprocket[8]] axis=((0,1,0)) center=(890,0,112) angle=1375.09870831 duration=5
+rotate target=[#ParametricPoweredRollerConveyorModuleAssembly.CarrierRoller[9],#ParametricPoweredRollerConveyorModuleAssembly.DriveStubShaft[9],#ParametricPoweredRollerConveyorModuleAssembly.IdlerStubShaft[9],#ParametricPoweredRollerConveyorModuleAssembly.RollerSprocket[9]] axis=((0,1,0)) center=(1010,0,112) angle=1375.09870831 duration=5
+rotate target=[#ParametricPoweredRollerConveyorModuleAssembly.CarrierRoller[10],#ParametricPoweredRollerConveyorModuleAssembly.DriveStubShaft[10],#ParametricPoweredRollerConveyorModuleAssembly.IdlerStubShaft[10],#ParametricPoweredRollerConveyorModuleAssembly.RollerSprocket[10]] axis=((0,1,0)) center=(1130,0,112) angle=1375.09870831 duration=5
+rotate target=[#ParametricPoweredRollerConveyorModuleAssembly.MotorSprocket,#ParametricPoweredRollerConveyorModuleAssembly.GearmotorOutputShaft] axis=((0,1,0)) center=(170,0,-52) angle=1375.09870831 duration=5
 endstep

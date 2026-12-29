@@ -1,31 +1,8 @@
 #Env Pres
 #refer "x-2135096255714136338-finish.fclasm"
-setup units=mm timeunits=s angleunits=deg easing=smooth
-step name=Move1 mode=parallel
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.SteppedShaft direction=((0,0,1)) distance=13 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.InnerRing direction=((0,0,1)) distance=4 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[1] direction=((0,0,1)) distance=-5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[2] direction=((0,0,1)) distance=-5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[3] direction=((0,0,1)) distance=-5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[4] direction=((0,0,1)) distance=-5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[5] direction=((0,0,1)) distance=-5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[6] direction=((0,0,1)) distance=-5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[7] direction=((0,0,1)) distance=-5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[8] direction=((0,0,1)) distance=-5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[9] direction=((0,0,1)) distance=-5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.OuterRing direction=((0,0,1)) distance=-16 duration=2.5
-endstep
-step name=Move2 mode=parallel
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.SteppedShaft direction=((0,0,1)) distance=-13 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.InnerRing direction=((0,0,1)) distance=-4 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[1] direction=((0,0,1)) distance=5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[2] direction=((0,0,1)) distance=5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[3] direction=((0,0,1)) distance=5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[4] direction=((0,0,1)) distance=5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[5] direction=((0,0,1)) distance=5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[6] direction=((0,0,1)) distance=5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[7] direction=((0,0,1)) distance=5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[8] direction=((0,0,1)) distance=5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[9] direction=((0,0,1)) distance=5 duration=2.5
-explode target=#Parametric6207BallBearingAndSteppedShaftAssembly.OuterRing direction=((0,0,1)) distance=16 duration=2.5
+setup units=mm timeunits=s angleunits=deg easing=linear
+appearance target=#Parametric6207BallBearingAndSteppedShaftAssembly.OuterRing opacity=0.25
+step name=Roll mode=parallel
+rotate target=[#Parametric6207BallBearingAndSteppedShaftAssembly.InnerRing,#Parametric6207BallBearingAndSteppedShaftAssembly.SteppedShaft] axis=((0,0,1)) center=(0,0,0) angle=360 duration=5
+rotate target=[#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[1],#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[2],#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[3],#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[4],#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[5],#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[6],#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[7],#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[8],#Parametric6207BallBearingAndSteppedShaftAssembly.Ball[9]] axis=((0,0,1)) center=(0,0,0) angle=142.65420561 duration=5
 endstep

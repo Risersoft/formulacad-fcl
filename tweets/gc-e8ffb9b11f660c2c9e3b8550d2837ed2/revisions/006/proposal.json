@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": null,
+  "existingSample": null,
+  "version": 1,
+  "id": "gc-e8ffb9b11f660c2c9e3b8550d2837ed2",
+  "revision": 6,
+  "sourceId": "gc-library/c-clamp-3-1",
+  "text": "Two measurements tell you different things about a C-clamp. The throat sets how far it reaches over the work, while the opening sets the gap under the pad. Try both. #FormulaCAD #MachineDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/gc-e8ffb9b11f660c2c9e3b8550d2837ed2 https://grabcad.com/library/c-clamp-3-1",
+  "notes": "Refreshed from the current published sample and preview.",
+  "sample": {
+    "env": "Assy",
+    "name": "C-Clamp Frame and Spindle Layout",
+    "description": "C-clamp layout with separate throat and opening controls. Adjust the pad position along the smooth spindle. Thread detail and structural checks are omitted.",
+    "markdown": null,
+    "file": "Samples/FCL/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-finish.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": "Samples/FCL/.formulacad/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-finish.fclasm/thumb.png",
+    "doc": null,
+    "tags": [
+      "FormulaCAD",
+      "MachineDesign"
+    ],
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "publishedAt": "2026-12-20T13:28:53+00:00",
+    "sortOrder": null,
+    "series": "mechanical",
+    "featureOrder": null
+  },
+  "video": "Samples/FCL/.formulacad/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-finish.fclasm/video-aacbed0c921099bdf06fe8a224cf5bb790f07fa76b994b92b1e463a08ce56c38.mp4",
+  "images": [
+    "tweets/gc-e8ffb9b11f660c2c9e3b8550d2837ed2/revisions/006/images/01.png"
+  ],
+  "sha256": {
+    "tweets/gc-e8ffb9b11f660c2c9e3b8550d2837ed2/revisions/006/images/01.png": "4c2215fd581f032a6705002032e069b613e9303f67930811434326002d03e71a",
+    "Samples/FCL/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-finish.fclasm": "134478c63fea8a910852853c5f6ed44a5e3e2136f89078f36bc640d124c1c7dd",
+    "Samples/FCL/.formulacad/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-finish.fclasm/thumb.png": "4c2215fd581f032a6705002032e069b613e9303f67930811434326002d03e71a",
+    "Samples/FCL/.formulacad/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-finish.fclasm/manifest.json": "a3c41dad2cfd2c098c1b7cf21d7b83d635b09822e60d0769bf4c2343a17c8c3f",
+    "Samples/FCL/.formulacad/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-finish.fclasm/build.zip": "388aa2c7c567f1a45b0a26f8d8229442d89f78584a70c8eb2ad1ece0c773aa40",
+    "Samples/FCL/.formulacad/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-finish.fclasm/cache.zip": "b2bd1d18c72068a7e25d7531bb3ff3d51d9eee2e383409e7d305f0b2e62ffe8a",
+    "Samples/FCL/.formulacad/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-finish.fclasm/video-aacbed0c921099bdf06fe8a224cf5bb790f07fa76b994b92b1e463a08ce56c38.mp4": "aacbed0c921099bdf06fe8a224cf5bb790f07fa76b994b92b1e463a08ce56c38"
+  },
+  "createdAt": "2026-12-29T12:17:59.1824382+00:00"
+}

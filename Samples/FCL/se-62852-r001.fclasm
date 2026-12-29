@@ -266,6 +266,7 @@ part name=JawPlates_MovableScrew qty=2 newdef=true material="Steel" color="#262B
 endpart
 
 // 4. LeadscrewDrive: 22 mm smooth spindle, brass thrust washer, 180 mm cross-sliding T-bar handle
+assembly name=ScrewTravel
 part name=LeadscrewDrive_ThrustCollar material="Brass"
     .ry = 90
     .translate = (($jawOpeningMm + $collarFaceX, 0, $spindleZ))
@@ -311,3 +312,4 @@ part name=LeadscrewDrive_TBarHandle material="Chrome"
     endsketch
     extrude profile=#HandleKnob2 distance=9 mode=add
 endpart
+endassembly
