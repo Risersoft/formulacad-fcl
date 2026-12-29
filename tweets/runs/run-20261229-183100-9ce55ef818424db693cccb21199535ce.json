@@ -4,31 +4,61 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261229-183100-9ce55ef818424db693cccb21199535ce",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-29T18:31:00.1606428+00:00",
   "startedAt": "2026-12-29T18:33:46.8769352+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-29T18:33:46.98008+00:00",
+  "finishedAt": "2026-12-29T18:39:55.4161725+00:00",
+  "updatedAt": "2026-12-29T18:39:55.4459701+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
   "candidatesRead": 0,
   "candidatesConsidered": 0,
   "selectedSourceId": "2137579420336771549",
-  "selectionReason": "",
+  "selectionReason": "Strong recent X engagement (36 likes, 6 reposts, 2 replies) centered on verifying that 2D engineering drawings match true CAD dimensions across mechanical, civil, and architectural workflows. Provides a focused single-component Part with an associative 2D orthographic drawing and introduces civil/architectural variety absent from recent proposals.",
   "bundledSamplesChecked": 0,
   "gallerySamplesChecked": 0,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
+  "sampleSelectionReason": "Unlike bundled building and engineering samples or the prior machined shaft-support pedestal block, this is a civil/structural column anchor baseplate Part pairing gusseted weldment geometry with an associative dimensioned orthographic drawing.",
+  "hashtags": [
+    {
+      "tag": "#AgenticAI",
+      "sourceIds": [
+        "2137550981332426841"
+      ],
+      "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2137550981332426841"
+      ],
+      "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#NoraVector",
+      "sourceIds": [
+        "2137550981332426841"
+      ],
+      "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "proposalIds": [
+    "x-2137579420336771549"
+  ],
   "readsReserved": 0,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 7,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 0.405638100,
+  "admittedAt": "2026-12-29T18:33:47.090423+00:00",
+  "admissionDay": "2026-12-30",
   "failure": ""
 }
