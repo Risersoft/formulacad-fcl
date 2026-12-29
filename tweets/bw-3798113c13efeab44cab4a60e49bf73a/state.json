@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "bw-3798113c13efeab44cab4a60e49bf73a",
-  "currentRevision": 2,
-  "revisionHash": "eed7b2eda7d2ee68b4e76265d5c5948253e7470c4bafd2bf8b8cfdc1a53968d0",
+  "currentRevision": 3,
+  "revisionHash": "36885e2265bb3ff0a77fa1a7ef05d502529f47f1ffb9e13903a823e3b9fdacb5",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -14,15 +14,27 @@
       "reviewedAt": "2026-12-25T09:06:25.9827129+00:00"
     },
     {
-      "decision": "accepted",
       "revision": 2,
-      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00",
-      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "revisionHash": "eed7b2eda7d2ee68b4e76265d5c5948253e7470c4bafd2bf8b8cfdc1a53968d0",
       "reviewer": "codex",
-      "revisionHash": "eed7b2eda7d2ee68b4e76265d5c5948253e7470c4bafd2bf8b8cfdc1a53968d0"
+      "decision": "accepted",
+      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "36885e2265bb3ff0a77fa1a7ef05d502529f47f1ffb9e13903a823e3b9fdacb5",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Powered Roller Conveyor Module Assembly.",
+      "reviewedAt": "2026-12-29T06:29:02.2171586+00:00"
     }
   ],
   "approval": null,
+  "galleryRevision": {
+    "revision": 2,
+    "revisionHash": "eed7b2eda7d2ee68b4e76265d5c5948253e7470c4bafd2bf8b8cfdc1a53968d0"
+  },
   "galleryApproval": {
     "kind": "human",
     "revision": 1,
@@ -32,9 +44,5 @@
   },
   "publication": {
     "attempts": []
-  },
-  "galleryRevision": {
-    "revision": 2,
-    "revisionHash": "eed7b2eda7d2ee68b4e76265d5c5948253e7470c4bafd2bf8b8cfdc1a53968d0"
   }
 }

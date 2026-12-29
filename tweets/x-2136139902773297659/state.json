@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2136139902773297659",
-  "currentRevision": 2,
-  "revisionHash": "b44116979ce43be6476ad488877e0869755e76485da9adb17dcffc845f8da41e",
+  "currentRevision": 3,
+  "revisionHash": "484f8d23c1a07c0f96928646f279b211254b5f8a384bd7ecb3276e86413f90cc",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -14,12 +14,20 @@
       "reviewedAt": "2026-12-26T05:10:11.2322318+00:00"
     },
     {
-      "decision": "accepted",
       "revision": 2,
-      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00",
-      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "revisionHash": "b44116979ce43be6476ad488877e0869755e76485da9adb17dcffc845f8da41e",
       "reviewer": "codex",
-      "revisionHash": "b44116979ce43be6476ad488877e0869755e76485da9adb17dcffc845f8da41e"
+      "decision": "accepted",
+      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "484f8d23c1a07c0f96928646f279b211254b5f8a384bd7ecb3276e86413f90cc",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed all four drawing sheets and checked the caption for Small Office \u2014 Draw.",
+      "reviewedAt": "2026-12-29T06:28:59.5116288+00:00"
     }
   ],
   "approval": null,

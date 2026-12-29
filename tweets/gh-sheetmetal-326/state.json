@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gh-sheetmetal-326",
-  "currentRevision": 3,
-  "revisionHash": "3f89ca91eed1acc6cf296cc9427f60988dd1bb50f4e378b7592f45562a2e274d",
+  "currentRevision": 4,
+  "revisionHash": "2285d5d6b1c35e5f258edb8e7974ac6a867c05adde968b3432735ae0e23c6c48",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Verified the default layer repair, unchanged mesh geometry, block and flat-pattern retention, and unchanged FCL, images and caption against revision 2.",
       "reviewedAt": "2026-12-26T10:23:32.019542+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "2285d5d6b1c35e5f258edb8e7974ac6a867c05adde968b3432735ae0e23c6c48",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Sheet-Metal Perimeter Flange Panel.",
+      "reviewedAt": "2026-12-29T06:28:58.6340571+00:00"
     }
   ],
   "approval": null,

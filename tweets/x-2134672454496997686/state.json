@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2134672454496997686",
-  "currentRevision": 4,
-  "revisionHash": "ff83dadadaf42584283caf72fe8fa4e2a59e7b0b9535aef9e2c57b542d7c7f2e",
+  "currentRevision": 5,
+  "revisionHash": "9e60f5a786045ecec11559509cb5882cbe80b9a612b56ef6de8f3ed83402a55e",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed the current Parametric Timing-Belt Idler Tensioner Assembly preview, FCL parameters, caption and links.",
       "reviewedAt": "2026-12-28T04:39:06.3733491+00:00"
+    },
+    {
+      "revision": 5,
+      "revisionHash": "9e60f5a786045ecec11559509cb5882cbe80b9a612b56ef6de8f3ed83402a55e",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Timing-Belt Idler Tensioner Assembly.",
+      "reviewedAt": "2026-12-29T06:28:57.7512433+00:00"
     }
   ],
   "approval": null,

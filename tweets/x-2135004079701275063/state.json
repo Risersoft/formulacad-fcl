@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2135004079701275063",
-  "currentRevision": 2,
-  "revisionHash": "aed6f5a1c98adaaf62bfcdc989c13ff3f1f249a0373849fbbd543147dc0914e9",
+  "currentRevision": 3,
+  "revisionHash": "6f233b71d09633630cc88ff24ee464a381f082606beec2fed680099fce9806bd",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -14,12 +14,20 @@
       "reviewedAt": "2026-12-26T05:09:31.5927008+00:00"
     },
     {
-      "decision": "accepted",
       "revision": 2,
-      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00",
-      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "revisionHash": "aed6f5a1c98adaaf62bfcdc989c13ff3f1f249a0373849fbbd543147dc0914e9",
       "reviewer": "codex",
-      "revisionHash": "aed6f5a1c98adaaf62bfcdc989c13ff3f1f249a0373849fbbd543147dc0914e9"
+      "decision": "accepted",
+      "comment": "Reviewed refreshed preview media against the repaired sample and existing caption.",
+      "reviewedAt": "2026-12-27T10:01:26.2511854+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "6f233b71d09633630cc88ff24ee464a381f082606beec2fed680099fce9806bd",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Jet Turbofan Stage.",
+      "reviewedAt": "2026-12-29T06:28:56.8765872+00:00"
     }
   ],
   "approval": null,

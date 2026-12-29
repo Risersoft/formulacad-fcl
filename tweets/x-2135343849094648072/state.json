@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2135343849094648072",
-  "currentRevision": 2,
-  "revisionHash": "96afe81baf65646ac36efee8b47ea1422b3c1e23bcf52e6fbc9c38cf7af1e3cb",
+  "currentRevision": 3,
+  "revisionHash": "a6b070e05df961324367c0164f72eaf9a988e5a4fde5a83cd2058bb97845778d",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed the current Impeller preview, FCL parameters, caption and links.",
       "reviewedAt": "2026-12-28T04:39:06.3755399+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "a6b070e05df961324367c0164f72eaf9a988e5a4fde5a83cd2058bb97845778d",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Impeller.",
+      "reviewedAt": "2026-12-29T06:28:55.0291574+00:00"
     }
   ],
   "approval": null,

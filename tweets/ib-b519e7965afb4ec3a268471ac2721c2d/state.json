@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "ib-b519e7965afb4ec3a268471ac2721c2d",
-  "currentRevision": 2,
-  "revisionHash": "8bf501441412151104942d048089cabf87ac72d774821d7f1eeb9b80f3fdb92f",
+  "currentRevision": 3,
+  "revisionHash": "3224a2bd8de99e835d325a0c8abf71ccbdf15de13ebdd9e17cac4bbcd7ea638f",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed the current Parametric CNC Ball-Screw Linear Slide Assembly preview, FCL parameters, caption and links.",
       "reviewedAt": "2026-12-28T04:39:06.3478274+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "3224a2bd8de99e835d325a0c8abf71ccbdf15de13ebdd9e17cac4bbcd7ea638f",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric CNC Ball-Screw Linear Slide Assembly.",
+      "reviewedAt": "2026-12-29T06:29:01.3258668+00:00"
     }
   ],
   "approval": null,
