@@ -1,0 +1,11 @@
+#Env Pres
+#refer "se-62886-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=RaiseHeadAndSpin mode=parallel
+explode target=#ParametricSlidingHeadColumnDrillPressAssembly.SlidingHead direction=((0,0,1)) distance=180 duration=3
+rotate target=#ParametricSlidingHeadColumnDrillPressAssembly.SlidingHead.Chuck axis=((0,0,1)) center=(215,0,620) angle=1080 duration=3
+endstep
+step name=LowerHeadAndSpin mode=parallel
+explode target=#ParametricSlidingHeadColumnDrillPressAssembly.SlidingHead direction=((0,0,-1)) distance=180 duration=3
+rotate target=#ParametricSlidingHeadColumnDrillPressAssembly.SlidingHead.Chuck axis=((0,0,1)) center=(215,0,620) angle=1080 duration=3
+endstep

@@ -3764,6 +3764,33 @@
       "sortOrder": null,
       "series": "furniture",
       "featureOrder": null
+    },
+    "se-62886": {
+      "images": [
+        "Samples/FCL/.formulacad/se-62886-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/se-62886-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Sliding-Head Column Drill Press Assembly",
+      "description": "Move the drill head 180 mm along the column above a fixed slotted table. The chuck shares its axis with the table opening. The model illustrates positioning and spindle rotation, without a cutting simulation or working belt drive.",
+      "markdown": null,
+      "file": "Samples/FCL/se-62886-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/se-62886-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-29T20:57:20.8735233+00:00",
+      "sortOrder": null,
+      "series": "machinery",
+      "featureOrder": null
     }
   }
 }
