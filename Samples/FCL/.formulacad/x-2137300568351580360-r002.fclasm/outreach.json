@@ -1,0 +1,56 @@
+{
+  "sourceUrl": "https://x.com/i/web/status/2137300568351580360",
+  "source": {
+    "provider": "X",
+    "id": "2137300568351580360",
+    "text": "Your agents are running wild. Have them explain what they\u0027re doing with an IKEA-style assembly guide. https://t.co/8JXD94iVWN",
+    "query": "(\u0022code-first CAD\u0022 OR CadQuery OR build123d) (drawing OR \u0022sheet metal\u0022)",
+    "retrievedAt": "2026-12-29T18:32:47.0950531+00:00",
+    "createdAt": "2026-12-27T21:32:19+00:00",
+    "likes": 112,
+    "reposts": 12,
+    "replies": 3,
+    "quotes": 1,
+    "metricsAvailable": true
+  },
+  "selection": {
+    "series": "furniture",
+    "sampleIdentity": "",
+    "sampleReason": "No bundled sample models flat-pack knock-down furniture with an exploded assembly guide, and prior furniture proposals focused on a steel-and-hardwood drawer workbench, a pantry cabinet, and a rolling tool cabinet rather than a cam-and-dowel console table with an associative step-exploded drawing.",
+    "name": "Parametric Knock-Down Console Table and Assembly Guide",
+    "sourceId": "2137300568351580360",
+    "reason": "High public engagement within X (112 likes, 12 reposts, 3 replies, 1 quote; higher-liked post 2137120456121409974 was skipped because it contains only a bare URL with no engineering topic). Directly invites an IKEA-style assembly guide demonstration, letting FormulaCAD showcase multi-component furniture assembly, knock-down joint geometry, formula-driven sizing, and an associative exploded-view drawing sheet while adding furniture variety missing from recent machinery-heavy proposals.",
+    "cadIdea": "Design a multi-component Assembly of a flat-pack knock-down console table pairing a birch-plywood top and slatted lower shelf with a powder-coated steel leg frame and two cross-stretchers. Include dowel pins, cam-lock pocket cutouts, and fastener clearance holes at the frame-to-top joints, plus an explosion_offset parameter and an associative exploded-view 2D assembly drawing with step-ordered part alignment and overall envelope dimensions. Varying table_length (900 to 1400 mm) and table_height (720 to 850 mm) updates the leg lengths, stretcher span, and lower slat count via formulas. Visual layout and assembly-guide study only; structural load and fastener torque ratings are outside scope.",
+    "environment": "Assembly"
+  },
+  "hashtags": [
+    {
+      "tag": "#AgenticAI",
+      "sourceIds": [
+        "2137550981332426841"
+      ],
+      "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2137550981332426841"
+      ],
+      "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#NoraVector",
+      "sourceIds": [
+        "2137550981332426841"
+      ],
+      "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "previewFailure": ""
+}

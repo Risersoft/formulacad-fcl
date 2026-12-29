@@ -3632,6 +3632,34 @@
       "sortOrder": null,
       "series": "electrical",
       "featureOrder": null
+    },
+    "x-2137300568351580360": {
+      "images": [
+        "Samples/FCL/.formulacad/x-2137300568351580360-r002.fclasm/thumb.png",
+        "Samples/FCL/.formulacad/x-2137300568351580360-r002.fclasm/view-2.png"
+      ],
+      "presentation": "Samples/FCL/x-2137300568351580360-r002.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Knock-Down Console Table and Assembly Guide",
+      "description": "Design a multi-component Assembly of a flat-pack knock-down console table pairing a birch-plywood top and slatted lower shelf with a powder-coated steel leg frame and two cross-stretchers. Include dowel pins, cam-lock pocket cutouts, and fastener clearance holes at the frame-to-top joints, plus an explosion_offset parameter and an associative exploded-view 2D assembly drawing with step-ordered part alignment and overall envelope dimensions. Varying table_length (900 to 1400 mm) and table_height (720 to 850 mm) updates the leg lengths, stretcher span, and lower slat count via formulas. Visual layout and assembly-guide study only; structural load and fastener torque ratings are outside scope.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2137300568351580360-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2137300568351580360-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-29T19:00:13.2436338+00:00",
+      "sortOrder": null,
+      "series": "furniture",
+      "featureOrder": null
     }
   }
 }
