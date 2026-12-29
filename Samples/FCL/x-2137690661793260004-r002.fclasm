@@ -1,0 +1,198 @@
+#Env Assembly
+
+// Parametric 3D-Printable Desk-Edge Headphone and Cable Clamp
+// World Datum: Z = 0 is desk top surface; X <= 0 is desk body; +X faces user.
+
+param desk_thickness:number=28 input=true name="Desk Thickness" group="Desk & Fit" unit="mm" min=18 max=45 step=1
+param cradle_width:number=42 input=true name="Cradle Width" group="Headphone Saddle" unit="mm" min=25 max=70 step=1
+param radial_clearance:number=0.35 input=true name="Radial Clearance" group="3D Print Fit" unit="mm" min=0.2 max=0.8 step=0.05
+
+// Shared structural and interface parameters
+params frame_width=28, jaw_depth=44, spine_x_in=4, spine_x_out=20
+params upper_jaw_thk=12, lower_jaw_thk=15, pad_thk=3, pad_pocket_depth=1.2
+params screw_x=-24, screw_r=7, bore_r=@($screw_r + $radial_clearance)
+params swivel_pad_r=13, swivel_cup_h=11.5, ball_r=5.2, neck_r=3.2, ball_cup_z=3.6
+params socket_r=@($ball_r + $radial_clearance)
+params r_lip=@Sqrt($socket_r * $socket_r - $ball_cup_z * $ball_cup_z)
+
+// Desk-driven jaw opening and screw travel
+params screw_travel=@(8 + 0.2 * ($desk_thickness - 18))
+params z_lower_jaw_top=@(-$desk_thickness - $pad_thk - $swivel_cup_h - $screw_travel - 3)
+params z_lower_jaw_bot=@($z_lower_jaw_top - $lower_jaw_thk)
+params z_ball_world=@(-$desk_thickness - $pad_thk - $swivel_cup_h + $ball_cup_z)
+
+// Screw geometry parameters
+params thumb_h=10, knurl_h=8, hex_r=19, knurl_r=13
+params z_screw_base=@($z_lower_jaw_bot - 5 - $thumb_h - $knurl_h)
+params z_ball_local=@($z_ball_world - $z_screw_base)
+params dy_ball_join=@Sqrt($ball_r * $ball_r - $neck_r * $neck_r)
+params z_ball_join=@($z_ball_local - $dy_ball_join)
+params z_neck_bot=@($z_ball_local - 6.5)
+params thread_pitch=3.5
+params thread_count=@Floor(($z_neck_bot - $thumb_h - $knurl_h - 4) / $thread_pitch)
+
+// 1. C-Shaped Clamp Frame (printed flat on its side face; rotated upright in assembly)
+part name=ClampFrame material="ABS" color="#2D3136"
+    .rx = 90
+    .translate = ((0, $frame_width / 2, 0))
+
+    sketch name=CProfile
+        // Upper jaw outer contour with 4 mm corner radii
+        line mode=2p p1=@Point(-$jaw_depth + 4, $pad_thk + $upper_jaw_thk) p2=@Point($spine_x_out - 4, $pad_thk + $upper_jaw_thk)
+        arc mode=3p p1=@Point($spine_x_out - 4, $pad_thk + $upper_jaw_thk) p2=@Point($spine_x_out - 4 + 4 * 0.707107, $pad_thk + $upper_jaw_thk - 4 + 4 * 0.707107) p3=@Point($spine_x_out, $pad_thk + $upper_jaw_thk - 4)
+        // Front spine with lateral dovetail tenon for HeadphoneSaddle
+        line mode=2p p1=@Point($spine_x_out, $pad_thk + $upper_jaw_thk - 4) p2=@Point($spine_x_out, -8)
+        line mode=2p p1=@Point($spine_x_out, -8) p2=@Point($spine_x_out + 7, -4)
+        line mode=2p p1=@Point($spine_x_out + 7, -4) p2=@Point($spine_x_out + 7, -32)
+        line mode=2p p1=@Point($spine_x_out + 7, -32) p2=@Point($spine_x_out, -28)
+        line mode=2p p1=@Point($spine_x_out, -28) p2=@Point($spine_x_out, $z_lower_jaw_bot + 4)
+        // Lower jaw outer contour with 4 mm corner radii
+        arc mode=3p p1=@Point($spine_x_out, $z_lower_jaw_bot + 4) p2=@Point($spine_x_out - 4 + 4 * 0.707107, $z_lower_jaw_bot + 4 - 4 * 0.707107) p3=@Point($spine_x_out - 4, $z_lower_jaw_bot)
+        line mode=2p p1=@Point($spine_x_out - 4, $z_lower_jaw_bot) p2=@Point(-$jaw_depth + 4, $z_lower_jaw_bot)
+        arc mode=3p p1=@Point(-$jaw_depth + 4, $z_lower_jaw_bot) p2=@Point(-$jaw_depth + 4 - 4 * 0.707107, $z_lower_jaw_bot + 4 - 4 * 0.707107) p3=@Point(-$jaw_depth, $z_lower_jaw_bot + 4)
+        line mode=2p p1=@Point(-$jaw_depth, $z_lower_jaw_bot + 4) p2=@Point(-$jaw_depth, $z_lower_jaw_top)
+        // Lower jaw top face and 6 mm inner stress-relief fillet
+        line mode=2p p1=@Point(-$jaw_depth, $z_lower_jaw_top) p2=@Point($spine_x_in - 6, $z_lower_jaw_top)
+        arc mode=3p p1=@Point($spine_x_in - 6, $z_lower_jaw_top) p2=@Point($spine_x_in - 6 + 6 * 0.707107, $z_lower_jaw_top + 6 - 6 * 0.707107) p3=@Point($spine_x_in, $z_lower_jaw_top + 6)
+        // Inner spine wall and 4 mm upper stress-relief fillet clearing desk edge
+        line mode=2p p1=@Point($spine_x_in, $z_lower_jaw_top + 6) p2=@Point($spine_x_in, $pad_thk - $pad_pocket_depth - 4)
+        arc mode=3p p1=@Point($spine_x_in, $pad_thk - $pad_pocket_depth - 4) p2=@Point(4 * 0.707107, $pad_thk - $pad_pocket_depth - 4 + 4 * 0.707107) p3=@Point(0, $pad_thk - $pad_pocket_depth)
+        // Upper jaw underside with recessed silicone pad channel
+        line mode=2p p1=@Point(0, $pad_thk - $pad_pocket_depth) p2=@Point(-4, $pad_thk - $pad_pocket_depth)
+        line mode=2p p1=@Point(-4, $pad_thk - $pad_pocket_depth) p2=@Point(-4, $pad_thk)
+        line mode=2p p1=@Point(-4, $pad_thk) p2=@Point(-$jaw_depth + 4, $pad_thk)
+        line mode=2p p1=@Point(-$jaw_depth + 4, $pad_thk) p2=@Point(-$jaw_depth + 4, $pad_thk - $pad_pocket_depth)
+        line mode=2p p1=@Point(-$jaw_depth + 4, $pad_thk - $pad_pocket_depth) p2=@Point(-$jaw_depth, $pad_thk - $pad_pocket_depth)
+        line mode=2p p1=@Point(-$jaw_depth, $pad_thk - $pad_pocket_depth) p2=@Point(-$jaw_depth, $pad_thk + $upper_jaw_thk - 4)
+        arc mode=3p p1=@Point(-$jaw_depth, $pad_thk + $upper_jaw_thk - 4) p2=@Point(-$jaw_depth + 4 - 4 * 0.707107, $pad_thk + $upper_jaw_thk - 4 + 4 * 0.707107) p3=@Point(-$jaw_depth + 4, $pad_thk + $upper_jaw_thk)
+    endsketch
+
+    extrude profile=#CProfile distance=$frame_width mode=add
+
+    // Cleared vertical screw bore through lower jaw
+    sketch name=ScrewBore on=@Plane(((0,1,0)), ($screw_x, $z_lower_jaw_bot - 1, $frame_width / 2), ((1,0,0)))
+        circle mode=cr c=(0,0) r=$bore_r
+    endsketch
+    extrude profile=#ScrewBore distance=@($lower_jaw_thk + 2) mode=cut
+endpart
+
+// 2. Upper Desk Grip Pad (contrasting compliant silicone)
+part name=UpperPad material="Silicone" color="#D96B27"
+    .translate = ((0, 0, 0))
+
+    sketch name=PadProfile
+        rect mode=2p p1=@Point(-$jaw_depth + 4 + $radial_clearance, -($frame_width / 2 - 1)) p2=@Point(-4 - $radial_clearance, $frame_width / 2 - 1) filletradius=1.5
+    endsketch
+    extrude profile=#PadProfile distance=$pad_thk mode=add
+endpart
+
+// 3. Curved Headphone Saddle with Lateral Dovetail and Rear Cable-Routing Slots
+part name=HeadphoneSaddle material="PLA" color="#497F9B"
+    .rx = 90
+    .translate = ((0, $cradle_width / 2, 0))
+
+    sketch name=SaddleProfile
+        line mode=2p p1=@Point($spine_x_out + $radial_clearance, -37) p2=(35, -37)
+        arc mode=3p p1=(35, -37) p2=(63, -27) p3=(86, -12)
+        arc mode=3p p1=(86, -12) p2=(89, -7.5) p3=(85, -3)
+        arc mode=3p p1=(85, -3) p2=(62, -15) p3=(41, -7)
+        line mode=2p p1=(41, -7) p2=(34, 10)
+        line mode=2p p1=(34, 10) p2=@Point($spine_x_out + $radial_clearance, 10)
+        line mode=2p p1=@Point($spine_x_out + $radial_clearance, 10) p2=@Point($spine_x_out + $radial_clearance, -8 + $radial_clearance)
+        line mode=2p p1=@Point($spine_x_out + $radial_clearance, -8 + $radial_clearance) p2=@Point($spine_x_out + 7 + $radial_clearance, -4 + $radial_clearance)
+        line mode=2p p1=@Point($spine_x_out + 7 + $radial_clearance, -4 + $radial_clearance) p2=@Point($spine_x_out + 7 + $radial_clearance, -32 - $radial_clearance)
+        line mode=2p p1=@Point($spine_x_out + 7 + $radial_clearance, -32 - $radial_clearance) p2=@Point($spine_x_out + $radial_clearance, -28 - $radial_clearance)
+        line mode=2p p1=@Point($spine_x_out + $radial_clearance, -28 - $radial_clearance) p2=@Point($spine_x_out + $radial_clearance, -37)
+    endsketch
+    extrude profile=#SaddleProfile distance=$cradle_width mode=add
+
+    // Rear side-entry cable-routing slots (entry necks + circular cable pockets)
+    sketch name=CableNecks on=@Plane(((0,1,0)), (0, -1, $cradle_width / 2), ((1,0,0)))
+        rect mode=2p p1=@Point(25.5, $cradle_width / 2 - 6.5) p2=@Point(29.5, $cradle_width / 2 + 1)
+        rect mode=2p p1=@Point(25.5, -($cradle_width / 2 + 1)) p2=@Point(29.5, -($cradle_width / 2 - 6.5))
+    endsketch
+    extrude profile=#CableNecks distance=13 mode=cut
+
+    sketch name=CablePockets on=@Plane(((0,1,0)), (0, -1, $cradle_width / 2), ((1,0,0)))
+        circle mode=cr c=@Point(27.5, $cradle_width / 2 - 6.5) r=3.2
+        circle mode=cr c=@Point(27.5, -($cradle_width / 2 - 6.5)) r=3.2
+    endsketch
+    extrude profile=#CablePockets distance=13 mode=cut
+endpart
+
+// 4. Clamping Screw & Captive Swivel Pressure Pad Sub-Assembly
+assembly name=ScrewTravel
+    .translate = (($screw_x, 0, 0))
+
+    // 4a. Knurled Clamping Screw with Filleted Hex Thumbwheel & Captive Ball Tip
+    part name=ClampScrew material="ABS" color="#6B7785"
+        .translate = ((0, 0, $z_screw_base))
+
+        sketch name=HexWheel
+            polygon filletradius=3 pointlist=[@Polar($hex_r, 0), @Polar($hex_r, 60), @Polar($hex_r, 120), @Polar($hex_r, 180), @Polar($hex_r, 240), @Polar($hex_r, 300)]
+        endsketch
+        extrude profile=#HexWheel distance=$thumb_h mode=add
+
+        sketch name=KnurlCollar on=@Plane(((0,0,1)), (0, 0, $thumb_h), ((1,0,0)))
+            circle mode=cr c=(0,0) r=$knurl_r
+        endsketch
+        extrude profile=#KnurlCollar distance=$knurl_h mode=add
+
+        sketch name=KnurlFlutes on=@Plane(((0,0,1)), (0, 0, $thumb_h), ((1,0,0)))
+            circle mode=cr c=@Polar($knurl_r + 0.3, ($index - 1) * 20) r=1.2 qty=18
+        endsketch
+        extrude profile=#KnurlFlutes distance=$knurl_h mode=cut
+
+        sketch name=ScrewProfile on=@Plane(((0,1,0)), (0,0,0), ((0,0,1)))
+            line mode=2p p1=@Point($thumb_h + $knurl_h - 1, 0) p2=@Point($thumb_h + $knurl_h - 1, $screw_r)
+            line mode=2p p1=@Point($thumb_h + $knurl_h - 1, $screw_r) p2=@Point($z_neck_bot, $screw_r)
+            line mode=2p p1=@Point($z_neck_bot, $screw_r) p2=@Point($z_neck_bot, $neck_r)
+            line mode=2p p1=@Point($z_neck_bot, $neck_r) p2=@Point($z_ball_join, $neck_r)
+            arc mode=3p p1=@Point($z_ball_join, $neck_r) p2=@Point($z_ball_local, $ball_r) p3=@Point($z_ball_local + $ball_r, 0)
+            line mode=2p p1=@Point($z_ball_local + $ball_r, 0) p2=@Point($thumb_h + $knurl_h - 1, 0)
+        endsketch
+        revolve profile=#ScrewProfile axis=((0,0,1)) angle=360 mode=add
+
+        sketch name=ThreadGrooves on=@Plane(((0,1,0)), (0,0,0), ((0,0,1)))
+            rect mode=plw point1=@Point($thumb_h + $knurl_h + 2 + ($index - 1) * $thread_pitch, $screw_r - 0.85) length=1.6 width=1.4 qty=$thread_count
+        endsketch
+        revolve profile=#ThreadGrooves axis=((0,0,1)) angle=360 mode=cut
+    endpart
+
+    // 4b. Captive Swivel Socket Cup
+    part name=SwivelCup material="ABS" color="#6B7785"
+        .translate = ((0, 0, -$desk_thickness - $pad_thk - $swivel_cup_h))
+
+        sketch name=CupProfile on=@Plane(((0,1,0)), (0,0,0), ((0,0,1)))
+            line mode=2p p1=@Point(0, $r_lip) p2=@Point(0, $swivel_pad_r - 1.5)
+            line mode=2p p1=@Point(0, $swivel_pad_r - 1.5) p2=@Point(1.5, $swivel_pad_r)
+            line mode=2p p1=@Point(1.5, $swivel_pad_r) p2=@Point($swivel_cup_h, $swivel_pad_r)
+            line mode=2p p1=@Point($swivel_cup_h, $swivel_pad_r) p2=@Point($swivel_cup_h, 0)
+            line mode=2p p1=@Point($swivel_cup_h, 0) p2=@Point($ball_cup_z + $socket_r, 0)
+            arc mode=3p p1=@Point($ball_cup_z + $socket_r, 0) p2=@Point($ball_cup_z, $socket_r) p3=@Point(0, $r_lip)
+        endsketch
+        revolve profile=#CupProfile axis=((0,0,1)) angle=360 mode=add
+    endpart
+
+    // 4c. Swivel Silicone Pressure Pad
+    part name=SwivelPad material="Silicone" color="#D96B27"
+        .translate = ((0, 0, -$desk_thickness - $pad_thk))
+
+        cylinder radius=$swivel_pad_r height=$pad_thk
+    endpart
+endassembly
+
+// @pres step name=OpenClamp mode=parallel
+// @pres explode target=#Model.ScrewTravel direction=((0,0,-1)) distance=8 duration=2.5
+// @pres rotate target=#Model.ScrewTravel.ClampScrew axis=((0,0,1)) center=(-24,0,0) angle=720 duration=2.5
+// @pres endstep
+// @pres step name=SlideSaddleOut mode=parallel
+// @pres explode target=#Model.HeadphoneSaddle direction=((0,1,0)) distance=35 duration=1.5
+// @pres endstep
+// @pres step name=SlideSaddleIn mode=parallel
+// @pres explode target=#Model.HeadphoneSaddle direction=((0,-1,0)) distance=35 duration=1.5
+// @pres endstep
+// @pres step name=CloseClamp mode=parallel
+// @pres explode target=#Model.ScrewTravel direction=((0,0,1)) distance=8 duration=2.5
+// @pres rotate target=#Model.ScrewTravel.ClampScrew axis=((0,0,1)) center=(-24,0,0) angle=-720 duration=2.5
+// @pres endstep

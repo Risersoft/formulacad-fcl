@@ -3687,6 +3687,34 @@
       "sortOrder": null,
       "series": "architecture",
       "featureOrder": null
+    },
+    "x-2137690661793260004": {
+      "images": [
+        "Samples/FCL/.formulacad/x-2137690661793260004-r002.fclasm/thumb.png",
+        "Samples/FCL/.formulacad/x-2137690661793260004-r002.fclasm/view-2.png"
+      ],
+      "presentation": "Samples/FCL/x-2137690661793260004-r002.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric 3D-Printable Desk-Edge Headphone and Cable Clamp",
+      "description": "Build a multi-component Assembly of a 3D-printable desk-edge headphone and cable clamp using matte ABS/PLA for the structural parts and a contrasting silicone pad finish. Include a C-shaped clamp frame oriented with flat side faces for support-free printing, a knurled clamping screw with a hex thumbwheel and captive swivel pressure pad, and a curved headphone saddle with rear cable-routing slots. Parametric inputs desk_thickness (18 to 45 mm), cradle_width, and radial_clearance update jaw opening, screw travel, and printable clearance gaps automatically. Printability and packaging geometry study only; clamp force and material creep are untested.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2137690661793260004-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2137690661793260004-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-29T19:02:02.5645361+00:00",
+      "sortOrder": null,
+      "series": "consumer",
+      "featureOrder": null
     }
   }
 }
