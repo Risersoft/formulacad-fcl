@@ -3,8 +3,17 @@
   "id": "post-42ab79b8b11b44d29780658cb802d86b",
   "currentRevision": 1,
   "revisionHash": "57589b9cd46c312b11b5e2b320d320d1f7486523ca2fe060e42bcbbf01986efc",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "57589b9cd46c312b11b5e2b320d320d1f7486523ca2fe060e42bcbbf01986efc",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the snap windows, adjustable walls, fit clearance and exploded stack in the live model. The caption describes a clearance study without claiming a tested fit.",
+      "reviewedAt": "2026-12-29T01:31:09.4152233+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
