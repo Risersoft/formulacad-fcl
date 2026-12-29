@@ -1,0 +1,15 @@
+#Env Pres
+#refer "x-2137233161956249814-r002.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Move1 mode=parallel
+explode target=#ParametricEPaperReaderMultiLayerCaseAssembly.RearBackplate direction=((0,0,1)) distance=-25 duration=2.5
+explode target=#ParametricEPaperReaderMultiLayerCaseAssembly.DisplaySpacer direction=((0,0,1)) distance=22 duration=2.5
+explode target=#ParametricEPaperReaderMultiLayerCaseAssembly.FrontBezel direction=((0,0,1)) distance=45 duration=2.5
+explode target=#ParametricEPaperReaderMultiLayerCaseAssembly.ButtonBar direction=((0,0,1)) distance=18 duration=2.5
+endstep
+step name=Move2 mode=parallel
+explode target=#ParametricEPaperReaderMultiLayerCaseAssembly.RearBackplate direction=((0,0,1)) distance=25 duration=2.5
+explode target=#ParametricEPaperReaderMultiLayerCaseAssembly.DisplaySpacer direction=((0,0,1)) distance=-22 duration=2.5
+explode target=#ParametricEPaperReaderMultiLayerCaseAssembly.FrontBezel direction=((0,0,1)) distance=-45 duration=2.5
+explode target=#ParametricEPaperReaderMultiLayerCaseAssembly.ButtonBar direction=((0,0,1)) distance=-18 duration=2.5
+endstep

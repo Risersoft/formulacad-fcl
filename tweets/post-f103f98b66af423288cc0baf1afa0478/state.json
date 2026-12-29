@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-f103f98b66af423288cc0baf1afa0478",
-  "currentRevision": 2,
-  "revisionHash": "04fc289520b3a83ac0688c3aa8b759897e899a3e9a2059d7b13aabbc46cc8602",
+  "currentRevision": 3,
+  "revisionHash": "28fcaf84e932ab040e6fe5bacb4f1939571b30fc7a7bd43ff4f0f2beec86af1a",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Double-Hung Vertical Sliding Window Assembly.",
       "reviewedAt": "2026-12-29T06:31:15.3966643+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "28fcaf84e932ab040e6fe5bacb4f1939571b30fc7a7bd43ff4f0f2beec86af1a",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:18:56.3003909+00:00"
     }
   ],
   "approval": null,

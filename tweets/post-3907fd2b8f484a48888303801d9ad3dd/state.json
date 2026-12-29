@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-3907fd2b8f484a48888303801d9ad3dd",
-  "currentRevision": 2,
-  "revisionHash": "b8b58216e3e93d536dd36a6a44ee1bc6887a4e6ba391fb872e236fbfaf705adb",
+  "currentRevision": 3,
+  "revisionHash": "63f4c4f442ed3ab01b80ebc5096c2ae734e871b09cb8f38a677a3a70d5623276",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Planetary Gearbox and Carrier Assembly.",
       "reviewedAt": "2026-12-29T06:31:17.1116638+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "63f4c4f442ed3ab01b80ebc5096c2ae734e871b09cb8f38a677a3a70d5623276",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:18:58.0816973+00:00"
     }
   ],
   "approval": null,

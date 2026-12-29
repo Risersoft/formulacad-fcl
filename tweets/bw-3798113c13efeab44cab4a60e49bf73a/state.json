@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "bw-3798113c13efeab44cab4a60e49bf73a",
-  "currentRevision": 3,
-  "revisionHash": "36885e2265bb3ff0a77fa1a7ef05d502529f47f1ffb9e13903a823e3b9fdacb5",
+  "currentRevision": 4,
+  "revisionHash": "1098a3f71734854b571bd71b94389fdc073bd01670a9623235c2658afa3279f0",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Powered Roller Conveyor Module Assembly.",
       "reviewedAt": "2026-12-29T06:29:02.2171586+00:00"
+    },
+    {
+      "revision": 4,
+      "revisionHash": "1098a3f71734854b571bd71b94389fdc073bd01670a9623235c2658afa3279f0",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:18:59.865176+00:00"
     }
   ],
   "approval": null,

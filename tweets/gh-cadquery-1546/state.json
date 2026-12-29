@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gh-cadquery-1546",
-  "currentRevision": 5,
-  "revisionHash": "3b27d7f3e6270c919b278de3c8ec2e90b346680fe5c286050028ccc7e253408c",
+  "currentRevision": 6,
+  "revisionHash": "029ef0e003ac7a30c659505cd2a7f4e51db06d706247955503157f11a22d7c73",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Hinged Enclosure Door and Frame Assembly.",
       "reviewedAt": "2026-12-29T06:30:27.7208104+00:00"
+    },
+    {
+      "revision": 6,
+      "revisionHash": "029ef0e003ac7a30c659505cd2a7f4e51db06d706247955503157f11a22d7c73",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:19:03.6140858+00:00"
     }
   ],
   "approval": null,

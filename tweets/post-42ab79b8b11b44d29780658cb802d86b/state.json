@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-42ab79b8b11b44d29780658cb802d86b",
-  "currentRevision": 2,
-  "revisionHash": "c89c0afc1c3535a1e0bc05194b1a19d4282d0a4c2823d0cfd70dd82f9e21293c",
+  "currentRevision": 3,
+  "revisionHash": "9cea01635572e5e0f5f30b2631287782183de004c030a8f2063ecbf3d1281449",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric E-Paper Reader Multi-Layer Case Assembly.",
       "reviewedAt": "2026-12-29T06:31:17.9840848+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "9cea01635572e5e0f5f30b2631287782183de004c030a8f2063ecbf3d1281449",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:18:59.0044087+00:00"
     }
   ],
   "approval": null,

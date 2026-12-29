@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-1c08c6a598884d5b9cdbcc5039ccdfbc",
-  "currentRevision": 2,
-  "revisionHash": "14c79222f5efbe1184876c1754231c61094d6b66b09cb467e828edc6594c7f5a",
+  "currentRevision": 3,
+  "revisionHash": "4fb4196e15246465778eecfb67a44c234424fc0cbdc92825af53576792b7fc90",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Modular Grid-Base Drawer Organizer Tray and Bin Assembly.",
       "reviewedAt": "2026-12-29T06:31:14.5285182+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "4fb4196e15246465778eecfb67a44c234424fc0cbdc92825af53576792b7fc90",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:18:55.4148585+00:00"
     }
   ],
   "approval": null,

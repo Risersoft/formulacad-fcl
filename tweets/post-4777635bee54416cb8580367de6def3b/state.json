@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-4777635bee54416cb8580367de6def3b",
-  "currentRevision": 2,
-  "revisionHash": "d5f2bdde6e464f085d074a2978b3c4b76dd8d13890d9e9f4c6b23c1103363e17",
+  "currentRevision": 3,
+  "revisionHash": "c816c47822de0ef23d7d7df5d097732fdbc857733d8eb73bf39b25989c0e2c4a",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Kinetic Louver Sunshade Facade Assembly.",
       "reviewedAt": "2026-12-29T06:31:16.2609218+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "c816c47822de0ef23d7d7df5d097732fdbc857733d8eb73bf39b25989c0e2c4a",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:18:57.2278143+00:00"
     }
   ],
   "approval": null,

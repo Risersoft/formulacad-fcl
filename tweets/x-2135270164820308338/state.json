@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "x-2135270164820308338",
-  "currentRevision": 4,
-  "revisionHash": "56cf0f6cb91cd122e3dcbc9b84426db13449be1de9311394c5cc3aa9ce9bc9ac",
+  "currentRevision": 5,
+  "revisionHash": "046ada96fb1056bbe37811c098757f6e438b4d2c24de3ab87ebaed59a50c16a5",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -28,6 +28,14 @@
       "decision": "accepted",
       "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cathedral Split-Shank Prong Ring Assembly.",
       "reviewedAt": "2026-12-29T06:30:25.9275375+00:00"
+    },
+    {
+      "revision": 5,
+      "revisionHash": "046ada96fb1056bbe37811c098757f6e438b4d2c24de3ab87ebaed59a50c16a5",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the native assembly motion against the existing proposal and inspected the exported video frames. Caption retained.",
+      "reviewedAt": "2026-12-29T09:19:02.7396229+00:00"
     }
   ],
   "approval": null,
