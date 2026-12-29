@@ -4,31 +4,126 @@
   "continuedFromRunId": "run-20261228-203000-01cb23b4f9034f21a968f1aa969a36e8",
   "continuedFromRevision": 0,
   "id": "run-20261229-050041-559ea03310bb4c2ea8afbd12191cf191",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-29T05:00:41.5409885+00:00",
   "startedAt": "2026-12-29T05:00:46.2776439+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-29T05:00:47.3563634+00:00",
+  "finishedAt": "2026-12-29T05:05:05.2838516+00:00",
+  "updatedAt": "2026-12-29T05:05:05.3417092+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
   "candidatesRead": 0,
   "candidatesConsidered": 0,
   "selectedSourceId": "2137206844263395341",
-  "selectionReason": "",
+  "selectionReason": "Second-highest engagement X post (135 likes, 16 reposts, 9 replies) highlighting multi-part V8 engine CAD assemblies with eight pistons, eight connecting rods, and one crankshaft. Tradeoff: engine subassemblies exist in prior proposals, so this design focuses specifically on 90-degree V-bank architecture, cross-plane crank throw phasing, and formula-driven multi-cylinder articulation.",
   "bundledSamplesChecked": 0,
   "gallerySamplesChecked": 0,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
+  "sampleSelectionReason": "Distinguished from the bundled samples and prior Radial Engine or single-cylinder Piston, Connecting Rod, and Wrist Pin proposals by its 90-degree dual-bank cutaway block and four-throw cross-plane crankshaft phasing eight articulated pistons simultaneously.",
+  "hashtags": [
+    {
+      "tag": "#Pentagon",
+      "sourceIds": [
+        "2137374917251199332"
+      ],
+      "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.992813218009525
+    },
+    {
+      "tag": "#vCenter",
+      "sourceIds": [
+        "2137374917251199332"
+      ],
+      "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.992813217987167
+    },
+    {
+      "tag": "#Coinbase",
+      "sourceIds": [
+        "2137374917251199332"
+      ],
+      "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.9928132179773028
+    },
+    {
+      "tag": "#Crypto",
+      "sourceIds": [
+        "2137374917251199332"
+      ],
+      "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.9928132179299558
+    },
+    {
+      "tag": "#MonsterIslandGazette",
+      "sourceIds": [
+        "2137374917251199332"
+      ],
+      "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.9928132179214073
+    },
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2137374917251199332",
+        "2137228262979830046"
+      ],
+      "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.9378947011680638
+    },
+    {
+      "tag": "#MCP",
+      "sourceIds": [
+        "2137228262979830046"
+      ],
+      "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.7477837508650959
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2137228262979830046",
+        "2137306165679927452"
+      ],
+      "lastSeen": "2026-12-28T20:31:52.1344952+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.52876296110094
+    },
+    {
+      "tag": "#FormulaCAD",
+      "sourceIds": [
+        "2137306165679927452"
+      ],
+      "lastSeen": "2026-12-28T20:31:51.003041+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#SheetMetal",
+      "sourceIds": [
+        "2137306165679927452"
+      ],
+      "lastSeen": "2026-12-28T20:31:51.003041+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "proposalIds": [
+    "x-2137206844263395341"
+  ],
   "readsReserved": 0,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 4,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 0.370442100,
+  "admittedAt": "2026-12-29T05:00:49.399546+00:00",
+  "admissionDay": "2026-12-29",
   "failure": ""
 }
