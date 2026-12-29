@@ -1,0 +1,346 @@
+#Env Assembly
+
+// Primary kinematic input: 20 deg = upright reading pose, 55 deg = extended low task pose
+param armReachDeg:number=20 input=true name="Arm Reach Angle" group="Kinematics" unit="deg" min=15 max=65 step=5 notes="20 deg = upright reading pose; 55 deg = extended low task pose"
+
+// Shared interface and dimensional parameters (mm, deg)
+params baseDia=180, baseStepDia=148, baseHeight=22, footProtrusion=0.5
+params rubberOD=163, rubberID=141, rubberThk=3.0
+params basePivotX=-48, basePivotZ=38
+
+params armW=12, armH=20, lowerArmLen=280, upperArmLen=260
+params armWall=2.5, armWeb=3.5, lowerArmOffsetY=12.5
+params pinDia=8.0, boreDia=8.2
+
+// Kinematic pose: lower arm angle from +Z vertical, upper arm angle from +Z vertical
+params lowerTiltDeg=$armReachDeg
+params upperTiltDeg=@(65 + 0.6 * $armReachDeg)
+
+params elbowX=@($basePivotX + $lowerArmLen * @SinDeg($lowerTiltDeg))
+params elbowZ=@($basePivotZ + $lowerArmLen * @CosDeg($lowerTiltDeg))
+params wristX=@($elbowX + $upperArmLen * @SinDeg($upperTiltDeg))
+params wristZ=@($elbowZ + $upperArmLen * @CosDeg($upperTiltDeg))
+
+// Folded sheet-metal hood dimensions
+params sheetThk=1.5, hoodLen=160, hoodWid=110, hoodWallAngle=68, hoodBendR=2.0, hoodWallLen=44
+params hoodOffsetX=96, hoodOffsetZ=16
+
+// ============================================================================
+// 1. WeightedBase
+// ============================================================================
+assembly name=WeightedBase
+
+    part name=BaseDisc material="CastIron" color="#3A3E44"
+        .translate = ((0, 0, $footProtrusion))
+
+        sketch name=LowerStepSketch
+            circle mode=cr centre=(0, 0) radius=@($baseDia / 2)
+        endsketch
+        extrude profile=#LowerStepSketch distance=12.0 mode=add
+
+        sketch name=UpperStepSketch on=@PlaneVor(((0, 0, 1)), (0, 0, 11.5))
+            circle mode=cr centre=(0, 0) radius=@($baseStepDia / 2)
+        endsketch
+        extrude profile=#UpperStepSketch distance=10.0 mode=add
+
+        sketch name=RubberRecessSketch on=@PlaneVor(((0, 0, 1)), (0, 0, -0.5))
+            circle mode=cr centre=(0, 0) radius=@($rubberOD / 2 + 0.5)
+            circle mode=cr centre=(0, 0) radius=@($rubberID / 2 - 0.5)
+        endsketch
+        extrude profile=#RubberRecessSketch distance=3.5 mode=cut
+
+        chamfer3d edge="edges.top[0]" distance=1.5
+    endpart
+
+    part name=RubberFootRing material="Rubber" color="#1D1F22"
+        sketch name=RubberRingSketch
+            circle mode=cr centre=(0, 0) radius=@($rubberOD / 2)
+            circle mode=cr centre=(0, 0) radius=@($rubberID / 2)
+        endsketch
+        extrude profile=#RubberRingSketch distance=$rubberThk mode=add
+    endpart
+
+    part name=ClevisHingeBlock material="CastIron" color="#3A3E44"
+        .rx = 90
+        .translate = (($basePivotX, 0, 0))
+
+        sketch name=ClevisFootSketch on=@PlaneVor(((0, 0, 1)), (0, 0, -16))
+            rect mode=2p point1=(-18, @($baseHeight - 0.5)) point2=(18, @($baseHeight + 5.5))
+        endsketch
+        extrude profile=#ClevisFootSketch distance=32 mode=add
+
+        sketch name=ClevisTongueNeck on=@PlaneVor(((0, 0, 1)), (0, 0, -6))
+            rect mode=2p point1=(-10, @($baseHeight + 4.5)) point2=(10, $basePivotZ)
+        endsketch
+        extrude profile=#ClevisTongueNeck distance=12 mode=add
+
+        sketch name=ClevisTongueBoss on=@PlaneVor(((0, 0, 1)), (0, 0, -6))
+            circle mode=cr centre=(0, $basePivotZ) radius=11.0
+        endsketch
+        extrude profile=#ClevisTongueBoss distance=12 mode=add
+
+        sketch name=ClevisBoreCut on=@PlaneVor(((0, 0, 1)), (0, 0, -6.5))
+            circle mode=cr centre=(0, $basePivotZ) radius=@($boreDia / 2)
+        endsketch
+        extrude profile=#ClevisBoreCut distance=13 mode=cut
+    endpart
+
+endassembly
+
+// ============================================================================
+// 2. ArticulatedArm
+// ============================================================================
+assembly name=ArticulatedArm
+
+    part name=LowerArmLeft material="Aluminium" color="#C4CDD5"
+        .rx = 90
+        .ry = @($lowerTiltDeg - 90)
+        .translate = (($basePivotX, -$lowerArmOffsetY, $basePivotZ))
+
+        sketch name=LowerLeftBody on=@PlaneVor(((0, 0, 1)), (0, 0, @(-$armW / 2)))
+            rect mode=plw point1=(-10, @(-$armH / 2)) length=@($lowerArmLen + 20) width=$armH filletradius=9.5
+            circle mode=cr centre=(0, 0) radius=@($boreDia / 2)
+            circle mode=cr centre=($lowerArmLen, 0) radius=@($boreDia / 2)
+        endsketch
+        extrude profile=#LowerLeftBody distance=$armW mode=add
+
+        sketch name=LowerLeftChannel on=@PlaneVor(((0, 0, 1)), (0, 0, @(-$armW / 2 + $armWeb)))
+            rect mode=plw point1=(16, @(-$armH / 2 + $armWall)) length=@($lowerArmLen - 32) width=@($armH - 2 * $armWall) filletradius=4.0
+        endsketch
+        extrude profile=#LowerLeftChannel distance=@($armW - $armWeb + 0.5) mode=cut
+    endpart
+
+    part name=LowerArmRight material="Aluminium" color="#C4CDD5"
+        .rx = 90
+        .ry = @($lowerTiltDeg - 90)
+        .translate = (($basePivotX, $lowerArmOffsetY, $basePivotZ))
+
+        sketch name=LowerRightBody on=@PlaneVor(((0, 0, 1)), (0, 0, @(-$armW / 2)))
+            rect mode=plw point1=(-10, @(-$armH / 2)) length=@($lowerArmLen + 20) width=$armH filletradius=9.5
+            circle mode=cr centre=(0, 0) radius=@($boreDia / 2)
+            circle mode=cr centre=($lowerArmLen, 0) radius=@($boreDia / 2)
+        endsketch
+        extrude profile=#LowerRightBody distance=$armW mode=add
+
+        sketch name=LowerRightChannel on=@PlaneVor(((0, 0, 1)), (0, 0, @(-$armW / 2 - 0.5)))
+            rect mode=plw point1=(16, @(-$armH / 2 + $armWall)) length=@($lowerArmLen - 32) width=@($armH - 2 * $armWall) filletradius=4.0
+        endsketch
+        extrude profile=#LowerRightChannel distance=@($armW - $armWeb + 0.5) mode=cut
+    endpart
+
+    part name=UpperArm material="Aluminium" color="#C4CDD5"
+        .rx = 90
+        .ry = @($upperTiltDeg - 90)
+        .translate = (($elbowX, 0, $elbowZ))
+
+        sketch name=UpperBody on=@PlaneVor(((0, 0, 1)), (0, 0, @(-$armW / 2)))
+            rect mode=plw point1=(-10, @(-$armH / 2)) length=@($upperArmLen + 20) width=$armH filletradius=9.5
+            circle mode=cr centre=(0, 0) radius=@($boreDia / 2)
+            circle mode=cr centre=($upperArmLen, 0) radius=@($boreDia / 2)
+        endsketch
+        extrude profile=#UpperBody distance=$armW mode=add
+
+        sketch name=UpperChannel on=@PlaneVor(((0, 0, 1)), (0, 0, @(-$armW / 2 + $armWeb)))
+            rect mode=plw point1=(16, @(-$armH / 2 + $armWall)) length=@($upperArmLen - 32) width=@($armH - 2 * $armWall) filletradius=4.0
+        endsketch
+        extrude profile=#UpperChannel distance=@($armW - $armWeb + 0.5) mode=cut
+    endpart
+
+    part name=KnurledFrictionCollar material="AnodizedAluminium" color="#8F9BA6"
+        .rx = -90
+        .translate = (($elbowX, -26.5, $elbowZ))
+
+        sketch name=CollarRingSketch
+            circle mode=cr centre=(0, 0) radius=13.0
+            circle mode=cr centre=(0, 0) radius=@($boreDia / 2)
+        endsketch
+        extrude profile=#CollarRingSketch distance=8.0 mode=add
+
+        sketch name=CollarKnurlSketch on=@PlaneVor(((0, 0, 1)), (0, 0, -0.5))
+            circle mode=cr centre=(13.3 * @CosDeg(($index - 1) * 20), 13.3 * @SinDeg(($index - 1) * 20)) radius=1.0 qty=18
+        endsketch
+        extrude profile=#CollarKnurlSketch distance=9.0 mode=cut
+    endpart
+
+endassembly
+
+// ============================================================================
+// 3. FoldedShade
+// ============================================================================
+assembly name=FoldedShade
+    .translate = (($wristX, 0, $wristZ))
+
+    part name=HoodBody material="PowderCoated" color="#6E8271"
+        .translate = (($hoodOffsetX, 0, $hoodOffsetZ))
+
+        params wallHoriz=@(($hoodBendR + $sheetThk) * @SinDeg($hoodWallAngle) + $hoodWallLen * @CosDeg($hoodWallAngle))
+        params topLen=@($hoodLen - 2 * $wallHoriz)
+        params topWid=@($hoodWid - 2 * $wallHoriz)
+
+        sketch name=TopRoofSketch
+            rect mode=2p point1=(@(-$topLen / 2), @(-$topWid / 2)) point2=(@($topLen / 2), @($topWid / 2))
+        endsketch
+        sheetmetal name=TopRoof profile=#TopRoofSketch thickness=$sheetThk density=2700
+
+        flange name=EndWallB parent=#TopRoof edge="faces.top[0].edges.left[0]" angle=$hoodWallAngle direction="down" length=$hoodWallLen radius=$hoodBendR
+        flange name=EndWallF parent=#TopRoof edge="faces.top[0].edges.right[0]" angle=$hoodWallAngle direction="down" length=$hoodWallLen radius=$hoodBendR
+        flange name=SideWallB parent=#TopRoof edge="faces.top[0].edges.back[0]" angle=$hoodWallAngle direction="down" length=$hoodWallLen radius=$hoodBendR
+        flange name=SideWallF parent=#TopRoof edge="faces.top[0].edges.front[0]" angle=$hoodWallAngle direction="down" length=$hoodWallLen radius=$hoodBendR
+
+        sketch name=VentSlots
+            rect mode=plw point1=(-4 + ($index - 2) * 18, -18) length=8 width=36 filletradius=3.5 qty=3
+        endsketch
+        extrude profile=#VentSlots distance=@(-$sheetThk) mode=cut panel=#TopRoof
+    endpart
+
+    part name=RearSwivelBracket material="PowderCoated" color="#5A6B5D"
+        .rx = 90
+
+        sketch name=SwivelEarLeftArm on=@PlaneVor(((0, 0, 1)), (0, 0, -10.5))
+            polygon pointlist=[(0, -9), (23.0, -9), (30.3, 9), (0, 9)]
+        endsketch
+        extrude profile=#SwivelEarLeftArm distance=4.0 mode=add
+
+        sketch name=SwivelEarLeftEye on=@PlaneVor(((0, 0, 1)), (0, 0, -10.5))
+            circle mode=cr centre=(0, 0) radius=10.0
+        endsketch
+        extrude profile=#SwivelEarLeftEye distance=4.0 mode=add
+
+        sketch name=SwivelEarRightArm on=@PlaneVor(((0, 0, 1)), (0, 0, 6.5))
+            polygon pointlist=[(0, -9), (23.0, -9), (30.3, 9), (0, 9)]
+        endsketch
+        extrude profile=#SwivelEarRightArm distance=4.0 mode=add
+
+        sketch name=SwivelEarRightEye on=@PlaneVor(((0, 0, 1)), (0, 0, 6.5))
+            circle mode=cr centre=(0, 0) radius=10.0
+        endsketch
+        extrude profile=#SwivelEarRightEye distance=4.0 mode=add
+
+        sketch name=SwivelSaddlePlate on=@PlaneVor(((0, 0, 1)), (0, 0, -18))
+            polygon pointlist=[(19.2, -10), (24.6, -10), (32.6, 10), (27.2, 10)]
+        endsketch
+        extrude profile=#SwivelSaddlePlate distance=36.0 mode=add
+
+        sketch name=SwivelBoreCut on=@PlaneVor(((0, 0, 1)), (0, 0, -11.0))
+            circle mode=cr centre=(0, 0) radius=@($boreDia / 2)
+        endsketch
+        extrude profile=#SwivelBoreCut distance=22.0 mode=cut
+    endpart
+
+endassembly
+
+// ============================================================================
+// 4. DiffuserAndHardware
+// ============================================================================
+assembly name=DiffuserAndHardware
+
+    part name=DiffuserLens material="FrostedGlass" color="#E2ECEA"
+        .translate = (@($wristX + $hoodOffsetX), 0, @($wristZ - 20.0))
+
+        sketch name=DiffuserOctagonSketch
+            polygon pointlist=[(73.5, -35.0), (73.5, 35.0), (60.0, 48.5), (-60.0, 48.5), (-73.5, 35.0), (-73.5, -35.0), (-60.0, -48.5), (60.0, -48.5)]
+        endsketch
+        extrude profile=#DiffuserOctagonSketch distance=5.0 mode=add
+    endpart
+
+    part name=LensRetainerFrame material="AnodizedAluminium" color="#2D3136"
+        .translate = (@($wristX + $hoodOffsetX), 0, @($wristZ - 21.5))
+
+        sketch name=RetainerFrameSketch
+            polygon pointlist=[(76.4, -35.2), (76.4, 35.2), (60.2, 51.4), (-60.2, 51.4), (-76.4, 35.2), (-76.4, -35.2), (-60.2, -51.4), (60.2, -51.4)]
+            rect mode=2p point1=(-63, -38) point2=(63, 38) filletradius=6.0
+        endsketch
+        extrude profile=#RetainerFrameSketch distance=1.5 mode=add
+    endpart
+
+    part name=BaseThumbscrew material="Brass"
+        .rx = -90
+        .translate = (($basePivotX, -21.0, $basePivotZ))
+
+        sketch name=BaseCapSketch
+            circle mode=cr centre=(0, 0) radius=7.0
+        endsketch
+        extrude profile=#BaseCapSketch distance=2.5 mode=add
+
+        sketch name=BasePinSketch on=@PlaneVor(((0, 0, 1)), (0, 0, 2.0))
+            circle mode=cr centre=(0, 0) radius=@($pinDia / 2)
+        endsketch
+        extrude profile=#BasePinSketch distance=38.0 mode=add
+
+        sketch name=BaseCollarSketch on=@PlaneVor(((0, 0, 1)), (0, 0, 39.5))
+            circle mode=cr centre=(0, 0) radius=7.5
+        endsketch
+        extrude profile=#BaseCollarSketch distance=3.0 mode=add
+
+        sketch name=BaseHeadSketch on=@PlaneVor(((0, 0, 1)), (0, 0, 42.5))
+            circle mode=cr centre=(0, 0) radius=11.0
+        endsketch
+        extrude profile=#BaseHeadSketch distance=9.0 mode=add
+
+        sketch name=BaseHeadFlutes on=@PlaneVor(((0, 0, 1)), (0, 0, 42.0))
+            circle mode=cr centre=(11.3 * @CosDeg(($index - 1) * 30), 11.3 * @SinDeg(($index - 1) * 30)) radius=1.2 qty=12
+        endsketch
+        extrude profile=#BaseHeadFlutes distance=10.0 mode=cut
+    endpart
+
+    part name=ElbowThumbscrew material="Brass"
+        .rx = -90
+        .translate = (($elbowX, -29.0, $elbowZ))
+
+        sketch name=ElbowCapSketch
+            circle mode=cr centre=(0, 0) radius=7.5
+        endsketch
+        extrude profile=#ElbowCapSketch distance=2.5 mode=add
+
+        sketch name=ElbowPinSketch on=@PlaneVor(((0, 0, 1)), (0, 0, 2.0))
+            circle mode=cr centre=(0, 0) radius=@($pinDia / 2)
+        endsketch
+        extrude profile=#ElbowPinSketch distance=46.0 mode=add
+
+        sketch name=ElbowCollarSketch on=@PlaneVor(((0, 0, 1)), (0, 0, 47.5))
+            circle mode=cr centre=(0, 0) radius=7.5
+        endsketch
+        extrude profile=#ElbowCollarSketch distance=3.0 mode=add
+
+        sketch name=ElbowHeadSketch on=@PlaneVor(((0, 0, 1)), (0, 0, 50.5))
+            circle mode=cr centre=(0, 0) radius=11.0
+        endsketch
+        extrude profile=#ElbowHeadSketch distance=9.0 mode=add
+
+        sketch name=ElbowHeadFlutes on=@PlaneVor(((0, 0, 1)), (0, 0, 50.0))
+            circle mode=cr centre=(11.3 * @CosDeg(($index - 1) * 30), 11.3 * @SinDeg(($index - 1) * 30)) radius=1.2 qty=12
+        endsketch
+        extrude profile=#ElbowHeadFlutes distance=10.0 mode=cut
+    endpart
+
+    part name=ShadeThumbscrew material="Brass"
+        .rx = -90
+        .translate = (($wristX, -13.0, $wristZ))
+
+        sketch name=ShadeCapSketch
+            circle mode=cr centre=(0, 0) radius=6.5
+        endsketch
+        extrude profile=#ShadeCapSketch distance=2.5 mode=add
+
+        sketch name=ShadePinSketch on=@PlaneVor(((0, 0, 1)), (0, 0, 2.0))
+            circle mode=cr centre=(0, 0) radius=@($pinDia / 2)
+        endsketch
+        extrude profile=#ShadePinSketch distance=22.0 mode=add
+
+        sketch name=ShadeCollarSketch on=@PlaneVor(((0, 0, 1)), (0, 0, 23.5))
+            circle mode=cr centre=(0, 0) radius=7.0
+        endsketch
+        extrude profile=#ShadeCollarSketch distance=2.5 mode=add
+
+        sketch name=ShadeHeadSketch on=@PlaneVor(((0, 0, 1)), (0, 0, 26.0))
+            circle mode=cr centre=(0, 0) radius=9.0
+        endsketch
+        extrude profile=#ShadeHeadSketch distance=7.5 mode=add
+
+        sketch name=ShadeHeadFlutes on=@PlaneVor(((0, 0, 1)), (0, 0, 25.5))
+            circle mode=cr centre=(9.3 * @CosDeg(($index - 1) * 30), 9.3 * @SinDeg(($index - 1) * 30)) radius=1.0 qty=12
+        endsketch
+        extrude profile=#ShadeHeadFlutes distance=8.5 mode=cut
+    endpart
+
+endassembly
