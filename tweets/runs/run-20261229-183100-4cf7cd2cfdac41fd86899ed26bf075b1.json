@@ -4,31 +4,61 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261229-183100-4cf7cd2cfdac41fd86899ed26bf075b1",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-29T18:31:00.1606428+00:00",
   "startedAt": "2026-12-29T18:38:06.8715023+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-29T18:38:06.976629+00:00",
+  "finishedAt": "2026-12-29T18:44:42.0576717+00:00",
+  "updatedAt": "2026-12-29T18:44:42.0795715+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
   "candidatesRead": 0,
   "candidatesConsidered": 0,
   "selectedSourceId": "2137690661793260004",
-  "selectionReason": "",
+  "selectionReason": "Active X discussion (22 likes, 6 reposts, 5 replies, 2 quotes) on step-by-step agentic parametric CAD with geometry measurement, printability checks, and STEP/STL/DXF export. Adds a practical 3D-printable consumer product design to balance the predominantly industrial recent proposals.",
   "bundledSamplesChecked": 0,
   "gallerySamplesChecked": 0,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
+  "sampleSelectionReason": "Distinct from bundled samples and prior consumer proposals\u2014a multi-layer e-paper reader case and a grid-base drawer organizer\u2014by modeling a print-oriented desk-edge clamp mechanism with threaded-style adjuster clearance and cable management.",
+  "hashtags": [
+    {
+      "tag": "#AgenticAI",
+      "sourceIds": [
+        "2137550981332426841"
+      ],
+      "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2137550981332426841"
+      ],
+      "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#NoraVector",
+      "sourceIds": [
+        "2137550981332426841"
+      ],
+      "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "proposalIds": [
+    "x-2137690661793260004"
+  ],
   "readsReserved": 0,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 5,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 0.486127200,
+  "admittedAt": "2026-12-29T18:38:07.0867491+00:00",
+  "admissionDay": "2026-12-30",
   "failure": ""
 }
