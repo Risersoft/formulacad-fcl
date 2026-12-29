@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gc-13c685872eb48f6d0d48f986a6cb5a78",
-  "currentRevision": 2,
-  "revisionHash": "017d7093d529d6f49789ab75043e3425d723ea8f2d900ce3152948d8ae3fae06",
+  "currentRevision": 3,
+  "revisionHash": "4471708dca7b74565ca933e431837f8143716aea0c22c6f0936ec1d2fe833a64",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed the current Parametric Vertical Toggle Clamp Assembly preview, FCL parameters, caption and links.",
       "reviewedAt": "2026-12-28T04:39:06.3285142+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "4471708dca7b74565ca933e431837f8143716aea0c22c6f0936ec1d2fe833a64",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Vertical Toggle Clamp Assembly.",
+      "reviewedAt": "2026-12-29T06:28:15.7024532+00:00"
     }
   ],
   "approval": null,

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gc-d1949feb8932890f70febb35fd3f5db7",
-  "currentRevision": 2,
-  "revisionHash": "08a3cd85254814b7d9ebe527c704fde7175f19a23275a493c9f4985bd58f6b06",
+  "currentRevision": 3,
+  "revisionHash": "75781d7aa23acae1a02ea5fac8be2c20c99456e9cf75dc02b511a21856a79ea6",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed the current Parametric Hinged Tri-Clover Sanitary Clamp Assembly preview, FCL parameters, caption and links.",
       "reviewedAt": "2026-12-28T04:39:06.3296595+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "75781d7aa23acae1a02ea5fac8be2c20c99456e9cf75dc02b511a21856a79ea6",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Hinged Tri-Clover Sanitary Clamp Assembly.",
+      "reviewedAt": "2026-12-29T06:28:16.5430267+00:00"
     }
   ],
   "approval": null,

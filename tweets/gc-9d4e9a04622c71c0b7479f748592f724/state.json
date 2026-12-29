@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gc-9d4e9a04622c71c0b7479f748592f724",
-  "currentRevision": 2,
-  "revisionHash": "2c2682c19a42411296c44dc286dcc5293c4445add85b66733d7a89114900686c",
+  "currentRevision": 3,
+  "revisionHash": "4d7576a707a8f0712c892beb6843dd1e81fcf03fc2db82af9d6aeea9a14da759",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed the current Parametric Scotch Yoke Reciprocating Mechanism preview, FCL parameters, caption and links.",
       "reviewedAt": "2026-12-28T04:39:06.3290881+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "4d7576a707a8f0712c892beb6843dd1e81fcf03fc2db82af9d6aeea9a14da759",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Scotch Yoke Reciprocating Mechanism.",
+      "reviewedAt": "2026-12-29T06:28:14.805794+00:00"
     }
   ],
   "approval": null,

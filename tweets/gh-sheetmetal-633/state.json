@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gh-sheetmetal-633",
-  "currentRevision": 2,
-  "revisionHash": "f338040f12bc818e7ff035ab49523c2318a7145a140d80c85a658f4d9f5dd653",
+  "currentRevision": 3,
+  "revisionHash": "fec1b1de51afd4411ffc2165c0325113ce768f387e57bfa5ac19042686ad1b64",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed the current Two-Bend Cable Guard preview, FCL parameters, caption and links.",
       "reviewedAt": "2026-12-28T04:39:06.345361+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "fec1b1de51afd4411ffc2165c0325113ce768f387e57bfa5ac19042686ad1b64",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Two-Bend Cable Guard.",
+      "reviewedAt": "2026-12-29T06:28:13.0353546+00:00"
     }
   ],
   "approval": null,

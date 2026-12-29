@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gc-e8ffb9b11f660c2c9e3b8550d2837ed2",
-  "currentRevision": 2,
-  "revisionHash": "6b898e96bed99f6c599f6a122f51eb69003e3a837a8031d0091906269841c04a",
+  "currentRevision": 3,
+  "revisionHash": "681070027136442b885648692d30eeca2988cfe1d60c9c1e5e12815ccbb38dfa",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed the current C-Clamp Frame and Spindle Layout preview, FCL parameters, caption and links.",
       "reviewedAt": "2026-12-28T04:39:06.331349+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "681070027136442b885648692d30eeca2988cfe1d60c9c1e5e12815ccbb38dfa",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for C-Clamp Frame and Spindle Layout.",
+      "reviewedAt": "2026-12-29T06:28:18.2680062+00:00"
     }
   ],
   "approval": null,

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gc-de4df86b83ecd490e5f779ca32a090d3",
-  "currentRevision": 2,
-  "revisionHash": "c58b35aaf93e8ea4c1c6b266421b1d573902d8d0fb6c18c31c544954d8d96c41",
+  "currentRevision": 3,
+  "revisionHash": "b5b58175eb588732fb876a4948ded2fc45eb34d229c9a598a19a245753ac43a8",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -20,6 +20,14 @@
       "decision": "accepted",
       "comment": "Reviewed the current Parametric Clevis-and-Tongue Hinge Pin Joint Assembly preview, FCL parameters, caption and links.",
       "reviewedAt": "2026-12-28T04:39:06.3307676+00:00"
+    },
+    {
+      "revision": 3,
+      "revisionHash": "b5b58175eb588732fb876a4948ded2fc45eb34d229c9a598a19a245753ac43a8",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Clevis-and-Tongue Hinge Pin Joint Assembly.",
+      "reviewedAt": "2026-12-29T06:28:17.409521+00:00"
     }
   ],
   "approval": null,
