@@ -1,0 +1,325 @@
+#Env Assembly
+
+// Flat-Pack Knock-Down Console Table Assembly
+// Visual layout and assembly-guide study only; structural load and fastener torque ratings are outside scope.
+
+param table_length:number=1200 input=true name="Table Length" group="Dimensions" unit="mm" min=900 max=1400 step=10
+param table_height:number=780 input=true name="Table Height" group="Dimensions" unit="mm" min=720 max=850 step=10
+param table_depth:number=350 input=true name="Table Depth" group="Dimensions" unit="mm" min=280 max=450 step=10
+param explosion_offset:number=0 input=true name="Explosion Offset" group="Assembly View" unit="mm" min=0 max=250 step=10
+
+// Core structural & panel dimensions
+params top_thk=24, plate_thk=6, leg_size=30, stretcher_size=25
+params top_overhang_x=30, top_overhang_y=20
+params leg_len=@($table_height - $top_thk - $plate_thk)
+params leg_x=@($table_length / 2 - $top_overhang_x - $leg_size / 2)
+params leg_y=@($table_depth / 2 - $top_overhang_y - $leg_size / 2)
+params stretcher_span=@(2 * ($leg_x - $leg_size / 2))
+params end_tie_span=@(2 * ($leg_y - $leg_size / 2))
+params shelf_z=@Round($table_height * 0.25, 0)
+
+// Slatted lower shelf layout
+params slat_wid=50, slat_thk=18, slat_end_gap=15, slat_target_pitch=72
+params slat_len=@(2 * $leg_y + $stretcher_size)
+params slat_zone=@($stretcher_span - 2 * $slat_end_gap)
+params slat_count=@(@Floor(($slat_zone - $slat_wid) / $slat_target_pitch) + 1)
+params slat_pitch=@(($slat_zone - $slat_wid) / ($slat_count - 1))
+params slat_start_x=@(-$slat_zone / 2 + $slat_wid / 2)
+
+// Frame-to-top joint hardware & hole layout (relative to each leg center)
+params dowel_d=8, dowel_len=20
+params cam_d=15, cam_h=12, cam_depth=14
+params fast_d=6.5, bolt_shank_d=6, bolt_head_d=12, bolt_head_h=4, bolt_len=22
+params plate_inboard=60, plate_outboard=20, plate_y_pad=25
+params fast_dx=30, fast_dy=14, dowel_dy=26, cam_dx=52, cam_stud_dx=38
+
+// Step-ordered explosion offsets
+params exp_frame=@($explosion_offset * 0.5)
+params exp_stretcher=@($explosion_offset * 0.4)
+params exp_shelf=@($explosion_offset * 0.6)
+params exp_dowel=@($explosion_offset * 0.8)
+params exp_cam=@($explosion_offset * 1.1)
+params exp_top=@($explosion_offset * 1.5)
+params exp_fast=@($explosion_offset * 0.7)
+
+// 1. Left Steel Leg End-Frame
+assembly name=EndFrame_L
+    .translate = ((-$leg_x - $exp_frame, 0, 0))
+
+    child name=Leg_LF key="EN.SHS30X2" span=$leg_len
+        .translate = ((0, -$leg_y, 0))
+
+    child name=Leg_LR key="EN.SHS30X2" span=$leg_len
+        .translate = ((0, $leg_y, 0))
+
+    child name=EndTie_L key="EN.RHS40X20X2" span=$end_tie_span
+        .rx = -90
+        .translate = ((0, -$end_tie_span / 2, $shelf_z - 7.5))
+
+    part name=TopBracket_L material="PowderCoated" color="#2E363F"
+        .translate = ((0, 0, $leg_len))
+
+        sketch name=bracket_l_sketch
+            rect mode=2p p1=(-$plate_outboard, -$leg_y - $plate_y_pad) p2=($plate_inboard, $leg_y + $plate_y_pad) filletradius=3
+            circle mode=cr c=(0, -$leg_y + $dowel_dy) r=@($dowel_d / 2 + 0.1)
+            circle mode=cr c=(0, $leg_y - $dowel_dy) r=@($dowel_d / 2 + 0.1)
+            circle mode=cr c=($fast_dx, -$leg_y - $fast_dy) r=@($fast_d / 2)
+            circle mode=cr c=($fast_dx, -$leg_y + $fast_dy) r=@($fast_d / 2)
+            circle mode=cr c=($fast_dx, $leg_y - $fast_dy) r=@($fast_d / 2)
+            circle mode=cr c=($fast_dx, $leg_y + $fast_dy) r=@($fast_d / 2)
+            circle mode=cr c=($cam_stud_dx, -$leg_y) r=3.5
+            circle mode=cr c=($cam_stud_dx, $leg_y) r=3.5
+        endsketch
+
+        extrude profile=#bracket_l_sketch distance=$plate_thk mode=add
+    endpart
+endassembly
+
+// 2. Right Steel Leg End-Frame
+assembly name=EndFrame_R
+    .translate = (($leg_x + $exp_frame, 0, 0))
+
+    child name=Leg_RF key="EN.SHS30X2" span=$leg_len
+        .translate = ((0, -$leg_y, 0))
+
+    child name=Leg_RR key="EN.SHS30X2" span=$leg_len
+        .translate = ((0, $leg_y, 0))
+
+    child name=EndTie_R key="EN.RHS40X20X2" span=$end_tie_span
+        .rx = -90
+        .translate = ((0, -$end_tie_span / 2, $shelf_z - 7.5))
+
+    part name=TopBracket_R material="PowderCoated" color="#2E363F"
+        .translate = ((0, 0, $leg_len))
+
+        sketch name=bracket_r_sketch
+            rect mode=2p p1=(-$plate_inboard, -$leg_y - $plate_y_pad) p2=($plate_outboard, $leg_y + $plate_y_pad) filletradius=3
+            circle mode=cr c=(0, -$leg_y + $dowel_dy) r=@($dowel_d / 2 + 0.1)
+            circle mode=cr c=(0, $leg_y - $dowel_dy) r=@($dowel_d / 2 + 0.1)
+            circle mode=cr c=(-$fast_dx, -$leg_y - $fast_dy) r=@($fast_d / 2)
+            circle mode=cr c=(-$fast_dx, -$leg_y + $fast_dy) r=@($fast_d / 2)
+            circle mode=cr c=(-$fast_dx, $leg_y - $fast_dy) r=@($fast_d / 2)
+            circle mode=cr c=(-$fast_dx, $leg_y + $fast_dy) r=@($fast_d / 2)
+            circle mode=cr c=(-$cam_stud_dx, -$leg_y) r=3.5
+            circle mode=cr c=(-$cam_stud_dx, $leg_y) r=3.5
+        endsketch
+
+        extrude profile=#bracket_r_sketch distance=$plate_thk mode=add
+    endpart
+endassembly
+
+// 3. Longitudinal Cross-Stretchers
+child name=Stretcher_Front key="EN.SHS25X2" span=$stretcher_span
+    .ry = 90
+    .translate = ((-$stretcher_span / 2, -$leg_y - $exp_stretcher, $shelf_z))
+
+child name=Stretcher_Rear key="EN.SHS25X2" span=$stretcher_span
+    .ry = 90
+    .translate = ((-$stretcher_span / 2, $leg_y + $exp_stretcher, $shelf_z))
+
+// 4. Slatted Birch-Plywood Lower Shelf
+assembly name=ShelfSlats
+    .translate = ((0, 0, $shelf_z + $stretcher_size / 2 + $exp_shelf))
+
+    part name=ShelfSlat qty=$slat_count material="Plywood"
+        .translate = (($slat_start_x + ($index - 1) * $slat_pitch, 0, 0))
+
+        sketch name=slat_sketch
+            rect mode=2p p1=(-$slat_wid / 2, -$slat_len / 2) p2=($slat_wid / 2, $slat_len / 2) filletradius=2
+            circle mode=cr c=(0, -$leg_y) r=2.75
+            circle mode=cr c=(0, $leg_y) r=2.75
+        endsketch
+
+        extrude profile=#slat_sketch distance=$slat_thk mode=add
+    endpart
+endassembly
+
+// 5. Dowel Pins (IS.RD8 x 20 mm)
+assembly name=Dowels_L
+    .translate = ((-$leg_x - $exp_frame, 0, $leg_len + $exp_dowel))
+
+    child name=Dowel_LF key="IS.RD8" span=$dowel_len
+        .translate = ((0, -$leg_y + $dowel_dy, 0))
+
+    child name=Dowel_LR key="IS.RD8" span=$dowel_len
+        .translate = ((0, $leg_y - $dowel_dy, 0))
+endassembly
+
+assembly name=Dowels_R
+    .translate = (($leg_x + $exp_frame, 0, $leg_len + $exp_dowel))
+
+    child name=Dowel_RF key="IS.RD8" span=$dowel_len
+        .translate = ((0, -$leg_y + $dowel_dy, 0))
+
+    child name=Dowel_RR key="IS.RD8" span=$dowel_len
+        .translate = ((0, $leg_y - $dowel_dy, 0))
+endassembly
+
+// 6. Cam-Lock Housings
+assembly name=CamLocks_L
+    .translate = ((-$leg_x - $exp_frame, 0, $leg_len + $plate_thk + $exp_cam))
+
+    part name=CamLock_LF material="Brass"
+        .translate = (($cam_dx, -$leg_y, 0))
+        cylinder r=@($cam_d / 2) height=$cam_h
+    endpart
+
+    part name=CamLock_LR material="Brass"
+        .translate = (($cam_dx, $leg_y, 0))
+        cylinder r=@($cam_d / 2) height=$cam_h
+    endpart
+endassembly
+
+assembly name=CamLocks_R
+    .translate = (($leg_x + $exp_frame, 0, $leg_len + $plate_thk + $exp_cam))
+
+    part name=CamLock_RF material="Brass"
+        .translate = ((-$cam_dx, -$leg_y, 0))
+        cylinder r=@($cam_d / 2) height=$cam_h
+    endpart
+
+    part name=CamLock_RR material="Brass"
+        .translate = ((-$cam_dx, $leg_y, 0))
+        cylinder r=@($cam_d / 2) height=$cam_h
+    endpart
+endassembly
+
+// 7. Frame-to-Top Fasteners
+assembly name=TopFasteners_L
+    .translate = ((-$leg_x - $exp_frame, 0, $leg_len - $bolt_head_h - $exp_fast))
+
+    part name=Bolt_LF qty=2 material="StainlessSteel"
+        .translate = (($fast_dx, -$leg_y + (-1 + 2 * ($index - 1)) * $fast_dy, 0))
+
+        sketch name=head_lf
+            circle mode=cr c=(0, 0) r=@($bolt_head_d / 2)
+        endsketch
+        extrude profile=#head_lf distance=$bolt_head_h mode=add
+
+        sketch name=shank_lf
+            circle mode=cr c=(0, 0) r=@($bolt_shank_d / 2)
+        endsketch
+        extrude profile=#shank_lf distance=$bolt_len mode=add
+    endpart
+
+    part name=Bolt_LR qty=2 material="StainlessSteel"
+        .translate = (($fast_dx, $leg_y + (-1 + 2 * ($index - 1)) * $fast_dy, 0))
+
+        sketch name=head_lr
+            circle mode=cr c=(0, 0) r=@($bolt_head_d / 2)
+        endsketch
+        extrude profile=#head_lr distance=$bolt_head_h mode=add
+
+        sketch name=shank_lr
+            circle mode=cr c=(0, 0) r=@($bolt_shank_d / 2)
+        endsketch
+        extrude profile=#shank_lr distance=$bolt_len mode=add
+    endpart
+endassembly
+
+assembly name=TopFasteners_R
+    .translate = (($leg_x + $exp_frame, 0, $leg_len - $bolt_head_h - $exp_fast))
+
+    part name=Bolt_RF qty=2 material="StainlessSteel"
+        .translate = ((-$fast_dx, -$leg_y + (-1 + 2 * ($index - 1)) * $fast_dy, 0))
+
+        sketch name=head_rf
+            circle mode=cr c=(0, 0) r=@($bolt_head_d / 2)
+        endsketch
+        extrude profile=#head_rf distance=$bolt_head_h mode=add
+
+        sketch name=shank_rf
+            circle mode=cr c=(0, 0) r=@($bolt_shank_d / 2)
+        endsketch
+        extrude profile=#shank_rf distance=$bolt_len mode=add
+    endpart
+
+    part name=Bolt_RR qty=2 material="StainlessSteel"
+        .translate = ((-$fast_dx, $leg_y + (-1 + 2 * ($index - 1)) * $fast_dy, 0))
+
+        sketch name=head_rr
+            circle mode=cr c=(0, 0) r=@($bolt_head_d / 2)
+        endsketch
+        extrude profile=#head_rr distance=$bolt_head_h mode=add
+
+        sketch name=shank_rr
+            circle mode=cr c=(0, 0) r=@($bolt_shank_d / 2)
+        endsketch
+        extrude profile=#shank_rr distance=$bolt_len mode=add
+    endpart
+endassembly
+
+// 8. Birch-Plywood Tabletop with Underside Cam-Lock Pockets, Dowel Bores, and Screw Pilot Holes
+part name=TopPanel material="Plywood"
+    .translate = ((0, 0, $table_height - $top_thk + $exp_top))
+
+    sketch name=top_outline
+        rect mode=2p p1=(-$table_length / 2, -$table_depth / 2) p2=($table_length / 2, $table_depth / 2) filletradius=6
+    endsketch
+    extrude profile=#top_outline distance=$top_thk mode=add
+
+    sketch name=underside_cam_pockets
+        circle mode=cr c=(-$leg_x + $cam_dx, -$leg_y) r=@($cam_d / 2)
+        circle mode=cr c=(-$leg_x + $cam_dx, $leg_y) r=@($cam_d / 2)
+        circle mode=cr c=($leg_x - $cam_dx, -$leg_y) r=@($cam_d / 2)
+        circle mode=cr c=($leg_x - $cam_dx, $leg_y) r=@($cam_d / 2)
+    endsketch
+    extrude profile=#underside_cam_pockets distance=$cam_depth mode=cut
+
+    sketch name=underside_cam_channels
+        rect mode=2p p1=(-$leg_x + $cam_stud_dx - 3.5, -$leg_y - 3.5) p2=(-$leg_x + $cam_dx, -$leg_y + 3.5)
+        rect mode=2p p1=(-$leg_x + $cam_stud_dx - 3.5, $leg_y - 3.5) p2=(-$leg_x + $cam_dx, $leg_y + 3.5)
+        rect mode=2p p1=($leg_x - $cam_dx, -$leg_y - 3.5) p2=($leg_x - $cam_stud_dx + 3.5, -$leg_y + 3.5)
+        rect mode=2p p1=($leg_x - $cam_dx, $leg_y - 3.5) p2=($leg_x - $cam_stud_dx + 3.5, $leg_y + 3.5)
+    endsketch
+    extrude profile=#underside_cam_channels distance=10 mode=cut
+
+    sketch name=underside_dowels_and_fasteners
+        circle mode=cr c=(-$leg_x, -$leg_y + $dowel_dy) r=@($dowel_d / 2 + 0.1)
+        circle mode=cr c=(-$leg_x, $leg_y - $dowel_dy) r=@($dowel_d / 2 + 0.1)
+        circle mode=cr c=($leg_x, -$leg_y + $dowel_dy) r=@($dowel_d / 2 + 0.1)
+        circle mode=cr c=($leg_x, $leg_y - $dowel_dy) r=@($dowel_d / 2 + 0.1)
+        circle mode=cr c=(-$leg_x + $fast_dx, -$leg_y - $fast_dy) r=2.5
+        circle mode=cr c=(-$leg_x + $fast_dx, -$leg_y + $fast_dy) r=2.5
+        circle mode=cr c=(-$leg_x + $fast_dx, $leg_y - $fast_dy) r=2.5
+        circle mode=cr c=(-$leg_x + $fast_dx, $leg_y + $fast_dy) r=2.5
+        circle mode=cr c=($leg_x - $fast_dx, -$leg_y - $fast_dy) r=2.5
+        circle mode=cr c=($leg_x - $fast_dx, -$leg_y + $fast_dy) r=2.5
+        circle mode=cr c=($leg_x - $fast_dx, $leg_y - $fast_dy) r=2.5
+        circle mode=cr c=($leg_x - $fast_dx, $leg_y + $fast_dy) r=2.5
+    endsketch
+    extrude profile=#underside_dowels_and_fasteners distance=14 mode=cut
+endpart
+
+// @pres step name=ExplodeTopAndHardware mode=parallel
+// @pres explode target=#Model.TopPanel direction=((0,0,1)) distance=140 duration=2
+// @pres explode target=#Model.CamLocks_L direction=((0,0,1)) distance=95 duration=2
+// @pres explode target=#Model.CamLocks_R direction=((0,0,1)) distance=95 duration=2
+// @pres explode target=#Model.Dowels_L direction=((0,0,1)) distance=60 duration=2
+// @pres explode target=#Model.Dowels_R direction=((0,0,1)) distance=60 duration=2
+// @pres explode target=#Model.TopFasteners_L direction=((0,0,-1)) distance=65 duration=2
+// @pres explode target=#Model.TopFasteners_R direction=((0,0,-1)) distance=65 duration=2
+// @pres endstep
+// @pres step name=ExplodeShelfAndFrame mode=parallel
+// @pres explode target=#Model.ShelfSlats direction=((0,0,1)) distance=65 duration=1.5
+// @pres explode target=#Model.Stretcher_Front direction=((0,-1,0)) distance=45 duration=1.5
+// @pres explode target=#Model.Stretcher_Rear direction=((0,1,0)) distance=45 duration=1.5
+// @pres explode target=#Model.EndFrame_L direction=((-1,0,0)) distance=55 duration=1.5
+// @pres explode target=#Model.EndFrame_R direction=((1,0,0)) distance=55 duration=1.5
+// @pres endstep
+// @pres step name=AssembleFrameAndShelf mode=parallel
+// @pres explode target=#Model.EndFrame_L direction=((1,0,0)) distance=55 duration=1.5
+// @pres explode target=#Model.EndFrame_R direction=((-1,0,0)) distance=55 duration=1.5
+// @pres explode target=#Model.Stretcher_Front direction=((0,1,0)) distance=45 duration=1.5
+// @pres explode target=#Model.Stretcher_Rear direction=((0,-1,0)) distance=45 duration=1.5
+// @pres explode target=#Model.ShelfSlats direction=((0,0,-1)) distance=65 duration=1.5
+// @pres endstep
+// @pres step name=AssembleTopAndHardware mode=parallel
+// @pres explode target=#Model.TopFasteners_L direction=((0,0,1)) distance=65 duration=2
+// @pres explode target=#Model.TopFasteners_R direction=((0,0,1)) distance=65 duration=2
+// @pres explode target=#Model.Dowels_L direction=((0,0,-1)) distance=60 duration=2
+// @pres explode target=#Model.Dowels_R direction=((0,0,-1)) distance=60 duration=2
+// @pres explode target=#Model.CamLocks_L direction=((0,0,-1)) distance=95 duration=2
+// @pres explode target=#Model.CamLocks_R direction=((0,0,-1)) distance=95 duration=2
+// @pres explode target=#Model.TopPanel direction=((0,0,-1)) distance=140 duration=2
+// @pres endstep

@@ -1,0 +1,35 @@
+#Env Pres
+#refer "x-2137300568351580360-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=ExplodeTopAndHardware mode=parallel
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.TopPanel direction=((0,0,1)) distance=140 duration=2
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.CamLocks_L direction=((0,0,1)) distance=95 duration=2
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.CamLocks_R direction=((0,0,1)) distance=95 duration=2
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.Dowels_L direction=((0,0,1)) distance=60 duration=2
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.Dowels_R direction=((0,0,1)) distance=60 duration=2
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.TopFasteners_L direction=((0,0,-1)) distance=65 duration=2
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.TopFasteners_R direction=((0,0,-1)) distance=65 duration=2
+endstep
+step name=ExplodeShelfAndFrame mode=parallel
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.ShelfSlats direction=((0,0,1)) distance=65 duration=1.5
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.Stretcher_Front direction=((0,-1,0)) distance=45 duration=1.5
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.Stretcher_Rear direction=((0,1,0)) distance=45 duration=1.5
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.EndFrame_L direction=((-1,0,0)) distance=55 duration=1.5
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.EndFrame_R direction=((1,0,0)) distance=55 duration=1.5
+endstep
+step name=AssembleFrameAndShelf mode=parallel
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.EndFrame_L direction=((1,0,0)) distance=55 duration=1.5
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.EndFrame_R direction=((-1,0,0)) distance=55 duration=1.5
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.Stretcher_Front direction=((0,1,0)) distance=45 duration=1.5
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.Stretcher_Rear direction=((0,-1,0)) distance=45 duration=1.5
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.ShelfSlats direction=((0,0,-1)) distance=65 duration=1.5
+endstep
+step name=AssembleTopAndHardware mode=parallel
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.TopFasteners_L direction=((0,0,1)) distance=65 duration=2
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.TopFasteners_R direction=((0,0,1)) distance=65 duration=2
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.Dowels_L direction=((0,0,-1)) distance=60 duration=2
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.Dowels_R direction=((0,0,-1)) distance=60 duration=2
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.CamLocks_L direction=((0,0,-1)) distance=95 duration=2
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.CamLocks_R direction=((0,0,-1)) distance=95 duration=2
+explode target=#ParametricKnockDownConsoleTableAndAssemblyGuide.TopPanel direction=((0,0,-1)) distance=140 duration=2
+endstep

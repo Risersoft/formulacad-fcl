@@ -1,1 +1,105 @@
-{}
+{
+  "x-2137300568351580360": {
+    "capabilities": [
+      "Multi-component",
+      "Formulas",
+      "Sketch"
+    ],
+    "previewPending": true,
+    "context": {
+      "sourceUrl": "https://x.com/i/web/status/2137300568351580360",
+      "source": {
+        "provider": "X",
+        "id": "2137300568351580360",
+        "text": "Your agents are running wild. Have them explain what they\u0027re doing with an IKEA-style assembly guide. https://t.co/8JXD94iVWN",
+        "query": "(\u0022code-first CAD\u0022 OR CadQuery OR build123d) (drawing OR \u0022sheet metal\u0022)",
+        "retrievedAt": "2026-12-29T18:32:47.0950531+00:00",
+        "createdAt": "2026-12-27T21:32:19+00:00",
+        "likes": 112,
+        "reposts": 12,
+        "replies": 3,
+        "quotes": 1,
+        "metricsAvailable": true
+      },
+      "selection": {
+        "series": "furniture",
+        "sampleIdentity": "",
+        "sampleReason": "No bundled sample models flat-pack knock-down furniture with an exploded assembly guide, and prior furniture proposals focused on a steel-and-hardwood drawer workbench, a pantry cabinet, and a rolling tool cabinet rather than a cam-and-dowel console table with an associative step-exploded drawing.",
+        "name": "Parametric Knock-Down Console Table and Assembly Guide",
+        "sourceId": "2137300568351580360",
+        "reason": "High public engagement within X (112 likes, 12 reposts, 3 replies, 1 quote; higher-liked post 2137120456121409974 was skipped because it contains only a bare URL with no engineering topic). Directly invites an IKEA-style assembly guide demonstration, letting FormulaCAD showcase multi-component furniture assembly, knock-down joint geometry, formula-driven sizing, and an associative exploded-view drawing sheet while adding furniture variety missing from recent machinery-heavy proposals.",
+        "cadIdea": "Design a multi-component Assembly of a flat-pack knock-down console table pairing a birch-plywood top and slatted lower shelf with a powder-coated steel leg frame and two cross-stretchers. Include dowel pins, cam-lock pocket cutouts, and fastener clearance holes at the frame-to-top joints, plus an explosion_offset parameter and an associative exploded-view 2D assembly drawing with step-ordered part alignment and overall envelope dimensions. Varying table_length (900 to 1400 mm) and table_height (720 to 850 mm) updates the leg lengths, stretcher span, and lower slat count via formulas. Visual layout and assembly-guide study only; structural load and fastener torque ratings are outside scope.",
+        "environment": "Assembly"
+      },
+      "hashtags": [
+        {
+          "tag": "#AgenticAI",
+          "sourceIds": [
+            "2137550981332426841"
+          ],
+          "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        },
+        {
+          "tag": "#CAD",
+          "sourceIds": [
+            "2137550981332426841"
+          ],
+          "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        },
+        {
+          "tag": "#NoraVector",
+          "sourceIds": [
+            "2137550981332426841"
+          ],
+          "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0
+        }
+      ],
+      "previewFailure": ""
+    },
+    "existingSample": null,
+    "version": 1,
+    "id": "x-2137300568351580360",
+    "revision": 1,
+    "sourceId": "2137300568351580360",
+    "text": "",
+    "notes": "",
+    "sample": {
+      "presentation": "Samples/FCL/x-2137300568351580360-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Knock-Down Console Table and Assembly Guide",
+      "description": "Design a multi-component Assembly of a flat-pack knock-down console table pairing a birch-plywood top and slatted lower shelf with a powder-coated steel leg frame and two cross-stretchers. Include dowel pins, cam-lock pocket cutouts, and fastener clearance holes at the frame-to-top joints, plus an explosion_offset parameter and an associative exploded-view 2D assembly drawing with step-ordered part alignment and overall envelope dimensions. Varying table_length (900 to 1400 mm) and table_height (720 to 850 mm) updates the leg lengths, stretcher span, and lower slat count via formulas. Visual layout and assembly-guide study only; structural load and fastener torque ratings are outside scope.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2137300568351580360-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2137300568351580360-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
+    },
+    "images": [],
+    "sha256": {
+      "Samples/FCL/x-2137300568351580360-r001.fclasm": "1829e840e718e8152c7262f03ebb501538e2fdc085f97b8b180b84bf297f2d40",
+      "Samples/FCL/.formulacad/x-2137300568351580360-r001.fclasm/manifest.json": "74d119038d2a22f883d4de0acfe716b6abf82624321041e5c463106dcc787d0a",
+      "Samples/FCL/.formulacad/x-2137300568351580360-r001.fclasm/build.zip": "bf213b5130f428b7def55eec725f7a289ac12f81caf6a7d9c42bed63fb438e37",
+      "Samples/FCL/.formulacad/x-2137300568351580360-r001.fclasm/cache.zip": "5376f4420737650ee40f00764746ae57504f6734e5298c2f04cdce9969ab2195",
+      "Samples/FCL/.formulacad/x-2137300568351580360-r001.fclasm/outreach.json": "fa6dea436244d6b0694afebb4b7d19d3ee0a5215a23ceb3a4eb9e9a3fa329637",
+      "Samples/FCL/x-2137300568351580360-r001.fclpres": "48bb4c2030a1dad8e4faf515b59f64ee7a4472765e52f9a7e7489de346e76be7"
+    },
+    "createdAt": "2026-12-29T18:36:43.4959992+00:00"
+  }
+}
