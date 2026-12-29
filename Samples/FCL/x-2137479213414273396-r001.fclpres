@@ -1,0 +1,9 @@
+#Env Pres
+#refer "x-2137479213414273396-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=OpenDrawer3 mode=sequential
+explode target=#Drawer[3] direction=((0,-1,0)) distance=360 duration=2.5
+endstep
+step name=CloseDrawer3 mode=sequential
+explode target=#Drawer[3] direction=((0,1,0)) distance=360 duration=2.5
+endstep

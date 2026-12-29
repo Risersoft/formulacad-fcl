@@ -1,0 +1,315 @@
+#Env Assembly
+
+// Interactive inspection input
+param open_drawer_mm:number=0 input=true name="Open Drawer 3" group="Inspection" unit="mm" min=0 max=360 step=10
+
+// Shared cabinet & sheet-metal parameters
+params cab_w=900mm, cab_d=450mm, cab_h=1350mm
+params t_sheet=1.2mm, bend_r=1.2mm
+params bend_allow=@($bend_r + $t_sheet)
+
+// Vertical stack: 20 + 55 + 3 + 4*(310 + 3) + 20 = 1350 mm
+params foot_h=20mm, plinth_h=55mm, top_cap_h=20mm
+params foot_inset=26mm, foot_pad_r=20mm, foot_pad_h=12mm
+params drawer_count=4, vert_gap=3mm, side_gap=2mm
+params plinth_top=@($foot_h + $plinth_h)
+params bay_h=@($cab_h - $plinth_top - $top_cap_h)
+params fascia_h=@(($bay_h - ($drawer_count + 1) * $vert_gap) / $drawer_count)
+
+// Structural flange & drawer dimensions
+params stile_w=20mm, back_clear_notch=21mm
+params back_flange_d=18mm
+params side_flange_len=@($stile_w - $bend_allow)
+params back_flange_len=@($back_flange_d - $bend_allow)
+
+params fascia_d=16mm
+params fascia_w=@($cab_w - 2 * $stile_w - 2 * $side_gap)
+params pull_w=180mm, pull_h=26mm, pull_top_off=28mm
+
+params rail_cab_w=20mm, rail_cab_h=44mm, rail_cab_l=420mm
+params rail_drw_w=12mm, rail_drw_h=36mm, rail_drw_l=416mm
+params rail_tub_clear=1mm
+params tub_w=@($fascia_w - 2 * ($rail_drw_w + $rail_tub_clear))
+params tub_d=420mm, tub_h=245mm, tub_z_off=12mm
+
+// Twin lateral hanging bars & suspended folders
+params bar_span_y=330mm, bar_w=4mm, bar_h=12mm
+params folder_count=11, folder_pitch=65mm, folder_w=12mm, folder_h=235mm
+
+// ============================================================
+// Group 1: Cabinet Carcass & Fixed Guide Rails
+// ============================================================
+assy name=CabinetShell
+
+    // Four corner leveling feet (Z = 0..20 mm under plinth, stem reaching PlinthDeck underside)
+    assy name=LevelingFoot qty=4 newdef=true
+        params fx=@If(@Eq(@Mod($index - 1, 2), 0, 0), -$cab_w / 2 + $foot_inset, $cab_w / 2 - $foot_inset)
+        params fy=@If(@Eq(@Floor(($index - 1) / 2), 0, 0), -$cab_d / 2 + $foot_inset, $cab_d / 2 - $foot_inset)
+        .translate = (($fx, $fy, 0))
+
+        part name=Pad material="Rubber" color="#2C3036"
+            cylinder r=$foot_pad_r h=$foot_pad_h
+        endpart
+
+        part name=Stem material="StainlessSteel"
+            .translate = ((0, 0, 10))
+            cylinder r=5mm h=@($plinth_top - $t_sheet - 10)
+        endpart
+    endassy
+
+    // Folded 1.2 mm steel base plinth (900 x 450 x 55 mm, Z = 20..75 mm)
+    part name=BasePlinth material="PowderCoated" color="#4A5562"
+        params px=@($cab_w / 2 - $bend_allow)
+        params py=@($cab_d / 2 - $bend_allow)
+        .translate = ((0, 0, @($plinth_top - $t_sheet)))
+
+        sketch name=PlinthSketch
+            rect mode=2p point1=(-$px, -$py) point2=($px, $py)
+        endsketch
+
+        sheetmetal name=PlinthDeck profile=#PlinthSketch thickness=$t_sheet density=7850
+        flange name=SkirtFront parent=#PlinthDeck edge="faces.top[0].edges.front[0]" direction="down" angle=90 length=@($plinth_h - $bend_allow) radius=$bend_r
+        flange name=SkirtBack parent=#PlinthDeck edge="faces.top[0].edges.back[0]" direction="down" angle=90 length=@($plinth_h - $bend_allow) radius=$bend_r
+        flange name=SkirtLeft parent=#PlinthDeck edge="faces.top[0].edges.left[0]" direction="down" angle=90 length=@($plinth_h - $bend_allow) radius=$bend_r
+        flange name=SkirtRight parent=#PlinthDeck edge="faces.top[0].edges.right[0]" direction="down" angle=90 length=@($plinth_h - $bend_allow) radius=$bend_r
+    endpart
+
+    // Folded 1.2 mm steel side panels with 20 mm front stiles & return flanges
+    part name=SidePanel qty=2 newdef=true material="PowderCoated" color="#D6DCE2"
+        params su=@($cab_d / 2 - $bend_allow)
+        params sv0=$bend_allow
+        params sv1=@($bay_h - $bend_allow)
+        params side_x=@If(@Eq($index, 1, 0), -$cab_w / 2, $cab_w / 2)
+        params side_rz=@If(@Eq($index, 1, 0), 90, -90)
+        .rx = 90
+        .rz = $side_rz
+        .translate = (($side_x, 0, $plinth_top))
+
+        sketch name=SideSketch
+            rect mode=2p point1=(-$su, $sv0) point2=($su, $sv1)
+        endsketch
+
+        sheetmetal name=SideWeb profile=#SideSketch thickness=$t_sheet density=7850
+        flange name=FrontStile parent=#SideWeb edge="faces.top[0].edges.left[0]" direction="up" angle=90 length=$side_flange_len radius=$bend_r
+        flange name=BackReturn parent=#SideWeb edge="faces.top[0].edges.right[0]" direction="up" angle=90 length=$side_flange_len radius=$bend_r
+        flange name=BottomFlange parent=#SideWeb edge="faces.top[0].edges.front[0]" direction="up" angle=90 length=$side_flange_len radius=$bend_r
+        flange name=TopFlange parent=#SideWeb edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=$side_flange_len radius=$bend_r
+    endpart
+
+    // Folded 1.2 mm steel back panel nested against inner face of side back flanges
+    part name=BackPanel material="PowderCoated" color="#D6DCE2"
+        params bx=@($cab_w / 2 - $t_sheet)
+        params bz0=$bend_allow
+        params bz1=@($bay_h - $bend_allow)
+        params cx=$back_clear_notch
+        params cz=$bend_allow
+        .rx = 90
+        .translate = ((0, @($cab_d / 2 - $t_sheet), $plinth_top))
+
+        sketch name=BackSketch
+            pline closed=true pointlist=[(-$bx + $cx, $bz0), ($bx - $cx, $bz0), ($bx - $cx, $bz0 + $cz), ($bx, $bz0 + $cz), ($bx, $bz1 - $cz), ($bx - $cx, $bz1 - $cz), ($bx - $cx, $bz1), (-$bx + $cx, $bz1), (-$bx + $cx, $bz1 - $cz), (-$bx, $bz1 - $cz), (-$bx, $bz0 + $cz), (-$bx + $cx, $bz0 + $cz)]
+        endsketch
+
+        sheetmetal name=BackWeb profile=#BackSketch thickness=$t_sheet density=7850
+        flange name=BackBotFlange parent=#BackWeb edge="faces.top[0].edges.front[0]" direction="up" angle=90 length=$back_flange_len radius=$bend_r
+        flange name=BackTopFlange parent=#BackWeb edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=$back_flange_len radius=$bend_r
+    endpart
+
+    // Folded 1.2 mm steel top cap (900 x 450 x 20 mm, Z = 1330..1350 mm)
+    part name=TopCap material="PowderCoated" color="#C8CFD6"
+        params tx=@($cab_w / 2 - $bend_allow)
+        params ty=@($cab_d / 2 - $bend_allow)
+        .translate = ((0, 0, @($cab_h - $t_sheet)))
+
+        sketch name=TopCapSketch
+            rect mode=2p point1=(-$tx, -$ty) point2=($tx, $ty)
+        endsketch
+
+        sheetmetal name=TopCapDeck profile=#TopCapSketch thickness=$t_sheet density=7850
+        flange name=CapFront parent=#TopCapDeck edge="faces.top[0].edges.front[0]" direction="down" angle=90 length=@($top_cap_h - $bend_allow) radius=$bend_r
+        flange name=CapBack parent=#TopCapDeck edge="faces.top[0].edges.back[0]" direction="down" angle=90 length=@($top_cap_h - $bend_allow) radius=$bend_r
+        flange name=CapLeft parent=#TopCapDeck edge="faces.top[0].edges.left[0]" direction="down" angle=90 length=@($top_cap_h - $bend_allow) radius=$bend_r
+        flange name=CapRight parent=#TopCapDeck edge="faces.top[0].edges.right[0]" direction="down" angle=90 length=@($top_cap_h - $bend_allow) radius=$bend_r
+    endpart
+
+    // Cabinet-mounted outer U-channel guide rails (4 drawers x 2 sides)
+    part name=CabinetRail qty=8 newdef=true material="GalvanizedSteel"
+        params d_idx=@(@Floor(($index - 1) / 2) + 1)
+        params s_idx=@Mod($index - 1, 2)
+        params rail_z=@($plinth_top + $vert_gap + ($d_idx - 1) * ($fascia_h + $vert_gap) + 128)
+        params rail_x=@If(@Eq($s_idx, 0, 0), -$cab_w / 2 + $t_sheet, $cab_w / 2 - $t_sheet)
+        params rail_y=@If(@Eq($s_idx, 0, 0), -205, -205 + $rail_cab_l)
+        params rail_rz=@If(@Eq($s_idx, 0, 0), 90, -90)
+        params web_hy=@($rail_cab_h / 2 - $bend_allow)
+        .rx = 90
+        .rz = $rail_rz
+        .translate = (($rail_x, $rail_y, $rail_z))
+
+        sketch name=CabRailSketch
+            rect mode=2p point1=(0, -$web_hy) point2=($rail_cab_l, $web_hy)
+        endsketch
+
+        sheetmetal name=CabRailWeb profile=#CabRailSketch thickness=$t_sheet density=7850
+        flange name=CabRailBot parent=#CabRailWeb edge="faces.top[0].edges.front[0]" direction="up" angle=90 length=@($rail_cab_w - $bend_allow) radius=$bend_r
+        flange name=CabRailTop parent=#CabRailWeb edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=@($rail_cab_w - $bend_allow) radius=$bend_r
+    endpart
+
+endassy
+
+// ============================================================
+// Group 2: Four Rigid Drawer Subassemblies
+// ============================================================
+assy name=Drawer qty=4 newdef=true
+    params drawer_z=@($plinth_top + $vert_gap + ($index - 1) * ($fascia_h + $vert_gap))
+    params travel_y=@If(@Eq($index, 3, 0), -$open_drawer_mm, 0)
+    .translate = ((0, $travel_y, $drawer_z))
+
+    // Folded 1.2 mm steel front fascia plate with recessed pull cutout
+    part name=FasciaPlate material="PowderCoated" color="#E2E6EA"
+        params fx=@($fascia_w / 2 - $bend_allow)
+        params fy0=$bend_allow
+        params fy1=@($fascia_h - $bend_allow)
+        .rx = 90
+        .rz = 180
+        .translate = ((0, @(-$cab_d / 2), 0))
+
+        sketch name=FasciaSketch
+            rect mode=2p point1=(-$fx, $fy0) point2=($fx, $fy1)
+        endsketch
+
+        sheetmetal name=FasciaWeb profile=#FasciaSketch thickness=$t_sheet density=7850
+
+        sketch name=PullCutSketch
+            rect mode=2p point1=(-$pull_w / 2, $fascia_h - $pull_top_off - $pull_h) point2=($pull_w / 2, $fascia_h - $pull_top_off)
+        endsketch
+        extrude profile=#PullCutSketch distance=@(-$t_sheet) mode=cut panel=#FasciaWeb
+
+        flange name=FasciaBot parent=#FasciaWeb edge="faces.top[0].edges.front[0]" direction="up" angle=90 length=@($fascia_d - $bend_allow) radius=$bend_r
+        flange name=FasciaTop parent=#FasciaWeb edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=@($fascia_d - $bend_allow) radius=$bend_r
+        flange name=FasciaLeft parent=#FasciaWeb edge="faces.top[0].edges.left[0]" direction="up" angle=90 length=@($fascia_d - $bend_allow) radius=$bend_r
+        flange name=FasciaRight parent=#FasciaWeb edge="faces.top[0].edges.right[0]" direction="up" angle=90 length=@($fascia_d - $bend_allow) radius=$bend_r
+    endpart
+
+    // Recessed pocket pull with proud front bezel and internal grip cup
+    part name=RecessedPull material="AnodizedAluminium" color="#5D6773"
+        params pull_zc=@($fascia_h - $pull_top_off - $pull_h / 2)
+        .rx = 90
+        .rz = 180
+        .translate = ((0, @(-$cab_d / 2 - 0.8), $pull_zc))
+
+        sketch name=PullRimSketch
+            rect mode=2p point1=(-$pull_w / 2 - 4, -$pull_h / 2 - 3) point2=($pull_w / 2 + 4, $pull_h / 2 + 3)
+            rect mode=2p point1=(-$pull_w / 2 + 3, -$pull_h / 2 + 3) point2=($pull_w / 2 - 3, $pull_h / 2 - 3)
+        endsketch
+        extrude profile=#PullRimSketch distance=0.8 mode=add
+
+        sketch name=PullWallSketch on=@Plane(((0,0,1)), (0,0,0.8), ((1,0,0)))
+            rect mode=2p point1=(-$pull_w / 2 + 0.2, -$pull_h / 2 + 0.2) point2=($pull_w / 2 - 0.2, $pull_h / 2 - 0.2)
+            rect mode=2p point1=(-$pull_w / 2 + 3, -$pull_h / 2 + 3) point2=($pull_w / 2 - 3, $pull_h / 2 - 3)
+        endsketch
+        extrude profile=#PullWallSketch distance=13 mode=add
+
+        sketch name=PullBackSketch on=@Plane(((0,0,1)), (0,0,13.8), ((1,0,0)))
+            rect mode=2p point1=(-$pull_w / 2 + 0.2, -$pull_h / 2 + 0.2) point2=($pull_w / 2 - 0.2, $pull_h / 2 - 0.2)
+        endsketch
+        extrude profile=#PullBackSketch distance=2 mode=add
+    endpart
+
+    // Folded 1.2 mm steel drawer tub pan (830 x 420 x 245 mm)
+    part name=DrawerTub material="PowderCoated" color="#B7C0C9"
+        params tx=@($tub_w / 2 - $bend_allow)
+        params ty=@($tub_d / 2 - $bend_allow)
+        .translate = ((0, 1, $tub_z_off))
+
+        sketch name=TubSketch
+            rect mode=2p point1=(-$tx, -$ty) point2=($tx, $ty)
+        endsketch
+
+        sheetmetal name=TubBottom profile=#TubSketch thickness=$t_sheet density=7850
+        flange name=TubFront parent=#TubBottom edge="faces.top[0].edges.front[0]" direction="up" angle=90 length=@($tub_h - $bend_allow) radius=$bend_r
+        flange name=TubBack parent=#TubBottom edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=@($tub_h - $bend_allow) radius=$bend_r
+        flange name=TubLeft parent=#TubBottom edge="faces.top[0].edges.left[0]" direction="up" angle=90 length=@($tub_h - $bend_allow) radius=$bend_r
+        flange name=TubRight parent=#TubBottom edge="faces.top[0].edges.right[0]" direction="up" angle=90 length=@($tub_h - $bend_allow) radius=$bend_r
+    endpart
+
+    // Drawer-mounted U-channel side rails (2 per drawer)
+    part name=DrawerRail qty=2 newdef=true material="StainlessSteel"
+        params rx_off=@If(@Eq($index, 1, 0), -$tub_w / 2, $tub_w / 2)
+        params ry_off=@If(@Eq($index, 1, 0), 209, -207)
+        params drw_rz=@If(@Eq($index, 1, 0), -90, 90)
+        params web_hy=@($rail_drw_h / 2 - $bend_allow)
+        .rx = 90
+        .rz = $drw_rz
+        .translate = (($rx_off, $ry_off, 128))
+
+        sketch name=DrwRailSketch
+            rect mode=2p point1=(0, -$web_hy) point2=($rail_drw_l, $web_hy)
+        endsketch
+
+        sheetmetal name=DrwRailWeb profile=#DrwRailSketch thickness=$t_sheet density=7850
+        flange name=DrwRailBot parent=#DrwRailWeb edge="faces.top[0].edges.front[0]" direction="up" angle=90 length=@($rail_drw_w - $bend_allow) radius=$bend_r
+        flange name=DrwRailTop parent=#DrwRailWeb edge="faces.top[0].edges.back[0]" direction="up" angle=90 length=@($rail_drw_w - $bend_allow) radius=$bend_r
+    endpart
+
+    // Twin lateral hanging bars resting across drawer tub side walls
+    part name=HangingBar qty=2 material="StainlessSteel"
+        .translate = ((0, @(($index - 1.5) * $bar_span_y), @($tub_z_off + $tub_h)))
+
+        sketch name=BarSketch
+            rect mode=2p point1=(-$tub_w / 2, -$bar_w / 2) point2=($tub_w / 2, $bar_w / 2)
+        endsketch
+        extrude profile=#BarSketch distance=$bar_h mode=add
+    endpart
+
+    // Suspended folder frames and staggered tabbed dividers
+    assy name=SuspendedFolder qty=$folder_count newdef=true
+        params fx=@(($index - ($folder_count + 1) / 2) * $folder_pitch)
+        params tab_y=@(-90 + @Mod($index - 1, 3) * 90)
+        .translate = (($fx, 0, 0))
+
+        part name=HangerFrame material="GalvanizedSteel"
+            params hy_half=@($bar_span_y / 2 + 9)
+            params hy_in=@($bar_span_y / 2 + 4)
+            params z_bot=@($tub_z_off + $tub_h + 4)
+            params z_bar=@($tub_z_off + $tub_h + $bar_h)
+            params z_top=@($z_bar + 5)
+            .rx = 90
+            .rz = 90
+            .translate = ((-2, 0, 0))
+
+            sketch name=HangerSketch
+                pline closed=true pointlist=[(-$hy_half, $z_bot), (-$hy_half, $z_top), ($hy_half, $z_top), ($hy_half, $z_bot), ($hy_in, $z_bot), ($hy_in, $z_bar), (-$hy_in, $z_bar), (-$hy_in, $z_bot)]
+            endsketch
+            extrude profile=#HangerSketch distance=4 mode=add
+        endpart
+
+        part name=FolderPocket material="Epoxy" color="#5F7D6C"
+            params p_bot=@($tub_z_off + $tub_h + $bar_h - $folder_h)
+            params p_half_y=@($bar_span_y / 2 - 2)
+            .translate = ((0, 0, $p_bot))
+
+            sketch name=PocketSketch
+                rect mode=2p point1=(-$folder_w / 2, -$p_half_y) point2=($folder_w / 2, $p_half_y)
+            endsketch
+            extrude profile=#PocketSketch distance=$folder_h mode=add
+        endpart
+
+        part name=TabbedDivider material="Nylon" color="#EFE5CC"
+            params z_tab=@($tub_z_off + $tub_h + $bar_h + 5)
+            .translate = ((0, $tab_y, $z_tab))
+
+            sketch name=TabSketch
+                rect mode=2p point1=(-2, -27) point2=(2, 27)
+            endsketch
+            extrude profile=#TabSketch distance=16 mode=add
+        endpart
+    endassy
+
+endassy
+
+// @pres step name=OpenDrawer3 mode=sequential
+// @pres explode target=#Drawer[3] direction=((0,-1,0)) distance=360 duration=2.5
+// @pres endstep
+// @pres step name=CloseDrawer3 mode=sequential
+// @pres explode target=#Drawer[3] direction=((0,1,0)) distance=360 duration=2.5
+// @pres endstep
