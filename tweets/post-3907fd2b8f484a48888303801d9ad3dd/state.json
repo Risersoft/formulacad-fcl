@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-3907fd2b8f484a48888303801d9ad3dd",
-  "currentRevision": 1,
-  "revisionHash": "f1185d188de5a93b079cd64fedecb1e5876cadadec37d059bd89fad8de67cd92",
+  "currentRevision": 2,
+  "revisionHash": "b8b58216e3e93d536dd36a6a44ee1bc6887a4e6ba391fb872e236fbfaf705adb",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,6 +12,14 @@
       "decision": "accepted",
       "comment": "Verified six planet instances, the ring formula and the explode and cutaway controls. The preview shows a simplified layout without tooth engagement analysis.",
       "reviewedAt": "2026-12-29T01:30:41.2183321+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "b8b58216e3e93d536dd36a6a44ee1bc6887a4e6ba391fb872e236fbfaf705adb",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Cutaway Planetary Gearbox and Carrier Assembly.",
+      "reviewedAt": "2026-12-29T06:31:17.1116638+00:00"
     }
   ],
   "approval": null,

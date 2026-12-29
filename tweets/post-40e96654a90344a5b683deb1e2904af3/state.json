@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-40e96654a90344a5b683deb1e2904af3",
-  "currentRevision": 1,
-  "revisionHash": "7c4d51f421b987f69b659b7f55c685f0bfebf846fafbab72d3886449f4dcabc9",
+  "currentRevision": 2,
+  "revisionHash": "1a86fb7e8fcf4960d0d6a080d61e6dab33950c94ff648865239bc3222ab9407c",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,6 +12,14 @@
       "decision": "accepted",
       "comment": "Checked the 480 mm cabinet, three door trays, shelf clearance and 105-degree travel against the preview and FCL. Layout only.",
       "reviewedAt": "2026-12-28T06:44:54.2211441+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "1a86fb7e8fcf4960d0d6a080d61e6dab33950c94ff648865239bc3222ab9407c",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Hinged Spice and Pantry Storage Cabinet Assembly.",
+      "reviewedAt": "2026-12-29T06:31:12.8125367+00:00"
     }
   ],
   "approval": null,

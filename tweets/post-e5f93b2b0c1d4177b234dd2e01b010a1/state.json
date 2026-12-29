@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-e5f93b2b0c1d4177b234dd2e01b010a1",
-  "currentRevision": 1,
-  "revisionHash": "a58b0d6be23aec9467661816cb09875e07e251693b8c9ecc1aaaa068a8c21a8f",
+  "currentRevision": 2,
+  "revisionHash": "dbb7b8927a69cdec88d8d4078f288ee209d31e1bdcc4d0771e20ec5243b9dd58",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,6 +12,14 @@
       "decision": "accepted",
       "comment": "Verified 12 to 24 U sizing, 44.45 mm pitch, rail setback and braces. The preview matches the frame layout and the caption leaves loads unverified.",
       "reviewedAt": "2026-12-29T01:31:37.2663294+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "dbb7b8927a69cdec88d8d4078f288ee209d31e1bdcc4d0771e20ec5243b9dd58",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric 19-Inch Server Rack Frame and Adjustable Rail Assembly.",
+      "reviewedAt": "2026-12-29T06:31:18.8854309+00:00"
     }
   ],
   "approval": null,

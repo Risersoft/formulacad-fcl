@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-4777635bee54416cb8580367de6def3b",
-  "currentRevision": 1,
-  "revisionHash": "0b5cfef4cd8aa83e00c2f09d0c1798a6cccb4a56aa233735602cd8e569a06701",
+  "currentRevision": 2,
+  "revisionHash": "d5f2bdde6e464f085d074a2978b3c4b76dd8d13890d9e9f4c6b23c1103363e17",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,6 +12,14 @@
       "decision": "accepted",
       "comment": "Verified four linked blades, 55 mm cranks and both stated tilt settings in the live FCL. The preview and caption match the kinematic study.",
       "reviewedAt": "2026-12-29T01:30:06.8247743+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "d5f2bdde6e464f085d074a2978b3c4b76dd8d13890d9e9f4c6b23c1103363e17",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Kinetic Louver Sunshade Facade Assembly.",
+      "reviewedAt": "2026-12-29T06:31:16.2609218+00:00"
     }
   ],
   "approval": null,

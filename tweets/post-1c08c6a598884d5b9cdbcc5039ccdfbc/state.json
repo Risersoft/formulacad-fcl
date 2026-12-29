@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-1c08c6a598884d5b9cdbcc5039ccdfbc",
-  "currentRevision": 1,
-  "revisionHash": "c59c62a78739f3a9c6f0eed4201ec8d45ffa8d99d8fab39c715f7e17f78f9ee7",
+  "currentRevision": 2,
+  "revisionHash": "14c79222f5efbe1184876c1754231c61094d6b66b09cb467e828edc6594c7f5a",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,6 +12,14 @@
       "decision": "accepted",
       "comment": "Checked the three- and six-bin configurations, 42 mm grid and 0.3 mm per-side foot clearance. Print fit is untested.",
       "reviewedAt": "2026-12-28T06:45:27.6424344+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "14c79222f5efbe1184876c1754231c61094d6b66b09cb467e828edc6594c7f5a",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Modular Grid-Base Drawer Organizer Tray and Bin Assembly.",
+      "reviewedAt": "2026-12-29T06:31:14.5285182+00:00"
     }
   ],
   "approval": null,

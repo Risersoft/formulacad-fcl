@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "post-f408309064ce40bb8e8baf700407aaa1",
-  "currentRevision": 1,
-  "revisionHash": "4b6eb91aa554ce46cac83a1f177f4eb5644ba824b59d2b7177d10825747c3316",
+  "currentRevision": 2,
+  "revisionHash": "b311f2c1bd4cb5849275a46bfe56bd369e6adce96d39287a17bcc896f47162c3",
   "status": "readyForApproval",
   "reviews": [
     {
@@ -12,6 +12,14 @@
       "decision": "accepted",
       "comment": "Verified the two 344 by 320 mm panels, deployment angles and paired 3 mm hinge offsets for a 6 mm stowed gap. The caption limits the claim to geometry.",
       "reviewedAt": "2026-12-29T01:32:04.4639135+00:00"
+    },
+    {
+      "revision": 2,
+      "revisionHash": "b311f2c1bd4cb5849275a46bfe56bd369e6adce96d39287a17bcc896f47162c3",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed frames across the native presentation for framing and motion and checked the caption for Parametric Hinged Satellite Solar Wing Deployment Assembly.",
+      "reviewedAt": "2026-12-29T06:31:19.7826587+00:00"
     }
   ],
   "approval": null,
