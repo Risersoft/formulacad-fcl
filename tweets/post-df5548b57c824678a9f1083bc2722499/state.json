@@ -3,8 +3,17 @@
   "id": "post-df5548b57c824678a9f1083bc2722499",
   "currentRevision": 1,
   "revisionHash": "71e0a49f4641dcb14b6e08bde4deaed16ddb7e7afe8eca8427d1f87aa1ce8b94",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "71e0a49f4641dcb14b6e08bde4deaed16ddb7e7afe8eca8427d1f87aa1ce8b94",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the middle bowl drops 280 mm and slides forward clear of the frame. The caption describes access only.",
+      "reviewedAt": "2026-12-30T04:48:57.334234+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
