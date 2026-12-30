@@ -1,0 +1,112 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Sheet metal",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "sourceUrl": "https://engineering.stackexchange.com/questions/65168",
+    "source": {
+      "provider": "Engineering Stack Exchange",
+      "id": "se-65168",
+      "text": "Heater Sizing and CFM in an Outdoor Cabinet",
+      "query": "cabinet",
+      "retrievedAt": "2026-12-29T18:32:49.0387226+00:00",
+      "createdAt": "2025-12-30T22:43:21+00:00",
+      "likes": 0,
+      "reposts": 0,
+      "replies": 1,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "series": "electrical",
+      "sampleIdentity": "",
+      "sampleReason": "Unlike the empty hinged electrical panel cabinet and the compact extruded-heatsink VFD enclosure in prior proposals, this outdoor sheet-metal cabinet integrates a sloped rain hood, louvered intake/exhaust hoods, a finned heater module, and an axial fan layout.",
+      "name": "Parametric Outdoor Vented Thermal-Control Cabinet Assembly",
+      "sourceId": "se-65168",
+      "reason": "Most recent Engineering Stack Exchange candidate (created 2025-12-30, 0 likes, 1 reply; prioritized over older 2021 question se-42261 with 1 like and 3 replies for recency and to add electrical enclosure variety alongside furniture, architecture, and consumer). Addresses outdoor cabinet heating and airflow packaging with sheet-metal construction and formula-driven louver/component layout.",
+      "cadIdea": "Create a multi-component Assembly of a wall- or plinth-mounted outdoor electrical control cabinet featuring a powder-coated sheet-metal body with a sloped rain-shedding hood, folded door flanges, upper and lower louvered vent hoods with internal mesh-style cutouts, a perforated internal mounting sub-panel, a bottom finned convection heater unit, an upper axial exhaust fan shroud, and a DIN-rail strip. Drive cabinet_width, cabinet_height, and louver_count from formulas so vent patterns and internal component clearances scale cleanly. Packaging and clearance study only; thermal sizing, CFM airflow, and ingress protection ratings are outside the model.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#AgenticAI",
+        "sourceIds": [
+          "2137550981332426841"
+        ],
+        "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2137550981332426841"
+        ],
+        "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#NoraVector",
+        "sourceIds": [
+          "2137550981332426841"
+        ],
+        "lastSeen": "2026-12-29T18:32:48.235994+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "github:samples/fcl/se-65168.fclasm",
+    "fingerprint": "0f37ad27f6da263a9bb735a4a7862adddf6a90099448ae9039059f086e46ae5f",
+    "kind": "github",
+    "key": "se-65168",
+    "file": "Samples/FCL/se-65168-r003.fclasm",
+    "name": "Parametric Outdoor Vented Thermal-Control Cabinet Assembly",
+    "description": "Open the vented door to inspect the fan, DIN rail and finned heater. Adjust enclosure dimensions, louver count and hinge angle. This layout study does not establish cooling capacity or an ingress protection rating.",
+    "url": "https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-65168",
+    "imageUrl": "https://raw.githubusercontent.com/Risersoft/formulacad-fcl/2750893ba1e83a6fff3156ff72fa531eb4eef46d/Samples/FCL/.formulacad/se-65168-r003.fclasm/thumb.png"
+  },
+  "version": 1,
+  "id": "post-587e5ec8b9054e7fb699b2d9667df240",
+  "revision": 1,
+  "sourceId": "se-65168",
+  "text": "Where do the heater and fan fit? Open the door to inspect the layout. Inspired by a cabinet sizing question, this AI-authored FCL covers fit only. View the live model #FormulaCAD #CAD #EnclosureDesign https://formulacad.com/repo/view/github/Risersoft/formulacad-fcl/se-65168 https://engineering.stackexchange.com/questions/65168",
+  "notes": "Existing published sample; review contextual copy and media. Gallery selection.",
+  "sample": {
+    "env": null,
+    "name": "Parametric Outdoor Vented Thermal-Control Cabinet Assembly",
+    "description": "Open the vented door to inspect the fan, DIN rail and finned heater. Adjust enclosure dimensions, louver count and hinge angle. This layout study does not establish cooling capacity or an ingress protection rating.",
+    "markdown": null,
+    "file": "Samples/FCL/se-65168-r003.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "video": "Samples/FCL/.formulacad/se-65168-r003.fclasm/video.mp4",
+  "images": [
+    "tweets/post-587e5ec8b9054e7fb699b2d9667df240/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/post-587e5ec8b9054e7fb699b2d9667df240/revisions/001/images/01.png": "a984c363f7550855e0f3af5268460acd96743540d6706d1eaba9175e0547e4c7",
+    "Samples/FCL/.formulacad/se-65168-r003.fclasm/video.mp4": "6fd46da4d7f9d8715149841e8f6e8a00d2e50cd2f6b28124288baeeab7192a54"
+  },
+  "createdAt": "2026-12-30T04:44:07.0936966+00:00"
+}
