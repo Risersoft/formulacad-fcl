@@ -4445,8 +4445,15 @@
       "images": [
         "Samples/FCL/.formulacad/gc-1d0b441b1bd42a3a79cf0d2053001215-r001.fclasm/thumb.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/gc-1d0b441b1bd42a3a79cf0d2053001215-r001.fclasm/video.mp4",
+          "animationType": "automatic",
+          "publishedOn": "2026-12-30T21:32:00.7033726+00:00",
+          "duration": 6
+        }
+      ],
       "presentation": "Samples/FCL/gc-1d0b441b1bd42a3a79cf0d2053001215-r001.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Diamond Scissor Screw Jack Assembly",
       "description": "Raise the saddle from 115 to 290 mm and watch the paired steel arms draw the trunnions inward. Change the arm length or screw angle to explore the diamond linkage, bronze bushings and slotted saddle.",
