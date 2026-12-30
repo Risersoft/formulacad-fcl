@@ -1,0 +1,16 @@
+#Env Pres
+#refer "bw-cddeb29519f90a0fac924a0fea53fa90-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+appearance target=#ParametricSlidingDoorWardrobeWithTwinParallelTracks.TopPanel opacity=0.18
+step name=OpenFrontDoor mode=parallel
+explode target=#ParametricSlidingDoorWardrobeWithTwinParallelTracks.FrontDoorGroup direction=((1,0,0)) distance=760 duration=2
+endstep
+step name=ReturnFrontDoor mode=parallel
+explode target=#ParametricSlidingDoorWardrobeWithTwinParallelTracks.FrontDoorGroup direction=((-1,0,0)) distance=760 duration=2
+endstep
+step name=OpenRearDoor mode=parallel
+explode target=#ParametricSlidingDoorWardrobeWithTwinParallelTracks.RearDoorGroup direction=((-1,0,0)) distance=760 duration=2
+endstep
+step name=ReturnRearDoor mode=parallel
+explode target=#ParametricSlidingDoorWardrobeWithTwinParallelTracks.RearDoorGroup direction=((1,0,0)) distance=760 duration=2
+endstep

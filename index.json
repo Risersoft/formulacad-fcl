@@ -4474,6 +4474,40 @@
       "sortOrder": null,
       "series": "mechanical",
       "featureOrder": null
+    },
+    "bw-cddeb29519f90a0fac924a0fea53fa90": {
+      "images": [
+        "Samples/FCL/.formulacad/bw-cddeb29519f90a0fac924a0fea53fa90-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/bw-cddeb29519f90a0fac924a0fea53fa90-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Sliding-Door Wardrobe with Twin Parallel Tracks",
+      "description": "Slide the walnut doors on separate tracks to reveal adjustable shelves on the left and a hanging rail on the right. Change the cabinet width, depth, shelf count and each door position.",
+      "markdown": null,
+      "file": "Samples/FCL/bw-cddeb29519f90a0fac924a0fea53fa90-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/bw-cddeb29519f90a0fac924a0fea53fa90-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Furniture",
+        "Wardrobe",
+        "Sliding Doors",
+        "Cabinetry"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-30T21:13:50.2086719+00:00",
+      "sortOrder": null,
+      "series": "furniture",
+      "featureOrder": null
     }
   }
 }
