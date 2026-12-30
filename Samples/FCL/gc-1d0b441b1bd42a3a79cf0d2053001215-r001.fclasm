@@ -1,0 +1,529 @@
+#Env Assembly
+
+// @overview Parametric diamond scissor screw jack elevating a slotted load saddle via coupled U-channel arms and an M16 trapezoidal leadscrew.
+// @features Powder-coated 180x110x6 mm base, 120x70x8 mm slotted saddle, four 200 mm channel arms with 4 mm clevis clearances, bronze bushings, and 24 mm hex leadscrew.
+// @try Set lift_height from 115 to 290 to raise the saddle, swing all four arms upward, and draw the trunnions inward along the leadscrew.
+// @tags Mechanical, Scissor Jack, Leadscrew, Mechanism
+
+param lift_height:number=115 input=true name="Lift Height" group="Kinematics" unit="mm" min=115 max=310 step=5
+param arm_length:number=200 input=true name="Arm Length" group="Geometry" unit="mm" min=160 max=260 step=10
+param screw_turn_deg:number=0 input=true name="Screw Drive Offset" group="Kinematics" unit="deg" min=-720 max=720 step=15
+
+params base_len=180, base_wid=110, base_thk=6
+params saddle_len=120, saddle_wid=70, saddle_thk=8
+params clevis_half_x=22, pin_z_off=24, pin_r=6
+params arm_web_t=4, cheek_clear=4, lug_t=6
+params trun_size=32, bush_flange_t=4, thread_margin=8, thread_pitch=4
+
+params trun_half_y=@($trun_size / 2)
+params upper_lug_y_in=@($trun_half_y - $lug_t), upper_lug_y_out=$trun_half_y
+params upper_arm_y_in=@($trun_half_y + $cheek_clear), upper_arm_y_out=@($trun_half_y + $cheek_clear + $arm_web_t)
+params lower_arm_y_in=@($upper_arm_y_out + $cheek_clear), lower_arm_y_out=@($upper_arm_y_out + $cheek_clear + $arm_web_t)
+params base_lug_y_out=@($lower_arm_y_in - $cheek_clear), base_lug_y_in=@($lower_arm_y_in - $cheek_clear - $lug_t)
+
+params z_pin_low=$pin_z_off
+params z_pin_high=@($lift_height - $pin_z_off)
+params z_half=@(($z_pin_high - $z_pin_low) / 2)
+params sin_theta=@Clamp($z_half / $arm_length, 0.05, 0.95)
+params arm_angle=@ASinDeg($sin_theta)
+params trun_x=@($clevis_half_x + $arm_length * @CosDeg($arm_angle))
+params trun_z=@($z_pin_low + $z_half)
+
+params z_half_stowed=@((115 - 2 * $pin_z_off) / 2)
+params trun_x_stowed=@($clevis_half_x + $arm_length * @CosDeg(@ASinDeg(@Clamp($z_half_stowed / $arm_length, 0.05, 0.95))))
+params screw_shaft_len=@(2 * ($trun_x_stowed + $trun_size / 2 + $bush_flange_t) + $thread_margin)
+params journal_len=@($screw_shaft_len - 340)
+params screw_rot=@($screw_turn_deg + ($trun_x_stowed - $trun_x) / $thread_pitch * 360)
+
+assembly name=BaseGroup
+    part name=BasePlate material="PowderCoated" color="#2B4C7E"
+        sketch name=PlateBase
+            rect mode=plw p1=(0 - $base_len / 2, 0 - $base_wid / 2) length=$base_len width=$base_wid fr=10
+        endsketch
+        extrude profile=#PlateBase distance=$base_thk mode=add
+
+        sketch name=MountHole1 on=@Plane(((0,0,1)), (0,0,-1), ((1,0,0)))
+            circle mode=cr c=(72, 38) r=5
+        endsketch
+        extrude profile=#MountHole1 distance=@($base_thk + 2) mode=cut
+
+        sketch name=MountHole2 on=@Plane(((0,0,1)), (0,0,-1), ((1,0,0)))
+            circle mode=cr c=(-72, 38) r=5
+        endsketch
+        extrude profile=#MountHole2 distance=@($base_thk + 2) mode=cut
+
+        sketch name=MountHole3 on=@Plane(((0,0,1)), (0,0,-1), ((1,0,0)))
+            circle mode=cr c=(-72, -38) r=5
+        endsketch
+        extrude profile=#MountHole3 distance=@($base_thk + 2) mode=cut
+
+        sketch name=MountHole4 on=@Plane(((0,0,1)), (0,0,-1), ((1,0,0)))
+            circle mode=cr c=(72, -38) r=5
+        endsketch
+        extrude profile=#MountHole4 distance=@($base_thk + 2) mode=cut
+
+        sketch name=LugPosR on=@Plane(((0,1,0)), (0,$base_lug_y_in,0), ((0,0,1)))
+            polygon pointlist=[(4,$clevis_half_x - 14),(24,$clevis_half_x - 14),(38,$clevis_half_x - 7),(38,$clevis_half_x + 7),(24,$clevis_half_x + 14),(4,$clevis_half_x + 14)] fr=5
+        endsketch
+        extrude profile=#LugPosR distance=$lug_t mode=add
+
+        sketch name=LugPosL on=@Plane(((0,1,0)), (0,$base_lug_y_in,0), ((0,0,1)))
+            polygon pointlist=[(4,0 - $clevis_half_x - 14),(24,0 - $clevis_half_x - 14),(38,0 - $clevis_half_x - 7),(38,0 - $clevis_half_x + 7),(24,0 - $clevis_half_x + 14),(4,0 - $clevis_half_x + 14)] fr=5
+        endsketch
+        extrude profile=#LugPosL distance=$lug_t mode=add
+
+        sketch name=LugNegR on=@Plane(((0,1,0)), (0,0 - $base_lug_y_out,0), ((0,0,1)))
+            polygon pointlist=[(4,$clevis_half_x - 14),(24,$clevis_half_x - 14),(38,$clevis_half_x - 7),(38,$clevis_half_x + 7),(24,$clevis_half_x + 14),(4,$clevis_half_x + 14)] fr=5
+        endsketch
+        extrude profile=#LugNegR distance=$lug_t mode=add
+
+        sketch name=LugNegL on=@Plane(((0,1,0)), (0,0 - $base_lug_y_out,0), ((0,0,1)))
+            polygon pointlist=[(4,0 - $clevis_half_x - 14),(24,0 - $clevis_half_x - 14),(38,0 - $clevis_half_x - 7),(38,0 - $clevis_half_x + 7),(24,0 - $clevis_half_x + 14),(4,0 - $clevis_half_x + 14)] fr=5
+        endsketch
+        extrude profile=#LugNegL distance=$lug_t mode=add
+
+        sketch name=PinHolePosR on=@Plane(((0,1,0)), (0,$base_lug_y_in - 2,0), ((0,0,1)))
+            circle mode=cr c=($z_pin_low, $clevis_half_x) r=$pin_r
+        endsketch
+        extrude profile=#PinHolePosR distance=@($lug_t + 4) mode=cut
+
+        sketch name=PinHolePosL on=@Plane(((0,1,0)), (0,$base_lug_y_in - 2,0), ((0,0,1)))
+            circle mode=cr c=($z_pin_low, 0 - $clevis_half_x) r=$pin_r
+        endsketch
+        extrude profile=#PinHolePosL distance=@($lug_t + 4) mode=cut
+
+        sketch name=PinHoleNegR on=@Plane(((0,1,0)), (0,0 - $base_lug_y_out - 2,0), ((0,0,1)))
+            circle mode=cr c=($z_pin_low, $clevis_half_x) r=$pin_r
+        endsketch
+        extrude profile=#PinHoleNegR distance=@($lug_t + 4) mode=cut
+
+        sketch name=PinHoleNegL on=@Plane(((0,1,0)), (0,0 - $base_lug_y_out - 2,0), ((0,0,1)))
+            circle mode=cr c=($z_pin_low, 0 - $clevis_half_x) r=$pin_r
+        endsketch
+        extrude profile=#PinHoleNegL distance=@($lug_t + 4) mode=cut
+    endpart
+
+    part name=LowerPin qty=2 material="Steel" color="#BAC4CE"
+        .translate = (($clevis_half_x * (2 * $index - 3), 0, $z_pin_low))
+
+        sketch name=PinBody on=@Plane(((0,1,0)), (0,0 - $lower_arm_y_out - 4,0), ((0,0,1)))
+            circle mode=cr c=(0, 0) r=$pin_r
+        endsketch
+        extrude profile=#PinBody distance=@(2 * $lower_arm_y_out + 8) mode=add
+
+        sketch name=PinHead on=@Plane(((0,1,0)), (0,$lower_arm_y_out + 3,0), ((0,0,1)))
+            circle mode=cr c=(0, 0) r=8
+        endsketch
+        extrude profile=#PinHead distance=3.5 mode=add
+    endpart
+endassembly
+
+part name=RightLowerArm material="MildSteel" color="#6E7B8B"
+    .ry = @(-$arm_angle)
+    .translate = (($clevis_half_x, 0, $z_pin_low))
+
+    sketch name=ArmBlank on=@Plane(((0,1,0)), (0,0 - $lower_arm_y_out,0), ((0,0,1)))
+        rect mode=plw p1=(-13, -13) length=26 width=@($arm_length + 26) fr=12
+    endsketch
+    extrude profile=#ArmBlank distance=@(2 * $lower_arm_y_out) mode=add
+
+    sketch name=EndSlot1 on=@Plane(((0,0,1)), (0,0,-15), ((1,0,0)))
+        rect mode=plw p1=(-15, 0 - $lower_arm_y_in) length=41 width=@(2 * $lower_arm_y_in)
+    endsketch
+    extrude profile=#EndSlot1 distance=30 mode=cut
+
+    sketch name=EndSlot2 on=@Plane(((0,0,1)), (0,0,-15), ((1,0,0)))
+        rect mode=plw p1=($arm_length - 26, 0 - $lower_arm_y_in) length=41 width=@(2 * $lower_arm_y_in)
+    endsketch
+    extrude profile=#EndSlot2 distance=30 mode=cut
+
+    sketch name=CenterChannel on=@Plane(((0,0,1)), (0,0,-9), ((1,0,0)))
+        rect mode=plw p1=(24, 0 - $lower_arm_y_in) length=@($arm_length - 48) width=@(2 * $lower_arm_y_in)
+    endsketch
+    extrude profile=#CenterChannel distance=24 mode=cut
+
+    sketch name=Hole1Pos on=@Plane(((0,1,0)), (0,$lower_arm_y_in - 2,0), ((0,0,1)))
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#Hole1Pos distance=@($arm_web_t + 4) mode=cut
+
+    sketch name=Hole1Neg on=@Plane(((0,1,0)), (0,0 - $lower_arm_y_out - 2,0), ((0,0,1)))
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#Hole1Neg distance=@($arm_web_t + 4) mode=cut
+
+    sketch name=Hole2Pos on=@Plane(((0,1,0)), (0,$lower_arm_y_in - 2,0), ((0,0,1)))
+        circle mode=cr c=(0, $arm_length) r=$pin_r
+    endsketch
+    extrude profile=#Hole2Pos distance=@($arm_web_t + 4) mode=cut
+
+    sketch name=Hole2Neg on=@Plane(((0,1,0)), (0,0 - $lower_arm_y_out - 2,0), ((0,0,1)))
+        circle mode=cr c=(0, $arm_length) r=$pin_r
+    endsketch
+    extrude profile=#Hole2Neg distance=@($arm_web_t + 4) mode=cut
+endpart
+
+part name=LeftLowerArm material="MildSteel" color="#6E7B8B"
+    .rz = 180
+    .ry = $arm_angle
+    .translate = ((0 - $clevis_half_x, 0, $z_pin_low))
+
+    sketch name=ArmBlank on=@Plane(((0,1,0)), (0,0 - $lower_arm_y_out,0), ((0,0,1)))
+        rect mode=plw p1=(-13, -13) length=26 width=@($arm_length + 26) fr=12
+    endsketch
+    extrude profile=#ArmBlank distance=@(2 * $lower_arm_y_out) mode=add
+
+    sketch name=EndSlot1 on=@Plane(((0,0,1)), (0,0,-15), ((1,0,0)))
+        rect mode=plw p1=(-15, 0 - $lower_arm_y_in) length=41 width=@(2 * $lower_arm_y_in)
+    endsketch
+    extrude profile=#EndSlot1 distance=30 mode=cut
+
+    sketch name=EndSlot2 on=@Plane(((0,0,1)), (0,0,-15), ((1,0,0)))
+        rect mode=plw p1=($arm_length - 26, 0 - $lower_arm_y_in) length=41 width=@(2 * $lower_arm_y_in)
+    endsketch
+    extrude profile=#EndSlot2 distance=30 mode=cut
+
+    sketch name=CenterChannel on=@Plane(((0,0,1)), (0,0,-9), ((1,0,0)))
+        rect mode=plw p1=(24, 0 - $lower_arm_y_in) length=@($arm_length - 48) width=@(2 * $lower_arm_y_in)
+    endsketch
+    extrude profile=#CenterChannel distance=24 mode=cut
+
+    sketch name=Hole1Pos on=@Plane(((0,1,0)), (0,$lower_arm_y_in - 2,0), ((0,0,1)))
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#Hole1Pos distance=@($arm_web_t + 4) mode=cut
+
+    sketch name=Hole1Neg on=@Plane(((0,1,0)), (0,0 - $lower_arm_y_out - 2,0), ((0,0,1)))
+        circle mode=cr c=(0, 0) r=$pin_r
+    endsketch
+    extrude profile=#Hole1Neg distance=@($arm_web_t + 4) mode=cut
+
+    sketch name=Hole2Pos on=@Plane(((0,1,0)), (0,$lower_arm_y_in - 2,0), ((0,0,1)))
+        circle mode=cr c=(0, $arm_length) r=$pin_r
+    endsketch
+    extrude profile=#Hole2Pos distance=@($arm_web_t + 4) mode=cut
+
+    sketch name=Hole2Neg on=@Plane(((0,1,0)), (0,0 - $lower_arm_y_out - 2,0), ((0,0,1)))
+        circle mode=cr c=(0, $arm_length) r=$pin_r
+    endsketch
+    extrude profile=#Hole2Neg distance=@($arm_web_t + 4) mode=cut
+endpart
+
+assembly name=LeftTrunnionGroup
+    .translate = ((0 - $trun_x, 0, $trun_z))
+
+    part name=LeftTrunnionBlock material="CastIron" color="#485058"
+        sketch name=BlockCore on=@Plane(((1,0,0)), (0 - $trun_size / 2,0,0), ((0,1,0)))
+            rect mode=plw p1=(0 - $trun_half_y, 0 - $trun_half_y) length=$trun_size width=$trun_size fr=3
+        endsketch
+        extrude profile=#BlockCore distance=$trun_size mode=add
+
+        sketch name=PivotPos on=@Plane(((0,1,0)), (0,$trun_half_y - 2,0), ((0,0,1)))
+            circle mode=cr c=(0,0) r=$pin_r
+        endsketch
+        extrude profile=#PivotPos distance=@($lower_arm_y_out - $trun_half_y + 5) mode=add
+
+        sketch name=PivotNeg on=@Plane(((0,1,0)), (0,0 - $lower_arm_y_out - 3,0), ((0,0,1)))
+            circle mode=cr c=(0,0) r=$pin_r
+        endsketch
+        extrude profile=#PivotNeg distance=@($lower_arm_y_out - $trun_half_y + 5) mode=add
+
+        sketch name=ScrewBore on=@Plane(((1,0,0)), (0 - $trun_size / 2 - 2,0,0), ((0,1,0)))
+            circle mode=cr c=(0,0) r=11
+        endsketch
+        extrude profile=#ScrewBore distance=@($trun_size + 4) mode=cut
+    endpart
+
+    part name=LeftBushing material="Bronze"
+        sketch name=Sleeve on=@Plane(((1,0,0)), (0 - $trun_size / 2,0,0), ((0,1,0)))
+            circle mode=cr c=(0,0) r=11
+        endsketch
+        extrude profile=#Sleeve distance=$trun_size mode=add
+
+        sketch name=Flange on=@Plane(((1,0,0)), (0 - $trun_size / 2 - $bush_flange_t,0,0), ((0,1,0)))
+            circle mode=cr c=(0,0) r=13
+        endsketch
+        extrude profile=#Flange distance=@($bush_flange_t + 1) mode=add
+
+        sketch name=Bore on=@Plane(((1,0,0)), (0 - $trun_size / 2 - $bush_flange_t - 2,0,0), ((0,1,0)))
+            circle mode=cr c=(0,0) r=8
+        endsketch
+        extrude profile=#Bore distance=@($trun_size + $bush_flange_t + 4) mode=cut
+    endpart
+endassembly
+
+assembly name=RightTrunnionGroup
+    .translate = (($trun_x, 0, $trun_z))
+
+    part name=RightTrunnionBlock material="CastIron" color="#485058"
+        sketch name=BlockCore on=@Plane(((1,0,0)), (0 - $trun_size / 2,0,0), ((0,1,0)))
+            rect mode=plw p1=(0 - $trun_half_y, 0 - $trun_half_y) length=$trun_size width=$trun_size fr=3
+        endsketch
+        extrude profile=#BlockCore distance=$trun_size mode=add
+
+        sketch name=PivotPos on=@Plane(((0,1,0)), (0,$trun_half_y - 2,0), ((0,0,1)))
+            circle mode=cr c=(0,0) r=$pin_r
+        endsketch
+        extrude profile=#PivotPos distance=@($lower_arm_y_out - $trun_half_y + 5) mode=add
+
+        sketch name=PivotNeg on=@Plane(((0,1,0)), (0,0 - $lower_arm_y_out - 3,0), ((0,0,1)))
+            circle mode=cr c=(0,0) r=$pin_r
+        endsketch
+        extrude profile=#PivotNeg distance=@($lower_arm_y_out - $trun_half_y + 5) mode=add
+
+        sketch name=ScrewBore on=@Plane(((1,0,0)), (0 - $trun_size / 2 - 2,0,0), ((0,1,0)))
+            circle mode=cr c=(0,0) r=11
+        endsketch
+        extrude profile=#ScrewBore distance=@($trun_size + 4) mode=cut
+    endpart
+
+    part name=RightBushing material="Bronze"
+        sketch name=Sleeve on=@Plane(((1,0,0)), (0 - $trun_size / 2,0,0), ((0,1,0)))
+            circle mode=cr c=(0,0) r=11
+        endsketch
+        extrude profile=#Sleeve distance=$trun_size mode=add
+
+        sketch name=Flange on=@Plane(((1,0,0)), ($trun_size / 2 - 1,0,0), ((0,1,0)))
+            circle mode=cr c=(0,0) r=13
+        endsketch
+        extrude profile=#Flange distance=@($bush_flange_t + 1) mode=add
+
+        sketch name=Bore on=@Plane(((1,0,0)), (0 - $trun_size / 2 - 2,0,0), ((0,1,0)))
+            circle mode=cr c=(0,0) r=8
+        endsketch
+        extrude profile=#Bore distance=@($trun_size + $bush_flange_t + 4) mode=cut
+    endpart
+
+    assembly name=LeadscrewGroup
+        .rx = $screw_rot
+        .translate = (($trun_size / 2 + $bush_flange_t, 0, 0))
+
+        part name=LeadscrewShaft material="StainlessSteel" color="#B8C2CC"
+            sketch name=CoreShaft on=@Plane(((1,0,0)), (0 - $screw_shaft_len,0,0), ((0,1,0)))
+                circle mode=cr c=(0,0) r=6.75
+            endsketch
+            extrude profile=#CoreShaft distance=@($screw_shaft_len + 22) mode=add
+
+            sketch name=PilotTip on=@Plane(((1,0,0)), (0 - $screw_shaft_len - 4,0,0), ((0,1,0)))
+                circle mode=cr c=(0,0) r=5.5
+            endsketch
+            extrude profile=#PilotTip distance=5 mode=add
+
+            sketch name=SmoothJournal on=@Plane(((1,0,0)), (0 - $journal_len,0,0), ((0,1,0)))
+                circle mode=cr c=(0,0) r=8
+            endsketch
+            extrude profile=#SmoothJournal distance=@($journal_len + 1) mode=add
+
+            sketch name=ThrustCollar on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+                circle mode=cr c=(0,0) r=14
+            endsketch
+            extrude profile=#ThrustCollar distance=8 mode=add
+
+            sketch name=DriveNeck on=@Plane(((1,0,0)), (7,0,0), ((0,1,0)))
+                circle mode=cr c=(0,0) r=9
+            endsketch
+            extrude profile=#DriveNeck distance=14 mode=add
+
+            sketch name=HexHead on=@Plane(((1,0,0)), (20,0,0), ((0,1,0)))
+                polygon pointlist=[(13.856,0),(6.928,12),(-6.928,12),(-13.856,0),(-6.928,-12),(6.928,-12)]
+            endsketch
+            extrude profile=#HexHead distance=28 mode=add
+
+            sketch name=TommyHole on=@Plane(((0,0,1)), (0,0,-16), ((1,0,0)))
+                circle mode=cr c=(34, 0) r=4.5
+            endsketch
+            extrude profile=#TommyHole distance=32 mode=cut
+        endpart
+
+        part name=ThreadRib qty=85 material="StainlessSteel" color="#9AA5B1"
+            .translate = ((0 - $journal_len - ($index - 1) * $thread_pitch, 0, 0))
+
+            sketch name=RingSketch on=@Plane(((1,0,0)), (-1.1,0,0), ((0,1,0)))
+                circle mode=cr c=(0,0) r=8
+            endsketch
+            extrude profile=#RingSketch distance=2.2 mode=add
+        endpart
+    endassembly
+endassembly
+
+assembly name=SaddleGroup
+    .translate = ((0, 0, $lift_height))
+
+    part name=TopSaddle material="PowderCoated" color="#2B4C7E"
+        sketch name=SaddleBase on=@Plane(((0,0,1)), (0,0,0 - $saddle_thk), ((1,0,0)))
+            rect mode=plw p1=(0 - $saddle_len / 2, 0 - $saddle_wid / 2) length=$saddle_len width=$saddle_wid fr=6
+        endsketch
+        extrude profile=#SaddleBase distance=$saddle_thk mode=add
+
+        sketch name=CrossSlot on=@Plane(((0,0,1)), (0,0,-4), ((1,0,0)))
+            polygon pointlist=[(-50,-7),(-6,-7),(-6,-27),(6,-27),(6,-7),(50,-7),(50,7),(6,7),(6,27),(-6,27),(-6,7),(-50,7)] fr=2
+        endsketch
+        extrude profile=#CrossSlot distance=6 mode=cut
+
+        sketch name=UpperLugPosR on=@Plane(((0,1,0)), (0,$upper_lug_y_in,0), ((0,0,1)))
+            polygon pointlist=[(-5,$clevis_half_x - 14),(-24,$clevis_half_x - 14),(-38,$clevis_half_x - 7),(-38,$clevis_half_x + 7),(-24,$clevis_half_x + 14),(-5,$clevis_half_x + 14)] fr=5
+        endsketch
+        extrude profile=#UpperLugPosR distance=$lug_t mode=add
+
+        sketch name=UpperLugPosL on=@Plane(((0,1,0)), (0,$upper_lug_y_in,0), ((0,0,1)))
+            polygon pointlist=[(-5,0 - $clevis_half_x - 14),(-24,0 - $clevis_half_x - 14),(-38,0 - $clevis_half_x - 7),(-38,0 - $clevis_half_x + 7),(-24,0 - $clevis_half_x + 14),(-5,0 - $clevis_half_x + 14)] fr=5
+        endsketch
+        extrude profile=#UpperLugPosL distance=$lug_t mode=add
+
+        sketch name=UpperLugNegR on=@Plane(((0,1,0)), (0,0 - $upper_lug_y_out,0), ((0,0,1)))
+            polygon pointlist=[(-5,$clevis_half_x - 14),(-24,$clevis_half_x - 14),(-38,$clevis_half_x - 7),(-38,$clevis_half_x + 7),(-24,$clevis_half_x + 14),(-5,$clevis_half_x + 14)] fr=5
+        endsketch
+        extrude profile=#UpperLugNegR distance=$lug_t mode=add
+
+        sketch name=UpperLugNegL on=@Plane(((0,1,0)), (0,0 - $upper_lug_y_out,0), ((0,0,1)))
+            polygon pointlist=[(-5,0 - $clevis_half_x - 14),(-24,0 - $clevis_half_x - 14),(-38,0 - $clevis_half_x - 7),(-38,0 - $clevis_half_x + 7),(-24,0 - $clevis_half_x + 14),(-5,0 - $clevis_half_x + 14)] fr=5
+        endsketch
+        extrude profile=#UpperLugNegL distance=$lug_t mode=add
+
+        sketch name=UpperPinHolePosR on=@Plane(((0,1,0)), (0,$upper_lug_y_in - 2,0), ((0,0,1)))
+            circle mode=cr c=(0 - $pin_z_off, $clevis_half_x) r=$pin_r
+        endsketch
+        extrude profile=#UpperPinHolePosR distance=@($lug_t + 4) mode=cut
+
+        sketch name=UpperPinHolePosL on=@Plane(((0,1,0)), (0,$upper_lug_y_in - 2,0), ((0,0,1)))
+            circle mode=cr c=(0 - $pin_z_off, 0 - $clevis_half_x) r=$pin_r
+        endsketch
+        extrude profile=#UpperPinHolePosL distance=@($lug_t + 4) mode=cut
+
+        sketch name=UpperPinHoleNegR on=@Plane(((0,1,0)), (0,0 - $upper_lug_y_out - 2,0), ((0,0,1)))
+            circle mode=cr c=(0 - $pin_z_off, $clevis_half_x) r=$pin_r
+        endsketch
+        extrude profile=#UpperPinHoleNegR distance=@($lug_t + 4) mode=cut
+
+        sketch name=UpperPinHoleNegL on=@Plane(((0,1,0)), (0,0 - $upper_lug_y_out - 2,0), ((0,0,1)))
+            circle mode=cr c=(0 - $pin_z_off, 0 - $clevis_half_x) r=$pin_r
+        endsketch
+        extrude profile=#UpperPinHoleNegL distance=@($lug_t + 4) mode=cut
+    endpart
+
+    part name=UpperPin qty=2 material="Steel" color="#BAC4CE"
+        .translate = (($clevis_half_x * (2 * $index - 3), 0, 0 - $pin_z_off))
+
+        sketch name=PinBody on=@Plane(((0,1,0)), (0,0 - $upper_arm_y_out - 4,0), ((0,0,1)))
+            circle mode=cr c=(0, 0) r=$pin_r
+        endsketch
+        extrude profile=#PinBody distance=@(2 * $upper_arm_y_out + 8) mode=add
+
+        sketch name=PinHead on=@Plane(((0,1,0)), (0,$upper_arm_y_out + 3,0), ((0,0,1)))
+            circle mode=cr c=(0, 0) r=8
+        endsketch
+        extrude profile=#PinHead distance=3.5 mode=add
+    endpart
+
+    part name=RightUpperArm material="MildSteel" color="#6E7B8B"
+        .ry = $arm_angle
+        .translate = (($clevis_half_x, 0, 0 - $pin_z_off))
+
+        sketch name=ArmBlank on=@Plane(((0,1,0)), (0,0 - $upper_arm_y_out,0), ((0,0,1)))
+            rect mode=plw p1=(-13, -13) length=26 width=@($arm_length + 26) fr=12
+        endsketch
+        extrude profile=#ArmBlank distance=@(2 * $upper_arm_y_out) mode=add
+
+        sketch name=EndSlot1 on=@Plane(((0,0,1)), (0,0,-15), ((1,0,0)))
+            rect mode=plw p1=(-15, 0 - $upper_arm_y_in) length=41 width=@(2 * $upper_arm_y_in)
+        endsketch
+        extrude profile=#EndSlot1 distance=30 mode=cut
+
+        sketch name=EndSlot2 on=@Plane(((0,0,1)), (0,0,-15), ((1,0,0)))
+            rect mode=plw p1=($arm_length - 26, 0 - $upper_arm_y_in) length=41 width=@(2 * $upper_arm_y_in)
+        endsketch
+        extrude profile=#EndSlot2 distance=30 mode=cut
+
+        sketch name=CenterChannel on=@Plane(((0,0,1)), (0,0,-15), ((1,0,0)))
+            rect mode=plw p1=(24, 0 - $upper_arm_y_in) length=@($arm_length - 48) width=@(2 * $upper_arm_y_in)
+        endsketch
+        extrude profile=#CenterChannel distance=24 mode=cut
+
+        sketch name=Hole1Pos on=@Plane(((0,1,0)), (0,$upper_arm_y_in - 2,0), ((0,0,1)))
+            circle mode=cr c=(0, 0) r=$pin_r
+        endsketch
+        extrude profile=#Hole1Pos distance=@($arm_web_t + 4) mode=cut
+
+        sketch name=Hole1Neg on=@Plane(((0,1,0)), (0,0 - $upper_arm_y_out - 2,0), ((0,0,1)))
+            circle mode=cr c=(0, 0) r=$pin_r
+        endsketch
+        extrude profile=#Hole1Neg distance=@($arm_web_t + 4) mode=cut
+
+        sketch name=Hole2Pos on=@Plane(((0,1,0)), (0,$upper_arm_y_in - 2,0), ((0,0,1)))
+            circle mode=cr c=(0, $arm_length) r=$pin_r
+        endsketch
+        extrude profile=#Hole2Pos distance=@($arm_web_t + 4) mode=cut
+
+        sketch name=Hole2Neg on=@Plane(((0,1,0)), (0,0 - $upper_arm_y_out - 2,0), ((0,0,1)))
+            circle mode=cr c=(0, $arm_length) r=$pin_r
+        endsketch
+        extrude profile=#Hole2Neg distance=@($arm_web_t + 4) mode=cut
+    endpart
+
+    part name=LeftUpperArm material="MildSteel" color="#6E7B8B"
+        .rz = 180
+        .ry = @(-$arm_angle)
+        .translate = ((0 - $clevis_half_x, 0, 0 - $pin_z_off))
+
+        sketch name=ArmBlank on=@Plane(((0,1,0)), (0,0 - $upper_arm_y_out,0), ((0,0,1)))
+            rect mode=plw p1=(-13, -13) length=26 width=@($arm_length + 26) fr=12
+        endsketch
+        extrude profile=#ArmBlank distance=@(2 * $upper_arm_y_out) mode=add
+
+        sketch name=EndSlot1 on=@Plane(((0,0,1)), (0,0,-15), ((1,0,0)))
+            rect mode=plw p1=(-15, 0 - $upper_arm_y_in) length=41 width=@(2 * $upper_arm_y_in)
+        endsketch
+        extrude profile=#EndSlot1 distance=30 mode=cut
+
+        sketch name=EndSlot2 on=@Plane(((0,0,1)), (0,0,-15), ((1,0,0)))
+            rect mode=plw p1=($arm_length - 26, 0 - $upper_arm_y_in) length=41 width=@(2 * $upper_arm_y_in)
+        endsketch
+        extrude profile=#EndSlot2 distance=30 mode=cut
+
+        sketch name=CenterChannel on=@Plane(((0,0,1)), (0,0,-15), ((1,0,0)))
+            rect mode=plw p1=(24, 0 - $upper_arm_y_in) length=@($arm_length - 48) width=@(2 * $upper_arm_y_in)
+        endsketch
+        extrude profile=#CenterChannel distance=24 mode=cut
+
+        sketch name=Hole1Pos on=@Plane(((0,1,0)), (0,$upper_arm_y_in - 2,0), ((0,0,1)))
+            circle mode=cr c=(0, 0) r=$pin_r
+        endsketch
+        extrude profile=#Hole1Pos distance=@($arm_web_t + 4) mode=cut
+
+        sketch name=Hole1Neg on=@Plane(((0,1,0)), (0,0 - $upper_arm_y_out - 2,0), ((0,0,1)))
+            circle mode=cr c=(0, 0) r=$pin_r
+        endsketch
+        extrude profile=#Hole1Neg distance=@($arm_web_t + 4) mode=cut
+
+        sketch name=Hole2Pos on=@Plane(((0,1,0)), (0,$upper_arm_y_in - 2,0), ((0,0,1)))
+            circle mode=cr c=(0, $arm_length) r=$pin_r
+        endsketch
+        extrude profile=#Hole2Pos distance=@($arm_web_t + 4) mode=cut
+
+        sketch name=Hole2Neg on=@Plane(((0,1,0)), (0,0 - $upper_arm_y_out - 2,0), ((0,0,1)))
+            circle mode=cr c=(0, $arm_length) r=$pin_r
+        endsketch
+        extrude profile=#Hole2Neg distance=@($arm_web_t + 4) mode=cut
+    endpart
+endassembly
+
+// @pres step name=RaiseToMid mode=parallel
+// @pres rotate target=#Model.RightLowerArm axis=((0,-1,0)) center=(22,0,24) angle=14.25 duration=3
+// @pres rotate target=#Model.LeftLowerArm axis=((0,1,0)) center=(-22,0,24) angle=14.25 duration=3
+// @pres explode target=#Model.SaddleGroup direction=((0,0,1)) distance=95 duration=3
+// @pres rotate target=#Model.SaddleGroup.RightUpperArm axis=((0,1,0)) center=(22,0,91) angle=14.25 duration=3
+// @pres rotate target=#Model.SaddleGroup.LeftUpperArm axis=((0,-1,0)) center=(-22,0,91) angle=14.25 duration=3
+// @pres explode target=#Model.LeftTrunnionGroup direction=((0.2885,0,0.9575)) distance=49.61 duration=3
+// @pres explode target=#Model.RightTrunnionGroup direction=((-0.2885,0,0.9575)) distance=49.61 duration=3
+// @pres rotate target=#Model.RightTrunnionGroup.LeadscrewGroup axis=((1,0,0)) center=(0,0,57.5) angle=2576 duration=3
+// @pres endstep
+// @pres step name=RaiseToMax mode=parallel
+// @pres rotate target=#Model.RightLowerArm axis=((0,-1,0)) center=(22,0,24) angle=13.34 duration=3
+// @pres rotate target=#Model.LeftLowerArm axis=((0,1,0)) center=(-22,0,24) angle=13.34 duration=3
+// @pres explode target=#Model.SaddleGroup direction=((0,0,1)) distance=80 duration=3
+// @pres rotate target=#Model.SaddleGroup.RightUpperArm axis=((0,1,0)) center=(22,0,186) angle=13.34 duration=3
+// @pres rotate target=#Model.SaddleGroup.LeftUpperArm axis=((0,-1,0)) center=(-22,0,186) angle=13.34 duration=3
+// @pres explode target=#Model.LeftTrunnionGroup direction=((0.5084,0,0.8611)) distance=46.45 duration=3
+// @pres explode target=#Model.RightTrunnionGroup direction=((-0.5084,0,0.8611)) distance=46.45 duration=3
+// @pres rotate target=#Model.RightTrunnionGroup.LeadscrewGroup axis=((1,0,0)) center=(0,0,105) angle=4251 duration=3
+// @pres endstep
