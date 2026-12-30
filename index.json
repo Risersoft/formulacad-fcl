@@ -201,7 +201,9 @@
         "SheetMetal",
         "CAD"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -234,7 +236,9 @@
         "MechanicalEngineering",
         "CAD"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -267,7 +271,9 @@
         "CAD",
         "FEM"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -300,7 +306,9 @@
         "CAD",
         "ParametricCAD"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -333,7 +341,9 @@
         "CAD",
         "ParametricDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -366,7 +376,9 @@
         "CAD",
         "ParametricDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -399,7 +411,9 @@
         "CAD",
         "MechanicalDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -432,7 +446,9 @@
         "CAD",
         "ParametricDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -474,7 +490,9 @@
         "FormulaCAD",
         "Mechanisms"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -506,7 +524,9 @@
         "FormulaCAD",
         "ParametricDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -548,7 +568,9 @@
         "FormulaCAD",
         "Mechanisms"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -580,7 +602,9 @@
         "FormulaCAD",
         "Mechanisms"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -612,7 +636,9 @@
         "FormulaCAD",
         "SheetMetal"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -644,7 +670,9 @@
         "FormulaCAD",
         "Mechanisms"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -676,7 +704,9 @@
         "FormulaCAD",
         "SheetMetal"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -708,7 +738,9 @@
         "FormulaCAD",
         "CAD"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -740,7 +772,9 @@
         "FormulaCAD",
         "Gears"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -814,7 +848,9 @@
         "FormulaCAD",
         "FixtureDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -846,7 +882,9 @@
         "FormulaCAD",
         "MechanicalDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -878,7 +916,9 @@
         "FormulaCAD",
         "Fasteners"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -910,7 +950,9 @@
         "FormulaCAD",
         "EngineDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -942,7 +984,9 @@
         "FormulaCAD",
         "SheetMetal"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -974,7 +1018,9 @@
         "FormulaCAD",
         "SheetMetal"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1006,7 +1052,9 @@
         "FormulaCAD",
         "Mechanisms"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1026,6 +1074,13 @@
         }
       ],
       "presentation": "Samples/FCL/gc-d1949feb8932890f70febb35fd3f5db7-finish.fclpres",
+      "tweets": [
+        {
+          "id": "2138355164436434981",
+          "url": "https://x.com/i/web/status/2138355164436434981",
+          "publishedOn": "2026-12-30T19:22:54.8724232+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Hinged Tri-Clover Sanitary Clamp Assembly",
       "description": "A hinged clamp around two pipe ends with a wing nut and gasket. Study the opening angle and flange geometry.",
@@ -1041,7 +1096,9 @@
         "FormulaCAD",
         "MechanicalDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1073,7 +1130,9 @@
         "FormulaCAD",
         "FixtureDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1105,7 +1164,9 @@
         "FormulaCAD",
         "Railway"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1137,7 +1198,9 @@
         "FormulaCAD",
         "SheetMetal"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1169,7 +1232,9 @@
         "FormulaCAD",
         "Fasteners"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1201,7 +1266,9 @@
         "FormulaCAD",
         "SheetMetal"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1236,7 +1303,9 @@
         "FormulaCAD",
         "MechanicalDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1268,7 +1337,9 @@
         "FormulaCAD",
         "SheetMetal"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1300,7 +1371,9 @@
         "FormulaCAD",
         "Gears"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1332,7 +1405,9 @@
         "FormulaCAD",
         "MachineDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1364,7 +1439,9 @@
         "FormulaCAD",
         "SheetMetal"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1396,7 +1473,9 @@
         "FormulaCAD",
         "EnclosureDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1428,7 +1507,9 @@
         "FormulaCAD",
         "MachineDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1460,7 +1541,9 @@
         "FormulaCAD",
         "Mechanisms"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1495,7 +1578,9 @@
         "FormulaCAD",
         "MachineDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1527,7 +1612,9 @@
         "FormulaCAD",
         "SheetMetal"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1559,7 +1646,9 @@
         "FormulaCAD",
         "Mechanisms"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1599,7 +1688,9 @@
         "FormulaCAD",
         "HVAC"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1639,7 +1730,9 @@
         "FormulaCAD",
         "SheetMetal"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1675,7 +1768,9 @@
         "CNC",
         "LinearMotion"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1710,7 +1805,9 @@
         "FormulaCAD",
         "MaterialHandling"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1746,7 +1843,9 @@
         "ControlValves",
         "Pneumatics"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1782,7 +1881,9 @@
         "GearPump",
         "MachineDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1818,7 +1919,9 @@
         "Bearings",
         "MachineDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1853,7 +1956,9 @@
         "FormulaCAD",
         "BulkHandling"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1889,7 +1994,9 @@
         "Valves",
         "Gearing"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1924,7 +2031,9 @@
         "FormulaCAD",
         "ProcessEngineering"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1960,7 +2069,9 @@
         "MachineDesign",
         "Automation"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -1996,7 +2107,9 @@
         "SheetMetal",
         "CAD"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2029,7 +2142,9 @@
         "CAD",
         "SheetMetal"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2063,7 +2178,9 @@
         "CAD",
         "SheetMetal"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2099,7 +2216,9 @@
         "CAD",
         "ParametricCAD"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2132,7 +2251,9 @@
         "CAD",
         "ParametricCAD"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2168,7 +2289,9 @@
         "CAD",
         "MechanicalEngineering"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2204,7 +2327,9 @@
         "CAD",
         "MechanicalDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2240,7 +2365,9 @@
         "CAD",
         "Robotics"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2310,7 +2437,9 @@
         "FormulaCAD",
         "MechanismDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2345,7 +2474,9 @@
         "FormulaCAD",
         "HeavyEquipment"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2380,7 +2511,9 @@
         "FormulaCAD",
         "HVAC"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2415,7 +2548,9 @@
         "FormulaCAD",
         "JewelleryDesign"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2450,7 +2585,9 @@
         "FormulaCAD",
         "MaterialHandling"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2486,7 +2623,9 @@
         "CAD",
         "SheetMetal"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2513,7 +2652,9 @@
         "Materials",
         "FormulaCAD"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2567,7 +2708,9 @@
         "Materials",
         "FormulaCAD"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2594,7 +2737,9 @@
         "Materials",
         "FormulaCAD"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2621,7 +2766,9 @@
         "Materials",
         "FormulaCAD"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2675,7 +2822,9 @@
         "Electrical",
         "Materials"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2702,7 +2851,9 @@
         "Machinery",
         "Materials"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2729,7 +2880,9 @@
         "Consumer",
         "Materials"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2756,7 +2909,9 @@
         "Jewellery",
         "Materials"
       ],
-      "features": ["Adjustable parameters"],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2785,8 +2940,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2136814033294733561-r002.fclpart/thumb.png",
       "doc": null,
-      "tags": ["Machining", "ShaftSupport", "Pedestal", "Gusset"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Machining",
+        "ShaftSupport",
+        "Pedestal",
+        "Gusset"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2807,8 +2969,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/se-1877-r003.fclasm/thumb.png",
       "doc": null,
-      "tags": ["StairLift", "GuideRail", "Helix", "Stanchion"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "StairLift",
+        "GuideRail",
+        "Helix",
+        "Stanchion"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2839,8 +3008,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/ib-6aee69e4e7b0fa3dd55ff4b64a60b39d-r003.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Electronics", "Enclosure", "HeatSink", "MotorDrive"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Electronics",
+        "Enclosure",
+        "HeatSink",
+        "MotorDrive"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2861,8 +3037,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2136948721430491484-r002.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Furniture", "Cabinet", "BottleStorage", "Drawer"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Furniture",
+        "Cabinet",
+        "BottleStorage",
+        "Drawer"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2883,8 +3066,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/gc-eb924ca5508a2f8b404ccab01a32fbb0-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["MaterialHandling", "PalletTruck", "Fork", "Linkage"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "MaterialHandling",
+        "PalletTruck",
+        "Fork",
+        "Linkage"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2905,8 +3095,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/gc-2b0995ac560fa22fea61ee2d0616a43f-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Warehouse", "PalletRack", "Storage", "SteelFrame"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Warehouse",
+        "PalletRack",
+        "Storage",
+        "SteelFrame"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2937,8 +3134,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/gc-26f4f3ce1bc27478e515c6969079e66e-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Architecture", "Window", "SlidingSash", "Joinery"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Architecture",
+        "Window",
+        "SlidingSash",
+        "Joinery"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -2969,8 +3173,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/se-63292-r002.fclasm/thumb.png",
       "doc": null,
-      "tags": ["MaterialHandling", "BeltConveyor", "Idler", "Pulley"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "MaterialHandling",
+        "BeltConveyor",
+        "Idler",
+        "Pulley"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3001,8 +3212,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/se-16751-r002.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Furniture", "ToolCabinet", "Drawer", "Caster"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Furniture",
+        "ToolCabinet",
+        "Drawer",
+        "Caster"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3033,8 +3251,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/gh-freecad-6154-r004.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Architecture", "Staircase", "SteelFrame", "Landing"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Architecture",
+        "Staircase",
+        "SteelFrame",
+        "Landing"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3065,8 +3290,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/se-45720-r002.fclasm/thumb.png",
       "doc": null,
-      "tags": ["ServerRack", "SteelFrame", "MountingRail", "SheetMetal"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "ServerRack",
+        "SteelFrame",
+        "MountingRail",
+        "SheetMetal"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3097,8 +3329,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2136933628357828884-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Storage", "DrawerOrganizer", "GridBase", "Tray"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Storage",
+        "DrawerOrganizer",
+        "GridBase",
+        "Tray"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3129,8 +3368,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/se-31279-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Piping", "Elbow", "Flange", "SaddleSupport"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Piping",
+        "Elbow",
+        "Flange",
+        "SaddleSupport"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3161,8 +3407,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2136594306974588997-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Furniture", "Pantry", "Cabinet", "Hinge"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Furniture",
+        "Pantry",
+        "Cabinet",
+        "Hinge"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3193,8 +3446,14 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/se-25877-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["MaterialHandling", "BucketElevator", "Cutaway"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "MaterialHandling",
+        "BucketElevator",
+        "Cutaway"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3225,8 +3484,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/ib-337eb56834229cc40e1f86c669aa1391-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Aerospace", "SolarPanel", "Hinge", "Deployment"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Aerospace",
+        "SolarPanel",
+        "Hinge",
+        "Deployment"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3247,8 +3513,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/se-36938-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Furniture", "ScissorLift", "Cabinet", "Linkage"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Furniture",
+        "ScissorLift",
+        "Cabinet",
+        "Linkage"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3279,8 +3552,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2137233161956249814-r002.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Electronics", "EReader", "Enclosure", "Bezel"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Electronics",
+        "EReader",
+        "Enclosure",
+        "Bezel"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3301,8 +3581,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/bw-f716e19b8b8909dd0794b93354315c91-r002.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Bicycle", "ParkingRack", "Storage", "Linkage"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Bicycle",
+        "ParkingRack",
+        "Storage",
+        "Linkage"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3333,8 +3620,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2137240029042725280-r002.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Gearbox", "PlanetaryGear", "Carrier", "Cutaway"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Gearbox",
+        "PlanetaryGear",
+        "Carrier",
+        "Cutaway"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3365,8 +3659,14 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/gc-df55a88ccf8d5029504caf6a7cf91b75-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["MaterialHandling", "JibCrane", "Trolley"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "MaterialHandling",
+        "JibCrane",
+        "Trolley"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3397,8 +3697,14 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/se-62852-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Workshop", "BenchVise", "SlidingJaw"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Workshop",
+        "BenchVise",
+        "SlidingJaw"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3427,8 +3733,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/bw-0644242a7764af871be4bec344933835-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["DustCollection", "Cyclone", "Separator", "SteelFrame"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "DustCollection",
+        "Cyclone",
+        "Separator",
+        "SteelFrame"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3459,8 +3772,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/se-64003-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Architecture", "Sunshade", "Louver", "Linkage"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Architecture",
+        "Sunshade",
+        "Louver",
+        "Linkage"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3491,7 +3811,12 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2137216984685404551-r002.fclasm/thumb.png",
       "doc": null,
-      "tags": ["CNC", "Gantry", "SheetMetal", "Gusset"],
+      "tags": [
+        "CNC",
+        "Gantry",
+        "SheetMetal",
+        "Gusset"
+      ],
       "features": null,
       "difficulty": null,
       "relatedLibrary": null,
@@ -3523,8 +3848,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2136701909746766021-r002.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Electronics", "Enclosure", "SnapFit", "Ventilation"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Electronics",
+        "Enclosure",
+        "SnapFit",
+        "Ventilation"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3555,8 +3887,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2133242670835237319-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Lighting", "DeskLamp", "Articulation", "SheetMetal"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Lighting",
+        "DeskLamp",
+        "Articulation",
+        "SheetMetal"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3587,8 +3926,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2135840265789190632-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Electronics", "PCB", "InspectionStand", "Tablet"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Electronics",
+        "PCB",
+        "InspectionStand",
+        "Tablet"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3619,8 +3965,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2137206844263395341-r002.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Automotive", "Engine", "Crankshaft", "Piston"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Automotive",
+        "Engine",
+        "Crankshaft",
+        "Piston"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3651,8 +4004,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2137458537907294359-r002.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Electrical", "ControlCabinet", "SheetMetal", "TabAndSlot"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Electrical",
+        "ControlCabinet",
+        "SheetMetal",
+        "TabAndSlot"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3687,8 +4047,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2137300568351580360-r002.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Furniture", "ConsoleTable", "FlatPack", "SteelFrame"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Furniture",
+        "ConsoleTable",
+        "FlatPack",
+        "SteelFrame"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3721,8 +4088,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2137579420336771549-r002.fclpart/thumb.png",
       "doc": null,
-      "tags": ["SteelFrame", "Column", "Baseplate", "Gusset"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "SteelFrame",
+        "Column",
+        "Baseplate",
+        "Gusset"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3757,8 +4131,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2137690661793260004-r002.fclasm/thumb.png",
       "doc": null,
-      "tags": ["3DPrinting", "Headphones", "CableManagement", "Clamp"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "3DPrinting",
+        "Headphones",
+        "CableManagement",
+        "Clamp"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3792,8 +4173,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2137479213414273396-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Furniture", "FilingCabinet", "Drawer", "Storage"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Furniture",
+        "FilingCabinet",
+        "Drawer",
+        "Storage"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3827,8 +4215,14 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/se-62886-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Machining", "DrillPress", "Spindle"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Machining",
+        "DrillPress",
+        "Spindle"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3863,8 +4257,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/se-65168-r003.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Electrical", "ControlCabinet", "Ventilation", "ThermalControl"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Electrical",
+        "ControlCabinet",
+        "Ventilation",
+        "ThermalControl"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3898,8 +4299,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/se-56512-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["WaterTreatment", "Filtration", "Cartridge", "Piping"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "WaterTreatment",
+        "Filtration",
+        "Cartridge",
+        "Piping"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3933,8 +4341,14 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/gc-9b0abf6eb47b57bb66297f430627995b-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["MaterialHandling", "HandTruck", "Folding"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "MaterialHandling",
+        "HandTruck",
+        "Folding"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -3968,8 +4382,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/bw-794cd22ea0282238e6c2c96b31923804-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["HVAC", "Ventilation", "AxialFan", "Rotor"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "HVAC",
+        "Ventilation",
+        "AxialFan",
+        "Rotor"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
@@ -4003,8 +4424,15 @@
       "buildId": null,
       "image": "Samples/FCL/.formulacad/x-2135383369760297193-r001.fclasm/thumb.png",
       "doc": null,
-      "tags": ["Jewellery", "Bangle", "Ruby", "Hinge"],
-      "features": ["Adjustable parameters"],
+      "tags": [
+        "Jewellery",
+        "Bangle",
+        "Ruby",
+        "Hinge"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
       "difficulty": null,
       "relatedLibrary": null,
       "hideInList": false,
