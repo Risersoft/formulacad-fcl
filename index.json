@@ -4508,6 +4508,40 @@
       "sortOrder": null,
       "series": "furniture",
       "featureOrder": null
+    },
+    "ib-d496a61d2a6df490804960be33914cae": {
+      "images": [
+        "Samples/FCL/.formulacad/ib-d496a61d2a6df490804960be33914cae-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/ib-d496a61d2a6df490804960be33914cae-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Pull-Out Flight Computer Chassis and Rail Assembly",
+      "description": "Lift the vented lid, swing the two red ejectors outward and slide the circuit board along the guides. Adjust chassis depth, fin count, ejector angle and board travel.",
+      "markdown": null,
+      "file": "Samples/FCL/ib-d496a61d2a6df490804960be33914cae-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/ib-d496a61d2a6df490804960be33914cae-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Avionics",
+        "Enclosure",
+        "Electronics",
+        "Mechanism"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-30T21:14:28.5795003+00:00",
+      "sortOrder": null,
+      "series": "electrical",
+      "featureOrder": null
     }
   }
 }
