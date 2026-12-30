@@ -1,0 +1,11 @@
+#Env Pres
+#refer "se-65168-r003.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=OpenDoorAndRunFan mode=parallel
+rotate target=#ParametricOutdoorVentedThermalControlCabinetAssembly.DoorAssembly axis=((0,0,1)) center=(0,-332,108) angle=-90 duration=3
+rotate target=#ParametricOutdoorVentedThermalControlCabinetAssembly.ExhaustFanAssembly.FanImpeller axis=((0,1,0)) center=(300,-57.5,815) angle=1040 duration=3
+endstep
+step name=CloseDoor mode=parallel
+rotate target=#ParametricOutdoorVentedThermalControlCabinetAssembly.DoorAssembly axis=((0,0,1)) center=(0,-332,108) angle=90 duration=2.5
+rotate target=#ParametricOutdoorVentedThermalControlCabinetAssembly.ExhaustFanAssembly.FanImpeller axis=((0,1,0)) center=(300,-57.5,815) angle=760 duration=2.5
+endstep
