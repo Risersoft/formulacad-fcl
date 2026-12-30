@@ -785,6 +785,13 @@
         }
       ],
       "presentation": "Samples/FCL/gc-13c685872eb48f6d0d48f986a6cb5a78-finish.fclpres",
+      "tweets": [
+        {
+          "id": "2138121603632480612",
+          "url": "https://x.com/i/web/status/2138121603632480612",
+          "publishedOn": "2026-12-30T03:54:49.6453974+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Vertical Toggle Clamp Assembly",
       "description": "A vertical toggle clamp with a pivoting handle, paired arms and adjustable spindle position. Compare reach and stroke angle as a static study without a force or locking analysis.",
