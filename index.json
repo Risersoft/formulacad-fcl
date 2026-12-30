@@ -4447,9 +4447,10 @@
       ],
       "videos": [
         {
-          "file": "Samples/FCL/.formulacad/gc-1d0b441b1bd42a3a79cf0d2053001215-r001.fclasm/video.mp4",
-          "animationType": "automatic",
-          "publishedOn": "2026-12-30T21:32:00.7033726+00:00",
+          "file": "Samples/FCL/.formulacad/gc-1d0b441b1bd42a3a79cf0d2053001215-r001.fclasm/video-d2e5f05e82579440004fbd95b7c4b8ee1dac351704fd469532a2b3234e1ad002.mp4",
+          "presentation": "Samples/FCL/gc-1d0b441b1bd42a3a79cf0d2053001215-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-30T21:36:28.0079368+00:00",
           "duration": 6
         }
       ],

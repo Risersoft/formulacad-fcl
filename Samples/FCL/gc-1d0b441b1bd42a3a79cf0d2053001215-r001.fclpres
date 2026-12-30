@@ -1,23 +1,63 @@
 #Env Pres
 #refer "gc-1d0b441b1bd42a3a79cf0d2053001215-r001.fclasm"
 setup units=mm timeunits=s angleunits=deg easing=smooth
-step name=RaiseToMid mode=parallel
-rotate target=#ParametricDiamondScissorScrewJackAssembly.RightLowerArm axis=((0,-1,0)) center=(22,0,24) angle=14.25 duration=3
-rotate target=#ParametricDiamondScissorScrewJackAssembly.LeftLowerArm axis=((0,1,0)) center=(-22,0,24) angle=14.25 duration=3
-explode target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup direction=((0,0,1)) distance=95 duration=3
-rotate target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup.RightUpperArm axis=((0,1,0)) center=(22,0,91) angle=14.25 duration=3
-rotate target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup.LeftUpperArm axis=((0,-1,0)) center=(-22,0,91) angle=14.25 duration=3
-explode target=#ParametricDiamondScissorScrewJackAssembly.LeftTrunnionGroup direction=((0.2885,0,0.9575)) distance=49.61 duration=3
-explode target=#ParametricDiamondScissorScrewJackAssembly.RightTrunnionGroup direction=((-0.2885,0,0.9575)) distance=49.61 duration=3
-rotate target=#ParametricDiamondScissorScrewJackAssembly.RightTrunnionGroup.LeadscrewGroup axis=((1,0,0)) center=(0,0,57.5) angle=2576 duration=3
+step name=Lift1 mode=parallel
+rotate target=#ParametricDiamondScissorScrewJackAssembly.RightLowerArm axis=((0,-1,0)) center=(22,0,24) angle=4.268638 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.LeftLowerArm axis=((0,1,0)) center=(-22,0,24) angle=4.268638 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup direction=((0,0,1)) distance=29.166666 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup.LeftUpperArm space=local axis=((0,1,0)) center=(0,0,0) angle=4.268638 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup.RightUpperArm space=local axis=((0,1,0)) center=(0,0,0) angle=4.268638 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.LeftTrunnionGroup direction=((3.040459,0,14.583333)) distance=14.896912 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.RightTrunnionGroup direction=((-3.040459,0,14.583333)) distance=14.896912 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.RightTrunnionGroup.LeadscrewGroup space=local axis=((1,0,0)) center=(0,0,0) angle=273.64131 duration=1
 endstep
-step name=RaiseToMax mode=parallel
-rotate target=#ParametricDiamondScissorScrewJackAssembly.RightLowerArm axis=((0,-1,0)) center=(22,0,24) angle=13.34 duration=3
-rotate target=#ParametricDiamondScissorScrewJackAssembly.LeftLowerArm axis=((0,1,0)) center=(-22,0,24) angle=13.34 duration=3
-explode target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup direction=((0,0,1)) distance=80 duration=3
-rotate target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup.RightUpperArm axis=((0,1,0)) center=(22,0,186) angle=13.34 duration=3
-rotate target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup.LeftUpperArm axis=((0,-1,0)) center=(-22,0,186) angle=13.34 duration=3
-explode target=#ParametricDiamondScissorScrewJackAssembly.LeftTrunnionGroup direction=((0.5084,0,0.8611)) distance=46.45 duration=3
-explode target=#ParametricDiamondScissorScrewJackAssembly.RightTrunnionGroup direction=((-0.5084,0,0.8611)) distance=46.45 duration=3
-rotate target=#ParametricDiamondScissorScrewJackAssembly.RightTrunnionGroup.LeadscrewGroup axis=((1,0,0)) center=(0,0,105) angle=4251 duration=3
+step name=Lift2 mode=parallel
+rotate target=#ParametricDiamondScissorScrewJackAssembly.RightLowerArm axis=((0,-1,0)) center=(22,0,24) angle=4.349094 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.LeftLowerArm axis=((0,1,0)) center=(-22,0,24) angle=4.349094 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup direction=((0,0,1)) distance=29.166666 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup.LeftUpperArm space=local axis=((0,1,0)) center=(0,0,0) angle=4.349094 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup.RightUpperArm space=local axis=((0,1,0)) center=(0,0,0) angle=4.349094 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.LeftTrunnionGroup direction=((4.205315,0,14.583333)) distance=15.177558 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.RightTrunnionGroup direction=((-4.205315,0,14.583333)) distance=15.177558 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.RightTrunnionGroup.LeadscrewGroup space=local axis=((1,0,0)) center=(0,0,0) angle=378.47835 duration=1
+endstep
+step name=Lift3 mode=parallel
+rotate target=#ParametricDiamondScissorScrewJackAssembly.RightLowerArm axis=((0,-1,0)) center=(22,0,24) angle=4.461136 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.LeftLowerArm axis=((0,1,0)) center=(-22,0,24) angle=4.461136 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup direction=((0,0,1)) distance=29.166666 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup.LeftUpperArm space=local axis=((0,1,0)) center=(0,0,0) angle=4.461136 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup.RightUpperArm space=local axis=((0,1,0)) center=(0,0,0) angle=4.461136 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.LeftTrunnionGroup direction=((5.449815,0,14.583333)) distance=15.568368 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.RightTrunnionGroup direction=((-5.449815,0,14.583333)) distance=15.568368 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.RightTrunnionGroup.LeadscrewGroup space=local axis=((1,0,0)) center=(0,0,0) angle=490.48335 duration=1
+endstep
+step name=Lift4 mode=parallel
+rotate target=#ParametricDiamondScissorScrewJackAssembly.RightLowerArm axis=((0,-1,0)) center=(22,0,24) angle=4.611983 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.LeftLowerArm axis=((0,1,0)) center=(-22,0,24) angle=4.611983 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup direction=((0,0,1)) distance=29.166666 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup.LeftUpperArm space=local axis=((0,1,0)) center=(0,0,0) angle=4.611983 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup.RightUpperArm space=local axis=((0,1,0)) center=(0,0,0) angle=4.611983 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.LeftTrunnionGroup direction=((6.808799,0,14.583333)) distance=16.094513 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.RightTrunnionGroup direction=((-6.808799,0,14.583333)) distance=16.094513 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.RightTrunnionGroup.LeadscrewGroup space=local axis=((1,0,0)) center=(0,0,0) angle=612.79191 duration=1
+endstep
+step name=Lift5 mode=parallel
+rotate target=#ParametricDiamondScissorScrewJackAssembly.RightLowerArm axis=((0,-1,0)) center=(22,0,24) angle=4.812979 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.LeftLowerArm axis=((0,1,0)) center=(-22,0,24) angle=4.812979 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup direction=((0,0,1)) distance=29.166666 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup.LeftUpperArm space=local axis=((0,1,0)) center=(0,0,0) angle=4.812979 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup.RightUpperArm space=local axis=((0,1,0)) center=(0,0,0) angle=4.812979 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.LeftTrunnionGroup direction=((8.33163,0,14.583333)) distance=16.795525 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.RightTrunnionGroup direction=((-8.33163,0,14.583333)) distance=16.795525 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.RightTrunnionGroup.LeadscrewGroup space=local axis=((1,0,0)) center=(0,0,0) angle=749.8467 duration=1
+endstep
+step name=Lift6 mode=parallel
+rotate target=#ParametricDiamondScissorScrewJackAssembly.RightLowerArm axis=((0,-1,0)) center=(22,0,24) angle=5.082516 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.LeftLowerArm axis=((0,1,0)) center=(-22,0,24) angle=5.082516 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup direction=((0,0,1)) distance=29.166666 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup.LeftUpperArm space=local axis=((0,1,0)) center=(0,0,0) angle=5.082516 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.SaddleGroup.RightUpperArm space=local axis=((0,1,0)) center=(0,0,0) angle=5.082516 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.LeftTrunnionGroup direction=((10.093304,0,14.583333)) distance=17.735512 duration=1
+explode target=#ParametricDiamondScissorScrewJackAssembly.RightTrunnionGroup direction=((-10.093304,0,14.583333)) distance=17.735512 duration=1
+rotate target=#ParametricDiamondScissorScrewJackAssembly.RightTrunnionGroup.LeadscrewGroup space=local axis=((1,0,0)) center=(0,0,0) angle=908.39736 duration=1
 endstep
