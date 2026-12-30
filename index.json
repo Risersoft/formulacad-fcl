@@ -4571,8 +4571,16 @@
       "images": [
         "Samples/FCL/.formulacad/se-8398-r001.fclasm/thumb.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/se-8398-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/se-8398-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-30T21:37:38.4142064+00:00",
+          "duration": 6
+        }
+      ],
       "presentation": "Samples/FCL/se-8398-r001.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Cutaway Centrifugal Impeller Pump Assembly",
       "description": "Pull the suction cover away as the keyed shaft turns the impeller. Adjust the rotor diameter, blade count, shaft angle and housing cutaway to inspect the wear ring and discharge passage.",
