@@ -1,0 +1,293 @@
+#Env Assembly
+
+// @overview Recessed-plate filter press with twin steel side rails, 10 polypropylene filter plates, and a hydraulic follower ram for cake dewatering.
+// @features Twin EN.RHS120X60X8 rails, 520 x 520 x 38 mm recessed plates with rail lugs, 4 mm gasket frames, brass drip spigots, and 70 mm hydraulic ram.
+// @try Change plate_count from 10 to 8 or plate_size from 520 to 600 to resize the filter stack and stand width.
+// @tags Industrial, Machinery, Filter Press, Hydraulics
+
+param plate_count:number=10 input=true name="Plate Count" group="Filter Stack" min=4 max=16 step=1
+param plate_size:number=520 input=true name="Plate Size" group="Filter Stack" unit="mm" min=400 max=640 step=20
+param rail_length:number=1200 input=true name="Rail Length" group="Frame" unit="mm" min=900 max=1600 step=50
+param follower_stroke:number=520 input=true name="Follower Stroke" group="Hydraulics" unit="mm" min=300 max=700 step=10
+
+params plate_thk=38, gasket_thk=4
+params rail_w=60, rail_h=120
+params base_thk=20, feed_stand_depth=180, follower_len=125
+params stand_width=@($plate_size + 260)
+params plate_center_z=@($plate_size/2 + 280)
+params overall_h=@($plate_center_z + $plate_size/2 + 120)
+
+params rail_y_offset=@($plate_size/2 + 10 + $rail_w/2)
+params rail_top_z=@($plate_center_z - 30)
+params rail_center_z=@($rail_top_z - $rail_h/2)
+params rail_start_x=120
+params rail_end_x=@($rail_start_x + $rail_length)
+
+params stack_start_x=$feed_stand_depth
+params stack_len=@($plate_count * ($plate_thk + $gasket_thk) + $gasket_thk)
+params stack_end_x=@($stack_start_x + $stack_len)
+
+params cyl_front_x=@($rail_end_x - 25)
+params cyl_barrel_len=@($follower_stroke + 10)
+params ram_start_x=@($stack_end_x + $follower_len - 14)
+params ram_shaft_len=@($cyl_front_x + 5 - $ram_start_x)
+
+assembly name=FixedFrame
+
+    assembly name=FeedStand
+        part name=FeedBase material="PowderCoated" color="#52687D"
+            sketch name=BaseSketch
+                rect mode=2p p1=(0, -$stand_width/2) p2=($feed_stand_depth + 10, $stand_width/2) filletradius=10
+                circle mode=cr c=(30, $stand_width/2 - 35) r=11
+                circle mode=cr c=(30, -$stand_width/2 + 35) r=11
+                circle mode=cr c=($feed_stand_depth - 20, $stand_width/2 - 35) r=11
+                circle mode=cr c=($feed_stand_depth - 20, -$stand_width/2 + 35) r=11
+            endsketch
+            extrude profile=#BaseSketch distance=$base_thk mode=add
+        endpart
+
+        part name=FeedHeadstock material="PowderCoated" color="#5E768D"
+            sketch name=HeadstockSketch on=@Plane(((1,0,0)), (50,0,0), ((0,1,0)))
+                rect mode=2p p1=(-$rail_y_offset - 50, $base_thk) p2=($rail_y_offset + 50, $overall_h) filletradius=14
+                circle mode=cr c=(0, $plate_center_z) r=52
+                rect mode=2p p1=(-160, 60) p2=(160, 220) filletradius=18
+                rect mode=2p p1=(-160, $overall_h - 95) p2=(160, $overall_h - 45) filletradius=14
+            endsketch
+            extrude profile=#HeadstockSketch distance=70 mode=add
+
+            sketch name=RailSaddles on=@Plane(((0,0,1)), (0,0,$base_thk), ((1,0,0)))
+                rect mode=2p p1=(110, $rail_y_offset - 32) p2=($feed_stand_depth, $rail_y_offset + 32)
+                rect mode=2p p1=(110, -$rail_y_offset - 32) p2=($feed_stand_depth, -$rail_y_offset + 32)
+            endsketch
+            extrude profile=#RailSaddles distance=@($rail_center_z - $rail_h/2 - $base_thk) mode=add
+        endpart
+
+        part name=FeedPlaten material="Steel"
+            sketch name=PlatenSketch on=@Plane(((1,0,0)), (120,0,$plate_center_z), ((0,1,0)))
+                rect mode=2p p1=(-$plate_size/2, -$plate_size/2) p2=($plate_size/2, $plate_size/2) filletradius=12
+                circle mode=cr c=(0,0) r=44
+            endsketch
+            extrude profile=#PlatenSketch distance=60 mode=add
+        endpart
+
+        child name=FeedPipe key="SAMPLES.PIPEFLANGE" pipe_len=120
+            .rz = -90
+            .translate = ((0, 0, $plate_center_z))
+    endassembly
+
+    part name=FeedGasket material="Rubber"
+        sketch name=FeedGasketSketch on=@Plane(((1,0,0)), ($stack_start_x, 0, $plate_center_z), ((0,1,0)))
+            rect mode=2p p1=(-$plate_size/2 + 2, -$plate_size/2 + 2) p2=($plate_size/2 - 2, $plate_size/2 - 2) filletradius=10
+            rect mode=2p p1=(-$plate_size/2 + 45, -$plate_size/2 + 45) p2=($plate_size/2 - 45, $plate_size/2 - 45) filletradius=6
+        endsketch
+        extrude profile=#FeedGasketSketch distance=$gasket_thk mode=add
+    endpart
+
+    child name=SideRailL key="EN.RHS120X60X8" span=$rail_length
+        .rz = 90
+        .ry = 90
+        .translate = (($rail_start_x, -$rail_y_offset, $rail_center_z))
+
+    child name=SideRailR key="EN.RHS120X60X8" span=$rail_length
+        .rz = 90
+        .ry = 90
+        .translate = (($rail_start_x, $rail_y_offset, $rail_center_z))
+
+    assembly name=ThrustStand
+        part name=ThrustBase material="PowderCoated" color="#52687D"
+            sketch name=ThrustBaseSketch
+                rect mode=2p p1=($rail_end_x - 40, -$stand_width/2) p2=($rail_end_x + 180, $stand_width/2) filletradius=10
+                circle mode=cr c=($rail_end_x - 5, $stand_width/2 - 35) r=11
+                circle mode=cr c=($rail_end_x - 5, -$stand_width/2 + 35) r=11
+                circle mode=cr c=($rail_end_x + 145, $stand_width/2 - 35) r=11
+                circle mode=cr c=($rail_end_x + 145, -$stand_width/2 + 35) r=11
+            endsketch
+            extrude profile=#ThrustBaseSketch distance=$base_thk mode=add
+        endpart
+
+        part name=ThrustBulkhead material="PowderCoated" color="#5E768D"
+            sketch name=BulkheadSketch on=@Plane(((1,0,0)), ($rail_end_x, 0, 0), ((0,1,0)))
+                rect mode=2p p1=(-$rail_y_offset - 50, $base_thk) p2=($rail_y_offset + 50, $plate_center_z + $plate_size/2 + 20) filletradius=14
+                circle mode=cr c=(0, $plate_center_z) r=85
+                circle mode=cr c=(88, $plate_center_z + 88) r=11
+                circle mode=cr c=(-88, $plate_center_z + 88) r=11
+                circle mode=cr c=(88, $plate_center_z - 88) r=11
+                circle mode=cr c=(-88, $plate_center_z - 88) r=11
+                rect mode=2p p1=(-160, 60) p2=(160, 220) filletradius=18
+            endsketch
+            extrude profile=#BulkheadSketch distance=140 mode=add
+        endpart
+
+        child name=HydCylBarrel key="EN.CHS168P3X8" span=$cyl_barrel_len
+            .ry = 90
+            .translate = (($cyl_front_x, 0, $plate_center_z))
+
+        part name=HydCylFlange material="Steel"
+            sketch name=GlandSketch on=@Plane(((1,0,0)), ($cyl_front_x, 0, $plate_center_z), ((0,1,0)))
+                rect mode=2p p1=(-110, -110) p2=(110, 110) filletradius=14
+                circle mode=cr c=(0,0) r=36
+            endsketch
+            extrude profile=#GlandSketch distance=25 mode=add
+        endpart
+
+        part name=HydCylGlandCollar material="Chrome"
+            sketch name=GlandCollarSketch on=@Plane(((1,0,0)), ($cyl_front_x - 16, 0, $plate_center_z), ((0,1,0)))
+                circle mode=cr c=(0,0) r=52
+                circle mode=cr c=(0,0) r=36
+            endsketch
+            extrude profile=#GlandCollarSketch distance=16 mode=add
+        endpart
+
+        part name=HydCylCap material="Steel"
+            sketch name=CapSketch on=@Plane(((1,0,0)), ($cyl_front_x + $cyl_barrel_len, 0, $plate_center_z), ((0,1,0)))
+                rect mode=2p p1=(-110, -110) p2=(110, 110) filletradius=14
+            endsketch
+            extrude profile=#CapSketch distance=20 mode=add
+        endpart
+
+        part name=HydCylTieRods material="Steel"
+            sketch name=TieRodSketch on=@Plane(((1,0,0)), ($cyl_front_x - 5, 0, $plate_center_z), ((0,1,0)))
+                circle mode=cr c=(88, 88) r=10
+                circle mode=cr c=(-88, 88) r=10
+                circle mode=cr c=(88, -88) r=10
+                circle mode=cr c=(-88, -88) r=10
+            endsketch
+            extrude profile=#TieRodSketch distance=@($cyl_barrel_len + 30) mode=add
+        endpart
+    endassembly
+
+endassembly
+
+assembly name=FilterStack
+
+    assembly name=PlateUnit qty=$plate_count
+        .translate = (($stack_start_x + $gasket_thk + ($index - 1) * ($plate_thk + $gasket_thk), 0, $plate_center_z))
+
+        part name=PlateBody material="ABS" color="#2B6CB0"
+            sketch name=PlateOuter on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+                rect mode=2p p1=(-$plate_size/2, -$plate_size/2) p2=($plate_size/2, $plate_size/2) filletradius=12
+                circle mode=cr c=(0,0) r=44
+            endsketch
+            extrude profile=#PlateOuter distance=$plate_thk mode=add
+
+            sketch name=SideLugs on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+                pline closed=true pointlist=[($plate_size/2 - 2, -30), ($rail_y_offset + 32, -30), ($rail_y_offset + 32, -45), ($rail_y_offset + 42, -45), ($rail_y_offset + 42, 25), ($plate_size/2 - 2, 30)]
+                pline closed=true pointlist=[(-$plate_size/2 + 2, -30), (-$rail_y_offset - 32, -30), (-$rail_y_offset - 32, -45), (-$rail_y_offset - 42, -45), (-$rail_y_offset - 42, 25), (-$plate_size/2 + 2, 30)]
+            endsketch
+            extrude profile=#SideLugs distance=$plate_thk mode=add
+
+            sketch name=RecessFront on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+                rect mode=2p p1=(-$plate_size/2 + 45, -$plate_size/2 + 45) p2=($plate_size/2 - 45, $plate_size/2 - 45) filletradius=6
+                circle mode=cr c=(0,0) r=65
+            endsketch
+            extrude profile=#RecessFront distance=11 mode=cut
+
+            sketch name=RecessRear on=@Plane(((-1,0,0)), ($plate_thk,0,0), ((0,1,0)))
+                rect mode=2p p1=(-$plate_size/2 + 45, -$plate_size/2 + 45) p2=($plate_size/2 - 45, $plate_size/2 - 45) filletradius=6
+                circle mode=cr c=(0,0) r=65
+            endsketch
+            extrude profile=#RecessRear distance=11 mode=cut
+        endpart
+
+        part name=GasketFrame material="Rubber"
+            sketch name=GasketSketch on=@Plane(((1,0,0)), ($plate_thk,0,0), ((0,1,0)))
+                rect mode=2p p1=(-$plate_size/2 + 2, -$plate_size/2 + 2) p2=($plate_size/2 - 2, $plate_size/2 - 2) filletradius=10
+                rect mode=2p p1=(-$plate_size/2 + 45, -$plate_size/2 + 45) p2=($plate_size/2 - 45, $plate_size/2 - 45) filletradius=6
+            endsketch
+            extrude profile=#GasketSketch distance=$gasket_thk mode=add
+        endpart
+
+        part name=DripSpigotR material="Brass"
+            sketch name=SpigotBodyR on=@Plane(((0,1,0)), ($plate_thk/2, $plate_size/2 - 2, -$plate_size/2 + 40), ((1,0,0)))
+                circle mode=cr c=(0,0) r=9
+            endsketch
+            extrude profile=#SpigotBodyR distance=42 mode=add
+
+            sketch name=SpigotTipR on=@Plane(((0,0,-1)), ($plate_thk/2, $plate_size/2 + 32, -$plate_size/2 + 40), ((1,0,0)))
+                circle mode=cr c=(0,0) r=7
+            endsketch
+            extrude profile=#SpigotTipR distance=22 mode=add
+        endpart
+
+        part name=DripSpigotL material="Brass"
+            sketch name=SpigotBodyL on=@Plane(((0,-1,0)), ($plate_thk/2, -$plate_size/2 + 2, -$plate_size/2 + 40), ((1,0,0)))
+                circle mode=cr c=(0,0) r=9
+            endsketch
+            extrude profile=#SpigotBodyL distance=42 mode=add
+
+            sketch name=SpigotTipL on=@Plane(((0,0,-1)), ($plate_thk/2, -$plate_size/2 - 32, -$plate_size/2 + 40), ((1,0,0)))
+                circle mode=cr c=(0,0) r=7
+            endsketch
+            extrude profile=#SpigotTipL distance=22 mode=add
+        endpart
+    endassembly
+
+endassembly
+
+assembly name=FollowerGroup
+
+    part name=FollowerHead material="Steel"
+        sketch name=FollowerPlaten on=@Plane(((1,0,0)), ($stack_end_x, 0, $plate_center_z), ((0,1,0)))
+            rect mode=2p p1=(-$plate_size/2, -$plate_size/2) p2=($plate_size/2, $plate_size/2) filletradius=12
+        endsketch
+        extrude profile=#FollowerPlaten distance=60 mode=add
+
+        sketch name=FollowerShoes on=@Plane(((1,0,0)), ($stack_end_x, 0, $plate_center_z), ((0,1,0)))
+            pline closed=true pointlist=[($plate_size/2 - 2, -30), ($rail_y_offset + 32, -30), ($rail_y_offset + 32, -48), ($rail_y_offset + 42, -48), ($rail_y_offset + 42, 32), ($plate_size/2 - 2, 36)]
+            pline closed=true pointlist=[(-$plate_size/2 + 2, -30), (-$rail_y_offset - 32, -30), (-$rail_y_offset - 32, -48), (-$rail_y_offset - 42, -48), (-$rail_y_offset - 42, 32), (-$plate_size/2 + 2, 36)]
+        endsketch
+        extrude profile=#FollowerShoes distance=70 mode=add
+
+        sketch name=ThrustHub on=@Plane(((1,0,0)), ($stack_end_x + 55, 0, $plate_center_z), ((0,1,0)))
+            circle mode=cr c=(0,0) r=70
+        endsketch
+        extrude profile=#ThrustHub distance=70 mode=add
+    endpart
+
+    part name=RamCouplingCollar material="Chrome"
+        sketch name=CouplingSketch on=@Plane(((1,0,0)), ($stack_end_x + $follower_len, 0, $plate_center_z), ((0,1,0)))
+            circle mode=cr c=(0,0) r=52
+            circle mode=cr c=(0,0) r=35
+        endsketch
+        extrude profile=#CouplingSketch distance=16 mode=add
+    endpart
+
+    child name=RamShaft key="IS.RD70" span=$ram_shaft_len
+        .ry = 90
+        .translate = (($ram_start_x, 0, $plate_center_z))
+
+endassembly
+
+// @pres step name=RetractFollower mode=parallel
+// @pres explode target=#Model.FollowerGroup direction=((1,0,0)) distance=520 duration=2
+// @pres endstep
+// @pres step name=OpenPlate10 mode=parallel
+// @pres explode target=#Model.FilterStack.PlateUnit[10] direction=((1,0,0)) distance=450 duration=0.4
+// @pres endstep
+// @pres step name=OpenPlate9 mode=parallel
+// @pres explode target=#Model.FilterStack.PlateUnit[9] direction=((1,0,0)) distance=405 duration=0.4
+// @pres endstep
+// @pres step name=OpenPlate8 mode=parallel
+// @pres explode target=#Model.FilterStack.PlateUnit[8] direction=((1,0,0)) distance=360 duration=0.4
+// @pres endstep
+// @pres step name=OpenPlate7 mode=parallel
+// @pres explode target=#Model.FilterStack.PlateUnit[7] direction=((1,0,0)) distance=315 duration=0.4
+// @pres endstep
+// @pres step name=OpenPlate6 mode=parallel
+// @pres explode target=#Model.FilterStack.PlateUnit[6] direction=((1,0,0)) distance=270 duration=0.4
+// @pres endstep
+// @pres step name=OpenPlate5 mode=parallel
+// @pres explode target=#Model.FilterStack.PlateUnit[5] direction=((1,0,0)) distance=225 duration=0.4
+// @pres endstep
+// @pres step name=OpenPlate4 mode=parallel
+// @pres explode target=#Model.FilterStack.PlateUnit[4] direction=((1,0,0)) distance=180 duration=0.4
+// @pres endstep
+// @pres step name=OpenPlate3 mode=parallel
+// @pres explode target=#Model.FilterStack.PlateUnit[3] direction=((1,0,0)) distance=135 duration=0.4
+// @pres endstep
+// @pres step name=OpenPlate2 mode=parallel
+// @pres explode target=#Model.FilterStack.PlateUnit[2] direction=((1,0,0)) distance=90 duration=0.4
+// @pres endstep
+// @pres step name=OpenPlate1 mode=parallel
+// @pres explode target=#Model.FilterStack.PlateUnit[1] direction=((1,0,0)) distance=45 duration=0.4
+// @pres endstep

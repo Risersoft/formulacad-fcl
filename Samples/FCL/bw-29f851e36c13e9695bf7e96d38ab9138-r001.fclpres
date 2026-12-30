@@ -1,0 +1,36 @@
+#Env Pres
+#refer "bw-29f851e36c13e9695bf7e96d38ab9138-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=RetractFollower mode=parallel
+explode target=#ParametricPlateFilterPressWithGuidedFollowerAssembly.FollowerGroup direction=((1,0,0)) distance=520 duration=2
+endstep
+step name=OpenPlate10 mode=parallel
+explode target=#ParametricPlateFilterPressWithGuidedFollowerAssembly.FilterStack.PlateUnit[10] direction=((1,0,0)) distance=450 duration=0.4
+endstep
+step name=OpenPlate9 mode=parallel
+explode target=#ParametricPlateFilterPressWithGuidedFollowerAssembly.FilterStack.PlateUnit[9] direction=((1,0,0)) distance=405 duration=0.4
+endstep
+step name=OpenPlate8 mode=parallel
+explode target=#ParametricPlateFilterPressWithGuidedFollowerAssembly.FilterStack.PlateUnit[8] direction=((1,0,0)) distance=360 duration=0.4
+endstep
+step name=OpenPlate7 mode=parallel
+explode target=#ParametricPlateFilterPressWithGuidedFollowerAssembly.FilterStack.PlateUnit[7] direction=((1,0,0)) distance=315 duration=0.4
+endstep
+step name=OpenPlate6 mode=parallel
+explode target=#ParametricPlateFilterPressWithGuidedFollowerAssembly.FilterStack.PlateUnit[6] direction=((1,0,0)) distance=270 duration=0.4
+endstep
+step name=OpenPlate5 mode=parallel
+explode target=#ParametricPlateFilterPressWithGuidedFollowerAssembly.FilterStack.PlateUnit[5] direction=((1,0,0)) distance=225 duration=0.4
+endstep
+step name=OpenPlate4 mode=parallel
+explode target=#ParametricPlateFilterPressWithGuidedFollowerAssembly.FilterStack.PlateUnit[4] direction=((1,0,0)) distance=180 duration=0.4
+endstep
+step name=OpenPlate3 mode=parallel
+explode target=#ParametricPlateFilterPressWithGuidedFollowerAssembly.FilterStack.PlateUnit[3] direction=((1,0,0)) distance=135 duration=0.4
+endstep
+step name=OpenPlate2 mode=parallel
+explode target=#ParametricPlateFilterPressWithGuidedFollowerAssembly.FilterStack.PlateUnit[2] direction=((1,0,0)) distance=90 duration=0.4
+endstep
+step name=OpenPlate1 mode=parallel
+explode target=#ParametricPlateFilterPressWithGuidedFollowerAssembly.FilterStack.PlateUnit[1] direction=((1,0,0)) distance=45 duration=0.4
+endstep
