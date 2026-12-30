@@ -519,6 +519,13 @@
         }
       ],
       "presentation": "Samples/FCL/gc-9d4e9a04622c71c0b7479f748592f724-finish.fclpres",
+      "tweets": [
+        {
+          "id": "2138076131530293722",
+          "url": "https://x.com/i/web/status/2138076131530293722",
+          "publishedOn": "2026-12-30T00:54:08.2370574+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Scotch Yoke Reciprocating Mechanism",
       "description": "A Scotch yoke on a slotted base with a crank disc, pin and guided slider. Adjust crank radius and angle to compare static positions.",
