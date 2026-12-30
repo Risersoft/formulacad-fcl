@@ -1288,6 +1288,13 @@
         }
       ],
       "presentation": "Samples/FCL/gc-de4df86b83ecd490e5f779ca32a090d3-finish.fclpres",
+      "tweets": [
+        {
+          "id": "2138403112474058906",
+          "url": "https://x.com/i/web/status/2138403112474058906",
+          "publishedOn": "2026-12-30T22:33:26.5679376+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Clevis-and-Tongue Hinge Pin Joint Assembly",
       "description": "A clevis, tongue, stepped pin and collar with separate inputs for radial and axial clearance.",
