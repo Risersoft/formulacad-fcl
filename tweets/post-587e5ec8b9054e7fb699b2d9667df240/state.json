@@ -3,8 +3,17 @@
   "id": "post-587e5ec8b9054e7fb699b2d9667df240",
   "currentRevision": 1,
   "revisionHash": "91ec73073bcc04036750d0669667e6daaab676d0cc6c1d0dea373f9da4d8f6a4",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "91ec73073bcc04036750d0669667e6daaab676d0cc6c1d0dea373f9da4d8f6a4",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the corrected door, louvers, heater and fan in the model and video. The caption covers layout without thermal claims.",
+      "reviewedAt": "2026-12-30T04:49:28.4456859+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
