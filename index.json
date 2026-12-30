@@ -173,6 +173,13 @@
         "url": "https://x.com/i/web/status/2137013613185704130",
         "publishedOn": "2026-12-27T02:32:04.1421998+00:00"
       }
+    ],
+    "https://formulacad.com/Sample/View/bracket-array": [
+      {
+        "id": "2138168507494006841",
+        "url": "https://x.com/i/web/status/2138168507494006841",
+        "publishedOn": "2026-12-30T07:01:12.3980002+00:00"
+      }
     ]
   },
   "items": {
@@ -345,7 +352,7 @@
       ],
       "env": "Part",
       "name": "Parametric Gusseted Mounting Boss with Root Fillets",
-      "description": "A flanged mounting boss with two gussets, a 12 mm through-bore and four mounting holes on a 70 × 50 mm base.",
+      "description": "A flanged mounting boss with two gussets, a 12 mm through-bore and four mounting holes on a 70 \u00D7 50 mm base.",
       "markdown": null,
       "file": "Samples/FCL/ParametricGussetedMountingBossWithRootFillets.fclpart",
       "build": null,
@@ -378,7 +385,7 @@
       ],
       "env": "Assy",
       "name": "Virtual Pivot Monitor Tilt",
-      "description": "Parametric monitor mount with a 200 × 200 mm VESA plate and two pins following a curved guide centred on the lower rear edge. Shown at 20° tilt.",
+      "description": "Parametric monitor mount with a 200 \u00D7 200 mm VESA plate and two pins following a curved guide centred on the lower rear edge. Shown at 20\u00B0 tilt.",
       "markdown": null,
       "file": "Samples/FCL/virtual-pivot-monitor-tilt-materials.fclasm",
       "build": null,
@@ -2845,7 +2852,7 @@
     "x-2136948721430491484": {
       "env": "Assy",
       "name": "Parametric Open-Display Bottle and Drawer Cabinet Assembly",
-      "description": "Explore an 840 ├ù 420 ├ù 1360 mm walnut display cabinet with bottle cubbies, stemware rails and a pull-out drawer. Vary the door swing and drawer extension independently.",
+      "description": "Explore an 840 \u251C\u00F9 420 \u251C\u00F9 1360 mm walnut display cabinet with bottle cubbies, stemware rails and a pull-out drawer. Vary the door swing and drawer extension independently.",
       "markdown": null,
       "file": "Samples/FCL/x-2136948721430491484-r002.fclasm",
       "build": null,
@@ -3263,7 +3270,7 @@
       "presentation": "Samples/FCL/x-2137233161956249814-r002.fclpres",
       "env": "Assy",
       "name": "Parametric E-Paper Reader Multi-Layer Case Assembly",
-      "description": "A layered e-paper reader case with a 170 × 111 mm display window. Explore the front bezel, ribbon slot and controller tray.",
+      "description": "A layered e-paper reader case with a 170 \u00D7 111 mm display window. Explore the front bezel, ribbon slot and controller tray.",
       "markdown": null,
       "file": "Samples/FCL/x-2137233161956249814-r002.fclasm",
       "build": null,
@@ -3838,10 +3845,10 @@
       "videos": [
         {
           "file": "Samples/FCL/.formulacad/se-65168-r003.fclasm/video.mp4",
+          "presentation": "Samples/FCL/se-65168-r003.fclpres",
           "animationType": "presentation",
-          "publishedOn": "2026-12-30T10:07:26.086470+05:30",
-          "duration": 6,
-          "presentation": "Samples/FCL/se-65168-r003.fclpres"
+          "publishedOn": "2026-12-30T10:07:26.08647+05:30",
+          "duration": 6
         }
       ],
       "presentation": "Samples/FCL/se-65168-r003.fclpres",
