@@ -4655,8 +4655,16 @@
       "images": [
         "Samples/FCL/.formulacad/bw-29f851e36c13e9695bf7e96d38ab9138-r001.fclasm/thumb.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/bw-29f851e36c13e9695bf7e96d38ab9138-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/bw-29f851e36c13e9695bf7e96d38ab9138-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-30T21:39:06.9658594+00:00",
+          "duration": 7
+        }
+      ],
       "presentation": "Samples/FCL/bw-29f851e36c13e9695bf7e96d38ab9138-r001.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Plate Filter Press with Guided Follower Assembly",
       "description": "Retract the follower and separate ten recessed plates along twin rails. Explore the gasket frames and brass drain spigots, then adjust plate count, plate size, rail length or cylinder stroke.",
