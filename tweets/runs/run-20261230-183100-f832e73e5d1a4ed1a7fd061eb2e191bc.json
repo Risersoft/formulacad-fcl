@@ -4,12 +4,12 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261230-183100-f832e73e5d1a4ed1a7fd061eb2e191bc",
-  "status": "running",
-  "stage": "admission",
+  "status": "failed",
+  "stage": "sample-catalogs",
   "scheduledAt": "2026-12-30T18:31:00.140368+00:00",
   "startedAt": "2026-12-30T18:31:01.7635715+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-30T18:31:02.0793384+00:00",
+  "finishedAt": "2026-12-30T18:32:05.8240624+00:00",
+  "updatedAt": "2026-12-30T18:32:05.8632123+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
@@ -28,7 +28,7 @@
   "geminiCallsDispatched": 0,
   "geminiCostReservedUsd": 0,
   "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
-  "failure": ""
+  "admittedAt": "2026-12-30T18:31:02.236664+00:00",
+  "admissionDay": "2026-12-31",
+  "failure": "Preparation sample-catalogs: Use at most 280 characters (each required URL counts as 23), #FormulaCAD plus 1-3 relevant hashtags, and no mentions."
 }
