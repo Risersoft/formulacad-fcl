@@ -4528,8 +4528,16 @@
       "images": [
         "Samples/FCL/.formulacad/ib-d496a61d2a6df490804960be33914cae-r001.fclasm/thumb.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/ib-d496a61d2a6df490804960be33914cae-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/ib-d496a61d2a6df490804960be33914cae-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-30T21:33:26.0459336+00:00",
+          "duration": 6
+        }
+      ],
       "presentation": "Samples/FCL/ib-d496a61d2a6df490804960be33914cae-r001.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Pull-Out Flight Computer Chassis and Rail Assembly",
       "description": "Lift the vented lid, swing the two red ejectors outward and slide the circuit board along the guides. Adjust chassis depth, fin count, ejector angle and board travel.",
