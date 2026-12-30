@@ -1,0 +1,220 @@
+#Env Assembly
+
+// @overview Countertop salad spinner with a 3:1 internal ring-and-pinion crank drive, slotted drainage basket, pouring spout lid, and brake button.
+// @features Clear polycarbonate bowl on a silicone base ring, 24-slot tiered basket with center bearing boss, spoked 48T/16T gear drive, and fold-out crank.
+// @try Change lid_lift_mm to 80 to inspect the drive lugs and slotted basket, or change crank_angle_deg to 45 to see the 3:1 basket rotation.
+// @tags Kitchenware, Spinner, Mechanism, Gear
+
+param bowl_diameter:number=250 input=true name="Bowl Diameter" group="Dimensions" unit="mm" min=200 max=320 step=10
+param basket_clearance_mm:number=8 input=true name="Basket Radial Clearance" group="Dimensions" unit="mm" min=4 max=15 step=1
+param bottom_gap_mm:number=10 input=true name="Bottom Gap" group="Dimensions" unit="mm" min=6 max=20 step=2
+param slot_count:number=24 input=true name="Drainage Slots per Tier" group="Basket" min=12 max=36 step=4
+param lid_lift_mm:number=0 input=true name="Lid Lift" group="Mechanism" unit="mm" min=0 max=90 step=5
+param crank_angle_deg:number=0 input=true name="Crank Angle" group="Mechanism" unit="deg" min=0 max=360 step=15
+
+params r_bowl=@($bowl_diameter / 2), r_base=@($bowl_diameter * 0.328)
+params r_cover=@($r_bowl - 10), brake_x=@($r_bowl * 0.464)
+params r_brake_in=@($brake_x - 12), r_brake_out=@($brake_x + 14)
+params r_basket_top=@($r_bowl - 6 - $basket_clearance_mm)
+params r_basket_bot=@($r_base - 4 - $basket_clearance_mm)
+params z_basket_bot=@(6 + $bottom_gap_mm), z_basket_top=114
+params z1_top=@($z_basket_bot + 16)
+params r1_top=@($r_basket_bot + ($r_basket_top - $r_basket_bot) * 16 / ($z_basket_top - $z_basket_bot))
+params r_mid_bot=@($r_basket_bot + ($r_basket_top - $r_basket_bot) * (66 - $z_basket_bot) / ($z_basket_top - $z_basket_bot))
+params r_mid_top=@($r_basket_bot + ($r_basket_top - $r_basket_bot) * (74 - $z_basket_bot) / ($z_basket_top - $z_basket_bot))
+params r_top_bot=@($r_basket_bot + ($r_basket_top - $r_basket_bot) * (104 - $z_basket_bot) / ($z_basket_top - $z_basket_bot))
+params r_rib_bot=@($r_basket_bot + ($r_basket_top - $r_basket_bot) * ($z1_top - 2 - $z_basket_bot) / ($z_basket_top - $z_basket_bot))
+params r_rib_top=@($r_basket_bot + ($r_basket_top - $r_basket_bot) * (106 - $z_basket_bot) / ($z_basket_top - $z_basket_bot))
+params r_holes_outer=@($r_basket_bot * 0.68), r_holes_inner=@($r_basket_bot * 0.40)
+params gear_ratio=3, crank_offset=-32, ring_teeth=48, pinion_teeth=16, gear_mod=2
+params basket_angle_deg=@($crank_angle_deg * $gear_ratio)
+
+assembly name=OuterBowlAssembly
+    part name=SiliconeBaseRing material="Silicone" color="#5C646D"
+        sketch name=BaseRingProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            polygon pointlist=[($r_base - 10, 0), ($r_base + 4, 0), ($r_base + 4, 6), ($r_base, 6), ($r_base, 2), ($r_base - 10, 2)]
+        endsketch
+        revolve profile=#BaseRingProfile axis=((0,0,1)) angle=360 mode=add
+    endpart
+
+    part name=OuterBowl material="Acrylic" color="#D6EEF5"
+        sketch name=BowlProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            polygon pointlist=[(0, 2), ($r_base, 2), ($r_base, 10), ($r_bowl - 2, 112), ($r_bowl, 128), ($r_bowl - 4, 128), ($r_bowl - 6, 112), ($r_base - 4, 12), ($r_base - 4, 6), (5.5, 6), (4.5, $z_basket_bot + 3), (0, $z_basket_bot + 3)]
+        endsketch
+        revolve profile=#BowlProfile axis=((0,0,1)) angle=360 mode=add
+    endpart
+endassembly
+
+assembly name=BasketAssembly
+    .rz = $basket_angle_deg
+
+    part name=BasketRings material="ABS" color="#FFFFFF"
+        sketch name=BasketBaseProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            polygon pointlist=[(0, $z_basket_bot + 6), (6.2, $z_basket_bot + 6), (6.2, $z_basket_bot), ($r_basket_bot, $z_basket_bot), ($r1_top, $z1_top), ($r1_top - 3.2, $z1_top), ($r_basket_bot - 3.2, $z_basket_bot + 3), (12, $z_basket_bot + 3), (11, $z_basket_bot + 10), (0, $z_basket_bot + 10)]
+        endsketch
+        revolve profile=#BasketBaseProfile axis=((0,0,1)) angle=360 mode=add
+
+        sketch name=FloorHoles on=@Plane(((0,0,1)), (0,0,$z_basket_bot - 1), ((1,0,0)))
+            circle mode=cr c=($r_holes_outer * @CosDeg(($index - 1) * 360 / $slot_count), $r_holes_outer * @SinDeg(($index - 1) * 360 / $slot_count)) r=3.0 qty=$slot_count
+            circle mode=cr c=($r_holes_inner * @CosDeg(($index - 1) * 30), $r_holes_inner * @SinDeg(($index - 1) * 30)) r=3.0 qty=12
+        endsketch
+        extrude profile=#FloorHoles distance=6 mode=cut
+
+        sketch name=BasketMidProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            polygon pointlist=[($r_mid_bot - 3.2, 66), ($r_mid_bot, 66), ($r_mid_top, 74), ($r_mid_top - 3.2, 74)]
+        endsketch
+        revolve profile=#BasketMidProfile axis=((0,0,1)) angle=360 mode=add
+
+        sketch name=BasketTopProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            polygon pointlist=[($r_top_bot - 3.5, 104), ($r_top_bot, 104), ($r_basket_top, 114), ($r_basket_top - 4.0, 114)]
+        endsketch
+        revolve profile=#BasketTopProfile axis=((0,0,1)) angle=360 mode=add
+    endpart
+
+    part name=BasketRib qty=$slot_count material="ABS" color="#FFFFFF"
+        .rz = @(($index - 1) * 360 / $slot_count)
+        sketch name=RibProfile on=@Plane(((0,-1,0)), (0, 3.5, 0), ((1,0,0)))
+            polygon pointlist=[($r_rib_bot - 3.2, $z1_top - 2), ($r_rib_bot, $z1_top - 2), ($r_rib_top, 106), ($r_rib_top - 3.2, 106)]
+        endsketch
+        extrude profile=#RibProfile distance=7 mode=add
+    endpart
+
+    part name=BasketDriveLug qty=4 material="ABS" color="#FFFFFF"
+        .rz = @(($index - 1) * 90)
+        sketch name=LugProfile on=@Plane(((0,-1,0)), (0, 4.5, 0), ((1,0,0)))
+            polygon pointlist=[($r_top_bot - 11, 104), ($r_top_bot - 3, 104), ($r_basket_top - 3, 114), ($r_basket_top - 11, 114)]
+        endsketch
+        extrude profile=#LugProfile distance=9 mode=add
+    endpart
+
+    part name=DriverDisc material="ABS" color="#E6EAEE"
+        sketch name=DriverHubProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            polygon pointlist=[(0, 114), (22, 114), (22, 122), (13.5, 124), (13.5, 130), (0, 130)]
+        endsketch
+        revolve profile=#DriverHubProfile axis=((0,0,1)) angle=360 mode=add
+
+        sketch name=BrakeTrackProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            polygon pointlist=[($r_brake_in, 120), ($r_brake_out, 120), ($r_brake_out, 126), ($r_brake_in, 126)]
+        endsketch
+        revolve profile=#BrakeTrackProfile axis=((0,0,1)) angle=360 mode=add
+    endpart
+
+    part name=DriverArm qty=4 material="ABS" color="#E6EAEE"
+        .rz = @(($index - 1) * 90 + 6.2)
+        sketch name=ArmProfile on=@Plane(((0,-1,0)), (0, 4.5, 0), ((1,0,0)))
+            polygon pointlist=[(18, 114), ($r_basket_top - 2, 114), ($r_basket_top - 2, 120), (18, 120)]
+        endsketch
+        extrude profile=#ArmProfile distance=9 mode=add
+
+        sketch name=DogProfile on=@Plane(((0,-1,0)), (0, 4.5, 0), ((1,0,0)))
+            polygon pointlist=[($r_basket_top - 11, 105), ($r_basket_top - 3, 105), ($r_basket_top - 3, 116), ($r_basket_top - 11, 116)]
+        endsketch
+        extrude profile=#DogProfile distance=9 mode=add
+    endpart
+
+    part name=PinionGear material="Nylon" color="#E59A24"
+        sketch name=PinionProfile on=@Plane(((0,0,1)), (0,0,130), ((1,0,0)))
+            polygon pointlist=@GearProfile($pinion_teeth, $gear_mod, 20, false)
+        endsketch
+        extrude profile=#PinionProfile distance=9.0 mode=add
+    endpart
+endassembly
+
+assembly name=LidAssembly
+    .translate = ((0, 0, $lid_lift_mm))
+
+    part name=LidRim material="ABS" color="#F2F4F7"
+        .rz = 20
+        sketch name=InnerRimProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            polygon pointlist=[($r_bowl - 29, 126), ($r_bowl - 7, 126), ($r_bowl - 7, 146), ($r_bowl - 10, 146), ($r_bowl - 10, 141), ($r_bowl - 29, 141)]
+        endsketch
+        revolve profile=#InnerRimProfile axis=((0,0,1)) angle=360 mode=add
+
+        sketch name=OuterSpoutRim on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            polygon pointlist=[($r_bowl - 9, 126), ($r_bowl - 4.5, 126), ($r_bowl - 4.5, 129), ($r_bowl + 0.5, 129), ($r_bowl + 0.5, 122), ($r_bowl + 2.5, 122), ($r_bowl + 2.5, 146), ($r_bowl - 9, 146)]
+        endsketch
+        revolve profile=#OuterSpoutRim axis=((0,0,1)) angle=320 mode=add
+    endpart
+
+    part name=LidCover material="Acrylic" color="#E6F4F8"
+        sketch name=CoverDeck on=@Plane(((0,0,1)), (0,0,144), ((1,0,0)))
+            circle mode=cr c=(0,0) r=$r_cover
+            circle mode=cr c=($crank_offset, 0) r=10
+            circle mode=cr c=($brake_x, 0) r=13
+        endsketch
+        extrude profile=#CoverDeck distance=4 mode=add
+
+        sketch name=CoverLip on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            polygon pointlist=[($r_cover - 4, 141), ($r_cover, 141), ($r_cover, 146), ($r_cover - 4, 146)]
+        endsketch
+        revolve profile=#CoverLip axis=((0,0,1)) angle=360 mode=add
+    endpart
+
+    part name=BrakeButton material="ABS" color="#D6453A"
+        .translate = (($brake_x, 0, 0))
+        sketch name=BrakeProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            polygon pointlist=[(0, 128), (14, 128), (14, 132), (11.5, 132), (11.5, 152), (14, 152), (14, 158), (12, 160), (0, 160)]
+        endsketch
+        revolve profile=#BrakeProfile axis=((0,0,1)) angle=360 mode=add
+    endpart
+
+    assembly name=CrankRotor
+        .rz = $crank_angle_deg
+        .translate = (($crank_offset, 0, 0))
+
+        part name=RingGear material="Nylon" color="#3B7BB5"
+            sketch name=RingGearProfile on=@Plane(((0,0,1)), (0,0,130), ((1,0,0)))
+                circle mode=cr c=(0,0) r=55
+                polygon pointlist=@GearProfile($ring_teeth, $gear_mod, 20, true)
+            endsketch
+            extrude profile=#RingGearProfile distance=11 mode=add
+
+            sketch name=CarrierWeb on=@Plane(((0,0,1)), (0,0,139.5), ((1,0,0)))
+                circle mode=cr c=(0,0) r=55
+                circle mode=cr c=(30.5 * @CosDeg(($index - 1) * 90 + 45), 30.5 * @SinDeg(($index - 1) * 90 + 45)) r=13.5 qty=4
+            endsketch
+            extrude profile=#CarrierWeb distance=4 mode=add
+
+            sketch name=CrankShaftProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+                polygon pointlist=[(0, 140.5), (14, 140.5), (14, 142.5), (9, 142.5), (9, 152), (0, 152)]
+            endsketch
+            revolve profile=#CrankShaftProfile axis=((0,0,1)) angle=360 mode=add
+        endpart
+
+        part name=CrankHandle material="ABS" color="#4B5562"
+            sketch name=ArmBar on=@Plane(((0,0,1)), (0,0,150), ((1,0,0)))
+                polygon pointlist=[(-10, -7), (34, -6), (34, 6), (-10, 7)] filletradius=4
+            endsketch
+            extrude profile=#ArmBar distance=4.5 mode=add
+
+            sketch name=HingeEar on=@Plane(((0,-1,0)), (0, 5.5, 0), ((1,0,0)))
+                polygon pointlist=[(20, 153), (28, 153), (28, 158.5), (20, 158.5)]
+            endsketch
+            extrude profile=#HingeEar distance=2.5 mode=add
+
+            sketch name=HingeEarOpp on=@Plane(((0,-1,0)), (0, -3.0, 0), ((1,0,0)))
+                polygon pointlist=[(20, 153), (28, 153), (28, 158.5), (20, 158.5)]
+            endsketch
+            extrude profile=#HingeEarOpp distance=2.5 mode=add
+        endpart
+
+        part name=CrankKnob material="ABS" color="#D6453A"
+            .translate = ((32, 0, 0))
+            sketch name=KnobProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+                polygon pointlist=[(0, 154.5), (5.5, 154.5), (8.0, 162), (7.0, 165), (0, 165)]
+            endsketch
+            revolve profile=#KnobProfile axis=((0,0,1)) angle=360 mode=add
+        endpart
+    endassembly
+endassembly
+
+// @pres step name=LiftLid mode=parallel
+// @pres explode target=#Model.LidAssembly direction=((0,0,1)) distance=80 duration=1.5
+// @pres endstep
+// @pres step name=ReseatLid mode=parallel
+// @pres explode target=#Model.LidAssembly direction=((0,0,-1)) distance=80 duration=1.5
+// @pres endstep
+// @pres step name=SpinCycle mode=parallel
+// @pres rotate target=#Model.LidAssembly.CrankRotor axis=((0,0,1)) center=(-32,0,0) angle=360 duration=4.5
+// @pres rotate target=#Model.BasketAssembly axis=((0,0,1)) center=(0,0,0) angle=1080 duration=4.5
+// @pres endstep

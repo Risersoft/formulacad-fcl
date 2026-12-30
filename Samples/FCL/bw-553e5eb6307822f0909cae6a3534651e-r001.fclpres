@@ -1,0 +1,13 @@
+#Env Pres
+#refer "bw-553e5eb6307822f0909cae6a3534651e-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=LiftLid mode=parallel
+explode target=#ParametricSaladSpinnerWithSlottedBasketAndLidHub.LidAssembly direction=((0,0,1)) distance=80 duration=1.5
+endstep
+step name=ReseatLid mode=parallel
+explode target=#ParametricSaladSpinnerWithSlottedBasketAndLidHub.LidAssembly direction=((0,0,-1)) distance=80 duration=1.5
+endstep
+step name=SpinCycle mode=parallel
+rotate target=#ParametricSaladSpinnerWithSlottedBasketAndLidHub.LidAssembly.CrankRotor axis=((0,0,1)) center=(-32,0,0) angle=360 duration=4.5
+rotate target=#ParametricSaladSpinnerWithSlottedBasketAndLidHub.BasketAssembly axis=((0,0,1)) center=(0,0,0) angle=1080 duration=4.5
+endstep

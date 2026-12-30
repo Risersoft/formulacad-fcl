@@ -4599,6 +4599,40 @@
       "sortOrder": null,
       "series": "process",
       "featureOrder": null
+    },
+    "bw-553e5eb6307822f0909cae6a3534651e": {
+      "images": [
+        "Samples/FCL/.formulacad/bw-553e5eb6307822f0909cae6a3534651e-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/bw-553e5eb6307822f0909cae6a3534651e-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Salad Spinner with Slotted Basket and Lid Hub",
+      "description": "Lift the clear lid to see the slotted basket and internal ring gear. One turn of the crank spins the basket three times. Adjust bowl diameter, slot count and basket clearance.",
+      "markdown": null,
+      "file": "Samples/FCL/bw-553e5eb6307822f0909cae6a3534651e-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/bw-553e5eb6307822f0909cae6a3534651e-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Kitchenware",
+        "Spinner",
+        "Mechanism",
+        "Gear"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-30T21:31:57.2960541+00:00",
+      "sortOrder": null,
+      "series": "consumer",
+      "featureOrder": null
     }
   }
 }
