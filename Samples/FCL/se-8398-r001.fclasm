@@ -1,0 +1,261 @@
+#Env Assembly
+// @overview Horizontal end-suction centrifugal pump cutaway showing spiral volute, replaceable bronze wear ring, closed backward-curved impeller, stepped shaft, and cartridge bearings.
+// @features 210-degree sectioned cast-iron volute with 1.5 mm tongue gap, 0.5 mm wear-ring clearance, DN65 suction cover, DN50 discharge flange, bolted gland follower, and coaxial rotor.
+// @try Adjust impeller_diameter from 150 to 220 mm or blade_count from 5 to 8 to resize the rotor while maintaining the 1.5 mm tongue clearance.
+// @tags Industrial, Centrifugal Pump, Cutaway, Impeller
+
+param impeller_diameter:number=190 input=true name="Impeller Diameter" group="Impeller" unit="mm" min=150 max=220 step=5
+param blade_count:number=6 input=true name="Blade Count" group="Impeller" min=5 max=8 step=1
+param shaft_angle_deg:number=0 input=true name="Shaft Angle" group="Motion" unit="deg" min=0 max=360 step=15
+param cutaway_angle_deg:number=210 input=true name="Cutaway Arc" group="Casing" unit="deg" min=120 max=360 step=15
+
+params R_imp=@($impeller_diameter / 2)
+params tongue_gap=1.5
+params R_tongue=@($R_imp + $tongue_gap)
+params wear_gap=0.5
+params R_skirt_od=40.0
+params R_wear_id=@($R_skirt_od + $wear_gap)
+params casing_r=140.0
+params journal_r=14.0
+params Y_tongue=@($R_tongue * @SinDeg(20))
+params Z_tongue=@($R_tongue * @CosDeg(20))
+params Y_disch=@($Y_tongue + 34)
+params Z_disch_base=@($Z_tongue - 10)
+params cut_start=@($cutaway_angle_deg / 2 - 90)
+params cut_sweep=@If($cutaway_angle_deg < 360, 360 - $cutaway_angle_deg, 1)
+params cut_ny=@(-@CosDeg($cut_start))
+params cut_nz=@(-@SinDeg($cut_start))
+
+assembly name=StationaryCasing
+
+    part name=VoluteHousing material="CastIron"
+        sketch name=CasingDrumSk on=@Plane(((1,0,0)), (-26,0,0), ((0,1,0)))
+            circle mode=cr c=(0,0) r=$casing_r
+        endsketch
+        extrude name=CasingDrum profile=#CasingDrumSk distance=52 mode=add
+
+        sketch name=RearMountSk on=@Plane(((1,0,0)), (-36,0,0), ((0,1,0)))
+            circle mode=cr c=(0,0) r=82
+        endsketch
+        extrude name=RearMountFlange profile=#RearMountSk distance=12 mode=add
+
+        sketch name=VoluteFootSk on=@Plane(((0,0,1)), (0,0,-165), ((1,0,0)))
+            rect mode=2p p1=(-34,-55) p2=(26,55)
+        endsketch
+        extrude name=VoluteFoot profile=#VoluteFootSk distance=35 mode=add
+
+        sketch name=DischNeckSk on=@Plane(((0,0,1)), (0,$Y_disch,$Z_disch_base), ((1,0,0)))
+            circle mode=cr c=(0,0) r=30.15
+        endsketch
+        extrude name=DischNeck profile=#DischNeckSk distance=@(195 - $Z_disch_base) mode=add
+
+        sketch name=DischFlangeSk on=@Plane(((0,0,1)), (0,$Y_disch,179), ((1,0,0)))
+            circle mode=cr c=(0,0) r=82.5
+            circle mode=cr c=(44.19,44.19) r=9
+            circle mode=cr c=(-44.19,44.19) r=9
+            circle mode=cr c=(-44.19,-44.19) r=9
+            circle mode=cr c=(44.19,-44.19) r=9
+        endsketch
+        extrude name=DischFlange profile=#DischFlangeSk distance=16 mode=add
+
+        sketch name=SpiralCavitySk on=@Plane(((1,0,0)), (-16,0,0), ((0,1,0)))
+            pline closed=true pointlist=[($Y_tongue,$Z_tongue),(@(($R_tongue+0.5)*@SinDeg(10)),@(($R_tongue+0.5)*@CosDeg(10))),(0,@($R_tongue+1.0)),(@(-($R_tongue+2.5)*@SinDeg(30)),@(($R_tongue+2.5)*@CosDeg(30))),(@(-($R_tongue+4.0)*@SinDeg(60)),@(($R_tongue+4.0)*@CosDeg(60))),(@(-($R_tongue+5.5)),0),(@(-($R_tongue+7.0)*@SinDeg(60)),@(-($R_tongue+7.0)*@CosDeg(60))),(@(-($R_tongue+8.5)*@SinDeg(30)),@(-($R_tongue+8.5)*@CosDeg(30))),(0,@(-($R_tongue+10.0))),(@(($R_tongue+11.5)*@SinDeg(30)),@(-($R_tongue+11.5)*@CosDeg(30))),(@(($R_tongue+13.0)*@SinDeg(60)),@(-($R_tongue+13.0)*@CosDeg(60))),(@($R_tongue+14.5),0),(@(($R_tongue+16.0)*@SinDeg(60)),@(($R_tongue+16.0)*@CosDeg(60))),(@($Y_disch+25),@($Z_tongue-2)),(@($Y_tongue+9),@($Z_tongue-2))]
+        endsketch
+        extrude name=SpiralCut profile=#SpiralCavitySk distance=44 mode=cut
+
+        sketch name=DischBoreSk on=@Plane(((0,0,1)), (0,$Y_disch,@($Z_tongue-2)), ((1,0,0)))
+            circle mode=cr c=(0,0) r=25
+        endsketch
+        extrude name=DischBoreCut profile=#DischBoreSk distance=@(196 - ($Z_tongue - 2)) mode=cut
+
+        sketch name=ShaftHoleSk on=@Plane(((1,0,0)), (-37,0,0), ((0,1,0)))
+            circle mode=cr c=(0,0) r=22
+        endsketch
+        extrude name=ShaftHoleCut profile=#ShaftHoleSk distance=22 mode=cut
+
+        sketch name=VoluteCutSk on=@Plane(((0,$cut_ny,$cut_nz)), (0,0,0), ((1,0,0)))
+            rect mode=2p p1=(-40,1) p2=(30,220)
+        endsketch
+        revolve name=VoluteCutaway profile=#VoluteCutSk angle=$cut_sweep axis=((1,0,0)) mode=cut evalif=@($cutaway_angle_deg < 360)
+    endpart
+
+    part name=WearRing material="Bronze"
+        sketch name=WearRingSk on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[(14,$R_wear_id),(28,$R_wear_id),(28,53),(24,53),(24,48),(14,48)]
+        endsketch
+        revolve name=WearRingBody profile=#WearRingSk angle=360 axis=((1,0,0)) mode=add
+
+        sketch name=WearCutSk on=@Plane(((0,$cut_ny,$cut_nz)), (0,0,0), ((1,0,0)))
+            rect mode=2p p1=(12,1) p2=(30,60)
+        endsketch
+        revolve name=WearCutaway profile=#WearCutSk angle=$cut_sweep axis=((1,0,0)) mode=cut evalif=@($cutaway_angle_deg < 360)
+    endpart
+
+    part name=BearingBracket material="CastIron" color="#484F58"
+        sketch name=StuffingNoseSk on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[(-56,22),(-36,22),(-36,82),(-46,82),(-46,42),(-56,42)]
+        endsketch
+        revolve name=StuffingNose profile=#StuffingNoseSk angle=360 axis=((1,0,0)) mode=add
+
+        sketch name=TopBridgeSk on=@Plane(((0,0,1)), (0,0,38), ((1,0,0)))
+            rect mode=2p p1=(-74,-16) p2=(-42,16)
+        endsketch
+        extrude name=TopBridge profile=#TopBridgeSk distance=14 mode=add
+
+        sketch name=BotBridgeSk on=@Plane(((0,0,1)), (0,0,-52), ((1,0,0)))
+            rect mode=2p p1=(-74,-16) p2=(-42,16)
+        endsketch
+        extrude name=BotBridge profile=#BotBridgeSk distance=14 mode=add
+
+        sketch name=BackBridgeSk on=@Plane(((0,1,0)), (0,24,0), ((1,0,0)))
+            rect mode=2p p1=(-74,-42) p2=(-42,42)
+        endsketch
+        extrude name=BackBridge profile=#BackBridgeSk distance=18 mode=add
+
+        sketch name=BearingBarrelSk on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[(-192,22),(-185,22),(-185,29),(-150,29),(-150,25),(-105,25),(-105,29),(-70,29),(-70,44),(-192,44)]
+        endsketch
+        revolve name=BearingBarrel profile=#BearingBarrelSk angle=360 axis=((1,0,0)) mode=add
+
+        sketch name=BracketFootSk on=@Plane(((0,0,1)), (0,0,-165), ((1,0,0)))
+            rect mode=2p p1=(-180,-45) p2=(-90,45)
+        endsketch
+        extrude name=BracketFoot profile=#BracketFootSk distance=127 mode=add
+
+        sketch name=BracketCutSk on=@Plane(((0,$cut_ny,$cut_nz)), (0,0,0), ((1,0,0)))
+            rect mode=2p p1=(-195,1) p2=(-34,175)
+        endsketch
+        revolve name=BracketCutaway profile=#BracketCutSk angle=$cut_sweep axis=((1,0,0)) mode=cut evalif=@($cutaway_angle_deg < 360)
+    endpart
+
+    part name=CartridgeBearingFront material="Chrome"
+        sketch name=BrgFrontSk on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[(-98,$journal_r),(-78,$journal_r),(-78,18.5),(-80,18.5),(-80,24.5),(-78,24.5),(-78,29),(-98,29),(-98,24.5),(-96,24.5),(-96,18.5),(-98,18.5)]
+        endsketch
+        revolve name=BrgFrontBody profile=#BrgFrontSk angle=360 axis=((1,0,0)) mode=add
+
+        sketch name=BrgFrontCutSk on=@Plane(((0,$cut_ny,$cut_nz)), (0,0,0), ((1,0,0)))
+            rect mode=2p p1=(-100,1) p2=(-76,32)
+        endsketch
+        revolve name=BrgFrontCutaway profile=#BrgFrontCutSk angle=$cut_sweep axis=((1,0,0)) mode=cut evalif=@($cutaway_angle_deg < 360)
+    endpart
+
+    part name=CartridgeBearingRear material="Chrome"
+        sketch name=BrgRearSk on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[(-178,$journal_r),(-158,$journal_r),(-158,18.5),(-160,18.5),(-160,24.5),(-158,24.5),(-158,29),(-178,29),(-178,24.5),(-176,24.5),(-176,18.5),(-178,18.5)]
+        endsketch
+        revolve name=BrgRearBody profile=#BrgRearSk angle=360 axis=((1,0,0)) mode=add
+
+        sketch name=BrgRearCutSk on=@Plane(((0,$cut_ny,$cut_nz)), (0,0,0), ((1,0,0)))
+            rect mode=2p p1=(-180,1) p2=(-156,32)
+        endsketch
+        revolve name=BrgRearCutaway profile=#BrgRearCutSk angle=$cut_sweep axis=((1,0,0)) mode=cut evalif=@($cutaway_angle_deg < 360)
+    endpart
+
+    part name=GlandFollower material="Brass"
+        sketch name=GlandSk on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[(-64,14.5),(-44,14.5),(-44,21.8),(-56,21.8),(-56,38),(-64,38)]
+        endsketch
+        revolve name=GlandBody profile=#GlandSk angle=360 axis=((1,0,0)) mode=add
+
+        sketch name=GlandCutSk on=@Plane(((0,$cut_ny,$cut_nz)), (0,0,0), ((1,0,0)))
+            rect mode=2p p1=(-72,1) p2=(-42,42)
+        endsketch
+        revolve name=GlandCutaway profile=#GlandCutSk angle=$cut_sweep axis=((1,0,0)) mode=cut evalif=@($cutaway_angle_deg < 360)
+    endpart
+
+    part name=GlandBolt qty=2 material="Steel"
+        .rx = @(($index - 1) * 180)
+        sketch name=GlandBoltShankSk on=@Plane(((1,0,0)), (-75,0,0), ((0,1,0)))
+            circle mode=cr c=(0,31) r=4
+        endsketch
+        extrude name=GlandBoltShank profile=#GlandBoltShankSk distance=31 mode=add
+
+        sketch name=GlandBoltNutSk on=@Plane(((1,0,0)), (-72,0,0), ((0,1,0)))
+            circle mode=cr c=(0,31) r=6.5
+        endsketch
+        extrude name=GlandBoltNut profile=#GlandBoltNutSk distance=10 mode=add
+    endpart
+
+    part name=FrameBolt qty=5 material="Steel"
+        .rx = @(180 + ($index - 1) * 45)
+        sketch name=BoltHeadSk on=@Plane(((1,0,0)), (-54,0,0), ((0,1,0)))
+            circle mode=cr c=(0,64) r=9
+        endsketch
+        extrude name=BoltHead profile=#BoltHeadSk distance=8 mode=add
+
+        sketch name=BoltShankSk on=@Plane(((1,0,0)), (-48,0,0), ((0,1,0)))
+            circle mode=cr c=(0,64) r=5.5
+        endsketch
+        extrude name=BoltShank profile=#BoltShankSk distance=24 mode=add
+    endpart
+
+endassembly
+
+part name=SuctionCover material="CastIron" color="#5F6670"
+    sketch name=SuctionProfileSk on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+        pline closed=true pointlist=[(26,53.2),(28.2,53.2),(28.2,32.5),(92,32.5),(92,61),(90,61),(90,92.5),(74,92.5),(74,38.05),(38,38.05),(38,140),(26,140)]
+    endsketch
+    revolve name=SuctionBody profile=#SuctionProfileSk angle=360 axis=((1,0,0)) mode=add
+
+    sketch name=SuctionBoltsSk on=@Plane(((1,0,0)), (73,0,0), ((0,1,0)))
+        circle mode=cr c=(51.27,51.27) r=9
+        circle mode=cr c=(-51.27,51.27) r=9
+        circle mode=cr c=(-51.27,-51.27) r=9
+        circle mode=cr c=(51.27,-51.27) r=9
+    endsketch
+    extrude name=SuctionBoltHoles profile=#SuctionBoltsSk distance=18 mode=cut
+
+    sketch name=SuctionCutSk on=@Plane(((0,$cut_ny,$cut_nz)), (0,0,0), ((1,0,0)))
+        rect mode=2p p1=(24,1) p2=(95,145)
+    endsketch
+    revolve name=SuctionCutaway profile=#SuctionCutSk angle=$cut_sweep axis=((1,0,0)) mode=cut evalif=@($cutaway_angle_deg < 360)
+endpart
+
+assembly name=RotorGroup
+    .rx = $shaft_angle_deg
+
+    part name=Impeller material="StainlessSteel"
+        sketch name=RearShroudSk on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[(-22,12),(-8,12),(-8,$R_imp),(-13,$R_imp),(-13,26),(-22,26)]
+        endsketch
+        revolve name=RearShroud profile=#RearShroudSk angle=360 axis=((1,0,0)) mode=add
+
+        sketch name=BladesSk on=@Plane(((1,0,0)), (-9,0,0), ((0,1,0)))
+            pline qty=$blade_count closed=true pointlist=[@Polar(41, 3.5 + ($index - 1) * 360 / $blade_count),@Polar(@(41 + ($R_imp - 41.5) * 0.33), -14 + 2.5 + ($index - 1) * 360 / $blade_count),@Polar(@(41 + ($R_imp - 41.5) * 0.67), -31 + 2.0 + ($index - 1) * 360 / $blade_count),@Polar(@($R_imp - 0.5), -50 + 1.5 + ($index - 1) * 360 / $blade_count),@Polar(@($R_imp - 0.5), -50 - 1.5 + ($index - 1) * 360 / $blade_count),@Polar(@(41 + ($R_imp - 41.5) * 0.67), -31 - 2.0 + ($index - 1) * 360 / $blade_count),@Polar(@(41 + ($R_imp - 41.5) * 0.33), -14 - 2.5 + ($index - 1) * 360 / $blade_count),@Polar(41, -3.5 + ($index - 1) * 360 / $blade_count)]
+        endsketch
+        extrude name=ImpellerBlades profile=#BladesSk distance=18 mode=add
+
+        sketch name=FrontShroudSk on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[(8,$R_skirt_od),(8,$R_imp),(13,$R_imp),(13,$R_skirt_od),(28,$R_skirt_od),(28,33.5),(8,33.5)]
+        endsketch
+        revolve name=FrontShroud profile=#FrontShroudSk angle=360 axis=((1,0,0)) mode=add
+    endpart
+
+    part name=DriveShaft material="MildSteel"
+        sketch name=ShaftSk on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[(-230,0),(10,0),(10,8),(4,12),(-22,12),(-22,$journal_r),(-105,$journal_r),(-105,17),(-150,17),(-150,$journal_r),(-185,$journal_r),(-185,12),(-230,12)]
+        endsketch
+        revolve name=ShaftBody profile=#ShaftSk angle=360 axis=((1,0,0)) mode=add
+    endpart
+
+    part name=ImpellerKey material="Brass"
+        sketch name=ImpKeySk on=@Plane(((1,0,0)), (-20,0,0), ((0,1,0)))
+            rect mode=2p p1=(-3,10) p2=(3,14.5)
+        endsketch
+        extrude name=ImpellerKeyBody profile=#ImpKeySk distance=11 mode=add
+    endpart
+
+    part name=CouplingKey material="Brass"
+        sketch name=CouplingKeySk on=@Plane(((1,0,0)), (-225,0,0), ((0,1,0)))
+            rect mode=2p p1=(-3,10) p2=(3,14.5)
+        endsketch
+        extrude name=CouplingKeyBody profile=#CouplingKeySk distance=33 mode=add
+    endpart
+
+endassembly
+
+// @pres step name=InspectAndSpin mode=parallel
+// @pres rotate target=#Model.RotorGroup axis=((1,0,0)) center=(0,0,0) angle=720 duration=6
+// @pres explode target=#Model.SuctionCover direction=((1,0,0)) distance=65 duration=2
+// @pres endstep

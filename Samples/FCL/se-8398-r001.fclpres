@@ -1,0 +1,7 @@
+#Env Pres
+#refer "se-8398-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=InspectAndSpin mode=parallel
+rotate target=#ParametricCutawayCentrifugalImpellerPumpAssembly.RotorGroup axis=((1,0,0)) center=(0,0,0) angle=720 duration=6
+explode target=#ParametricCutawayCentrifugalImpellerPumpAssembly.SuctionCover direction=((1,0,0)) distance=65 duration=2
+endstep
