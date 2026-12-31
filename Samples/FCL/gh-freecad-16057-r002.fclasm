@@ -1,0 +1,135 @@
+#Env Assembly
+
+// @overview Cylindrical indexing plunger with flanged J-slot guide bushing, cross-pin, spring sleeve, and knurled pull-knob that retracts axially and rotates to lock.
+// @features 32 mm bushing barrel with L-shaped J-slot, 52 mm flange with four M5 counterbores, stepped shaft, brass cross-pin, slotted spring sleeve, and 24-flute pull-knob.
+// @try Change retract_stroke from 18 to 24 mm or lock_angle from 35 to 45 deg and set plunger_mode to 2 to verify pin alignment in the locked L-slot.
+// @tags Mechanisms, Indexing Plunger, J-Slot, Bushing
+
+param shaft_dia:number=15.7 input=true name="Shaft Diameter" group="Sizing" unit="mm" min=10 max=20 step=0.1
+param radial_clearance:number=0.15 input=true name="Radial Clearance" group="Sizing" unit="mm" min=0.05 max=0.5 step=0.05
+param retract_stroke:number=18 input=true name="Axial Retract Stroke" group="J-Slot Travel" unit="mm" min=10 max=25 step=1
+param lock_angle:number=35 input=true name="Lock Rotation Angle" group="J-Slot Travel" unit="deg" min=0 max=45 step=5
+param flange_thk:number=10 input=true name="Flange Thickness" group="Bushing" unit="mm" min=6 max=16 step=1
+param plunger_mode:number=0 input=true name="Position (0=Engaged, 1=Retracted, 2=Locked)" group="Kinematics" min=0 max=2 step=1
+
+params bore_dia=@($shaft_dia + 2 * $radial_clearance)
+params r_bore=@($bore_dia / 2)
+params r_shaft=@($shaft_dia / 2)
+params r_nose=@($r_shaft - 1.5)
+params stem_dia=@($shaft_dia * 0.62)
+params r_stem=@($stem_dia / 2)
+params r_stem_bore=@($r_stem + $radial_clearance)
+params r_barrel=16, r_flange=26, r_bcd=21
+params cbore_depth=@Min(5.2, $flange_thk - 2.2)
+params pin_r=2.5, pin_len=31, slot_r=2.7
+params z_pin_engaged=@($flange_thk + 8)
+params z_pin_retracted=@($z_pin_engaged + $retract_stroke)
+params barrel_top=@($z_pin_retracted + 10)
+params z_shaft_step=@($barrel_top + 2)
+params sleeve_h=@($retract_stroke + 22)
+params sleeve_top=@($barrel_top + $sleeve_h)
+params r_sleeve_outer=15
+params r_sleeve_cav=@($r_shaft + 2.5)
+params knob_z0=@($sleeve_top + 3)
+params stem_top=@($knob_z0 + 14)
+params z_travel=@If($plunger_mode > 0.5, $retract_stroke, 0)
+params theta_travel=@If($plunger_mode > 1.5, $lock_angle, 0)
+
+part name=GuideBushing material="Steel"
+    sketch name=BushingProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+        pline closed=true pointlist=[($r_bore + 0.8, 0), ($r_flange - 1, 0), ($r_flange, 1), ($r_flange, $flange_thk - 1), ($r_flange - 1, $flange_thk), ($r_barrel, $flange_thk), ($r_barrel, $barrel_top - 1), ($r_barrel - 1, $barrel_top), ($r_bore + 0.8, $barrel_top), ($r_bore, $barrel_top - 0.8), ($r_bore, 0.8)]
+    endsketch
+    revolve profile=#BushingProfile axis=((0,0,1)) angle=360 mode=add
+
+    sketch name=M5Through on=@Plane(((0,0,1)), (0, 0, -1), ((1,0,0)))
+        circle mode=cr centre=($r_bcd * @CosDeg(45 + 90 * ($index - 1)), $r_bcd * @SinDeg(45 + 90 * ($index - 1))) radius=2.75 qty=4
+    endsketch
+    extrude profile=#M5Through distance=@($flange_thk + 2) mode=cut
+
+    sketch name=M5Cbore on=@Plane(((0,0,1)), (0, 0, $flange_thk - $cbore_depth), ((1,0,0)))
+        circle mode=cr centre=($r_bcd * @CosDeg(45 + 90 * ($index - 1)), $r_bcd * @SinDeg(45 + 90 * ($index - 1))) radius=4.5 qty=4
+    endsketch
+    extrude profile=#M5Cbore distance=@($cbore_depth + 2) mode=cut
+
+    sketch name=AxialSlot on=@Plane(((1,0,0)), (-($r_barrel + 2), 0, 0), ((0,0,1)))
+        rect mode=2p point1=($z_pin_engaged - $slot_r, -$slot_r) point2=($z_pin_retracted + $slot_r, $slot_r) filletradius=@($slot_r * 0.92)
+    endsketch
+    extrude profile=#AxialSlot distance=@(2 * ($r_barrel + 2)) mode=cut
+
+    sketch name=ArcSlotPos on=@Plane(((@SinDeg(-2), -@CosDeg(-2), 0)), (0,0,0), ((@CosDeg(-2), @SinDeg(-2), 0)))
+        rect mode=2p point1=($r_bore - 1, $z_pin_retracted - $slot_r + 0.02) point2=($r_barrel + 2, $z_pin_retracted + $slot_r - 0.02)
+    endsketch
+    revolve profile=#ArcSlotPos axis=((0,0,1)) angle=@($lock_angle + 2) mode=cut evalif=@($lock_angle > 0.1)
+
+    sketch name=ArcSlotNeg on=@Plane(((@SinDeg(178), -@CosDeg(178), 0)), (0,0,0), ((@CosDeg(178), @SinDeg(178), 0)))
+        rect mode=2p point1=($r_bore - 1, $z_pin_retracted - $slot_r + 0.02) point2=($r_barrel + 2, $z_pin_retracted + $slot_r - 0.02)
+    endsketch
+    revolve profile=#ArcSlotNeg axis=((0,0,1)) angle=@($lock_angle + 2) mode=cut evalif=@($lock_angle > 0.1)
+
+    sketch name=LockEndCut on=@Plane(((@CosDeg($lock_angle), @SinDeg($lock_angle), 0)), (-($r_barrel + 2) * @CosDeg($lock_angle), -($r_barrel + 2) * @SinDeg($lock_angle), 0), ((0,0,1)))
+        circle mode=cr centre=($z_pin_retracted, 0) radius=$slot_r
+    endsketch
+    extrude profile=#LockEndCut distance=@(2 * ($r_barrel + 2)) mode=cut evalif=@($lock_angle > 0.1)
+endpart
+
+part name=SpringSleeve material="Steel" color="#7A8694"
+    sketch name=SleeveProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+        pline closed=true pointlist=[($r_sleeve_cav, $barrel_top), ($r_sleeve_outer - 1, $barrel_top), ($r_sleeve_outer, $barrel_top + 1), ($r_sleeve_outer, $sleeve_top - 1), ($r_sleeve_outer - 1, $sleeve_top), ($r_stem_bore + 0.5, $sleeve_top), ($r_stem_bore, $sleeve_top - 0.5), ($r_stem_bore, $sleeve_top - 4), ($r_sleeve_cav, $sleeve_top - 4)]
+    endsketch
+    revolve profile=#SleeveProfile axis=((0,0,1)) angle=360 mode=add
+
+    sketch name=SleeveWindow on=@Plane(((1,0,0)), (-($r_sleeve_outer + 2), 0, 0), ((0,0,1)))
+        rect mode=2p point1=($barrel_top + 5, -5) point2=($sleeve_top - 6, 5)
+    endsketch
+    extrude profile=#SleeveWindow distance=@(2 * ($r_sleeve_outer + 2)) mode=cut
+endpart
+
+assembly name=PlungerGroup
+    .translate = ((0, 0, $z_travel))
+    .rz = $theta_travel
+
+    part name=PlungerShaft material="Steel" color="#6E7B8B"
+        sketch name=ShaftProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[(0, -9), ($r_nose - 1.2, -9), ($r_nose, -7.8), ($r_nose, -1.5), ($r_shaft, 0), ($r_shaft, $z_shaft_step), ($r_stem, $z_shaft_step + 1.5), ($r_stem, $stem_top - 1), ($r_stem - 1, $stem_top), (0, $stem_top)]
+        endsketch
+        revolve profile=#ShaftProfile axis=((0,0,1)) angle=360 mode=add
+
+        sketch name=ShaftPinHole on=@Plane(((1,0,0)), (-$shaft_dia, 0, 0), ((0,0,1)))
+            circle mode=cr centre=($z_pin_engaged, 0) radius=@($pin_r + 0.05)
+        endsketch
+        extrude profile=#ShaftPinHole distance=@(2 * $shaft_dia) mode=cut
+    endpart
+
+    part name=CrossPin material="Brass"
+        sketch name=PinProfile on=@Plane(((1,0,0)), (-$pin_len / 2, 0, $z_pin_engaged), ((0,1,0)))
+            circle mode=cr centre=(0, 0) radius=$pin_r
+        endsketch
+        extrude profile=#PinProfile distance=$pin_len mode=add
+    endpart
+
+    part name=PullKnob material="AnodizedAluminium"
+        sketch name=KnobProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[($r_stem + 0.05, $knob_z0), (11, $knob_z0), (11, $knob_z0 + 4), (17, $knob_z0 + 6), (17, $knob_z0 + 19), (15, $knob_z0 + 22), (0, $knob_z0 + 22), (0, $knob_z0 + 14.5), ($r_stem + 0.05, $knob_z0 + 14.5)]
+        endsketch
+        revolve profile=#KnobProfile axis=((0,0,1)) angle=360 mode=add
+
+        sketch name=KnurlFlutes on=@Plane(((0,0,1)), (0, 0, $knob_z0 + 6.5), ((1,0,0)))
+            circle mode=cr centre=(17.2 * @CosDeg($index * 15), 17.2 * @SinDeg($index * 15)) radius=0.85 qty=24
+        endsketch
+        extrude profile=#KnurlFlutes distance=12 mode=cut
+    endpart
+endassembly
+
+// @pres appearance target=#Model.SpringSleeve opacity=0.35
+// @pres step name=Retract mode=parallel
+// @pres explode target=#Model.PlungerGroup direction=((0,0,1)) distance=18 duration=1.5
+// @pres endstep
+// @pres step name=Lock mode=parallel
+// @pres rotate target=#Model.PlungerGroup axis=((0,0,1)) center=(0,0,0) angle=35 duration=1.5
+// @pres endstep
+// @pres step name=Unlock mode=parallel
+// @pres rotate target=#Model.PlungerGroup axis=((0,0,1)) center=(0,0,0) angle=-35 duration=1.5
+// @pres endstep
+// @pres step name=Engage mode=parallel
+// @pres explode target=#Model.PlungerGroup direction=((0,0,-1)) distance=18 duration=1.5
+// @pres endstep

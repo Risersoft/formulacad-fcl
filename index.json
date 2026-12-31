@@ -4980,6 +4980,41 @@
       "sortOrder": null,
       "series": "architecture",
       "featureOrder": null
+    },
+    "gh-freecad-16057": {
+      "images": [
+        "Samples/FCL/.formulacad/gh-freecad-16057-r002.fclasm/thumb.png",
+        "Samples/FCL/.formulacad/gh-freecad-16057-r002.fclasm/view-2.png"
+      ],
+      "presentation": "Samples/FCL/gh-freecad-16057-r002.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Cylindrical-Joint Indexing Plunger and Slotted Bushing Assembly",
+      "description": "Cylindrical indexing plunger with flanged J-slot guide bushing, cross-pin, spring sleeve, and knurled pull-knob that retracts axially and rotates to lock.",
+      "markdown": null,
+      "file": "Samples/FCL/gh-freecad-16057-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/gh-freecad-16057-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Mechanisms",
+        "Indexing Plunger",
+        "J-Slot",
+        "Bushing"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-31T19:52:22.5540605+00:00",
+      "sortOrder": null,
+      "series": "mechanical",
+      "featureOrder": null
     }
   }
 }
