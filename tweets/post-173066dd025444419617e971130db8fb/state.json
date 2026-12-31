@@ -3,8 +3,17 @@
   "id": "post-173066dd025444419617e971130db8fb",
   "currentRevision": 1,
   "revisionHash": "7d7a837c16a84f19de5c6762c4ff3046a3b219559d4ff52e7896ca8b8556c500",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "7d7a837c16a84f19de5c6762c4ff3046a3b219559d4ff52e7896ca8b8556c500",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the screw travel, captive swivel pad, cable slots and adjustable print clearance against the FCL and animation.",
+      "reviewedAt": "2026-12-31T00:42:32.4406295+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
