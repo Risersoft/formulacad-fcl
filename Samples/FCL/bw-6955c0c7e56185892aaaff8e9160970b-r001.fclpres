@@ -1,0 +1,12 @@
+#Env Pres
+#refer "bw-6955c0c7e56185892aaaff8e9160970b-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+appearance target=#ParametricPopUpToasterWithRisingBreadCarriage.OuterShell opacity=0.25
+step name=LatchDown mode=parallel
+explode target=#ParametricPopUpToasterWithRisingBreadCarriage.BreadCarriage direction=((0,0,-1)) distance=55 duration=3
+explode target=#ParametricPopUpToasterWithRisingBreadCarriage.LiftLever direction=((0,0,-1)) distance=55 duration=3
+endstep
+step name=PopUp mode=parallel
+explode target=#ParametricPopUpToasterWithRisingBreadCarriage.BreadCarriage direction=((0,0,1)) distance=55 duration=2
+explode target=#ParametricPopUpToasterWithRisingBreadCarriage.LiftLever direction=((0,0,1)) distance=55 duration=2
+endstep

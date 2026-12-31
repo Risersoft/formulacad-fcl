@@ -1,0 +1,228 @@
+#Env Assembly
+
+// @overview Two-slot pop-up toaster with a brushed stainless housing, matte polymer base, internal guide-rod carriage, side lift lever, front browning dial, and pull-out crumb tray.
+// @features Features rounded top bread slots, a side housing slot, dual vertical guide rods with perforated bread trays, heating frames, and a recessed front crumb drawer.
+// @try Change slot_width to 44 or corner_radius to 32 to widen the rounded bread slots and soften the stainless shell while keeping the carriage and feet aligned.
+// @tags Appliance, Toaster, Mechanism, Kitchen
+
+param slot_width:number=36 input=true name="Slot Width" group="Dimensions" unit="mm" min=26 max=44 step=2
+param carriage_travel:number=55 input=true name="Carriage Travel" group="Mechanism" unit="mm" min=35 max=75 step=5
+param corner_radius:number=22 input=true name="Housing Corner Radius" group="Dimensions" unit="mm" min=8 max=36 step=2
+
+params shell_len=270, shell_wid=175, total_h=195
+params foot_h=8, base_h=22
+params shell_h=@($total_h - $foot_h - $base_h)
+params wall_thk=2.5, top_thk=3
+params slot_len=156, slot_gap=20, slot_cx=-14
+params slot_r=@Min(10, $slot_width/2 - 1)
+params slot_y_off=@($slot_gap/2 + $slot_width/2)
+params rod_x=102, rod_span=52, rod_r=3.5
+params lever_up_z=152, carriage_floor_z=115
+params dial_x=80, dial_z=82
+params foot_x_off=@($shell_len/2 - @Max(22, $corner_radius*0.72))
+params foot_y_off=@($shell_wid/2 - @Max(22, $corner_radius*0.72))
+
+part name=SiliconeFeet qty=4 material="Silicone" color="#2C3036"
+    .translate = @vector((@Mod($index-1, 2)*2 - 1) * $foot_x_off, @If($index <= 2, -1, 1) * $foot_y_off, 0)
+    cone name=Foot radius=12 topradius=10 height=$foot_h
+endpart
+
+part name=BaseSkirt material="ABS" color="#3B4048"
+    .translate = @vector(0, 0, $foot_h)
+    params lip_r=@Max(2, $corner_radius - 3)
+    params tray_open_w=156
+
+    sketch name=BaseProfile
+        rect name=BaseOuter mode=plw point1=(-$shell_len/2, -$shell_wid/2) length=$shell_len width=$shell_wid filletradius=$corner_radius
+    endsketch
+    extrude name=BaseBody profile=#BaseProfile distance=@($base_h - 2) mode=add
+
+    sketch name=BaseLip on=@Plane(((0,0,1)), (0,0,$base_h - 2.5), ((1,0,0)))
+        rect name=LipRect mode=plw point1=(-$shell_len/2 + 3, -$shell_wid/2 + 3) length=@($shell_len - 6) width=@($shell_wid - 6) filletradius=$lip_r
+    endsketch
+    extrude name=BaseLipSolid profile=#BaseLip distance=5.5 mode=add
+
+    sketch name=CrumbWell on=@Plane(((0,0,1)), (0,0,11), ((1,0,0)))
+        rect name=WellRect mode=plw point1=($slot_cx - $tray_open_w/2 + 4, -$slot_y_off - $slot_width/2 - 2) length=@($tray_open_w - 8) width=@($slot_gap + 2*$slot_width + 4)
+    endsketch
+    extrude name=CrumbWellCut profile=#CrumbWell distance=15 mode=cut
+
+    sketch name=CrumbDrawerSlot on=@Plane(((0,0,1)), (0,0,3.5), ((1,0,0)))
+        rect name=DrawerCutRect mode=plw point1=($slot_cx - $tray_open_w/2, -$shell_wid/2 - 2) length=$tray_open_w width=@($shell_wid/2 + 56)
+    endsketch
+    extrude name=CrumbDrawerCut profile=#CrumbDrawerSlot distance=12 mode=cut
+endpart
+
+part name=CrumbTray material="StainlessSteel" color="#CED5D8"
+    .translate = @vector(0, 0, $foot_h + 4)
+    params tray_w=154, tray_d=@($shell_wid/2 + 50)
+
+    sketch name=TrayPanProfile
+        rect name=TrayFloor mode=plw point1=($slot_cx - $tray_w/2, -$shell_wid/2 - 0.5) length=$tray_w width=$tray_d
+    endsketch
+    extrude name=TrayBase profile=#TrayPanProfile distance=2 mode=add
+
+    sketch name=TrayRimProfile on=@Plane(((0,0,1)), (0,0,1.5), ((1,0,0)))
+        rect name=RimOuter mode=plw point1=($slot_cx - $tray_w/2, -$shell_wid/2 - 0.5) length=$tray_w width=$tray_d
+        rect name=RimInner mode=plw point1=($slot_cx - $tray_w/2 + 2, -$shell_wid/2 + 1.5) length=@($tray_w - 4) width=@($tray_d - 4)
+    endsketch
+    extrude name=TrayWalls profile=#TrayRimProfile distance=6.5 mode=add
+
+    sketch name=TrayFrontFace on=@Plane(((0,0,1)), (0,0,-0.5), ((1,0,0)))
+        rect name=FrontPlate mode=plw point1=($slot_cx - 79, -$shell_wid/2 - 3) length=158 width=3 filletradius=1
+    endsketch
+    extrude name=TrayPull profile=#TrayFrontFace distance=11 mode=add
+endpart
+
+part name=OuterShell material="StainlessSteel" color="#CED5D8"
+    .translate = @vector(0, 0, $foot_h + $base_h)
+    params inner_r=@Max(2, $corner_radius - $wall_thk)
+    params lever_up_local=@($lever_up_z - $foot_h - $base_h)
+    params dial_z_local=@($dial_z - $foot_h - $base_h)
+    params lslot_z_bot=@($lever_up_local - $carriage_travel - 8)
+    params lslot_h=@($carriage_travel + 16)
+
+    sketch name=ShellOuter
+        rect name=BodyRect mode=plw point1=(-$shell_len/2, -$shell_wid/2) length=$shell_len width=$shell_wid filletradius=$corner_radius
+    endsketch
+    extrude name=ShellBlock profile=#ShellOuter distance=$shell_h mode=add
+
+    sketch name=ShellCavity on=@Plane(((0,0,1)), (0,0,-1), ((1,0,0)))
+        rect name=CavityRect mode=plw point1=(-$shell_len/2 + $wall_thk, -$shell_wid/2 + $wall_thk) length=@($shell_len - 2*$wall_thk) width=@($shell_wid - 2*$wall_thk) filletradius=$inner_r
+    endsketch
+    extrude name=ShellHollow profile=#ShellCavity distance=@($shell_h - $top_thk + 1) mode=cut
+
+    sketch name=TopBreadSlots on=@Plane(((0,0,1)), (0,0,$shell_h - $top_thk - 1), ((1,0,0)))
+        rect name=SlotFront mode=plw point1=($slot_cx - $slot_len/2, -$slot_y_off - $slot_width/2) length=$slot_len width=$slot_width filletradius=$slot_r
+        rect name=SlotBack mode=plw point1=($slot_cx - $slot_len/2, $slot_y_off - $slot_width/2) length=$slot_len width=$slot_width filletradius=$slot_r
+    endsketch
+    extrude name=BreadSlotsCut profile=#TopBreadSlots distance=@($top_thk + 2) mode=cut
+
+    sketch name=LeverHousingSlot on=@Plane(((1,0,0)), ($shell_len/2 - $wall_thk - 2, 0, 0), ((0,1,0)))
+        rect name=LeverSlotRect mode=plw point1=(-5, $lslot_z_bot) length=10 width=$lslot_h filletradius=4.5
+    endsketch
+    extrude name=LeverSlotCut profile=#LeverHousingSlot distance=@($wall_thk + 4) mode=cut
+
+    sketch name=DialHoleSketch on=@Plane(((0,-1,0)), (0, -$shell_wid/2 + $wall_thk + 2, 0), ((1,0,0)))
+        circle name=DialHole mode=cr centre=($dial_x, $dial_z_local) radius=6
+    endsketch
+    extrude name=DialHoleCut profile=#DialHoleSketch distance=@($wall_thk + 4) mode=cut
+endpart
+
+part name=GuideRods material="Chrome" color="#CAD1DF"
+    .translate = @vector(0, 0, $foot_h + $base_h)
+    params rod_h=@($shell_h - 12)
+
+    sketch name=LowerBracket on=@Plane(((0,0,1)), (0,0,2), ((1,0,0)))
+        rect name=LowerBrkRect mode=plw point1=($rod_x - 8, -$rod_span/2 - 10) length=@($shell_len/2 - $wall_thk - ($rod_x - 8)) width=@($rod_span + 20) filletradius=3
+    endsketch
+    extrude name=LowerBrkSolid profile=#LowerBracket distance=4 mode=add
+
+    sketch name=UpperBracket on=@Plane(((0,0,1)), (0,0,$rod_h + 2), ((1,0,0)))
+        rect name=UpperBrkRect mode=plw point1=($rod_x - 8, -$rod_span/2 - 10) length=@($shell_len/2 - $wall_thk - ($rod_x - 8)) width=@($rod_span + 20) filletradius=3
+    endsketch
+    extrude name=UpperBrkSolid profile=#UpperBracket distance=4 mode=add
+
+    sketch name=RodsProfile on=@Plane(((0,0,1)), (0,0,5), ((1,0,0)))
+        circle name=RodFront mode=cr centre=($rod_x, -$rod_span/2) radius=$rod_r
+        circle name=RodBack mode=cr centre=($rod_x, $rod_span/2) radius=$rod_r
+    endsketch
+    extrude name=RodsSolid profile=#RodsProfile distance=@($rod_h - 2) mode=add
+endpart
+
+part name=HeatingCages material="Steel" color="#8C96A0"
+    .translate = @vector(0, 0, $foot_h + $base_h)
+    params cage_len=@($slot_len - 8)
+
+    sketch name=HeaterPanels on=@Plane(((0,0,1)), (0,0,8), ((1,0,0)))
+        rect name=FrontOuter mode=plw point1=($slot_cx - $cage_len/2, -$slot_y_off - $slot_width/2 - 5) length=$cage_len width=1.5
+        rect name=FrontInner mode=plw point1=($slot_cx - $cage_len/2, -$slot_gap/2 + 0.5) length=$cage_len width=1.5
+        rect name=BackInner mode=plw point1=($slot_cx - $cage_len/2, $slot_gap/2 - 2) length=$cage_len width=1.5
+        rect name=BackOuter mode=plw point1=($slot_cx - $cage_len/2, $slot_y_off + $slot_width/2 + 3.5) length=$cage_len width=1.5
+    endsketch
+    extrude name=HeaterSolids profile=#HeaterPanels distance=@($shell_h - 17) mode=add
+endpart
+
+part name=BreadCarriage material="StainlessSteel" color="#C4CDD4"
+    params tray_wid=@($slot_width - 8)
+    params tray_len=@($slot_len - 4)
+    params perf_r=@Min(6.5, $tray_wid * 0.28)
+
+    sketch name=PerforatedTrays on=@Plane(((0,0,1)), (0,0,$carriage_floor_z - 3), ((1,0,0)))
+        rect name=TrayFront mode=plw point1=($slot_cx - $slot_len/2 + 6, -$slot_y_off - $tray_wid/2) length=$tray_len width=$tray_wid filletradius=4
+        circle name=PerfFront mode=cr centre=($slot_cx - 44 + ($index - 1)*24, -$slot_y_off) radius=$perf_r qty=5
+        rect name=TrayBack mode=plw point1=($slot_cx - $slot_len/2 + 6, $slot_y_off - $tray_wid/2) length=$tray_len width=$tray_wid filletradius=4
+        circle name=PerfBack mode=cr centre=($slot_cx - 44 + ($index - 1)*24, $slot_y_off) radius=$perf_r qty=5
+    endsketch
+    extrude name=TraysSolid profile=#PerforatedTrays distance=3 mode=add
+
+    sketch name=RearYoke on=@Plane(((0,0,1)), (0,0,$carriage_floor_z - 3.5), ((1,0,0)))
+        rect name=YokeBar mode=plw point1=($slot_cx + $slot_len/2 - 2, -$slot_y_off - 4) length=16 width=@(2*$slot_y_off + 8) filletradius=2
+    endsketch
+    extrude name=YokeSolid profile=#RearYoke distance=3.5 mode=add
+
+    sketch name=LiftPostSketch on=@Plane(((0,0,1)), (0,0,$carriage_floor_z - 1), ((1,0,0)))
+        rect name=LiftPostRect mode=plw point1=(74, -6.5) length=24 width=13
+    endsketch
+    extrude name=LiftPostSolid profile=#LiftPostSketch distance=@($lever_up_z - $carriage_floor_z + 2) mode=add
+
+    sketch name=SliderSketch on=@Plane(((0,0,1)), (0,0,$lever_up_z - 12), ((1,0,0)))
+        rect name=SliderRect mode=plw point1=(94, -$rod_span/2 - 9) length=22 width=@($rod_span + 18) filletradius=4
+        circle name=RodBoreFront mode=cr centre=($rod_x, -$rod_span/2) radius=@($rod_r + 0.3)
+        circle name=RodBoreBack mode=cr centre=($rod_x, $rod_span/2) radius=@($rod_r + 0.3)
+    endsketch
+    extrude name=SliderSolid profile=#SliderSketch distance=24 mode=add
+
+    sketch name=LeverTangSketch on=@Plane(((0,0,1)), (0,0,$lever_up_z - 3), ((1,0,0)))
+        rect name=TangRect mode=plw point1=(114, -3) length=34 width=6
+    endsketch
+    extrude name=LeverTangSolid profile=#LeverTangSketch distance=6 mode=add
+endpart
+
+part name=LiftLever material="ABS" color="#3B4048"
+    sketch name=LeverGripSketch on=@Plane(((0,0,1)), (0,0,$lever_up_z - 6), ((1,0,0)))
+        rect name=GripRect mode=plw point1=($shell_len/2 + 5, -16) length=24 width=32 filletradius=6
+    endsketch
+    extrude name=LeverGripSolid profile=#LeverGripSketch distance=12 mode=add
+endpart
+
+part name=DialBezel material="Chrome" color="#CAD1DF"
+    .rx = 90
+    .translate = @vector($dial_x, -$shell_wid/2, $dial_z)
+
+    sketch name=BezelSketch
+        circle name=BezelOut mode=cr centre=(0,0) radius=17
+        circle name=BezelIn mode=cr centre=(0,0) radius=14.5
+    endsketch
+    extrude name=BezelRing profile=#BezelSketch distance=3 mode=add
+endpart
+
+part name=BrowningDial material="ABS" color="#3B4048"
+    .rx = 90
+    .translate = @vector($dial_x, -$shell_wid/2, $dial_z)
+
+    sketch name=DialShaft on=@Plane(((0,0,1)), (0,0,-18), ((1,0,0)))
+        circle name=ShaftCircle mode=cr centre=(0,0) radius=5.5
+    endsketch
+    extrude name=ShaftSolid profile=#DialShaft distance=20 mode=add
+
+    sketch name=DialBody
+        circle name=KnobCircle mode=cr centre=(0,0) radius=14
+    endsketch
+    extrude name=KnobSolid profile=#DialBody distance=13 mode=add
+
+    sketch name=DialPointer on=@Plane(((0,0,1)), (0,0,12.5), ((1,0,0)))
+        rect name=PointerRect mode=plw point1=(-1.5, 3) length=3 width=10 filletradius=1
+    endsketch
+    extrude name=PointerSolid profile=#DialPointer distance=3 mode=add
+endpart
+
+// @pres appearance target=#Model.OuterShell opacity=0.25
+// @pres step name=LatchDown mode=parallel
+// @pres explode target=#Model.BreadCarriage direction=((0,0,-1)) distance=55 duration=3
+// @pres explode target=#Model.LiftLever direction=((0,0,-1)) distance=55 duration=3
+// @pres endstep
+// @pres step name=PopUp mode=parallel
+// @pres explode target=#Model.BreadCarriage direction=((0,0,1)) distance=55 duration=2
+// @pres explode target=#Model.LiftLever direction=((0,0,1)) distance=55 duration=2
+// @pres endstep

@@ -5141,6 +5141,40 @@
       "sortOrder": null,
       "series": "furniture",
       "featureOrder": null
+    },
+    "bw-6955c0c7e56185892aaaff8e9160970b": {
+      "images": [
+        "Samples/FCL/.formulacad/bw-6955c0c7e56185892aaaff8e9160970b-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/bw-6955c0c7e56185892aaaff8e9160970b-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Pop-Up Toaster with Rising Bread Carriage",
+      "description": "Look through the toaster shell as the lever lowers the perforated bread carriage along two guides and returns it to the top. Adjust the slot width, carriage travel and corner radius.",
+      "markdown": null,
+      "file": "Samples/FCL/bw-6955c0c7e56185892aaaff8e9160970b-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/bw-6955c0c7e56185892aaaff8e9160970b-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Appliance",
+        "Toaster",
+        "Mechanism",
+        "Kitchen"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-31T21:27:57.0256928+00:00",
+      "sortOrder": null,
+      "series": "consumer",
+      "featureOrder": null
     }
   }
 }
