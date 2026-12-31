@@ -5057,6 +5057,40 @@
       "sortOrder": null,
       "series": "mechanical",
       "featureOrder": null
+    },
+    "gc-8764c644f273d34da73e022e5a086f5b": {
+      "images": [
+        "Samples/FCL/.formulacad/gc-8764c644f273d34da73e022e5a086f5b-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/gc-8764c644f273d34da73e022e5a086f5b-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Compact Bottle Jack Press Assembly",
+      "description": "Watch the inverted bottle jack lower the guided crosshead toward two V-blocks. Change the frame span, upright hole pitch and ram stroke to explore the press layout.",
+      "markdown": null,
+      "file": "Samples/FCL/gc-8764c644f273d34da73e022e5a086f5b-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/gc-8764c644f273d34da73e022e5a086f5b-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Workshop",
+        "Press",
+        "Hydraulics",
+        "Mechanism"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-31T21:10:25.1185137+00:00",
+      "sortOrder": null,
+      "series": "machinery",
+      "featureOrder": null
     }
   }
 }

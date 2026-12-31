@@ -1,0 +1,342 @@
+#Env Assembly
+// @overview Benchtop H-frame hydraulic bottle jack press with twin slotted channel uprights, pinned upper crossbeam, guided moving crosshead, and twin V-blocks on an adjustable bed.
+// @features Slotted channel uprights with parametric hole pitch, flanged gusseted base feet, bronze-bushed guide sleeves with slot keys, inverted bottle jack, and removable V-block bed.
+// @try Adjust jack_stroke from 0 to 80 mm to lower the ram and guided crosshead toward the V-blocks, or vary frame_span and hole_pitch.
+// @tags Workshop, Press, Hydraulics, Mechanism
+
+param frame_span:number=320 input=true name="Frame Span" group="Dimensions" unit="mm" min=260 max=420 step=10
+param hole_pitch:number=50 input=true name="Upright Hole Pitch" group="Dimensions" unit="mm" min=35 max=75 step=5
+param jack_stroke:number=0 input=true name="Jack Stroke" group="Motion" unit="mm" min=0 max=80 step=5
+
+params ch_h=80, ch_b=44, ch_tw=7, ch_tf=8
+params hole_qty=@(@Floor((310 - 130) / $hole_pitch) + 1)
+
+assembly name=PressFrame
+
+    part name=BaseFootLeft material="PowderCoated" color="#1F4E78"
+        .translate = ((-$frame_span / 2, 0, 0))
+
+        sketch name=PlateSk on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+            rect p1=(-60,-140) p2=(60,140) fr=8 mode=2p
+            circle c=(-42,-115) r=5.5 mode=cr
+            circle c=(42,-115) r=5.5 mode=cr
+            circle c=(-42,115) r=5.5 mode=cr
+            circle c=(42,115) r=5.5 mode=cr
+        endsketch
+        extrude profile=#PlateSk distance=12 mode=add
+
+        sketch name=GussetSk on=@Plane(((1,0,0)), (-18,0,0), ((0,1,0)))
+            pline pointlist=[(40,10),(125,10),(125,22),(52,72),(40,72)] closed=true
+            pline pointlist=[(-40,10),(-125,10),(-125,22),(-52,72),(-40,72)] closed=true
+        endsketch
+        extrude profile=#GussetSk distance=36 mode=add
+    endpart
+
+    part name=BaseFootRight material="PowderCoated" color="#1F4E78"
+        .translate = (($frame_span / 2, 0, 0))
+
+        sketch name=PlateSk on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+            rect p1=(-60,-140) p2=(60,140) fr=8 mode=2p
+            circle c=(-42,-115) r=5.5 mode=cr
+            circle c=(42,-115) r=5.5 mode=cr
+            circle c=(-42,115) r=5.5 mode=cr
+            circle c=(42,115) r=5.5 mode=cr
+        endsketch
+        extrude profile=#PlateSk distance=12 mode=add
+
+        sketch name=GussetSk on=@Plane(((1,0,0)), (-18,0,0), ((0,1,0)))
+            pline pointlist=[(40,10),(125,10),(125,22),(52,72),(40,72)] closed=true
+            pline pointlist=[(-40,10),(-125,10),(-125,22),(-52,72),(-40,72)] closed=true
+        endsketch
+        extrude profile=#GussetSk distance=36 mode=add
+    endpart
+
+    part name=UprightLeft material="PowderCoated" color="#1F4E78"
+        .translate = ((-$frame_span / 2, 0, 0))
+
+        sketch name=ChannelSk on=@Plane(((0,0,1)), (0,0,12), ((1,0,0)))
+            pline pointlist=[(-22,-40),(22,-40),(22,-32),(-15,-32),(-15,32),(22,32),(22,40),(-22,40)] closed=true
+        endsketch
+        extrude profile=#ChannelSk distance=608 mode=add
+
+        sketch name=PinHolesSk on=@Plane(((0,-1,0)), (0,45,0), ((1,0,0)))
+            circle c=(0, 130 + ($index - 1) * $hole_pitch) r=9 mode=cr qty=$hole_qty
+            circle c=(0, 580) r=9 mode=cr
+        endsketch
+        extrude profile=#PinHolesSk distance=90 mode=cut
+
+        sketch name=WebSlotSk on=@Plane(((1,0,0)), (-30,0,0), ((0,1,0)))
+            rect p1=(-8,220) p2=(8,490) fr=7 mode=2p
+        endsketch
+        extrude profile=#WebSlotSk distance=60 mode=cut
+    endpart
+
+    part name=UprightRight material="PowderCoated" color="#1F4E78"
+        .translate = (($frame_span / 2, 0, 0))
+
+        sketch name=ChannelSk on=@Plane(((0,0,1)), (0,0,12), ((1,0,0)))
+            pline pointlist=[(22,-40),(-22,-40),(-22,-32),(15,-32),(15,32),(-22,32),(-22,40),(22,40)] closed=true
+        endsketch
+        extrude profile=#ChannelSk distance=608 mode=add
+
+        sketch name=PinHolesSk on=@Plane(((0,-1,0)), (0,45,0), ((1,0,0)))
+            circle c=(0, 130 + ($index - 1) * $hole_pitch) r=9 mode=cr qty=$hole_qty
+            circle c=(0, 580) r=9 mode=cr
+        endsketch
+        extrude profile=#PinHolesSk distance=90 mode=cut
+
+        sketch name=WebSlotSk on=@Plane(((1,0,0)), (-30,0,0), ((0,1,0)))
+            rect p1=(-8,220) p2=(8,490) fr=7 mode=2p
+        endsketch
+        extrude profile=#WebSlotSk distance=60 mode=cut
+    endpart
+
+    part name=UpperCrossbeam material="PowderCoated" color="#4A5560"
+        sketch name=TopCapSk on=@Plane(((0,0,1)), (0,0,602), ((1,0,0)))
+            rect p1=(-$frame_span/2 + 24, -43) p2=($frame_span/2 - 24, 43) mode=2p
+        endsketch
+        extrude profile=#TopCapSk distance=10 mode=add
+
+        sketch name=FrontPlateSk on=@Plane(((0,-1,0)), (0,51,0), ((1,0,0)))
+            rect p1=(-$frame_span/2 - 60, 548) p2=($frame_span/2 + 60, 612) fr=6 mode=2p
+            circle c=(-$frame_span/2, 580) r=9 mode=cr
+            circle c=($frame_span/2, 580) r=9 mode=cr
+        endsketch
+        extrude profile=#FrontPlateSk distance=10 mode=add
+
+        sketch name=RearPlateSk on=@Plane(((0,-1,0)), (0,-41,0), ((1,0,0)))
+            rect p1=(-$frame_span/2 - 60, 548) p2=($frame_span/2 + 60, 612) fr=6 mode=2p
+            circle c=(-$frame_span/2, 580) r=9 mode=cr
+            circle c=($frame_span/2, 580) r=9 mode=cr
+        endsketch
+        extrude profile=#RearPlateSk distance=10 mode=add
+
+        sketch name=JackMountSk on=@Plane(((0,0,1)), (0,0,548), ((1,0,0)))
+            rect p1=(-$frame_span/2 + 24, -43) p2=($frame_span/2 - 24, 43) mode=2p
+        endsketch
+        extrude profile=#JackMountSk distance=12 mode=add
+    endpart
+
+    part name=UpperPins qty=2 material="Steel" color="#B8C0C8"
+        .translate = ((($index * 2 - 3) * $frame_span / 2, 0, 580))
+
+        sketch name=ShaftSk on=@Plane(((0,-1,0)), (0,64,0), ((1,0,0)))
+            circle c=(0,0) r=9 mode=cr
+        endsketch
+        extrude profile=#ShaftSk distance=130 mode=add
+
+        sketch name=HeadSk on=@Plane(((0,-1,0)), (0,-64,0), ((1,0,0)))
+            circle c=(0,0) r=13 mode=cr
+        endsketch
+        extrude profile=#HeadSk distance=10 mode=add
+
+        sketch name=CollarSk on=@Plane(((0,-1,0)), (0,60,0), ((1,0,0)))
+            circle c=(0,0) r=12 mode=cr
+        endsketch
+        extrude profile=#CollarSk distance=6 mode=add
+    endpart
+
+endassembly
+
+assembly name=BottleJack
+
+    part name=JackBody material="GlossPaint" color="#C4302B"
+        sketch name=FlangeSk on=@Plane(((0,0,1)), (0,0,536), ((1,0,0)))
+            rect p1=(-55,-50) p2=(55,50) fr=8 mode=2p
+        endsketch
+        extrude profile=#FlangeSk distance=12 mode=add
+
+        sketch name=MainCylSk on=@Plane(((0,0,1)), (0,0,434), ((1,0,0)))
+            circle c=(0,0) r=41 mode=cr
+        endsketch
+        extrude profile=#MainCylSk distance=104 mode=add
+
+        sketch name=GlandSk on=@Plane(((0,0,1)), (0,0,420), ((1,0,0)))
+            circle c=(0,0) r=26 mode=cr
+        endsketch
+        extrude profile=#GlandSk distance=16 mode=add
+
+        sketch name=PumpBlockSk on=@Plane(((0,0,1)), (0,0,472), ((1,0,0)))
+            rect p1=(16,-48) p2=(54,-14) fr=4 mode=2p
+        endsketch
+        extrude profile=#PumpBlockSk distance=52 mode=add
+
+        sketch name=PumpPlungerSk on=@Plane(((0,0,1)), (0,0,446), ((1,0,0)))
+            circle c=(38,-36) r=10 mode=cr
+        endsketch
+        extrude profile=#PumpPlungerSk distance=28 mode=add
+
+        sketch name=ReleaseValveSk on=@Plane(((0,-1,0)), (0,-32,0), ((1,0,0)))
+            circle c=(-22,510) r=6 mode=cr
+        endsketch
+        extrude profile=#ReleaseValveSk distance=18 mode=add
+    endpart
+
+    part name=PumpHandle material="Steel" color="#B8C0C8"
+        sketch name=LeverSk on=@Plane(((0,-1,0)), (0,-36,0), ((1,0,0)))
+            circle c=(38,456) r=6 mode=cr
+        endsketch
+        extrude profile=#LeverSk distance=104 mode=add
+    endpart
+
+    part name=PumpGrip material="Rubber" color="#34383D"
+        sketch name=GripSk on=@Plane(((0,-1,0)), (0,-105,0), ((1,0,0)))
+            circle c=(38,456) r=9 mode=cr
+        endsketch
+        extrude profile=#GripSk distance=38 mode=add
+    endpart
+
+    part name=Ram material="Chrome" color="#DDE2E7"
+        .translate = ((0, 0, -$jack_stroke))
+
+        sketch name=RodSk on=@Plane(((0,0,1)), (0,0,396), ((1,0,0)))
+            circle c=(0,0) r=17 mode=cr
+        endsketch
+        extrude profile=#RodSk distance=119 mode=add
+
+        sketch name=SaddleSk on=@Plane(((0,0,1)), (0,0,388), ((1,0,0)))
+            circle c=(0,0) r=23 mode=cr
+        endsketch
+        extrude profile=#SaddleSk distance=10 mode=add
+    endpart
+
+endassembly
+
+assembly name=MovingCrosshead
+    .translate = ((0, 0, -$jack_stroke))
+
+    part name=CrossheadBeam material="PowderCoated" color="#5C6773"
+        sketch name=BeamSk on=@Plane(((0,0,1)), (0,0,338), ((1,0,0)))
+            rect p1=(-$frame_span/2 + 26, -36) p2=($frame_span/2 - 26, 36) mode=2p
+        endsketch
+        extrude profile=#BeamSk distance=40 mode=add
+
+        sketch name=LeftFlangeSk on=@Plane(((0,0,1)), (0,0,334), ((1,0,0)))
+            rect p1=(-$frame_span/2 + 26, -54) p2=(-$frame_span/2 + 34, 54) mode=2p
+            rect p1=($frame_span/2 - 34, -54) p2=($frame_span/2 - 26, 54) mode=2p
+        endsketch
+        extrude profile=#LeftFlangeSk distance=48 mode=add
+
+        sketch name=ThrustPadSk on=@Plane(((0,0,1)), (0,0,376), ((1,0,0)))
+            circle c=(0,0) r=28 mode=cr
+        endsketch
+        extrude profile=#ThrustPadSk distance=12 mode=add
+
+        sketch name=ArborSk on=@Plane(((0,0,1)), (0,0,314), ((1,0,0)))
+            circle c=(0,0) r=18 mode=cr
+        endsketch
+        extrude profile=#ArborSk distance=26 mode=add
+    endpart
+
+    part name=GuideSleeveLeft material="PowderCoated" color="#7D8894"
+        .translate = ((-$frame_span / 2, 0, 0))
+
+        sketch name=CollarSk on=@Plane(((0,0,1)), (0,0,324), ((1,0,0)))
+            pline pointlist=[(-34,-54),(26,-54),(26,-44),(-26,-44),(-26,44),(26,44),(26,54),(-34,54)] closed=true
+        endsketch
+        extrude profile=#CollarSk distance=70 mode=add
+    endpart
+
+    part name=GuideSleeveRight material="PowderCoated" color="#7D8894"
+        .translate = (($frame_span / 2, 0, 0))
+
+        sketch name=CollarSk on=@Plane(((0,0,1)), (0,0,324), ((1,0,0)))
+            pline pointlist=[(34,-54),(-26,-54),(-26,-44),(26,-44),(26,44),(-26,44),(-26,54),(34,54)] closed=true
+        endsketch
+        extrude profile=#CollarSk distance=70 mode=add
+    endpart
+
+    part name=BronzeBushingLeft material="Bronze" color="#CD8F42"
+        .translate = ((-$frame_span / 2, 0, 0))
+
+        sketch name=LinerSk on=@Plane(((0,0,1)), (0,0,320), ((1,0,0)))
+            pline pointlist=[(-26,-44),(22,-44),(22,-40),(-22,-40),(-22,40),(22,40),(22,44),(-26,44)] closed=true
+        endsketch
+        extrude profile=#LinerSk distance=78 mode=add
+
+        sketch name=SlotKeySk on=@Plane(((0,0,1)), (0,0,342), ((1,0,0)))
+            rect p1=(-24,-7) p2=(-14,7) mode=2p
+        endsketch
+        extrude profile=#SlotKeySk distance=34 mode=add
+    endpart
+
+    part name=BronzeBushingRight material="Bronze" color="#CD8F42"
+        .translate = (($frame_span / 2, 0, 0))
+
+        sketch name=LinerSk on=@Plane(((0,0,1)), (0,0,320), ((1,0,0)))
+            pline pointlist=[(26,-44),(-22,-44),(-22,-40),(22,-40),(22,40),(-22,40),(-22,44),(26,44)] closed=true
+        endsketch
+        extrude profile=#LinerSk distance=78 mode=add
+
+        sketch name=SlotKeySk on=@Plane(((0,0,1)), (0,0,342), ((1,0,0)))
+            rect p1=(14,-7) p2=(24,7) mode=2p
+        endsketch
+        extrude profile=#SlotKeySk distance=34 mode=add
+    endpart
+
+endassembly
+
+assembly name=PressBed
+
+    part name=BedPins qty=2 material="Steel" color="#B8C0C8"
+        .translate = ((($index * 2 - 3) * $frame_span / 2, 0, 130))
+
+        sketch name=ShaftSk on=@Plane(((0,-1,0)), (0,66,0), ((1,0,0)))
+            circle c=(0,0) r=9 mode=cr
+        endsketch
+        extrude profile=#ShaftSk distance=134 mode=add
+
+        sketch name=HeadSk on=@Plane(((0,-1,0)), (0,-66,0), ((1,0,0)))
+            circle c=(0,0) r=13 mode=cr
+        endsketch
+        extrude profile=#HeadSk distance=10 mode=add
+
+        sketch name=CollarSk on=@Plane(((0,-1,0)), (0,62,0), ((1,0,0)))
+            circle c=(0,0) r=12 mode=cr
+        endsketch
+        extrude profile=#CollarSk distance=6 mode=add
+    endpart
+
+    part name=BedBeam material="PowderCoated" color="#4A5560"
+        sketch name=TopBolsterSk on=@Plane(((0,0,1)), (0,0,179), ((1,0,0)))
+            rect p1=(-$frame_span/2 + 26, -43) p2=($frame_span/2 - 26, 43) mode=2p
+            circle c=(0,0) r=22 mode=cr
+        endsketch
+        extrude profile=#TopBolsterSk distance=12 mode=add
+
+        sketch name=FrontBarSk on=@Plane(((0,-1,0)), (0,53,0), ((1,0,0)))
+            rect p1=(-$frame_span/2 - 45, 139) p2=($frame_span/2 + 45, 191) fr=4 mode=2p
+        endsketch
+        extrude profile=#FrontBarSk distance=12 mode=add
+
+        sketch name=RearBarSk on=@Plane(((0,-1,0)), (0,-41,0), ((1,0,0)))
+            rect p1=(-$frame_span/2 - 45, 139) p2=($frame_span/2 + 45, 191) fr=4 mode=2p
+        endsketch
+        extrude profile=#RearBarSk distance=12 mode=add
+
+        sketch name=BottomWebSk on=@Plane(((0,0,1)), (0,0,139), ((1,0,0)))
+            rect p1=(-$frame_span/2 + 26, -43) p2=($frame_span/2 - 26, 43) mode=2p
+            circle c=(0,0) r=22 mode=cr
+        endsketch
+        extrude profile=#BottomWebSk distance=10 mode=add
+    endpart
+
+    part name=VBlock qty=2 material="CastIron" color="#707982"
+        .translate = ((($index * 2 - 3) * 55, 0, 0))
+
+        sketch name=VBlockSk on=@Plane(((1,0,0)), (-25,0,0), ((0,1,0)))
+            pline pointlist=[(-36,191),(36,191),(36,219),(28,219),(28,227),(18,227),(2,211),(-2,211),(-18,227),(-28,227),(-28,219),(-36,219)] closed=true
+        endsketch
+        extrude profile=#VBlockSk distance=50 mode=add
+    endpart
+
+endassembly
+
+// @pres step name=ExtendPress mode=parallel
+// @pres explode target=#Model.BottleJack.Ram direction=((0,0,-1)) distance=80 duration=3
+// @pres explode target=#Model.MovingCrosshead direction=((0,0,-1)) distance=80 duration=3
+// @pres endstep
+// @pres step name=RetractPress mode=parallel
+// @pres explode target=#Model.BottleJack.Ram direction=((0,0,1)) distance=80 duration=3
+// @pres explode target=#Model.MovingCrosshead direction=((0,0,1)) distance=80 duration=3
+// @pres endstep
