@@ -1,0 +1,221 @@
+#Env Assembly
+// @overview Cutaway concrete wall expansion joint assembly showing an embedded center-bulb PVC waterstop, joint filler board, recessed top sealant bead, rebar cage, and sleeved steel dowel bars.
+// @features Opposing 250 by 450 mm walls with a central gap, hollow center-bulb waterstop with four trapezoidal ribs per wing, slotted filler board, concave sealant bead, and sleeved dowels.
+// @try Change gap_w from 25 to 35 or ws_width from 200 to 250 to widen the expansion joint and adjust waterstop wing embedment and concrete cover.
+// @tags Civil Engineering, Expansion Joint, Waterstop, Concrete
+
+param wall_thk:number=250 input=true name="Wall Segment Thickness" group="Concrete Wall" unit="mm" min=200 max=400 step=10
+param wall_h:number=450 input=true name="Wall Height" group="Concrete Wall" unit="mm" min=350 max=600 step=25
+param joint_len:number=600 input=true name="Joint Length" group="Concrete Wall" unit="mm" min=400 max=900 step=50
+param gap_w:number=25 input=true name="Expansion Gap Width" group="Expansion Joint" unit="mm" min=15 max=35 step=1
+param ws_width:number=200 input=true name="Waterstop Width" group="Waterstop" unit="mm" min=150 max=250 step=10
+param bulb_dia:number=30 input=true name="Center Bulb Diameter" group="Waterstop" unit="mm" min=20 max=45 step=5
+param min_cover:number=45 input=true name="Minimum Concrete Cover" group="Reinforcement & Cover" unit="mm" min=35 max=65 step=5
+
+params cut_y=@($joint_len * 0.30)
+params wall_cut_len=@($joint_len - $cut_y)
+params ws_half=@($ws_width / 2)
+params ws_z=@($wall_h * 0.36)
+params bulb_r=@($bulb_dia / 2)
+params bulb_wall=@($bulb_dia * 0.22)
+params bulb_inner_r=@($bulb_r - $bulb_wall)
+params web_half=4.5
+params wing_start=@($bulb_r + 6)
+params wing_span=@($ws_half - $wing_start)
+params rib1_x=@($wing_start + $wing_span * 0.30)
+params rib2_x=@($wing_start + $wing_span * 0.72)
+params rib_hb=5.5, rib_ht=3.0, rib_h=7.5
+params seal_top=@($wall_h - 4), seal_bot=@($wall_h - 18)
+params dowel_z=@($wall_h * 0.68), dowel_r=10, dowel_sleeve_r=13.5
+params dowel_embed=@($wall_thk * 0.50)
+params dowel_len=@($gap_w + 2 * $dowel_embed), cap_len=25
+params dowel_y1=@($joint_len * 0.20), dowel_y2=@($joint_len * 0.75)
+params bar_r=6, rebar_y0=30, rebar_y_len=@($joint_len - 60)
+params z_bot=@($min_cover + $bar_r), z_top=@($wall_h - $min_cover - $bar_r)
+params lx_out=@(-$gap_w/2 - $wall_thk + $min_cover + $bar_r)
+params lx_in=@(-$gap_w/2 - $min_cover - $bar_r)
+params rx_in=@($gap_w/2 + $min_cover + $bar_r)
+params rx_out=@($gap_w/2 + $wall_thk - $min_cover - $bar_r)
+params st_y1=@($joint_len * 0.08), st_pitch=@($joint_len * 0.28)
+
+part name=LeftWall material="Concrete"
+    sketch name=LeftWallProfile on=@Plane(((0,-1,0)), (0, $joint_len, 0), ((1,0,0)))
+        rect mode=2p p1=(-$gap_w/2 - $wall_thk, 0) p2=(-$gap_w/2, $wall_h)
+    endsketch
+    extrude profile=#LeftWallProfile distance=$wall_cut_len mode=add
+endpart
+
+part name=RightWall material="Concrete"
+    sketch name=RightWallProfile on=@Plane(((0,-1,0)), (0, $joint_len, 0), ((1,0,0)))
+        rect mode=2p p1=($gap_w/2, 0) p2=($gap_w/2 + $wall_thk, $wall_h)
+    endsketch
+    extrude profile=#RightWallProfile distance=$wall_cut_len mode=add
+endpart
+
+part name=Waterstop material="PVC" color="#1E6FD9"
+    sketch name=WaterstopWeb on=@Plane(((0,-1,0)), (0, $joint_len, 0), ((1,0,0)))
+        pline closed=true pointlist=[(-$ws_half, $ws_z + $web_half), (-$rib2_x - $rib_hb, $ws_z + $web_half), (-$rib2_x - $rib_ht, $ws_z + $web_half + $rib_h), (-$rib2_x + $rib_ht, $ws_z + $web_half + $rib_h), (-$rib2_x + $rib_hb, $ws_z + $web_half), (-$rib1_x - $rib_hb, $ws_z + $web_half), (-$rib1_x - $rib_ht, $ws_z + $web_half + $rib_h), (-$rib1_x + $rib_ht, $ws_z + $web_half + $rib_h), (-$rib1_x + $rib_hb, $ws_z + $web_half), ($rib1_x - $rib_hb, $ws_z + $web_half), ($rib1_x - $rib_ht, $ws_z + $web_half + $rib_h), ($rib1_x + $rib_ht, $ws_z + $web_half + $rib_h), ($rib1_x + $rib_hb, $ws_z + $web_half), ($rib2_x - $rib_hb, $ws_z + $web_half), ($rib2_x - $rib_ht, $ws_z + $web_half + $rib_h), ($rib2_x + $rib_ht, $ws_z + $web_half + $rib_h), ($rib2_x + $rib_hb, $ws_z + $web_half), ($ws_half, $ws_z + $web_half), ($ws_half, $ws_z - $web_half), ($rib2_x + $rib_hb, $ws_z - $web_half), ($rib2_x + $rib_ht, $ws_z - $web_half - $rib_h), ($rib2_x - $rib_ht, $ws_z - $web_half - $rib_h), ($rib2_x - $rib_hb, $ws_z - $web_half), ($rib1_x + $rib_hb, $ws_z - $web_half), ($rib1_x + $rib_ht, $ws_z - $web_half - $rib_h), ($rib1_x - $rib_ht, $ws_z - $web_half - $rib_h), ($rib1_x - $rib_hb, $ws_z - $web_half), (-$rib1_x + $rib_hb, $ws_z - $web_half), (-$rib1_x + $rib_ht, $ws_z - $web_half - $rib_h), (-$rib1_x - $rib_ht, $ws_z - $web_half - $rib_h), (-$rib1_x - $rib_hb, $ws_z - $web_half), (-$rib2_x + $rib_hb, $ws_z - $web_half), (-$rib2_x + $rib_ht, $ws_z - $web_half - $rib_h), (-$rib2_x - $rib_ht, $ws_z - $web_half - $rib_h), (-$rib2_x - $rib_hb, $ws_z - $web_half), (-$ws_half, $ws_z - $web_half)]
+    endsketch
+    extrude profile=#WaterstopWeb distance=$joint_len mode=add
+    sketch name=BulbOuter on=@Plane(((0,-1,0)), (0, $joint_len, 0), ((1,0,0)))
+        circle mode=cr c=(0, $ws_z) r=$bulb_r
+    endsketch
+    extrude profile=#BulbOuter distance=$joint_len mode=add
+    sketch name=BulbBore on=@Plane(((0,-1,0)), (0, $joint_len + 1, 0), ((1,0,0)))
+        circle mode=cr c=(0, $ws_z) r=$bulb_inner_r
+    endsketch
+    extrude profile=#BulbBore distance=@($joint_len + 2) mode=cut
+endpart
+
+part name=LowerFiller material="Rubber" color="#3A3632"
+    sketch name=LowerFillerProfile on=@Plane(((0,-1,0)), (0, $joint_len, 0), ((1,0,0)))
+        rect mode=2p p1=(-$gap_w/2, 0) p2=($gap_w/2, $ws_z - $bulb_r)
+    endsketch
+    extrude profile=#LowerFillerProfile distance=$joint_len mode=add
+endpart
+
+part name=UpperFiller material="Rubber" color="#3A3632"
+    sketch name=UpperFillerProfile on=@Plane(((1,0,0)), (-$gap_w/2, 0, 0), ((0,1,0)))
+        rect mode=2p p1=(0, $ws_z + $bulb_r) p2=($joint_len, $seal_bot)
+        circle mode=cr c=($dowel_y1, $dowel_z) r=@($dowel_sleeve_r + 0.5)
+        circle mode=cr c=($dowel_y2, $dowel_z) r=@($dowel_sleeve_r + 0.5)
+    endsketch
+    extrude profile=#UpperFillerProfile distance=$gap_w mode=add
+endpart
+
+part name=SealantBead material="Silicone" color="#D8DCD6"
+    sketch name=SealantProfile on=@Plane(((0,-1,0)), (0, $joint_len, 0), ((1,0,0)))
+        pline closed=true pointlist=[(-$gap_w/2, $seal_bot), ($gap_w/2, $seal_bot), ($gap_w/2, $seal_top), (0, $seal_top - 2), (-$gap_w/2, $seal_top)]
+    endsketch
+    extrude profile=#SealantProfile distance=$joint_len mode=add
+endpart
+
+assembly name=DowelBars
+    part name=Bar qty=2 material="Steel"
+        .translate = ((0, ($index-1)*($dowel_y2 - $dowel_y1), 0))
+        sketch name=BarSec on=@Plane(((1,0,0)), (-$gap_w/2 - $dowel_embed, 0, 0), ((0,1,0)))
+            circle mode=cr c=($dowel_y1, $dowel_z) r=$dowel_r
+        endsketch
+        extrude profile=#BarSec distance=$dowel_len mode=add
+    endpart
+endassembly
+
+assembly name=DowelSleeves
+    part name=Sleeve qty=2 material="Nylon" color="#DCE2E8"
+        .translate = ((0, ($index-1)*($dowel_y2 - $dowel_y1), 0))
+        sketch name=SleeveSec on=@Plane(((1,0,0)), ($gap_w/2, 0, 0), ((0,1,0)))
+            circle mode=cr c=($dowel_y1, $dowel_z) r=$dowel_sleeve_r
+            circle mode=cr c=($dowel_y1, $dowel_z) r=@($dowel_r + 0.5)
+        endsketch
+        extrude profile=#SleeveSec distance=@($dowel_embed + $cap_len) mode=add
+    endpart
+endassembly
+
+assembly name=DowelCaps
+    part name=Cap qty=2 material="Rubber" color="#C85A32"
+        .translate = ((0, ($index-1)*($dowel_y2 - $dowel_y1), 0))
+        sketch name=CapSec on=@Plane(((1,0,0)), ($gap_w/2 + $dowel_embed, 0, 0), ((0,1,0)))
+            circle mode=cr c=($dowel_y1, $dowel_z) r=$dowel_r
+        endsketch
+        extrude profile=#CapSec distance=$cap_len mode=add
+    endpart
+endassembly
+
+assembly name=LeftRebar
+    part name=LongOuter qty=3 material="Steel" color="#6E7882"
+        .translate = ((0, 0, ($index-1)*($z_top - $z_bot)/2))
+        sketch name=LongOuterSec on=@Plane(((0,-1,0)), (0, $joint_len - 30, 0), ((1,0,0)))
+            circle mode=cr c=($lx_out, $z_bot) r=$bar_r
+        endsketch
+        extrude profile=#LongOuterSec distance=$rebar_y_len mode=add
+    endpart
+    part name=LongInner qty=2 material="Steel" color="#6E7882"
+        .translate = ((0, 0, ($index-1)*($z_top - $z_bot)))
+        sketch name=LongInnerSec on=@Plane(((0,-1,0)), (0, $joint_len - 30, 0), ((1,0,0)))
+            circle mode=cr c=($lx_in, $z_bot) r=$bar_r
+        endsketch
+        extrude profile=#LongInnerSec distance=$rebar_y_len mode=add
+    endpart
+    part name=VertOuter qty=4 material="Steel" color="#6E7882"
+        .translate = ((0, ($index-1)*$st_pitch, 0))
+        sketch name=VertOuterSec on=@Plane(((0,0,1)), (0, 0, $z_bot), ((1,0,0)))
+            circle mode=cr c=($lx_out, $st_y1) r=$bar_r
+        endsketch
+        extrude profile=#VertOuterSec distance=@($z_top - $z_bot) mode=add
+    endpart
+    part name=TieTop qty=4 material="Steel" color="#6E7882"
+        .translate = ((0, ($index-1)*$st_pitch, 0))
+        sketch name=TieTopSec on=@Plane(((1,0,0)), ($lx_out, 0, 0), ((0,1,0)))
+            circle mode=cr c=($st_y1, $z_top) r=$bar_r
+        endsketch
+        extrude profile=#TieTopSec distance=@($lx_in - $lx_out) mode=add
+    endpart
+    part name=TieBot qty=4 material="Steel" color="#6E7882"
+        .translate = ((0, ($index-1)*$st_pitch, 0))
+        sketch name=TieBotSec on=@Plane(((1,0,0)), ($lx_out, 0, 0), ((0,1,0)))
+            circle mode=cr c=($st_y1, $z_bot) r=$bar_r
+        endsketch
+        extrude profile=#TieBotSec distance=@($lx_in - $lx_out) mode=add
+    endpart
+endassembly
+
+assembly name=RightRebar
+    part name=LongOuter qty=3 material="Steel" color="#6E7882"
+        .translate = ((0, 0, ($index-1)*($z_top - $z_bot)/2))
+        sketch name=LongOuterSec on=@Plane(((0,-1,0)), (0, $joint_len - 30, 0), ((1,0,0)))
+            circle mode=cr c=($rx_out, $z_bot) r=$bar_r
+        endsketch
+        extrude profile=#LongOuterSec distance=$rebar_y_len mode=add
+    endpart
+    part name=LongInner qty=2 material="Steel" color="#6E7882"
+        .translate = ((0, 0, ($index-1)*($z_top - $z_bot)))
+        sketch name=LongInnerSec on=@Plane(((0,-1,0)), (0, $joint_len - 30, 0), ((1,0,0)))
+            circle mode=cr c=($rx_in, $z_bot) r=$bar_r
+        endsketch
+        extrude profile=#LongInnerSec distance=$rebar_y_len mode=add
+    endpart
+    part name=VertOuter qty=4 material="Steel" color="#6E7882"
+        .translate = ((0, ($index-1)*$st_pitch, 0))
+        sketch name=VertOuterSec on=@Plane(((0,0,1)), (0, 0, $z_bot), ((1,0,0)))
+            circle mode=cr c=($rx_out, $st_y1) r=$bar_r
+        endsketch
+        extrude profile=#VertOuterSec distance=@($z_top - $z_bot) mode=add
+    endpart
+    part name=TieTop qty=4 material="Steel" color="#6E7882"
+        .translate = ((0, ($index-1)*$st_pitch, 0))
+        sketch name=TieTopSec on=@Plane(((1,0,0)), ($rx_in, 0, 0), ((0,1,0)))
+            circle mode=cr c=($st_y1, $z_top) r=$bar_r
+        endsketch
+        extrude profile=#TieTopSec distance=@($rx_out - $rx_in) mode=add
+    endpart
+    part name=TieBot qty=4 material="Steel" color="#6E7882"
+        .translate = ((0, ($index-1)*$st_pitch, 0))
+        sketch name=TieBotSec on=@Plane(((1,0,0)), ($rx_in, 0, 0), ((0,1,0)))
+            circle mode=cr c=($st_y1, $z_bot) r=$bar_r
+        endsketch
+        extrude profile=#TieBotSec distance=@($rx_out - $rx_in) mode=add
+    endpart
+endassembly
+
+// @pres step name=Explode mode=parallel
+// @pres explode target=#Model.LeftWall direction=((-1,0,0)) distance=140 duration=2.5
+// @pres explode target=#Model.LeftRebar direction=((-1,0,0)) distance=140 duration=2.5
+// @pres explode target=#Model.RightWall direction=((1,0,0)) distance=140 duration=2.5
+// @pres explode target=#Model.RightRebar direction=((1,0,0)) distance=140 duration=2.5
+// @pres explode target=#Model.SealantBead direction=((0,0,1)) distance=110 duration=2.5
+// @pres explode target=#Model.UpperFiller direction=((0,0,1)) distance=55 duration=2.5
+// @pres explode target=#Model.LowerFiller direction=((0,0,-1)) distance=65 duration=2.5
+// @pres explode target=#Model.DowelSleeves direction=((1,0,0)) distance=85 duration=2.5
+// @pres explode target=#Model.DowelCaps direction=((1,0,0)) distance=115 duration=2.5
+// @pres endstep
+// @pres step name=Return mode=parallel
+// @pres explode target=#Model.LeftWall direction=((1,0,0)) distance=140 duration=2.5
+// @pres explode target=#Model.LeftRebar direction=((1,0,0)) distance=140 duration=2.5
+// @pres explode target=#Model.RightWall direction=((-1,0,0)) distance=140 duration=2.5
+// @pres explode target=#Model.RightRebar direction=((-1,0,0)) distance=140 duration=2.5
+// @pres explode target=#Model.SealantBead direction=((0,0,-1)) distance=110 duration=2.5
+// @pres explode target=#Model.UpperFiller direction=((0,0,-1)) distance=55 duration=2.5
+// @pres explode target=#Model.LowerFiller direction=((0,0,1)) distance=65 duration=2.5
+// @pres explode target=#Model.DowelSleeves direction=((-1,0,0)) distance=85 duration=2.5
+// @pres explode target=#Model.DowelCaps direction=((-1,0,0)) distance=115 duration=2.5
+// @pres endstep
