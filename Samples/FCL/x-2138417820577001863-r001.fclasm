@@ -1,0 +1,332 @@
+#Env Assembly
+
+// @overview Mobile multi-tier fabric roll storage and dispenser rack with slotted steel uprights, locking casters, bolted cross-braces, and removable tubular spindles.
+// @features Twin slotted 50x50 upright frames, gusseted base feet, EN.SHS40X3 braces, U-saddle cradle brackets, and 42.4 mm CHS spindles with retainer collars.
+// @try Change tier_count from 4 to 5 or roll_dia from 200 to 240 to watch tier pitch, cradle brackets, spindles, and roll envelopes adapt without overlap.
+// @tags Industrial, Fabric Rack, Storage, Mobile
+
+param rack_width:number=1520 input=true name="Rack Width" group="Dimensions" unit="mm" min=900 max=2200 step=20
+param rack_depth:number=620 input=true name="Rack Depth" group="Dimensions" unit="mm" min=540 max=900 step=10
+param rack_height:number=1650 input=true name="Rack Height" group="Dimensions" unit="mm" min=1200 max=2100 step=10
+param roll_dia:number=200 input=true name="Roll Clearance Dia" group="Rolls" unit="mm" min=120 max=240 step=10
+param tier_count:number=4 input=true name="Tier Count" group="Rolls" min=3 max=5 step=1
+
+params caster_h=130, wheel_dia=100, wheel_w=32
+params foot_w=50, foot_h=50
+params upright_w=50, upright_t=4
+params upright_h=@($rack_height - $caster_h - $foot_h)
+params x_frame=@($rack_width/2 - $upright_w/2)
+params inner_span=@($rack_width - 2*$upright_w)
+params y_front=@($rack_depth/2 - 250)
+params y_rear=@($rack_depth/2 - $upright_w/2)
+params y_spindle=@($y_front - 165)
+params y_sad_rel=@($y_front - $upright_w/2 - $y_spindle)
+params z_base_top=@($caster_h + $foot_h)
+params z_bottom=@($z_base_top + $roll_dia/2 + 65)
+params z_top=@($rack_height - $roll_dia/2 - 80)
+params tier_pitch=@(($z_top - $z_bottom) / ($tier_count - 1))
+params slot_pitch=50
+params slot_count=@Floor(($upright_h - 140) / $slot_pitch)
+params spindle_len=@($rack_width + 110)
+params roll_len=@($inner_span - 60)
+params roll_r=@($roll_dia/2)
+params core_r=38
+params z_brace_low=@($z_base_top + 40)
+params z_brace_mid=@($z_base_top + $upright_h * 0.50)
+params z_brace_top=@($z_base_top + $upright_h - 45)
+params side_tie_span=@($y_rear - $y_front - $upright_w)
+params caster_y=@($rack_depth/2 - 55)
+
+assembly name=SideFrame qty=2
+    .translate = ((($index*2 - 3)*$x_frame, 0, 0))
+
+    part name=BaseFoot material="PowderCoated" color="#2B4C6F"
+        .translate = ((0, 0, $caster_h))
+
+        sketch name=FootSec
+            rect mode=2p point1=(-$foot_w/2, -$rack_depth/2) point2=($foot_w/2, $rack_depth/2) filletradius=3
+        endsketch
+        extrude profile=#FootSec distance=$foot_h mode=add
+    endpart
+
+    part name=FrontUpright material="PowderCoated" color="#2B4C6F"
+        .translate = ((0, $y_front, $z_base_top))
+
+        sketch name=FrontSec
+            rect mode=2p point1=(-$upright_w/2, -$upright_w/2) point2=($upright_w/2, $upright_w/2) filletradius=4
+            rect mode=2p point1=(-$upright_w/2 + $upright_t, -$upright_w/2 + $upright_t) point2=($upright_w/2 - $upright_t, $upright_w/2 - $upright_t) filletradius=2
+        endsketch
+        extrude profile=#FrontSec distance=$upright_h mode=add
+
+        sketch name=FrontSlots on=@Plane(((0, -1, 0)), (0, -18, 0), ((1, 0, 0)))
+            rect mode=plw point1=(-6, 70 + ($index - 1)*$slot_pitch) length=12 width=20 filletradius=4 qty=$slot_count
+        endsketch
+        extrude profile=#FrontSlots distance=10 mode=cut
+    endpart
+
+    part name=RearUpright material="PowderCoated" color="#2B4C6F"
+        .translate = ((0, $y_rear, $z_base_top))
+
+        sketch name=RearSec
+            rect mode=2p point1=(-$upright_w/2, -$upright_w/2) point2=($upright_w/2, $upright_w/2) filletradius=4
+            rect mode=2p point1=(-$upright_w/2 + $upright_t, -$upright_w/2 + $upright_t) point2=($upright_w/2 - $upright_t, $upright_w/2 - $upright_t) filletradius=2
+        endsketch
+        extrude profile=#RearSec distance=$upright_h mode=add
+
+        sketch name=RearHoles on=@Plane(((0, 1, 0)), (0, 18, 0), ((-1, 0, 0)))
+            circle mode=cr c=(0, $z_brace_low - $z_base_top) r=5
+            circle mode=cr c=(0, $z_brace_mid - $z_base_top) r=5
+            circle mode=cr c=(0, $z_brace_top - $z_base_top) r=5
+        endsketch
+        extrude profile=#RearHoles distance=10 mode=cut
+    endpart
+
+    part name=FrontGusset material="PowderCoated" color="#2B4C6F"
+        .translate = ((0, 0, $z_base_top))
+
+        sketch name=FGusset on=@Plane(((1, 0, 0)), (-4, 0, 0), ((0, 1, 0)))
+            pline pointlist=[($y_front - $upright_w/2, 0), ($y_front - $upright_w/2 - 120, 0), ($y_front - $upright_w/2, 110)] closed=true
+        endsketch
+        extrude profile=#FGusset distance=8 mode=add
+    endpart
+
+    part name=RearGusset material="PowderCoated" color="#2B4C6F"
+        .translate = ((0, 0, $z_base_top))
+
+        sketch name=RGusset on=@Plane(((1, 0, 0)), (-4, 0, 0), ((0, 1, 0)))
+            pline pointlist=[($y_rear - $upright_w/2, 0), ($y_rear - $upright_w/2 - 90, 0), ($y_rear - $upright_w/2, 95)] closed=true
+        endsketch
+        extrude profile=#RGusset distance=8 mode=add
+    endpart
+
+    child name=SideTieBar key="EN.SHS40X3" span=$side_tie_span qty=2
+        .rx = -90
+        .translate = ((0, $y_front + $upright_w/2, $z_base_top + $index * ($upright_h * 0.45)))
+
+    part name=UprightCap qty=2 material="ABS" color="#24252A"
+        .translate = ((0, $y_front + ($index - 1)*($y_rear - $y_front), $rack_height))
+
+        sketch name=CapSec
+            rect mode=2p point1=(-$upright_w/2 - 1, -$upright_w/2 - 1) point2=($upright_w/2 + 1, $upright_w/2 + 1) filletradius=4
+        endsketch
+        extrude profile=#CapSec distance=6 mode=add
+    endpart
+endassembly
+
+assembly name=LockingCaster qty=4
+    .translate = (((1 - 2*@Mod($index, 2))*$x_frame, (2*@Floor(($index - 1)/2) - 1)*$caster_y, 0))
+
+    part name=CasterPlate material="GalvanizedSteel"
+        sketch name=TopPlate
+            rect mode=2p point1=(-35, -45) point2=(35, 45) filletradius=6
+        endsketch
+        .translate = ((0, 0, $caster_h - 6))
+        extrude profile=#TopPlate distance=6 mode=add
+
+        sketch name=SwivelCollar on=@Plane(((0, 0, 1)), (0, 0, -16), ((1, 0, 0)))
+            circle mode=cr c=(0, 0) r=22
+        endsketch
+        extrude profile=#SwivelCollar distance=16 mode=add
+    endpart
+
+    part name=CasterFork material="GalvanizedSteel"
+        sketch name=ForkTop on=@Plane(((0, 0, 1)), (0, 0, 100), ((1, 0, 0)))
+            rect mode=2p point1=(-24, -22) point2=(24, 22) filletradius=4
+        endsketch
+        extrude profile=#ForkTop distance=8 mode=add
+
+        sketch name=ForkArmL on=@Plane(((1, 0, 0)), (-24, 0, 0), ((0, 1, 0)))
+            pline pointlist=[(-22, 104), (22, 104), (16, 40), (-16, 40)] closed=true
+        endsketch
+        extrude profile=#ForkArmL distance=6 mode=add
+
+        sketch name=ForkArmR on=@Plane(((1, 0, 0)), (18, 0, 0), ((0, 1, 0)))
+            pline pointlist=[(-22, 104), (22, 104), (16, 40), (-16, 40)] closed=true
+        endsketch
+        extrude profile=#ForkArmR distance=6 mode=add
+    endpart
+
+    part name=CasterWheel material="Rubber" color="#222428"
+        sketch name=WheelSec on=@Plane(((1, 0, 0)), (-$wheel_w/2, 0, $wheel_dia/2), ((0, 1, 0)))
+            circle mode=cr c=(0, 0) r=@($wheel_dia/2)
+        endsketch
+        extrude profile=#WheelSec distance=$wheel_w mode=add
+
+        sketch name=WheelAxle on=@Plane(((1, 0, 0)), (-26, 0, $wheel_dia/2), ((0, 1, 0)))
+            circle mode=cr c=(0, 0) r=10
+        endsketch
+        extrude profile=#WheelAxle distance=52 mode=add
+    endpart
+
+    part name=BrakePedal material="PowderCoated" color="#B83B2A"
+        sketch name=PedalSec on=@Plane(((0, 0, 1)), (0, 0, 78), ((1, 0, 0)))
+            rect mode=2p point1=(-14, 24) point2=(14, 62) filletradius=3
+        endsketch
+        extrude profile=#PedalSec distance=7 mode=add
+    endpart
+endassembly
+
+child name=LowerFrontBrace key="EN.SHS40X3" span=$inner_span
+    .ry = 90
+    .translate = ((-$inner_span/2, $y_front, $z_brace_low))
+
+child name=RearBraceLow key="EN.SHS40X3" span=$inner_span
+    .ry = 90
+    .translate = ((-$inner_span/2, $y_rear, $z_brace_low))
+
+child name=RearBraceMid key="EN.SHS40X3" span=$inner_span
+    .ry = 90
+    .translate = ((-$inner_span/2, $y_rear, $z_brace_mid))
+
+child name=RearBraceTop key="EN.SHS40X3" span=$inner_span
+    .ry = 90
+    .translate = ((-$inner_span/2, $y_rear, $z_brace_top))
+
+part name=ClipFrontLow qty=2 material="PowderCoated" color="#2B4C6F"
+    .rz = @(($index - 1)*180)
+    .translate = (((2*$index - 3)*($inner_span/2 - 3), $y_front, $z_brace_low))
+
+    sketch name=ClipPlate on=@Plane(((1, 0, 0)), (-3, 0, 0), ((0, 1, 0)))
+        rect mode=2p point1=(-24, -36) point2=(24, 36) filletradius=3
+    endsketch
+    extrude profile=#ClipPlate distance=6 mode=add
+
+    sketch name=ClipBolts on=@Plane(((1, 0, 0)), (3, 0, 0), ((0, 1, 0)))
+        circle mode=cr c=(0, 26) r=5
+        circle mode=cr c=(0, -26) r=5
+    endsketch
+    extrude profile=#ClipBolts distance=6 mode=add
+endpart
+
+part name=ClipRearLow qty=2 material="PowderCoated" color="#2B4C6F"
+    .rz = @(($index - 1)*180)
+    .translate = (((2*$index - 3)*($inner_span/2 - 3), $y_rear, $z_brace_low))
+
+    sketch name=ClipPlateRL on=@Plane(((1, 0, 0)), (-3, 0, 0), ((0, 1, 0)))
+        rect mode=2p point1=(-24, -36) point2=(24, 36) filletradius=3
+    endsketch
+    extrude profile=#ClipPlateRL distance=6 mode=add
+
+    sketch name=ClipBoltsRL on=@Plane(((1, 0, 0)), (3, 0, 0), ((0, 1, 0)))
+        circle mode=cr c=(0, 26) r=5
+        circle mode=cr c=(0, -26) r=5
+    endsketch
+    extrude profile=#ClipBoltsRL distance=6 mode=add
+endpart
+
+part name=ClipRearMid qty=2 material="PowderCoated" color="#2B4C6F"
+    .rz = @(($index - 1)*180)
+    .translate = (((2*$index - 3)*($inner_span/2 - 3), $y_rear, $z_brace_mid))
+
+    sketch name=ClipPlateRM on=@Plane(((1, 0, 0)), (-3, 0, 0), ((0, 1, 0)))
+        rect mode=2p point1=(-24, -36) point2=(24, 36) filletradius=3
+    endsketch
+    extrude profile=#ClipPlateRM distance=6 mode=add
+
+    sketch name=ClipBoltsRM on=@Plane(((1, 0, 0)), (3, 0, 0), ((0, 1, 0)))
+        circle mode=cr c=(0, 26) r=5
+        circle mode=cr c=(0, -26) r=5
+    endsketch
+    extrude profile=#ClipBoltsRM distance=6 mode=add
+endpart
+
+part name=ClipRearTop qty=2 material="PowderCoated" color="#2B4C6F"
+    .rz = @(($index - 1)*180)
+    .translate = (((2*$index - 3)*($inner_span/2 - 3), $y_rear, $z_brace_top))
+
+    sketch name=ClipPlateRT on=@Plane(((1, 0, 0)), (-3, 0, 0), ((0, 1, 0)))
+        rect mode=2p point1=(-24, -36) point2=(24, 36) filletradius=3
+    endsketch
+    extrude profile=#ClipPlateRT distance=6 mode=add
+
+    sketch name=ClipBoltsRT on=@Plane(((1, 0, 0)), (3, 0, 0), ((0, 1, 0)))
+        circle mode=cr c=(0, 26) r=5
+        circle mode=cr c=(0, -26) r=5
+    endsketch
+    extrude profile=#ClipBoltsRT distance=6 mode=add
+endpart
+
+part name=SaddleBracket qty=@($tier_count * 2) material="PowderCoated" color="#D96B27"
+    .translate = (((1 - 2*@Mod($index, 2))*$x_frame, $y_spindle, $z_bottom + @Floor(($index - 1)/2)*$tier_pitch))
+
+    sketch name=CradleBody on=@Plane(((1, 0, 0)), (-18, 0, 0), ((0, 1, 0)))
+        pline pointlist=[(-36, 16), (-23, 16), (-23, -10), (-10, -23), (10, -23), (23, -10), (23, 16), ($y_sad_rel - 10, 16), ($y_sad_rel - 10, 40), ($y_sad_rel, 40), ($y_sad_rel, -55), ($y_sad_rel - 10, -55), ($y_sad_rel - 10, -40), (20, -35), (-36, -35)] closed=true
+    endsketch
+    extrude profile=#CradleBody distance=36 mode=add
+
+    sketch name=SlotPins on=@Plane(((1, 0, 0)), (-5, 0, 0), ((0, 1, 0)))
+        rect mode=2p point1=($y_sad_rel, 14) point2=($y_sad_rel + 12, 30) filletradius=2
+        rect mode=2p point1=($y_sad_rel, -36) point2=($y_sad_rel + 12, -20) filletradius=2
+    endsketch
+    extrude profile=#SlotPins distance=10 mode=add
+endpart
+
+assembly name=RollTier qty=$tier_count
+    .translate = ((0, $y_spindle, $z_bottom + ($index - 1)*$tier_pitch))
+
+    child name=Spindle key="EN.CHS42P4X3P2" span=$spindle_len
+        .ry = 90
+        .translate = ((-$spindle_len/2, 0, 0))
+
+    part name=OuterRetainerCollar qty=2 material="GalvanizedSteel"
+        .translate = (((2*$index - 3)*($x_frame + 32) - 12, 0, 0))
+
+        sketch name=CollarSec on=@Plane(((1, 0, 0)), (0, 0, 0), ((0, 1, 0)))
+            circle mode=cr c=(0, 0) r=30
+            circle mode=cr c=(0, 0) r=21.5
+        endsketch
+        extrude profile=#CollarSec distance=24 mode=add
+
+        sketch name=ThumbPin on=@Plane(((0, 0, 1)), (12, 0, 28), ((1, 0, 0)))
+            circle mode=cr c=(0, 0) r=5
+        endsketch
+        extrude profile=#ThumbPin distance=12 mode=add
+    endpart
+
+    part name=InnerRollStop qty=2 material="GalvanizedSteel"
+        .translate = (((2*$index - 3)*($roll_len/2 + 10) - 10, 0, 0))
+
+        sketch name=StopSec on=@Plane(((1, 0, 0)), (0, 0, 0), ((0, 1, 0)))
+            circle mode=cr c=(0, 0) r=42
+            circle mode=cr c=(0, 0) r=21.5
+        endsketch
+        extrude profile=#StopSec distance=20 mode=add
+    endpart
+
+    part name=RollCore material="MDF" color="#A67B51"
+        .translate = ((-$roll_len/2, 0, 0))
+
+        sketch name=CoreSec on=@Plane(((1, 0, 0)), (0, 0, 0), ((0, 1, 0)))
+            circle mode=cr c=(0, 0) r=$core_r
+            circle mode=cr c=(0, 0) r=22.5
+        endsketch
+        extrude profile=#CoreSec distance=$roll_len mode=add
+    endpart
+
+    part name=FabricRoll material="Fabric" color="#577184"
+        .translate = ((-$roll_len/2, 0, 0))
+
+        sketch name=FabricSec on=@Plane(((1, 0, 0)), (0, 0, 0), ((0, 1, 0)))
+            circle mode=cr c=(0, 0) r=$roll_r
+            circle mode=cr c=(0, 0) r=$core_r
+        endsketch
+        extrude profile=#FabricSec distance=$roll_len mode=add
+    endpart
+endassembly
+
+// @pres step name=DispenseRoll mode=parallel
+// @pres rotate target=#Model.RollTier[3].FabricRoll axis=((1,0,0)) center=(0,-105,1095) angle=360 duration=2.5
+// @pres rotate target=#Model.RollTier[3].RollCore axis=((1,0,0)) center=(0,-105,1095) angle=360 duration=2.5
+// @pres endstep
+// @pres step name=LiftSpindle mode=serial
+// @pres explode target=#Model.RollTier[2] direction=((0,0,1)) distance=55 duration=1.0
+// @pres endstep
+// @pres step name=PullSpindle mode=serial
+// @pres explode target=#Model.RollTier[2] direction=((0,-1,0)) distance=260 duration=1.5
+// @pres endstep
+// @pres step name=ReturnSpindle mode=serial
+// @pres explode target=#Model.RollTier[2] direction=((0,1,0)) distance=260 duration=1.5
+// @pres endstep
+// @pres step name=SeatSpindle mode=serial
+// @pres explode target=#Model.RollTier[2] direction=((0,0,-1)) distance=55 duration=1.0
+// @pres endstep
