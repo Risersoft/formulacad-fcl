@@ -5154,8 +5154,16 @@
       "images": [
         "Samples/FCL/.formulacad/bw-6955c0c7e56185892aaaff8e9160970b-r001.fclasm/thumb.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/bw-6955c0c7e56185892aaaff8e9160970b-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/bw-6955c0c7e56185892aaaff8e9160970b-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-31T21:34:34.624954+00:00",
+          "duration": 5
+        }
+      ],
       "presentation": "Samples/FCL/bw-6955c0c7e56185892aaaff8e9160970b-r001.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Pop-Up Toaster with Rising Bread Carriage",
       "description": "Look through the toaster shell as the lever lowers the perforated bread carriage along two guides and returns it to the top. Adjust the slot width, carriage travel and corner radius.",
