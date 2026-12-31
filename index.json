@@ -4844,8 +4844,15 @@
         "Samples/FCL/.formulacad/bw-fe5f6240f58bbb6be797f41deb0d6389-r002.fclasm/thumb.png",
         "Samples/FCL/.formulacad/bw-fe5f6240f58bbb6be797f41deb0d6389-r002.fclasm/view-2.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/bw-fe5f6240f58bbb6be797f41deb0d6389-r002.fclasm/video.mp4",
+          "animationType": "automatic",
+          "publishedOn": "2026-12-31T04:50:25.6863428+00:00",
+          "duration": 6
+        }
+      ],
       "presentation": "Samples/FCL/bw-fe5f6240f58bbb6be797f41deb0d6389-r002.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Telescopic Adjustable Steel Shore Prop Assembly",
       "description": "Adjustable telescopic steel shore prop spanning 2000 to 3200 mm overall height to support temporary overhead formwork and slabs.",
