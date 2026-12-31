@@ -1,0 +1,250 @@
+#Env Assembly
+
+param wheel_dia:number=125 input=true name="Wheel Diameter" group="Wheel" unit="mm" min=80 max=200 step=5
+param tread_width:number=40 input=true name="Tread Width" group="Wheel" unit="mm" min=34 max=60 step=2
+param fork_clearance:number=6 input=true name="Fork Side Clearance" group="Fork" unit="mm" min=4 max=15 step=1
+param slot_pitch_x:number=82 input=true name="Mounting Slot Pitch X" group="Mounting Plate" unit="mm" min=68 max=86 step=2
+param slot_pitch_y:number=60 input=true name="Mounting Slot Pitch Y" group="Mounting Plate" unit="mm" min=46 max=64 step=2
+
+params trail_offset=35
+params plate_len=110, plate_wid=85, plate_thk=6, plate_corner_r=8
+params slot_len=16, slot_w=9, slot_r=4.4
+params fork_thk=5, bend_inner_r=4
+params top_wheel_gap=12, race_stack_h=12
+params axle_dia=12, axle_r=6, lug_r=18
+params kingpin_yoke_r=8, kingpin_plate_r=10, kingpin_flange_r=13
+params s45=0.707107
+
+params wheel_r=@($wheel_dia/2)
+params axle_z=$wheel_r
+params tread_half_w=@($tread_width/2)
+params hub_od=@($wheel_dia*0.64)
+params hub_r=@($hub_od/2)
+params hub_boss_r=17
+params hub_web_half_w=6
+params hub_half_w=@($tread_half_w + 1.5)
+params spacer_w=@($fork_clearance - 2)
+
+params fork_inner_y=@($tread_half_w + $fork_clearance)
+params fork_outer_y=@($fork_inner_y + $fork_thk)
+params bend_outer_r=@($bend_inner_r + $fork_thk)
+params bend_cy=@($fork_inner_y - $bend_inner_r)
+
+params yoke_bot_z=@($wheel_dia + $top_wheel_gap)
+params yoke_top_z=@($yoke_bot_z + $fork_thk)
+params bend_cz=@($yoke_bot_z - $bend_inner_r)
+params bend_y_in=@($bend_cy - 0.5)
+params bend_z_in=@($bend_cz - 0.5)
+
+params race_outer_r=@Min(22, $fork_inner_y - 4)
+params ball_orbit_r=@($race_outer_r - 4.5)
+params ball_r=2.5
+params race_mid_z=@($yoke_top_z + $race_stack_h/2)
+
+params plate_bot_z=@($yoke_top_z + $race_stack_h)
+params yoke_x_half=28
+params leg_top_half=22
+
+part name=TopPlate material="GalvanizedSteel"
+    .translate = ((0, 0, $plate_bot_z))
+
+    sketch name=plateProfile
+        rect name=plateOuter mode=plw point1=(-$plate_len/2, -$plate_wid/2) length=$plate_len width=$plate_wid filletradius=$plate_corner_r
+        circle name=kingpinHole mode=cr centre=(0, 0) r=$kingpin_plate_r
+        rect name=slotRowFront mode=plw qty=2 point1=(($index*2 - 3)*$slot_pitch_x/2 - $slot_len/2, -$slot_pitch_y/2 - $slot_w/2) length=$slot_len width=$slot_w filletradius=$slot_r
+        rect name=slotRowBack mode=plw qty=2 point1=(($index*2 - 3)*$slot_pitch_x/2 - $slot_len/2, $slot_pitch_y/2 - $slot_w/2) length=$slot_len width=$slot_w filletradius=$slot_r
+    endsketch
+
+    extrude name=plateBody profile=#plateProfile distance=$plate_thk mode=add
+endpart
+
+part name=UpperRace material="Steel" color="#7A8694"
+    .translate = ((0, 0, $plate_bot_z - 5))
+
+    sketch name=upperRaceProf on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+        line mode=2p p1=($kingpin_plate_r, 0) p2=($ball_orbit_r - 2.6, 0)
+        arc mode=3p p1=($ball_orbit_r - 2.6, 0) p2=($ball_orbit_r, 1.6) p3=($ball_orbit_r + 2.6, 0)
+        line mode=2p p1=($ball_orbit_r + 2.6, 0) p2=($race_outer_r, 0)
+        line mode=2p p1=($race_outer_r, 0) p2=($race_outer_r, 5)
+        line mode=2p p1=($race_outer_r, 5) p2=($kingpin_plate_r, 5)
+        line mode=2p p1=($kingpin_plate_r, 5) p2=($kingpin_plate_r, 0)
+    endsketch
+
+    revolve name=upperRaceBody profile=#upperRaceProf axis=((0,0,1)) angle=360 mode=add
+endpart
+
+part name=Kingpin material="Steel" color="#5C6672"
+    .translate = ((0, 0, $yoke_bot_z))
+
+    sketch name=kpLowerCollar on=@Plane(((0,0,1)), (0, 0, -5), ((1,0,0)))
+        circle mode=cr centre=(0, 0) r=$kingpin_flange_r
+    endsketch
+    extrude name=kpCollarBody profile=#kpLowerCollar distance=5.5 mode=add
+
+    sketch name=kpJournal on=@Plane(((0,0,1)), (0, 0, 0), ((1,0,0)))
+        circle mode=cr centre=(0, 0) r=$kingpin_yoke_r
+    endsketch
+    extrude name=kpJournalBody profile=#kpJournal distance=@($fork_thk + $race_stack_h + 0.5) mode=add
+
+    sketch name=kpShoulder on=@Plane(((0,0,1)), (0, 0, $fork_thk + $race_stack_h - 0.5), ((1,0,0)))
+        circle mode=cr centre=(0, 0) r=$kingpin_plate_r
+    endsketch
+    extrude name=kpShoulderBody profile=#kpShoulder distance=@($plate_thk + 1) mode=add
+
+    sketch name=kpTopHead on=@Plane(((0,0,1)), (0, 0, $fork_thk + $race_stack_h + $plate_thk - 0.5), ((1,0,0)))
+        circle mode=cr centre=(0, 0) r=$kingpin_flange_r
+    endsketch
+    extrude name=kpTopHeadBody profile=#kpTopHead distance=3 mode=add
+endpart
+
+assembly name=SwivelUnit
+    part name=LowerRace material="Steel" color="#7A8694"
+        .translate = ((0, 0, $yoke_top_z))
+
+        sketch name=lowerRaceProf on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            line mode=2p p1=($kingpin_plate_r, 0) p2=($race_outer_r, 0)
+            line mode=2p p1=($race_outer_r, 0) p2=($race_outer_r, 5)
+            line mode=2p p1=($race_outer_r, 5) p2=($ball_orbit_r + 2.6, 5)
+            arc mode=3p p1=($ball_orbit_r + 2.6, 5) p2=($ball_orbit_r, 3.4) p3=($ball_orbit_r - 2.6, 5)
+            line mode=2p p1=($ball_orbit_r - 2.6, 5) p2=($kingpin_plate_r, 5)
+            line mode=2p p1=($kingpin_plate_r, 5) p2=($kingpin_plate_r, 0)
+        endsketch
+
+        revolve name=lowerRaceBody profile=#lowerRaceProf axis=((0,0,1)) angle=360 mode=add
+    endpart
+
+    part name=ThrustBall qty=12 material="Chrome"
+        .translate = (($ball_orbit_r * @CosDeg(($index - 1) * 30), $ball_orbit_r * @SinDeg(($index - 1) * 30), $race_mid_z))
+
+        sphere name=ballSolid radius=$ball_r
+    endpart
+
+    part name=SwivelFork material="GalvanizedSteel"
+        sketch name=yokeFlat on=@Plane(((0,0,1)), (0, 0, $yoke_bot_z), ((1,0,0)))
+            rect mode=plw point1=(-$yoke_x_half, -$bend_cy) length=@(2*$yoke_x_half) width=@(2*$bend_cy) filletradius=6
+            circle mode=cr centre=(0, 0) r=$kingpin_yoke_r
+        endsketch
+        extrude name=yokeFlatBody profile=#yokeFlat distance=$fork_thk mode=add
+
+        sketch name=bendRight on=@Plane(((1,0,0)), (-$leg_top_half, 0, 0), ((0,1,0)))
+            line mode=2p p1=($bend_y_in, $yoke_bot_z) p2=($bend_y_in, $yoke_top_z)
+            line mode=2p p1=($bend_y_in, $yoke_top_z) p2=($bend_cy, $yoke_top_z)
+            arc mode=3p p1=($bend_cy, $yoke_top_z) p2=($bend_cy + $bend_outer_r*$s45, $bend_cz + $bend_outer_r*$s45) p3=($fork_outer_y, $bend_cz)
+            line mode=2p p1=($fork_outer_y, $bend_cz) p2=($fork_outer_y, $bend_z_in)
+            line mode=2p p1=($fork_outer_y, $bend_z_in) p2=($fork_inner_y, $bend_z_in)
+            line mode=2p p1=($fork_inner_y, $bend_z_in) p2=($fork_inner_y, $bend_cz)
+            arc mode=3p p1=($fork_inner_y, $bend_cz) p2=($bend_cy + $bend_inner_r*$s45, $bend_cz + $bend_inner_r*$s45) p3=($bend_cy, $yoke_bot_z)
+            line mode=2p p1=($bend_cy, $yoke_bot_z) p2=($bend_y_in, $yoke_bot_z)
+        endsketch
+        extrude name=bendRightBody profile=#bendRight distance=@(2*$leg_top_half) mode=add
+
+        sketch name=bendLeft on=@Plane(((1,0,0)), (-$leg_top_half, 0, 0), ((0,1,0)))
+            line mode=2p p1=(-$bend_y_in, $yoke_bot_z) p2=(-$bend_y_in, $yoke_top_z)
+            line mode=2p p1=(-$bend_y_in, $yoke_top_z) p2=(-$bend_cy, $yoke_top_z)
+            arc mode=3p p1=(-$bend_cy, $yoke_top_z) p2=(-$bend_cy - $bend_outer_r*$s45, $bend_cz + $bend_outer_r*$s45) p3=(-$fork_outer_y, $bend_cz)
+            line mode=2p p1=(-$fork_outer_y, $bend_cz) p2=(-$fork_outer_y, $bend_z_in)
+            line mode=2p p1=(-$fork_outer_y, $bend_z_in) p2=(-$fork_inner_y, $bend_z_in)
+            line mode=2p p1=(-$fork_inner_y, $bend_z_in) p2=(-$fork_inner_y, $bend_cz)
+            arc mode=3p p1=(-$fork_inner_y, $bend_cz) p2=(-$bend_cy - $bend_inner_r*$s45, $bend_cz + $bend_inner_r*$s45) p3=(-$bend_cy, $yoke_bot_z)
+            line mode=2p p1=(-$bend_cy, $yoke_bot_z) p2=(-$bend_y_in, $yoke_bot_z)
+        endsketch
+        extrude name=bendLeftBody profile=#bendLeft distance=@(2*$leg_top_half) mode=add
+
+        sketch name=legRightProf on=@Plane(((0,-1,0)), (0, $fork_outer_y, 0), ((1,0,0)))
+            line mode=2p p1=(-$leg_top_half, $bend_cz) p2=($leg_top_half, $bend_cz)
+            line mode=2p p1=($leg_top_half, $bend_cz) p2=(-$trail_offset + $lug_r, $axle_z)
+            arc mode=3p p1=(-$trail_offset + $lug_r, $axle_z) p2=(-$trail_offset, $axle_z - $lug_r) p3=(-$trail_offset - $lug_r, $axle_z)
+            line mode=2p p1=(-$trail_offset - $lug_r, $axle_z) p2=(-$leg_top_half, $bend_cz)
+            circle mode=cr centre=(-$trail_offset, $axle_z) r=$axle_r
+        endsketch
+        extrude name=legRightBody profile=#legRightProf distance=$fork_thk mode=add
+
+        sketch name=legLeftProf on=@Plane(((0,-1,0)), (0, -$fork_inner_y, 0), ((1,0,0)))
+            line mode=2p p1=(-$leg_top_half, $bend_cz) p2=($leg_top_half, $bend_cz)
+            line mode=2p p1=($leg_top_half, $bend_cz) p2=(-$trail_offset + $lug_r, $axle_z)
+            arc mode=3p p1=(-$trail_offset + $lug_r, $axle_z) p2=(-$trail_offset, $axle_z - $lug_r) p3=(-$trail_offset - $lug_r, $axle_z)
+            line mode=2p p1=(-$trail_offset - $lug_r, $axle_z) p2=(-$leg_top_half, $bend_cz)
+            circle mode=cr centre=(-$trail_offset, $axle_z) r=$axle_r
+        endsketch
+        extrude name=legLeftBody profile=#legLeftProf distance=$fork_thk mode=add
+    endpart
+
+    part name=AxleSpacer qty=2 material="Brass"
+        .rx = 90
+        .translate = ((-$trail_offset, @If($index == 1, $hub_half_w + $spacer_w, -$hub_half_w), $axle_z))
+
+        sketch name=spacerProf
+            circle mode=cr centre=(0, 0) r=12
+            circle mode=cr centre=(0, 0) r=$axle_r
+        endsketch
+        extrude name=spacerBody profile=#spacerProf distance=$spacer_w mode=add
+    endpart
+
+    part name=AxleBolt material="Steel" color="#4A525D"
+        .rx = 90
+        .translate = ((-$trail_offset, $fork_outer_y, $axle_z))
+
+        sketch name=boltFlange on=@Plane(((0,0,1)), (0, 0, -3), ((1,0,0)))
+            circle mode=cr centre=(0, 0) r=12
+        endsketch
+        extrude name=boltFlangeBody profile=#boltFlange distance=3.5 mode=add
+
+        sketch name=boltHex on=@Plane(((0,0,1)), (0, 0, -10.5), ((1,0,0)))
+            polygon pointlist=[(11,0), (5.5,9.526), (-5.5,9.526), (-11,0), (-5.5,-9.526), (5.5,-9.526)]
+        endsketch
+        extrude name=boltHexBody profile=#boltHex distance=8 mode=add
+
+        sketch name=boltShank on=@Plane(((0,0,1)), (0, 0, -0.5), ((1,0,0)))
+            circle mode=cr centre=(0, 0) r=$axle_r
+        endsketch
+        extrude name=boltShankBody profile=#boltShank distance=@(2*$fork_outer_y + 14.5) mode=add
+    endpart
+
+    part name=AxleNut material="Steel" color="#4A525D"
+        .rx = 90
+        .translate = ((-$trail_offset, -$fork_outer_y, $axle_z))
+
+        sketch name=nutFlange on=@Plane(((0,0,1)), (0, 0, 0), ((1,0,0)))
+            circle mode=cr centre=(0, 0) r=12
+            circle mode=cr centre=(0, 0) r=$axle_r
+        endsketch
+        extrude name=nutFlangeBody profile=#nutFlange distance=3.5 mode=add
+
+        sketch name=nutHex on=@Plane(((0,0,1)), (0, 0, 2.5), ((1,0,0)))
+            polygon pointlist=[(11,0), (5.5,9.526), (-5.5,9.526), (-11,0), (-5.5,-9.526), (5.5,-9.526)]
+            circle mode=cr centre=(0, 0) r=$axle_r
+        endsketch
+        extrude name=nutHexBody profile=#nutHex distance=8.5 mode=add
+    endpart
+
+    assembly name=WheelAssembly
+        part name=WheelHub material="Steel" color="#8C97A4"
+            .rx = 90
+            .translate = ((-$trail_offset, 0, $axle_z))
+
+            sketch name=hubProf on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+                polygon pointlist=[($axle_r,-$hub_half_w), ($hub_boss_r,-$hub_half_w), ($hub_boss_r,-$hub_web_half_w), ($hub_r - 4,-$hub_web_half_w), ($hub_r - 4,-$tread_half_w), ($hub_r,-$tread_half_w), ($hub_r,$tread_half_w), ($hub_r - 4,$tread_half_w), ($hub_r - 4,$hub_web_half_w), ($hub_boss_r,$hub_web_half_w), ($hub_boss_r,$hub_half_w), ($axle_r,$hub_half_w)]
+            endsketch
+            revolve name=hubBody profile=#hubProf axis=((0,0,1)) angle=360 mode=add
+        endpart
+
+        part name=WheelTread material="ABS" color="#D94E1F"
+            .rx = 90
+            .translate = ((-$trail_offset, 0, $axle_z))
+
+            sketch name=treadProf on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+                polygon pointlist=[($hub_r,-$tread_half_w), ($wheel_r - 2,-$tread_half_w), ($wheel_r,-$tread_half_w + 2), ($wheel_r,$tread_half_w - 2), ($wheel_r - 2,$tread_half_w), ($hub_r,$tread_half_w)]
+            endsketch
+            revolve name=treadBody profile=#treadProf axis=((0,0,1)) angle=360 mode=add
+        endpart
+    endassembly
+endassembly
+
+// @overview Swiveling industrial caster assembly with a 125 mm polyurethane-tread wheel, steel hub, formed steel fork, stepped kingpin, thrust ball raceway, and slotted top plate.
+// @features 35 mm trail-offset swept fork legs with formed 90-degree bends, 12-ball grooved thrust raceway, flanged axle bolt and locknut, and 110 x 85 mm slotted mounting plate.
+// @try Set wheel_dia to 160 and fork_clearance to 10 to enlarge the wheel and widen the formed fork legs and axle spacers while keeping the mounting plate height aligned.
+// @tags Mechanical, Caster, Swivel, Wheel
+// @pres step name=SwivelAndSpin mode=parallel
+// @pres rotate target=#Model.SwivelUnit axis=((0,0,1)) center=(0,0,0) angle=180 duration=5
+// @pres rotate target=#Model.SwivelUnit.WheelAssembly space=local axis=((0,1,0)) center=(-35,0,62.5) angle=540 duration=5
+// @pres endstep

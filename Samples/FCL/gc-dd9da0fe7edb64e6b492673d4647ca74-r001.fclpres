@@ -1,0 +1,7 @@
+#Env Pres
+#refer "gc-dd9da0fe7edb64e6b492673d4647ca74-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=SwivelAndSpin mode=parallel
+rotate target=#ParametricSwivelingHeavyDutyCasterAssembly.SwivelUnit axis=((0,0,1)) center=(0,0,0) angle=180 duration=5
+rotate target=#ParametricSwivelingHeavyDutyCasterAssembly.SwivelUnit.WheelAssembly space=local axis=((0,1,0)) center=(-35,0,62.5) angle=540 duration=5
+endstep

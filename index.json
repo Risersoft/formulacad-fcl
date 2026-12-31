@@ -5023,6 +5023,40 @@
       "sortOrder": null,
       "series": "mechanical",
       "featureOrder": null
+    },
+    "gc-dd9da0fe7edb64e6b492673d4647ca74": {
+      "images": [
+        "Samples/FCL/.formulacad/gc-dd9da0fe7edb64e6b492673d4647ca74-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/gc-dd9da0fe7edb64e6b492673d4647ca74-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Swiveling Heavy-Duty Caster Assembly",
+      "description": "Swivel the fork through half a turn while the wheel spins on its offset axle. Adjust wheel diameter, tread width, fork clearance and mounting slot spacing to explore the caster assembly.",
+      "markdown": null,
+      "file": "Samples/FCL/gc-dd9da0fe7edb64e6b492673d4647ca74-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/gc-dd9da0fe7edb64e6b492673d4647ca74-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Mechanical",
+        "Caster",
+        "Swivel",
+        "Wheel"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-31T21:09:42.537836+00:00",
+      "sortOrder": null,
+      "series": "mechanical",
+      "featureOrder": null
     }
   }
 }
