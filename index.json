@@ -4762,8 +4762,16 @@
         "Samples/FCL/.formulacad/x-2137955048088879466-r002.fclasm/thumb.png",
         "Samples/FCL/.formulacad/x-2137955048088879466-r002.fclasm/view-2.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2137955048088879466-r002.fclasm/video.mp4",
+          "presentation": "Samples/FCL/x-2137955048088879466-r002.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-31T04:44:27.7315493+00:00",
+          "duration": 6
+        }
+      ],
       "presentation": "Samples/FCL/x-2137955048088879466-r002.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Latitude-Adjustable Armillary Sundial Assembly",
       "description": "Five-part printable armillary sundial with latitude-tilted meridian ring, equatorial solar hour ring, obliquity colure ring, and central polar gnomon.",
