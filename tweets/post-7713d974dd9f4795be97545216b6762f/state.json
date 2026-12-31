@@ -3,8 +3,17 @@
   "id": "post-7713d974dd9f4795be97545216b6762f",
   "currentRevision": 1,
   "revisionHash": "7343e4ff7ecfa0a5c55337cf423c808610397e430a0ac5b6fda6cfa0cc738240",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "7343e4ff7ecfa0a5c55337cf423c808610397e430a0ac5b6fda6cfa0cc738240",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the sectioned pump, keyed rotor, tongue gap and blade-count control against the FCL and clip. The caption describes geometry and motion.",
+      "reviewedAt": "2026-12-31T00:41:02.2428063+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
