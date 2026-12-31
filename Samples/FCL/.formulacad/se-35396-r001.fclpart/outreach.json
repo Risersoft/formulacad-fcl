@@ -1,0 +1,39 @@
+{
+  "sourceUrl": "https://engineering.stackexchange.com/questions/35396",
+  "source": {
+    "provider": "Engineering Stack Exchange",
+    "id": "se-35396",
+    "text": "How should the welded corner of this bracket be detailed?",
+    "query": "bracket",
+    "retrievedAt": "2026-12-31T04:26:58.239193+00:00",
+    "createdAt": "2020-04-26T14:16:36+00:00",
+    "likes": 7,
+    "reposts": 0,
+    "replies": 1,
+    "quotes": 0,
+    "metricsAvailable": true
+  },
+  "selection": {
+    "series": "mechanical",
+    "sampleIdentity": "",
+    "sampleReason": "Unlike the bundled introductory Bracket part or gusseted column baseplate, this single-part study models a corner weld-prep chamfer, circular inner cope relief, and paired triangular stiffener ribs with an associative 2D detail drawing.",
+    "name": "Parametric Welded-Corner Structural L-Bracket with Cope Relief",
+    "sourceId": "se-35396",
+    "reason": "Highest-engagement Engineering Stack Exchange topic in the batch (7 likes, 1 reply), centered on detailing an inner welded bracket junction. Showcases FormulaCAD\u0027s single-part solid modeling, parametric sketch profiles, formula-driven gusset and cope geometry, and associative 2D manufacturing drawing capabilities without repeating multi-part assemblies.",
+    "cadIdea": "Single-component Part of a structural steel L-bracket (180 mm vertical leg, 150 mm horizontal shelf, 100 mm width, 12 mm plate thickness) featuring a circular inner corner cope relief (10 mm radius) to clear weld roots, 45-degree edge chamfers for weld preparation along the junction, paired 8 mm triangular stiffener ribs set symmetrically inward from the outer edges, and four slotted M12 mounting holes across the vertical and horizontal legs. Editable formula parameters include leg_height, shelf_depth, plate_thickness, cope_radius, and rib_thickness, accompanied by an associative 2D engineering drawing detailing the corner relief and rib section. Finish: ShotBlasted Steel plate. Geometric detailing study only; weld sizing, fatigue life, and load capacity are outside the model.",
+    "environment": "Part"
+  },
+  "hashtags": [
+    {
+      "tag": "#ZooMakeathon",
+      "sourceIds": [
+        "2137955048088879466",
+        "2137954712318300296"
+      ],
+      "lastSeen": "2026-12-31T04:26:56.7501445+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.8041270738971291
+    }
+  ],
+  "previewFailure": ""
+}

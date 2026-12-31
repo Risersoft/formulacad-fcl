@@ -1,0 +1,99 @@
+#Env Part
+// @overview Parametric structural steel L-bracket for welded shelf and wall mounting.
+// @features Two 12 mm steel plates with 45-degree junction bevels, paired 8 mm ribs with 10 mm corner copes, and four M12 slots.
+// @try Increase cope_radius from 10 to 16 to widen the circular weld-root clearance cutout at each rib corner.
+// @tags Structural, Bracket, Steel, Welded
+
+param leg_height:number=180mm input=true name="Vertical Leg Height" group="Bracket Dimensions" unit="mm" min=120 max=400 step=5
+param shelf_depth:number=150mm input=true name="Horizontal Shelf Depth" group="Bracket Dimensions" unit="mm" min=100 max=350 step=5
+param bracket_width:number=100mm input=true name="Bracket Width" group="Bracket Dimensions" unit="mm" min=90 max=250 step=5
+param plate_thickness:number=12mm input=true name="Plate Thickness" group="Bracket Dimensions" unit="mm" min=6 max=20 step=1
+param cope_radius:number=10mm input=true name="Corner Cope Radius" group="Weld & Rib Details" unit="mm" min=5 max=20 step=1
+param rib_thickness:number=8mm input=true name="Rib Thickness" group="Weld & Rib Details" unit="mm" min=5 max=12 step=1
+param rib_inset:number=8mm input=true name="Rib Edge Inset" group="Weld & Rib Details" unit="mm" min=4 max=12 step=1
+param weld_chamfer:number=4mm input=true name="Weld Prep Chamfer" group="Weld & Rib Details" unit="mm" min=1 max=5 step=0.5
+param slot_width:number=14mm input=true name="M12 Slot Width" group="Mounting Slots" unit="mm" min=13 max=16 step=0.5
+param slot_travel:number=12mm input=true name="Slot Travel Length" group="Mounting Slots" unit="mm" min=0 max=30 step=2
+
+params half_w=@($bracket_width / 2)
+params rib_overlap=@Min(1, $plate_thickness * 0.2)
+params cut_ext=@($plate_thickness + 4)
+params rib_front_x=@($shelf_depth - 20)
+params rib_top_z=@($leg_height - 25)
+params cope_mid_x=@($plate_thickness + $cope_radius * @CosDeg(45))
+params cope_mid_z=@($plate_thickness + $cope_radius * @SinDeg(45))
+params rib_left_y=@(-$half_w + $rib_inset + $rib_thickness)
+params rib_right_y=@($half_w - $rib_inset)
+params hole_y=@(($half_w - $rib_inset - $rib_thickness) / 2)
+params slot_r=@($slot_width / 2)
+params slot_half_t=@($slot_travel / 2)
+params v_slot_z=@($plate_thickness + ($leg_height - $plate_thickness) * 0.67)
+params h_slot_x=@($plate_thickness + ($shelf_depth - $plate_thickness) * 0.67)
+
+sketch name=LProfile on=@Plane(((0, -1, 0)), (0, $half_w, 0), ((1, 0, 0)))
+  pline closed=true pointlist=[(0, 0), ($plate_thickness - $weld_chamfer, 0), ($plate_thickness, $weld_chamfer), ($plate_thickness + $weld_chamfer, 0), ($shelf_depth, 0), ($shelf_depth, $plate_thickness), ($plate_thickness, $plate_thickness), ($plate_thickness, $leg_height), (0, $leg_height)]
+endsketch
+
+extrude name=BracketBody profile=#LProfile distance=$bracket_width mode=new material="Steel" color="#84909D"
+
+sketch name=LeftRibSketch on=@Plane(((0, -1, 0)), (0, $rib_left_y, 0), ((1, 0, 0)))
+  line mode=2p p1=($plate_thickness + $cope_radius, $plate_thickness) p2=($plate_thickness + $cope_radius, $plate_thickness - $rib_overlap)
+  line mode=2p p1=($plate_thickness + $cope_radius, $plate_thickness - $rib_overlap) p2=($rib_front_x, $plate_thickness - $rib_overlap)
+  line mode=2p p1=($rib_front_x, $plate_thickness - $rib_overlap) p2=($rib_front_x, $plate_thickness)
+  line mode=2p p1=($rib_front_x, $plate_thickness) p2=($plate_thickness, $rib_top_z)
+  line mode=2p p1=($plate_thickness, $rib_top_z) p2=($plate_thickness - $rib_overlap, $rib_top_z)
+  line mode=2p p1=($plate_thickness - $rib_overlap, $rib_top_z) p2=($plate_thickness - $rib_overlap, $plate_thickness + $cope_radius)
+  line mode=2p p1=($plate_thickness - $rib_overlap, $plate_thickness + $cope_radius) p2=($plate_thickness, $plate_thickness + $cope_radius)
+  arc mode=3p p1=($plate_thickness, $plate_thickness + $cope_radius) p2=($cope_mid_x, $cope_mid_z) p3=($plate_thickness + $cope_radius, $plate_thickness)
+endsketch
+
+extrude name=LeftRib profile=#LeftRibSketch distance=$rib_thickness mode=Add material="Steel" color="#84909D"
+
+sketch name=RightRibSketch on=@Plane(((0, -1, 0)), (0, $rib_right_y, 0), ((1, 0, 0)))
+  line mode=2p p1=($plate_thickness + $cope_radius, $plate_thickness) p2=($plate_thickness + $cope_radius, $plate_thickness - $rib_overlap)
+  line mode=2p p1=($plate_thickness + $cope_radius, $plate_thickness - $rib_overlap) p2=($rib_front_x, $plate_thickness - $rib_overlap)
+  line mode=2p p1=($rib_front_x, $plate_thickness - $rib_overlap) p2=($rib_front_x, $plate_thickness)
+  line mode=2p p1=($rib_front_x, $plate_thickness) p2=($plate_thickness, $rib_top_z)
+  line mode=2p p1=($plate_thickness, $rib_top_z) p2=($plate_thickness - $rib_overlap, $rib_top_z)
+  line mode=2p p1=($plate_thickness - $rib_overlap, $rib_top_z) p2=($plate_thickness - $rib_overlap, $plate_thickness + $cope_radius)
+  line mode=2p p1=($plate_thickness - $rib_overlap, $plate_thickness + $cope_radius) p2=($plate_thickness, $plate_thickness + $cope_radius)
+  arc mode=3p p1=($plate_thickness, $plate_thickness + $cope_radius) p2=($cope_mid_x, $cope_mid_z) p3=($plate_thickness + $cope_radius, $plate_thickness)
+endsketch
+
+extrude name=RightRib profile=#RightRibSketch distance=$rib_thickness mode=Add material="Steel" color="#84909D"
+
+sketch name=VertSlotLeftSketch on=@Plane(((1, 0, 0)), (-2, 0, 0), ((0, 1, 0)))
+  line mode=2p p1=(-$hole_y - $slot_r, $v_slot_z - $slot_half_t) p2=(-$hole_y - $slot_r, $v_slot_z + $slot_half_t)
+  arc mode=3p p1=(-$hole_y - $slot_r, $v_slot_z + $slot_half_t) p2=(-$hole_y, $v_slot_z + $slot_half_t + $slot_r) p3=(-$hole_y + $slot_r, $v_slot_z + $slot_half_t)
+  line mode=2p p1=(-$hole_y + $slot_r, $v_slot_z + $slot_half_t) p2=(-$hole_y + $slot_r, $v_slot_z - $slot_half_t)
+  arc mode=3p p1=(-$hole_y + $slot_r, $v_slot_z - $slot_half_t) p2=(-$hole_y, $v_slot_z - $slot_half_t - $slot_r) p3=(-$hole_y - $slot_r, $v_slot_z - $slot_half_t)
+endsketch
+
+extrude name=VertSlotLeftCut profile=#VertSlotLeftSketch distance=$cut_ext mode=cut
+
+sketch name=VertSlotRightSketch on=@Plane(((1, 0, 0)), (-2, 0, 0), ((0, 1, 0)))
+  line mode=2p p1=($hole_y - $slot_r, $v_slot_z - $slot_half_t) p2=($hole_y - $slot_r, $v_slot_z + $slot_half_t)
+  arc mode=3p p1=($hole_y - $slot_r, $v_slot_z + $slot_half_t) p2=($hole_y, $v_slot_z + $slot_half_t + $slot_r) p3=($hole_y + $slot_r, $v_slot_z + $slot_half_t)
+  line mode=2p p1=($hole_y + $slot_r, $v_slot_z + $slot_half_t) p2=($hole_y + $slot_r, $v_slot_z - $slot_half_t)
+  arc mode=3p p1=($hole_y + $slot_r, $v_slot_z - $slot_half_t) p2=($hole_y, $v_slot_z - $slot_half_t - $slot_r) p3=($hole_y - $slot_r, $v_slot_z - $slot_half_t)
+endsketch
+
+extrude name=VertSlotRightCut profile=#VertSlotRightSketch distance=$cut_ext mode=cut
+
+sketch name=HorizSlotLeftSketch on=@Plane(((0, 0, 1)), (0, 0, -2), ((1, 0, 0)))
+  line mode=2p p1=($h_slot_x - $slot_half_t, -$hole_y - $slot_r) p2=($h_slot_x + $slot_half_t, -$hole_y - $slot_r)
+  arc mode=3p p1=($h_slot_x + $slot_half_t, -$hole_y - $slot_r) p2=($h_slot_x + $slot_half_t + $slot_r, -$hole_y) p3=($h_slot_x + $slot_half_t, -$hole_y + $slot_r)
+  line mode=2p p1=($h_slot_x + $slot_half_t, -$hole_y + $slot_r) p2=($h_slot_x - $slot_half_t, -$hole_y + $slot_r)
+  arc mode=3p p1=($h_slot_x - $slot_half_t, -$hole_y + $slot_r) p2=($h_slot_x - $slot_half_t - $slot_r, -$hole_y) p3=($h_slot_x - $slot_half_t, -$hole_y - $slot_r)
+endsketch
+
+extrude name=HorizSlotLeftCut profile=#HorizSlotLeftSketch distance=$cut_ext mode=cut
+
+sketch name=HorizSlotRightSketch on=@Plane(((0, 0, 1)), (0, 0, -2), ((1, 0, 0)))
+  line mode=2p p1=($h_slot_x - $slot_half_t, $hole_y - $slot_r) p2=($h_slot_x + $slot_half_t, $hole_y - $slot_r)
+  arc mode=3p p1=($h_slot_x + $slot_half_t, $hole_y - $slot_r) p2=($h_slot_x + $slot_half_t + $slot_r, $hole_y) p3=($h_slot_x + $slot_half_t, $hole_y + $slot_r)
+  line mode=2p p1=($h_slot_x + $slot_half_t, $hole_y + $slot_r) p2=($h_slot_x - $slot_half_t, $hole_y + $slot_r)
+  arc mode=3p p1=($h_slot_x - $slot_half_t, $hole_y + $slot_r) p2=($h_slot_x - $slot_half_t - $slot_r, $hole_y) p3=($h_slot_x - $slot_half_t, $hole_y - $slot_r)
+endsketch
+
+extrude name=HorizSlotRightCut profile=#HorizSlotRightSketch distance=$cut_ext mode=cut

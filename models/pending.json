@@ -91,5 +91,93 @@
       "Samples/FCL/x-2137955048088879466-r001.fclpres": "af0a20f9351d0d1245b00d87af1bd5007261af02516c98f1ec98824df9727414"
     },
     "createdAt": "2026-12-31T04:39:48.4673295+00:00"
+  },
+  "se-35396": {
+    "capabilities": [
+      "Formulas",
+      "Sketch"
+    ],
+    "previewPending": true,
+    "context": {
+      "sourceUrl": "https://engineering.stackexchange.com/questions/35396",
+      "source": {
+        "provider": "Engineering Stack Exchange",
+        "id": "se-35396",
+        "text": "How should the welded corner of this bracket be detailed?",
+        "query": "bracket",
+        "retrievedAt": "2026-12-31T04:26:58.239193+00:00",
+        "createdAt": "2020-04-26T14:16:36+00:00",
+        "likes": 7,
+        "reposts": 0,
+        "replies": 1,
+        "quotes": 0,
+        "metricsAvailable": true
+      },
+      "selection": {
+        "series": "mechanical",
+        "sampleIdentity": "",
+        "sampleReason": "Unlike the bundled introductory Bracket part or gusseted column baseplate, this single-part study models a corner weld-prep chamfer, circular inner cope relief, and paired triangular stiffener ribs with an associative 2D detail drawing.",
+        "name": "Parametric Welded-Corner Structural L-Bracket with Cope Relief",
+        "sourceId": "se-35396",
+        "reason": "Highest-engagement Engineering Stack Exchange topic in the batch (7 likes, 1 reply), centered on detailing an inner welded bracket junction. Showcases FormulaCAD\u0027s single-part solid modeling, parametric sketch profiles, formula-driven gusset and cope geometry, and associative 2D manufacturing drawing capabilities without repeating multi-part assemblies.",
+        "cadIdea": "Single-component Part of a structural steel L-bracket (180 mm vertical leg, 150 mm horizontal shelf, 100 mm width, 12 mm plate thickness) featuring a circular inner corner cope relief (10 mm radius) to clear weld roots, 45-degree edge chamfers for weld preparation along the junction, paired 8 mm triangular stiffener ribs set symmetrically inward from the outer edges, and four slotted M12 mounting holes across the vertical and horizontal legs. Editable formula parameters include leg_height, shelf_depth, plate_thickness, cope_radius, and rib_thickness, accompanied by an associative 2D engineering drawing detailing the corner relief and rib section. Finish: ShotBlasted Steel plate. Geometric detailing study only; weld sizing, fatigue life, and load capacity are outside the model.",
+        "environment": "Part"
+      },
+      "hashtags": [
+        {
+          "tag": "#ZooMakeathon",
+          "sourceIds": [
+            "2137955048088879466",
+            "2137954712318300296"
+          ],
+          "lastSeen": "2026-12-31T04:26:56.7501445+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0.8041270738971291
+        }
+      ],
+      "previewFailure": ""
+    },
+    "existingSample": null,
+    "version": 1,
+    "id": "se-35396",
+    "revision": 1,
+    "sourceId": "se-35396",
+    "text": "",
+    "notes": "",
+    "sample": {
+      "videoPending": true,
+      "env": "Part",
+      "name": "Parametric Welded-Corner Structural L-Bracket with Cope Relief",
+      "description": "Parametric structural steel L-bracket for welded shelf and wall mounting.",
+      "markdown": null,
+      "file": "Samples/FCL/se-35396-r001.fclpart",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/se-35396-r001.fclpart/thumb.png",
+      "doc": null,
+      "tags": [
+        "Structural",
+        "Bracket",
+        "Steel",
+        "Welded"
+      ],
+      "features": null,
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
+    },
+    "images": [],
+    "sha256": {
+      "Samples/FCL/se-35396-r001.fclpart": "55fa59bd4aaaa3b6413abb8185c3ca29fcb311493bde66bc03ff04ca54da0303",
+      "Samples/FCL/.formulacad/se-35396-r001.fclpart/manifest.json": "f4703424d212ea80bf4984fe574bdf5831d58a7fba99de5fc277af1cf2bfa499",
+      "Samples/FCL/.formulacad/se-35396-r001.fclpart/build.zip": "ea01623bbf89e5e8db385d99170d2427aa7c5ff4e6e132e579a4ea27d9ef48df",
+      "Samples/FCL/.formulacad/se-35396-r001.fclpart/cache.zip": "bff8d6cce7d9885e20dd3e42c40f0fcccfb7ddc9713e710f7a0ed041ff6f1fcf",
+      "Samples/FCL/.formulacad/se-35396-r001.fclpart/outreach.json": "11b4cf42f6e4098cbaa433695649cfcb997dab80387f61755f846da3ec6d0baf"
+    },
+    "createdAt": "2026-12-31T04:41:43.5687361+00:00"
   }
 }
