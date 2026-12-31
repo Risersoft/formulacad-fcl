@@ -4713,6 +4713,41 @@
       "sortOrder": null,
       "series": "process",
       "featureOrder": null
+    },
+    "x-2136137829897920777": {
+      "images": [
+        "Samples/FCL/.formulacad/x-2136137829897920777-r002.fclasm/thumb.png",
+        "Samples/FCL/.formulacad/x-2136137829897920777-r002.fclasm/view-2.png"
+      ],
+      "presentation": "Samples/FCL/x-2136137829897920777-r002.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Residential Studio and Attached Garage Layout",
+      "description": "Parametric single-storey studio wing and attached two-bay garage massing model on a stepped concrete foundation.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2136137829897920777-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2136137829897920777-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Architecture",
+        "Residence",
+        "Studio",
+        "Garage"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-31T04:37:06.5294949+00:00",
+      "sortOrder": null,
+      "series": "architecture",
+      "featureOrder": null
     }
   }
 }

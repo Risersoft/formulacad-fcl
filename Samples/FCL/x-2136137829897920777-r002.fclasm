@@ -1,0 +1,224 @@
+#Env Assembly
+// @overview Parametric single-storey studio wing and attached two-bay garage massing model on a stepped concrete foundation.
+// @features Stepped concrete slab with perimeter garage curb, brick and timber-clad exterior walls, glazed window bays, interior partition, twin sectional doors, and pitched roofs.
+// @try Set roof_pitch_deg to 30 or door_width to 2100 to see the gable ridge heights, door piers, and roof slopes update together.
+// @tags Architecture, Residence, Studio, Garage
+
+param garage_width:number=6400 input=true name="Garage Width" group="Dimensions" unit="mm" min=6000 max=8400 step=100
+param living_length:number=8000 input=true name="Studio Length" group="Dimensions" unit="mm" min=6000 max=12000 step=200
+param wall_height:number=2700 input=true name="Wall Height" group="Dimensions" unit="mm" min=2400 max=3600 step=100
+param roof_pitch_deg:number=22 input=true name="Roof Pitch" group="Roof" unit="deg" min=15 max=35 step=1
+param door_width:number=2400 input=true name="Garage Door Width" group="Garage" unit="mm" min=2000 max=2600 step=50
+
+params living_width=6000, garage_depth=6400, wall_thk=200, part_thk=120
+params slab_thk=150, slab_step=150, curb_h=150, eave_overhang=450, roof_thk=180
+params door_height=2200, sill_h=600
+params win_h=@($wall_height - 1000)
+params wing_y0=@($garage_depth - $living_width)
+params pier_width=@(($garage_width - 2 * $door_width) / 3)
+params z_plate=@($curb_h + $wall_height)
+params garage_ridge_rise=@(($garage_depth / 2) * @TanDeg($roof_pitch_deg))
+params studio_ridge_rise=@(($living_width / 2) * @TanDeg($roof_pitch_deg))
+params z_ridge_garage=@($z_plate + $garage_ridge_rise)
+params z_ridge_studio=@($z_plate + $studio_ridge_rise)
+params eave_drop=@($eave_overhang * @TanDeg($roof_pitch_deg))
+params z_eave=@($z_plate - $eave_drop)
+params roof_vthk=@($roof_thk / @CosDeg($roof_pitch_deg))
+params front_span=@($living_length - $wall_thk)
+params st_end_pier=750, st_mid_pier=500
+params front_win_w=@(($front_span - 2 * $st_end_pier - 2 * $st_mid_pier) / 3)
+params partition_x=@($living_length * 0.55)
+params rear_win_w=@($living_length * 0.22)
+params rear_w1_x=@($partition_x / 2 - $rear_win_w / 2)
+params rear_w2_x=@(($partition_x + $part_thk + $front_span) / 2 - $rear_win_w / 2)
+params east_win_w=2400
+params u_d1_0=@($pier_width - $wall_thk)
+params u_d1_1=@($u_d1_0 + $door_width)
+params u_d2_0=@(2 * $pier_width + $door_width - $wall_thk)
+params u_d2_1=@($u_d2_0 + $door_width)
+params u_front_end=@($garage_width - 2 * $wall_thk)
+
+part name=GarageSlab material="Concrete"
+    .translate = ((0, 0, -$slab_thk))
+    box length=$garage_width width=$garage_depth height=$slab_thk
+endpart
+
+part name=StudioSlab material="Concrete"
+    .translate = (($garage_width, $wing_y0, -$slab_thk))
+    box length=$living_length width=$living_width height=@($slab_thk + $slab_step)
+endpart
+
+part name=GarageCurbWalls material="Concrete"
+    sketch name=CurbSides
+        pline closed=true pointlist=[(0,0),($pier_width,0),($pier_width,$wall_thk),($wall_thk,$wall_thk),($wall_thk,$garage_depth - $wall_thk),($garage_width - $wall_thk,$garage_depth - $wall_thk),($garage_width - $wall_thk,$wall_thk),($garage_width - $pier_width,$wall_thk),($garage_width - $pier_width,0),($garage_width,0),($garage_width,$garage_depth),(0,$garage_depth)]
+    endsketch
+    extrude profile=#CurbSides distance=$curb_h mode=add
+
+    sketch name=CurbCenterPier
+        rect mode=plw p1=($pier_width + $door_width, 0) l=$pier_width w=$wall_thk
+    endsketch
+    extrude profile=#CurbCenterPier distance=$curb_h mode=add
+endpart
+
+part name=GarageFrontWall material="Brick"
+    sketch name=FrontOpenings on=@Plane(((0,-1,0)), ($wall_thk, $wall_thk, 0), ((1,0,0)))
+        pline closed=true pointlist=[(0,$curb_h),($u_d1_0,$curb_h),($u_d1_0,$door_height),($u_d1_1,$door_height),($u_d1_1,$curb_h),($u_d2_0,$curb_h),($u_d2_0,$door_height),($u_d2_1,$door_height),($u_d2_1,$curb_h),($u_front_end,$curb_h),($u_front_end,$z_plate),(0,$z_plate)]
+    endsketch
+    extrude profile=#FrontOpenings distance=$wall_thk mode=add
+endpart
+
+part name=GarageRearWall material="Brick"
+    .translate = (($wall_thk, $garage_depth - $wall_thk, $curb_h))
+    box length=@($garage_width - 2 * $wall_thk) width=$wall_thk height=$wall_height
+endpart
+
+part name=GarageLeftGableWall material="Brick"
+    sketch name=LeftGable on=@Plane(((1,0,0)), (0, 0, 0), ((0,1,0)))
+        pline closed=true pointlist=[(0,$curb_h),($garage_depth,$curb_h),($garage_depth,$z_plate),($garage_depth / 2,$z_ridge_garage),(0,$z_plate)]
+    endsketch
+    extrude profile=#LeftGable distance=$wall_thk mode=add
+endpart
+
+part name=GarageRightGableWall material="Brick"
+    sketch name=RightGable on=@Plane(((1,0,0)), ($garage_width - $wall_thk, 0, 0), ((0,1,0)))
+        pline closed=true pointlist=[(0,$curb_h),($wing_y0 + 1000,$curb_h),($wing_y0 + 1000,$curb_h + 2100),($wing_y0 + 1900,$curb_h + 2100),($wing_y0 + 1900,$curb_h),($garage_depth,$curb_h),($garage_depth,$z_plate),($garage_depth / 2,$z_ridge_garage),(0,$z_plate)]
+    endsketch
+    extrude profile=#RightGable distance=$wall_thk mode=add
+endpart
+
+part name=GarageDoor qty=2 material="MattePaint" color="#E9ECEF"
+    .translate = (($pier_width + ($index - 1) * ($door_width + $pier_width), 0, 0))
+    sketch name=DoorBacking on=@Plane(((0,-1,0)), (0, 125, 0), ((1,0,0)))
+        rect mode=plw p1=(0, 0) l=$door_width w=$door_height
+    endsketch
+    extrude profile=#DoorBacking distance=30 mode=add
+
+    sketch name=DoorPanels on=@Plane(((0,-1,0)), (0, 95, 0), ((1,0,0)))
+        rect mode=plw p1=(12, 12 + ($index - 1) * ($door_height / 4)) l=@($door_width - 24) w=@($door_height / 4 - 24) qty=4
+    endsketch
+    extrude profile=#DoorPanels distance=20 mode=add
+endpart
+
+part name=StudioFrontWall material="Teak"
+    sketch name=StudioFront on=@Plane(((0,-1,0)), ($garage_width, $wing_y0 + $wall_thk, $slab_step), ((1,0,0)))
+        rect mode=2p p1=(0, 0) p2=($front_span, $wall_height)
+        rect mode=plw p1=($st_end_pier + ($index - 1) * ($front_win_w + $st_mid_pier), $sill_h) l=$front_win_w w=$win_h qty=3
+    endsketch
+    extrude profile=#StudioFront distance=$wall_thk mode=add
+endpart
+
+part name=StudioFrontFrame qty=3 material="AnodizedAluminium" color="#394048"
+    .translate = (($garage_width + $st_end_pier + ($index - 1) * ($front_win_w + $st_mid_pier), $wing_y0 + $wall_thk / 2, $slab_step + $sill_h))
+    sketch name=FrontWinFrame on=@Plane(((0,-1,0)), (0, 50, 0), ((1,0,0)))
+        rect mode=2p p1=(0, 0) p2=($front_win_w, $win_h)
+        rect mode=2p p1=(55, 55) p2=($front_win_w - 55, $win_h - 55)
+    endsketch
+    extrude profile=#FrontWinFrame distance=100 mode=add
+endpart
+
+part name=StudioFrontGlass qty=3 material="ClearGlass"
+    .translate = (($garage_width + $st_end_pier + ($index - 1) * ($front_win_w + $st_mid_pier), $wing_y0 + $wall_thk / 2, $slab_step + $sill_h))
+    sketch name=FrontWinPane on=@Plane(((0,-1,0)), (0, 12, 0), ((1,0,0)))
+        rect mode=2p p1=(55, 55) p2=($front_win_w - 55, $win_h - 55)
+    endsketch
+    extrude profile=#FrontWinPane distance=24 mode=add
+endpart
+
+part name=StudioRearWall material="Teak"
+    sketch name=StudioRear on=@Plane(((0,-1,0)), ($garage_width, $garage_depth, $slab_step), ((1,0,0)))
+        rect mode=2p p1=(0, 0) p2=($front_span, $wall_height)
+        rect mode=plw p1=($rear_w1_x, $sill_h) l=$rear_win_w w=$win_h
+        rect mode=plw p1=($rear_w2_x, $sill_h) l=$rear_win_w w=$win_h
+    endsketch
+    extrude profile=#StudioRear distance=$wall_thk mode=add
+endpart
+
+part name=StudioRearFrame qty=2 material="AnodizedAluminium" color="#394048"
+    .translate = (($garage_width + @If(@Eq($index, 1, 0), $rear_w1_x, $rear_w2_x), $garage_depth - $wall_thk / 2, $slab_step + $sill_h))
+    sketch name=RearWinFrame on=@Plane(((0,-1,0)), (0, 50, 0), ((1,0,0)))
+        rect mode=2p p1=(0, 0) p2=($rear_win_w, $win_h)
+        rect mode=2p p1=(55, 55) p2=($rear_win_w - 55, $win_h - 55)
+    endsketch
+    extrude profile=#RearWinFrame distance=100 mode=add
+endpart
+
+part name=StudioRearGlass qty=2 material="ClearGlass"
+    .translate = (($garage_width + @If(@Eq($index, 1, 0), $rear_w1_x, $rear_w2_x), $garage_depth - $wall_thk / 2, $slab_step + $sill_h))
+    sketch name=RearWinPane on=@Plane(((0,-1,0)), (0, 12, 0), ((1,0,0)))
+        rect mode=2p p1=(55, 55) p2=($rear_win_w - 55, $win_h - 55)
+    endsketch
+    extrude profile=#RearWinPane distance=24 mode=add
+endpart
+
+part name=StudioEastWall material="Teak"
+    sketch name=StudioEast on=@Plane(((1,0,0)), ($garage_width + $living_length - $wall_thk, $wing_y0, $slab_step), ((0,1,0)))
+        pline closed=true pointlist=[(0,0),($living_width,0),($living_width,$wall_height),($living_width / 2,$wall_height + $studio_ridge_rise),(0,$wall_height)]
+        rect mode=plw p1=(($living_width - $east_win_w) / 2, $sill_h) l=$east_win_w w=$win_h
+    endsketch
+    extrude profile=#StudioEast distance=$wall_thk mode=add
+endpart
+
+part name=StudioEastFrame material="AnodizedAluminium" color="#394048"
+    .translate = (($garage_width + $living_length - $wall_thk / 2, $wing_y0 + ($living_width - $east_win_w) / 2, $slab_step + $sill_h))
+    sketch name=EastWinFrame on=@Plane(((1,0,0)), (-50, 0, 0), ((0,1,0)))
+        rect mode=2p p1=(0, 0) p2=($east_win_w, $win_h)
+        rect mode=2p p1=(55, 55) p2=($east_win_w - 55, $win_h - 55)
+    endsketch
+    extrude profile=#EastWinFrame distance=100 mode=add
+endpart
+
+part name=StudioEastGlass material="ClearGlass"
+    .translate = (($garage_width + $living_length - $wall_thk / 2, $wing_y0 + ($living_width - $east_win_w) / 2, $slab_step + $sill_h))
+    sketch name=EastWinPane on=@Plane(((1,0,0)), (-12, 0, 0), ((0,1,0)))
+        rect mode=2p p1=(55, 55) p2=($east_win_w - 55, $win_h - 55)
+    endsketch
+    extrude profile=#EastWinPane distance=24 mode=add
+endpart
+
+part name=InteriorPartition material="MattePaint" color="#E5E1D8"
+    sketch name=PartitionProfile on=@Plane(((1,0,0)), ($garage_width + $partition_x, $wing_y0 + $wall_thk, $slab_step), ((0,1,0)))
+        pline closed=true pointlist=[(0,0),(1200,0),(1200,2100),(2100,2100),(2100,0),($living_width - 2 * $wall_thk,0),($living_width - 2 * $wall_thk,$wall_height),(0,$wall_height)]
+    endsketch
+    extrude profile=#PartitionProfile distance=$part_thk mode=add
+endpart
+
+part name=GarageRoof material="MattePaint" color="#363D45"
+    sketch name=GarageRoofSec on=@Plane(((1,0,0)), (-$eave_overhang, 0, 0), ((0,1,0)))
+        pline closed=true pointlist=[(-$eave_overhang,$z_eave),($garage_depth / 2,$z_ridge_garage),($garage_depth + $eave_overhang,$z_eave),($garage_depth + $eave_overhang,$z_eave + $roof_vthk),($garage_depth / 2,$z_ridge_garage + $roof_vthk),(-$eave_overhang,$z_eave + $roof_vthk)]
+    endsketch
+    extrude profile=#GarageRoofSec distance=@($garage_width + $eave_overhang) mode=add
+endpart
+
+part name=StudioRoof material="MattePaint" color="#363D45"
+    sketch name=StudioRoofSec on=@Plane(((1,0,0)), ($garage_width, $wing_y0, 0), ((0,1,0)))
+        pline closed=true pointlist=[(-$eave_overhang,$z_eave),($living_width / 2,$z_ridge_studio),($living_width + $eave_overhang,$z_eave),($living_width + $eave_overhang,$z_eave + $roof_vthk),($living_width / 2,$z_ridge_studio + $roof_vthk),(-$eave_overhang,$z_eave + $roof_vthk)]
+    endsketch
+    extrude profile=#StudioRoofSec distance=@($living_length + $eave_overhang) mode=add
+endpart
+
+// @pres step name=Explode mode=parallel
+// @pres explode target=#Model.GarageRoof direction=((0,0,1)) distance=1800 duration=2.5
+// @pres explode target=#Model.StudioRoof direction=((0,0,1)) distance=1800 duration=2.5
+// @pres explode target=#Model.StudioFrontWall direction=((0,-1,0)) distance=1200 duration=2.5
+// @pres explode target=#Model.StudioFrontFrame[1] direction=((0,-1,0)) distance=1600 duration=2.5
+// @pres explode target=#Model.StudioFrontFrame[2] direction=((0,-1,0)) distance=1600 duration=2.5
+// @pres explode target=#Model.StudioFrontFrame[3] direction=((0,-1,0)) distance=1600 duration=2.5
+// @pres explode target=#Model.StudioFrontGlass[1] direction=((0,-1,0)) distance=1600 duration=2.5
+// @pres explode target=#Model.StudioFrontGlass[2] direction=((0,-1,0)) distance=1600 duration=2.5
+// @pres explode target=#Model.StudioFrontGlass[3] direction=((0,-1,0)) distance=1600 duration=2.5
+// @pres explode target=#Model.GarageDoor[1] direction=((0,-1,0)) distance=1000 duration=2.5
+// @pres explode target=#Model.GarageDoor[2] direction=((0,-1,0)) distance=1000 duration=2.5
+// @pres endstep
+// @pres step name=Return mode=parallel
+// @pres explode target=#Model.GarageRoof direction=((0,0,-1)) distance=1800 duration=2.5
+// @pres explode target=#Model.StudioRoof direction=((0,0,-1)) distance=1800 duration=2.5
+// @pres explode target=#Model.StudioFrontWall direction=((0,1,0)) distance=1200 duration=2.5
+// @pres explode target=#Model.StudioFrontFrame[1] direction=((0,1,0)) distance=1600 duration=2.5
+// @pres explode target=#Model.StudioFrontFrame[2] direction=((0,1,0)) distance=1600 duration=2.5
+// @pres explode target=#Model.StudioFrontFrame[3] direction=((0,1,0)) distance=1600 duration=2.5
+// @pres explode target=#Model.StudioFrontGlass[1] direction=((0,1,0)) distance=1600 duration=2.5
+// @pres explode target=#Model.StudioFrontGlass[2] direction=((0,1,0)) distance=1600 duration=2.5
+// @pres explode target=#Model.StudioFrontGlass[3] direction=((0,1,0)) distance=1600 duration=2.5
+// @pres explode target=#Model.GarageDoor[1] direction=((0,1,0)) distance=1000 duration=2.5
+// @pres explode target=#Model.GarageDoor[2] direction=((0,1,0)) distance=1000 duration=2.5
+// @pres endstep

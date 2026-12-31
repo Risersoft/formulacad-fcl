@@ -1,0 +1,29 @@
+#Env Pres
+#refer "x-2136137829897920777-r002.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Explode mode=parallel
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.GarageRoof direction=((0,0,1)) distance=1800 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.StudioRoof direction=((0,0,1)) distance=1800 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.StudioFrontWall direction=((0,-1,0)) distance=1200 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.StudioFrontFrame[1] direction=((0,-1,0)) distance=1600 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.StudioFrontFrame[2] direction=((0,-1,0)) distance=1600 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.StudioFrontFrame[3] direction=((0,-1,0)) distance=1600 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.StudioFrontGlass[1] direction=((0,-1,0)) distance=1600 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.StudioFrontGlass[2] direction=((0,-1,0)) distance=1600 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.StudioFrontGlass[3] direction=((0,-1,0)) distance=1600 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.GarageDoor[1] direction=((0,-1,0)) distance=1000 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.GarageDoor[2] direction=((0,-1,0)) distance=1000 duration=2.5
+endstep
+step name=Return mode=parallel
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.GarageRoof direction=((0,0,-1)) distance=1800 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.StudioRoof direction=((0,0,-1)) distance=1800 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.StudioFrontWall direction=((0,1,0)) distance=1200 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.StudioFrontFrame[1] direction=((0,1,0)) distance=1600 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.StudioFrontFrame[2] direction=((0,1,0)) distance=1600 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.StudioFrontFrame[3] direction=((0,1,0)) distance=1600 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.StudioFrontGlass[1] direction=((0,1,0)) distance=1600 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.StudioFrontGlass[2] direction=((0,1,0)) distance=1600 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.StudioFrontGlass[3] direction=((0,1,0)) distance=1600 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.GarageDoor[1] direction=((0,1,0)) distance=1000 duration=2.5
+explode target=#ParametricResidentialStudioAndAttachedGarageLayout.GarageDoor[2] direction=((0,1,0)) distance=1000 duration=2.5
+endstep
