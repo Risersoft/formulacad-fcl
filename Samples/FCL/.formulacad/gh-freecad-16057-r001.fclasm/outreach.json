@@ -1,0 +1,84 @@
+{
+  "sourceUrl": "https://github.com/FreeCAD/FreeCAD/issues/16057",
+  "source": {
+    "provider": "GitHub Issues",
+    "id": "gh-freecad-16057",
+    "text": "Assembly: Cylindrical Joint fails to create unless closely aligned before joint creation",
+    "query": "joint",
+    "retrievedAt": "2026-12-31T18:32:47.5859432+00:00",
+    "createdAt": "2024-08-25T16:03:48+00:00",
+    "likes": 0,
+    "reposts": 0,
+    "replies": 18,
+    "quotes": 0,
+    "metricsAvailable": true
+  },
+  "selection": {
+    "series": "mechanical",
+    "sampleIdentity": "",
+    "sampleReason": "New J-slot cylindrical-joint indexing plunger combining coaxial rotation and axial stroke; distinct from prior clevis-pin hinge, ball-screw linear slide, and bearing-shaft assemblies.",
+    "name": "Parametric Cylindrical-Joint Indexing Plunger and Slotted Bushing Assembly",
+    "sourceId": "gh-freecad-16057",
+    "reason": "Leads all GitHub Issues candidates in discussion volume (18 comments), trading an older creation date for high community interest in coaxial cylindrical joint alignment where parts must both rotate and translate along a shared axis. Showcases FormulaCAD parametric sketches, formula-driven helical/slotted track clearance, and multi-component coaxial assembly positioning.",
+    "cadIdea": "Create a multi-component Assembly of a cylindrical indexing plunger and J-slot guide bushing demonstrating simultaneous axial sliding and angular rotation along a shared axis. Model a flanged steel guide bushing (32 mm outer barrel, 52 mm mounting flange with four M5 counterbored holes, and an L-shaped J-slot cam groove), a stepped hardened-steel plunger shaft (16 mm nominal bore with 0.15 mm radial clearance), a transverse locking cross-pin riding inside the J-slot, a simplified helical spring sleeve envelope, and a knurled aluminum pull-knob collar. Expose editable parameters for shaft diameter, radial clearance, axial retract stroke (10 to 25 mm), lock rotation angle (0 to 45 degrees), and flange thickness so formulas keep the pin aligned inside the slot across retracted and locked positions. Finishes: Steel shaft and bushing, AnodizedAluminium knob, Brass cross-pin. Geometry and clearance study only; spring force and wear limits are outside scope.",
+    "environment": "Assembly"
+  },
+  "hashtags": [
+    {
+      "tag": "#FreeCAD",
+      "sourceIds": [
+        "2137824366281011392",
+        "2137826449604403365"
+      ],
+      "lastSeen": "2026-12-31T18:32:47.0138903+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 2.0016615930562054
+    },
+    {
+      "tag": "#inthewild",
+      "sourceIds": [
+        "2137824366281011392"
+      ],
+      "lastSeen": "2026-12-31T18:32:47.0138903+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.6435995483701444
+    },
+    {
+      "tag": "#WIP",
+      "sourceIds": [
+        "2137824366281011392"
+      ],
+      "lastSeen": "2026-12-31T18:32:47.0138903+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.6435995483668178
+    },
+    {
+      "tag": "#BIM",
+      "sourceIds": [
+        "2138650178932347287"
+      ],
+      "lastSeen": "2026-12-31T18:32:46.4733138+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.2913824220511165
+    },
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2138650178932347287"
+      ],
+      "lastSeen": "2026-12-31T18:32:46.4733138+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.291382422043983
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2138650178932347287"
+      ],
+      "lastSeen": "2026-12-31T18:32:46.4733138+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.2913824220368495
+    }
+  ],
+  "previewFailure": ""
+}
