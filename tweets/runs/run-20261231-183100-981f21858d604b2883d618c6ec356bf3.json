@@ -4,31 +4,89 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261231-183100-981f21858d604b2883d618c6ec356bf3",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-31T18:31:00.1700608+00:00",
   "startedAt": "2026-12-31T19:05:55.4692254+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-31T19:05:55.5887299+00:00",
+  "finishedAt": "2026-12-31T19:14:13.6177297+00:00",
+  "updatedAt": "2026-12-31T19:14:13.6671792+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
   "candidatesRead": 0,
   "candidatesConsidered": 0,
   "selectedSourceId": "se-43157",
-  "selectionReason": "",
+  "selectionReason": "Highest-scoring Engineering Stack Exchange candidate (score 2, 2 answers), trading older question age for strong practical relevance to civil and architectural expansion-joint detailing. Addresses the underrepresented architecture category and highlights FormulaCAD multi-ribbed 2D sketch profiles, cutaway concrete block assemblies, and associative section drawings.",
   "bundledSamplesChecked": 0,
   "gallerySamplesChecked": 0,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
+  "sampleSelectionReason": "New cutaway concrete expansion-joint detail with an extruded multi-ribbed center-bulb waterstop and dowel assembly; distinct from prior structural baseplate, staircase, and facade models.",
+  "hashtags": [
+    {
+      "tag": "#FreeCAD",
+      "sourceIds": [
+        "2137824366281011392",
+        "2137826449604403365"
+      ],
+      "lastSeen": "2026-12-31T18:32:47.0138903+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 2.001661592647707
+    },
+    {
+      "tag": "#inthewild",
+      "sourceIds": [
+        "2137824366281011392"
+      ],
+      "lastSeen": "2026-12-31T18:32:47.0138903+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.6435995480327819
+    },
+    {
+      "tag": "#WIP",
+      "sourceIds": [
+        "2137824366281011392"
+      ],
+      "lastSeen": "2026-12-31T18:32:47.0138903+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.6435995480297327
+    },
+    {
+      "tag": "#BIM",
+      "sourceIds": [
+        "2138650178932347287"
+      ],
+      "lastSeen": "2026-12-31T18:32:46.4733138+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.2913824212625404
+    },
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2138650178932347287"
+      ],
+      "lastSeen": "2026-12-31T18:32:46.4733138+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.291382421255407
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2138650178932347287"
+      ],
+      "lastSeen": "2026-12-31T18:32:46.4733138+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.2913824212398428
+    }
+  ],
+  "proposalIds": [
+    "se-43157"
+  ],
   "readsReserved": 0,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 3,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 0.420079650,
+  "admittedAt": "2026-12-31T19:05:55.7397309+00:00",
+  "admissionDay": "2027-01-01",
   "failure": ""
 }
