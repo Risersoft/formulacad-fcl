@@ -5107,6 +5107,40 @@
       "sortOrder": null,
       "series": "machinery",
       "featureOrder": null
+    },
+    "bw-0110198e2b27d2da0fde099e0e42d66a": {
+      "images": [
+        "Samples/FCL/.formulacad/bw-0110198e2b27d2da0fde099e0e42d66a-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/bw-0110198e2b27d2da0fde099e0e42d66a-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Folding Banquet Table with Paired Frames",
+      "description": "Slide the locking collars clear and fold the two tubular leg frames under the tabletop. Adjust the top length and width, apron depth and tube diameter to see how the pivots and stays fit.",
+      "markdown": null,
+      "file": "Samples/FCL/bw-0110198e2b27d2da0fde099e0e42d66a-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/bw-0110198e2b27d2da0fde099e0e42d66a-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Furniture",
+        "Table",
+        "Folding",
+        "Mechanism"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-31T21:27:18.9946706+00:00",
+      "sortOrder": null,
+      "series": "furniture",
+      "featureOrder": null
     }
   }
 }

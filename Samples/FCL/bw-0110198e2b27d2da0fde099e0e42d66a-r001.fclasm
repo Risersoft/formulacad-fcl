@@ -1,0 +1,602 @@
+#Env Assembly
+// @overview Folding rectangular banquet table with chamfered composite top, steel apron, and U-leg frames.
+// @features Staggered pivot brackets mount one leg inward by tube diameter plus 4 mm, with knee stay braces and slide collars.
+// @try Change leg tube diameter or apron depth to adjust the tubular frame gauge and stowed apron pocket.
+// @tags Furniture, Table, Folding, Mechanism
+
+param table_len:number=1800 input=true name="Table Length" group="Dimensions" unit="mm" min=1650 max=2400 step=50
+param table_wid:number=750 input=true name="Table Width" group="Dimensions" unit="mm" min=600 max=1000 step=25
+param apron_depth:number=56 input=true name="Apron Depth" group="Frame" unit="mm" min=48 max=90 step=2
+param tube_dia:number=26 input=true name="Leg Tube Diameter" group="Frame" unit="mm" min=20 max=32 step=2
+
+params table_ht=740, top_thk=22, apron_inset=35, apron_w=24, foot_pad=4
+params z_top_bot=@($table_ht - $top_thk)
+params z_apron_bot=@($z_top_bot - $apron_depth)
+params apron_x_out=@($table_len/2 - $apron_inset), apron_y_out=@($table_wid/2 - $apron_inset)
+params apron_x_in=@($apron_x_out - $apron_w), apron_y_in=@($apron_y_out - $apron_w)
+
+params x_piv=@($table_len/2 - 115)
+params z_piv=@($z_top_bot - $tube_dia/2 - 12)
+params leg_h=@($z_piv - ($tube_dia/2 + $foot_pad))
+params bend_r=@(2 * $tube_dia)
+
+params y_leg1=@($apron_y_in - 6 - $tube_dia/2 - 12)
+params y_leg2=@($y_leg1 - ($tube_dia + 4))
+
+params brace_r=160, brace_a=240
+params brace_diag=@Sqrt($brace_a*$brace_a + $brace_r*$brace_r)
+params L1=@(($brace_diag + $brace_a - $brace_r) / 2)
+params L2=@(($brace_diag - $brace_a + $brace_r) / 2)
+params theta0=@ATan2Deg($brace_r, $brace_a)
+params k_x_off=@($brace_a - $L1 * @CosDeg($theta0))
+params k_z_off=@(-$L1 * @SinDeg($theta0))
+
+params y_lb1=@($y_leg1 - $tube_dia/2 - 10)
+params y_ub1=@($y_lb1 - 6)
+params y_col1=@(($y_ub1 + $y_lb1) / 2)
+
+params y_lb2=@($y_leg2 - $tube_dia/2 - 10)
+params y_ub2=@($y_lb2 - 6)
+params y_col2=@(($y_ub2 + $y_lb2) / 2)
+
+part name=Tabletop material="WhiteLaminate" color="#EAE6DC"
+    .translate = ((0, 0, $z_top_bot))
+
+    sketch name=top_profile
+        rect mode=2p p1=(-$table_len/2, -$table_wid/2) p2=($table_len/2, $table_wid/2) filletradius=20
+    endsketch
+
+    extrude profile=#top_profile distance=$top_thk mode=add
+    chamfer3d edge="edges.top[0]" distance=4
+    chamfer3d edge="edges.bottom[0]" distance=3
+endpart
+
+part name=ApronFrame material="PowderCoated" color="#4E5863"
+    .translate = ((0, 0, $z_apron_bot))
+
+    sketch name=apron_sk
+        rect mode=2p p1=(-$apron_x_out, -$apron_y_out) p2=($apron_x_out, $apron_y_out) filletradius=12
+        rect mode=2p p1=(-$apron_x_in, -$apron_y_in) p2=($apron_x_in, $apron_y_in) filletradius=4
+    endsketch
+
+    extrude profile=#apron_sk distance=$apron_depth mode=add
+endpart
+
+part name=ApronMount1 material="GalvanizedSteel"
+    params mount_z=@($z_piv - 10)
+    params mount_h=@($z_top_bot - $mount_z)
+    .translate = ((-$x_piv + $brace_a, 0, $mount_z))
+
+    sketch name=ears_sk
+        rect mode=2p p1=(-10, -$y_ub1 + 2.5) p2=(10, -$y_ub1 + 7.5)
+        rect mode=2p p1=(-10, $y_ub1 - 7.5) p2=(10, $y_ub1 - 2.5)
+    endsketch
+
+    extrude profile=#ears_sk distance=@($mount_h - 3) mode=add
+
+    sketch name=strap_sk on=@Plane(((0,0,1)), (0, 0, $mount_h - 4), ((1,0,0)))
+        rect mode=2p p1=(-12, -$apron_y_in) p2=(12, $apron_y_in)
+    endsketch
+
+    extrude profile=#strap_sk distance=4 mode=add
+endpart
+
+part name=ApronMount2 material="GalvanizedSteel"
+    params mount_z=@($z_piv - 10)
+    params mount_h=@($z_top_bot - $mount_z)
+    .translate = (($x_piv - $brace_a, 0, $mount_z))
+
+    sketch name=ears_sk
+        rect mode=2p p1=(-10, -$y_ub2 + 2.5) p2=(10, -$y_ub2 + 7.5)
+        rect mode=2p p1=(-10, $y_ub2 - 7.5) p2=(10, $y_ub2 - 2.5)
+    endsketch
+
+    extrude profile=#ears_sk distance=@($mount_h - 3) mode=add
+
+    sketch name=strap_sk on=@Plane(((0,0,1)), (0, 0, $mount_h - 4), ((1,0,0)))
+        rect mode=2p p1=(-12, -$apron_y_in) p2=(12, $apron_y_in)
+    endsketch
+
+    extrude profile=#strap_sk distance=4 mode=add
+endpart
+
+part name=ApronPin1 qty=2 material="Chrome"
+    .translate = ((0, 0, -7))
+    .rx = 90
+    .translate = ((-$x_piv + $brace_a, ($index*2 - 3)*($y_ub1 - 2.5), $z_piv))
+
+    sketch name=apin1_sk
+        circle mode=cr c=(0,0) r=3.5
+    endsketch
+
+    extrude profile=#apin1_sk distance=14 mode=add
+endpart
+
+part name=ApronPin2 qty=2 material="Chrome"
+    .translate = ((0, 0, -7))
+    .rx = 90
+    .translate = (($x_piv - $brace_a, ($index*2 - 3)*($y_ub2 - 2.5), $z_piv))
+
+    sketch name=apin2_sk
+        circle mode=cr c=(0,0) r=3.5
+    endsketch
+
+    extrude profile=#apin2_sk distance=14 mode=add
+endpart
+
+part name=PivotBracket1 qty=2 newdef=true material="GalvanizedSteel"
+    params ys=@($index*2 - 3)
+    params brkt_z=@($z_piv - $tube_dia/2 - 3)
+    params brkt_h=@($z_top_bot - $brkt_z)
+    params y_in_a=@($ys * ($y_leg1 - $tube_dia/2 - 6.5))
+    params y_in_b=@($ys * ($y_leg1 - $tube_dia/2 - 0.5))
+    params y_out_a=@($ys * ($y_leg1 + $tube_dia/2 + 0.5))
+    params y_out_b=@($ys * ($y_leg1 + $tube_dia/2 + 6.5))
+    params y_wall_in=@($ys * ($apron_y_in - 6))
+    params y_wall_out=@($ys * $apron_y_in)
+    .translate = ((-$x_piv, 0, $brkt_z))
+
+    sketch name=cheeks_sk
+        rect mode=2p p1=(-18, @Min($y_in_a, $y_in_b)) p2=(18, @Max($y_in_a, $y_in_b))
+        rect mode=2p p1=(-18, @Min($y_out_a, $y_out_b)) p2=(18, @Max($y_out_a, $y_out_b))
+        rect mode=2p p1=(-24, @Min($y_wall_in, $y_wall_out)) p2=(24, @Max($y_wall_in, $y_wall_out))
+    endsketch
+
+    extrude profile=#cheeks_sk distance=@($brkt_h - 3) mode=add
+
+    sketch name=flange_sk on=@Plane(((0,0,1)), (0, 0, $brkt_h - 4), ((1,0,0)))
+        rect mode=2p p1=(-24, @Min($y_in_a, $y_wall_out)) p2=(24, @Max($y_in_a, $y_wall_out))
+    endsketch
+
+    extrude profile=#flange_sk distance=4 mode=add
+endpart
+
+part name=PivotBracket2 qty=2 newdef=true material="GalvanizedSteel"
+    params ys=@($index*2 - 3)
+    params brkt_z=@($z_piv - $tube_dia/2 - 3)
+    params brkt_h=@($z_top_bot - $brkt_z)
+    params y_in_a=@($ys * ($y_leg2 - $tube_dia/2 - 6.5))
+    params y_in_b=@($ys * ($y_leg2 - $tube_dia/2 - 0.5))
+    params y_out_a=@($ys * ($y_leg2 + $tube_dia/2 + 0.5))
+    params y_out_b=@($ys * ($y_leg2 + $tube_dia/2 + 6.5))
+    params y_wall_in=@($ys * ($apron_y_in - 6))
+    params y_wall_out=@($ys * $apron_y_in)
+    .translate = (($x_piv, 0, $brkt_z))
+
+    sketch name=cheeks_sk
+        rect mode=2p p1=(-18, @Min($y_in_a, $y_in_b)) p2=(18, @Max($y_in_a, $y_in_b))
+        rect mode=2p p1=(-18, @Min($y_out_a, $y_out_b)) p2=(18, @Max($y_out_a, $y_out_b))
+        rect mode=2p p1=(-24, @Min($y_wall_in, $y_wall_out)) p2=(24, @Max($y_wall_in, $y_wall_out))
+    endsketch
+
+    extrude profile=#cheeks_sk distance=@($brkt_h - 3) mode=add
+
+    sketch name=flange_sk on=@Plane(((0,0,1)), (0, 0, $brkt_h - 4), ((1,0,0)))
+        rect mode=2p p1=(-24, @Min($y_in_a, $y_wall_out)) p2=(24, @Max($y_in_a, $y_wall_out))
+    endsketch
+
+    extrude profile=#flange_sk distance=4 mode=add
+endpart
+
+part name=PivotPin1 qty=2 material="Chrome"
+    params pin_len=@($tube_dia + 18)
+    .translate = ((0, 0, -$pin_len/2))
+    .rx = 90
+    .translate = ((-$x_piv, ($index*2 - 3)*$y_leg1, $z_piv))
+
+    sketch name=pin_sk
+        circle mode=cr c=(0,0) r=4
+    endsketch
+
+    extrude profile=#pin_sk distance=$pin_len mode=add
+endpart
+
+part name=PivotPin2 qty=2 material="Chrome"
+    params pin_len=@($tube_dia + 18)
+    .translate = ((0, 0, -$pin_len/2))
+    .rx = 90
+    .translate = (($x_piv, ($index*2 - 3)*$y_leg2, $z_piv))
+
+    sketch name=pin_sk
+        circle mode=cr c=(0,0) r=4
+    endsketch
+
+    extrude profile=#pin_sk distance=$pin_len mode=add
+endpart
+
+assembly name=LegAssembly1
+    part name=LegVert1 qty=2 material="PowderCoated" color="#4E5863"
+        params v_len=@($leg_h - $bend_r + $tube_dia/2)
+        .translate = ((-$x_piv, ($index*2 - 3)*$y_leg1, $z_piv - $leg_h + $bend_r))
+
+        sketch name=vert_sk
+            circle mode=cr c=(0,0) r=@($tube_dia/2)
+        endsketch
+
+        extrude profile=#vert_sk distance=$v_len mode=add
+    endpart
+
+    part name=LegElbow1 qty=2 newdef=true material="PowderCoated" color="#4E5863"
+        params ys=@($index*2 - 3)
+        .rz = @($ys * 90)
+        .translate = ((-$x_piv, $ys * ($y_leg1 - $bend_r), $z_piv - $leg_h + $bend_r))
+
+        sketch name=elbow_sk
+            circle mode=cr c=($bend_r, 0) r=@($tube_dia/2)
+        endsketch
+
+        revolve profile=#elbow_sk axis=((0,1,0)) angle=90 mode=add
+    endpart
+
+    part name=LegCross1 material="PowderCoated" color="#4E5863"
+        params c_len=@(2 * ($y_leg1 - $bend_r))
+        .translate = ((0, 0, -$c_len/2))
+        .rx = 90
+        .translate = ((-$x_piv, 0, $z_piv - $leg_h))
+
+        sketch name=cross_sk
+            circle mode=cr c=(0,0) r=@($tube_dia/2)
+        endsketch
+
+        extrude profile=#cross_sk distance=$c_len mode=add
+    endpart
+
+    part name=RubberFoot1 qty=2 material="Rubber" color="#343840"
+        .translate = ((0, 0, -18))
+        .rx = 90
+        .translate = ((-$x_piv, ($index*2 - 3)*($y_leg1 - $bend_r - 38), $z_piv - $leg_h))
+
+        sketch name=foot_sk
+            circle mode=cr c=(0,0) r=@($tube_dia/2 + $foot_pad)
+        endsketch
+
+        extrude profile=#foot_sk distance=36 mode=add
+    endpart
+
+    part name=LegEndCap1 qty=2 material="Rubber" color="#343840"
+        .translate = ((-$x_piv, ($index*2 - 3)*$y_leg1, $z_piv + $tube_dia/2))
+
+        sketch name=cap_sk
+            circle mode=cr c=(0,0) r=@($tube_dia/2)
+        endsketch
+
+        extrude profile=#cap_sk distance=1 mode=add
+    endpart
+
+    part name=LegClevis1 qty=2 newdef=true material="GalvanizedSteel"
+        params ys=@($index*2 - 3)
+        params y_leg_ctr=@($ys * $y_leg1)
+        params y_tab_in=@($ys * ($y_lb1 + 2.5))
+        params y_tab_out=@($ys * ($y_lb1 + 7.5))
+        .translate = ((-$x_piv, 0, $z_piv - $brace_r - 7))
+
+        sketch name=clevis_sk
+            rect mode=2p p1=(-6, @Min($y_tab_in, $y_leg_ctr)) p2=(6, @Max($y_tab_in, $y_leg_ctr))
+            rect mode=2p p1=(-7, @Min($y_tab_in, $y_tab_out)) p2=(7, @Max($y_tab_in, $y_tab_out))
+        endsketch
+
+        extrude profile=#clevis_sk distance=14 mode=add
+    endpart
+
+    part name=ClevisPin1 qty=2 material="Chrome"
+        .translate = ((0, 0, -7))
+        .rx = 90
+        .translate = ((-$x_piv, ($index*2 - 3)*($y_lb1 + 2.5), $z_piv - $brace_r))
+
+        sketch name=cpin1_sk
+            circle mode=cr c=(0,0) r=3.5
+        endsketch
+
+        extrude profile=#cpin1_sk distance=14 mode=add
+    endpart
+endassembly
+
+assembly name=LegAssembly2
+    part name=LegVert2 qty=2 material="PowderCoated" color="#4E5863"
+        params v_len=@($leg_h - $bend_r + $tube_dia/2)
+        .translate = (($x_piv, ($index*2 - 3)*$y_leg2, $z_piv - $leg_h + $bend_r))
+
+        sketch name=vert_sk
+            circle mode=cr c=(0,0) r=@($tube_dia/2)
+        endsketch
+
+        extrude profile=#vert_sk distance=$v_len mode=add
+    endpart
+
+    part name=LegElbow2 qty=2 newdef=true material="PowderCoated" color="#4E5863"
+        params ys=@($index*2 - 3)
+        .rz = @($ys * 90)
+        .translate = (($x_piv, $ys * ($y_leg2 - $bend_r), $z_piv - $leg_h + $bend_r))
+
+        sketch name=elbow_sk
+            circle mode=cr c=($bend_r, 0) r=@($tube_dia/2)
+        endsketch
+
+        revolve profile=#elbow_sk axis=((0,1,0)) angle=90 mode=add
+    endpart
+
+    part name=LegCross2 material="PowderCoated" color="#4E5863"
+        params c_len=@(2 * ($y_leg2 - $bend_r))
+        .translate = ((0, 0, -$c_len/2))
+        .rx = 90
+        .translate = (($x_piv, 0, $z_piv - $leg_h))
+
+        sketch name=cross_sk
+            circle mode=cr c=(0,0) r=@($tube_dia/2)
+        endsketch
+
+        extrude profile=#cross_sk distance=$c_len mode=add
+    endpart
+
+    part name=RubberFoot2 qty=2 material="Rubber" color="#343840"
+        .translate = ((0, 0, -18))
+        .rx = 90
+        .translate = (($x_piv, ($index*2 - 3)*($y_leg2 - $bend_r - 38), $z_piv - $leg_h))
+
+        sketch name=foot_sk
+            circle mode=cr c=(0,0) r=@($tube_dia/2 + $foot_pad)
+        endsketch
+
+        extrude profile=#foot_sk distance=36 mode=add
+    endpart
+
+    part name=LegEndCap2 qty=2 material="Rubber" color="#343840"
+        .translate = (($x_piv, ($index*2 - 3)*$y_leg2, $z_piv + $tube_dia/2))
+
+        sketch name=cap_sk
+            circle mode=cr c=(0,0) r=@($tube_dia/2)
+        endsketch
+
+        extrude profile=#cap_sk distance=1 mode=add
+    endpart
+
+    part name=LegClevis2 qty=2 newdef=true material="GalvanizedSteel"
+        params ys=@($index*2 - 3)
+        params y_leg_ctr=@($ys * $y_leg2)
+        params y_tab_in=@($ys * ($y_lb2 + 2.5))
+        params y_tab_out=@($ys * ($y_lb2 + 7.5))
+        .translate = (($x_piv, 0, $z_piv - $brace_r - 7))
+
+        sketch name=clevis_sk
+            rect mode=2p p1=(-6, @Min($y_tab_in, $y_leg_ctr)) p2=(6, @Max($y_tab_in, $y_leg_ctr))
+            rect mode=2p p1=(-7, @Min($y_tab_in, $y_tab_out)) p2=(7, @Max($y_tab_in, $y_tab_out))
+        endsketch
+
+        extrude profile=#clevis_sk distance=14 mode=add
+    endpart
+
+    part name=ClevisPin2 qty=2 material="Chrome"
+        .translate = ((0, 0, -7))
+        .rx = 90
+        .translate = (($x_piv, ($index*2 - 3)*($y_lb2 + 2.5), $z_piv - $brace_r))
+
+        sketch name=cpin2_sk
+            circle mode=cr c=(0,0) r=3.5
+        endsketch
+
+        extrude profile=#cpin2_sk distance=14 mode=add
+    endpart
+endassembly
+
+assembly name=UpperBraceGroup1
+    part name=UpperBraceBar1 qty=2 material="StainlessSteel"
+        .translate = ((0, 0, -2.5))
+        .rx = 90
+        .ry = @(-$theta0)
+        .translate = ((-$x_piv + $brace_a, ($index*2 - 3)*$y_ub1, $z_piv))
+
+        sketch name=ubar1_sk
+            pline closed=true
+                pointlist=[(-$L1, -8), (0, -8), (0, 8), (-$L1, 8)]
+                bulgelist=[0, 1, 0, 1]
+        endsketch
+
+        extrude profile=#ubar1_sk distance=5 mode=add
+    endpart
+
+    part name=KneePin1 qty=2 material="Chrome"
+        .translate = ((0, 0, -8))
+        .rx = 90
+        .translate = ((-$x_piv + $k_x_off, ($index*2 - 3)*$y_col1, $z_piv + $k_z_off))
+
+        sketch name=kpin1_sk
+            circle mode=cr c=(0,0) r=3.5
+        endsketch
+
+        extrude profile=#kpin1_sk distance=16 mode=add
+    endpart
+
+    part name=Collar1 qty=2 material="Brass" color="#D9A84C"
+        .translate = ((0, 0, -22))
+        .rz = 90
+        .ry = @(-90 - $theta0)
+        .translate = ((-$x_piv + $k_x_off, ($index*2 - 3)*$y_col1, $z_piv + $k_z_off))
+
+        sketch name=col1_sk
+            rect mode=2p p1=(-8, -12) p2=(8, 12) filletradius=2
+            rect mode=2p p1=(-6, -8.5) p2=(6, 8.5)
+        endsketch
+
+        extrude profile=#col1_sk distance=44 mode=add
+    endpart
+endassembly
+
+assembly name=LowerBraceGroup1
+    part name=LowerBraceBar1 qty=2 material="StainlessSteel"
+        .translate = ((0, 0, -2.5))
+        .rx = 90
+        .ry = @(-$theta0)
+        .translate = ((-$x_piv, ($index*2 - 3)*$y_lb1, $z_piv - $brace_r))
+
+        sketch name=lbar1_sk
+            pline closed=true
+                pointlist=[(0, -8), ($L2, -8), ($L2, 8), (0, 8)]
+                bulgelist=[0, 1, 0, 1]
+        endsketch
+
+        extrude profile=#lbar1_sk distance=5 mode=add
+    endpart
+endassembly
+
+assembly name=UpperBraceGroup2
+    part name=UpperBraceBar2 qty=2 material="StainlessSteel"
+        .translate = ((0, 0, -2.5))
+        .rx = 90
+        .ry = $theta0
+        .translate = (($x_piv - $brace_a, ($index*2 - 3)*$y_ub2, $z_piv))
+
+        sketch name=ubar2_sk
+            pline closed=true
+                pointlist=[(0, -8), ($L1, -8), ($L1, 8), (0, 8)]
+                bulgelist=[0, 1, 0, 1]
+        endsketch
+
+        extrude profile=#ubar2_sk distance=5 mode=add
+    endpart
+
+    part name=KneePin2 qty=2 material="Chrome"
+        .translate = ((0, 0, -8))
+        .rx = 90
+        .translate = (($x_piv - $k_x_off, ($index*2 - 3)*$y_col2, $z_piv + $k_z_off))
+
+        sketch name=kpin2_sk
+            circle mode=cr c=(0,0) r=3.5
+        endsketch
+
+        extrude profile=#kpin2_sk distance=16 mode=add
+    endpart
+
+    part name=Collar2 qty=2 material="Brass" color="#D9A84C"
+        .translate = ((0, 0, -22))
+        .rz = 90
+        .ry = @(90 + $theta0)
+        .translate = (($x_piv - $k_x_off, ($index*2 - 3)*$y_col2, $z_piv + $k_z_off))
+
+        sketch name=col2_sk
+            rect mode=2p p1=(-8, -12) p2=(8, 12) filletradius=2
+            rect mode=2p p1=(-6, -8.5) p2=(6, 8.5)
+        endsketch
+
+        extrude profile=#col2_sk distance=44 mode=add
+    endpart
+endassembly
+
+assembly name=LowerBraceGroup2
+    part name=LowerBraceBar2 qty=2 material="StainlessSteel"
+        .translate = ((0, 0, -2.5))
+        .rx = 90
+        .ry = $theta0
+        .translate = (($x_piv, ($index*2 - 3)*$y_lb2, $z_piv - $brace_r))
+
+        sketch name=lbar2_sk
+            pline closed=true
+                pointlist=[(-$L2, -8), (0, -8), (0, 8), (-$L2, 8)]
+                bulgelist=[0, 1, 0, 1]
+        endsketch
+
+        extrude profile=#lbar2_sk distance=5 mode=add
+    endpart
+endassembly
+
+// @pres step name=UnlockCollars mode=parallel
+// @pres explode target=#Model.UpperBraceGroup1.Collar1[1] direction=((0.8321,0,0.5547)) distance=130 duration=1.2
+// @pres explode target=#Model.UpperBraceGroup1.Collar1[2] direction=((0.8321,0,0.5547)) distance=130 duration=1.2
+// @pres explode target=#Model.UpperBraceGroup2.Collar2[1] direction=((-0.8321,0,0.5547)) distance=130 duration=1.2
+// @pres explode target=#Model.UpperBraceGroup2.Collar2[2] direction=((-0.8321,0,0.5547)) distance=130 duration=1.2
+// @pres endstep
+// @pres step name=Fold1 mode=parallel
+// @pres rotate target=#Model.LegAssembly1 axis=((0,1,0)) center=(-785,0,693) angle=-7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup1 axis=((0,1,0)) center=(-545,0,693) angle=12.832597 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup1 axis=((0,1,0)) center=(-777.155127,0,573.31037) angle=-29.525558 duration=0.4
+// @pres rotate target=#Model.LegAssembly2 axis=((0,1,0)) center=(785,0,693) angle=7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup2 axis=((0,1,0)) center=(545,0,693) angle=-12.832597 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup2 axis=((0,1,0)) center=(777.155127,0,573.31037) angle=29.525558 duration=0.4
+// @pres endstep
+// @pres step name=Fold2 mode=parallel
+// @pres rotate target=#Model.LegAssembly1 axis=((0,1,0)) center=(-785,0,693) angle=-7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup1 axis=((0,1,0)) center=(-545,0,693) angle=4.238702 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup1 axis=((0,1,0)) center=(-769.829483,0,616.732661) angle=-14.563367 duration=0.4
+// @pres rotate target=#Model.LegAssembly2 axis=((0,1,0)) center=(785,0,693) angle=7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup2 axis=((0,1,0)) center=(545,0,693) angle=-4.238702 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup2 axis=((0,1,0)) center=(769.829483,0,616.732661) angle=14.563367 duration=0.4
+// @pres endstep
+// @pres step name=Fold3 mode=parallel
+// @pres rotate target=#Model.LegAssembly1 axis=((0,1,0)) center=(-785,0,693) angle=-7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup1 axis=((0,1,0)) center=(-545,0,693) angle=2.928982 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup1 axis=((0,1,0)) center=(-764.792929,0,633.471887) angle=-12.340795 duration=0.4
+// @pres rotate target=#Model.LegAssembly2 axis=((0,1,0)) center=(785,0,693) angle=7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup2 axis=((0,1,0)) center=(545,0,693) angle=-2.928982 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup2 axis=((0,1,0)) center=(764.792929,0,633.471887) angle=12.340795 duration=0.4
+// @pres endstep
+// @pres step name=Fold4 mode=parallel
+// @pres rotate target=#Model.LegAssembly1 axis=((0,1,0)) center=(-785,0,693) angle=-7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup1 axis=((0,1,0)) center=(-545,0,693) angle=2.295032 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup1 axis=((0,1,0)) center=(-761.272823,0,644.886044) angle=-11.274967 duration=0.4
+// @pres rotate target=#Model.LegAssembly2 axis=((0,1,0)) center=(785,0,693) angle=7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup2 axis=((0,1,0)) center=(545,0,693) angle=-2.295032 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup2 axis=((0,1,0)) center=(761.272823,0,644.886044) angle=11.274967 duration=0.4
+// @pres endstep
+// @pres step name=Fold5 mode=parallel
+// @pres rotate target=#Model.LegAssembly1 axis=((0,1,0)) center=(-785,0,693) angle=-7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup1 axis=((0,1,0)) center=(-545,0,693) angle=1.918261 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup1 axis=((0,1,0)) center=(-758.701239,0,653.641123) angle=-10.645319 duration=0.4
+// @pres rotate target=#Model.LegAssembly2 axis=((0,1,0)) center=(785,0,693) angle=7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup2 axis=((0,1,0)) center=(545,0,693) angle=-1.918261 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup2 axis=((0,1,0)) center=(758.701239,0,653.641123) angle=10.645319 duration=0.4
+// @pres endstep
+// @pres step name=Fold6 mode=parallel
+// @pres rotate target=#Model.LegAssembly1 axis=((0,1,0)) center=(-785,0,693) angle=-7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup1 axis=((0,1,0)) center=(-545,0,693) angle=1.671516 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup1 axis=((0,1,0)) center=(-756.776905,0,660.817729) angle=-10.234704 duration=0.4
+// @pres rotate target=#Model.LegAssembly2 axis=((0,1,0)) center=(785,0,693) angle=7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup2 axis=((0,1,0)) center=(545,0,693) angle=-1.671516 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup2 axis=((0,1,0)) center=(756.776905,0,660.817729) angle=10.234704 duration=0.4
+// @pres endstep
+// @pres step name=Fold7 mode=parallel
+// @pres rotate target=#Model.LegAssembly1 axis=((0,1,0)) center=(-785,0,693) angle=-7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup1 axis=((0,1,0)) center=(-545,0,693) angle=1.50139 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup1 axis=((0,1,0)) center=(-755.322325,0,666.973378) angle=-9.952461 duration=0.4
+// @pres rotate target=#Model.LegAssembly2 axis=((0,1,0)) center=(785,0,693) angle=7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup2 axis=((0,1,0)) center=(545,0,693) angle=-1.50139 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup2 axis=((0,1,0)) center=(755.322325,0,666.973378) angle=9.952461 duration=0.4
+// @pres endstep
+// @pres step name=Fold8 mode=parallel
+// @pres rotate target=#Model.LegAssembly1 axis=((0,1,0)) center=(-785,0,693) angle=-7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup1 axis=((0,1,0)) center=(-545,0,693) angle=1.381287 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup1 axis=((0,1,0)) center=(-754.226023,0,672.437486) angle=-9.75366 duration=0.4
+// @pres rotate target=#Model.LegAssembly2 axis=((0,1,0)) center=(785,0,693) angle=7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup2 axis=((0,1,0)) center=(545,0,693) angle=-1.381287 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup2 axis=((0,1,0)) center=(754.226023,0,672.437486) angle=9.75366 duration=0.4
+// @pres endstep
+// @pres step name=Fold9 mode=parallel
+// @pres rotate target=#Model.LegAssembly1 axis=((0,1,0)) center=(-785,0,693) angle=-7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup1 axis=((0,1,0)) center=(-545,0,693) angle=1.296543 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup1 axis=((0,1,0)) center=(-753.415346,0,677.424172) angle=-9.613623 duration=0.4
+// @pres rotate target=#Model.LegAssembly2 axis=((0,1,0)) center=(785,0,693) angle=7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup2 axis=((0,1,0)) center=(545,0,693) angle=-1.296543 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup2 axis=((0,1,0)) center=(753.415346,0,677.424172) angle=9.613623 duration=0.4
+// @pres endstep
+// @pres step name=Fold10 mode=parallel
+// @pres rotate target=#Model.LegAssembly1 axis=((0,1,0)) center=(-785,0,693) angle=-7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup1 axis=((0,1,0)) center=(-545,0,693) angle=1.238588 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup1 axis=((0,1,0)) center=(-752.84231,0,682.083935) angle=-9.517967 duration=0.4
+// @pres rotate target=#Model.LegAssembly2 axis=((0,1,0)) center=(785,0,693) angle=7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup2 axis=((0,1,0)) center=(545,0,693) angle=-1.238588 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup2 axis=((0,1,0)) center=(752.84231,0,682.083935) angle=9.517967 duration=0.4
+// @pres endstep
+// @pres step name=Fold11 mode=parallel
+// @pres rotate target=#Model.LegAssembly1 axis=((0,1,0)) center=(-785,0,693) angle=-7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup1 axis=((0,1,0)) center=(-545,0,693) angle=1.202322 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup1 axis=((0,1,0)) center=(-752.475758,0,686.530526) angle=-9.458158 duration=0.4
+// @pres rotate target=#Model.LegAssembly2 axis=((0,1,0)) center=(785,0,693) angle=7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup2 axis=((0,1,0)) center=(545,0,693) angle=-1.202322 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup2 axis=((0,1,0)) center=(752.475758,0,686.530526) angle=9.458158 duration=0.4
+// @pres endstep
+// @pres step name=Fold12 mode=parallel
+// @pres rotate target=#Model.LegAssembly1 axis=((0,1,0)) center=(-785,0,693) angle=-7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup1 axis=((0,1,0)) center=(-545,0,693) angle=1.184848 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup1 axis=((0,1,0)) center=(-752.296906,0,690.856526) angle=-9.429354 duration=0.4
+// @pres rotate target=#Model.LegAssembly2 axis=((0,1,0)) center=(785,0,693) angle=7.5 duration=0.4
+// @pres rotate target=#Model.UpperBraceGroup2 axis=((0,1,0)) center=(545,0,693) angle=-1.184848 duration=0.4
+// @pres rotate target=#Model.LowerBraceGroup2 axis=((0,1,0)) center=(752.296906,0,690.856526) angle=9.429354 duration=0.4
+// @pres endstep
