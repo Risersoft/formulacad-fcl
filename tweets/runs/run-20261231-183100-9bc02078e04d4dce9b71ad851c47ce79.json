@@ -4,31 +4,89 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261231-183100-9bc02078e04d4dce9b71ad851c47ce79",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-31T18:31:00.1700608+00:00",
   "startedAt": "2026-12-31T19:04:23.5173938+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-31T19:04:23.6362971+00:00",
+  "finishedAt": "2026-12-31T19:11:25.6087984+00:00",
+  "updatedAt": "2026-12-31T19:11:25.6337123+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
   "candidatesRead": 0,
   "candidatesConsidered": 0,
   "selectedSourceId": "2138417820577001863",
-  "selectionReason": "",
+  "selectionReason": "Solid recent X engagement (10 likes, 3 reposts, 3 replies on 2026-12-30) on a practical workshop storage rack problem emphasizing cut lengths, bills of materials, and assembly layout. While several X posts have higher raw likes, they lack a specific buildable mechanism or structure; this candidate directly fits the underrepresented infrastructure storage-rack focus and highlights FormulaCAD formula-driven tier spacing, repeated subcomponents, and cut-list drawings.",
   "bundledSamplesChecked": 0,
   "gallerySamplesChecked": 0,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
+  "sampleSelectionReason": "New multi-tier tubular spindle storage rack for wide fabric rolls with formula-driven tier spacing and cut-length layout; no prior storage-rack or roll-dispenser assembly exists in the catalog.",
+  "hashtags": [
+    {
+      "tag": "#FreeCAD",
+      "sourceIds": [
+        "2137824366281011392",
+        "2137826449604403365"
+      ],
+      "lastSeen": "2026-12-31T18:32:47.0138903+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 2.001661592839064
+    },
+    {
+      "tag": "#inthewild",
+      "sourceIds": [
+        "2137824366281011392"
+      ],
+      "lastSeen": "2026-12-31T18:32:47.0138903+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.6435995481930084
+    },
+    {
+      "tag": "#WIP",
+      "sourceIds": [
+        "2137824366281011392"
+      ],
+      "lastSeen": "2026-12-31T18:32:47.0138903+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.643599548183306
+    },
+    {
+      "tag": "#BIM",
+      "sourceIds": [
+        "2138650178932347287"
+      ],
+      "lastSeen": "2026-12-31T18:32:46.4733138+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.2913824216218095
+    },
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2138650178932347287"
+      ],
+      "lastSeen": "2026-12-31T18:32:46.4733138+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.2913824216146759
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2138650178932347287"
+      ],
+      "lastSeen": "2026-12-31T18:32:46.4733138+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.2913824216068939
+    }
+  ],
+  "proposalIds": [
+    "x-2138417820577001863"
+  ],
   "readsReserved": 0,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 14,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 0.896341050,
+  "admittedAt": "2026-12-31T19:04:23.7395574+00:00",
+  "admissionDay": "2027-01-01",
   "failure": ""
 }
