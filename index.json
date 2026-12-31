@@ -4943,8 +4943,16 @@
         "Samples/FCL/.formulacad/se-43157-r002.fclasm/thumb.png",
         "Samples/FCL/.formulacad/se-43157-r002.fclasm/view-2.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/se-43157-r002.fclasm/video.mp4",
+          "presentation": "Samples/FCL/se-43157-r002.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-31T19:20:59.1397992+00:00",
+          "duration": 5
+        }
+      ],
       "presentation": "Samples/FCL/se-43157-r002.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Concrete Expansion Joint and Ribbed Waterstop Assembly",
       "description": "Cutaway concrete wall expansion joint assembly showing an embedded center-bulb PVC waterstop, joint filler board, recessed top sealant bead, rebar cage, and sleeved steel dowel bars.",
