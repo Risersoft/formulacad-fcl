@@ -4805,7 +4805,14 @@
         "Samples/FCL/.formulacad/se-35396-r002.fclpart/thumb.png",
         "Samples/FCL/.formulacad/se-35396-r002.fclpart/view-2.png"
       ],
-      "videoPending": true,
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/se-35396-r002.fclpart/video.mp4",
+          "animationType": "automatic",
+          "publishedOn": "2026-12-31T04:49:28.5250399+00:00",
+          "duration": 6
+        }
+      ],
       "env": "Part",
       "name": "Parametric Welded-Corner Structural L-Bracket with Cope Relief",
       "description": "Parametric structural steel L-bracket for welded shelf and wall mounting.",
