@@ -4756,6 +4756,41 @@
       "sortOrder": null,
       "series": "architecture",
       "featureOrder": null
+    },
+    "x-2137955048088879466": {
+      "images": [
+        "Samples/FCL/.formulacad/x-2137955048088879466-r002.fclasm/thumb.png",
+        "Samples/FCL/.formulacad/x-2137955048088879466-r002.fclasm/view-2.png"
+      ],
+      "presentation": "Samples/FCL/x-2137955048088879466-r002.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Latitude-Adjustable Armillary Sundial Assembly",
+      "description": "Five-part printable armillary sundial with latitude-tilted meridian ring, equatorial solar hour ring, obliquity colure ring, and central polar gnomon.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2137955048088879466-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2137955048088879466-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Sundial",
+        "Astronomy",
+        "Instrument",
+        "Armillary"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-31T04:42:50.2618511+00:00",
+      "sortOrder": null,
+      "series": "consumer",
+      "featureOrder": null
     }
   }
 }

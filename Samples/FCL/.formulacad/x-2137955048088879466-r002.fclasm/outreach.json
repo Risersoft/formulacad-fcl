@@ -1,0 +1,39 @@
+{
+  "sourceUrl": "https://x.com/i/web/status/2137955048088879466",
+  "source": {
+    "provider": "X",
+    "id": "2137955048088879466",
+    "text": "Built a 3D-printable Winter Solstice Armillary Sundial from scratch in Zoo Design Studio using KCL 3.0 \u002B Zookeeper for #ZooMakeathon! \u2744\uFE0F\u2600\uFE0Fhttps://t.co/FmR48tGEXA\n\n@zoodotdev \n\nChange one variable (\u0060latitudeDeg\u0060) and Earth\u0027s 23.44\u00B0 axial tilt recalculates the entire 5-part https://t.co/uJkkzknaVd",
+    "query": "(\u0022Zoo CAD\u0022 OR Zookeeper CAD OR \u0022Adam CAD\u0022 OR CADAM) parametric",
+    "retrievedAt": "2026-12-31T04:26:56.7501445+00:00",
+    "createdAt": "2026-12-29T16:52:59+00:00",
+    "likes": 3,
+    "reposts": 1,
+    "replies": 0,
+    "quotes": 0,
+    "metricsAvailable": true
+  },
+  "selection": {
+    "series": "consumer",
+    "sampleIdentity": "",
+    "sampleReason": "No sundial, celestial ring assembly, or latitude-driven astronomical instrument exists in the bundled sample catalog or prior proposals.",
+    "name": "Parametric Latitude-Adjustable Armillary Sundial Assembly",
+    "sourceId": "2137955048088879466",
+    "reason": "Strong recent X engagement (3 likes, 1 repost, posted 2026-12-29) carrying the high-engagement #ZooMakeathon hashtag. Demonstrates FormulaCAD\u0027s formula-driven trigonometry, nested ring orientations, sketch profiles, and multi-part 3D-printable assembly capabilities on an astronomical desk instrument.",
+    "cadIdea": "Five-part 3D-printable Assembly of an armillary sundial comprising a stepped circular base with degree-indexed cradle, an outer meridian ring with recessed latitude ticks, a tilted equatorial hour ring with 15-degree solar hour markers, a solstitial colure ring offset by Earth\u0027s 23.44-degree axial obliquity, and a central polar gnomon rod seated in printable pin hubs. Editable formula parameters include latitude_deg (recomputing meridian tilt and gnomon inclination), ring_outer_dia (160 mm nominal), ring_thickness, and pin_clearance (0.25 mm nominal). Finishes: MatteNavy PLA base and meridian arc, Brass-tone PETG rings, and SatinSteel-tone gnomon shaft. Printable clearance and geometric alignment study only; print tolerances and seasonal time calibration are unverified.",
+    "environment": "Assembly"
+  },
+  "hashtags": [
+    {
+      "tag": "#ZooMakeathon",
+      "sourceIds": [
+        "2137955048088879466",
+        "2137954712318300296"
+      ],
+      "lastSeen": "2026-12-31T04:26:56.7501445+00:00",
+      "inSelectedSource": true,
+      "engagementScore": 0.8041270740041667
+    }
+  ],
+  "previewFailure": ""
+}
