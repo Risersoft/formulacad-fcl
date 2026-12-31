@@ -4,31 +4,44 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261231-042457-f7e391bf28304177bfb25ffbee51fe71",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-31T04:24:57.0774658+00:00",
   "startedAt": "2026-12-31T04:32:02.4708348+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-31T04:32:02.5816481+00:00",
+  "finishedAt": "2026-12-31T04:41:58.3804218+00:00",
+  "updatedAt": "2026-12-31T04:41:58.4145847+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
   "candidatesRead": 0,
   "candidatesConsidered": 0,
   "selectedSourceId": "se-35396",
-  "selectionReason": "",
+  "selectionReason": "Highest-engagement Engineering Stack Exchange topic in the batch (7 likes, 1 reply), centered on detailing an inner welded bracket junction. Showcases FormulaCAD\u0027s single-part solid modeling, parametric sketch profiles, formula-driven gusset and cope geometry, and associative 2D manufacturing drawing capabilities without repeating multi-part assemblies.",
   "bundledSamplesChecked": 0,
   "gallerySamplesChecked": 0,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
+  "sampleSelectionReason": "Unlike the bundled introductory Bracket part or gusseted column baseplate, this single-part study models a corner weld-prep chamfer, circular inner cope relief, and paired triangular stiffener ribs with an associative 2D detail drawing.",
+  "hashtags": [
+    {
+      "tag": "#ZooMakeathon",
+      "sourceIds": [
+        "2137955048088879466",
+        "2137954712318300296"
+      ],
+      "lastSeen": "2026-12-31T04:26:56.7501445+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.8041270738971291
+    }
+  ],
+  "proposalIds": [
+    "se-35396"
+  ],
   "readsReserved": 0,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 3,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 0.269634075,
+  "admittedAt": "2026-12-31T04:32:02.6816064+00:00",
+  "admissionDay": "2026-12-31",
   "failure": ""
 }
