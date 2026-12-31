@@ -5209,6 +5209,40 @@
       "sortOrder": null,
       "series": "mechanical",
       "featureOrder": null
+    },
+    "bw-d01ae6cabcc64fa27470717b592f7689": {
+      "images": [
+        "Samples/FCL/.formulacad/bw-d01ae6cabcc64fa27470717b592f7689-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/bw-d01ae6cabcc64fa27470717b592f7689-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Wayside Railway Signal Head Assembly",
+      "description": "Inspect three hooded lenses on a mast-mounted railway signal. Swing the rear door open and separate the upper bezel and visor. Adjust lens diameter, spacing and visor projection.",
+      "markdown": null,
+      "file": "Samples/FCL/bw-d01ae6cabcc64fa27470717b592f7689-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/bw-d01ae6cabcc64fa27470717b592f7689-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Railway",
+        "Signal",
+        "Optics",
+        "Assembly"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2026-12-31T21:32:31.5268878+00:00",
+      "sortOrder": null,
+      "series": "infrastructure",
+      "featureOrder": null
     }
   }
 }

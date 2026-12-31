@@ -1,0 +1,9 @@
+#Env Pres
+#refer "bw-d01ae6cabcc64fa27470717b592f7689-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=OpenRearDoor mode=sequential
+rotate target=#ParametricWaysideRailwaySignalHeadAssembly.Signal.RearDoorGroup space=local axis=((0,0,1)) center=(0,0,0) angle=-105 duration=2.5
+endstep
+step name=ServiceUpperLens mode=sequential
+explode target=#ParametricWaysideRailwaySignalHeadAssembly.Signal.UpperServiceGroup space=local direction=((1,0,0)) distance=140 duration=2.5
+endstep

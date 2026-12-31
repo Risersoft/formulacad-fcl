@@ -1,0 +1,403 @@
+#Env Assembly
+
+// @overview Three-aspect railway wayside signal head side-mounted on a 114.3 mm steel mast with a split cast-iron collar, matte-black target shield, weatherproof housing, and angled aluminum visors.
+// @features Stacked 160 mm red, amber, and green domed acrylic lenses, internal baffled lamp compartments with brass sockets and reflectors, hinged rear access door, and detachable upper visor bezel.
+// @try Change lens_dia to 190, aspect_pitch to 300, or door_angle to 105 to resize the signal optics and swing the rear inspection door open.
+// @tags Railway, Signal, Optics, Assembly
+
+param lens_dia:number=160 input=true name="Lens Diameter" group="Optics" unit="mm" min=120 max=200 step=5 order=1
+param aspect_pitch:number=260 input=true name="Vertical Aspect Pitch" group="Optics" unit="mm" min=240 max=340 step=10 order=2
+param visor_len:number=180 input=true name="Visor Projection" group="Optics" unit="mm" min=100 max=280 step=10 order=3
+param shield_border:number=180 input=true name="Target Shield Border" group="Target Shield" unit="mm" min=100 max=260 step=10 order=4
+param door_angle:number=0 input=true name="Rear Door Swing" group="Inspection" unit="deg" min=0 max=110 step=5 order=5
+
+// Derived structural and optical geometry
+params mast_od=114.3, mast_r=57.15, mast_seg=1000, z_mount=1000
+params collar_or=75, arm_gap=36, split_half_gap=2
+params lens_r=@($lens_dia / 2)
+params shield_w=@($lens_dia + 2 * $shield_border)
+params shield_h=@(2 * $aspect_pitch + $lens_dia + 2 * $shield_border)
+params shield_thk=8, shield_fr=@($shield_w * 0.42)
+params head_y=@($collar_or + $arm_gap + $shield_w / 2)
+params box_w=@($lens_dia + 110), box_h=@(2 * $aspect_pitch + $lens_dia + 110), box_d=240, wall=8
+params door_thk=14, bezel_thk=24, bezel_or=@($lens_r + 16), visor_ir=@($lens_r + 7), visor_or=@($lens_r + 12)
+params lens_rim_t=6, dome_sag=@($lens_r * 0.42)
+params dome_R=@(($lens_r * $lens_r + $dome_sag * $dome_sag) / (2 * $dome_sag))
+
+// 1. Standard 114.3 mm steel signal mast (two stacked 1000 mm EN.CHS114P3X5 sections)
+assy name=Signal
+    .rz = -70
+child name=SignalMast key="EN.CHS114P3X5" qty=2
+    .translate = ((0, 0, ($index - 1) * $mast_seg))
+
+part name=MastBaseFlange material="GalvanizedSteel"
+    sketch name=BasePlateSk on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+        rect name=BaseSq mode=plw p1=(-140,-140) length=280 width=280 filletradius=24
+        circle name=BaseBore mode=cr c=(0,0) r=@($mast_r - 5)
+    endsketch
+    extrude name=BasePlate profile=#BasePlateSk distance=18 mode=add
+
+    sketch name=AnchorSk on=@Plane(((0,0,1)), (0,0,18), ((1,0,0)))
+        circle name=BoltFL mode=cr c=(-105,-105) r=10
+        circle name=BoltFR mode=cr c=(105,-105) r=10
+        circle name=BoltRL mode=cr c=(-105,105) r=10
+        circle name=BoltRR mode=cr c=(105,105) r=10
+    endsketch
+    extrude name=AnchorNuts profile=#AnchorSk distance=14 mode=add
+endpart
+
+part name=MastTopCap material="GalvanizedSteel"
+    sketch name=CapPlugSk on=@Plane(((0,0,1)), (0,0,1985), ((1,0,0)))
+        circle name=PlugDisc mode=cr c=(0,0) r=@($mast_r - 5)
+    endsketch
+    extrude name=CapPlug profile=#CapPlugSk distance=15 mode=add
+
+    sketch name=CapRimSk on=@Plane(((0,0,1)), (0,0,2000), ((1,0,0)))
+        circle name=RimDisc mode=cr c=(0,0) r=@($mast_r + 6)
+    endsketch
+    extrude name=CapRim profile=#CapRimSk distance=12 mode=add
+endpart
+
+// 2. Split cast-iron clamping collar and side-mounting bracket arm
+part name=SplitCollarLeft material="CastIron" color="#555B64"
+    .translate = ((0, 0, $z_mount - 70))
+    params cx_in=@Sqrt($mast_r * $mast_r - $split_half_gap * $split_half_gap)
+    params ear_x=105, ear_y=-20
+    params cx_out=@Sqrt($collar_or * $collar_or - $ear_y * $ear_y)
+
+    sketch name=CollarLSk on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+        line mode=2p p1=($cx_in, 0 - $split_half_gap) p2=($ear_x, 0 - $split_half_gap)
+        line mode=2p p1=($ear_x, 0 - $split_half_gap) p2=($ear_x, $ear_y)
+        line mode=2p p1=($ear_x, $ear_y) p2=($cx_out, $ear_y)
+        arc mode=2pc c=(0,0) p1=(0 - $cx_out, $ear_y) p2=($cx_out, $ear_y)
+        line mode=2p p1=(0 - $cx_out, $ear_y) p2=(0 - $ear_x, $ear_y)
+        line mode=2p p1=(0 - $ear_x, $ear_y) p2=(0 - $ear_x, 0 - $split_half_gap)
+        line mode=2p p1=(0 - $ear_x, 0 - $split_half_gap) p2=(0 - $cx_in, 0 - $split_half_gap)
+        arc mode=2pc c=(0,0) p1=(0 - $cx_in, 0 - $split_half_gap) p2=($cx_in, 0 - $split_half_gap)
+    endsketch
+    extrude name=CollarLBody profile=#CollarLSk distance=140 mode=add
+endpart
+
+part name=SplitCollarRight material="CastIron" color="#555B64"
+    .translate = ((0, 0, $z_mount - 70))
+    params cx_in=@Sqrt($mast_r * $mast_r - $split_half_gap * $split_half_gap)
+    params ear_x=105, ear_y=20
+    params cx_out=@Sqrt($collar_or * $collar_or - $ear_y * $ear_y)
+    params arm_end_y=@($head_y - $box_w / 2)
+
+    sketch name=CollarRSk on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+        line mode=2p p1=($cx_in, $split_half_gap) p2=($ear_x, $split_half_gap)
+        line mode=2p p1=($ear_x, $split_half_gap) p2=($ear_x, $ear_y)
+        line mode=2p p1=($ear_x, $ear_y) p2=($cx_out, $ear_y)
+        arc mode=2pc c=(0,0) p1=($cx_out, $ear_y) p2=(0 - $cx_out, $ear_y)
+        line mode=2p p1=(0 - $cx_out, $ear_y) p2=(0 - $ear_x, $ear_y)
+        line mode=2p p1=(0 - $ear_x, $ear_y) p2=(0 - $ear_x, $split_half_gap)
+        line mode=2p p1=(0 - $ear_x, $split_half_gap) p2=(0 - $cx_in, $split_half_gap)
+        arc mode=2pc c=(0,0) p1=($cx_in, $split_half_gap) p2=(0 - $cx_in, $split_half_gap)
+    endsketch
+    extrude name=CollarRBody profile=#CollarRSk distance=140 mode=add
+
+    // Horizontal mounting arm from collar boss to housing side wall
+    sketch name=MountArmSk on=@Plane(((0,0,1)), (0,0,35), ((1,0,0)))
+        pline name=ArmOutline closed=true pointlist=[(-38, 60), (18, 60), (-85, $arm_end_y), (-175, $arm_end_y)]
+    endsketch
+    extrude name=MountArm profile=#MountArmSk distance=70 mode=add
+
+    // Housing side mounting flange plate
+    sketch name=ArmFlangeSk on=@Plane(((0,1,0)), (0, $arm_end_y - 14, 70), ((1,0,0)))
+        rect name=FlangeRect mode=plw p1=(-195, -65) length=130 width=130 filletradius=12
+    endsketch
+    extrude name=ArmFlange profile=#ArmFlangeSk distance=14 mode=add
+endpart
+
+part name=CollarFasteners material="StainlessSteel"
+    .translate = ((0, 0, $z_mount))
+    sketch name=ClampBoltSk on=@Plane(((0,1,0)), (0, -30, 0), ((1,0,0)))
+        circle name=BoltF1 mode=cr c=(90, -38) r=7
+        circle name=BoltF2 mode=cr c=(90, 38) r=7
+        circle name=BoltR1 mode=cr c=(-90, -38) r=7
+        circle name=BoltR2 mode=cr c=(-90, 38) r=7
+    endsketch
+    extrude name=ClampBolts profile=#ClampBoltSk distance=60 mode=add
+
+    sketch name=BoltHeadSk on=@Plane(((0,1,0)), (0, -28, 0), ((1,0,0)))
+        circle name=HeadF1 mode=cr c=(90, -38) r=11
+        circle name=HeadF2 mode=cr c=(90, 38) r=11
+        circle name=HeadR1 mode=cr c=(-90, -38) r=11
+        circle name=HeadR2 mode=cr c=(-90, 38) r=11
+    endsketch
+    extrude name=BoltHeads profile=#BoltHeadSk distance=8 mode=add
+
+    sketch name=BoltNutSk on=@Plane(((0,1,0)), (0, 20, 0), ((1,0,0)))
+        circle name=NutF1 mode=cr c=(90, -38) r=11
+        circle name=NutF2 mode=cr c=(90, 38) r=11
+        circle name=NutR1 mode=cr c=(-90, -38) r=11
+        circle name=NutR2 mode=cr c=(-90, 38) r=11
+    endsketch
+    extrude name=BoltNuts profile=#BoltNutSk distance=8 mode=add
+endpart
+
+// 3. Matte-black oval-cornered background target shield
+part name=TargetShield material="MattePaint" color="#1A1C1E"
+    sketch name=ShieldSk on=@Plane(((1,0,0)), (0, $head_y, $z_mount), ((0,1,0)))
+        rect name=ShieldOuter mode=plw p1=(0 - $shield_w / 2, 0 - $shield_h / 2) length=$shield_w width=$shield_h filletradius=$shield_fr
+        circle name=ApertureRed mode=cr c=(0, $aspect_pitch) r=$lens_r
+        circle name=ApertureAmber mode=cr c=(0, 0) r=$lens_r
+        circle name=ApertureGreen mode=cr c=(0, 0 - $aspect_pitch) r=$lens_r
+    endsketch
+    extrude name=ShieldPlate profile=#ShieldSk distance=$shield_thk mode=add
+endpart
+
+// 4. Weatherproof rear housing box with internal light-baffle shelves
+part name=HousingBox material="PowderCoated" color="#6A737C"
+    // Perimeter enclosure walls
+    sketch name=BoxWallsSk on=@Plane(((1,0,0)), (0 - $box_d, $head_y, $z_mount), ((0,1,0)))
+        rect name=BoxOuter mode=plw p1=(0 - $box_w / 2, 0 - $box_h / 2) length=$box_w width=$box_h filletradius=18
+        rect name=BoxInner mode=plw p1=(0 - $box_w / 2 + $wall, 0 - $box_h / 2 + $wall) length=@($box_w - 2 * $wall) width=@($box_h - 2 * $wall) filletradius=10
+    endsketch
+    extrude name=BoxWalls profile=#BoxWallsSk distance=$box_d mode=add
+
+    // Front optical bulkhead behind target shield
+    sketch name=FrontBulkheadSk on=@Plane(((1,0,0)), (-12, $head_y, $z_mount), ((0,1,0)))
+        rect name=BulkheadOuter mode=plw p1=(0 - $box_w / 2 + $wall, 0 - $box_h / 2 + $wall) length=@($box_w - 2 * $wall) width=@($box_h - 2 * $wall)
+        circle name=BulkHoleR mode=cr c=(0, $aspect_pitch) r=$lens_r
+        circle name=BulkHoleA mode=cr c=(0, 0) r=$lens_r
+        circle name=BulkHoleG mode=cr c=(0, 0 - $aspect_pitch) r=$lens_r
+    endsketch
+    extrude name=FrontBulkhead profile=#FrontBulkheadSk distance=12 mode=add
+
+    // Upper and lower horizontal light-baffle dividers
+    sketch name=UpperBaffleSk on=@Plane(((0,0,1)), (0, $head_y, $z_mount + $aspect_pitch / 2 - 3), ((1,0,0)))
+        rect name=UpperBaffleRect mode=plw p1=(0 - $box_d + 14, 0 - $box_w / 2 + $wall) length=@($box_d - 26) width=@($box_w - 2 * $wall)
+    endsketch
+    extrude name=UpperBaffle profile=#UpperBaffleSk distance=6 mode=add
+
+    sketch name=LowerBaffleSk on=@Plane(((0,0,1)), (0, $head_y, $z_mount - $aspect_pitch / 2 - 3), ((1,0,0)))
+        rect name=LowerBaffleRect mode=plw p1=(0 - $box_d + 14, 0 - $box_w / 2 + $wall) length=@($box_d - 26) width=@($box_w - 2 * $wall)
+    endsketch
+    extrude name=LowerBaffle profile=#LowerBaffleSk distance=6 mode=add
+
+    // Fixed hinge knuckles and hinge pins on +Y rear edge
+    sketch name=HingePinBaseSk on=@Plane(((0,0,1)), (0 - $box_d, $head_y + $box_w / 2, $z_mount - 220), ((1,0,0)))
+        circle name=KnuckleLow mode=cr c=(0,0) r=9
+    endsketch
+    extrude name=HingeKnuckleLow profile=#HingePinBaseSk distance=44 mode=add
+
+    sketch name=HingePinLowSk on=@Plane(((0,0,1)), (0 - $box_d, $head_y + $box_w / 2, $z_mount - 226), ((1,0,0)))
+        circle name=PinLow mode=cr c=(0,0) r=5
+    endsketch
+    extrude name=HingePinLow profile=#HingePinLowSk distance=88 mode=add
+
+    sketch name=HingePinTopSk on=@Plane(((0,0,1)), (0 - $box_d, $head_y + $box_w / 2, $z_mount + 176), ((1,0,0)))
+        circle name=KnuckleTop mode=cr c=(0,0) r=9
+    endsketch
+    extrude name=HingeKnuckleTop profile=#HingePinTopSk distance=44 mode=add
+
+    sketch name=HingePinHighSk on=@Plane(((0,0,1)), (0 - $box_d, $head_y + $box_w / 2, $z_mount + 138), ((1,0,0)))
+        circle name=PinTop mode=cr c=(0,0) r=5
+    endsketch
+    extrude name=HingePinHigh profile=#HingePinHighSk distance=88 mode=add
+endpart
+
+// 5. Internal lamp socket brackets, reflectors, sockets, and bulbs (3 stacked aspects)
+assembly name=InternalLampUnits qty=3 newdef=true
+    .translate = ((0, $head_y, $z_mount + (2 - $index) * $aspect_pitch))
+
+    part name=SocketBracket material="GalvanizedSteel"
+        // Vertical mounting plate fixed to -Y interior wall
+        sketch name=BracketSideSk on=@Plane(((0,1,0)), (0, 0 - $box_w / 2 + $wall, 0), ((1,0,0)))
+            rect name=SidePad mode=plw p1=(-190, -28) length=60 width=56
+        endsketch
+        extrude name=SidePadExt profile=#BracketSideSk distance=5 mode=add
+
+        // Horizontal cantilevered socket arm to optical centerline
+        sketch name=BracketArmSk on=@Plane(((0,0,1)), (0, 0, -24), ((1,0,0)))
+            rect name=ArmBar mode=plw p1=(-184, 0 - $box_w / 2 + $wall) length=46 width=@($box_w / 2 - $wall + 24)
+        endsketch
+        extrude name=ArmBarExt profile=#BracketArmSk distance=6 mode=add
+
+        // Upright lamp holder collar plate
+        sketch name=BracketCollarSk on=@Plane(((1,0,0)), (-160, 0, 0), ((0,1,0)))
+            circle name=CollarOuter mode=cr c=(0,0) r=26
+            circle name=CollarHole mode=cr c=(0,0) r=17
+        endsketch
+        extrude name=CollarPlate profile=#BracketCollarSk distance=6 mode=add
+    endpart
+
+    part name=LampReflector material="Aluminium" color="#D0D8E0"
+        sketch name=ReflectorSk on=@Plane(((0,1,0)), (0,0,0), ((1,0,0)))
+            pline name=ReflWall closed=true pointlist=[(-154, 18), (-105, 56), (-105, 52), (-154, 14)]
+        endsketch
+        revolve name=ReflectorDish profile=#ReflectorSk axis=((1,0,0)) angle=360 mode=add
+    endpart
+
+    part name=LampSocketBase material="Brass"
+        sketch name=SocketSk on=@Plane(((1,0,0)), (-176, 0, 0), ((0,1,0)))
+            circle name=SocketCyl mode=cr c=(0,0) r=16
+        endsketch
+        extrude name=SocketBody profile=#SocketSk distance=32 mode=add
+    endpart
+
+    part name=LampBulb material="ClearGlass"
+        .translate = ((-128, 0, 0))
+        sphere name=BulbEnvelope radius=22
+    endpart
+endassembly
+
+// 6. Hinged rear inspection door assembly (pivots at -240, 506, 1000)
+assembly name=RearDoorGroup
+    .rz = @(0 - $door_angle)
+    .translate = ((0 - $box_d, $head_y + $box_w / 2, $z_mount))
+
+    part name=DoorPanel material="PowderCoated" color="#78828C"
+        sketch name=DoorSk on=@Plane(((1,0,0)), (0 - $door_thk - 4, 0, 0), ((0,1,0)))
+            rect name=DoorOuter mode=plw p1=(0 - $box_w, 0 - $box_h / 2) length=$box_w width=$box_h filletradius=18
+        endsketch
+        extrude name=DoorBody profile=#DoorSk distance=$door_thk mode=add
+
+        // Hinge straps along Y=0 pivot edge
+        sketch name=HingeStrapBotSk on=@Plane(((0,0,1)), (0, 0, -176), ((1,0,0)))
+            rect name=StrapBot mode=plw p1=(0 - $door_thk - 4, -55) length=@($door_thk + 8) width=55
+        endsketch
+        extrude name=HingeStrapBot profile=#HingeStrapBotSk distance=32 mode=add
+
+        sketch name=HingeStrapTopSk on=@Plane(((0,0,1)), (0, 0, 144), ((1,0,0)))
+            rect name=StrapTop mode=plw p1=(0 - $door_thk - 4, -55) length=@($door_thk + 8) width=55
+        endsketch
+        extrude name=HingeStrapTop profile=#HingeStrapTopSk distance=32 mode=add
+    endpart
+
+    part name=DoorGasket material="Rubber"
+        sketch name=GasketSk on=@Plane(((1,0,0)), (-4, 0, 0), ((0,1,0)))
+            rect name=GasketOuter mode=plw p1=(0 - $box_w + 4, 0 - $box_h / 2 + 4) length=@($box_w - 8) width=@($box_h - 8) filletradius=14
+            rect name=GasketInner mode=plw p1=(0 - $box_w + 16, 0 - $box_h / 2 + 16) length=@($box_w - 32) width=@($box_h - 32) filletradius=8
+        endsketch
+        extrude name=GasketStrip profile=#GasketSk distance=4 mode=add
+    endpart
+
+    part name=DoorLatch material="StainlessSteel"
+        sketch name=LatchBaseSk on=@Plane(((1,0,0)), (0 - $door_thk - 18, 0, 0), ((0,1,0)))
+            rect name=LatchPlate mode=plw p1=(0 - $box_w + 14, -45) length=24 width=90 filletradius=6
+        endsketch
+        extrude name=LatchEscutcheon profile=#LatchBaseSk distance=14 mode=add
+
+        sketch name=LatchHandleSk on=@Plane(((1,0,0)), (0 - $door_thk - 32, 0, 0), ((0,1,0)))
+            rect name=HandleBar mode=plw p1=(0 - $box_w + 18, -32) length=16 width=64 filletradius=6
+        endsketch
+        extrude name=LatchHandle profile=#LatchHandleSk distance=14 mode=add
+    endpart
+endassembly
+
+// 7. Three vertically stacked domed acrylic lenses (Red, Amber, Green)
+part name=LensRed material="Acrylic" color="#E02424"
+    .translate = ((0, $head_y, $z_mount + $aspect_pitch))
+    sketch name=LensRedSk on=@Plane(((0,1,0)), (0,0,0), ((1,0,0)))
+        line mode=2p p1=(0,0) p2=(@($lens_rim_t + $dome_sag), 0)
+        arc mode=2pc c=(@($lens_rim_t + $dome_sag - $dome_R), 0) p1=(@($lens_rim_t + $dome_sag), 0) p2=($lens_rim_t, $lens_r)
+        line mode=2p p1=($lens_rim_t, $lens_r) p2=(0, $lens_r)
+        line mode=2p p1=(0, $lens_r) p2=(0, 0)
+    endsketch
+    revolve name=LensRedDome profile=#LensRedSk axis=((1,0,0)) angle=360 mode=add
+endpart
+
+part name=LensAmber material="Acrylic" color="#F59E0B"
+    .translate = ((0, $head_y, $z_mount))
+    sketch name=LensAmberSk on=@Plane(((0,1,0)), (0,0,0), ((1,0,0)))
+        line mode=2p p1=(0,0) p2=(@($lens_rim_t + $dome_sag), 0)
+        arc mode=2pc c=(@($lens_rim_t + $dome_sag - $dome_R), 0) p1=(@($lens_rim_t + $dome_sag), 0) p2=($lens_rim_t, $lens_r)
+        line mode=2p p1=($lens_rim_t, $lens_r) p2=(0, $lens_r)
+        line mode=2p p1=(0, $lens_r) p2=(0, 0)
+    endsketch
+    revolve name=LensAmberDome profile=#LensAmberSk axis=((1,0,0)) angle=360 mode=add
+endpart
+
+part name=LensGreen material="Acrylic" color="#16A34A"
+    .translate = ((0, $head_y, $z_mount - $aspect_pitch))
+    sketch name=LensGreenSk on=@Plane(((0,1,0)), (0,0,0), ((1,0,0)))
+        line mode=2p p1=(0,0) p2=(@($lens_rim_t + $dome_sag), 0)
+        arc mode=2pc c=(@($lens_rim_t + $dome_sag - $dome_R), 0) p1=(@($lens_rim_t + $dome_sag), 0) p2=($lens_rim_t, $lens_r)
+        line mode=2p p1=($lens_rim_t, $lens_r) p2=(0, $lens_r)
+        line mode=2p p1=(0, $lens_r) p2=(0, 0)
+    endsketch
+    revolve name=LensGreenDome profile=#LensGreenSk axis=((1,0,0)) angle=360 mode=add
+endpart
+
+// 8. Upper lens bezel and angled visor service group (translates +140 mm along +X)
+assembly name=UpperServiceGroup
+    .translate = ((0, $head_y, $z_mount + $aspect_pitch))
+
+    part name=UpperBezel material="CastIron" color="#3D434A"
+        sketch name=UpperBezelSk on=@Plane(((1,0,0)), ($shield_thk, 0, 0), ((0,1,0)))
+            circle name=BezelOut mode=cr c=(0,0) r=$bezel_or
+            circle name=BezelIn mode=cr c=(0,0) r=$lens_r
+        endsketch
+        extrude name=UpperBezelRing profile=#UpperBezelSk distance=$bezel_thk mode=add
+    endpart
+
+    part name=UpperVisor material="AnodizedAluminium" color="#9AA5B0"
+        params c_n30=@CosDeg(-30), s_n30=@SinDeg(-30)
+        params c_210=@CosDeg(210), s_210=@SinDeg(210)
+        params slope_dx=@($visor_len * 0.55)
+        params cut_x_top=@($visor_len + 20 * $slope_dx / (2 * $visor_or))
+        params cut_x_bot=@($visor_len - $slope_dx - 20 * $slope_dx / (2 * $visor_or))
+
+        // Split 240-deg top wrap arc into two 120-deg arcs through (0, r) so it always wraps over +Z
+        sketch name=UpperVisorSk on=@Plane(((1,0,0)), ($shield_thk + 6, 0, 0), ((0,1,0)))
+            arc name=UVisorOutR mode=2pc c=(0,0) p1=($visor_or * $c_n30, $visor_or * $s_n30) p2=(0, $visor_or)
+            arc name=UVisorOutL mode=2pc c=(0,0) p1=(0, $visor_or) p2=($visor_or * $c_210, $visor_or * $s_210)
+            line mode=2p p1=($visor_or * $c_210, $visor_or * $s_210) p2=($visor_ir * $c_210, $visor_ir * $s_210)
+            arc name=UVisorInL mode=2pc c=(0,0) p1=($visor_ir * $c_210, $visor_ir * $s_210) p2=(0, $visor_ir)
+            arc name=UVisorInR mode=2pc c=(0,0) p1=(0, $visor_ir) p2=($visor_ir * $c_n30, $visor_ir * $s_n30)
+            line mode=2p p1=($visor_ir * $c_n30, $visor_ir * $s_n30) p2=($visor_or * $c_n30, $visor_or * $s_n30)
+        endsketch
+        extrude name=UpperVisorCyl profile=#UpperVisorSk distance=$visor_len mode=add
+
+        sketch name=UpperVisorCutSk on=@Plane(((0,-1,0)), (0, $visor_or + 20, 0), ((1,0,0)))
+            pline name=UCutPoly closed=true pointlist=[($shield_thk + 6 + $cut_x_bot, 0 - $visor_or - 20), ($shield_thk + 6 + $visor_len + 120, 0 - $visor_or - 20), ($shield_thk + 6 + $visor_len + 120, $visor_or + 20), ($shield_thk + 6 + $cut_x_top, $visor_or + 20)]
+        endsketch
+        extrude name=UpperVisorAngleCut profile=#UpperVisorCutSk distance=@(2 * ($visor_or + 20)) mode=cut
+    endpart
+endassembly
+
+// 9. Fixed middle (amber) and lower (green) bezels and angled cylindrical aluminum visors
+part name=LowerMidBezels material="CastIron" color="#3D434A" qty=2
+    .translate = ((0, $head_y, $z_mount + (1 - $index) * $aspect_pitch))
+    sketch name=BezelSk on=@Plane(((1,0,0)), ($shield_thk, 0, 0), ((0,1,0)))
+        circle name=BOut mode=cr c=(0,0) r=$bezel_or
+        circle name=BIn mode=cr c=(0,0) r=$lens_r
+    endsketch
+    extrude name=BezelRing profile=#BezelSk distance=$bezel_thk mode=add
+endpart
+
+part name=LowerMidVisors material="AnodizedAluminium" color="#9AA5B0" qty=2
+    .translate = ((0, $head_y, $z_mount + (1 - $index) * $aspect_pitch))
+    params c_n30=@CosDeg(-30), s_n30=@SinDeg(-30)
+    params c_210=@CosDeg(210), s_210=@SinDeg(210)
+    params slope_dx=@($visor_len * 0.55)
+    params cut_x_top=@($visor_len + 20 * $slope_dx / (2 * $visor_or))
+    params cut_x_bot=@($visor_len - $slope_dx - 20 * $slope_dx / (2 * $visor_or))
+
+    sketch name=VisorSk on=@Plane(((1,0,0)), ($shield_thk + 6, 0, 0), ((0,1,0)))
+        arc name=VisorOutR mode=2pc c=(0,0) p1=($visor_or * $c_n30, $visor_or * $s_n30) p2=(0, $visor_or)
+        arc name=VisorOutL mode=2pc c=(0,0) p1=(0, $visor_or) p2=($visor_or * $c_210, $visor_or * $s_210)
+        line mode=2p p1=($visor_or * $c_210, $visor_or * $s_210) p2=($visor_ir * $c_210, $visor_ir * $s_210)
+        arc name=VisorInL mode=2pc c=(0,0) p1=($visor_ir * $c_210, $visor_ir * $s_210) p2=(0, $visor_ir)
+        arc name=VisorInR mode=2pc c=(0,0) p1=(0, $visor_ir) p2=($visor_ir * $c_n30, $visor_ir * $s_n30)
+        line mode=2p p1=($visor_ir * $c_n30, $visor_ir * $s_n30) p2=($visor_or * $c_n30, $visor_or * $s_n30)
+    endsketch
+    extrude name=VisorCyl profile=#VisorSk distance=$visor_len mode=add
+
+    sketch name=VisorCutSk on=@Plane(((0,-1,0)), (0, $visor_or + 20, 0), ((1,0,0)))
+        pline name=CutPoly closed=true pointlist=[($shield_thk + 6 + $cut_x_bot, 0 - $visor_or - 20), ($shield_thk + 6 + $visor_len + 120, 0 - $visor_or - 20), ($shield_thk + 6 + $visor_len + 120, $visor_or + 20), ($shield_thk + 6 + $cut_x_top, $visor_or + 20)]
+    endsketch
+    extrude name=VisorAngleCut profile=#VisorCutSk distance=@(2 * ($visor_or + 20)) mode=cut
+endpart
+
+endassy
+
+// @pres step name=OpenRearDoor mode=sequential
+// @pres rotate target=#Model.Signal.RearDoorGroup space=local axis=((0,0,1)) center=(0,0,0) angle=-105 duration=2.5
+// @pres endstep
+// @pres step name=ServiceUpperLens mode=sequential
+// @pres explode target=#Model.Signal.UpperServiceGroup space=local direction=((1,0,0)) distance=140 duration=2.5
+// @pres endstep
