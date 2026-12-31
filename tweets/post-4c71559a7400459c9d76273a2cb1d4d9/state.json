@@ -3,8 +3,17 @@
   "id": "post-4c71559a7400459c9d76273a2cb1d4d9",
   "currentRevision": 1,
   "revisionHash": "ac0a692b1cd74f50013648cd99c8ecd6a8f366c5eba495b3ba97d32e9aa143ff",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "ac0a692b1cd74f50013648cd99c8ecd6a8f366c5eba495b3ba97d32e9aa143ff",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the card guides and ejectors in motion. The default connector nose clears the shroud after 18 mm of travel.",
+      "reviewedAt": "2026-12-31T00:42:03.4220172+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
