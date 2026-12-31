@@ -3,8 +3,17 @@
   "id": "post-b5644530041444da9f09dcb8c1d0d808",
   "currentRevision": 1,
   "revisionHash": "79b934b06e1aee23353a4d583e79825b968054d11ca6926fc68d6c232476293d",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "79b934b06e1aee23353a4d583e79825b968054d11ca6926fc68d6c232476293d",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the lift range and clevis spacing in the FCL and checked the linked arm, screw and trunnion motion throughout the lift.",
+      "reviewedAt": "2026-12-31T00:41:33.4068193+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
