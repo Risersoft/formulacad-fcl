@@ -1,0 +1,192 @@
+#Env Assembly
+
+param bore_d:number=60 input=true name="Bore Diameter" group="Cylinder" unit="mm" min=40 max=120 step=2
+param rod_d:number=32 input=true name="Rod Diameter" group="Cylinder" unit="mm" min=18 max=70 step=2
+param wall_thk:number=8 input=true name="Barrel Wall Thickness" group="Cylinder" unit="mm" min=4 max=20 step=1
+param stroke:number=120 input=true name="Stroke Length" group="Stroke" unit="mm" min=40 max=300 step=10
+
+params bore_r=@($bore_d / 2)
+params barrel_or=@($bore_r + $wall_thk)
+params eff_rod_d=@Min($rod_d, $bore_d - 12)
+params eff_rod_r=@($eff_rod_d / 2)
+params stub_r=@Round($eff_rod_r * 0.625, 1)
+
+params cap_spigot_len=12, cap_head_len=16, clevis_len=@Max(28, $bore_d * 0.48)
+params clevis_h=@($bore_d * 0.55)
+params clevis_gap=@($bore_d * 0.35)
+params clevis_ear_thk=@($bore_d * 0.16)
+params clevis_outer_w=@($clevis_gap + 2 * $clevis_ear_thk)
+params clevis_pin_r=@($bore_d * 0.14)
+params clevis_pin_x=@(-$cap_head_len - $clevis_len + $clevis_h / 2)
+
+params port_zone=24, port_bore_r=5, port_cb_r=8.5, port_cb_depth=4, port_boss_r=11, port_boss_h=8
+params locknut_len=14, piston_len=40
+params locknut_x=@($cap_spigot_len + $port_zone)
+params piston_x=@($locknut_x + $locknut_len)
+params gland_inner_x=@($piston_x + $piston_len + $stroke + $port_zone)
+params port1_x=@($cap_spigot_len + $port_zone / 2)
+params port2_x=@($gland_inner_x - $port_zone / 2)
+
+params gland_thread_len=24, gland_flange_len=14
+params barrel_len=@($gland_inner_x + $gland_thread_len)
+params gland_front_x=@($barrel_len + $gland_flange_len)
+params thread_depth=@Min(1.5, $wall_thk * 0.3)
+params th_x0=@($gland_inner_x + 4)
+params th_p=@(($gland_thread_len - 4) / 5)
+params bar_th_min=@($bore_r + 0.2)
+params bar_th_maj=@($bore_r + 0.2 + $thread_depth)
+params gld_th_min=@($bore_r)
+params gld_th_maj=@($bore_r + $thread_depth)
+
+params bushing_thk=@Clamp(($bore_r - $eff_rod_r) * 0.35, 3, 6)
+params bushing_or=@($eff_rod_r + $bushing_thk)
+params bushing_len=@($gland_thread_len + 4)
+
+params seal_groove_depth=@Min(3.5, ($bore_r - $stub_r) * 0.4)
+params seal_r=@($seal_groove_depth / 2)
+params seal_pitch=@($piston_len - 23)
+params seal1_x=@($piston_x + 11.5)
+params rod_stub_start=@($locknut_x - 4)
+params rod_tip_x=@($gland_front_x + 45)
+params nut_r=@Min($stub_r * 1.6, $bore_r - 5)
+
+part name=Barrel material="Steel"
+  sketch name=barrel_prof on=@Plane(((0,1,0)), (0,0,0), ((1,0,0)))
+    pline closed=true pointlist=[(0,$bore_r), ($th_x0,$bore_r), ($th_x0,$bar_th_min), ($th_x0 + 0.25*$th_p,$bar_th_maj), ($th_x0 + 0.45*$th_p,$bar_th_maj), ($th_x0 + 0.85*$th_p,$bar_th_min), ($th_x0 + 1.25*$th_p,$bar_th_maj), ($th_x0 + 1.45*$th_p,$bar_th_maj), ($th_x0 + 1.85*$th_p,$bar_th_min), ($th_x0 + 2.25*$th_p,$bar_th_maj), ($th_x0 + 2.45*$th_p,$bar_th_maj), ($th_x0 + 2.85*$th_p,$bar_th_min), ($th_x0 + 3.25*$th_p,$bar_th_maj), ($th_x0 + 3.45*$th_p,$bar_th_maj), ($th_x0 + 3.85*$th_p,$bar_th_min), ($th_x0 + 4.25*$th_p,$bar_th_maj), ($th_x0 + 4.45*$th_p,$bar_th_maj), ($th_x0 + 4.85*$th_p,$bar_th_min), ($barrel_len,$bar_th_min), ($barrel_len,$barrel_or), (0,$barrel_or)]
+  endsketch
+  revolve name=barrel_body profile=#barrel_prof axis=((1,0,0)) angle=360 mode=add
+
+  sketch name=port1_boss on=@Plane(((0,-1,0)), ($port1_x, -$barrel_or + 2, 0), ((1,0,0)))
+    circle mode=cr centre=(0,0) radius=$port_boss_r
+  endsketch
+  extrude name=boss1 profile=#port1_boss distance=@($port_boss_h + 2) mode=add
+
+  sketch name=port2_boss on=@Plane(((0,-1,0)), ($port2_x, -$barrel_or + 2, 0), ((1,0,0)))
+    circle mode=cr centre=(0,0) radius=$port_boss_r
+  endsketch
+  extrude name=boss2 profile=#port2_boss distance=@($port_boss_h + 2) mode=add
+
+  sketch name=port1_bore on=@Plane(((0,1,0)), ($port1_x, -$barrel_or - $port_boss_h - 2, 0), ((1,0,0)))
+    circle mode=cr centre=(0,0) radius=$port_bore_r
+  endsketch
+  extrude name=bore1 profile=#port1_bore distance=@($port_boss_h + $wall_thk + 6) mode=cut
+
+  sketch name=port2_bore on=@Plane(((0,1,0)), ($port2_x, -$barrel_or - $port_boss_h - 2, 0), ((1,0,0)))
+    circle mode=cr centre=(0,0) radius=$port_bore_r
+  endsketch
+  extrude name=bore2 profile=#port2_bore distance=@($port_boss_h + $wall_thk + 6) mode=cut
+
+  sketch name=port1_cb on=@Plane(((0,1,0)), ($port1_x, -$barrel_or - $port_boss_h - 2, 0), ((1,0,0)))
+    circle mode=cr centre=(0,0) radius=$port_cb_r
+  endsketch
+  extrude name=cb1 profile=#port1_cb distance=@($port_cb_depth + 2) mode=cut
+
+  sketch name=port2_cb on=@Plane(((0,1,0)), ($port2_x, -$barrel_or - $port_boss_h - 2, 0), ((1,0,0)))
+    circle mode=cr centre=(0,0) radius=$port_cb_r
+  endsketch
+  extrude name=cb2 profile=#port2_cb distance=@($port_cb_depth + 2) mode=cut
+
+  sketch name=barrel_cut on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+    rect mode=2p point1=(-2, -$barrel_or - $port_boss_h - 10) point2=($barrel_len + 2, $barrel_or + 10)
+  endsketch
+  extrude name=barrel_half profile=#barrel_cut distance=@($barrel_or + $port_boss_h + 10) mode=cut
+endpart
+
+part name=BaseCap material="MildSteel"
+  sketch name=cap_prof on=@Plane(((0,1,0)), (0,0,0), ((1,0,0)))
+    pline closed=true pointlist=[(-$cap_head_len,0), ($cap_spigot_len,0), ($cap_spigot_len,$bore_r - 1.5), ($cap_spigot_len - 1.5,$bore_r - 0.1), (0,$bore_r - 0.1), (0,$barrel_or - 2.5), (-2.5,$barrel_or), (-$cap_head_len,$barrel_or)]
+  endsketch
+  revolve name=cap_body profile=#cap_prof axis=((1,0,0)) angle=360 mode=add
+
+  sketch name=cap_cut on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+    rect mode=2p point1=(-$cap_head_len * 0.45, -$barrel_or - 5) point2=($cap_spigot_len + 2, $barrel_or + 5)
+  endsketch
+  extrude name=cap_half profile=#cap_cut distance=@($barrel_or + 10) mode=cut
+
+  sketch name=ear1_prof on=@Plane(((0,1,0)), (0, $clevis_gap / 2, 0), ((1,0,0)))
+    rect mode=2p point1=(-$cap_head_len - $clevis_len, -$clevis_h / 2) point2=(-$cap_head_len + 1, $clevis_h / 2) filletradius=@($clevis_h * 0.42)
+    circle mode=cr centre=($clevis_pin_x, 0) radius=@($clevis_pin_r + 0.1)
+  endsketch
+  extrude name=ear1 profile=#ear1_prof distance=$clevis_ear_thk mode=add
+
+  sketch name=ear2_prof on=@Plane(((0,-1,0)), (0, -$clevis_gap / 2, 0), ((1,0,0)))
+    rect mode=2p point1=(-$cap_head_len - $clevis_len, -$clevis_h / 2) point2=(-$cap_head_len + 1, $clevis_h / 2) filletradius=@($clevis_h * 0.42)
+    circle mode=cr centre=($clevis_pin_x, 0) radius=@($clevis_pin_r + 0.1)
+  endsketch
+  extrude name=ear2 profile=#ear2_prof distance=$clevis_ear_thk mode=add
+endpart
+
+part name=ClevisPin material="StainlessSteel"
+  .translate = (($clevis_pin_x, 0, 0))
+  sketch name=pin_prof on=@Plane(((0,0,1)), (0,0,0), ((0,1,0)))
+    pline closed=true pointlist=[(-$clevis_outer_w / 2 - 5,0), ($clevis_outer_w / 2 + 5,0), ($clevis_outer_w / 2 + 5,$clevis_pin_r - 1.2), ($clevis_outer_w / 2 + 3.8,$clevis_pin_r), ($clevis_outer_w / 2 + 2.8,$clevis_pin_r), ($clevis_outer_w / 2 + 2.8,$clevis_pin_r - 1.2), ($clevis_outer_w / 2 + 1.4,$clevis_pin_r - 1.2), ($clevis_outer_w / 2 + 1.4,$clevis_pin_r), (-$clevis_outer_w / 2 - 1,$clevis_pin_r), (-$clevis_outer_w / 2 - 1,$clevis_pin_r * 1.45), (-$clevis_outer_w / 2 - 4.2,$clevis_pin_r * 1.45), (-$clevis_outer_w / 2 - 5,$clevis_pin_r * 1.3)]
+  endsketch
+  revolve name=pin_body profile=#pin_prof axis=((0,1,0)) angle=360 mode=add
+endpart
+
+part name=GlandCap material="MildSteel"
+  sketch name=gland_prof on=@Plane(((0,1,0)), (0,0,0), ((1,0,0)))
+    pline closed=true pointlist=[($gland_inner_x,$bushing_or), ($gland_front_x - 10,$bushing_or), ($gland_front_x - 10,$eff_rod_r + 2.0), ($gland_front_x - 6,$eff_rod_r + 2.0), ($gland_front_x - 6,$eff_rod_r + 4.0), ($gland_front_x - 2,$eff_rod_r + 4.0), ($gland_front_x - 2,$eff_rod_r + 0.5), ($gland_front_x,$eff_rod_r + 0.5), ($gland_front_x,$barrel_or), ($gland_front_x - 1.5,$barrel_or + 1.5), ($barrel_len + 2,$barrel_or + 1.5), ($barrel_len,$barrel_or), ($barrel_len,$gld_th_maj), ($th_x0 + 4.75*$th_p,$gld_th_min), ($th_x0 + 4.35*$th_p,$gld_th_maj), ($th_x0 + 4.15*$th_p,$gld_th_maj), ($th_x0 + 3.75*$th_p,$gld_th_min), ($th_x0 + 3.35*$th_p,$gld_th_maj), ($th_x0 + 3.15*$th_p,$gld_th_maj), ($th_x0 + 2.75*$th_p,$gld_th_min), ($th_x0 + 2.35*$th_p,$gld_th_maj), ($th_x0 + 2.15*$th_p,$gld_th_maj), ($th_x0 + 1.75*$th_p,$gld_th_min), ($th_x0 + 1.35*$th_p,$gld_th_maj), ($th_x0 + 1.15*$th_p,$gld_th_maj), ($th_x0 + 0.75*$th_p,$gld_th_min), ($th_x0 + 0.35*$th_p,$gld_th_maj), ($th_x0 + 0.15*$th_p,$gld_th_maj), ($th_x0,$gld_th_min), ($th_x0 - 0.5,$bore_r - 0.15), ($gland_inner_x + 3.0,$bore_r - 0.15), ($gland_inner_x + 3.0,$bore_r - 2.0), ($gland_inner_x + 1.0,$bore_r - 2.0), ($gland_inner_x + 1.0,$bore_r - 0.15), ($gland_inner_x,$bore_r - 0.15)]
+  endsketch
+  revolve name=gland_body profile=#gland_prof axis=((1,0,0)) angle=360 mode=add
+
+  sketch name=gland_cut on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+    rect mode=2p point1=($gland_inner_x - 2, -$barrel_or - 5) point2=($gland_front_x + 2, $barrel_or + 5)
+  endsketch
+  extrude name=gland_half profile=#gland_cut distance=@($barrel_or + 10) mode=cut
+endpart
+
+part name=BronzeBushing material="Bronze"
+  sketch name=bush_prof on=@Plane(((0,1,0)), (0,0,0), ((1,0,0)))
+    pline closed=true pointlist=[($gland_inner_x,$eff_rod_r + 0.8), ($gland_inner_x + 0.8,$eff_rod_r + 0.05), ($gland_inner_x + 7,$eff_rod_r + 0.05), ($gland_inner_x + 7,$eff_rod_r + 0.7), ($gland_inner_x + 8.5,$eff_rod_r + 0.7), ($gland_inner_x + 8.5,$eff_rod_r + 0.05), ($gland_inner_x + $bushing_len - 8.5,$eff_rod_r + 0.05), ($gland_inner_x + $bushing_len - 8.5,$eff_rod_r + 0.7), ($gland_inner_x + $bushing_len - 7,$eff_rod_r + 0.7), ($gland_inner_x + $bushing_len - 7,$eff_rod_r + 0.05), ($gland_inner_x + $bushing_len - 0.8,$eff_rod_r + 0.05), ($gland_inner_x + $bushing_len,$eff_rod_r + 0.8), ($gland_inner_x + $bushing_len,$bushing_or - 0.05), ($gland_inner_x,$bushing_or - 0.05)]
+  endsketch
+  revolve name=bush_body profile=#bush_prof axis=((1,0,0)) angle=360 mode=add
+
+  sketch name=bush_cut on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+    rect mode=2p point1=($gland_inner_x - 2, -$bushing_or - 2) point2=($gland_inner_x + $bushing_len + 2, $bushing_or + 2)
+  endsketch
+  extrude name=bush_half profile=#bush_cut distance=@($bushing_or + 5) mode=cut
+endpart
+
+assembly name=PistonRodAssy
+  part name=PistonRod material="Chrome"
+    sketch name=rod_prof on=@Plane(((0,1,0)), (0,0,0), ((1,0,0)))
+      pline closed=true pointlist=[($rod_stub_start,0), ($rod_tip_x,0), ($rod_tip_x,$eff_rod_r - 1.5), ($rod_tip_x - 1.5,$eff_rod_r), ($piston_x + $piston_len,$eff_rod_r), ($piston_x + $piston_len,$stub_r), ($rod_stub_start + 1.5,$stub_r), ($rod_stub_start,$stub_r - 1.5)]
+    endsketch
+    revolve name=rod_body profile=#rod_prof axis=((1,0,0)) angle=360 mode=add
+  endpart
+
+  part name=Piston material="Bronze" color="#C89B4F"
+    sketch name=piston_prof on=@Plane(((0,1,0)), (0,0,0), ((1,0,0)))
+      pline closed=true pointlist=[($piston_x,$stub_r + 0.05), ($piston_x + $piston_len,$stub_r + 0.05), ($piston_x + $piston_len,$bore_r - 1.2), ($piston_x + $piston_len - 4,$bore_r - 1.2), ($piston_x + $piston_len - 4,$bore_r - 0.2), ($piston_x + $piston_len - 9,$bore_r - 0.2), ($piston_x + $piston_len - 9,$bore_r - $seal_groove_depth), ($piston_x + $piston_len - 14,$bore_r - $seal_groove_depth), ($piston_x + $piston_len - 14,$bore_r - 0.6), ($piston_x + 14,$bore_r - 0.6), ($piston_x + 14,$bore_r - $seal_groove_depth), ($piston_x + 9,$bore_r - $seal_groove_depth), ($piston_x + 9,$bore_r - 0.2), ($piston_x + 4,$bore_r - 0.2), ($piston_x + 4,$bore_r - 1.2), ($piston_x,$bore_r - 1.2)]
+    endsketch
+    revolve name=piston_body profile=#piston_prof axis=((1,0,0)) angle=360 mode=add
+  endpart
+
+  part name=SealRing qty=2 material="Rubber" color="#22252A"
+    .translate = (($seal1_x + ($index - 1) * $seal_pitch, 0, 0))
+    sketch name=seal_prof on=@Plane(((0,1,0)), (0,0,0), ((1,0,0)))
+      circle mode=cr centre=(0, $bore_r - $seal_r) radius=$seal_r
+    endsketch
+    revolve name=seal_body profile=#seal_prof axis=((1,0,0)) angle=360 mode=add
+  endpart
+
+  part name=Locknut material="CastIron" color="#4B525C"
+    sketch name=nut_prof on=@Plane(((1,0,0)), ($locknut_x, 0, 0), ((0,1,0)))
+      polygon pointlist=[($nut_r,0), ($nut_r * 0.5,$nut_r * 0.866025), (-$nut_r * 0.5,$nut_r * 0.866025), (-$nut_r,0), (-$nut_r * 0.5,-$nut_r * 0.866025), ($nut_r * 0.5,-$nut_r * 0.866025)] filletradius=0.8
+      circle mode=cr centre=(0,0) radius=@($stub_r + 0.05)
+    endsketch
+    extrude name=nut_body profile=#nut_prof distance=$locknut_len mode=add
+  endpart
+endassembly
+
+// @overview Double-acting hydraulic cylinder in a longitudinal half-section showing piston travel, fluid chambers, and seals.
+// @features Sectioned steel barrel with twin side ports, welded clevis base cap, threaded gland with bronze bushing and wiper groove, chrome rod, aluminum-bronze piston, twin seals, and locknut.
+// @try Change stroke from 120 to 200 or bore_d from 60 to 80 to resize the barrel length, port spacing, and piston diameter.
+// @tags Mechanical, Hydraulics, Cylinder, Cutaway
+// @pres step name=Extend mode=parallel
+// @pres explode target=#Model.PistonRodAssy direction=((1,0,0)) distance=120 duration=3
+// @pres endstep
+// @pres step name=Retract mode=parallel
+// @pres explode target=#Model.PistonRodAssy direction=((-1,0,0)) distance=120 duration=3
+// @pres endstep
