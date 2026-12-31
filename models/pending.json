@@ -1,1 +1,95 @@
-{}
+{
+  "bw-fe5f6240f58bbb6be797f41deb0d6389": {
+    "capabilities": [
+      "Multi-component",
+      "Formulas",
+      "Sketch"
+    ],
+    "previewPending": true,
+    "context": {
+      "sourceUrl": "https://bomwiki.com/item/acrow-props",
+      "source": {
+        "provider": "BOMwiki",
+        "id": "bw-item/acrow-props",
+        "text": "acrow props",
+        "query": "bracket",
+        "retrievedAt": "2026-12-31T04:27:00.9094886+00:00",
+        "createdAt": null,
+        "likes": 0,
+        "reposts": 0,
+        "replies": 0,
+        "quotes": 0,
+        "metricsAvailable": false
+      },
+      "selection": {
+        "series": "infrastructure",
+        "sampleIdentity": "",
+        "sampleReason": "Distinct from bundled building samples and recent conveyor or machine-frame proposals by focusing on a vertical telescopic shoring column with a pin-indexed inner tube and rotatable collar sleeve.",
+        "name": "Parametric Telescopic Adjustable Steel Shore Prop Assembly",
+        "sourceId": "bw-item/acrow-props",
+        "reason": "Concrete construction and civil shoring hardware from BOMwiki addressing the underrepresented infrastructure focus area. Demonstrates multi-component inline positioning, indexed hole arrays, threaded collar engagement geometry, and formula-driven telescopic extension.",
+        "cadIdea": "Multi-component Assembly of an adjustable telescopic steel shore prop spanning 2000 to 3200 mm overall height, built from a 60 mm outer steel tube welded to a 150 x 150 x 8 mm perforated baseplate, a 48 mm inner tube with a 150 x 150 mm U-head fork plate and 100 mm pitch pin-hole array, a grooved adjustment collar sleeve with twin 120 mm T-handles riding on a simplified external thread sleeve, and a captive 16 mm locking pin. Editable formula parameters include target_height (computing whole-pitch pin hole index plus fine collar offset), outer_tube_dia, plate_size, and hole_pitch. Finishes: GalvanizedSteel inner tube, PowderCoated Red outer tube and plates, and ZincPlated Steel collar and pin. Geometric layout study only; axial buckling, thread shear, and safe working load limits are omitted.",
+        "environment": "Assembly"
+      },
+      "hashtags": [
+        {
+          "tag": "#ZooMakeathon",
+          "sourceIds": [
+            "2137955048088879466",
+            "2137954712318300296"
+          ],
+          "lastSeen": "2026-12-31T04:26:56.7501445+00:00",
+          "inSelectedSource": false,
+          "engagementScore": 0.8041270738107117
+        }
+      ],
+      "previewFailure": ""
+    },
+    "existingSample": null,
+    "version": 1,
+    "id": "bw-fe5f6240f58bbb6be797f41deb0d6389",
+    "revision": 1,
+    "sourceId": "bw-item/acrow-props",
+    "text": "",
+    "notes": "",
+    "sample": {
+      "presentation": "Samples/FCL/bw-fe5f6240f58bbb6be797f41deb0d6389-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Telescopic Adjustable Steel Shore Prop Assembly",
+      "description": "Adjustable telescopic steel shore prop spanning 2000 to 3200 mm overall height to support temporary overhead formwork and slabs.",
+      "markdown": null,
+      "file": "Samples/FCL/bw-fe5f6240f58bbb6be797f41deb0d6389-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/bw-fe5f6240f58bbb6be797f41deb0d6389-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Construction",
+        "ShoreProp",
+        "Telescopic",
+        "Steel"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
+    },
+    "images": [],
+    "sha256": {
+      "Samples/FCL/bw-fe5f6240f58bbb6be797f41deb0d6389-r001.fclasm": "059f5ec393ce29a8c845d15f3ff169ff63eca82d4a8335f7b98052a6fb38488b",
+      "Samples/FCL/.formulacad/bw-fe5f6240f58bbb6be797f41deb0d6389-r001.fclasm/manifest.json": "fbd7330de121278fa0949e876829da96eae9714d262cebfc992ce87dd131392a",
+      "Samples/FCL/.formulacad/bw-fe5f6240f58bbb6be797f41deb0d6389-r001.fclasm/build.zip": "893c95424a06aef606ba5f6ec962bac061241258a5329982a25d864e150920d7",
+      "Samples/FCL/.formulacad/bw-fe5f6240f58bbb6be797f41deb0d6389-r001.fclasm/cache.zip": "0cab5e66ea5a3800ae42ce794162f65c1e2ad6dd9da834c73c25a11a70c78578",
+      "Samples/FCL/.formulacad/bw-fe5f6240f58bbb6be797f41deb0d6389-r001.fclasm/outreach.json": "82ef63ef32f5d06389cc6e35f3f1c606156cb80bb8fc0e87f06b5ba2e4b724ef",
+      "Samples/FCL/bw-fe5f6240f58bbb6be797f41deb0d6389-r001.fclpres": "c5a61cbb1880e87f15e23fef13591e7bc45bb64617cde29f38ec6af5597edd5f"
+    },
+    "createdAt": "2026-12-31T04:44:55.3331049+00:00"
+  }
+}

@@ -1,0 +1,222 @@
+#Env Assembly
+
+// @overview Adjustable telescopic steel shore prop spanning 2000 to 3200 mm overall height to support temporary overhead formwork and slabs.
+// @features Perforated baseplate, slotted outer tube, grooved external thread sleeve, twin-handled collar, 100 mm pitch pin-hole inner tube, U-head fork, and 16 mm locking pin.
+// @try Change target_height from 2450 to 2720 mm to step the locking pin two pin holes lower on the inner tube and raise the collar by 20 mm.
+// @tags Construction, ShoreProp, Telescopic, Steel
+
+param target_height:number=2450 input=true name="Target Height" group="Adjustment" unit="mm" min=2000 max=3200 step=5 notes="Overall height from baseplate bottom to U-head bearing face"
+param outer_tube_dia:number=60 input=true name="Outer Tube Dia" group="Tube Geometry" unit="mm" min=58 max=80 step=2 notes="Outer steel tube outside diameter"
+param plate_size:number=150 input=true name="Plate Size" group="Plates" unit="mm" min=120 max=220 step=10 notes="Square width of baseplate and U-head plate"
+param hole_pitch:number=100 input=true name="Pin Hole Pitch" group="Adjustment" unit="mm" min=80 max=150 step=10 notes="Center-to-center spacing of inner tube pin holes"
+
+params min_height=2000, max_height=3200
+params plate_thk=8, uhead_fork_h=48
+params outer_wall=4, inner_tube_dia=48, inner_wall=3.2
+params outer_tube_id=@($outer_tube_dia - 2 * $outer_wall)
+params inner_tube_id=@($inner_tube_dia - 2 * $inner_wall)
+params outer_tube_len=1650, inner_tube_len=1900
+
+params pin_dia=16, pin_hole_dia=17, slot_w=@($pin_dia + 2)
+params stroke_span=@($max_height - $min_height)
+params extension=@Clamp($target_height - $min_height, 0, $stroke_span)
+params pin_hole_index=@Floor($extension / $hole_pitch)
+params fine_offset=@($extension - $pin_hole_index * $hole_pitch)
+params raw_hole_steps=@Floor($stroke_span / $hole_pitch)
+params hole_count=@($raw_hole_steps + 1)
+
+params pin_base_z=1480
+params pin_z=@($pin_base_z + $fine_offset)
+params slot_z1=1460
+params slot_z2=@($pin_base_z + $hole_pitch + $pin_dia / 2 + 10)
+params hole_0_local_z=@($pin_base_z - ($min_height - $plate_thk - $inner_tube_len))
+params inner_tube_z=@($target_height - $plate_thk - $inner_tube_len)
+params uhead_z=@($target_height - $plate_thk)
+
+params ts_base_z=1385, ts_len=240
+params ts_ir=@($outer_tube_dia / 2)
+params ts_root_r=@($outer_tube_dia / 2 + 3.5)
+params ts_crest_r=@($outer_tube_dia / 2 + 6.5)
+params collar_h=70
+params collar_ir=@($ts_crest_r + 0.5)
+params collar_or=@($ts_crest_r + 8.5)
+params collar_groove_r=@($collar_or - 2)
+params collar_flange_r=@($collar_or + 2)
+params collar_base_z=@($pin_z - $pin_dia / 2 - $collar_h)
+
+part name=BasePlate material="PowderCoated" color="#C62828"
+    .translate = ((0, 0, 0))
+
+    sketch name=base_plate_sec
+        rect mode=2p p1=(-$plate_size/2, -$plate_size/2) p2=($plate_size/2, $plate_size/2) filletradius=8
+        circle mode=cr c=(-$plate_size/2 + 22, -$plate_size/2 + 22) r=6.5
+        circle mode=cr c=($plate_size/2 - 22, -$plate_size/2 + 22) r=6.5
+        circle mode=cr c=(-$plate_size/2 + 22, $plate_size/2 - 22) r=6.5
+        circle mode=cr c=($plate_size/2 - 22, $plate_size/2 - 22) r=6.5
+        circle mode=cr c=(0, 0) r=11
+    endsketch
+
+    extrude profile=#base_plate_sec distance=$plate_thk mode=add
+endpart
+
+part name=OuterTube material="PowderCoated" color="#C62828"
+    .translate = ((0, 0, $plate_thk))
+
+    sketch name=outer_tube_sec
+        circle mode=cr c=(0, 0) r=@($outer_tube_dia / 2)
+        circle mode=cr c=(0, 0) r=@($outer_tube_id / 2)
+    endsketch
+
+    extrude profile=#outer_tube_sec distance=$outer_tube_len mode=add
+
+    sketch name=outer_slot_sec on=@Plane(((0, 1, 0)), (0, -$outer_tube_dia, 0), ((0, 0, 1)))
+        rect mode=2p p1=($slot_z1 - $plate_thk, -$slot_w/2) p2=($slot_z2 - $plate_thk, $slot_w/2) filletradius=@($slot_w / 2 - 0.5)
+    endsketch
+
+    extrude profile=#outer_slot_sec distance=@(2 * $outer_tube_dia) mode=cut
+
+    sketch name=captive_lug_sec on=@Plane(((0, 0, 1)), (0, 0, 1360), ((1, 0, 0)))
+        rect mode=2p p1=(-7, -$outer_tube_dia/2 - 16) p2=(7, -$outer_tube_dia/2 + 2) filletradius=5
+        circle mode=cr c=(0, -$outer_tube_dia/2 - 9) r=3
+    endsketch
+
+    extrude profile=#captive_lug_sec distance=6 mode=add
+endpart
+
+part name=ThreadSleeve material="PowderCoated" color="#C62828"
+    .translate = ((0, 0, $ts_base_z))
+
+    sketch name=thread_profile on=@Plane(((0, 1, 0)), (0, 0, 0), ((0, 0, 1)))
+        pline closed=true pointlist=[(0, $ts_ir), ($ts_len, $ts_ir), ($ts_len, $ts_root_r), (217, $ts_root_r), (215, $ts_crest_r), (210, $ts_crest_r), (208, $ts_root_r), (205, $ts_root_r), (203, $ts_crest_r), (198, $ts_crest_r), (196, $ts_root_r), (193, $ts_root_r), (191, $ts_crest_r), (186, $ts_crest_r), (184, $ts_root_r), (181, $ts_root_r), (179, $ts_crest_r), (174, $ts_crest_r), (172, $ts_root_r), (169, $ts_root_r), (167, $ts_crest_r), (162, $ts_crest_r), (160, $ts_root_r), (157, $ts_root_r), (155, $ts_crest_r), (150, $ts_crest_r), (148, $ts_root_r), (145, $ts_root_r), (143, $ts_crest_r), (138, $ts_crest_r), (136, $ts_root_r), (133, $ts_root_r), (131, $ts_crest_r), (126, $ts_crest_r), (124, $ts_root_r), (121, $ts_root_r), (119, $ts_crest_r), (114, $ts_crest_r), (112, $ts_root_r), (109, $ts_root_r), (107, $ts_crest_r), (102, $ts_crest_r), (100, $ts_root_r), (97, $ts_root_r), (95, $ts_crest_r), (90, $ts_crest_r), (88, $ts_root_r), (85, $ts_root_r), (83, $ts_crest_r), (78, $ts_crest_r), (76, $ts_root_r), (73, $ts_root_r), (71, $ts_crest_r), (66, $ts_crest_r), (64, $ts_root_r), (61, $ts_root_r), (59, $ts_crest_r), (54, $ts_crest_r), (52, $ts_root_r), (49, $ts_root_r), (47, $ts_crest_r), (42, $ts_crest_r), (40, $ts_root_r), (37, $ts_root_r), (35, $ts_crest_r), (30, $ts_crest_r), (28, $ts_root_r), (0, $ts_root_r)]
+    endsketch
+
+    revolve profile=#thread_profile axis=((0, 0, 1)) angle=360 mode=add
+
+    sketch name=ts_slot_sec on=@Plane(((0, 1, 0)), (0, -$ts_crest_r - 5, 0), ((0, 0, 1)))
+        rect mode=2p p1=($slot_z1 - $ts_base_z, -$slot_w/2) p2=($slot_z2 - $ts_base_z, $slot_w/2) filletradius=@($slot_w / 2 - 0.5)
+    endsketch
+
+    extrude profile=#ts_slot_sec distance=@(2 * ($ts_crest_r + 5)) mode=cut
+endpart
+
+assy name=CollarAssembly
+    .translate = ((0, 0, $collar_base_z))
+
+    part name=CollarSleeve material="Steel" color="#C7D2DA"
+        .translate = ((0, 0, 0))
+
+        sketch name=collar_profile on=@Plane(((0, 1, 0)), (0, 0, 0), ((0, 0, 1)))
+            pline closed=true pointlist=[(0, $collar_ir), ($collar_h, $collar_ir), ($collar_h, $collar_flange_r), (58, $collar_flange_r), (56, $collar_or), (49, $collar_or), (48, $collar_groove_r), (43, $collar_groove_r), (42, $collar_or), (35, $collar_or), (34, $collar_groove_r), (29, $collar_groove_r), (28, $collar_or), (21, $collar_or), (20, $collar_groove_r), (15, $collar_groove_r), (14, $collar_or), (0, $collar_or)]
+        endsketch
+
+        revolve profile=#collar_profile axis=((0, 0, 1)) angle=360 mode=add
+    endpart
+
+    part name=THandle qty=2 material="Steel" color="#C7D2DA"
+        .rz = @(($index - 1) * 180)
+        .translate = ((0, 0, 35))
+
+        sketch name=stem_sec on=@Plane(((1, 0, 0)), ($collar_or - 3, 0, 0), ((0, 1, 0)))
+            circle mode=cr c=(0, 0) r=7
+        endsketch
+
+        extrude profile=#stem_sec distance=118 mode=add
+
+        sketch name=bar_sec on=@Plane(((0, 1, 0)), ($collar_or + 112, -45, 0), ((1, 0, 0)))
+            circle mode=cr c=(0, 0) r=8
+        endsketch
+
+        extrude profile=#bar_sec distance=90 mode=add
+    endpart
+endassy
+
+part name=InnerTube material="GalvanizedSteel"
+    .translate = ((0, 0, $inner_tube_z))
+
+    sketch name=inner_tube_sec
+        circle mode=cr c=(0, 0) r=@($inner_tube_dia / 2)
+        circle mode=cr c=(0, 0) r=@($inner_tube_id / 2)
+    endsketch
+
+    extrude profile=#inner_tube_sec distance=$inner_tube_len mode=add
+
+    sketch name=pin_holes_sec on=@Plane(((0, 1, 0)), (0, -$inner_tube_dia, 0), ((0, 0, 1)))
+        circle mode=cr c=($hole_0_local_z - ($index - 1) * $hole_pitch, 0) r=@($pin_hole_dia / 2) qty=$hole_count
+    endsketch
+
+    extrude profile=#pin_holes_sec distance=@(2 * $inner_tube_dia) mode=cut
+endpart
+
+part name=UHeadPlate material="PowderCoated" color="#C62828"
+    .translate = ((0, 0, $uhead_z))
+
+    sketch name=uhead_base_sec
+        rect mode=2p p1=(-$plate_size/2, -$plate_size/2) p2=($plate_size/2, $plate_size/2) filletradius=8
+        circle mode=cr c=(-$plate_size/2 + 20, -$plate_size/2 + 20) r=5.5
+        circle mode=cr c=($plate_size/2 - 20, -$plate_size/2 + 20) r=5.5
+        circle mode=cr c=(-$plate_size/2 + 20, $plate_size/2 - 20) r=5.5
+        circle mode=cr c=($plate_size/2 - 20, $plate_size/2 - 20) r=5.5
+    endsketch
+
+    extrude profile=#uhead_base_sec distance=$plate_thk mode=add
+
+    sketch name=fork_left_sec on=@Plane(((0, 0, 1)), (0, 0, $plate_thk), ((1, 0, 0)))
+        rect mode=2p p1=(-$plate_size/2, -$plate_size/2) p2=(-$plate_size/2 + $plate_thk, $plate_size/2) filletradius=2
+    endsketch
+
+    extrude profile=#fork_left_sec distance=$uhead_fork_h mode=add
+
+    sketch name=fork_right_sec on=@Plane(((0, 0, 1)), (0, 0, $plate_thk), ((1, 0, 0)))
+        rect mode=2p p1=($plate_size/2 - $plate_thk, -$plate_size/2) p2=($plate_size/2, $plate_size/2) filletradius=2
+    endsketch
+
+    extrude profile=#fork_right_sec distance=$uhead_fork_h mode=add
+endpart
+
+assy name=LockingPinAssembly
+    .translate = ((0, 0, $pin_z))
+
+    part name=PinShank material="Steel" color="#C7D2DA"
+        .translate = ((0, 0, 0))
+
+        sketch name=shank_sec on=@Plane(((0, 1, 0)), (0, -82, 0), ((0, 0, 1)))
+            circle mode=cr c=(0, 0) r=@($pin_dia / 2)
+        endsketch
+
+        extrude profile=#shank_sec distance=154 mode=add
+
+        sketch name=stop_collar_sec on=@Plane(((0, 1, 0)), (0, -88, 0), ((0, 0, 1)))
+            circle mode=cr c=(0, 0) r=12
+        endsketch
+
+        extrude profile=#stop_collar_sec distance=8 mode=add
+
+        sketch name=grip_bar_sec on=@Plane(((0, 0, 1)), (0, -84, -32), ((1, 0, 0)))
+            circle mode=cr c=(0, 0) r=6
+        endsketch
+
+        extrude profile=#grip_bar_sec distance=64 mode=add
+
+        sketch name=keeper_tab_sec on=@Plane(((0, 0, 1)), (0, 0, -2.5), ((1, 0, 0)))
+            rect mode=2p p1=(-7, -104) p2=(7, -86) filletradius=6
+            circle mode=cr c=(0, -96) r=3
+        endsketch
+
+        extrude profile=#keeper_tab_sec distance=5 mode=add
+    endpart
+endassy
+
+// @pres step name=FineScrewUp mode=parallel
+// @pres rotate target=#Model.CollarAssembly axis=((0,0,1)) center=(0,0,0) angle=1080 duration=3
+// @pres explode target=#Model.CollarAssembly direction=((0,0,1)) distance=36 duration=3
+// @pres explode target=#Model.LockingPinAssembly direction=((0,0,1)) distance=36 duration=3
+// @pres explode target=#Model.InnerTube direction=((0,0,1)) distance=36 duration=3
+// @pres explode target=#Model.UHeadPlate direction=((0,0,1)) distance=36 duration=3
+// @pres endstep
+// @pres step name=FineScrewDown mode=parallel
+// @pres rotate target=#Model.CollarAssembly axis=((0,0,1)) center=(0,0,0) angle=-1080 duration=3
+// @pres explode target=#Model.CollarAssembly direction=((0,0,-1)) distance=36 duration=3
+// @pres explode target=#Model.LockingPinAssembly direction=((0,0,-1)) distance=36 duration=3
+// @pres explode target=#Model.InnerTube direction=((0,0,-1)) distance=36 duration=3
+// @pres explode target=#Model.UHeadPlate direction=((0,0,-1)) distance=36 duration=3
+// @pres endstep

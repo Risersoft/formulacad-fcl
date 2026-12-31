@@ -1,0 +1,17 @@
+#Env Pres
+#refer "bw-fe5f6240f58bbb6be797f41deb0d6389-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=FineScrewUp mode=parallel
+rotate target=#ParametricTelescopicAdjustableSteelShorePropAssembly.CollarAssembly axis=((0,0,1)) center=(0,0,0) angle=1080 duration=3
+explode target=#ParametricTelescopicAdjustableSteelShorePropAssembly.CollarAssembly direction=((0,0,1)) distance=36 duration=3
+explode target=#ParametricTelescopicAdjustableSteelShorePropAssembly.LockingPinAssembly direction=((0,0,1)) distance=36 duration=3
+explode target=#ParametricTelescopicAdjustableSteelShorePropAssembly.InnerTube direction=((0,0,1)) distance=36 duration=3
+explode target=#ParametricTelescopicAdjustableSteelShorePropAssembly.UHeadPlate direction=((0,0,1)) distance=36 duration=3
+endstep
+step name=FineScrewDown mode=parallel
+rotate target=#ParametricTelescopicAdjustableSteelShorePropAssembly.CollarAssembly axis=((0,0,1)) center=(0,0,0) angle=-1080 duration=3
+explode target=#ParametricTelescopicAdjustableSteelShorePropAssembly.CollarAssembly direction=((0,0,-1)) distance=36 duration=3
+explode target=#ParametricTelescopicAdjustableSteelShorePropAssembly.LockingPinAssembly direction=((0,0,-1)) distance=36 duration=3
+explode target=#ParametricTelescopicAdjustableSteelShorePropAssembly.InnerTube direction=((0,0,-1)) distance=36 duration=3
+explode target=#ParametricTelescopicAdjustableSteelShorePropAssembly.UHeadPlate direction=((0,0,-1)) distance=36 duration=3
+endstep
