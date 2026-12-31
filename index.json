@@ -1570,6 +1570,13 @@
         }
       ],
       "presentation": "Samples/FCL/gc-e8ffb9b11f660c2c9e3b8550d2837ed2-finish.fclpres",
+      "tweets": [
+        {
+          "id": "2138448592549630189",
+          "url": "https://x.com/i/web/status/2138448592549630189",
+          "publishedOn": "2026-12-31T01:34:09.8734187+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "C-Clamp Frame and Spindle Layout",
       "description": "C-clamp layout with separate throat and opening controls. Adjust the pad position along the smooth spindle.",
