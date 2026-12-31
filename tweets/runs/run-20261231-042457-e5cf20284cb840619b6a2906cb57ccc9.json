@@ -4,31 +4,44 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20261231-042457-e5cf20284cb840619b6a2906cb57ccc9",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2026-12-31T04:24:57.0774658+00:00",
   "startedAt": "2026-12-31T04:41:13.379829+00:00",
-  "finishedAt": null,
-  "updatedAt": "2026-12-31T04:41:13.4883767+00:00",
+  "finishedAt": "2026-12-31T04:45:13.289416+00:00",
+  "updatedAt": "2026-12-31T04:45:13.3745311+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
   "candidatesRead": 0,
   "candidatesConsidered": 0,
   "selectedSourceId": "bw-item/acrow-props",
-  "selectionReason": "",
+  "selectionReason": "Concrete construction and civil shoring hardware from BOMwiki addressing the underrepresented infrastructure focus area. Demonstrates multi-component inline positioning, indexed hole arrays, threaded collar engagement geometry, and formula-driven telescopic extension.",
   "bundledSamplesChecked": 0,
   "gallerySamplesChecked": 0,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
+  "sampleSelectionReason": "Distinct from bundled building samples and recent conveyor or machine-frame proposals by focusing on a vertical telescopic shoring column with a pin-indexed inner tube and rotatable collar sleeve.",
+  "hashtags": [
+    {
+      "tag": "#ZooMakeathon",
+      "sourceIds": [
+        "2137955048088879466",
+        "2137954712318300296"
+      ],
+      "lastSeen": "2026-12-31T04:26:56.7501445+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.8041270738107117
+    }
+  ],
+  "proposalIds": [
+    "bw-fe5f6240f58bbb6be797f41deb0d6389"
+  ],
   "readsReserved": 0,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 9,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 0.415893375,
+  "admittedAt": "2026-12-31T04:41:13.6083048+00:00",
+  "admissionDay": "2026-12-31",
   "failure": ""
 }
