@@ -1,0 +1,84 @@
+{
+  "sourceUrl": "https://x.com/i/web/status/2138417820577001863",
+  "source": {
+    "provider": "X",
+    "id": "2138417820577001863",
+    "text": "Fabric rolls are ridiculously expensive. So I had AI design one for me for a fraction of the price. \n\nClaude modeled the rack with text-to-cad and then built a BOM and set of work instructions for exactly what to buy, lengths to cut, and assembly steps. \n\nThis is a simple example https://t.co/5OK4O7ALv9",
+    "query": "(\u0022AI CAD\u0022 OR \u0022CAD agent\u0022 OR Zookeeper OR CADAM) (CAD OR parametric OR assembly)",
+    "retrievedAt": "2026-12-31T18:32:46.4733138+00:00",
+    "createdAt": "2026-12-30T23:31:52+00:00",
+    "likes": 10,
+    "reposts": 3,
+    "replies": 3,
+    "quotes": 0,
+    "metricsAvailable": true
+  },
+  "selection": {
+    "series": "infrastructure",
+    "sampleIdentity": "",
+    "sampleReason": "New multi-tier tubular spindle storage rack for wide fabric rolls with formula-driven tier spacing and cut-length layout; no prior storage-rack or roll-dispenser assembly exists in the catalog.",
+    "name": "Parametric Multi-Tier Fabric Roll Storage and Dispenser Rack Assembly",
+    "sourceId": "2138417820577001863",
+    "reason": "Solid recent X engagement (10 likes, 3 reposts, 3 replies on 2026-12-30) on a practical workshop storage rack problem emphasizing cut lengths, bills of materials, and assembly layout. While several X posts have higher raw likes, they lack a specific buildable mechanism or structure; this candidate directly fits the underrepresented infrastructure storage-rack focus and highlights FormulaCAD formula-driven tier spacing, repeated subcomponents, and cut-list drawings.",
+    "cadIdea": "Build a multi-component Assembly of a mobile multi-tier fabric roll storage and dispenser rack sized around 1520 mm wide by 620 mm deep by 1650 mm tall. Construct paired slotted steel upright frames with gusseted base feet, four locking caster envelopes, bolted rear and lower cross-braces, adjustable saddle cradle brackets on the uprights, and removable tubular steel roll spindles with end retainer collars and cylindrical fabric-roll envelopes. Use parametric formulas for rack width, roll diameter clearance (120 to 240 mm), tier count (3 to 5 levels), and vertical tier pitch so brackets and spindles update without overlap, accompanied by an orthographic assembly drawing listing frame member cut lengths. Finishes: PowderCoated steel uprights and braces, GalvanizedSteel spindles, Rubber caster wheels. Layout and cut-length study only; load capacity and tip stability are unverified.",
+    "environment": "Assembly"
+  },
+  "hashtags": [
+    {
+      "tag": "#FreeCAD",
+      "sourceIds": [
+        "2137824366281011392",
+        "2137826449604403365"
+      ],
+      "lastSeen": "2026-12-31T18:32:47.0138903+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 2.001661592839064
+    },
+    {
+      "tag": "#inthewild",
+      "sourceIds": [
+        "2137824366281011392"
+      ],
+      "lastSeen": "2026-12-31T18:32:47.0138903+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.6435995481930084
+    },
+    {
+      "tag": "#WIP",
+      "sourceIds": [
+        "2137824366281011392"
+      ],
+      "lastSeen": "2026-12-31T18:32:47.0138903+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.643599548183306
+    },
+    {
+      "tag": "#BIM",
+      "sourceIds": [
+        "2138650178932347287"
+      ],
+      "lastSeen": "2026-12-31T18:32:46.4733138+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.2913824216218095
+    },
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2138650178932347287"
+      ],
+      "lastSeen": "2026-12-31T18:32:46.4733138+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.2913824216146759
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2138650178932347287"
+      ],
+      "lastSeen": "2026-12-31T18:32:46.4733138+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.2913824216068939
+    }
+  ],
+  "previewFailure": ""
+}
