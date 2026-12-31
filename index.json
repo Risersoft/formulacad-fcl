@@ -2214,6 +2214,13 @@
         }
       ],
       "presentation": "Samples/FCL/x-2134555652962054371-finish.fclpres",
+      "tweets": [
+        {
+          "id": "2138494281795113450",
+          "url": "https://x.com/i/web/status/2138494281795113450",
+          "publishedOn": "2026-12-31T04:35:43.0405316+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Stepper Actuator and Gusseted Joint Mount",
       "description": "NEMA-17 motor mount with gusseted sides, slotted feet and a coupler. Explore the mounting pattern and wall thickness.",
