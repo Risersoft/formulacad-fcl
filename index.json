@@ -5070,8 +5070,16 @@
       "images": [
         "Samples/FCL/.formulacad/gc-8764c644f273d34da73e022e5a086f5b-r001.fclasm/thumb.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/gc-8764c644f273d34da73e022e5a086f5b-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/gc-8764c644f273d34da73e022e5a086f5b-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-31T21:25:45.1943584+00:00",
+          "duration": 6
+        }
+      ],
       "presentation": "Samples/FCL/gc-8764c644f273d34da73e022e5a086f5b-r001.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Compact Bottle Jack Press Assembly",
       "description": "Watch the inverted bottle jack lower the guided crosshead toward two V-blocks. Change the frame span, upright hole pitch and ram stroke to explore the press layout.",
