@@ -1,0 +1,25 @@
+#Env Pres
+#refer "se-43157-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Explode mode=parallel
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.LeftWall direction=((-1,0,0)) distance=140 duration=2.5
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.LeftRebar direction=((-1,0,0)) distance=140 duration=2.5
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.RightWall direction=((1,0,0)) distance=140 duration=2.5
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.RightRebar direction=((1,0,0)) distance=140 duration=2.5
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.SealantBead direction=((0,0,1)) distance=110 duration=2.5
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.UpperFiller direction=((0,0,1)) distance=55 duration=2.5
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.LowerFiller direction=((0,0,-1)) distance=65 duration=2.5
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.DowelSleeves direction=((1,0,0)) distance=85 duration=2.5
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.DowelCaps direction=((1,0,0)) distance=115 duration=2.5
+endstep
+step name=Return mode=parallel
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.LeftWall direction=((1,0,0)) distance=140 duration=2.5
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.LeftRebar direction=((1,0,0)) distance=140 duration=2.5
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.RightWall direction=((-1,0,0)) distance=140 duration=2.5
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.RightRebar direction=((-1,0,0)) distance=140 duration=2.5
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.SealantBead direction=((0,0,-1)) distance=110 duration=2.5
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.UpperFiller direction=((0,0,-1)) distance=55 duration=2.5
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.LowerFiller direction=((0,0,1)) distance=65 duration=2.5
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.DowelSleeves direction=((-1,0,0)) distance=85 duration=2.5
+explode target=#ParametricConcreteExpansionJointAndRibbedWaterstopAssembly.DowelCaps direction=((-1,0,0)) distance=115 duration=2.5
+endstep
