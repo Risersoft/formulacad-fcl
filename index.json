@@ -4901,8 +4901,15 @@
         "Samples/FCL/.formulacad/x-2138417820577001863-r002.fclasm/thumb.png",
         "Samples/FCL/.formulacad/x-2138417820577001863-r002.fclasm/view-2.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/x-2138417820577001863-r002.fclasm/video.mp4",
+          "animationType": "automatic",
+          "publishedOn": "2026-12-31T19:20:01.6906836+00:00",
+          "duration": 6
+        }
+      ],
       "presentation": "Samples/FCL/x-2138417820577001863-r002.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Multi-Tier Fabric Roll Storage and Dispenser Rack Assembly",
       "description": "Mobile multi-tier fabric roll storage and dispenser rack with slotted steel uprights, locking casters, bolted cross-braces, and removable tubular spindles.",
