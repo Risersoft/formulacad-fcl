@@ -5196,8 +5196,16 @@
       "images": [
         "Samples/FCL/.formulacad/bw-3c0d984d3d028f00b6161760b7b41047-r001.fclasm/thumb.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/bw-3c0d984d3d028f00b6161760b7b41047-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/bw-3c0d984d3d028f00b6161760b7b41047-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2026-12-31T21:35:20.6369118+00:00",
+          "duration": 6
+        }
+      ],
       "presentation": "Samples/FCL/bw-3c0d984d3d028f00b6161760b7b41047-r001.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Sectioned Hydraulic Cylinder Assembly",
       "description": "Extend the piston inside a sectioned hydraulic cylinder to see the rod, twin seals and gland. Adjust bore diameter, stroke, rod diameter and barrel wall thickness.",
