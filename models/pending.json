@@ -1,1 +1,95 @@
-{}
+{
+  "x-2137955048088879466": {
+    "capabilities": [
+      "Multi-component",
+      "Formulas",
+      "Sketch"
+    ],
+    "previewPending": true,
+    "context": {
+      "sourceUrl": "https://x.com/i/web/status/2137955048088879466",
+      "source": {
+        "provider": "X",
+        "id": "2137955048088879466",
+        "text": "Built a 3D-printable Winter Solstice Armillary Sundial from scratch in Zoo Design Studio using KCL 3.0 \u002B Zookeeper for #ZooMakeathon! \u2744\uFE0F\u2600\uFE0Fhttps://t.co/FmR48tGEXA\n\n@zoodotdev \n\nChange one variable (\u0060latitudeDeg\u0060) and Earth\u0027s 23.44\u00B0 axial tilt recalculates the entire 5-part https://t.co/uJkkzknaVd",
+        "query": "(\u0022Zoo CAD\u0022 OR Zookeeper CAD OR \u0022Adam CAD\u0022 OR CADAM) parametric",
+        "retrievedAt": "2026-12-31T04:26:56.7501445+00:00",
+        "createdAt": "2026-12-29T16:52:59+00:00",
+        "likes": 3,
+        "reposts": 1,
+        "replies": 0,
+        "quotes": 0,
+        "metricsAvailable": true
+      },
+      "selection": {
+        "series": "consumer",
+        "sampleIdentity": "",
+        "sampleReason": "No sundial, celestial ring assembly, or latitude-driven astronomical instrument exists in the bundled sample catalog or prior proposals.",
+        "name": "Parametric Latitude-Adjustable Armillary Sundial Assembly",
+        "sourceId": "2137955048088879466",
+        "reason": "Strong recent X engagement (3 likes, 1 repost, posted 2026-12-29) carrying the high-engagement #ZooMakeathon hashtag. Demonstrates FormulaCAD\u0027s formula-driven trigonometry, nested ring orientations, sketch profiles, and multi-part 3D-printable assembly capabilities on an astronomical desk instrument.",
+        "cadIdea": "Five-part 3D-printable Assembly of an armillary sundial comprising a stepped circular base with degree-indexed cradle, an outer meridian ring with recessed latitude ticks, a tilted equatorial hour ring with 15-degree solar hour markers, a solstitial colure ring offset by Earth\u0027s 23.44-degree axial obliquity, and a central polar gnomon rod seated in printable pin hubs. Editable formula parameters include latitude_deg (recomputing meridian tilt and gnomon inclination), ring_outer_dia (160 mm nominal), ring_thickness, and pin_clearance (0.25 mm nominal). Finishes: MatteNavy PLA base and meridian arc, Brass-tone PETG rings, and SatinSteel-tone gnomon shaft. Printable clearance and geometric alignment study only; print tolerances and seasonal time calibration are unverified.",
+        "environment": "Assembly"
+      },
+      "hashtags": [
+        {
+          "tag": "#ZooMakeathon",
+          "sourceIds": [
+            "2137955048088879466",
+            "2137954712318300296"
+          ],
+          "lastSeen": "2026-12-31T04:26:56.7501445+00:00",
+          "inSelectedSource": true,
+          "engagementScore": 0.8041270740041667
+        }
+      ],
+      "previewFailure": ""
+    },
+    "existingSample": null,
+    "version": 1,
+    "id": "x-2137955048088879466",
+    "revision": 1,
+    "sourceId": "2137955048088879466",
+    "text": "",
+    "notes": "",
+    "sample": {
+      "presentation": "Samples/FCL/x-2137955048088879466-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Latitude-Adjustable Armillary Sundial Assembly",
+      "description": "Five-part printable armillary sundial with latitude-tilted meridian ring, equatorial solar hour ring, obliquity colure ring, and central polar gnomon.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2137955048088879466-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2137955048088879466-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Sundial",
+        "Astronomy",
+        "Instrument",
+        "Armillary"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "sortOrder": null,
+      "featureOrder": null
+    },
+    "images": [],
+    "sha256": {
+      "Samples/FCL/x-2137955048088879466-r001.fclasm": "1f140c5fd62de3a5d50ae2aba84212f656805ef0a9c3177b94ed7ad09e921fb3",
+      "Samples/FCL/.formulacad/x-2137955048088879466-r001.fclasm/manifest.json": "ec09b88a2c96f2f2e1aac3f84e325c8d7e2987599a4191521ea607c9e1bfce6e",
+      "Samples/FCL/.formulacad/x-2137955048088879466-r001.fclasm/build.zip": "18646c937f8b7dca8695cc930766166b1dcd7b21615dbbd8a71a324ea6b8ccfe",
+      "Samples/FCL/.formulacad/x-2137955048088879466-r001.fclasm/cache.zip": "62dc4cc44d36086a32e812ab13af3addb25868474945e16b6a32062d1cbdce78",
+      "Samples/FCL/.formulacad/x-2137955048088879466-r001.fclasm/outreach.json": "82acd92f8b6c5078b29d2d686eb4e7b0e54ab8f48ddd6ac342a3c52cbc3cdf5f",
+      "Samples/FCL/x-2137955048088879466-r001.fclpres": "af0a20f9351d0d1245b00d87af1bd5007261af02516c98f1ec98824df9727414"
+    },
+    "createdAt": "2026-12-31T04:39:48.4673295+00:00"
+  }
+}

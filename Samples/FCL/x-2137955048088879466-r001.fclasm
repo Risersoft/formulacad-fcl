@@ -1,0 +1,286 @@
+#Env Assembly
+
+// @overview Five-part printable armillary sundial with latitude-tilted meridian ring, equatorial solar hour ring, obliquity colure ring, and central polar gnomon.
+// @features Stepped base with degree-indexed cradle, recessed latitude ticks, 15-degree solar hour markers, 23.44-degree colure ring, and pin-hub joints.
+// @try Change latitude_deg from 45 to 30 or 60 to tilt the meridian ring, gnomon shaft, and inner rings together inside the indexed cradle.
+// @tags Sundial, Astronomy, Instrument, Armillary
+
+param latitude_deg:number=45 input=true name="Latitude" group="Astronomy" unit="deg" min=15 max=75 step=1
+param ring_outer_dia:number=160 input=true name="Meridian Outer Dia" group="Sizing" unit="mm" min=110 max=240 step=5
+param ring_thickness:number=6 input=true name="Ring Thickness" group="Sizing" unit="mm" min=4 max=12 step=0.5
+param pin_clearance:number=0.25 input=true name="Pin Clearance" group="Printing" unit="mm" min=0.1 max=0.6 step=0.05
+
+params obliquity_deg=23.44
+params mer_or=@($ring_outer_dia / 2)
+params mer_ir=@($mer_or - $ring_thickness)
+params mer_mid_r=@($mer_ir + $ring_thickness / 2)
+params mer_w=14
+params radial_gap=2.0
+params eq_or=@($mer_ir - $radial_gap)
+params eq_ir=@($eq_or - $ring_thickness)
+params eq_mid_r=@($eq_ir + $ring_thickness / 2)
+params eq_w=14
+params col_or=@($eq_ir - $radial_gap)
+params col_ir=@($col_or - $ring_thickness)
+params col_mid_r=@($col_ir + $ring_thickness / 2)
+params col_w=10
+params pin_r=2.5
+params pin_hole_r=@($pin_r + $pin_clearance)
+params hub_r=5.0
+params sphere_cz=@($mer_or + 24)
+params tilt_deg=@(90 - $latitude_deg)
+
+part name=SteppedBase material="PLA" color="#1B2A4A"
+    sketch name=BaseStep1 on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+        circle c=(0,0) r=@($mer_or * 0.72) mode=cr
+    endsketch
+    extrude profile=#BaseStep1 distance=8 mode=add
+
+    sketch name=BaseStep2 on=@Plane(((0,0,1)), (0,0,7), ((1,0,0)))
+        circle c=(0,0) r=@($mer_or * 0.54) mode=cr
+    endsketch
+    extrude profile=#BaseStep2 distance=8 mode=add
+
+    sketch name=Pedestal on=@Plane(((0,0,1)), (0,0,13), ((1,0,0)))
+        circle c=(0,0) r=20 mode=cr
+    endsketch
+    extrude profile=#Pedestal distance=8 mode=add
+
+    sketch name=CradleSaddle on=@Plane(((0,1,0)), (0, -($mer_w/2 + 4), $sphere_cz), ((1,0,0)))
+        circle c=(0,0) r=@($mer_or + 12) mode=cr
+        circle c=(0,0) r=@($mer_or + $pin_clearance) mode=cr
+    endsketch
+    extrude profile=#CradleSaddle distance=@($mer_w + 8) mode=add
+
+    sketch name=CradleCheekNegY on=@Plane(((0,1,0)), (0, -($mer_w/2 + 4.5), $sphere_cz), ((1,0,0)))
+        circle c=(0,0) r=@($mer_or + 6) mode=cr
+        circle c=(0,0) r=@($mer_or - 6) mode=cr
+    endsketch
+    extrude profile=#CradleCheekNegY distance=@(4.5 - $pin_clearance) mode=add
+
+    sketch name=CradleCheekPosY on=@Plane(((0,1,0)), (0, $mer_w/2 + $pin_clearance, $sphere_cz), ((1,0,0)))
+        circle c=(0,0) r=@($mer_or + 6) mode=cr
+        circle c=(0,0) r=@($mer_or - 6) mode=cr
+    endsketch
+    extrude profile=#CradleCheekPosY distance=@(4.5 - $pin_clearance) mode=add
+
+    sketch name=CradleTrim on=@Plane(((0,1,0)), (0, -($mer_w/2 + 5.5), $sphere_cz), ((1,0,0)))
+        rect p1=(-($mer_or + 20), -($mer_or + 20)) p2=($mer_or + 20, $mer_or * 0.62) mode=2p
+    endsketch
+    extrude profile=#CradleTrim distance=@($mer_w + 11) mode=cut
+
+    sketch name=CradleIndexNegY on=@Plane(((0,1,0)), (0, -($mer_w/2 + 4.5), $sphere_cz), ((1,0,0)))
+        circle c=(0, $mer_or + 2.0) r=0.9 mode=cr
+        circle qty=3 c=(($mer_or + 2.0) * @CosDeg(50 + $index * 10), ($mer_or + 2.0) * @SinDeg(50 + $index * 10)) r=0.55 mode=cr
+        circle qty=3 c=(($mer_or + 2.0) * @CosDeg(90 + $index * 10), ($mer_or + 2.0) * @SinDeg(90 + $index * 10)) r=0.55 mode=cr
+    endsketch
+    extrude profile=#CradleIndexNegY distance=1.2 mode=cut
+
+    sketch name=CradleIndexPosY on=@Plane(((0,-1,0)), (0, $mer_w/2 + 4.5, $sphere_cz), ((1,0,0)))
+        circle c=(0, -($mer_or + 2.0)) r=0.9 mode=cr
+        circle qty=3 c=(($mer_or + 2.0) * @CosDeg(-(50 + $index * 10)), ($mer_or + 2.0) * @SinDeg(-(50 + $index * 10))) r=0.55 mode=cr
+        circle qty=3 c=(($mer_or + 2.0) * @CosDeg(-(90 + $index * 10)), ($mer_or + 2.0) * @SinDeg(-(90 + $index * 10))) r=0.55 mode=cr
+    endsketch
+    extrude profile=#CradleIndexPosY distance=1.2 mode=cut
+endpart
+
+part name=MeridianRing material="PLA" color="#1B2A4A"
+    .ry = $tilt_deg
+    .translate = ((0, 0, $sphere_cz))
+
+    sketch name=MeridianProfile on=@Plane(((0,1,0)), (0, -$mer_w/2, 0), ((1,0,0)))
+        circle c=(0,0) r=$mer_or mode=cr
+        circle c=(0,0) r=$mer_ir mode=cr
+    endsketch
+    extrude profile=#MeridianProfile distance=$mer_w mode=add
+
+    sketch name=NorthHub on=@Plane(((0,0,1)), (0, 0, $mer_ir - 4.5), ((1,0,0)))
+        circle c=(0,0) r=$hub_r mode=cr
+    endsketch
+    extrude profile=#NorthHub distance=@($ring_thickness + 3.5) mode=add
+
+    sketch name=SouthHub on=@Plane(((0,0,-1)), (0, 0, -($mer_ir - 4.5)), ((1,0,0)))
+        circle c=(0,0) r=$hub_r mode=cr
+    endsketch
+    extrude profile=#SouthHub distance=@($ring_thickness + 3.5) mode=add
+
+    sketch name=NorthBore on=@Plane(((0,0,-1)), (0, 0, $mer_or + 1), ((1,0,0)))
+        circle c=(0,0) r=$pin_hole_r mode=cr
+    endsketch
+    extrude profile=#NorthBore distance=@($ring_thickness + 7) mode=cut
+
+    sketch name=SouthBore on=@Plane(((0,0,1)), (0, 0, -($mer_or + 1)), ((1,0,0)))
+        circle c=(0,0) r=$pin_hole_r mode=cr
+    endsketch
+    extrude profile=#SouthBore distance=@($ring_thickness + 7) mode=cut
+
+    sketch name=EastBore on=@Plane(((-1,0,0)), ($mer_or + 1, 0, 0), ((0,1,0)))
+        circle c=(0,0) r=$pin_hole_r mode=cr
+    endsketch
+    extrude profile=#EastBore distance=@($ring_thickness + 2) mode=cut
+
+    sketch name=WestBore on=@Plane(((1,0,0)), (-($mer_or + 1), 0, 0), ((0,1,0)))
+        circle c=(0,0) r=$pin_hole_r mode=cr
+    endsketch
+    extrude profile=#WestBore distance=@($ring_thickness + 2) mode=cut
+
+    sketch name=LatTicksNegY on=@Plane(((0,1,0)), (0, -$mer_w/2, 0), ((1,0,0)))
+        circle qty=5 c=($mer_mid_r * @CosDeg($index * 15), $mer_mid_r * @SinDeg($index * 15)) r=@($ring_thickness * 0.14) mode=cr
+        circle qty=4 c=($mer_mid_r * @CosDeg(5 + $index * 15), $mer_mid_r * @SinDeg(5 + $index * 15)) r=@($ring_thickness * 0.08) mode=cr
+        circle qty=4 c=($mer_mid_r * @CosDeg(10 + $index * 15), $mer_mid_r * @SinDeg(10 + $index * 15)) r=@($ring_thickness * 0.08) mode=cr
+    endsketch
+    extrude profile=#LatTicksNegY distance=1.2 mode=cut
+
+    sketch name=LatTicksPosY on=@Plane(((0,-1,0)), (0, $mer_w/2, 0), ((1,0,0)))
+        circle qty=5 c=($mer_mid_r * @CosDeg(-($index * 15)), $mer_mid_r * @SinDeg(-($index * 15))) r=@($ring_thickness * 0.14) mode=cr
+        circle qty=4 c=($mer_mid_r * @CosDeg(-(5 + $index * 15)), $mer_mid_r * @SinDeg(-(5 + $index * 15))) r=@($ring_thickness * 0.08) mode=cr
+        circle qty=4 c=($mer_mid_r * @CosDeg(-(10 + $index * 15)), $mer_mid_r * @SinDeg(-(10 + $index * 15))) r=@($ring_thickness * 0.08) mode=cr
+    endsketch
+    extrude profile=#LatTicksPosY distance=1.2 mode=cut
+endpart
+
+part name=EquatorialRing material="Brass" color="#C89B3C"
+    .ry = $tilt_deg
+    .translate = ((0, 0, $sphere_cz))
+
+    sketch name=EqProfile on=@Plane(((0,0,1)), (0, 0, -$eq_w/2), ((1,0,0)))
+        circle c=(0,0) r=$eq_or mode=cr
+        circle c=(0,0) r=$eq_ir mode=cr
+    endsketch
+    extrude profile=#EqProfile distance=$eq_w mode=add
+
+    sketch name=EqCollarPosX on=@Plane(((1,0,0)), ($eq_or - 1.5, 0, 0), ((0,1,0)))
+        circle c=(0,0) r=$hub_r mode=cr
+    endsketch
+    extrude profile=#EqCollarPosX distance=@($radial_gap + 1.5 - $pin_clearance) mode=add
+
+    sketch name=EqPinPosX on=@Plane(((1,0,0)), ($eq_or - 1.5, 0, 0), ((0,1,0)))
+        circle c=(0,0) r=$pin_r mode=cr
+    endsketch
+    extrude profile=#EqPinPosX distance=@(1.5 + $radial_gap + $ring_thickness * 0.75) mode=add
+
+    sketch name=EqCollarNegX on=@Plane(((-1,0,0)), (-($eq_or - 1.5), 0, 0), ((0,1,0)))
+        circle c=(0,0) r=$hub_r mode=cr
+    endsketch
+    extrude profile=#EqCollarNegX distance=@($radial_gap + 1.5 - $pin_clearance) mode=add
+
+    sketch name=EqPinNegX on=@Plane(((-1,0,0)), (-($eq_or - 1.5), 0, 0), ((0,1,0)))
+        circle c=(0,0) r=$pin_r mode=cr
+    endsketch
+    extrude profile=#EqPinNegX distance=@(1.5 + $radial_gap + $ring_thickness * 0.75) mode=add
+
+    sketch name=EqBorePosY on=@Plane(((0,-1,0)), (0, $eq_or + 1, 0), ((1,0,0)))
+        circle c=(0,0) r=$pin_hole_r mode=cr
+    endsketch
+    extrude profile=#EqBorePosY distance=@($ring_thickness + 2) mode=cut
+
+    sketch name=EqBoreNegY on=@Plane(((0,1,0)), (0, -($eq_or + 1), 0), ((1,0,0)))
+        circle c=(0,0) r=$pin_hole_r mode=cr
+    endsketch
+    extrude profile=#EqBoreNegY distance=@($ring_thickness + 2) mode=cut
+
+    sketch name=HourMarkersTop on=@Plane(((0,0,-1)), (0, 0, $eq_w/2), ((1,0,0)))
+        circle qty=4 c=($eq_mid_r * @CosDeg(($index - 1) * 90), $eq_mid_r * @SinDeg(($index - 1) * 90)) r=@($ring_thickness * 0.16) mode=cr
+        circle qty=4 c=($eq_mid_r * @CosDeg(15 + ($index - 1) * 90), $eq_mid_r * @SinDeg(15 + ($index - 1) * 90)) r=@($ring_thickness * 0.09) mode=cr
+        circle qty=4 c=($eq_mid_r * @CosDeg(30 + ($index - 1) * 90), $eq_mid_r * @SinDeg(30 + ($index - 1) * 90)) r=@($ring_thickness * 0.09) mode=cr
+        circle qty=4 c=($eq_mid_r * @CosDeg(45 + ($index - 1) * 90), $eq_mid_r * @SinDeg(45 + ($index - 1) * 90)) r=@($ring_thickness * 0.09) mode=cr
+        circle qty=4 c=($eq_mid_r * @CosDeg(60 + ($index - 1) * 90), $eq_mid_r * @SinDeg(60 + ($index - 1) * 90)) r=@($ring_thickness * 0.09) mode=cr
+        circle qty=4 c=($eq_mid_r * @CosDeg(75 + ($index - 1) * 90), $eq_mid_r * @SinDeg(75 + ($index - 1) * 90)) r=@($ring_thickness * 0.09) mode=cr
+    endsketch
+    extrude profile=#HourMarkersTop distance=1.2 mode=cut
+
+    sketch name=HourMarkersBot on=@Plane(((0,0,1)), (0, 0, -$eq_w/2), ((1,0,0)))
+        circle qty=4 c=($eq_mid_r * @CosDeg(($index - 1) * 90), $eq_mid_r * @SinDeg(($index - 1) * 90)) r=@($ring_thickness * 0.16) mode=cr
+        circle qty=4 c=($eq_mid_r * @CosDeg(15 + ($index - 1) * 90), $eq_mid_r * @SinDeg(15 + ($index - 1) * 90)) r=@($ring_thickness * 0.09) mode=cr
+        circle qty=4 c=($eq_mid_r * @CosDeg(30 + ($index - 1) * 90), $eq_mid_r * @SinDeg(30 + ($index - 1) * 90)) r=@($ring_thickness * 0.09) mode=cr
+        circle qty=4 c=($eq_mid_r * @CosDeg(45 + ($index - 1) * 90), $eq_mid_r * @SinDeg(45 + ($index - 1) * 90)) r=@($ring_thickness * 0.09) mode=cr
+        circle qty=4 c=($eq_mid_r * @CosDeg(60 + ($index - 1) * 90), $eq_mid_r * @SinDeg(60 + ($index - 1) * 90)) r=@($ring_thickness * 0.09) mode=cr
+        circle qty=4 c=($eq_mid_r * @CosDeg(75 + ($index - 1) * 90), $eq_mid_r * @SinDeg(75 + ($index - 1) * 90)) r=@($ring_thickness * 0.09) mode=cr
+    endsketch
+    extrude profile=#HourMarkersBot distance=1.2 mode=cut
+endpart
+
+part name=ColureRing material="Brass" color="#C89B3C"
+    .ry = @($obliquity_deg + $tilt_deg)
+    .translate = ((0, 0, $sphere_cz))
+
+    sketch name=ColProfile on=@Plane(((0,0,1)), (0, 0, -$col_w/2), ((1,0,0)))
+        circle c=(0,0) r=$col_or mode=cr
+        circle c=(0,0) r=$col_ir mode=cr
+    endsketch
+    extrude profile=#ColProfile distance=$col_w mode=add
+
+    sketch name=ColCollarPosY on=@Plane(((0,1,0)), (0, $col_or - 1.5, 0), ((1,0,0)))
+        circle c=(0,0) r=4.0 mode=cr
+    endsketch
+    extrude profile=#ColCollarPosY distance=@($radial_gap + 1.5 - $pin_clearance) mode=add
+
+    sketch name=ColPinPosY on=@Plane(((0,1,0)), (0, $col_or - 1.5, 0), ((1,0,0)))
+        circle c=(0,0) r=$pin_r mode=cr
+    endsketch
+    extrude profile=#ColPinPosY distance=@(1.5 + $radial_gap + $ring_thickness * 0.75) mode=add
+
+    sketch name=ColCollarNegY on=@Plane(((0,-1,0)), (0, -($col_or - 1.5), 0), ((1,0,0)))
+        circle c=(0,0) r=4.0 mode=cr
+    endsketch
+    extrude profile=#ColCollarNegY distance=@($radial_gap + 1.5 - $pin_clearance) mode=add
+
+    sketch name=ColPinNegY on=@Plane(((0,-1,0)), (0, -($col_or - 1.5), 0), ((1,0,0)))
+        circle c=(0,0) r=$pin_r mode=cr
+    endsketch
+    extrude profile=#ColPinNegY distance=@(1.5 + $radial_gap + $ring_thickness * 0.75) mode=add
+
+    sketch name=ColTicksTop on=@Plane(((0,0,-1)), (0, 0, $col_w/2), ((1,0,0)))
+        circle qty=4 c=($col_mid_r * @CosDeg(($index - 1) * 90), $col_mid_r * @SinDeg(($index - 1) * 90)) r=@($ring_thickness * 0.14) mode=cr
+    endsketch
+    extrude profile=#ColTicksTop distance=0.9 mode=cut
+endpart
+
+part name=GnomonRod material="StainlessSteel" color="#B4BDC4"
+    .ry = $tilt_deg
+    .translate = ((0, 0, $sphere_cz))
+
+    sketch name=GnomonCore on=@Plane(((0,0,1)), (0, 0, -$mer_or), ((1,0,0)))
+        circle c=(0,0) r=$pin_r mode=cr
+    endsketch
+    extrude profile=#GnomonCore distance=@($ring_outer_dia + 2.0) mode=add
+
+    sketch name=GnomonShaft on=@Plane(((0,0,1)), (0, 0, -($mer_ir - 4.5 - $pin_clearance)), ((1,0,0)))
+        circle c=(0,0) r=3.8 mode=cr
+    endsketch
+    extrude profile=#GnomonShaft distance=@(2 * ($mer_ir - 4.5 - $pin_clearance)) mode=add
+
+    sketch name=GnomonCenterRing on=@Plane(((0,0,1)), (0, 0, -1.5), ((1,0,0)))
+        circle c=(0,0) r=5.0 mode=cr
+    endsketch
+    extrude profile=#GnomonCenterRing distance=3.0 mode=add
+
+    sketch name=GnomonNorthCollar on=@Plane(((0,0,1)), (0, 0, $mer_or + 0.5), ((1,0,0)))
+        circle c=(0,0) r=3.4 mode=cr
+    endsketch
+    extrude profile=#GnomonNorthCollar distance=2.0 mode=add
+
+    sketch name=GnomonNorthTip on=@Plane(((0,0,1)), (0, 0, $mer_or + 2.0), ((1,0,0)))
+        circle c=(0,0) r=1.5 mode=cr
+    endsketch
+    extrude profile=#GnomonNorthTip distance=8.0 mode=add
+endpart
+
+// @pres step name=TiltLowLatitude mode=parallel
+// @pres rotate target=#Model.MeridianRing axis=((0,1,0)) center=(0,0,104) angle=20 duration=1.5
+// @pres rotate target=#Model.EquatorialRing axis=((0,1,0)) center=(0,0,104) angle=20 duration=1.5
+// @pres rotate target=#Model.ColureRing axis=((0,1,0)) center=(0,0,104) angle=20 duration=1.5
+// @pres rotate target=#Model.GnomonRod axis=((0,1,0)) center=(0,0,104) angle=20 duration=1.5
+// @pres endstep
+// @pres step name=TiltHighLatitude mode=parallel
+// @pres rotate target=#Model.MeridianRing axis=((0,1,0)) center=(0,0,104) angle=-40 duration=3
+// @pres rotate target=#Model.EquatorialRing axis=((0,1,0)) center=(0,0,104) angle=-40 duration=3
+// @pres rotate target=#Model.ColureRing axis=((0,1,0)) center=(0,0,104) angle=-40 duration=3
+// @pres rotate target=#Model.GnomonRod axis=((0,1,0)) center=(0,0,104) angle=-40 duration=3
+// @pres endstep
+// @pres step name=ReturnNominal mode=parallel
+// @pres rotate target=#Model.MeridianRing axis=((0,1,0)) center=(0,0,104) angle=20 duration=1.5
+// @pres rotate target=#Model.EquatorialRing axis=((0,1,0)) center=(0,0,104) angle=20 duration=1.5
+// @pres rotate target=#Model.ColureRing axis=((0,1,0)) center=(0,0,104) angle=20 duration=1.5
+// @pres rotate target=#Model.GnomonRod axis=((0,1,0)) center=(0,0,104) angle=20 duration=1.5
+// @pres endstep
