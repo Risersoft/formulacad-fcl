@@ -1,0 +1,39 @@
+{
+  "sourceUrl": "https://x.com/i/web/status/2136137829897920777",
+  "source": {
+    "provider": "X",
+    "id": "2136137829897920777",
+    "text": "Stop paying architects for your first draft until you send this list to Claude Code\n\nSolvaix just had Claude Opus 5.6 draw a full 4-bed, 3-car-garage house without opening a single CAD app: 13,747 objects, 6 DXF sheets, 4 hours, ~$25\n\na goldmine for turning Opus 5.6 into a full https://t.co/o385grXi4d https://t.co/WaoZaM1q2s",
+    "query": "(CadQuery OR build123d OR FreeCAD OR OpenSCAD) (bracket OR furniture OR \u0022solar mount\u0022) parametric",
+    "retrievedAt": "2026-12-31T04:26:57.3015997+00:00",
+    "createdAt": "2026-12-24T16:32:00+00:00",
+    "likes": 20,
+    "reposts": 0,
+    "replies": 10,
+    "quotes": 0,
+    "metricsAvailable": true
+  },
+  "selection": {
+    "series": "architecture",
+    "sampleIdentity": "",
+    "sampleReason": "Distinct from bundled Small Office and Industrial Hall buildings by modeling a single-storey residential studio paired with a two-bay garage, pitched roof overhang and parametric bay spacing rather than a commercial office or steel portal hall.",
+    "name": "Parametric Residential Studio and Attached Garage Layout",
+    "sourceId": "2136137829897920777",
+    "reason": "Highest engagement among supplied X posts (20 likes, 10 replies, posted 2026-12-24) discussing code-generated multi-room house and garage layouts with 2D DXF sheets. Addresses the topic with an original architectural assembly and associative 2D floor-plan drawing, filling an underrepresented architecture slot with concrete slab, wall framing, openings and roof geometry.",
+    "cadIdea": "Multi-component Assembly of a single-storey residential studio wing (6000 x 8000 mm) joined to a two-bay attached garage (6400 x 6400 mm) on a stepped concrete slab with perimeter curb walls, framed exterior wall panels, glazed window bays, an interior partition wall, twin sectional garage door openings, and pitched roof slabs with eaves overhang. Editable formula-driven parameters include garage_width, living_length, wall_height, roof_pitch_deg, and door_width controlling wall spans, gable ridge height, and door clearances, paired with an associative 2D architectural floor-plan and elevation drawing sheet. Finishes: ConcreteSlab foundation, TimberClad and Brick exterior walls, ClearGlass glazing, and MatteSlate roof panels. Massing and layout study only; structural framing, thermal envelope, and building code compliance are outside scope.",
+    "environment": "Assembly"
+  },
+  "hashtags": [
+    {
+      "tag": "#ZooMakeathon",
+      "sourceIds": [
+        "2137955048088879466",
+        "2137954712318300296"
+      ],
+      "lastSeen": "2026-12-31T04:26:56.7501445+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.8041269763017691
+    }
+  ],
+  "previewFailure": ""
+}
