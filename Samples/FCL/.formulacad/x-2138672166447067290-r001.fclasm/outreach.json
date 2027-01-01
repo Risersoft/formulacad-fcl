@@ -1,0 +1,84 @@
+{
+  "sourceUrl": "https://x.com/i/web/status/2138672166447067290",
+  "source": {
+    "provider": "X",
+    "id": "2138672166447067290",
+    "text": "this is f*cking unreal - 8 GitHub repos that turn GPT-6.3 Astra into your personal AutoCAD drafting assistant\n\ngive Codex these tools and start creating detailed mechanical drawings from natural language\n\nindustrial valves, threaded stems, flanged connections, cross-sectional https://t.co/B4OfMjdQdK https://t.co/HXWg6PkBEj",
+    "query": "(\u0022code-first CAD\u0022 OR \u0022text-to-CAD\u0022 OR CadQuery OR build123d) (\u00222D drawing\u0022 OR \u0022engineering drawing\u0022 OR \u0022sheet metal\u0022)",
+    "retrievedAt": "2027-01-01T00:02:45.8140514+05:30",
+    "createdAt": "2026-12-31T21:52:33+05:30",
+    "likes": 22,
+    "reposts": 1,
+    "replies": 3,
+    "quotes": 0,
+    "metricsAvailable": true
+  },
+  "selection": {
+    "series": "process",
+    "sampleIdentity": "",
+    "sampleReason": "New cutaway rising-stem wedge gate valve assembly with bolted end flanges and associative cross-sectional 2D drawing; distinct from prior pneumatic diaphragm and electric quarter-turn ball valve actuator studies.",
+    "name": "Parametric Cutaway Flanged Rising-Stem Gate Valve Assembly",
+    "sourceId": "2138672166447067290",
+    "reason": "Strong recent X engagement (22 likes, 1 repost, 3 replies on 2026-12-31) on a post specifically highlighting natural-language mechanical drawings, industrial valves, threaded stems, flanged connections, and cross-sectional views. Higher-like X posts in the batch are either link-only posts without clear geometry or broad repository listicles, so this is the highest-value concrete CAD subject. It showcases FormulaCAD multi-component assembly, revolved and extruded sketches, formula-driven flange bolt patterns, and associative 2D cross-sectional drawings.",
+    "cadIdea": "Design a multi-component cutaway Assembly of a flanged rising-stem gate valve spanning nominal DN80 to DN150 configurations (default DN100, 229 mm face-to-face length, 220 mm flange outer diameter with 8 bolt holes on a 180 mm pitch circle). Include a sectioned cast-steel valve body with raised-face drilled end flanges, a bolted bonnet flange with hex fasteners, a tapered wedge gate, a bronze stem bushing, a rising trapezoidal-grooved steel stem, a packing gland collar, and a spoked cast-iron handwheel. Expose editable formula parameters for nominal bore diameter, flange bolt count, handwheel diameter, cutaway angle, and gate lift travel (0 to 105 mm), paired with an associative 2D cross-sectional engineering drawing showing bore, face-to-face envelope, and stem travel. Finishes: CastIron body and handwheel, Steel stem and fasteners, Bronze stem nut. Layout and geometry study only; pressure rating, sealing integrity, and torque are unverified.",
+    "environment": "Assembly"
+  },
+  "hashtags": [
+    {
+      "tag": "#FreeCAD",
+      "sourceIds": [
+        "2137824366281011392",
+        "2137826449604403365"
+      ],
+      "lastSeen": "2027-01-01T00:02:47.0138903+05:30",
+      "inSelectedSource": false,
+      "engagementScore": 2.0016614161620248
+    },
+    {
+      "tag": "#inthewild",
+      "sourceIds": [
+        "2137824366281011392"
+      ],
+      "lastSeen": "2027-01-01T00:02:47.0138903+05:30",
+      "inSelectedSource": false,
+      "engagementScore": 1.643599403213182
+    },
+    {
+      "tag": "#WIP",
+      "sourceIds": [
+        "2137824366281011392"
+      ],
+      "lastSeen": "2027-01-01T00:02:47.0138903+05:30",
+      "inSelectedSource": false,
+      "engagementScore": 1.6435994032095784
+    },
+    {
+      "tag": "#BIM",
+      "sourceIds": [
+        "2138650178932347287"
+      ],
+      "lastSeen": "2027-01-01T00:02:46.4733138+05:30",
+      "inSelectedSource": false,
+      "engagementScore": 1.2913820824661868
+    },
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2138650178932347287"
+      ],
+      "lastSeen": "2027-01-01T00:02:46.4733138+05:30",
+      "inSelectedSource": false,
+      "engagementScore": 1.2913820824584046
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2138650178932347287"
+      ],
+      "lastSeen": "2027-01-01T00:02:46.4733138+05:30",
+      "inSelectedSource": false,
+      "engagementScore": 1.2913820822943343
+    }
+  ],
+  "previewFailure": ""
+}

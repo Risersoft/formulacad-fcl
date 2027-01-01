@@ -1,0 +1,15 @@
+#Env Pres
+#refer "x-2138672166447067290-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=CloseValve mode=parallel
+rotate target=#ParametricCutawayFlangedRisingStemGateValveAssembly.Handwheel axis=((0,0,1)) center=(0,0,0) angle=-1080 duration=4
+rotate target=#ParametricCutawayFlangedRisingStemGateValveAssembly.StemBushing axis=((0,0,1)) center=(0,0,0) angle=-1080 duration=4
+explode target=#ParametricCutawayFlangedRisingStemGateValveAssembly.RisingStem direction=((0,0,-1)) distance=90 duration=4
+explode target=#ParametricCutawayFlangedRisingStemGateValveAssembly.WedgeGate direction=((0,0,-1)) distance=90 duration=4
+endstep
+step name=OpenValve mode=parallel
+rotate target=#ParametricCutawayFlangedRisingStemGateValveAssembly.Handwheel axis=((0,0,1)) center=(0,0,0) angle=1080 duration=4
+rotate target=#ParametricCutawayFlangedRisingStemGateValveAssembly.StemBushing axis=((0,0,1)) center=(0,0,0) angle=1080 duration=4
+explode target=#ParametricCutawayFlangedRisingStemGateValveAssembly.RisingStem direction=((0,0,1)) distance=90 duration=4
+explode target=#ParametricCutawayFlangedRisingStemGateValveAssembly.WedgeGate direction=((0,0,1)) distance=90 duration=4
+endstep

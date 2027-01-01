@@ -1,0 +1,382 @@
+#Env Assembly
+// @overview Cutaway flanged rising-stem OS&Y gate valve assembly showing internal wedge seating, stuffing box, and stem drive kinematics.
+// @features Sectioned cast-iron body and bonnet, tilted bronze seats, steel tapered wedge gate, grooved rising stem, bronze stem nut, and spoked handwheel.
+// @try Change gate_lift between 0 and 105 mm or cutaway_angle from 0 to 90 deg to inspect seat engagement, port clearance, and section depth.
+// @tags Mechanical, Valve, Cutaway, Piping
+
+param dn:number=100 input=true name="Nominal Bore (DN)" group="Valve Size" unit="mm" min=80 max=150 step=5
+param bolt_count:number=8 input=true name="Flange Bolt Count" group="Flanges" min=4 max=12 step=2
+param handwheel_dia:number=250 input=true name="Handwheel Diameter" group="Actuation" unit="mm" min=180 max=360 step=10
+param cutaway_angle:number=90 input=true name="Cutaway Angle" group="Section View" unit="deg" min=0 max=90 step=90
+param gate_lift:number=90 input=true name="Gate Lift Travel" group="Actuation" unit="mm" min=0 max=105 step=5
+
+params bore_r=@($dn / 2), flange_od=@($dn + 120), flange_r=@($flange_od / 2), flange_pcd=@($dn + 80), flange_pcr=@($flange_pcd / 2), bolt_hole_r=9
+params rf_od=@($dn + 58), rf_r=@($rf_od / 2), rf_h=2, flange_thk=@(18 + ($dn - 100) * 0.05), wall_thk=@(10 + ($dn - 100) * 0.05), pipe_or=@($bore_r + $wall_thk)
+params gate_r=@($bore_r + 6), chamber_r=@($pipe_or + 18), chamber_ir=@($gate_r + 12), seat_deg=5, tan_seat=@(@SinDeg($seat_deg) / @CosDeg($seat_deg)), seat_half_x0=@($dn * 0.22 + 8)
+params wedge_xr_bot=@($seat_half_x0 + (-$gate_r - 10) * $tan_seat), wedge_xr_top=@($seat_half_x0 + ($gate_r + 20) * $tan_seat), wedge_x_far=@($seat_half_x0 + 30), wedge_z_bot=@(-$gate_r - 10), wedge_z_top=@($gate_r + 20)
+params z_bonnet_split=@($bore_r + 45), bonnet_flange_thk=16, bonnet_flange_r=@($chamber_r + 34), bonnet_pcr=@($chamber_r + 20), bonnet_bolt_count=8
+params visible_bonnet_bolts=@Int(@Floor((360 - $cutaway_angle) * $bonnet_bolt_count / 360 + 0.5)), hex_r=11, hex_x=5.5, hex_y=9.526279
+// Keep each end flange 14 mm clear of the bonnet flange before sectioning.
+params L_ff=@(2 * ($bonnet_flange_r + $flange_thk + $rf_h + 14))
+params stem_r=13, stem_thread_root=10.5, thread_pitch=30, z_bonnet_roof=@($bore_r + 163), z_stuff_top=@($z_bonnet_roof + 42), stuff_or=@($stem_r + 22), stuff_ir=@($stem_r + 8)
+params z_gland_top=@($z_stuff_top + 12), z_thread_start=@($z_gland_top + 11), z_yoke_bot=@($z_gland_top + 120), z_yoke_top=@($z_yoke_bot + 36), z_stem_top=@($z_thread_start + 176)
+params yoke_x=@($chamber_r - 6), bushing_od_r=22, bushing_boss_r=34, bushing_drive_r=19, z_hw=@($z_yoke_top + 18), spoke_r1=@($handwheel_dia / 2 - 16)
+params cut_r=@($L_ff + $flange_od + 200), cut_ang_safe=@If($cutaway_angle > 0, $cutaway_angle, 45), cut_shift=@If($cutaway_angle > 0, 0, 5000)
+params cut_p1x=@($cut_shift + $cut_r * @CosDeg(-$cut_ang_safe)), cut_p1y=@(-$cut_shift + $cut_r * @SinDeg(-$cut_ang_safe)), cut_p2x=@($cut_shift + $cut_r * @CosDeg(-$cut_ang_safe * 0.5)), cut_p2y=@(-$cut_shift + $cut_r * @SinDeg(-$cut_ang_safe * 0.5)), cut_p3x=@($cut_shift + $cut_r), cut_p3y=@(-$cut_shift)
+
+part name=ValveBody material="CastIron"
+    sketch name=BodyPipeBarrelSk on=@Plane(((1,0,0)), (-$L_ff / 2 + $flange_thk + $rf_h - 2, 0, 0), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$pipe_or
+    endsketch
+    extrude name=BodyPipeExt profile=#BodyPipeBarrelSk distance=@($L_ff - 2 * ($flange_thk + $rf_h) + 4) mode=add
+    sketch name=BodyChamberSk on=@Plane(((0,0,1)), (0, 0, -$bore_r - 20), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$chamber_r
+    endsketch
+    extrude name=BodyChamberExt profile=#BodyChamberSk distance=@($z_bonnet_split + $bore_r + 16) mode=add
+    sketch name=BodyBonnetFlangeSk on=@Plane(((0,0,1)), (0, 0, $z_bonnet_split - $bonnet_flange_thk), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$bonnet_flange_r
+        circle mode=cr qty=$bonnet_bolt_count c=($bonnet_pcr * @CosDeg(($index - 0.5) * 360 / $bonnet_bolt_count), $bonnet_pcr * @SinDeg(($index - 0.5) * 360 / $bonnet_bolt_count)) r=7
+    endsketch
+    extrude name=BodyBonnetFlangeExt profile=#BodyBonnetFlangeSk distance=$bonnet_flange_thk mode=add
+    sketch name=BodyLeftFlangeSk on=@Plane(((1,0,0)), (-$L_ff / 2 + $rf_h, 0, 0), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$flange_r
+        circle mode=cr qty=$bolt_count c=($flange_pcr * @CosDeg(($index - 0.5) * 360 / $bolt_count), $flange_pcr * @SinDeg(($index - 0.5) * 360 / $bolt_count)) r=$bolt_hole_r
+    endsketch
+    extrude name=BodyLeftFlangeExt profile=#BodyLeftFlangeSk distance=$flange_thk mode=add
+    sketch name=BodyLeftRFSk on=@Plane(((1,0,0)), (-$L_ff / 2, 0, 0), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$rf_r
+    endsketch
+    extrude name=BodyLeftRFExt profile=#BodyLeftRFSk distance=@($rf_h + 1) mode=add
+    sketch name=BodyRightFlangeSk on=@Plane(((1,0,0)), ($L_ff / 2 - $rf_h - $flange_thk, 0, 0), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$flange_r
+        circle mode=cr qty=$bolt_count c=($flange_pcr * @CosDeg(($index - 0.5) * 360 / $bolt_count), $flange_pcr * @SinDeg(($index - 0.5) * 360 / $bolt_count)) r=$bolt_hole_r
+    endsketch
+    extrude name=BodyRightFlangeExt profile=#BodyRightFlangeSk distance=$flange_thk mode=add
+    sketch name=BodyRightRFSk on=@Plane(((1,0,0)), ($L_ff / 2 - $rf_h - 1, 0, 0), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$rf_r
+    endsketch
+    extrude name=BodyRightRFExt profile=#BodyRightRFSk distance=@($rf_h + 1) mode=add
+    sketch name=BodyCavitySk on=@Plane(((0,0,1)), (0, 0, -$bore_r - 12), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$chamber_ir
+    endsketch
+    extrude name=BodyCavityCut profile=#BodyCavitySk distance=@($z_bonnet_split + $bore_r + 17) mode=cut
+    sketch name=BodyBoreSk on=@Plane(((1,0,0)), (-$L_ff / 2 - 5, 0, 0), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$bore_r
+    endsketch
+    extrude name=BodyBoreCut profile=#BodyBoreSk distance=@($L_ff + 10) mode=cut
+    sketch name=BodyCutawaySk on=@Plane(((0,0,1)), (0, 0, -$flange_r - 10), ((1,0,0)))
+        pline closed=true pointlist=[($cut_shift, -$cut_shift), ($cut_p1x, $cut_p1y), ($cut_p2x, $cut_p2y), ($cut_p3x, $cut_p3y)]
+    endsketch
+    extrude name=BodyCutaway profile=#BodyCutawaySk distance=@($z_bonnet_split + $flange_r + 30) mode=cut
+endpart
+
+part name=RightSeatRing material="Bronze" color="#C58A41"
+    sketch name=SeatBlank on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$bore_r
+        circle mode=cr c=(0,0) r=@($bore_r + 6)
+    endsketch
+    extrude profile=#SeatBlank distance=@($chamber_ir + 2) mode=add
+    sketch name=SeatFace on=@Plane(((0,-1,0)), (0,$gate_r + 10,0), ((1,0,0)))
+        pline closed=true pointlist=[(-2, $wedge_z_bot), ($wedge_xr_bot, $wedge_z_bot), ($wedge_xr_top, $wedge_z_top), (-2, $wedge_z_top)]
+    endsketch
+    extrude profile=#SeatFace distance=@(2 * ($gate_r + 10)) mode=cut
+    sketch name=SeatBack on=@Plane(((0,0,1)), (0,0,-$gate_r - 10), ((1,0,0)))
+        circle mode=cr c=(0,0) r=$chamber_ir
+        circle mode=cr c=(0,0) r=@($chamber_ir * 2)
+    endsketch
+    extrude profile=#SeatBack distance=@(2 * ($gate_r + 10)) mode=cut
+    sketch name=SeatSection on=@Plane(((0,0,1)), (0,0,-$gate_r - 10), ((1,0,0)))
+        rect mode=2p p1=($cut_shift - 1,-$gate_r - 5) p2=($cut_shift + $chamber_ir + 5,0)
+    endsketch
+    extrude profile=#SeatSection distance=@(2 * ($gate_r + 10)) mode=cut
+endpart
+
+part name=LeftSeatRing material="Bronze" color="#C58A41"
+    sketch name=SeatBlank on=@Plane(((-1,0,0)), (0,0,0), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$bore_r
+        circle mode=cr c=(0,0) r=@($bore_r + 6)
+    endsketch
+    extrude profile=#SeatBlank distance=@($chamber_ir + 2) mode=add
+    sketch name=SeatFace on=@Plane(((0,-1,0)), (0,$gate_r + 10,0), ((1,0,0)))
+        pline closed=true pointlist=[(2, $wedge_z_bot), (-$wedge_xr_bot, $wedge_z_bot), (-$wedge_xr_top, $wedge_z_top), (2, $wedge_z_top)]
+    endsketch
+    extrude profile=#SeatFace distance=@(2 * ($gate_r + 10)) mode=cut
+    sketch name=SeatBack on=@Plane(((0,0,1)), (0,0,-$gate_r - 10), ((1,0,0)))
+        circle mode=cr c=(0,0) r=$chamber_ir
+        circle mode=cr c=(0,0) r=@($chamber_ir * 2)
+    endsketch
+    extrude profile=#SeatBack distance=@(2 * ($gate_r + 10)) mode=cut
+endpart
+
+part name=WedgeGate material="Steel" color="#8BA7BE"
+    .translate = ((0, 0, $gate_lift))
+    sketch name=WedgeBlankSk on=@Plane(((1,0,0)), (-$seat_half_x0 - 15, 0, 0), ((0,1,0)))
+        circle mode=cr c=(0, 2) r=$gate_r
+    endsketch
+    extrude name=WedgeBlankExt profile=#WedgeBlankSk distance=@(2 * ($seat_half_x0 + 15)) mode=add
+    sketch name=WedgeTrimRSk on=@Plane(((0,-1,0)), (0, $gate_r + 10, 0), ((1,0,0)))
+        pline closed=true pointlist=[($wedge_xr_bot, $wedge_z_bot), ($wedge_x_far, $wedge_z_bot), ($wedge_x_far, $wedge_z_top), ($wedge_xr_top, $wedge_z_top)]
+    endsketch
+    extrude name=WedgeTrimRCut profile=#WedgeTrimRSk distance=@(2 * ($gate_r + 10)) mode=cut
+    sketch name=WedgeTrimLSk on=@Plane(((0,-1,0)), (0, $gate_r + 10, 0), ((1,0,0)))
+        pline closed=true pointlist=[(-$wedge_xr_bot, $wedge_z_bot), (-$wedge_x_far, $wedge_z_bot), (-$wedge_x_far, $wedge_z_top), (-$wedge_xr_top, $wedge_z_top)]
+    endsketch
+    extrude name=WedgeTrimLCut profile=#WedgeTrimLSk distance=@(2 * ($gate_r + 10)) mode=cut
+    sketch name=WedgeBossSk on=@Plane(((0,0,1)), (0, 0, $bore_r + 4), ((0,1,0)))
+        circle mode=cr c=(0,0) r=23
+    endsketch
+    extrude name=WedgeBossExt profile=#WedgeBossSk distance=26 mode=add
+    sketch name=WedgeTSlotSk on=@Plane(((0,-1,0)), (0, 14, 0), ((1,0,0)))
+        pline closed=true pointlist=[(-16, $bore_r + 17), (16, $bore_r + 17), (16, $bore_r + 26), (9, $bore_r + 26), (9, $bore_r + 32), (-9, $bore_r + 32), (-9, $bore_r + 26), (-16, $bore_r + 26)]
+    endsketch
+    extrude name=WedgeTSlotCut profile=#WedgeTSlotSk distance=40 mode=cut
+endpart
+
+part name=Bonnet material="CastIron"
+    sketch name=BonnetTopFlangeSk on=@Plane(((0,0,1)), (0, 0, $z_bonnet_split), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$chamber_ir
+        circle mode=cr c=(0,0) r=$bonnet_flange_r
+        circle mode=cr qty=$bonnet_bolt_count c=($bonnet_pcr * @CosDeg(($index - 0.5) * 360 / $bonnet_bolt_count), $bonnet_pcr * @SinDeg(($index - 0.5) * 360 / $bonnet_bolt_count)) r=7
+    endsketch
+    extrude name=BonnetTopFlangeExt profile=#BonnetTopFlangeSk distance=$bonnet_flange_thk mode=add
+    sketch name=BonnetNeckSk on=@Plane(((0,0,1)), (0, 0, $z_bonnet_split + $bonnet_flange_thk - 2), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$chamber_ir
+        circle mode=cr c=(0,0) r=$chamber_r
+    endsketch
+    extrude name=BonnetNeckExt profile=#BonnetNeckSk distance=@($z_bonnet_roof - $z_bonnet_split - $bonnet_flange_thk + 2) mode=add
+    sketch name=BonnetRoofSk on=@Plane(((0,0,1)), (0, 0, $z_bonnet_roof - 8), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_r + 1)
+        circle mode=cr c=(0,0) r=$chamber_r
+    endsketch
+    extrude name=BonnetRoofExt profile=#BonnetRoofSk distance=10 mode=add
+    sketch name=BonnetStuffingBaseSk on=@Plane(((0,0,1)), (0, 0, $z_bonnet_roof), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_r + 1)
+        circle mode=cr c=(0,0) r=@($stuff_ir + 2)
+    endsketch
+    extrude name=BonnetStuffingBaseExt profile=#BonnetStuffingBaseSk distance=8 mode=add
+    sketch name=BonnetStuffingWallSk on=@Plane(((0,0,1)), (0, 0, $z_bonnet_roof), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$stuff_ir
+        circle mode=cr c=(0,0) r=$stuff_or
+    endsketch
+    extrude name=BonnetStuffingWallExt profile=#BonnetStuffingWallSk distance=@($z_stuff_top - $z_bonnet_roof) mode=add
+    sketch name=BonnetStuffingFlangeSk on=@Plane(((0,0,1)), (0, 0, $z_stuff_top - 12), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$stuff_ir
+        circle mode=cr c=(0,0) r=@($stuff_or + 14)
+    endsketch
+    extrude name=BonnetStuffingFlangeExt profile=#BonnetStuffingFlangeSk distance=12 mode=add
+    sketch name=BonnetYokeArmLSk on=@Plane(((0,0,1)), (0, 0, $z_bonnet_split + $bonnet_flange_thk - 2), ((1,0,0)))
+        rect mode=2p p1=(-$yoke_x - 9, -12) p2=(-$yoke_x + 9, 12)
+    endsketch
+    extrude name=BonnetYokeArmLExt profile=#BonnetYokeArmLSk distance=@($z_yoke_bot + 10 - $z_bonnet_split - $bonnet_flange_thk + 2) mode=add
+    sketch name=BonnetYokeArmRSk on=@Plane(((0,0,1)), (0, 0, $z_bonnet_split + $bonnet_flange_thk - 2), ((1,0,0)))
+        rect mode=2p p1=($yoke_x - 9, -12) p2=($yoke_x + 9, 12)
+    endsketch
+    extrude name=BonnetYokeArmRExt profile=#BonnetYokeArmRSk distance=@($z_yoke_bot + 10 - $z_bonnet_split - $bonnet_flange_thk + 2) mode=add
+    sketch name=BonnetYokeBridgeSk on=@Plane(((0,0,1)), (0, 0, $z_yoke_bot), ((1,0,0)))
+        rect mode=2p p1=(-$yoke_x - 9, -15) p2=($yoke_x + 9, 15)
+    endsketch
+    extrude name=BonnetYokeBridgeExt profile=#BonnetYokeBridgeSk distance=@($z_yoke_top - $z_yoke_bot) mode=add
+    sketch name=BonnetYokeHubSk on=@Plane(((0,0,1)), (0, 0, $z_yoke_bot - 2), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$bushing_boss_r
+    endsketch
+    extrude name=BonnetYokeHubExt profile=#BonnetYokeHubSk distance=@($z_yoke_top - $z_yoke_bot + 4) mode=add
+    sketch name=BonnetYokeBoreSk on=@Plane(((0,0,1)), (0, 0, $z_yoke_bot - 4), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$bushing_od_r
+    endsketch
+    extrude name=BonnetYokeBoreCut profile=#BonnetYokeBoreSk distance=@($z_yoke_top - $z_yoke_bot + 8) mode=cut
+    sketch name=BonnetCutawaySk on=@Plane(((0,0,1)), (0, 0, $z_bonnet_split - 5), ((1,0,0)))
+        pline closed=true pointlist=[($cut_shift, -$cut_shift), ($cut_p1x, $cut_p1y), ($cut_p2x, $cut_p2y), ($cut_p3x, $cut_p3y)]
+    endsketch
+    extrude name=BonnetCutaway profile=#BonnetCutawaySk distance=@($z_yoke_top - $z_bonnet_split + 15) mode=cut
+endpart
+
+part name=BonnetBolt qty=$visible_bonnet_bolts newdef=true material="Steel"
+    .translate = (($bonnet_pcr * @CosDeg(($index - 0.5) * 360 / $bonnet_bolt_count), $bonnet_pcr * @SinDeg(($index - 0.5) * 360 / $bonnet_bolt_count), $z_bonnet_split - $bonnet_flange_thk))
+    sketch name=BoltShankSk on=@Plane(((0,0,1)), (0, 0, -10), ((0,1,0)))
+        circle mode=cr c=(0,0) r=6.5
+    endsketch
+    extrude name=BoltShankExt profile=#BoltShankSk distance=@(2 * $bonnet_flange_thk + 20) mode=add
+    sketch name=BoltHeadSk on=@Plane(((0,0,1)), (0, 0, 2 * $bonnet_flange_thk), ((1,0,0)))
+        pline closed=true pointlist=[($hex_r, 0), ($hex_x, $hex_y), (-$hex_x, $hex_y), (-$hex_r, 0), (-$hex_x, -$hex_y), ($hex_x, -$hex_y)]
+    endsketch
+    extrude name=BoltHeadExt profile=#BoltHeadSk distance=8 mode=add
+    sketch name=BoltNutSk on=@Plane(((0,0,1)), (0, 0, -8), ((1,0,0)))
+        pline closed=true pointlist=[($hex_r, 0), ($hex_x, $hex_y), (-$hex_x, $hex_y), (-$hex_r, 0), (-$hex_x, -$hex_y), ($hex_x, -$hex_y)]
+    endsketch
+    extrude name=BoltNutExt profile=#BoltNutSk distance=8 mode=add
+endpart
+
+part name=PackingStack material="Onyx"
+    sketch name=PackRing1Sk on=@Plane(((0,0,1)), (0, 0, $z_bonnet_roof + 8), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_r + 0.5)
+        circle mode=cr c=(0,0) r=@($stuff_ir - 0.5)
+    endsketch
+    extrude name=PackRing1Ext profile=#PackRing1Sk distance=5.5 mode=add
+    sketch name=PackRing2Sk on=@Plane(((0,0,1)), (0, 0, $z_bonnet_roof + 14), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_r + 0.5)
+        circle mode=cr c=(0,0) r=@($stuff_ir - 0.5)
+    endsketch
+    extrude name=PackRing2Ext profile=#PackRing2Sk distance=5.5 mode=add
+    sketch name=PackRing3Sk on=@Plane(((0,0,1)), (0, 0, $z_bonnet_roof + 20), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_r + 0.5)
+        circle mode=cr c=(0,0) r=@($stuff_ir - 0.5)
+    endsketch
+    extrude name=PackRing3Ext profile=#PackRing3Sk distance=5.5 mode=add
+    sketch name=PackRing4Sk on=@Plane(((0,0,1)), (0, 0, $z_bonnet_roof + 26), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_r + 0.5)
+        circle mode=cr c=(0,0) r=@($stuff_ir - 0.5)
+    endsketch
+    extrude name=PackRing4Ext profile=#PackRing4Sk distance=5.5 mode=add
+    sketch name=PackRingCutSk on=@Plane(((0,0,1)), (0, 0, $z_bonnet_roof + 6), ((1,0,0)))
+        pline closed=true pointlist=[($cut_shift, -$cut_shift), ($cut_p1x, $cut_p1y), ($cut_p2x, $cut_p2y), ($cut_p3x, $cut_p3y)]
+    endsketch
+    extrude name=PackRingCut profile=#PackRingCutSk distance=30 mode=cut
+endpart
+
+part name=PackingGland material="Steel"
+    sketch name=GlandSleeveSk on=@Plane(((0,0,1)), (0, 0, $z_bonnet_roof + 30), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_r + 1)
+        circle mode=cr c=(0,0) r=@($stuff_ir - 0.5)
+    endsketch
+    extrude name=GlandSleeveExt profile=#GlandSleeveSk distance=16 mode=add
+    sketch name=GlandFlangeSk on=@Plane(((0,0,1)), (0, 0, $z_stuff_top + 2), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_r + 1)
+        circle mode=cr c=(0,0) r=@($stuff_or + 14)
+    endsketch
+    extrude name=GlandFlangeExt profile=#GlandFlangeSk distance=10 mode=add
+    sketch name=GlandStudsSk on=@Plane(((0,0,1)), (0, 0, $z_stuff_top - 12), ((0,1,0)))
+        circle mode=cr c=(($stuff_or + 6) * @CosDeg(120), ($stuff_or + 6) * @SinDeg(120)) r=4.5
+        circle mode=cr c=(($stuff_or + 6) * @CosDeg(240), ($stuff_or + 6) * @SinDeg(240)) r=4.5
+    endsketch
+    extrude name=GlandStudsExt profile=#GlandStudsSk distance=32 mode=add
+    sketch name=GlandCutawaySk on=@Plane(((0,0,1)), (0, 0, $z_bonnet_roof + 20), ((1,0,0)))
+        pline closed=true pointlist=[($cut_shift, -$cut_shift), ($cut_p1x, $cut_p1y), ($cut_p2x, $cut_p2y), ($cut_p3x, $cut_p3y)]
+    endsketch
+    extrude name=GlandCutaway profile=#GlandCutawaySk distance=60 mode=cut
+endpart
+
+part name=StemBushing material="Bronze"
+    sketch name=BushingLowerSk on=@Plane(((0,0,1)), (0, 0, $z_yoke_bot - 6), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_thread_root + 3.2)
+        circle mode=cr c=(0,0) r=@($bushing_od_r + 5)
+    endsketch
+    extrude name=BushingLowerExt profile=#BushingLowerSk distance=6 mode=add
+    sketch name=BushingSleeveSk on=@Plane(((0,0,1)), (0, 0, $z_yoke_bot - 2), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_thread_root + 3.2)
+        circle mode=cr c=(0,0) r=$bushing_od_r
+    endsketch
+    extrude name=BushingSleeveExt profile=#BushingSleeveSk distance=@($z_yoke_top - $z_yoke_bot + 4) mode=add
+    sketch name=BushingUpperSk on=@Plane(((0,0,1)), (0, 0, $z_yoke_top), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_thread_root + 3.2)
+        circle mode=cr c=(0,0) r=@($bushing_od_r + 5)
+    endsketch
+    extrude name=BushingUpperExt profile=#BushingUpperSk distance=6 mode=add
+    sketch name=BushingDriveSk on=@Plane(((0,0,1)), (0, 0, $z_yoke_top + 4), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_r + 2)
+        circle mode=cr c=(0,0) r=$bushing_drive_r
+    endsketch
+    extrude name=BushingDriveExt profile=#BushingDriveSk distance=24 mode=add
+    sketch name=BushingTooth1Sk on=@Plane(((0,0,1)), (0, 0, $z_yoke_bot + 10), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_thread_root + 3.1)
+        circle mode=cr c=(0,0) r=@($stem_thread_root + 3.5)
+    endsketch
+    extrude name=BushingTooth1Ext profile=#BushingTooth1Sk distance=14 mode=add
+    sketch name=BushingCutSk on=@Plane(((0,0,1)), (0, 0, $z_yoke_bot - 10), ((1,0,0)))
+        pline closed=true pointlist=[($cut_shift, -$cut_shift), ($cut_p1x, $cut_p1y), ($cut_p2x, $cut_p2y), ($cut_p3x, $cut_p3y)]
+    endsketch
+    extrude name=BushingCut profile=#BushingCutSk distance=90 mode=cut
+endpart
+
+part name=RisingStem material="Steel"
+    .translate = ((0, 0, $gate_lift))
+    sketch name=StemTHeadSk on=@Plane(((0,0,1)), (0, 0, $bore_r + 18), ((0,1,0)))
+        circle mode=cr c=(0,0) r=15
+    endsketch
+    extrude name=StemTHeadExt profile=#StemTHeadSk distance=8 mode=add
+    sketch name=StemTNeckSk on=@Plane(((0,0,1)), (0, 0, $bore_r + 25), ((0,1,0)))
+        circle mode=cr c=(0,0) r=8
+    endsketch
+    extrude name=StemTNeckExt profile=#StemTNeckSk distance=10 mode=add
+    sketch name=StemSmoothSk on=@Plane(((0,0,1)), (0, 0, $bore_r + 34), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$stem_r
+    endsketch
+    extrude name=StemSmoothExt profile=#StemSmoothSk distance=@($z_thread_start - $bore_r - 34) mode=add
+    sketch name=StemRootSk on=@Plane(((0,0,1)), (0, 0, $z_thread_start - 1), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$stem_thread_root
+    endsketch
+    extrude name=StemRootExt profile=#StemRootSk distance=@($z_stem_top - $z_thread_start + 3) mode=add
+    sketch name=StemTipSk on=@Plane(((0,0,1)), (0, 0, $z_stem_top + 1), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_thread_root - 2)
+    endsketch
+    extrude name=StemTipExt profile=#StemTipSk distance=4 mode=add
+    sketch name=StemTooth1Sk on=@Plane(((0,0,1)), (0, 0, $z_thread_start), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_r + 0.2)
+    endsketch
+    extrude name=StemTooth1Ext profile=#StemTooth1Sk distance=14 mode=add
+    sketch name=StemTooth2Sk on=@Plane(((0,0,1)), (0, 0, $z_thread_start + $thread_pitch), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_r + 0.2)
+    endsketch
+    extrude name=StemTooth2Ext profile=#StemTooth2Sk distance=14 mode=add
+    sketch name=StemTooth3Sk on=@Plane(((0,0,1)), (0, 0, $z_thread_start + 2 * $thread_pitch), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_r + 0.2)
+    endsketch
+    extrude name=StemTooth3Ext profile=#StemTooth3Sk distance=14 mode=add
+    sketch name=StemTooth4Sk on=@Plane(((0,0,1)), (0, 0, $z_thread_start + 3 * $thread_pitch), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_r + 0.2)
+    endsketch
+    extrude name=StemTooth4Ext profile=#StemTooth4Sk distance=14 mode=add
+    sketch name=StemTooth5Sk on=@Plane(((0,0,1)), (0, 0, $z_thread_start + 4 * $thread_pitch), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($stem_r + 0.2)
+    endsketch
+    extrude name=StemTooth5Ext profile=#StemTooth5Sk distance=14 mode=add
+endpart
+
+part name=Handwheel material="CastIron" color="#B7382C"
+    .translate = ((0, 0, $z_hw))
+    sketch name=WheelHubSk on=@Plane(((0,0,1)), (0, 0, -10), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($bushing_drive_r)
+        circle mode=cr c=(0,0) r=@($bushing_drive_r + 12)
+    endsketch
+    extrude name=WheelHubExt profile=#WheelHubSk distance=20 mode=add
+    sketch name=WheelSpokesXSk on=@Plane(((0,0,1)), (0, 0, -6), ((1,0,0)))
+        rect mode=2p p1=(-$spoke_r1, -7) p2=($spoke_r1, 7)
+    endsketch
+    extrude name=WheelSpokesXExt profile=#WheelSpokesXSk distance=12 mode=add
+    sketch name=WheelSpokesYSk on=@Plane(((0,0,1)), (0, 0, -6), ((1,0,0)))
+        rect mode=2p p1=(-7, -$spoke_r1) p2=(7, $spoke_r1)
+    endsketch
+    extrude name=WheelSpokesYExt profile=#WheelSpokesYSk distance=12 mode=add
+    sketch name=WheelRimCoreSk on=@Plane(((0,0,1)), (0, 0, -8), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($handwheel_dia / 2 - 22)
+        circle mode=cr c=(0,0) r=@($handwheel_dia / 2)
+    endsketch
+    extrude name=WheelRimCoreExt profile=#WheelRimCoreSk distance=16 mode=add
+    sketch name=WheelRimCrownTopSk on=@Plane(((0,0,1)), (0, 0, 6), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($handwheel_dia / 2 - 18)
+        circle mode=cr c=(0,0) r=@($handwheel_dia / 2 - 4)
+    endsketch
+    extrude name=WheelRimCrownTopExt profile=#WheelRimCrownTopSk distance=5 mode=add
+    sketch name=WheelRimCrownBotSk on=@Plane(((0,0,1)), (0, 0, -11), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($handwheel_dia / 2 - 18)
+        circle mode=cr c=(0,0) r=@($handwheel_dia / 2 - 4)
+    endsketch
+    extrude name=WheelRimCrownBotExt profile=#WheelRimCrownBotSk distance=5 mode=add
+    sketch name=WheelBoreClearSk on=@Plane(((0,0,1)), (0, 0, -14), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($bushing_drive_r)
+    endsketch
+    extrude name=WheelBoreClearCut profile=#WheelBoreClearSk distance=28 mode=cut
+endpart
+
+// @pres step name=CloseValve mode=parallel
+// @pres rotate target=#Model.Handwheel axis=((0,0,1)) center=(0,0,0) angle=-1080 duration=4
+// @pres rotate target=#Model.StemBushing axis=((0,0,1)) center=(0,0,0) angle=-1080 duration=4
+// @pres explode target=#Model.RisingStem direction=((0,0,-1)) distance=90 duration=4
+// @pres explode target=#Model.WedgeGate direction=((0,0,-1)) distance=90 duration=4
+// @pres endstep
+// @pres step name=OpenValve mode=parallel
+// @pres rotate target=#Model.Handwheel axis=((0,0,1)) center=(0,0,0) angle=1080 duration=4
+// @pres rotate target=#Model.StemBushing axis=((0,0,1)) center=(0,0,0) angle=1080 duration=4
+// @pres explode target=#Model.RisingStem direction=((0,0,1)) distance=90 duration=4
+// @pres explode target=#Model.WedgeGate direction=((0,0,1)) distance=90 duration=4
+// @pres endstep
+

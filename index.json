@@ -5297,6 +5297,40 @@
       "sortOrder": null,
       "series": "infrastructure",
       "featureOrder": null
+    },
+    "x-2138672166447067290": {
+      "images": [
+        "Samples/FCL/.formulacad/x-2138672166447067290-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/x-2138672166447067290-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Cutaway Flanged Rising-Stem Gate Valve Assembly",
+      "description": "Turn the red handwheel to lower and raise the wedge between bronze seats. Switch between a quarter cutaway and the complete valve, or adjust bore diameter, gate lift and flange bolt count.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2138672166447067290-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2138672166447067290-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Mechanical",
+        "Valve",
+        "Cutaway",
+        "Piping"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2027-01-01T04:48:52.5754538+00:00",
+      "sortOrder": null,
+      "series": "process",
+      "featureOrder": null
     }
   }
 }
