@@ -3,8 +3,17 @@
   "id": "post-a9af4ae398bc412c8c74db821ee4a461",
   "currentRevision": 1,
   "revisionHash": "bc1dbdf59d5536df1c74b3691d18a647d21464c87e4b2fc3dbcbe5dc32860803",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "changesRequested",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "bc1dbdf59d5536df1c74b3691d18a647d21464c87e4b2fc3dbcbe5dc32860803",
+      "reviewer": "codex",
+      "decision": "changesRequested",
+      "comment": "Please replace tube gauge with tube diameter. The leg control changes outside diameter, not wall thickness. The two frames fold as shown.",
+      "reviewedAt": "2027-01-01T00:43:56.6159215+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
