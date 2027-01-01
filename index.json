@@ -5488,7 +5488,14 @@
         "Samples/FCL/.formulacad/ib-bc4799e41f4fc9c46fbde953892a82dd-r002.fclpart/thumb.png",
         "Samples/FCL/.formulacad/ib-bc4799e41f4fc9c46fbde953892a82dd-r002.fclpart/view-2.png"
       ],
-      "videoPending": true,
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/ib-bc4799e41f4fc9c46fbde953892a82dd-r002.fclpart/video.mp4",
+          "animationType": "automatic",
+          "publishedOn": "2027-01-01T19:07:19.8007081+00:00",
+          "duration": 6
+        }
+      ],
       "env": "Part",
       "name": "Parametric Shrouded Fir-Tree Turbine Blade",
       "description": "Nickel-alloy axial turbine rotor blade with fir-tree root, angled platform, twisted airfoil, and shrouded labyrinth tip.",
