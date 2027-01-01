@@ -2197,6 +2197,13 @@
           "duration": 6
         }
       ],
+      "tweets": [
+        {
+          "id": "2138897720568062196",
+          "url": "https://x.com/i/web/status/2138897720568062196",
+          "publishedOn": "2027-01-01T07:18:50.3412367+00:00"
+        }
+      ],
       "env": "Part",
       "name": "Parametric Sheet-Metal Perimeter Flange Panel",
       "description": "Sheet-metal panel with four return flanges and mounting holes. Change the panel dimensions to see how the hole spacing adapts.",
