@@ -4,31 +4,116 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20270101-183100-ff4a4044f2a740bea420616873d08f0e",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2027-01-01T18:31:00.0843542+00:00",
   "startedAt": "2027-01-01T18:39:22.3890432+00:00",
-  "finishedAt": null,
-  "updatedAt": "2027-01-01T18:39:22.5333625+00:00",
+  "finishedAt": "2027-01-01T18:54:41.3409646+00:00",
+  "updatedAt": "2027-01-01T18:54:41.4134837+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
   "candidatesRead": 0,
   "candidatesConsidered": 0,
   "selectedSourceId": "se-63548",
-  "selectionReason": "",
+  "selectionReason": "Covers mounting a heated aluminum platen onto a thin stainless sheet-metal wall, showcasing FormulaCAD\u0027s underrepresented sheet-metal flange and relief capability alongside multi-component assemblies and formula-driven expansion slots. Within Engineering Stack Exchange, se-50088 has more answers (3 replies vs 0 at score 1), but se-63548 is three years more recent (August 2025 vs March 2022) and presents a far more specific thin-wall sheet-metal and thermal-standoff geometry problem.",
   "bundledSamplesChecked": 0,
   "gallerySamplesChecked": 0,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
+  "sampleSelectionReason": "New sheet-metal standoff bracket and slotted heated platen assembly built on 1 mm formed stainless flanges, distinct from previously rejected generic sheet-metal brackets and solid gusseted brackets.",
+  "hashtags": [
+    {
+      "tag": "#Aruc",
+      "sourceIds": [
+        "2138790414333489539"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0434335905794119
+    },
+    {
+      "tag": "#AI_Aruc",
+      "sourceIds": [
+        "2138790414333489539"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0434335905725702
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2138108163077361951",
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.676827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.4067366509956151
+    },
+    {
+      "tag": "#ZooMakeathon",
+      "sourceIds": [
+        "2137954712318300296"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.676827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#BestTools",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Drafting",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Manufacturing",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Simulation",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "proposalIds": [
+    "se-63548"
+  ],
   "readsReserved": 0,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 9,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 1.187589075,
+  "admittedAt": "2027-01-01T18:39:22.7781235+00:00",
+  "admissionDay": "2027-01-02",
   "failure": ""
 }
