@@ -4,31 +4,116 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20270101-183100-606909b568554f5abc1d4ef9dc199f46",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2027-01-01T18:31:00.0843542+00:00",
   "startedAt": "2027-01-01T18:47:53.2250536+00:00",
-  "finishedAt": null,
-  "updatedAt": "2027-01-01T18:47:53.3394293+00:00",
+  "finishedAt": "2027-01-01T18:57:48.931916+00:00",
+  "updatedAt": "2027-01-01T18:57:49.0470146+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
   "candidatesRead": 0,
   "candidatesConsidered": 0,
   "selectedSourceId": "ib-power-energy/precision-turbine-blade-manufacturing",
-  "selectionReason": "",
+  "selectionReason": "Addresses precision turbine blade geometry from IndiaBUILD while adding single-component Part and machinery-series diversity alongside the three assemblies above. IndiaBUILD entries lack engagement metrics, so selection is driven by clear geometric depth using multi-station lofted airfoils, parametric root serrations, and sketch-driven twist profiles.",
   "bundledSamplesChecked": 0,
   "gallerySamplesChecked": 0,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
+  "sampleSelectionReason": "New single-component shrouded fir-tree turbine blade Part with multi-station twisted airfoil lofting, distinct from multi-blade rotor and turbofan stage assemblies.",
+  "hashtags": [
+    {
+      "tag": "#Aruc",
+      "sourceIds": [
+        "2138790414333489539"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0434335807481008
+    },
+    {
+      "tag": "#AI_Aruc",
+      "sourceIds": [
+        "2138790414333489539"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0434335807309965
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2138108163077361951",
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.676827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.40673664943717414
+    },
+    {
+      "tag": "#ZooMakeathon",
+      "sourceIds": [
+        "2137954712318300296"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.676827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#BestTools",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Drafting",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Manufacturing",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Simulation",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "proposalIds": [
+    "ib-bc4799e41f4fc9c46fbde953892a82dd"
+  ],
   "readsReserved": 0,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 5,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 0.437107800,
+  "admittedAt": "2027-01-01T18:47:53.4689182+00:00",
+  "admissionDay": "2027-01-02",
   "failure": ""
 }
