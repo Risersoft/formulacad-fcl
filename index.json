@@ -5690,6 +5690,40 @@
       "sortOrder": null,
       "series": "furniture",
       "featureOrder": null
+    },
+    "bw-cbe422d635aae14a2362f4319b9a52cc": {
+      "images": [
+        "Samples/FCL/.formulacad/bw-cbe422d635aae14a2362f4319b9a52cc-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/bw-cbe422d635aae14a2362f4319b9a52cc-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Counterweighted Railway Crossing Boom Gate Assembly",
+      "description": "Raise the striped 2.6 m barrier from its fixed support and follow the counterweight around the shaft. Adjust boom length, pedestal height, ballast offset and arm angle. A separate service door opens below the warning lights.",
+      "markdown": null,
+      "file": "Samples/FCL/bw-cbe422d635aae14a2362f4319b9a52cc-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/bw-cbe422d635aae14a2362f4319b9a52cc-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Transport",
+        "Railway",
+        "Crossing",
+        "Mechanism"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2027-01-01T21:23:03.2633478+00:00",
+      "sortOrder": null,
+      "series": "infrastructure",
+      "featureOrder": null
     }
   }
 }

@@ -1,0 +1,328 @@
+#Env Assembly
+
+// @overview A wayside railway crossing boom gate on a 380 mm anchor baseplate with a yellow pedestal, twin hooded red beacons, counterweighted arm, and striped aluminium boom pole.
+// @features Features a 1150 mm stepped pedestal with hinged service door, keyed shaft, dual-plate counterweight arm with cast-iron ballast, and 2600 mm tapered boom pole with tip rest.
+// @try Change boomLength to 3200 or raiseAngleDeg to -45 to adjust the barrier span and arm elevation, or adjust counterweightMassOffset to shift the ballast blocks along the arm.
+// @tags Transport, Railway, Crossing, Mechanism
+
+param boomLength:number=2600 input=true name="Boom Length" group="Dimensions" unit="mm" min=1800 max=4000 step=100
+param pedestalHeight:number=1150 input=true name="Pedestal Height" group="Dimensions" unit="mm" min=950 max=1500 step=25
+param counterweightMassOffset:number=340 input=true name="Counterweight Offset" group="Mechanism" unit="mm" min=220 max=450 step=10
+param raiseAngleDeg:number=0 input=true name="Raise Angle" group="Mechanism" unit="deg" min=-82 max=0 step=2
+
+params baseThk=24, shaftZ=@($pedestalHeight - 190)
+params armCenterY=-146, poleStart=140, poleRootR=30, poleTipR=17
+params bandLen=@($boomLength / 10)
+
+part name=Baseplate material="Steel" color="#444B54"
+    sketch name=BaseSketch
+        rect mode=2p p1=(0,0) p2=(380,380) fr=18
+        circle mode=cr c=(45,45) r=12
+        circle mode=cr c=(335,45) r=12
+        circle mode=cr c=(45,335) r=12
+        circle mode=cr c=(335,335) r=12
+    endsketch
+    extrude profile=#BaseSketch distance=$baseThk mode=add
+endpart
+
+part name=AnchorBolt qty=4 material="GalvanizedSteel"
+    .translate = ((@Choose($index, 45, 335, 45, 335), @Choose($index, 45, 45, 335, 335), $baseThk))
+    cylinder name=Stud r=11 height=38
+    sketch name=Washer
+        circle mode=cr c=(0,0) r=22
+    endsketch
+    extrude profile=#Washer distance=5 mode=add
+    sketch name=HexNut on=@Plane(((0,0,1)), (0,0,5), ((1,0,0)))
+        polygon pointlist=[@Polar(19,0), @Polar(19,60), @Polar(19,120), @Polar(19,180), @Polar(19,240), @Polar(19,300)]
+    endsketch
+    extrude profile=#HexNut distance=16 mode=add
+endpart
+
+part name=BaseGussetFront qty=2 material="Steel" color="#444B54"
+    .translate = ((@Choose($index, 110, 258), 20, $baseThk))
+    sketch name=GussetProfF on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+        pline pointlist=[(0,0),(80,0),(80,100)] closed=true
+    endsketch
+    extrude profile=#GussetProfF distance=12 mode=add
+endpart
+
+part name=BaseGussetRear qty=2 material="Steel" color="#444B54"
+    .rz = 180
+    .translate = ((@Choose($index, 122, 270), 360, $baseThk))
+    sketch name=GussetProfR on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+        pline pointlist=[(0,0),(80,0),(80,100)] closed=true
+    endsketch
+    extrude profile=#GussetProfR distance=12 mode=add
+endpart
+
+part name=PedestalColumn material="PowderCoated" color="#F2B705"
+    sketch name=LowerBody on=@Plane(((0,0,1)), (0,0,$baseThk), ((1,0,0)))
+        rect mode=2p p1=(30,100) p2=(350,280)
+    endsketch
+    extrude profile=#LowerBody distance=@(730 - $baseThk) mode=add
+
+    sketch name=UpperBody on=@Plane(((0,0,1)), (0,0,730), ((1,0,0)))
+        rect mode=2p p1=(70,100) p2=(310,280)
+    endsketch
+    extrude profile=#UpperBody distance=@($pedestalHeight - 746) mode=add
+
+    sketch name=TopCap on=@Plane(((0,0,1)), (0,0,$pedestalHeight - 16), ((1,0,0)))
+        rect mode=2p p1=(60,96) p2=(320,288)
+    endsketch
+    extrude profile=#TopCap distance=16 mode=add
+
+    sketch name=ServiceBayCut on=@Plane(((1,0,0)), (30,0,0), ((0,1,0)))
+        rect mode=2p p1=(108,158) p2=(184,642)
+    endsketch
+    extrude profile=#ServiceBayCut distance=160 mode=cut
+endpart
+
+part name=DoorSealFrame material="Rubber" color="#2A2D32"
+    sketch name=SealProf on=@Plane(((1,0,0)), (28,0,0), ((0,1,0)))
+        rect mode=2p p1=(100,148) p2=(190,652)
+        rect mode=2p p1=(105,153) p2=(185,647)
+    endsketch
+    extrude profile=#SealProf distance=3 mode=add
+endpart
+
+part name=InternalDriveUnit material="MildSteel" color="#565E68"
+    sketch name=Gearbox on=@Plane(((0,0,1)), (0,0,220), ((1,0,0)))
+        rect mode=2p p1=(72,118) p2=(174,176)
+    endsketch
+    extrude profile=#Gearbox distance=240 mode=add
+    sketch name=MotorBody on=@Plane(((0,0,1)), (0,0,460), ((1,0,0)))
+        circle mode=cr c=(124,147) r=26
+    endsketch
+    extrude profile=#MotorBody distance=120 mode=add
+endpart
+
+part name=TerminalBus material="Copper"
+    sketch name=TermStrip on=@Plane(((0,0,1)), (0,0,180), ((1,0,0)))
+        rect mode=2p p1=(55,120) p2=(68,174)
+    endsketch
+    extrude profile=#TermStrip distance=140 mode=add
+endpart
+
+assembly name=PedestalServiceDoor
+    .translate = ((30, 190, 0))
+
+    part name=DoorPanel material="PowderCoated" color="#F2B705"
+        sketch name=DoorRect on=@Plane(((0,0,1)), (0,0,152), ((1,0,0)))
+            rect mode=2p p1=(-6,-86) p2=(0,-4)
+        endsketch
+        extrude profile=#DoorRect distance=496 mode=add
+    endpart
+
+    part name=HingeBarrel material="StainlessSteel"
+        sketch name=PinProf on=@Plane(((0,0,1)), (0,0,150), ((1,0,0)))
+            circle mode=cr c=(0,0) r=5
+        endsketch
+        extrude profile=#PinProf distance=500 mode=add
+    endpart
+
+    part name=DoorLatch material="StainlessSteel"
+        sketch name=LatchPlate on=@Plane(((1,0,0)), (-10,0,0), ((0,1,0)))
+            rect mode=2p p1=(-78,380) p2=(-64,435)
+        endsketch
+        extrude profile=#LatchPlate distance=4 mode=add
+    endpart
+endassembly
+
+part name=BearingHousing qty=2 material="CastIron" color="#32363C"
+    .translate = ((190, @Choose($index, 90, 276), $shaftZ))
+    sketch name=FlangeProf on=@Plane(((0,1,0)), (0,0,0), ((0,0,1)))
+        rect mode=2p p1=(-40,-48) p2=(40,48) fr=10
+    endsketch
+    extrude profile=#FlangeProf distance=14 mode=add
+    sketch name=CollarProf on=@Plane(((0,1,0)), (0,0,0), ((0,0,1)))
+        circle mode=cr c=(0,0) r=30
+    endsketch
+    extrude profile=#CollarProf distance=18 mode=add
+endpart
+
+assembly name=SignalBeacons
+    part name=BeaconMast material="PowderCoated" color="#F2B705"
+        sketch name=PostProf on=@Plane(((0,0,1)), (0,0,$pedestalHeight), ((1,0,0)))
+            circle mode=cr c=(190,190) r=24
+        endsketch
+        extrude profile=#PostProf distance=98 mode=add
+    endpart
+
+    part name=BeaconCrossArm material="AnodizedAluminium" color="#343A42"
+        sketch name=ArmProf on=@Plane(((0,0,1)), (0,0,$pedestalHeight + 80), ((1,0,0)))
+            rect mode=2p p1=(75,172) p2=(305,208) fr=6
+        endsketch
+        extrude profile=#ArmProf distance=36 mode=add
+    endpart
+
+    assembly name=BeaconHead qty=2
+        .translate = ((@Choose($index, 90, 290), 190, $pedestalHeight + 98))
+
+        part name=BackingDisc material="AnodizedAluminium" color="#343A42"
+            sketch name=DiscProf on=@Plane(((0,-1,0)), (0,-10,0), ((1,0,0)))
+                circle mode=cr c=(0,0) r=88
+            endsketch
+            extrude profile=#DiscProf distance=6 mode=add
+        endpart
+
+        part name=LampBody material="AnodizedAluminium" color="#3A414A"
+            sketch name=BodyProf on=@Plane(((0,-1,0)), (0,32,0), ((1,0,0)))
+                circle mode=cr c=(0,0) r=64
+            endsketch
+            extrude profile=#BodyProf distance=68 mode=add
+        endpart
+
+        part name=RedLens material="GlossPaint" color="#F02820"
+            sketch name=LensProf on=@Plane(((0,-1,0)), (0,-36,0), ((1,0,0)))
+                circle mode=cr c=(0,0) r=55
+            endsketch
+            extrude profile=#LensProf distance=10 mode=add
+        endpart
+
+        part name=SunHood material="AnodizedAluminium" color="#343A42"
+            sketch name=HoodProf on=@Plane(((0,-1,0)), (0,-36,0), ((1,0,0)))
+                pline pointlist=[(64,0),(-64,0),(-58,0),(58,0)] bulgelist=[-1,0,1,0] closed=true
+            endsketch
+            extrude profile=#HoodProf distance=54 mode=add
+        endpart
+    endassembly
+endassembly
+
+assembly name=CounterweightedBoomArm
+    .ry = $raiseAngleDeg
+    .translate = ((190, 190, $shaftZ))
+
+    part name=PivotShaft material="StainlessSteel"
+        sketch name=ShaftProf on=@Plane(((0,1,0)), (0,-194,0), ((1,0,0)))
+            circle mode=cr c=(0,0) r=19
+        endsketch
+        extrude profile=#ShaftProf distance=298 mode=add
+    endpart
+
+    part name=ShaftKey material="Steel" color="#66707A"
+        sketch name=KeyProf on=@Plane(((0,1,0)), (0,-192,0), ((0,0,1)))
+            rect mode=2p p1=(15,-5) p2=(23,5)
+        endsketch
+        extrude profile=#KeyProf distance=102 mode=add
+    endpart
+
+    part name=HubCollar material="Steel" color="#444B54"
+        sketch name=CollarSketch on=@Plane(((0,1,0)), (0,-176,0), ((0,0,1)))
+            circle mode=cr c=(0,0) r=34
+        endsketch
+        extrude profile=#CollarSketch distance=60 mode=add
+    endpart
+
+    part name=CounterweightPlate qty=2 material="PowderCoated" color="#F2B705"
+        .translate = ((0, @Choose($index, -186, -116), 0))
+        sketch name=PlateProf on=@Plane(((0,1,0)), (0,0,0), ((0,0,1)))
+            pline pointlist=[(-82, -($counterweightMassOffset + 105)), (82, -($counterweightMassOffset + 105)), (56, 0), (42, 260), (-42, 260), (-56, 0)] closed=true
+        endsketch
+        extrude profile=#PlateProf distance=10 mode=add
+    endpart
+
+    part name=BallastBlock qty=3 material="CastIron" color="#2D3137"
+        .translate = ((-$counterweightMassOffset + ($index - 2) * 64, -176, 0))
+        sketch name=BlockProf on=@Plane(((0,1,0)), (0,0,0), ((0,0,1)))
+            pline pointlist=[(-66,-28),(66,-28),(72,-22),(72,22),(66,28),(-66,28),(-72,22),(-72,-22)] closed=true
+        endsketch
+        extrude profile=#BlockProf distance=60 mode=add
+    endpart
+
+    part name=BallastTieBolt qty=2 material="StainlessSteel"
+        .translate = ((-$counterweightMassOffset, -194, @Choose($index, -50, 50)))
+        sketch name=TieProf on=@Plane(((0,1,0)), (0,0,0), ((1,0,0)))
+            circle mode=cr c=(0,0) r=8
+        endsketch
+        extrude profile=#TieProf distance=96 mode=add
+    endpart
+
+    part name=BoomRootClamp material="Aluminium" color="#C4C9CE"
+        sketch name=ClampProf on=@Plane(((0,1,0)), (0,-176,0), ((0,0,1)))
+            rect mode=2p p1=(-36,136) p2=(36,256) fr=6
+        endsketch
+        extrude profile=#ClampProf distance=60 mode=add
+    endpart
+
+    part name=BoomBandRed qty=5 newdef=true material="AnodizedAluminium" color="#D6241E"
+        params bandIdx=@(($index - 1) * 2)
+        params x0=@($poleStart + $bandIdx * $bandLen), x1=@($poleStart + ($bandIdx + 1) * $bandLen)
+        params r0=@($poleRootR - ($poleRootR - $poleTipR) * ($bandIdx / 10))
+        params r1=@($poleRootR - ($poleRootR - $poleTipR) * (($bandIdx + 1) / 10))
+
+        curve name=c0
+            circle mode=cr c=($x0, $armCenterY, 0) r=$r0 normal=((1,0,0))
+        endcurve
+        curve name=c1
+            circle mode=cr c=($x1, $armCenterY, 0) r=$r1 normal=((1,0,0))
+        endcurve
+        loft name=RedBand sections=[#c0,#c1] alignment="Auto" solid=true
+    endpart
+
+    part name=BoomBandWhite qty=5 newdef=true material="Aluminium" color="#F4F5F6"
+        params bandIdx=@(($index - 1) * 2 + 1)
+        params x0=@($poleStart + $bandIdx * $bandLen), x1=@($poleStart + ($bandIdx + 1) * $bandLen)
+        params r0=@($poleRootR - ($poleRootR - $poleTipR) * ($bandIdx / 10))
+        params r1=@($poleRootR - ($poleRootR - $poleTipR) * (($bandIdx + 1) / 10))
+
+        curve name=c0
+            circle mode=cr c=($x0, $armCenterY, 0) r=$r0 normal=((1,0,0))
+        endcurve
+        curve name=c1
+            circle mode=cr c=($x1, $armCenterY, 0) r=$r1 normal=((1,0,0))
+        endcurve
+        loft name=WhiteBand sections=[#c0,#c1] alignment="Auto" solid=true
+    endpart
+
+    part name=BoomTipCap material="AnodizedAluminium" color="#D6241E"
+        .translate = (($poleStart + $boomLength, $armCenterY, 0))
+        sphere r=$poleTipR
+    endpart
+
+    part name=TipRestClamp material="Aluminium" color="#B8BEC4"
+        .translate = (($poleStart + $boomLength - 130, $armCenterY, 0))
+        sketch name=TipCollar on=@Plane(((1,0,0)), (-18,0,0), ((0,1,0)))
+            circle mode=cr c=(0,0) r=22
+        endsketch
+        extrude profile=#TipCollar distance=36 mode=add
+        sketch name=ClevisLug on=@Plane(((0,1,0)), (0,-12,0), ((0,0,1)))
+            rect mode=2p p1=(-48,-14) p2=(0,14)
+        endsketch
+        extrude profile=#ClevisLug distance=24 mode=add
+    endpart
+
+endassembly
+
+assembly name=StationaryTipPost
+    .translate = ((190,190,$shaftZ))
+    part name=TipRestLeg material="GalvanizedSteel"
+        .translate = (($poleStart + $boomLength - 130, $armCenterY, -38))
+        sketch name=LegProf on=@Plane(((0,0,1)), (0,0,48-$shaftZ), ((1,0,0)))
+            rect mode=2p p1=(-14,-12) p2=(14,12)
+        endsketch
+        extrude profile=#LegProf distance=@($shaftZ-58) mode=add
+    endpart
+
+    part name=TipRestPad material="Steel" color="#2A2D32"
+        .translate = (($poleStart + $boomLength - 130, $armCenterY, 10-$shaftZ))
+        sketch name=PadProf on=@Plane(((0,0,1)), (0,0,-10), ((1,0,0)))
+            rect mode=2p p1=(-64,-42) p2=(64,42) fr=4
+        endsketch
+        extrude profile=#PadProf distance=10 mode=add
+    endpart
+endassembly
+
+// @pres step name=CounterweightedBoomArm_Raise mode=sequential
+// @pres rotate target=#Model.CounterweightedBoomArm axis=((0,1,0)) center=(190,190,960) angle=-82 duration=2.0
+// @pres endstep
+// @pres step name=CounterweightedBoomArm_Lower mode=sequential
+// @pres rotate target=#Model.CounterweightedBoomArm axis=((0,1,0)) center=(190,190,960) angle=82 duration=2.0
+// @pres endstep
+// @pres step name=PedestalServiceDoor_Open mode=sequential
+// @pres rotate target=#Model.PedestalServiceDoor axis=((0,0,1)) center=(30,190,400) angle=-100 duration=1.5
+// @pres endstep
+// @pres step name=PedestalServiceDoor_Close mode=sequential
+// @pres rotate target=#Model.PedestalServiceDoor axis=((0,0,1)) center=(30,190,400) angle=100 duration=1.5
+// @pres endstep
+
+
