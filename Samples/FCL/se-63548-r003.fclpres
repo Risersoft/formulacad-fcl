@@ -1,0 +1,51 @@
+#Env Pres
+#refer "se-63548-r003.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Explode mode=parallel
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.ChannelBracket direction=((-1,0,0)) distance=15 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.WallBolt[1] direction=((1,0,0)) distance=9 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.WallBolt[2] direction=((1,0,0)) distance=9 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.WallBolt[3] direction=((1,0,0)) distance=9 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.WallBolt[4] direction=((1,0,0)) distance=9 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.CeramicStandoff[1] direction=((1,0,0)) distance=5 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.CeramicStandoff[2] direction=((1,0,0)) distance=5 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.CeramicStandoff[3] direction=((1,0,0)) distance=5 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.CeramicStandoff[4] direction=((1,0,0)) distance=5 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.HeaterPlaten direction=((1,0,0)) distance=11 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.ShoulderWasher[1] direction=((1,0,0)) distance=25 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.ShoulderWasher[2] direction=((1,0,0)) distance=25 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.ShoulderWasher[3] direction=((1,0,0)) distance=25 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.ShoulderWasher[4] direction=((1,0,0)) distance=25 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.PlatenNut[1] direction=((1,0,0)) distance=43 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.PlatenNut[2] direction=((1,0,0)) distance=43 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.PlatenNut[3] direction=((1,0,0)) distance=43 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.PlatenNut[4] direction=((1,0,0)) distance=43 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.PlatenBolt[1] direction=((-1,0,0)) distance=39 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.PlatenBolt[2] direction=((-1,0,0)) distance=39 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.PlatenBolt[3] direction=((-1,0,0)) distance=39 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.PlatenBolt[4] direction=((-1,0,0)) distance=39 duration=2
+endstep
+step name=Return mode=parallel
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.ChannelBracket direction=((1,0,0)) distance=15 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.WallBolt[1] direction=((-1,0,0)) distance=9 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.WallBolt[2] direction=((-1,0,0)) distance=9 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.WallBolt[3] direction=((-1,0,0)) distance=9 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.WallBolt[4] direction=((-1,0,0)) distance=9 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.CeramicStandoff[1] direction=((-1,0,0)) distance=5 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.CeramicStandoff[2] direction=((-1,0,0)) distance=5 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.CeramicStandoff[3] direction=((-1,0,0)) distance=5 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.CeramicStandoff[4] direction=((-1,0,0)) distance=5 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.HeaterPlaten direction=((-1,0,0)) distance=11 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.ShoulderWasher[1] direction=((-1,0,0)) distance=25 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.ShoulderWasher[2] direction=((-1,0,0)) distance=25 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.ShoulderWasher[3] direction=((-1,0,0)) distance=25 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.ShoulderWasher[4] direction=((-1,0,0)) distance=25 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.PlatenNut[1] direction=((-1,0,0)) distance=43 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.PlatenNut[2] direction=((-1,0,0)) distance=43 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.PlatenNut[3] direction=((-1,0,0)) distance=43 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.PlatenNut[4] direction=((-1,0,0)) distance=43 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.PlatenBolt[1] direction=((1,0,0)) distance=39 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.PlatenBolt[2] direction=((1,0,0)) distance=39 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.PlatenBolt[3] direction=((1,0,0)) distance=39 duration=2
+explode target=#ParametricThinWallSheetMetalStandoffBracketAndHeatedPlatenMountAssembly.PlatenBolt[4] direction=((1,0,0)) distance=39 duration=2
+endstep

@@ -1,0 +1,111 @@
+{
+  "sourceUrl": "https://engineering.stackexchange.com/questions/63548",
+  "source": {
+    "provider": "Engineering Stack Exchange",
+    "id": "se-63548",
+    "text": "Bracket Design on 1 mm AISI 430 Sheet Metal Wall for Supporting Heated Aluminum Plate",
+    "query": "bracket",
+    "retrievedAt": "2027-01-01T18:32:53.4018589+00:00",
+    "createdAt": "2025-08-06T12:26:21+00:00",
+    "likes": 1,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0,
+    "metricsAvailable": true
+  },
+  "selection": {
+    "series": "process",
+    "sampleIdentity": "",
+    "sampleReason": "New sheet-metal standoff bracket and slotted heated platen assembly built on 1 mm formed stainless flanges, distinct from previously rejected generic sheet-metal brackets and solid gusseted brackets.",
+    "name": "Parametric Thin-Wall Sheet-Metal Standoff Bracket and Heated Platen Mount Assembly",
+    "sourceId": "se-63548",
+    "reason": "Covers mounting a heated aluminum platen onto a thin stainless sheet-metal wall, showcasing FormulaCAD\u0027s underrepresented sheet-metal flange and relief capability alongside multi-component assemblies and formula-driven expansion slots. Within Engineering Stack Exchange, se-50088 has more answers (3 replies vs 0 at score 1), but se-63548 is three years more recent (August 2025 vs March 2022) and presents a far more specific thin-wall sheet-metal and thermal-standoff geometry problem.",
+    "cadIdea": "A multi-component mounting assembly pairing a 1 mm formed stainless steel (AISI 430) channel bracket\u2014with twin stiffening return flanges, corner bend reliefs, and a four-bolt wall backing pattern\u2014with four cylindrical ceramic standoff spacers, shoulder washers, and an aluminum heater platen (180 x 140 x 10 mm) featuring one circular locating hole and three radial thermal-expansion slots. Editable parameters adjust bracket projection (25 to 60 mm), sheet thickness (1.0 to 2.0 mm), standoff length (10 to 25 mm), and platen width. Layout study with a developed bracket flat pattern; thermal isolation, stiffness, and fastener loads are unverified.",
+    "environment": "Assembly"
+  },
+  "hashtags": [
+    {
+      "tag": "#Aruc",
+      "sourceIds": [
+        "2138790414333489539"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0434335905794119
+    },
+    {
+      "tag": "#AI_Aruc",
+      "sourceIds": [
+        "2138790414333489539"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0434335905725702
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2138108163077361951",
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.676827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.4067366509956151
+    },
+    {
+      "tag": "#ZooMakeathon",
+      "sourceIds": [
+        "2137954712318300296"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.676827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#BestTools",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Drafting",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Manufacturing",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Simulation",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "previewFailure": ""
+}
