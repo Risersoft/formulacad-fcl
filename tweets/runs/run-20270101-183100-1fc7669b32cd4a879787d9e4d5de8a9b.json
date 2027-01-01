@@ -4,31 +4,116 @@
   "continuedFromRunId": "",
   "continuedFromRevision": 0,
   "id": "run-20270101-183100-1fc7669b32cd4a879787d9e4d5de8a9b",
-  "status": "running",
-  "stage": "admission",
+  "status": "completed",
+  "stage": "submit",
   "scheduledAt": "2027-01-01T18:31:00.0843542+00:00",
   "startedAt": "2027-01-01T18:34:16.0879279+00:00",
-  "finishedAt": null,
-  "updatedAt": "2027-01-01T18:34:16.2042461+00:00",
+  "finishedAt": "2027-01-01T18:46:46.7101739+00:00",
+  "updatedAt": "2027-01-01T18:46:46.7459586+00:00",
   "queries": [],
   "problemSearches": [],
   "candidates": [],
   "candidatesRead": 0,
   "candidatesConsidered": 0,
   "selectedSourceId": "2138787162640556065",
-  "selectionReason": "",
+  "selectionReason": "Connects directly to browser-based FDM 3D-printable modeling and multi-body mechanism clearance checking, highlighting FormulaCAD\u0027s sketch-driven kinematics, formula-controlled print clearances, and multi-component Assembly capabilities. Ranked second on X with strong engagement (35 likes, 3 reposts, 5 replies, 1 quote) and Dec 31 recency, outperforming lower-engagement 3D-printing posts such as 2138932721380692432 (0 likes, 1 reply).",
   "bundledSamplesChecked": 0,
   "gallerySamplesChecked": 0,
   "sampleIdentity": "",
-  "sampleSelectionReason": "",
-  "hashtags": [],
-  "proposalIds": [],
+  "sampleSelectionReason": "New articulated six-blade 3D-printable iris container mechanism, distinct from prior fixed drawer organizers, headphone clamps, and e-paper reader cases.",
+  "hashtags": [
+    {
+      "tag": "#Aruc",
+      "sourceIds": [
+        "2138790414333489539"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0434335921376299
+    },
+    {
+      "tag": "#AI_Aruc",
+      "sourceIds": [
+        "2138790414333489539"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0434335920911055
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2138108163077361951",
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.676827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.4067366515817727
+    },
+    {
+      "tag": "#ZooMakeathon",
+      "sourceIds": [
+        "2137954712318300296"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.676827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#BestTools",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Drafting",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Manufacturing",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Simulation",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "proposalIds": [
+    "x-2138787162640556065"
+  ],
   "readsReserved": 0,
   "geminiCallsReserved": 0,
-  "geminiCallsDispatched": 0,
+  "geminiCallsDispatched": 7,
   "geminiCostReservedUsd": 0,
-  "geminiCostEstimatedUsd": 0,
-  "admittedAt": null,
-  "admissionDay": "",
+  "geminiCostEstimatedUsd": 1.269465150,
+  "admittedAt": "2027-01-01T18:34:16.3090588+00:00",
+  "admissionDay": "2027-01-02",
   "failure": ""
 }
