@@ -1,0 +1,314 @@
+#Env Assembly
+
+param cup_od:number=90 input=true name="Cup Outer Diameter" group="Dimensions" unit="mm" min=70 max=120 step=2
+param cup_h:number=65 input=true name="Cup Height" group="Dimensions" unit="mm" min=45 max=100 step=5
+param sweep_deg:number=16 input=true name="Blade Sweep Angle" group="Mechanism" unit="deg" min=0 max=42 step=2
+param wall_thk:number=3.0 input=true name="Wall Thickness" group="Print & Clearance" unit="mm" min=2.4 max=4.0 step=0.2
+param clr:number=0.35 input=true name="Radial Print Clearance" group="Print & Clearance" unit="mm" min=0.25 max=0.50 step=0.05
+
+// Shared radial layout
+params R_outer=@($cup_od / 2)
+params R_cup_in=@($R_outer - $wall_thk)
+params cam_wall=@Max(2.2, $wall_thk * 0.85)
+params R_cam_out_in=@($R_outer - $cam_wall)
+params R_post_out=@($R_cam_out_in - $clr - 0.15)
+params post_thk=@Max(2.0, $wall_thk * 0.70)
+params R_post_in=@($R_post_out - $post_thk)
+params r_pin=@Max(1.6, $wall_thk * 0.55)
+params r_boss=@($r_pin * 2)
+params R_piv=@($R_post_in - $clr - $r_boss - 0.5)
+params R_throat=@($R_piv * 0.58)
+params R_cam_in=@($R_throat + 0.8)
+params L_g=@($R_piv * 0.28)
+params beta_0=100
+params tower_w=@($R_post_out * 0.10)
+params barb_overhang=0.85
+
+// Shared vertical stackup (Z = 0 at base bottom to Z = $cup_h at bezel top)
+params t_tier=@Max(1.2, $wall_thk * 0.45)
+params pin_len=@Max(2.0, $wall_thk * 0.75)
+params blade_stack_h=@(2 * $t_tier + $clr)
+params bezel_thk=@Max($wall_thk + 2.0, $pin_len + 2.75)
+params Z_bezel_bot=@($cup_h - $bezel_thk)
+params Z_blade_top=@($Z_bezel_bot - $clr)
+params Z_blade_bot=@($Z_blade_top - $blade_stack_h)
+params Z_cam_plate_top=@($Z_blade_bot - $clr)
+params cam_plate_thk=@($pin_len + 1.2)
+params Z_cam_bot=@($Z_cam_plate_top - $cam_plate_thk)
+params Z_base_deck_top=@($Z_cam_bot - $clr)
+params deck_thk=@($wall_thk + 0.5)
+params Z_base_deck_bot=@($Z_base_deck_top - $deck_thk)
+params chamfer_drop=@Min($Z_base_deck_bot - $wall_thk - 2, $R_cup_in - $R_throat)
+
+// 1. Cylindrical storage base with internal iris deck and 3 snap-fit latch towers (matte PLA)
+part name=Base material="PLA" color="#363D45"
+    sketch name=BaseOuter on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+        circle mode=cr centre=(0,0) radius=$R_outer
+    endsketch
+    extrude profile=#BaseOuter distance=$Z_base_deck_top mode=add
+
+    sketch name=BaseCavity on=@Plane(((0,0,1)), (0,0,$wall_thk), ((1,0,0)))
+        circle mode=cr centre=(0,0) radius=$R_cup_in
+    endsketch
+    extrude profile=#BaseCavity distance=@($Z_base_deck_top - $wall_thk + 1.0) mode=cut
+
+    sketch name=BaseDeck on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+        pline closed=true pointlist=[($R_throat, $Z_base_deck_top), ($R_throat, $Z_base_deck_bot), ($R_cup_in + 0.5, $Z_base_deck_bot - $chamfer_drop), ($R_cup_in + 0.5, $Z_base_deck_top)]
+    endsketch
+    revolve profile=#BaseDeck axis=((0,0,1)) angle=360 mode=add
+
+    sketch name=SnapTower1 on=@Plane(((@SinDeg(30), -@CosDeg(30), 0)), (-0.5 * $tower_w * @SinDeg(30), 0.5 * $tower_w * @CosDeg(30), 0), ((@CosDeg(30), @SinDeg(30), 0)))
+        pline closed=true pointlist=[($R_post_in, $Z_base_deck_top - 1.0), ($R_post_out, $Z_base_deck_top - 1.0), ($R_post_out, $Z_bezel_bot + 1.4), ($R_post_out + $barb_overhang, $Z_bezel_bot + 1.4), ($R_post_out + $barb_overhang, $Z_bezel_bot + 2.4), ($R_post_out, $Z_bezel_bot + 3.4), ($R_post_in, $Z_bezel_bot + 3.4)]
+    endsketch
+    extrude profile=#SnapTower1 distance=$tower_w mode=add
+
+    sketch name=SnapTower2 on=@Plane(((@SinDeg(150), -@CosDeg(150), 0)), (-0.5 * $tower_w * @SinDeg(150), 0.5 * $tower_w * @CosDeg(150), 0), ((@CosDeg(150), @SinDeg(150), 0)))
+        pline closed=true pointlist=[($R_post_in, $Z_base_deck_top - 1.0), ($R_post_out, $Z_base_deck_top - 1.0), ($R_post_out, $Z_bezel_bot + 1.4), ($R_post_out + $barb_overhang, $Z_bezel_bot + 1.4), ($R_post_out + $barb_overhang, $Z_bezel_bot + 2.4), ($R_post_out, $Z_bezel_bot + 3.4), ($R_post_in, $Z_bezel_bot + 3.4)]
+    endsketch
+    extrude profile=#SnapTower2 distance=$tower_w mode=add
+
+    sketch name=SnapTower3 on=@Plane(((@SinDeg(270), -@CosDeg(270), 0)), (-0.5 * $tower_w * @SinDeg(270), 0.5 * $tower_w * @CosDeg(270), 0), ((@CosDeg(270), @SinDeg(270), 0)))
+        pline closed=true pointlist=[($R_post_in, $Z_base_deck_top - 1.0), ($R_post_out, $Z_base_deck_top - 1.0), ($R_post_out, $Z_bezel_bot + 1.4), ($R_post_out + $barb_overhang, $Z_bezel_bot + 1.4), ($R_post_out + $barb_overhang, $Z_bezel_bot + 2.4), ($R_post_out, $Z_bezel_bot + 3.4), ($R_post_in, $Z_bezel_bot + 3.4)]
+    endsketch
+    extrude profile=#SnapTower3 distance=$tower_w mode=add
+endpart
+
+// 2. Slotted cam actuation ring with 36 knurled perimeter ribs (PETG contrasting)
+assembly name=CamRing
+    .rz = @(-$sweep_deg)
+
+    part name=Body material="Polycarbonate" color="#D96828"
+        // Cam slot centerline stations in CamRing local coords (s = 0, 14, 28, 42 deg)
+        params gx0=@($R_piv + $L_g * @CosDeg($beta_0))
+        params gy0=@($L_g * @SinDeg($beta_0))
+        params gx1=@($R_piv + $L_g * @CosDeg($beta_0 + 14))
+        params gy1=@($L_g * @SinDeg($beta_0 + 14))
+        params gx2=@($R_piv + $L_g * @CosDeg($beta_0 + 28))
+        params gy2=@($L_g * @SinDeg($beta_0 + 28))
+        params gx3=@($R_piv + $L_g * @CosDeg($beta_0 + 42))
+        params gy3=@($L_g * @SinDeg($beta_0 + 42))
+
+        params cx0=$gx0
+        params cy0=$gy0
+        params cx1=@($gx1 * @CosDeg(14) - $gy1 * @SinDeg(14))
+        params cy1=@($gx1 * @SinDeg(14) + $gy1 * @CosDeg(14))
+        params cx2=@($gx2 * @CosDeg(28) - $gy2 * @SinDeg(28))
+        params cy2=@($gx2 * @SinDeg(28) + $gy2 * @CosDeg(28))
+        params cx3=@($gx3 * @CosDeg(42) - $gy3 * @SinDeg(42))
+        params cy3=@($gx3 * @SinDeg(42) + $gy3 * @CosDeg(42))
+
+        params d0x=@($cx1 - $cx0)
+        params d0y=@($cy1 - $cy0)
+        params l0=@Sqrt($d0x*$d0x + $d0y*$d0y)
+        params d1x=@($cx2 - $cx0)
+        params d1y=@($cy2 - $cy0)
+        params l1=@Sqrt($d1x*$d1x + $d1y*$d1y)
+        params d2x=@($cx3 - $cx1)
+        params d2y=@($cy3 - $cy1)
+        params l2=@Sqrt($d2x*$d2x + $d2y*$d2y)
+        params d3x=@($cx3 - $cx2)
+        params d3y=@($cy3 - $cy2)
+        params l3=@Sqrt($d3x*$d3x + $d3y*$d3y)
+
+        params t0x=@($d0x/$l0)
+        params t0y=@($d0y/$l0)
+        params n0x=@(-$t0y)
+        params n0y=$t0x
+        params t1x=@($d1x/$l1)
+        params t1y=@($d1y/$l1)
+        params n1x=@(-$t1y)
+        params n1y=$t1x
+        params t2x=@($d2x/$l2)
+        params t2y=@($d2y/$l2)
+        params n2x=@(-$t2y)
+        params n2y=$t2x
+        params t3x=@($d3x/$l3)
+        params t3y=@($d3y/$l3)
+        params n3x=@(-$t3y)
+        params n3y=$t3x
+
+        params slot_r=@($r_pin + $clr)
+        params so0=($cx0 + $slot_r*$n0x, $cy0 + $slot_r*$n0y)
+        params so1=($cx1 + $slot_r*$n1x, $cy1 + $slot_r*$n1y)
+        params so2=($cx2 + $slot_r*$n2x, $cy2 + $slot_r*$n2y)
+        params so3=($cx3 + $slot_r*$n3x, $cy3 + $slot_r*$n3y)
+        params s_end=($cx3 + $slot_r*$t3x, $cy3 + $slot_r*$t3y)
+        params si3=($cx3 - $slot_r*$n3x, $cy3 - $slot_r*$n3y)
+        params si2=($cx2 - $slot_r*$n2x, $cy2 - $slot_r*$n2y)
+        params si1=($cx1 - $slot_r*$n1x, $cy1 - $slot_r*$n1y)
+        params si0=($cx0 - $slot_r*$n0x, $cy0 - $slot_r*$n0y)
+        params s_start=($cx0 - $slot_r*$t0x, $cy0 - $slot_r*$t0y)
+
+        params R_arc_in=@($R_post_in - $clr)
+        params R_arc_out=@($R_post_out + $clr)
+        params R_plate_out=@($R_cam_out_in + 0.6)
+
+        // Lower cam plate with 6 kinematic cam slots and 3 stationary-tower arc slots
+        sketch name=CamPlate on=@Plane(((0,0,1)), (0,0,$Z_cam_bot), ((1,0,0)))
+            circle mode=cr centre=(0,0) radius=$R_plate_out
+            circle mode=cr centre=(0,0) radius=$R_cam_in
+            pline qty=6 closed=true pointlist=[@Rotate($so0, ($index - 1) * 60), @Rotate($so1, ($index - 1) * 60), @Rotate($so2, ($index - 1) * 60), @Rotate($so3, ($index - 1) * 60), @Rotate($s_end, ($index - 1) * 60), @Rotate($si3, ($index - 1) * 60), @Rotate($si2, ($index - 1) * 60), @Rotate($si1, ($index - 1) * 60), @Rotate($si0, ($index - 1) * 60), @Rotate($s_start, ($index - 1) * 60)]
+            pline qty=3 closed=true pointlist=[@Rotate(($R_arc_in * @CosDeg(23), $R_arc_in * @SinDeg(23)), ($index - 1) * 120), @Rotate(($R_arc_out * @CosDeg(23), $R_arc_out * @SinDeg(23)), ($index - 1) * 120), @Rotate(($R_arc_out * @CosDeg(37), $R_arc_out * @SinDeg(37)), ($index - 1) * 120), @Rotate(($R_arc_out * @CosDeg(51), $R_arc_out * @SinDeg(51)), ($index - 1) * 120), @Rotate(($R_arc_out * @CosDeg(65), $R_arc_out * @SinDeg(65)), ($index - 1) * 120), @Rotate(($R_arc_out * @CosDeg(79), $R_arc_out * @SinDeg(79)), ($index - 1) * 120), @Rotate(($R_arc_in * @CosDeg(79), $R_arc_in * @SinDeg(79)), ($index - 1) * 120), @Rotate(($R_arc_in * @CosDeg(65), $R_arc_in * @SinDeg(65)), ($index - 1) * 120), @Rotate(($R_arc_in * @CosDeg(51), $R_arc_in * @SinDeg(51)), ($index - 1) * 120), @Rotate(($R_arc_in * @CosDeg(37), $R_arc_in * @SinDeg(37)), ($index - 1) * 120)]
+        endsketch
+        extrude profile=#CamPlate distance=$cam_plate_thk mode=add
+
+        // Outer grip sleeve (offset 0.4 mm up from Z_cam_bot to avoid coplanar bottom/outer seams)
+        sketch name=CamRim on=@Plane(((0,0,1)), (0,0,$Z_cam_bot + 0.4), ((1,0,0)))
+            circle mode=cr centre=(0,0) radius=$R_outer
+            circle mode=cr centre=(0,0) radius=$R_cam_out_in
+        endsketch
+        extrude profile=#CamRim distance=@($Z_bezel_bot - $clr - $Z_cam_bot - 0.4) mode=add
+    endpart
+
+    // 36 knurled perimeter ribs
+    part name=Rib qty=36 material="Polycarbonate" color="#D96828"
+        .rz = @(($index - 1) * 10)
+
+        sketch name=RibProfile on=@Plane(((0,0,1)), (0,0,$Z_cam_bot + 0.8), ((1,0,0)))
+            pline closed=true pointlist=[($R_outer - 0.5, -1.2), ($R_outer + 0.8, -0.55), ($R_outer + 0.8, 0.55), ($R_outer - 0.5, 1.2)]
+        endsketch
+        extrude profile=#RibProfile distance=@($Z_bezel_bot - $clr - $Z_cam_bot - 1.2) mode=add
+    endpart
+endassembly
+
+// 3. Six overlapping stepped-lap iris blades with integral guide and pivot pins (matte PLA)
+part name=Blade qty=6 material="PLA" color="#DCDAD2"
+    .rz = @($sweep_deg + ($index - 1) * 60)
+    .translate = (($R_piv * @CosDeg(($index - 1) * 60), $R_piv * @SinDeg(($index - 1) * 60), $Z_blade_bot))
+
+    params gx_loc=@($L_g * @CosDeg($beta_0))
+    params gy_loc=@($L_g * @SinDeg($beta_0))
+    params b_pad=@($r_pin + 1.5)
+
+    // Lower tier: trailing lap shelf + guide pin pad terminating inside PivotBoss (Z = 0 to $t_tier)
+    sketch name=LowerLeaf on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+        pline closed=true pointlist=[(0.4950*$R_piv - $R_piv, 0.4950*$R_piv), (0.7101*$R_piv - $R_piv, 0.4100*$R_piv), ($gx_loc - $b_pad*0.4, $gy_loc + $b_pad*0.95), ($gx_loc + $b_pad*0.95, $gy_loc + $b_pad*0.45), (0.45*$r_boss, 0.35*$r_boss), (-0.45*$r_boss, -0.35*$r_boss), (0.7296*$R_piv - $R_piv, 0.0255*$R_piv), (0.6064*$R_piv - $R_piv, 0.1289*$R_piv), (0.5752*$R_piv - $R_piv, 0.2806*$R_piv), (0.4905*$R_piv - $R_piv, 0.4416*$R_piv)]
+    endsketch
+    extrude profile=#LowerLeaf distance=$t_tier mode=add
+
+    // Pivot boss cylinder (full blade stack height at local pivot origin)
+    sketch name=PivotBoss on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+        circle mode=cr centre=(0,0) radius=$r_boss
+    endsketch
+    extrude profile=#PivotBoss distance=$blade_stack_h mode=add
+
+    // Upper tier: contoured visible aperture leaf (Z = $t_tier + $clr to $blade_stack_h)
+    sketch name=UpperLeaf on=@Plane(((0,0,1)), (0,0,$t_tier + $clr), ((1,0,0)))
+        pline closed=true pointlist=[(0.2569*$R_piv - $R_piv, 0.6691*$R_piv), (0.4875*$R_piv - $R_piv, 0.6963*$R_piv), (0.7454*$R_piv - $R_piv, 0.5219*$R_piv), (0.8887*$R_piv - $R_piv, 0.2381*$R_piv), (0.9587*$R_piv - $R_piv, 0.0502*$R_piv), (0.8579*$R_piv - $R_piv, 0.0600*$R_piv), (0.7534*$R_piv - $R_piv, 0.2019*$R_piv), (0.5716*$R_piv - $R_piv, 0.3300*$R_piv), (0.4114*$R_piv - $R_piv, 0.4903*$R_piv), (0.2684*$R_piv - $R_piv, 0.6029*$R_piv)]
+    endsketch
+    extrude profile=#UpperLeaf distance=$t_tier mode=add
+
+    // Mid-leaf bridge web strictly inside LowerLeaf/UpperLeaf overlap (Z = $t_tier - 0.3 to $t_tier + $clr + 0.4)
+    sketch name=BridgeWeb on=@Plane(((0,0,1)), (0,0,$t_tier - 0.3), ((1,0,0)))
+        pline closed=true pointlist=[(-0.20*$R_piv, 0.14*$R_piv), (-0.18*$R_piv, 0.28*$R_piv), (-0.36*$R_piv, 0.40*$R_piv), (-0.38*$R_piv, 0.30*$R_piv)]
+    endsketch
+    extrude profile=#BridgeWeb distance=@($clr + 0.7) mode=add
+
+    // Integral downward guide pin (engages CamRing slot)
+    sketch name=GuidePin on=@Plane(((0,0,1)), (0,0,-$pin_len), ((1,0,0)))
+        circle mode=cr centre=($gx_loc, $gy_loc) radius=$r_pin
+    endsketch
+    extrude profile=#GuidePin distance=@($pin_len + 0.5) mode=add
+
+    // Integral upward pivot pin (engages Bezel socket)
+    sketch name=PivotPin on=@Plane(((0,0,1)), (0,0,$blade_stack_h - 0.5), ((1,0,0)))
+        circle mode=cr centre=(0,0) radius=$r_pin
+    endsketch
+    extrude profile=#PivotPin distance=@($pin_len + 0.5) mode=add
+endpart
+
+// 4. Snap-fit upper retaining bezel with 6 pivot sockets and 3 undercut catch pockets (PETG contrasting)
+part name=Bezel material="Polycarbonate" color="#2E5B6C"
+    sketch name=BezelProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+        pline closed=true pointlist=[($R_throat, $Z_bezel_bot), ($R_outer, $Z_bezel_bot), ($R_outer, $cup_h - 1.2), ($R_outer - 1.2, $cup_h), ($R_throat + 1.4, $cup_h), ($R_throat, $cup_h - 1.4)]
+    endsketch
+    revolve profile=#BezelProfile axis=((0,0,1)) angle=360 mode=add
+
+    params sock_r=@($r_pin + $clr)
+    params sock_d=@($pin_len + 0.6)
+
+    // 6 pivot pin sockets on underside
+    sketch name=PivotSocket1 on=@Plane(((0,0,1)), (0,0,$Z_bezel_bot - 0.2), ((1,0,0)))
+        circle mode=cr centre=($R_piv * @CosDeg(0), $R_piv * @SinDeg(0)) radius=$sock_r
+    endsketch
+    extrude profile=#PivotSocket1 distance=$sock_d mode=cut
+
+    sketch name=PivotSocket2 on=@Plane(((0,0,1)), (0,0,$Z_bezel_bot - 0.2), ((1,0,0)))
+        circle mode=cr centre=($R_piv * @CosDeg(60), $R_piv * @SinDeg(60)) radius=$sock_r
+    endsketch
+    extrude profile=#PivotSocket2 distance=$sock_d mode=cut
+
+    sketch name=PivotSocket3 on=@Plane(((0,0,1)), (0,0,$Z_bezel_bot - 0.2), ((1,0,0)))
+        circle mode=cr centre=($R_piv * @CosDeg(120), $R_piv * @SinDeg(120)) radius=$sock_r
+    endsketch
+    extrude profile=#PivotSocket3 distance=$sock_d mode=cut
+
+    sketch name=PivotSocket4 on=@Plane(((0,0,1)), (0,0,$Z_bezel_bot - 0.2), ((1,0,0)))
+        circle mode=cr centre=($R_piv * @CosDeg(180), $R_piv * @SinDeg(180)) radius=$sock_r
+    endsketch
+    extrude profile=#PivotSocket4 distance=$sock_d mode=cut
+
+    sketch name=PivotSocket5 on=@Plane(((0,0,1)), (0,0,$Z_bezel_bot - 0.2), ((1,0,0)))
+        circle mode=cr centre=($R_piv * @CosDeg(240), $R_piv * @SinDeg(240)) radius=$sock_r
+    endsketch
+    extrude profile=#PivotSocket5 distance=$sock_d mode=cut
+
+    sketch name=PivotSocket6 on=@Plane(((0,0,1)), (0,0,$Z_bezel_bot - 0.2), ((1,0,0)))
+        circle mode=cr centre=($R_piv * @CosDeg(300), $R_piv * @SinDeg(300)) radius=$sock_r
+    endsketch
+    extrude profile=#PivotSocket6 distance=$sock_d mode=cut
+
+    // 3 single-cut snap-fit catch pockets (no coplanar cut overlaps)
+    params catch_w=@($tower_w + 2 * $clr)
+    params R_catch_in=@($R_post_in - $clr)
+    params R_catch_stem=@($R_post_out + $clr)
+    params R_catch_barb=@($R_post_out + $barb_overhang + $clr)
+
+    sketch name=SnapCatch1 on=@Plane(((@SinDeg(30), -@CosDeg(30), 0)), (-0.5 * $catch_w * @SinDeg(30), 0.5 * $catch_w * @CosDeg(30), 0), ((@CosDeg(30), @SinDeg(30), 0)))
+        pline closed=true pointlist=[($R_catch_in, $Z_bezel_bot - 0.5), ($R_catch_stem, $Z_bezel_bot - 0.5), ($R_catch_stem, $Z_bezel_bot + 1.2), ($R_catch_barb, $Z_bezel_bot + 1.2), ($R_catch_barb, $Z_bezel_bot + 3.7), ($R_catch_in, $Z_bezel_bot + 3.7)]
+    endsketch
+    extrude profile=#SnapCatch1 distance=$catch_w mode=cut
+
+    sketch name=SnapCatch2 on=@Plane(((@SinDeg(150), -@CosDeg(150), 0)), (-0.5 * $catch_w * @SinDeg(150), 0.5 * $catch_w * @CosDeg(150), 0), ((@CosDeg(150), @SinDeg(150), 0)))
+        pline closed=true pointlist=[($R_catch_in, $Z_bezel_bot - 0.5), ($R_catch_stem, $Z_bezel_bot - 0.5), ($R_catch_stem, $Z_bezel_bot + 1.2), ($R_catch_barb, $Z_bezel_bot + 1.2), ($R_catch_barb, $Z_bezel_bot + 3.7), ($R_catch_in, $Z_bezel_bot + 3.7)]
+    endsketch
+    extrude profile=#SnapCatch2 distance=$catch_w mode=cut
+
+    sketch name=SnapCatch3 on=@Plane(((@SinDeg(270), -@CosDeg(270), 0)), (-0.5 * $catch_w * @SinDeg(270), 0.5 * $catch_w * @CosDeg(270), 0), ((@CosDeg(270), @SinDeg(270), 0)))
+        pline closed=true pointlist=[($R_catch_in, $Z_bezel_bot - 0.5), ($R_catch_stem, $Z_bezel_bot - 0.5), ($R_catch_stem, $Z_bezel_bot + 1.2), ($R_catch_barb, $Z_bezel_bot + 1.2), ($R_catch_barb, $Z_bezel_bot + 3.7), ($R_catch_in, $Z_bezel_bot + 3.7)]
+    endsketch
+    extrude profile=#SnapCatch3 distance=$catch_w mode=cut
+endpart
+
+// @overview Six-blade iris aperture storage cup with a knurled cam ring, stepped-lap blades, and snap-fit retaining bezel sized for desktop FDM printing.
+// @features Parametric 90 mm base, 36-rib knurled cam ring with six kinematic slots, dual-tier overlapping blades with integral guide and pivot pins, and 3-tab snap bezel.
+// @try Change sweep_deg between 0 and 42 to open or close the blades, or adjust clr between 0.25 and 0.50 mm to inspect pin and slot clearances.
+// @tags Mechanism, Iris, Organizer, Printable
+// @pres appearance target=#Model.Bezel opacity=0.28
+// @pres step name=Close mode=parallel
+// @pres rotate target=#Model.CamRing axis=((0,0,1)) center=(0,0,0) angle=-26 duration=2
+// @pres rotate target=#Model.Blade[1] axis=((0,0,1)) center=(35.70,0,0) angle=26 duration=2
+// @pres rotate target=#Model.Blade[2] axis=((0,0,1)) center=(17.85,30.917,0) angle=26 duration=2
+// @pres rotate target=#Model.Blade[3] axis=((0,0,1)) center=(-17.85,30.917,0) angle=26 duration=2
+// @pres rotate target=#Model.Blade[4] axis=((0,0,1)) center=(-35.70,0,0) angle=26 duration=2
+// @pres rotate target=#Model.Blade[5] axis=((0,0,1)) center=(-17.85,-30.917,0) angle=26 duration=2
+// @pres rotate target=#Model.Blade[6] axis=((0,0,1)) center=(17.85,-30.917,0) angle=26 duration=2
+// @pres endstep
+// @pres step name=Open mode=parallel
+// @pres rotate target=#Model.CamRing axis=((0,0,1)) center=(0,0,0) angle=42 duration=3
+// @pres rotate target=#Model.Blade[1] axis=((0,0,1)) center=(35.70,0,0) angle=-42 duration=3
+// @pres rotate target=#Model.Blade[2] axis=((0,0,1)) center=(17.85,30.917,0) angle=-42 duration=3
+// @pres rotate target=#Model.Blade[3] axis=((0,0,1)) center=(-17.85,30.917,0) angle=-42 duration=3
+// @pres rotate target=#Model.Blade[4] axis=((0,0,1)) center=(-35.70,0,0) angle=-42 duration=3
+// @pres rotate target=#Model.Blade[5] axis=((0,0,1)) center=(-17.85,-30.917,0) angle=-42 duration=3
+// @pres rotate target=#Model.Blade[6] axis=((0,0,1)) center=(17.85,-30.917,0) angle=-42 duration=3
+// @pres endstep
+// @pres step name=Return mode=parallel
+// @pres rotate target=#Model.CamRing axis=((0,0,1)) center=(0,0,0) angle=-16 duration=1.5
+// @pres rotate target=#Model.Blade[1] axis=((0,0,1)) center=(35.70,0,0) angle=16 duration=1.5
+// @pres rotate target=#Model.Blade[2] axis=((0,0,1)) center=(17.85,30.917,0) angle=16 duration=1.5
+// @pres rotate target=#Model.Blade[3] axis=((0,0,1)) center=(-17.85,30.917,0) angle=16 duration=1.5
+// @pres rotate target=#Model.Blade[4] axis=((0,0,1)) center=(-35.70,0,0) angle=16 duration=1.5
+// @pres rotate target=#Model.Blade[5] axis=((0,0,1)) center=(-17.85,-30.917,0) angle=16 duration=1.5
+// @pres rotate target=#Model.Blade[6] axis=((0,0,1)) center=(17.85,-30.917,0) angle=16 duration=1.5
+// @pres endstep
