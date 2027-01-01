@@ -1,0 +1,165 @@
+{
+  "capabilities": [
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "sourceUrl": "https://indiabuild.wiki/power-energy/precision-turbine-blade-manufacturing",
+    "source": {
+      "provider": "IndiaBUILD",
+      "id": "ib-power-energy/precision-turbine-blade-manufacturing",
+      "text": "precision turbine blade manufacturing",
+      "query": "bracket",
+      "retrievedAt": "2027-01-01T18:32:57.4120138+00:00",
+      "createdAt": null,
+      "likes": 0,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "metricsAvailable": false
+    },
+    "selection": {
+      "series": "machinery",
+      "sampleIdentity": "",
+      "sampleReason": "New single-component shrouded fir-tree turbine blade Part with multi-station twisted airfoil lofting, distinct from multi-blade rotor and turbofan stage assemblies.",
+      "name": "Parametric Shrouded Fir-Tree Turbine Blade",
+      "sourceId": "ib-power-energy/precision-turbine-blade-manufacturing",
+      "reason": "Addresses precision turbine blade geometry from IndiaBUILD while adding single-component Part and machinery-series diversity alongside the three assemblies above. IndiaBUILD entries lack engagement metrics, so selection is driven by clear geometric depth using multi-station lofted airfoils, parametric root serrations, and sketch-driven twist profiles.",
+      "cadIdea": "A single-component nickel-alloy turbine blade Part comprising a three-lobe fir-tree mounting root, an angled base platform with root fillet transitions, a twisted multi-station lofted airfoil span (95 mm blade height), and an interlocking Z-notch tip shroud with twin labyrinth seal fins. Editable formula parameters govern blade height (70 to 130 mm), root-to-tip stagger twist (18 to 35 degrees), tip chord taper ratio (0.65 to 0.85), and fir-tree serration pitch (4.5 to 6.5 mm). Illustrative airfoil and root geometry for machining-envelope and layout study only, without aerodynamic, thermal, or structural verification.",
+      "environment": "Part"
+    },
+    "hashtags": [
+      {
+        "tag": "#Aruc",
+        "sourceIds": [
+          "2138790414333489539"
+        ],
+        "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.0434335807481008
+      },
+      {
+        "tag": "#AI_Aruc",
+        "sourceIds": [
+          "2138790414333489539"
+        ],
+        "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.0434335807309965
+      },
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2138108163077361951",
+          "2138904173043388655"
+        ],
+        "lastSeen": "2027-01-01T18:32:51.676827+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0.40673664943717414
+      },
+      {
+        "tag": "#ZooMakeathon",
+        "sourceIds": [
+          "2137954712318300296"
+        ],
+        "lastSeen": "2027-01-01T18:32:51.676827+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#AI",
+        "sourceIds": [
+          "2138904173043388655"
+        ],
+        "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#BestTools",
+        "sourceIds": [
+          "2138904173043388655"
+        ],
+        "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Drafting",
+        "sourceIds": [
+          "2138904173043388655"
+        ],
+        "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Manufacturing",
+        "sourceIds": [
+          "2138904173043388655"
+        ],
+        "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      },
+      {
+        "tag": "#Simulation",
+        "sourceIds": [
+          "2138904173043388655"
+        ],
+        "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 0
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "github:samples/fcl/ib-bc4799e41f4fc9c46fbde953892a82dd.fclpart",
+    "fingerprint": "5eebd4ab707d6ef22bcfbc00d4efea4958d56083ecce79bee6de41069d5d8e2c",
+    "kind": "github",
+    "key": "ib-bc4799e41f4fc9c46fbde953892a82dd",
+    "file": "Samples/FCL/ib-bc4799e41f4fc9c46fbde953892a82dd-r002.fclpart",
+    "name": "Parametric Shrouded Fir-Tree Turbine Blade",
+    "description": "Nickel-alloy axial turbine rotor blade with fir-tree root, angled platform, twisted airfoil, and shrouded labyrinth tip.",
+    "url": "https://formulacad.com/repo/edit/github/Risersoft/formulacad-fcl/ib-bc4799e41f4fc9c46fbde953892a82dd",
+    "imageUrl": "https://raw.githubusercontent.com/Risersoft/formulacad-fcl/28b55602ad3a2f5bd40e8ff431c240cd5a20e00a/Samples/FCL/.formulacad/ib-bc4799e41f4fc9c46fbde953892a82dd-r002.fclpart/thumb.png"
+  },
+  "version": 1,
+  "id": "post-3df13ed38c124890bf025f5d0e197769",
+  "revision": 1,
+  "sourceId": "ib-power-energy/precision-turbine-blade-manufacturing",
+  "text": "Exploring turbine blade machining envelopes? Adjust stagger twist, tip taper, and fir-tree pitch on this illustrative lofted airfoil and shrouded tip. Explore the live model! #FormulaCAD #CAD #Manufacturing https://formulacad.com/repo/edit/github/Risersoft/formulacad-fcl/ib-bc4799e41f4fc9c46fbde953892a82dd https://indiabuild.wiki/power-energy/precision-turbine-blade-manufacturing",
+  "notes": "Existing published sample; review contextual copy and media. Gallery selection.",
+  "sample": {
+    "env": null,
+    "name": "Parametric Shrouded Fir-Tree Turbine Blade",
+    "description": "Nickel-alloy axial turbine rotor blade with fir-tree root, angled platform, twisted airfoil, and shrouded labyrinth tip.",
+    "markdown": null,
+    "file": "Samples/FCL/ib-bc4799e41f4fc9c46fbde953892a82dd-r002.fclpart",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "video": "Samples/FCL/.formulacad/ib-bc4799e41f4fc9c46fbde953892a82dd-r002.fclpart/video.mp4",
+  "images": [
+    "tweets/post-3df13ed38c124890bf025f5d0e197769/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/post-3df13ed38c124890bf025f5d0e197769/revisions/001/images/01.png": "e6d6312f56eb57074cd1043d9aa1e360367df17eb724394b6164c2a5da8662b8",
+    "Samples/FCL/.formulacad/ib-bc4799e41f4fc9c46fbde953892a82dd-r002.fclpart/video.mp4": "2023ff67febe315f8d11730834bc0324424e8c8c70df6fa7dece00b95aeee81d"
+  },
+  "createdAt": "2027-01-01T22:32:15.7387268+00:00"
+}
