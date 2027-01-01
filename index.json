@@ -5528,8 +5528,16 @@
       "images": [
         "Samples/FCL/.formulacad/bw-15aa0ebfca2e55995dfeb5043fedb8b2-r001.fclasm/thumb.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/bw-15aa0ebfca2e55995dfeb5043fedb8b2-r001.fclasm/video.mp4",
+          "presentation": "Samples/FCL/bw-15aa0ebfca2e55995dfeb5043fedb8b2-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2027-01-01T21:17:58.0894941+00:00",
+          "duration": 6
+        }
+      ],
       "presentation": "Samples/FCL/bw-15aa0ebfca2e55995dfeb5043fedb8b2-r001.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Hardwood Kalimba Assembly",
       "description": "Seventeen graduated steel tines span a walnut body with a circular sound hole. Vary the tine count, length and body dimensions, then watch the middle and outer keys move above the maple saddle.",
