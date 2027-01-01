@@ -5458,6 +5458,40 @@
       "sortOrder": null,
       "series": "process",
       "featureOrder": null
+    },
+    "ib-bc4799e41f4fc9c46fbde953892a82dd": {
+      "images": [
+        "Samples/FCL/.formulacad/ib-bc4799e41f4fc9c46fbde953892a82dd-r002.fclpart/thumb.png",
+        "Samples/FCL/.formulacad/ib-bc4799e41f4fc9c46fbde953892a82dd-r002.fclpart/view-2.png"
+      ],
+      "videoPending": true,
+      "env": "Part",
+      "name": "Parametric Shrouded Fir-Tree Turbine Blade",
+      "description": "Nickel-alloy axial turbine rotor blade with fir-tree root, angled platform, twisted airfoil, and shrouded labyrinth tip.",
+      "markdown": null,
+      "file": "Samples/FCL/ib-bc4799e41f4fc9c46fbde953892a82dd-r002.fclpart",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/ib-bc4799e41f4fc9c46fbde953892a82dd-r002.fclpart/thumb.png",
+      "doc": null,
+      "tags": [
+        "Aerospace",
+        "Turbine Blade",
+        "Airfoil",
+        "Fir-Tree Root"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2027-01-01T19:04:43.1820567+00:00",
+      "sortOrder": null,
+      "series": "machinery",
+      "featureOrder": null
     }
   }
 }

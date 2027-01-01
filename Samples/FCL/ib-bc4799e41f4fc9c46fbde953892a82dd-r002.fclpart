@@ -1,0 +1,296 @@
+#Env Part
+// @overview Nickel-alloy axial turbine rotor blade with fir-tree root, angled platform, twisted airfoil, and shrouded labyrinth tip.
+// @features Three-lobe fir-tree mounting root, 5-degree skewed base platform with root fillet flare, twisted lofted airfoil, and Z-notch tip shroud with twin knife-edge seal fins.
+// @try Change stagger_twist from 26 to 35 deg or tip_taper_ratio from 0.75 to 0.65 to twist and taper the airfoil span, or adjust serration_pitch between 4.5 and 6.5 mm.
+// @tags Aerospace, Turbine Blade, Airfoil, Fir-Tree Root
+
+param blade_height:number=95 input=true name="Blade Height" group="Airfoil" unit="mm" min=70 max=130 step=1 notes="Radial airfoil span from platform deck to tip shroud"
+param stagger_twist:number=26 input=true name="Root-to-Tip Stagger Twist" group="Airfoil" unit="deg" min=18 max=35 step=1 notes="Total twist angle from root section to tip section"
+param tip_taper_ratio:number=0.75 input=true name="Tip Chord Taper Ratio" group="Airfoil" min=0.65 max=0.85 step=0.05 notes="Ratio of tip airfoil chord to root airfoil chord"
+param serration_pitch:number=5.5 input=true name="Fir-Tree Serration Pitch" group="Root" unit="mm" min=4.5 max=6.5 step=0.25 notes="Radial pitch between fir-tree mounting lobes"
+
+params c_root=44, t_root=7.0, cam_root=4.8, root_stagger=20
+params plat_len=58, plat_wid=32, plat_thk=9, plat_tilt=5, plat_skew=20
+params root_len=44, root_x_off=2.0, p=$serration_pitch
+params shroud_thk=4.5, shroud_pitch=37
+
+params z0=-2.0, c0=@($c_root + 6.0), t0=@($t_root + 6.0), cam0=$cam_root, ang0=$root_stagger
+params cs0=@CosDeg($ang0), sn0=@SinDeg($ang0)
+
+params z1=2.0, c1=@($c_root + 2.0), t1=@($t_root + 2.0), cam1=$cam_root, ang1=$root_stagger
+params cs1=@CosDeg($ang1), sn1=@SinDeg($ang1)
+
+params f2=0.07
+params z2=7.0, c2=@($c_root*(1 - $f2*(1 - $tip_taper_ratio)) + 0.1), t2=@($t_root*(1 - $f2*0.35) + 0.1), cam2=@($cam_root*(1 - $f2*0.35)), ang2=@($root_stagger + $f2*$stagger_twist)
+params cs2=@CosDeg($ang2), sn2=@SinDeg($ang2)
+
+params f3=0.30
+params z3=@($f3*$blade_height), c3=@($c_root*(1 - $f3*(1 - $tip_taper_ratio))), t3=@($t_root*(1 - $f3*0.35)), cam3=@($cam_root*(1 - $f3*0.35)), ang3=@($root_stagger + $f3*$stagger_twist)
+params cs3=@CosDeg($ang3), sn3=@SinDeg($ang3)
+
+params f4=0.65
+params z4=@($f4*$blade_height), c4=@($c_root*(1 - $f4*(1 - $tip_taper_ratio))), t4=@($t_root*(1 - $f4*0.35)), cam4=@($cam_root*(1 - $f4*0.35)), ang4=@($root_stagger + $f4*$stagger_twist)
+params cs4=@CosDeg($ang4), sn4=@SinDeg($ang4)
+
+params z5=@($blade_height + 1.0), c5=@($c_root*$tip_taper_ratio), t5=@($t_root*0.65), cam5=@($cam_root*0.65), ang5=@($root_stagger + $stagger_twist)
+params cs5=@CosDeg($ang5), sn5=@SinDeg($ang5)
+
+curve name=sec0
+  spline
+    pointlist=[
+      ($c0*(-0.4000)*$cs0, $c0*(-0.4000)*$sn0, $z0),
+      ($c0*(-0.3619)*$cs0 - ($t0*0.2514 + $cam0*0.1466)*$sn0, $c0*(-0.3619)*$sn0 + ($t0*0.2514 + $cam0*0.1466)*$cs0, $z0),
+      ($c0*(-0.2536)*$cs0 - ($t0*0.4281 + $cam0*0.5000)*$sn0, $c0*(-0.2536)*$sn0 + ($t0*0.4281 + $cam0*0.5000)*$cs0, $z0),
+      ($c0*(-0.0913)*$cs0 - ($t0*0.4881 + $cam0*0.8536)*$sn0, $c0*(-0.0913)*$sn0 + ($t0*0.4881 + $cam0*0.8536)*$cs0, $z0),
+      ($c0*(0.1000)*$cs0 - ($t0*0.4375 + $cam0*1.0000)*$sn0, $c0*(0.1000)*$sn0 + ($t0*0.4375 + $cam0*1.0000)*$cs0, $z0),
+      ($c0*(0.2913)*$cs0 - ($t0*0.3203 + $cam0*0.8536)*$sn0, $c0*(0.2913)*$sn0 + ($t0*0.3203 + $cam0*0.8536)*$cs0, $z0),
+      ($c0*(0.4536)*$cs0 - ($t0*0.1906 + $cam0*0.5000)*$sn0, $c0*(0.4536)*$sn0 + ($t0*0.1906 + $cam0*0.5000)*$cs0, $z0),
+      ($c0*(0.5619)*$cs0 - ($t0*0.0835 + $cam0*0.1466)*$sn0, $c0*(0.5619)*$sn0 + ($t0*0.0835 + $cam0*0.1466)*$cs0, $z0),
+      ($c0*(0.6000)*$cs0, $c0*(0.6000)*$sn0, $z0),
+      ($c0*(0.5619)*$cs0 - ($t0*(-0.0835) + $cam0*0.1466)*$sn0, $c0*(0.5619)*$sn0 + ($t0*(-0.0835) + $cam0*0.1466)*$cs0, $z0),
+      ($c0*(0.4536)*$cs0 - ($t0*(-0.1906) + $cam0*0.5000)*$sn0, $c0*(0.4536)*$sn0 + ($t0*(-0.1906) + $cam0*0.5000)*$cs0, $z0),
+      ($c0*(0.2913)*$cs0 - ($t0*(-0.3203) + $cam0*0.8536)*$sn0, $c0*(0.2913)*$sn0 + ($t0*(-0.3203) + $cam0*0.8536)*$cs0, $z0),
+      ($c0*(0.1000)*$cs0 - ($t0*(-0.4375) + $cam0*1.0000)*$sn0, $c0*(0.1000)*$sn0 + ($t0*(-0.4375) + $cam0*1.0000)*$cs0, $z0),
+      ($c0*(-0.0913)*$cs0 - ($t0*(-0.4881) + $cam0*0.8536)*$sn0, $c0*(-0.0913)*$sn0 + ($t0*(-0.4881) + $cam0*0.8536)*$cs0, $z0),
+      ($c0*(-0.2536)*$cs0 - ($t0*(-0.4281) + $cam0*0.5000)*$sn0, $c0*(-0.2536)*$sn0 + ($t0*(-0.4281) + $cam0*0.5000)*$cs0, $z0),
+      ($c0*(-0.3619)*$cs0 - ($t0*(-0.2514) + $cam0*0.1466)*$sn0, $c0*(-0.3619)*$sn0 + ($t0*(-0.2514) + $cam0*0.1466)*$cs0, $z0),
+      ($c0*(-0.4000)*$cs0, $c0*(-0.4000)*$sn0, $z0)
+    ]
+endcurve
+
+curve name=sec1
+  spline
+    pointlist=[
+      ($c1*(-0.4000)*$cs1, $c1*(-0.4000)*$sn1, $z1),
+      ($c1*(-0.3619)*$cs1 - ($t1*0.2514 + $cam1*0.1466)*$sn1, $c1*(-0.3619)*$sn1 + ($t1*0.2514 + $cam1*0.1466)*$cs1, $z1),
+      ($c1*(-0.2536)*$cs1 - ($t1*0.4281 + $cam1*0.5000)*$sn1, $c1*(-0.2536)*$sn1 + ($t1*0.4281 + $cam1*0.5000)*$cs1, $z1),
+      ($c1*(-0.0913)*$cs1 - ($t1*0.4881 + $cam1*0.8536)*$sn1, $c1*(-0.0913)*$sn1 + ($t1*0.4881 + $cam1*0.8536)*$cs1, $z1),
+      ($c1*(0.1000)*$cs1 - ($t1*0.4375 + $cam1*1.0000)*$sn1, $c1*(0.1000)*$sn1 + ($t1*0.4375 + $cam1*1.0000)*$cs1, $z1),
+      ($c1*(0.2913)*$cs1 - ($t1*0.3203 + $cam1*0.8536)*$sn1, $c1*(0.2913)*$sn1 + ($t1*0.3203 + $cam1*0.8536)*$cs1, $z1),
+      ($c1*(0.4536)*$cs1 - ($t1*0.1906 + $cam1*0.5000)*$sn1, $c1*(0.4536)*$sn1 + ($t1*0.1906 + $cam1*0.5000)*$cs1, $z1),
+      ($c1*(0.5619)*$cs1 - ($t1*0.0835 + $cam1*0.1466)*$sn1, $c1*(0.5619)*$sn1 + ($t1*0.0835 + $cam1*0.1466)*$cs1, $z1),
+      ($c1*(0.6000)*$cs1, $c1*(0.6000)*$sn1, $z1),
+      ($c1*(0.5619)*$cs1 - ($t1*(-0.0835) + $cam1*0.1466)*$sn1, $c1*(0.5619)*$sn1 + ($t1*(-0.0835) + $cam1*0.1466)*$cs1, $z1),
+      ($c1*(0.4536)*$cs1 - ($t1*(-0.1906) + $cam1*0.5000)*$sn1, $c1*(0.4536)*$sn1 + ($t1*(-0.1906) + $cam1*0.5000)*$cs1, $z1),
+      ($c1*(0.2913)*$cs1 - ($t1*(-0.3203) + $cam1*0.8536)*$sn1, $c1*(0.2913)*$sn1 + ($t1*(-0.3203) + $cam1*0.8536)*$cs1, $z1),
+      ($c1*(0.1000)*$cs1 - ($t1*(-0.4375) + $cam1*1.0000)*$sn1, $c1*(0.1000)*$sn1 + ($t1*(-0.4375) + $cam1*1.0000)*$cs1, $z1),
+      ($c1*(-0.0913)*$cs1 - ($t1*(-0.4881) + $cam1*0.8536)*$sn1, $c1*(-0.0913)*$sn1 + ($t1*(-0.4881) + $cam1*0.8536)*$cs1, $z1),
+      ($c1*(-0.2536)*$cs1 - ($t1*(-0.4281) + $cam1*0.5000)*$sn1, $c1*(-0.2536)*$sn1 + ($t1*(-0.4281) + $cam1*0.5000)*$cs1, $z1),
+      ($c1*(-0.3619)*$cs1 - ($t1*(-0.2514) + $cam1*0.1466)*$sn1, $c1*(-0.3619)*$sn1 + ($t1*(-0.2514) + $cam1*0.1466)*$cs1, $z1),
+      ($c1*(-0.4000)*$cs1, $c1*(-0.4000)*$sn1, $z1)
+    ]
+endcurve
+
+curve name=sec2
+  spline
+    pointlist=[
+      ($c2*(-0.4000)*$cs2, $c2*(-0.4000)*$sn2, $z2),
+      ($c2*(-0.3619)*$cs2 - ($t2*0.2514 + $cam2*0.1466)*$sn2, $c2*(-0.3619)*$sn2 + ($t2*0.2514 + $cam2*0.1466)*$cs2, $z2),
+      ($c2*(-0.2536)*$cs2 - ($t2*0.4281 + $cam2*0.5000)*$sn2, $c2*(-0.2536)*$sn2 + ($t2*0.4281 + $cam2*0.5000)*$cs2, $z2),
+      ($c2*(-0.0913)*$cs2 - ($t2*0.4881 + $cam2*0.8536)*$sn2, $c2*(-0.0913)*$sn2 + ($t2*0.4881 + $cam2*0.8536)*$cs2, $z2),
+      ($c2*(0.1000)*$cs2 - ($t2*0.4375 + $cam2*1.0000)*$sn2, $c2*(0.1000)*$sn2 + ($t2*0.4375 + $cam2*1.0000)*$cs2, $z2),
+      ($c2*(0.2913)*$cs2 - ($t2*0.3203 + $cam2*0.8536)*$sn2, $c2*(0.2913)*$sn2 + ($t2*0.3203 + $cam2*0.8536)*$cs2, $z2),
+      ($c2*(0.4536)*$cs2 - ($t2*0.1906 + $cam2*0.5000)*$sn2, $c2*(0.4536)*$sn2 + ($t2*0.1906 + $cam2*0.5000)*$cs2, $z2),
+      ($c2*(0.5619)*$cs2 - ($t2*0.0835 + $cam2*0.1466)*$sn2, $c2*(0.5619)*$sn2 + ($t2*0.0835 + $cam2*0.1466)*$cs2, $z2),
+      ($c2*(0.6000)*$cs2, $c2*(0.6000)*$sn2, $z2),
+      ($c2*(0.5619)*$cs2 - ($t2*(-0.0835) + $cam2*0.1466)*$sn2, $c2*(0.5619)*$sn2 + ($t2*(-0.0835) + $cam2*0.1466)*$cs2, $z2),
+      ($c2*(0.4536)*$cs2 - ($t2*(-0.1906) + $cam2*0.5000)*$sn2, $c2*(0.4536)*$sn2 + ($t2*(-0.1906) + $cam2*0.5000)*$cs2, $z2),
+      ($c2*(0.2913)*$cs2 - ($t2*(-0.3203) + $cam2*0.8536)*$sn2, $c2*(0.2913)*$sn2 + ($t2*(-0.3203) + $cam2*0.8536)*$cs2, $z2),
+      ($c2*(0.1000)*$cs2 - ($t2*(-0.4375) + $cam2*1.0000)*$sn2, $c2*(0.1000)*$sn2 + ($t2*(-0.4375) + $cam2*1.0000)*$cs2, $z2),
+      ($c2*(-0.0913)*$cs2 - ($t2*(-0.4881) + $cam2*0.8536)*$sn2, $c2*(-0.0913)*$sn2 + ($t2*(-0.4881) + $cam2*0.8536)*$cs2, $z2),
+      ($c2*(-0.2536)*$cs2 - ($t2*(-0.4281) + $cam2*0.5000)*$sn2, $c2*(-0.2536)*$sn2 + ($t2*(-0.4281) + $cam2*0.5000)*$cs2, $z2),
+      ($c2*(-0.3619)*$cs2 - ($t2*(-0.2514) + $cam2*0.1466)*$sn2, $c2*(-0.3619)*$sn2 + ($t2*(-0.2514) + $cam2*0.1466)*$cs2, $z2),
+      ($c2*(-0.4000)*$cs2, $c2*(-0.4000)*$sn2, $z2)
+    ]
+endcurve
+
+curve name=sec3
+  spline
+    pointlist=[
+      ($c3*(-0.4000)*$cs3, $c3*(-0.4000)*$sn3, $z3),
+      ($c3*(-0.3619)*$cs3 - ($t3*0.2514 + $cam3*0.1466)*$sn3, $c3*(-0.3619)*$sn3 + ($t3*0.2514 + $cam3*0.1466)*$cs3, $z3),
+      ($c3*(-0.2536)*$cs3 - ($t3*0.4281 + $cam3*0.5000)*$sn3, $c3*(-0.2536)*$sn3 + ($t3*0.4281 + $cam3*0.5000)*$cs3, $z3),
+      ($c3*(-0.0913)*$cs3 - ($t3*0.4881 + $cam3*0.8536)*$sn3, $c3*(-0.0913)*$sn3 + ($t3*0.4881 + $cam3*0.8536)*$cs3, $z3),
+      ($c3*(0.1000)*$cs3 - ($t3*0.4375 + $cam3*1.0000)*$sn3, $c3*(0.1000)*$sn3 + ($t3*0.4375 + $cam3*1.0000)*$cs3, $z3),
+      ($c3*(0.2913)*$cs3 - ($t3*0.3203 + $cam3*0.8536)*$sn3, $c3*(0.2913)*$sn3 + ($t3*0.3203 + $cam3*0.8536)*$cs3, $z3),
+      ($c3*(0.4536)*$cs3 - ($t3*0.1906 + $cam3*0.5000)*$sn3, $c3*(0.4536)*$sn3 + ($t3*0.1906 + $cam3*0.5000)*$cs3, $z3),
+      ($c3*(0.5619)*$cs3 - ($t3*0.0835 + $cam3*0.1466)*$sn3, $c3*(0.5619)*$sn3 + ($t3*0.0835 + $cam3*0.1466)*$cs3, $z3),
+      ($c3*(0.6000)*$cs3, $c3*(0.6000)*$sn3, $z3),
+      ($c3*(0.5619)*$cs3 - ($t3*(-0.0835) + $cam3*0.1466)*$sn3, $c3*(0.5619)*$sn3 + ($t3*(-0.0835) + $cam3*0.1466)*$cs3, $z3),
+      ($c3*(0.4536)*$cs3 - ($t3*(-0.1906) + $cam3*0.5000)*$sn3, $c3*(0.4536)*$sn3 + ($t3*(-0.1906) + $cam3*0.5000)*$cs3, $z3),
+      ($c3*(0.2913)*$cs3 - ($t3*(-0.3203) + $cam3*0.8536)*$sn3, $c3*(0.2913)*$sn3 + ($t3*(-0.3203) + $cam3*0.8536)*$cs3, $z3),
+      ($c3*(0.1000)*$cs3 - ($t3*(-0.4375) + $cam3*1.0000)*$sn3, $c3*(0.1000)*$sn3 + ($t3*(-0.4375) + $cam3*1.0000)*$cs3, $z3),
+      ($c3*(-0.0913)*$cs3 - ($t3*(-0.4881) + $cam3*0.8536)*$sn3, $c3*(-0.0913)*$sn3 + ($t3*(-0.4881) + $cam3*0.8536)*$cs3, $z3),
+      ($c3*(-0.2536)*$cs3 - ($t3*(-0.4281) + $cam3*0.5000)*$sn3, $c3*(-0.2536)*$sn3 + ($t3*(-0.4281) + $cam3*0.5000)*$cs3, $z3),
+      ($c3*(-0.3619)*$cs3 - ($t3*(-0.2514) + $cam3*0.1466)*$sn3, $c3*(-0.3619)*$sn3 + ($t3*(-0.2514) + $cam3*0.1466)*$cs3, $z3),
+      ($c3*(-0.4000)*$cs3, $c3*(-0.4000)*$sn3, $z3)
+    ]
+endcurve
+
+curve name=sec4
+  spline
+    pointlist=[
+      ($c4*(-0.4000)*$cs4, $c4*(-0.4000)*$sn4, $z4),
+      ($c4*(-0.3619)*$cs4 - ($t4*0.2514 + $cam4*0.1466)*$sn4, $c4*(-0.3619)*$sn4 + ($t4*0.2514 + $cam4*0.1466)*$cs4, $z4),
+      ($c4*(-0.2536)*$cs4 - ($t4*0.4281 + $cam4*0.5000)*$sn4, $c4*(-0.2536)*$sn4 + ($t4*0.4281 + $cam4*0.5000)*$cs4, $z4),
+      ($c4*(-0.0913)*$cs4 - ($t4*0.4881 + $cam4*0.8536)*$sn4, $c4*(-0.0913)*$sn4 + ($t4*0.4881 + $cam4*0.8536)*$cs4, $z4),
+      ($c4*(0.1000)*$cs4 - ($t4*0.4375 + $cam4*1.0000)*$sn4, $c4*(0.1000)*$sn4 + ($t4*0.4375 + $cam4*1.0000)*$cs4, $z4),
+      ($c4*(0.2913)*$cs4 - ($t4*0.3203 + $cam4*0.8536)*$sn4, $c4*(0.2913)*$sn4 + ($t4*0.3203 + $cam4*0.8536)*$cs4, $z4),
+      ($c4*(0.4536)*$cs4 - ($t4*0.1906 + $cam4*0.5000)*$sn4, $c4*(0.4536)*$sn4 + ($t4*0.1906 + $cam4*0.5000)*$cs4, $z4),
+      ($c4*(0.5619)*$cs4 - ($t4*0.0835 + $cam4*0.1466)*$sn4, $c4*(0.5619)*$sn4 + ($t4*0.0835 + $cam4*0.1466)*$cs4, $z4),
+      ($c4*(0.6000)*$cs4, $c4*(0.6000)*$sn4, $z4),
+      ($c4*(0.5619)*$cs4 - ($t4*(-0.0835) + $cam4*0.1466)*$sn4, $c4*(0.5619)*$sn4 + ($t4*(-0.0835) + $cam4*0.1466)*$cs4, $z4),
+      ($c4*(0.4536)*$cs4 - ($t4*(-0.1906) + $cam4*0.5000)*$sn4, $c4*(0.4536)*$sn4 + ($t4*(-0.1906) + $cam4*0.5000)*$cs4, $z4),
+      ($c4*(0.2913)*$cs4 - ($t4*(-0.3203) + $cam4*0.8536)*$sn4, $c4*(0.2913)*$sn4 + ($t4*(-0.3203) + $cam4*0.8536)*$cs4, $z4),
+      ($c4*(0.1000)*$cs4 - ($t4*(-0.4375) + $cam4*1.0000)*$sn4, $c4*(0.1000)*$sn4 + ($t4*(-0.4375) + $cam4*1.0000)*$cs4, $z4),
+      ($c4*(-0.0913)*$cs4 - ($t4*(-0.4881) + $cam4*0.8536)*$sn4, $c4*(-0.0913)*$sn4 + ($t4*(-0.4881) + $cam4*0.8536)*$cs4, $z4),
+      ($c4*(-0.2536)*$cs4 - ($t4*(-0.4281) + $cam4*0.5000)*$sn4, $c4*(-0.2536)*$sn4 + ($t4*(-0.4281) + $cam4*0.5000)*$cs4, $z4),
+      ($c4*(-0.3619)*$cs4 - ($t4*(-0.2514) + $cam4*0.1466)*$sn4, $c4*(-0.3619)*$sn4 + ($t4*(-0.2514) + $cam4*0.1466)*$cs4, $z4),
+      ($c4*(-0.4000)*$cs4, $c4*(-0.4000)*$sn4, $z4)
+    ]
+endcurve
+
+curve name=sec5
+  spline
+    pointlist=[
+      ($c5*(-0.4000)*$cs5, $c5*(-0.4000)*$sn5, $z5),
+      ($c5*(-0.3619)*$cs5 - ($t5*0.2514 + $cam5*0.1466)*$sn5, $c5*(-0.3619)*$sn5 + ($t5*0.2514 + $cam5*0.1466)*$cs5, $z5),
+      ($c5*(-0.2536)*$cs5 - ($t5*0.4281 + $cam5*0.5000)*$sn5, $c5*(-0.2536)*$sn5 + ($t5*0.4281 + $cam5*0.5000)*$cs5, $z5),
+      ($c5*(-0.0913)*$cs5 - ($t5*0.4881 + $cam5*0.8536)*$sn5, $c5*(-0.0913)*$sn5 + ($t5*0.4881 + $cam5*0.8536)*$cs5, $z5),
+      ($c5*(0.1000)*$cs5 - ($t5*0.4375 + $cam5*1.0000)*$sn5, $c5*(0.1000)*$sn5 + ($t5*0.4375 + $cam5*1.0000)*$cs5, $z5),
+      ($c5*(0.2913)*$cs5 - ($t5*0.3203 + $cam5*0.8536)*$sn5, $c5*(0.2913)*$sn5 + ($t5*0.3203 + $cam5*0.8536)*$cs5, $z5),
+      ($c5*(0.4536)*$cs5 - ($t5*0.1906 + $cam5*0.5000)*$sn5, $c5*(0.4536)*$sn5 + ($t5*0.1906 + $cam5*0.5000)*$cs5, $z5),
+      ($c5*(0.5619)*$cs5 - ($t5*0.0835 + $cam5*0.1466)*$sn5, $c5*(0.5619)*$sn5 + ($t5*0.0835 + $cam5*0.1466)*$cs5, $z5),
+      ($c5*(0.6000)*$cs5, $c5*(0.6000)*$sn5, $z5),
+      ($c5*(0.5619)*$cs5 - ($t5*(-0.0835) + $cam5*0.1466)*$sn5, $c5*(0.5619)*$sn5 + ($t5*(-0.0835) + $cam5*0.1466)*$cs5, $z5),
+      ($c5*(0.4536)*$cs5 - ($t5*(-0.1906) + $cam5*0.5000)*$sn5, $c5*(0.4536)*$sn5 + ($t5*(-0.1906) + $cam5*0.5000)*$cs5, $z5),
+      ($c5*(0.2913)*$cs5 - ($t5*(-0.3203) + $cam5*0.8536)*$sn5, $c5*(0.2913)*$sn5 + ($t5*(-0.3203) + $cam5*0.8536)*$cs5, $z5),
+      ($c5*(0.1000)*$cs5 - ($t5*(-0.4375) + $cam5*1.0000)*$sn5, $c5*(0.1000)*$sn5 + ($t5*(-0.4375) + $cam5*1.0000)*$cs5, $z5),
+      ($c5*(-0.0913)*$cs5 - ($t5*(-0.4881) + $cam5*0.8536)*$sn5, $c5*(-0.0913)*$sn5 + ($t5*(-0.4881) + $cam5*0.8536)*$cs5, $z5),
+      ($c5*(-0.2536)*$cs5 - ($t5*(-0.4281) + $cam5*0.5000)*$sn5, $c5*(-0.2536)*$sn5 + ($t5*(-0.4281) + $cam5*0.5000)*$cs5, $z5),
+      ($c5*(-0.3619)*$cs5 - ($t5*(-0.2514) + $cam5*0.1466)*$sn5, $c5*(-0.3619)*$sn5 + ($t5*(-0.2514) + $cam5*0.1466)*$cs5, $z5),
+      ($c5*(-0.4000)*$cs5, $c5*(-0.4000)*$sn5, $z5)
+    ]
+endcurve
+
+loft name=Airfoil sections=[#sec0,#sec1,#sec2,#sec3,#sec4,#sec5] solid=true material="Platinum" color="#C8CDD4"
+
+params skew_dx=@($plat_wid/2 * @TanDeg($plat_skew)), uc=2.0, vc=1.0, uh=@($plat_len/2), vh=@($plat_wid/2), cb=3.0
+
+sketch name=PlatformSketch on=@Plane(((-@SinDeg($plat_tilt), 0, @CosDeg($plat_tilt))), (0, 0, -$plat_thk), ((@CosDeg($plat_tilt), 0, @SinDeg($plat_tilt))))
+  pline
+    closed=true
+    pointlist=[
+      ($uc - $uh - $skew_dx + $cb, $vc - $vh),
+      ($uc + $uh - $skew_dx - $cb, $vc - $vh),
+      ($uc + $uh - $skew_dx + $cb*0.36, $vc - $vh + $cb),
+      ($uc + $uh + $skew_dx - $cb*0.36, $vc + $vh - $cb),
+      ($uc + $uh + $skew_dx - $cb, $vc + $vh),
+      ($uc - $uh + $skew_dx + $cb, $vc + $vh),
+      ($uc - $uh + $skew_dx - $cb*0.36, $vc + $vh - $cb),
+      ($uc - $uh - $skew_dx + $cb*0.36, $vc - $vh + $cb)
+    ]
+endsketch
+
+extrude name=Platform profile=#PlatformSketch distance=$plat_thk mode=add material="StainlessSteel" color="#B5BCC4"
+
+params v1=-4.5, v2=@(-4.5 - $p), v3=@(-4.5 - 2*$p), vb=@(-4.5 - 3*$p)
+params uv1=@(1.30*$p), up1=@(1.85*$p), uv2=@(1.05*$p), up2=@(1.60*$p), uv3=@(0.80*$p), up3=@(1.35*$p), uvb=@(0.60*$p)
+
+sketch name=FirTreeSketch on=@Plane(((1, 0, 0)), (-$root_len/2 + $root_x_off, 0, -$plat_thk), ((0, 1, 0)))
+  pline
+    closed=true
+    pointlist=[
+      ($p*1.95, 3.5),
+      ($p*1.65, 0.0),
+      ($p*1.42, -2.5),
+      ($uv1, $v1),
+      ($uv1 + 0.08*$p, $v1 - 0.12*$p),
+      ($up1 - 0.12*$p, $v1 - 0.36*$p),
+      ($up1, $v1 - 0.50*$p),
+      ($up1 - 0.12*$p, $v1 - 0.64*$p),
+      ($uv2 + 0.08*$p, $v1 - 0.88*$p),
+      ($uv2, $v2),
+      ($uv2 + 0.08*$p, $v2 - 0.12*$p),
+      ($up2 - 0.12*$p, $v2 - 0.36*$p),
+      ($up2, $v2 - 0.50*$p),
+      ($up2 - 0.12*$p, $v2 - 0.64*$p),
+      ($uv3 + 0.08*$p, $v2 - 0.88*$p),
+      ($uv3, $v3),
+      ($uv3 + 0.08*$p, $v3 - 0.12*$p),
+      ($up3 - 0.12*$p, $v3 - 0.36*$p),
+      ($up3, $v3 - 0.50*$p),
+      ($up3 - 0.12*$p, $v3 - 0.64*$p),
+      ($uvb + 0.08*$p, $v3 - 0.88*$p),
+      ($uvb, $vb),
+      ($uvb - 0.12*$p, $vb - 1.4),
+      (-($uvb - 0.12*$p), $vb - 1.4),
+      (-$uvb, $vb),
+      (-($uvb + 0.08*$p), $v3 - 0.88*$p),
+      (-($up3 - 0.12*$p), $v3 - 0.64*$p),
+      (-$up3, $v3 - 0.50*$p),
+      (-($up3 - 0.12*$p), $v3 - 0.36*$p),
+      (-($uv3 + 0.08*$p), $v3 - 0.12*$p),
+      (-$uv3, $v3),
+      (-($uv3 + 0.08*$p), $v2 - 0.88*$p),
+      (-($up2 - 0.12*$p), $v2 - 0.64*$p),
+      (-$up2, $v2 - 0.50*$p),
+      (-($up2 - 0.12*$p), $v2 - 0.36*$p),
+      (-($uv2 + 0.08*$p), $v2 - 0.12*$p),
+      (-$uv2, $v2),
+      (-($uv2 + 0.08*$p), $v1 - 0.88*$p),
+      (-($up1 - 0.12*$p), $v1 - 0.64*$p),
+      (-$up1, $v1 - 0.50*$p),
+      (-($up1 - 0.12*$p), $v1 - 0.36*$p),
+      (-($uv1 + 0.08*$p), $v1 - 0.12*$p),
+      (-$uv1, $v1),
+      (-$p*1.42, -2.5),
+      (-$p*1.65, 0.0),
+      (-$p*1.95, 3.5)
+    ]
+endsketch
+
+extrude name=FirTreeRoot profile=#FirTreeSketch distance=$root_len mode=add material="Steel" color="#7D8793"
+
+sketch name=ShroudSketch on=@Plane(((0, 0, 1)), (0, 0, $blade_height - 1.5), ((1, 0, 0)))
+  pline
+    closed=true
+    pointlist=[
+      (-18, -17.5),
+      (1, -17.5),
+      (-3, -12.5),
+      (25, -12.5),
+      (25, 24.5),
+      (-3, 24.5),
+      (1, 19.5),
+      (-18, 19.5)
+    ]
+endsketch
+
+extrude name=TipShroud profile=#ShroudSketch distance=$shroud_thk mode=add material="StainlessSteel" color="#B0B8C2"
+
+sketch name=FinFrontSketch on=@Plane(((0, -1, 0)), (-10, 19.5, $blade_height + $shroud_thk - 1.5), ((1, 0, 0)))
+  pline
+    closed=true
+    pointlist=[
+      (-1.2, -0.8),
+      (1.2, -0.8),
+      (0.35, 3.5),
+      (-0.35, 3.5)
+    ]
+endsketch
+
+extrude name=SealFinFront profile=#FinFrontSketch distance=$shroud_pitch mode=add material="Chrome" color="#DDE2E8"
+
+sketch name=FinAftSketch on=@Plane(((0, -1, 0)), (14, 24.5, $blade_height + $shroud_thk - 1.5), ((1, 0, 0)))
+  pline
+    closed=true
+    pointlist=[
+      (-1.2, -0.8),
+      (1.2, -0.8),
+      (0.35, 3.5),
+      (-0.35, 3.5)
+    ]
+endsketch
+
+extrude name=SealFinAft profile=#FinAftSketch distance=$shroud_pitch mode=add material="Chrome" color="#DDE2E8"
