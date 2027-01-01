@@ -1,0 +1,139 @@
+{
+  "capabilities": [
+    "Multi-component",
+    "Formulas",
+    "Sketch"
+  ],
+  "previewPending": false,
+  "context": {
+    "sourceUrl": "https://engineering.stackexchange.com/questions/43157",
+    "source": {
+      "provider": "Engineering Stack Exchange",
+      "id": "se-43157",
+      "text": "Do PVC concrete joint water stops degrade over time? Or were they never installed correctly?",
+      "query": "joint",
+      "retrievedAt": "2026-12-31T18:32:47.970032+00:00",
+      "createdAt": "2021-05-14T10:36:43+00:00",
+      "likes": 2,
+      "reposts": 0,
+      "replies": 2,
+      "quotes": 0,
+      "metricsAvailable": true
+    },
+    "selection": {
+      "series": "architecture",
+      "sampleIdentity": "",
+      "sampleReason": "New cutaway concrete expansion-joint detail with an extruded multi-ribbed center-bulb waterstop and dowel assembly; distinct from prior structural baseplate, staircase, and facade models.",
+      "name": "Parametric Concrete Expansion Joint and Ribbed Waterstop Assembly",
+      "sourceId": "se-43157",
+      "reason": "Highest-scoring Engineering Stack Exchange candidate (score 2, 2 answers), trading older question age for strong practical relevance to civil and architectural expansion-joint detailing. Addresses the underrepresented architecture category and highlights FormulaCAD multi-ribbed 2D sketch profiles, cutaway concrete block assemblies, and associative section drawings.",
+      "cadIdea": "Model a cutaway Assembly of a 600 mm long concrete wall expansion joint showing proper placement and concrete cover around an embedded center-bulb waterstop. Include two opposing reinforced-concrete wall segments (250 mm thick by 450 mm tall) separated by an adjustable expansion gap (15 to 35 mm), a continuous extruded PVC waterstop profile centered across the gap with a hollow circular center bulb, symmetric anchor wings, and four trapezoidal locking ribs per wing, plus a compressible joint filler board, recessed top sealant bead, and sleeved steel dowel bars spanning the joint. Expose formula-driven parameters for wall thickness, joint gap width, waterstop width (150 to 250 mm), bulb diameter, and minimum concrete cover, with an associative 2D cross-sectional detail drawing. Finishes: Concrete wall segments, PVC blue waterstop, Steel dowel bars. Architectural detailing study only; hydrostatic sealing and structural joint movement are unverified.",
+      "environment": "Assembly"
+    },
+    "hashtags": [
+      {
+        "tag": "#FreeCAD",
+        "sourceIds": [
+          "2137824366281011392",
+          "2137826449604403365"
+        ],
+        "lastSeen": "2026-12-31T18:32:47.0138903+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 2.001661592647707
+      },
+      {
+        "tag": "#inthewild",
+        "sourceIds": [
+          "2137824366281011392"
+        ],
+        "lastSeen": "2026-12-31T18:32:47.0138903+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.6435995480327819
+      },
+      {
+        "tag": "#WIP",
+        "sourceIds": [
+          "2137824366281011392"
+        ],
+        "lastSeen": "2026-12-31T18:32:47.0138903+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.6435995480297327
+      },
+      {
+        "tag": "#BIM",
+        "sourceIds": [
+          "2138650178932347287"
+        ],
+        "lastSeen": "2026-12-31T18:32:46.4733138+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.2913824212625404
+      },
+      {
+        "tag": "#AI",
+        "sourceIds": [
+          "2138650178932347287"
+        ],
+        "lastSeen": "2026-12-31T18:32:46.4733138+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.291382421255407
+      },
+      {
+        "tag": "#CAD",
+        "sourceIds": [
+          "2138650178932347287"
+        ],
+        "lastSeen": "2026-12-31T18:32:46.4733138+00:00",
+        "inSelectedSource": false,
+        "engagementScore": 1.2913824212398428
+      }
+    ],
+    "previewFailure": ""
+  },
+  "existingSample": {
+    "repository": "",
+    "identity": "github:samples/fcl/se-43157.fclasm",
+    "fingerprint": "cf86e0a35aaa7121d593193820b1b6fb781bdfe1d0474b36c67c1b9280d71d79",
+    "kind": "github",
+    "key": "se-43157",
+    "file": "Samples/FCL/se-43157-r002.fclasm",
+    "name": "Parametric Concrete Expansion Joint and Ribbed Waterstop Assembly",
+    "description": "Cutaway concrete wall expansion joint assembly showing an embedded center-bulb PVC waterstop, joint filler board, recessed top sealant bead, rebar cage, and sleeved steel dowel bars.",
+    "url": "https://formulacad.com/repo/edit/github/Risersoft/formulacad-fcl/se-43157",
+    "imageUrl": "https://raw.githubusercontent.com/Risersoft/formulacad-fcl/c7f7ae0738accd73b6c5d8890820076a9781ded8/Samples/FCL/.formulacad/se-43157-r002.fclasm/thumb.png"
+  },
+  "version": 1,
+  "id": "post-a20464c8be6d4a81ac2f2ea0b6d185bf",
+  "revision": 2,
+  "sourceId": "se-43157",
+  "text": "Inspect PVC waterstop placement in a cutaway concrete expansion joint. Adjust gap width, waterstop span, and cover around its ribbed wings and sleeved dowels. Open the live model! #FormulaCAD #CAD #BIM https://formulacad.com/repo/edit/github/Risersoft/formulacad-fcl/se-43157 https://engineering.stackexchange.com/questions/43157",
+  "notes": "Existing published sample; review contextual copy and media. Gallery selection.",
+  "sample": {
+    "env": null,
+    "name": "Parametric Concrete Expansion Joint and Ribbed Waterstop Assembly",
+    "description": "Cutaway concrete wall expansion joint assembly showing an embedded center-bulb PVC waterstop, joint filler board, recessed top sealant bead, rebar cage, and sleeved steel dowel bars.",
+    "markdown": null,
+    "file": "Samples/FCL/se-43157-r002.fclasm",
+    "build": null,
+    "native": null,
+    "sourceHash": null,
+    "buildId": null,
+    "image": null,
+    "doc": null,
+    "tags": null,
+    "features": null,
+    "difficulty": null,
+    "relatedLibrary": null,
+    "hideInList": false,
+    "sortOrder": null,
+    "featureOrder": null
+  },
+  "video": "Samples/FCL/.formulacad/se-43157-r002.fclasm/video-c0e55406afad27c068345e3b8bf00aece58748322183a3a0549987eb0d15f370.mp4",
+  "images": [
+    "tweets/post-a20464c8be6d4a81ac2f2ea0b6d185bf/revisions/001/images/01.png"
+  ],
+  "sha256": {
+    "tweets/post-a20464c8be6d4a81ac2f2ea0b6d185bf/revisions/001/images/01.png": "6afd9e5ff6ec7c1b424119bbf47f56000e8b1a7f00aea56f7d378ae90ddbebdc",
+    "Samples/FCL/.formulacad/se-43157-r002.fclasm/video-c0e55406afad27c068345e3b8bf00aece58748322183a3a0549987eb0d15f370.mp4": "c0e55406afad27c068345e3b8bf00aece58748322183a3a0549987eb0d15f370"
+  },
+  "createdAt": "2027-01-01T00:40:59.7757265+00:00"
+}
