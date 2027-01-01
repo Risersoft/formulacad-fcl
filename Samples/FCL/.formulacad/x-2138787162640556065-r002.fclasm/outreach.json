@@ -1,0 +1,111 @@
+{
+  "sourceUrl": "https://x.com/i/web/status/2138787162640556065",
+  "source": {
+    "provider": "X",
+    "id": "2138787162640556065",
+    "text": "open3dbuilds is an MIT-licensed AI CAD workbench in the browser: prompt a part, get solid geometry from Manifold-3D and Replicad in WebAssembly. Pin edits to faces, test in MuJoCo, nest on 28 FDM beds, export 3MF or STEP. An MCP server drives it.\n\nhttps://t.co/ktzpQXfqYZ",
+    "query": "(\u0022AI CAD\u0022 OR \u0022text-to-CAD\u0022 OR \u0022code-first CAD\u0022)",
+    "retrievedAt": "2027-01-01T18:32:51.0378827+00:00",
+    "createdAt": "2026-12-31T23:59:30+00:00",
+    "likes": 35,
+    "reposts": 3,
+    "replies": 5,
+    "quotes": 1,
+    "metricsAvailable": true
+  },
+  "selection": {
+    "series": "consumer",
+    "sampleIdentity": "",
+    "sampleReason": "New articulated six-blade 3D-printable iris container mechanism, distinct from prior fixed drawer organizers, headphone clamps, and e-paper reader cases.",
+    "name": "Parametric 3D-Printable Six-Blade Iris Parts Cup Assembly",
+    "sourceId": "2138787162640556065",
+    "reason": "Connects directly to browser-based FDM 3D-printable modeling and multi-body mechanism clearance checking, highlighting FormulaCAD\u0027s sketch-driven kinematics, formula-controlled print clearances, and multi-component Assembly capabilities. Ranked second on X with strong engagement (35 likes, 3 reposts, 5 replies, 1 quote) and Dec 31 recency, outperforming lower-engagement 3D-printing posts such as 2138932721380692432 (0 likes, 1 reply).",
+    "cadIdea": "A 3D-printable six-blade iris aperture cup in matte PLA and contrasting PETG comprising a cylindrical storage base (90 mm outer diameter, 65 mm height), a slotted cam actuation ring with knurled perimeter ribs, six overlapping contoured iris blades with integral guide and pivot pins, and a snap-fit upper retaining bezel. Key formula parameters control cup diameter (70 to 120 mm), blade sweep angle (0 to 42 degrees open-to-closed), wall thickness (2.4 to 4.0 mm), and radial print clearance (0.25 to 0.50 mm) at pins and sliding slots. Static geometric clearance study for FDM layout only, without snap-force or wear testing.",
+    "environment": "Assembly"
+  },
+  "hashtags": [
+    {
+      "tag": "#Aruc",
+      "sourceIds": [
+        "2138790414333489539"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0434335921376299
+    },
+    {
+      "tag": "#AI_Aruc",
+      "sourceIds": [
+        "2138790414333489539"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0434335920911055
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2138108163077361951",
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.676827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.4067366515817727
+    },
+    {
+      "tag": "#ZooMakeathon",
+      "sourceIds": [
+        "2137954712318300296"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.676827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#BestTools",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Drafting",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Manufacturing",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Simulation",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "previewFailure": ""
+}

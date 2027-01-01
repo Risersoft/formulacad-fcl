@@ -5388,6 +5388,41 @@
       "sortOrder": null,
       "series": "mechanical",
       "featureOrder": null
+    },
+    "x-2138787162640556065": {
+      "images": [
+        "Samples/FCL/.formulacad/x-2138787162640556065-r002.fclasm/thumb.png",
+        "Samples/FCL/.formulacad/x-2138787162640556065-r002.fclasm/view-2.png"
+      ],
+      "presentation": "Samples/FCL/x-2138787162640556065-r002.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric 3D-Printable Six-Blade Iris Parts Cup Assembly",
+      "description": "Six-blade iris aperture storage cup with a knurled cam ring, stepped-lap blades, and snap-fit retaining bezel sized for desktop FDM printing.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2138787162640556065-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2138787162640556065-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Mechanism",
+        "Iris",
+        "Organizer",
+        "Printable"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2027-01-01T19:02:48.3718051+00:00",
+      "sortOrder": null,
+      "series": "consumer",
+      "featureOrder": null
     }
   }
 }
