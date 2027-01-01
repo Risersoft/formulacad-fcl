@@ -3,8 +3,17 @@
   "id": "post-a20464c8be6d4a81ac2f2ea0b6d185bf",
   "currentRevision": 2,
   "revisionHash": "365be439d50533808268283223b196fe9dd057ed39822bbb3a2222ba7848c279",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "365be439d50533808268283223b196fe9dd057ed39822bbb3a2222ba7848c279",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the ribbed PVC waterstop, cover and gap controls, sleeved dowels and exploded view against the linked FCL and joint question.",
+      "reviewedAt": "2027-01-01T00:46:24.2149801+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
