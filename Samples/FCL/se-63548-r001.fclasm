@@ -1,0 +1,197 @@
+// @overview Stand-off mounting assembly pairing a formed stainless channel bracket with ceramic spacers, shoulder washers, and an aluminum heater platen.
+// @features Twin inward return flanges, corner bend reliefs, four-bolt wall pattern, cylindrical ceramic standoffs, and a platen with one locating hole and three radial expansion slots.
+// @try Change bracket_proj from 40 to 55 or standoff_len from 15 to 25 to extend the platen offset from the wall while keeping mating faces aligned.
+// @tags Thermal Mounting, Bracket Assembly, Sheet Metal, Ceramic Standoff
+#Env Assembly
+
+param bracket_proj:number=40 input=true name="Bracket Projection" group="Bracket" unit="mm" min=25 max=60 step=1
+param sheet_thk:number=1.0 input=true name="Sheet Thickness" group="Bracket" unit="mm" min=1.0 max=2.0 step=0.2
+param standoff_len:number=15 input=true name="Standoff Length" group="Isolation" unit="mm" min=10 max=25 step=1
+param platen_width:number=140 input=true name="Platen Width" group="Platen" unit="mm" min=110 max=220 step=5
+
+params platen_len=180, platen_thk=10
+params chan_span=166, ret_len=28, bend_r=1.5
+params leg_len=@($bracket_proj - 2*$sheet_thk - 2*$bend_r)
+params hole_dx=70, hole_dz=@($platen_width/2 - 18)
+params wall_dx=34, wall_dz=32
+params relief_w=4.0, relief_d=6.0
+params bolt_len=@($sheet_thk + $standoff_len + $platen_thk + 11)
+
+part name=ChannelBracket material="StainlessSteel"
+    .translate = @vector(0, 0, 0)
+    .rx = -90
+
+    sketch name=BackSketch
+        pline closed=true pointlist=[(-$chan_span/2, -$platen_width/2 + $relief_d), (-$chan_span/2 + $relief_w, -$platen_width/2 + $relief_d), (-$chan_span/2 + $relief_w, -$platen_width/2), ($chan_span/2 - $relief_w, -$platen_width/2), ($chan_span/2 - $relief_w, -$platen_width/2 + $relief_d), ($chan_span/2, -$platen_width/2 + $relief_d), ($chan_span/2, $platen_width/2 - $relief_d), ($chan_span/2 - $relief_w, $platen_width/2 - $relief_d), ($chan_span/2 - $relief_w, $platen_width/2), (-$chan_span/2 + $relief_w, $platen_width/2), (-$chan_span/2 + $relief_w, $platen_width/2 - $relief_d), (-$chan_span/2, $platen_width/2 - $relief_d)]
+    endsketch
+
+    sheetmetal name=BackWeb profile=#BackSketch thickness=$sheet_thk density=7700
+
+    sketch name=WallHole1
+        circle mode=cr c=(-$wall_dx, -$wall_dz) r=4.5
+    endsketch
+    extrude name=WebCut1 profile=#WallHole1 distance=@(-$sheet_thk) mode=cut panel=#BackWeb
+
+    sketch name=WallHole2
+        circle mode=cr c=($wall_dx, -$wall_dz) r=4.5
+    endsketch
+    extrude name=WebCut2 profile=#WallHole2 distance=@(-$sheet_thk) mode=cut panel=#BackWeb
+
+    sketch name=WallHole3
+        circle mode=cr c=(-$wall_dx, $wall_dz) r=4.5
+    endsketch
+    extrude name=WebCut3 profile=#WallHole3 distance=@(-$sheet_thk) mode=cut panel=#BackWeb
+
+    sketch name=WallHole4
+        circle mode=cr c=($wall_dx, $wall_dz) r=4.5
+    endsketch
+    extrude name=WebCut4 profile=#WallHole4 distance=@(-$sheet_thk) mode=cut panel=#BackWeb
+
+    flange name=SideLegL parent=#BackWeb edge="faces.top[0].edges.left[0]" length=$leg_len radius=$bend_r angle=90 direction="up" kfactor=0.45
+    flange name=SideLegR parent=#BackWeb edge="faces.top[0].edges.right[0]" length=$leg_len radius=$bend_r angle=90 direction="up" kfactor=0.45
+    flange name=ReturnFlangeL parent=#SideLegL edge="faces.top[0].edges.back[0]" length=$ret_len radius=$bend_r angle=90 direction="up" kfactor=0.45
+    flange name=ReturnFlangeR parent=#SideLegR edge="faces.top[0].edges.back[0]" length=$ret_len radius=$bend_r angle=90 direction="up" kfactor=0.45
+endpart
+
+part name=WallBolt qty=4 material="StainlessSteel"
+    .translate = @vector((2*@Mod($index - 1, 2) - 1)*$wall_dx, $sheet_thk - 22, (2*@Floor(($index - 1)/2) - 1)*$wall_dz)
+    .rx = -90
+
+    cylinder name=WallBoltShank radius=4 height=22
+
+    sketch name=WallHexSketch on=@Plane(((0,0,1)), (0,0,21), ((1,0,0)))
+        pline closed=true pointlist=[(7.5, 0), (3.75, 6.495), (-3.75, 6.495), (-7.5, 0), (-3.75, -6.495), (3.75, -6.495)]
+    endsketch
+
+    extrude name=WallHexHead profile=#WallHexSketch distance=6.5 mode=add
+endpart
+
+part name=CeramicStandoff qty=4 material="Ceramic"
+    .translate = @vector((2*@Mod($index - 1, 2) - 1)*$hole_dx, $bracket_proj, (2*@Floor(($index - 1)/2) - 1)*$hole_dz)
+    .rx = -90
+
+    sketch name=StandoffSketch
+        circle mode=cr c=(0,0) r=8.0
+        circle mode=cr c=(0,0) r=3.3
+    endsketch
+
+    extrude name=StandoffBody profile=#StandoffSketch distance=$standoff_len mode=new
+endpart
+
+part name=HeaterPlaten material="Aluminium"
+    .translate = @vector(0, $bracket_proj + $standoff_len, 0)
+    .rx = -90
+
+    sketch name=PlatenOutline
+        rect mode=2p p1=(-$platen_len/2, -$platen_width/2) p2=($platen_len/2, $platen_width/2) filletradius=6
+    endsketch
+
+    extrude name=PlatenSolid profile=#PlatenOutline distance=$platen_thk mode=new
+
+    sketch name=LocatingHoleSketch
+        circle mode=cr c=(-$hole_dx, -$hole_dz) r=4.5
+    endsketch
+
+    extrude name=LocatingHoleCut profile=#LocatingHoleSketch distance=$platen_thk mode=cut
+
+    sketch name=SlotBRSketch on=@Plane(((0,0,1)), ($hole_dx, -$hole_dz, 0), ((1,0,0)))
+        rect mode=plw point1=(-8.5, -4.5) length=17 width=9 filletradius=4.4
+    endsketch
+
+    extrude name=SlotBRCut profile=#SlotBRSketch distance=$platen_thk mode=cut
+
+    sketch name=SlotTLSketch on=@Plane(((0,0,1)), (-$hole_dx, $hole_dz, 0), ((0,1,0)))
+        rect mode=plw point1=(-8.5, -4.5) length=17 width=9 filletradius=4.4
+    endsketch
+
+    extrude name=SlotTLCut profile=#SlotTLSketch distance=$platen_thk mode=cut
+
+    sketch name=SlotTRSketch on=@Plane(((0,0,1)), ($hole_dx, $hole_dz, 0), (($hole_dx, $hole_dz, 0)))
+        rect mode=plw point1=(-8.5, -4.5) length=17 width=9 filletradius=4.4
+    endsketch
+
+    extrude name=SlotTRCut profile=#SlotTRSketch distance=$platen_thk mode=cut
+endpart
+
+part name=ShoulderWasher qty=4 material="Nylon"
+    .translate = @vector((2*@Mod($index - 1, 2) - 1)*$hole_dx, $bracket_proj + $standoff_len + $platen_thk, (2*@Floor(($index - 1)/2) - 1)*$hole_dz)
+    .rx = -90
+
+    sketch name=WasherProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+        pline closed=true pointlist=[(3.2, -6), (4.4, -6), (4.4, 0), (8.0, 0), (8.0, 2.0), (3.2, 2.0)]
+    endsketch
+
+    revolve name=WasherSolid profile=#WasherProfile axis=((0,0,1)) angle=360 mode=new
+endpart
+
+part name=PlatenBolt qty=4 material="StainlessSteel"
+    .translate = @vector((2*@Mod($index - 1, 2) - 1)*$hole_dx, $bracket_proj - $sheet_thk, (2*@Floor(($index - 1)/2) - 1)*$hole_dz)
+    .rx = -90
+
+    cylinder name=PlatenBoltShank radius=3 height=$bolt_len
+
+    sketch name=PlatenHexSketch on=@Plane(((0,0,1)), (0,0,-4), ((1,0,0)))
+        pline closed=true pointlist=[(5.77, 0), (2.885, 5.0), (-2.885, 5.0), (-5.77, 0), (-2.885, -5.0), (2.885, -5.0)]
+    endsketch
+
+    extrude name=PlatenHexHead profile=#PlatenHexSketch distance=5 mode=add
+endpart
+
+part name=PlatenNut qty=4 material="StainlessSteel"
+    .translate = @vector((2*@Mod($index - 1, 2) - 1)*$hole_dx, $bracket_proj + $standoff_len + $platen_thk + 2.0, (2*@Floor(($index - 1)/2) - 1)*$hole_dz)
+    .rx = -90
+
+    sketch name=NutSketch
+        pline closed=true pointlist=[(5.77, 0), (2.885, 5.0), (-2.885, 5.0), (-5.77, 0), (-2.885, -5.0), (2.885, -5.0)]
+        circle mode=cr c=(0,0) r=3.0
+    endsketch
+
+    extrude name=NutBody profile=#NutSketch distance=5 mode=new
+endpart
+
+// @pres step name=Explode mode=parallel
+// @pres explode target=#Model.WallBolt[1] direction=((0,1,0)) distance=20 duration=2
+// @pres explode target=#Model.WallBolt[2] direction=((0,1,0)) distance=20 duration=2
+// @pres explode target=#Model.WallBolt[3] direction=((0,1,0)) distance=20 duration=2
+// @pres explode target=#Model.WallBolt[4] direction=((0,1,0)) distance=20 duration=2
+// @pres explode target=#Model.CeramicStandoff[1] direction=((0,1,0)) distance=25 duration=2
+// @pres explode target=#Model.CeramicStandoff[2] direction=((0,1,0)) distance=25 duration=2
+// @pres explode target=#Model.CeramicStandoff[3] direction=((0,1,0)) distance=25 duration=2
+// @pres explode target=#Model.CeramicStandoff[4] direction=((0,1,0)) distance=25 duration=2
+// @pres explode target=#Model.HeaterPlaten direction=((0,1,0)) distance=55 duration=2
+// @pres explode target=#Model.ShoulderWasher[1] direction=((0,1,0)) distance=80 duration=2
+// @pres explode target=#Model.ShoulderWasher[2] direction=((0,1,0)) distance=80 duration=2
+// @pres explode target=#Model.ShoulderWasher[3] direction=((0,1,0)) distance=80 duration=2
+// @pres explode target=#Model.ShoulderWasher[4] direction=((0,1,0)) distance=80 duration=2
+// @pres explode target=#Model.PlatenNut[1] direction=((0,1,0)) distance=105 duration=2
+// @pres explode target=#Model.PlatenNut[2] direction=((0,1,0)) distance=105 duration=2
+// @pres explode target=#Model.PlatenNut[3] direction=((0,1,0)) distance=105 duration=2
+// @pres explode target=#Model.PlatenNut[4] direction=((0,1,0)) distance=105 duration=2
+// @pres explode target=#Model.PlatenBolt[1] direction=((0,1,0)) distance=130 duration=2
+// @pres explode target=#Model.PlatenBolt[2] direction=((0,1,0)) distance=130 duration=2
+// @pres explode target=#Model.PlatenBolt[3] direction=((0,1,0)) distance=130 duration=2
+// @pres explode target=#Model.PlatenBolt[4] direction=((0,1,0)) distance=130 duration=2
+// @pres endstep
+// @pres step name=Return mode=parallel
+// @pres explode target=#Model.WallBolt[1] direction=((0,-1,0)) distance=20 duration=2
+// @pres explode target=#Model.WallBolt[2] direction=((0,-1,0)) distance=20 duration=2
+// @pres explode target=#Model.WallBolt[3] direction=((0,-1,0)) distance=20 duration=2
+// @pres explode target=#Model.WallBolt[4] direction=((0,-1,0)) distance=20 duration=2
+// @pres explode target=#Model.CeramicStandoff[1] direction=((0,-1,0)) distance=25 duration=2
+// @pres explode target=#Model.CeramicStandoff[2] direction=((0,-1,0)) distance=25 duration=2
+// @pres explode target=#Model.CeramicStandoff[3] direction=((0,-1,0)) distance=25 duration=2
+// @pres explode target=#Model.CeramicStandoff[4] direction=((0,-1,0)) distance=25 duration=2
+// @pres explode target=#Model.HeaterPlaten direction=((0,-1,0)) distance=55 duration=2
+// @pres explode target=#Model.ShoulderWasher[1] direction=((0,-1,0)) distance=80 duration=2
+// @pres explode target=#Model.ShoulderWasher[2] direction=((0,-1,0)) distance=80 duration=2
+// @pres explode target=#Model.ShoulderWasher[3] direction=((0,-1,0)) distance=80 duration=2
+// @pres explode target=#Model.ShoulderWasher[4] direction=((0,-1,0)) distance=80 duration=2
+// @pres explode target=#Model.PlatenNut[1] direction=((0,-1,0)) distance=105 duration=2
+// @pres explode target=#Model.PlatenNut[2] direction=((0,-1,0)) distance=105 duration=2
+// @pres explode target=#Model.PlatenNut[3] direction=((0,-1,0)) distance=105 duration=2
+// @pres explode target=#Model.PlatenNut[4] direction=((0,-1,0)) distance=105 duration=2
+// @pres explode target=#Model.PlatenBolt[1] direction=((0,-1,0)) distance=130 duration=2
+// @pres explode target=#Model.PlatenBolt[2] direction=((0,-1,0)) distance=130 duration=2
+// @pres explode target=#Model.PlatenBolt[3] direction=((0,-1,0)) distance=130 duration=2
+// @pres explode target=#Model.PlatenBolt[4] direction=((0,-1,0)) distance=130 duration=2
+// @pres endstep
