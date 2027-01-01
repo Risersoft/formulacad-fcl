@@ -5612,8 +5612,15 @@
       "images": [
         "Samples/FCL/.formulacad/bw-012892f618febff3a490ac78be6a4f35-r001.fclasm/thumb.png"
       ],
+      "videos": [
+        {
+          "file": "Samples/FCL/.formulacad/bw-012892f618febff3a490ac78be6a4f35-r001.fclasm/video.mp4",
+          "animationType": "automatic",
+          "publishedOn": "2027-01-01T21:19:22.5431864+00:00",
+          "duration": 6
+        }
+      ],
       "presentation": "Samples/FCL/bw-012892f618febff3a490ac78be6a4f35-r001.fclpres",
-      "videoPending": true,
       "env": "Assy",
       "name": "Parametric Compact Microwave Oven Assembly",
       "description": "Open the viewing door to inspect the stainless cavity and glass turntable. Change the cabinet dimensions, turntable diameter or door angle. The animation pushes the release, swings the door and turns the dial.",
