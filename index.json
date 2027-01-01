@@ -5423,6 +5423,41 @@
       "sortOrder": null,
       "series": "consumer",
       "featureOrder": null
+    },
+    "se-63548": {
+      "images": [
+        "Samples/FCL/.formulacad/se-63548-r002.fclasm/thumb.png",
+        "Samples/FCL/.formulacad/se-63548-r002.fclasm/view-2.png"
+      ],
+      "presentation": "Samples/FCL/se-63548-r002.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Thin-Wall Sheet-Metal Standoff Bracket and Heated Platen Mount Assembly",
+      "description": "Stand-off mounting assembly pairing a formed stainless channel bracket with ceramic spacers, shoulder washers, and an aluminum heater platen.",
+      "markdown": null,
+      "file": "Samples/FCL/se-63548-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/se-63548-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Thermal Mounting",
+        "Bracket Assembly",
+        "Sheet Metal",
+        "Ceramic Standoff"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2027-01-01T19:03:47.4114589+00:00",
+      "sortOrder": null,
+      "series": "process",
+      "featureOrder": null
     }
   }
 }
