@@ -4910,10 +4910,11 @@
       ],
       "videos": [
         {
-          "file": "Samples/FCL/.formulacad/x-2138417820577001863-r002.fclasm/video.mp4",
-          "animationType": "automatic",
-          "publishedOn": "2026-12-31T19:20:01.6906836+00:00",
-          "duration": 6
+          "file": "Samples/FCL/.formulacad/x-2138417820577001863-r002.fclasm/video-38ee25ec980bdbf8590fe51472c3183bf30115d1b780c14a6f7c53ebc9d80470.mp4",
+          "presentation": "Samples/FCL/x-2138417820577001863-r002.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2027-01-01T00:34:36.1762913+00:00",
+          "duration": 5
         }
       ],
       "presentation": "Samples/FCL/x-2138417820577001863-r002.fclpres",
