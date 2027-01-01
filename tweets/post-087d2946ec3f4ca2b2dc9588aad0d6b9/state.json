@@ -3,8 +3,17 @@
   "id": "post-087d2946ec3f4ca2b2dc9588aad0d6b9",
   "currentRevision": 2,
   "revisionHash": "16f6ba9dfc978ac23c392f31c20ee7bb07699d020a2ff11bd541355a80578a8e",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "16f6ba9dfc978ac23c392f31c20ee7bb07699d020a2ff11bd541355a80578a8e",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the AI-authored plunger FCL and visible cross-pin movement through 18 mm retraction, 35 degree locking rotation and return.",
+      "reviewedAt": "2027-01-01T00:45:51.1002588+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
