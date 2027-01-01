@@ -1,0 +1,321 @@
+#Env Assembly
+
+// @overview Cutaway right-angle worm-and-wheel speed reducer showing the internal steel worm drive, vertical keyed bronze wheel, bearing retainer caps, bolted top cover, and brass fill plug.
+// @features Parametric stepped worm shaft with helical thread, involute-profiled keyed bronze wheel, four-bolt mounting base, and adjustable angular housing cutaway.
+// @try Change cutaway_angle from 105 to 0 to close the cast-iron housing, or adjust center_dist from 65 to 75 to widen the gearset and housing envelope.
+// @tags Mechanical, Gearbox, Worm Drive, Cutaway
+
+param center_dist:number=65 input=true name="Shaft Center Distance" group="Kinematics" unit="mm" min=50 max=80 step=1
+param worm_pitch_d:number=30 input=true name="Worm Pitch Diameter" group="Kinematics" unit="mm" min=24 max=36 step=1
+param gear_ratio:number=20 input=true name="Gear Reduction Ratio" group="Kinematics" unit="ratio" min=15 max=30 step=1
+param cutaway_angle:number=105 input=true name="Housing Cutaway Angle" group="Display" unit="deg" min=0 max=135 step=5
+
+params wheel_teeth=@Round($gear_ratio, 0)
+params wheel_pitch_d=@(2 * $center_dist - $worm_pitch_d)
+params module=@($wheel_pitch_d / $wheel_teeth)
+params pitch_x=@(@Pi() * $module)
+params worm_turns=@Max(3, @Min(7, @Round(56 / $pitch_x, 0)))
+params worm_len=@($worm_turns * $pitch_x)
+params thread_half=@Min($pitch_x * 0.32, $worm_pitch_d * 0.24)
+params thread_flat=@($thread_half * 0.38)
+params worm_od=@($worm_pitch_d + 2 * $thread_half)
+params worm_core_r=@Max(5, $worm_pitch_d / 2 - 0.7 * @Min($module, $worm_pitch_d * 0.22))
+params worm_shaft_r=@Max(4, @Min(10, $worm_core_r - 1.5))
+params worm_brg_r=@($worm_shaft_r + 7)
+
+params wheel_od=@($wheel_pitch_d + 2 * $module)
+params wheel_width=@Max(18, @Min(32, $worm_pitch_d * 0.85))
+params wheel_shaft_r=@Max(10, @Round($wheel_pitch_d * 0.14, 1))
+params wheel_hub_r=@($wheel_shaft_r + 8)
+params wheel_brg_r=@($wheel_shaft_r + 8)
+params key_w=6, key_d=3.5
+
+params base_thk=14, cover_thk=12
+params worm_z=@($base_thk + 12 + $worm_od / 2)
+params wheel_z=@($worm_z + $center_dist)
+params housing_half_x=@Max($wheel_od / 2 + 18, $worm_len / 2 + 18)
+params housing_half_y=@Max($wheel_width / 2 + 22, $worm_od / 2 + 18)
+params flange_half_x=@($housing_half_x + 10)
+params flange_half_y=@($housing_half_y + 10)
+params base_half_x=@($housing_half_x + 22)
+params base_half_y=@($housing_half_y + 20)
+params mount_x=@($housing_half_x + 11)
+params mount_y=@($housing_half_y + 10)
+params split_z=@($wheel_z + $wheel_od / 2 + 10)
+params cut_r=@(@Sqrt($flange_half_x * $flange_half_x + $flange_half_y * $flange_half_y) + 25)
+
+part name=Housing material="CastIron"
+    sketch name=BaseSketch on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+        rect mode=2p point1=(-$base_half_x, -$base_half_y) point2=($base_half_x, $base_half_y) fr=10
+        circle mode=cr c=(-$mount_x, -$mount_y) r=5.5
+        circle mode=cr c=($mount_x, -$mount_y) r=5.5
+        circle mode=cr c=($mount_x, $mount_y) r=5.5
+        circle mode=cr c=(-$mount_x, $mount_y) r=5.5
+    endsketch
+    extrude profile=#BaseSketch distance=$base_thk mode=add
+
+    sketch name=BodyOuter on=@Plane(((0,0,1)), (0,0,$base_thk), ((1,0,0)))
+        rect mode=2p point1=(-$housing_half_x, -$housing_half_y) point2=($housing_half_x, $housing_half_y) fr=8
+    endsketch
+    extrude profile=#BodyOuter distance=@($split_z - $base_thk) mode=add
+
+    sketch name=TopFlange on=@Plane(((0,0,1)), (0,0,$split_z - 10), ((1,0,0)))
+        rect mode=2p point1=(-$flange_half_x, -$flange_half_y) point2=($flange_half_x, $flange_half_y) fr=8
+    endsketch
+    extrude profile=#TopFlange distance=10 mode=add
+
+    sketch name=WormBosses on=@Plane(((1,0,0)), (-($housing_half_x + 6), 0, $worm_z), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($worm_brg_r + 9)
+    endsketch
+    extrude profile=#WormBosses distance=@(2 * ($housing_half_x + 6)) mode=add
+
+    sketch name=WheelBosses on=@Plane(((0,1,0)), (0, -($housing_half_y + 6), $wheel_z), ((1,0,0)))
+        circle mode=cr c=(0,0) r=@($wheel_brg_r + 10)
+    endsketch
+    extrude profile=#WheelBosses distance=@(2 * ($housing_half_y + 6)) mode=add
+
+    sketch name=CavitySketch on=@Plane(((0,0,1)), (0,0,$base_thk + 4), ((1,0,0)))
+        rect mode=2p point1=(-($housing_half_x - 10), -($housing_half_y - 10)) point2=($housing_half_x - 10, $housing_half_y - 10) fr=6
+    endsketch
+    extrude profile=#CavitySketch distance=@($split_z - $base_thk - 2) mode=cut
+
+    sketch name=WormBore on=@Plane(((1,0,0)), (-($housing_half_x + 8), 0, $worm_z), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$worm_brg_r
+    endsketch
+    extrude profile=#WormBore distance=@(2 * ($housing_half_x + 8)) mode=cut
+
+    sketch name=WheelBore on=@Plane(((0,1,0)), (0, -($housing_half_y + 8), $wheel_z), ((1,0,0)))
+        circle mode=cr c=(0,0) r=$wheel_brg_r
+    endsketch
+    extrude profile=#WheelBore distance=@(2 * ($housing_half_y + 8)) mode=cut
+
+    sketch name=HousingCut on=@Plane(((-1,0,0)), (0,0,0), ((0,-1,0)))
+        rect mode=2p point1=(0, $base_thk + 2) point2=($cut_r, $split_z + 10)
+    endsketch
+    revolve profile=#HousingCut axis=((0,0,1)) angle=$cutaway_angle mode=cut evalif=@($cutaway_angle > 0)
+endpart
+
+part name=TopCover material="CastIron"
+    sketch name=CoverPlate on=@Plane(((0,0,1)), (0,0,$split_z), ((1,0,0)))
+        rect mode=2p point1=(-$flange_half_x, -$flange_half_y) point2=($flange_half_x, $flange_half_y) fr=8
+    endsketch
+    extrude profile=#CoverPlate distance=$cover_thk mode=add
+
+    sketch name=CoverDome on=@Plane(((0,0,1)), (0,0,$split_z + $cover_thk), ((1,0,0)))
+        rect mode=2p point1=(-($housing_half_x - 6), -($housing_half_y - 6)) point2=($housing_half_x - 6, $housing_half_y - 6) fr=6
+    endsketch
+    extrude profile=#CoverDome distance=6 mode=add
+
+    sketch name=CoverCut on=@Plane(((-1,0,0)), (0,0,0), ((0,-1,0)))
+        rect mode=2p point1=(0, $split_z - 2) point2=($cut_r, $split_z + $cover_thk + 12)
+    endsketch
+    revolve profile=#CoverCut axis=((0,0,1)) angle=$cutaway_angle mode=cut evalif=@($cutaway_angle > 0)
+endpart
+
+part name=FillPlug material="Brass"
+    .translate = ((-$housing_half_x * 0.45, $housing_half_y * 0.35, $split_z + $cover_thk + 6))
+    sketch name=PlugCollar on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+        circle mode=cr c=(0,0) r=10
+    endsketch
+    extrude profile=#PlugCollar distance=4 mode=add
+
+    sketch name=PlugHex on=@Plane(((0,0,1)), (0,0,4), ((1,0,0)))
+        polygon pointlist=[(8.5, 0), (4.25, 7.36), (-4.25, 7.36), (-8.5, 0), (-4.25, -7.36), (4.25, -7.36)]
+    endsketch
+    extrude profile=#PlugHex distance=8 mode=add
+endpart
+
+part name=WormCapLeft material="MildSteel"
+    sketch name=WCapLSketch on=@Plane(((-1,0,0)), (-($housing_half_x + 6), 0, $worm_z), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($worm_brg_r + 10)
+        circle mode=cr c=(0,0) r=@($worm_shaft_r + 1)
+    endsketch
+    extrude profile=#WCapLSketch distance=8 mode=add
+endpart
+
+part name=WormCapRight material="MildSteel"
+    sketch name=WCapRSketch on=@Plane(((1,0,0)), ($housing_half_x + 6, 0, $worm_z), ((0,1,0)))
+        circle mode=cr c=(0,0) r=@($worm_brg_r + 10)
+    endsketch
+    extrude profile=#WCapRSketch distance=10 mode=add
+
+    sketch name=WCapRBoss on=@Plane(((1,0,0)), ($housing_half_x + 16, 0, $worm_z), ((0,1,0)))
+        circle mode=cr c=(0,0) r=$worm_brg_r
+    endsketch
+    extrude profile=#WCapRBoss distance=4 mode=add
+
+    sketch name=WCapRCut on=@Plane(((-1,0,0)), (0,0,0), ((0,-1,0)))
+        rect mode=2p point1=(0, $base_thk + 2) point2=($cut_r, $split_z + 10)
+    endsketch
+    revolve profile=#WCapRCut axis=((0,0,1)) angle=$cutaway_angle mode=cut evalif=@($cutaway_angle > 0)
+endpart
+
+part name=WheelCapBack material="MildSteel"
+    sketch name=GCapBSketch on=@Plane(((0,1,0)), (0, $housing_half_y + 6, $wheel_z), ((1,0,0)))
+        circle mode=cr c=(0,0) r=@($wheel_brg_r + 11)
+    endsketch
+    extrude profile=#GCapBSketch distance=10 mode=add
+
+    sketch name=GCapBBoss on=@Plane(((0,1,0)), (0, $housing_half_y + 16, $wheel_z), ((1,0,0)))
+        circle mode=cr c=(0,0) r=$wheel_brg_r
+    endsketch
+    extrude profile=#GCapBBoss distance=4 mode=add
+endpart
+
+part name=WheelCapFront material="MildSteel"
+    sketch name=GCapFSketch on=@Plane(((0,-1,0)), (0, -($housing_half_y + 6), $wheel_z), ((1,0,0)))
+        circle mode=cr c=(0,0) r=@($wheel_brg_r + 11)
+        circle mode=cr c=(0,0) r=@($wheel_shaft_r + 1)
+    endsketch
+    extrude profile=#GCapFSketch distance=10 mode=add
+
+    sketch name=GCapFCut on=@Plane(((-1,0,0)), (0,0,0), ((0,-1,0)))
+        rect mode=2p point1=(0, $base_thk + 2) point2=($cut_r, $split_z + 10)
+    endsketch
+    revolve profile=#GCapFCut axis=((0,0,1)) angle=$cutaway_angle mode=cut evalif=@($cutaway_angle > 0)
+endpart
+
+part name=CoverBoltBL material="StainlessSteel"
+    .translate = ((-$flange_half_x + 7, $flange_half_y - 7, $split_z + $cover_thk))
+    sketch name=BoltHeadBL on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+        polygon pointlist=[(5, 0), (2.5, 4.33), (-2.5, 4.33), (-5, 0), (-2.5, -4.33), (2.5, -4.33)]
+    endsketch
+    extrude profile=#BoltHeadBL distance=5 mode=add
+endpart
+
+part name=CoverBoltFL material="StainlessSteel"
+    .translate = ((-$flange_half_x + 7, -$flange_half_y + 7, $split_z + $cover_thk))
+    sketch name=BoltHeadFL on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+        polygon pointlist=[(5, 0), (2.5, 4.33), (-2.5, 4.33), (-5, 0), (-2.5, -4.33), (2.5, -4.33)]
+    endsketch
+    extrude profile=#BoltHeadFL distance=5 mode=add
+endpart
+
+part name=CoverBoltML material="StainlessSteel"
+    .translate = ((-$flange_half_x + 7, 0, $split_z + $cover_thk))
+    sketch name=BoltHeadML on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+        polygon pointlist=[(5, 0), (2.5, 4.33), (-2.5, 4.33), (-5, 0), (-2.5, -4.33), (2.5, -4.33)]
+    endsketch
+    extrude profile=#BoltHeadML distance=5 mode=add
+endpart
+
+part name=CoverBoltBM material="StainlessSteel"
+    .translate = ((0, $flange_half_y - 7, $split_z + $cover_thk))
+    sketch name=BoltHeadBM on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+        polygon pointlist=[(5, 0), (2.5, 4.33), (-2.5, 4.33), (-5, 0), (-2.5, -4.33), (2.5, -4.33)]
+    endsketch
+    extrude profile=#BoltHeadBM distance=5 mode=add
+endpart
+
+part name=CoverBoltBR material="StainlessSteel" evalif=@($cutaway_angle < 110)
+    .translate = (($flange_half_x - 7, $flange_half_y - 7, $split_z + $cover_thk))
+    sketch name=BoltHeadBR on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+        polygon pointlist=[(5, 0), (2.5, 4.33), (-2.5, 4.33), (-5, 0), (-2.5, -4.33), (2.5, -4.33)]
+    endsketch
+    extrude profile=#BoltHeadBR distance=5 mode=add
+endpart
+
+part name=CoverBoltFR material="StainlessSteel" evalif=@($cutaway_angle < 55)
+    .translate = (($flange_half_x - 7, -$flange_half_y + 7, $split_z + $cover_thk))
+    sketch name=BoltHeadFR on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+        polygon pointlist=[(5, 0), (2.5, 4.33), (-2.5, 4.33), (-5, 0), (-2.5, -4.33), (2.5, -4.33)]
+    endsketch
+    extrude profile=#BoltHeadFR distance=5 mode=add
+endpart
+
+part name=WormShaft material="Steel"
+    .ry = 90
+    .translate = ((-$worm_len / 2, 0, $worm_z))
+
+    params z_in_tip=@($worm_len / 2 - $housing_half_x - 42)
+    params z_step_in=@($worm_len / 2 - $housing_half_x - 18)
+    params z_brg_l=@($worm_len / 2 - $housing_half_x + 12)
+    params z_brg_r=@($worm_len / 2 + $housing_half_x + 2)
+    params in_stub_r=@($worm_shaft_r * 0.85)
+
+    sketch name=WormBlank on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+        pline closed=true pointlist=[(0, $z_in_tip), ($in_stub_r, $z_in_tip), ($in_stub_r, $z_step_in), ($worm_shaft_r, $z_step_in), ($worm_shaft_r, $z_brg_l), ($worm_core_r, $z_brg_l), ($worm_core_r, $worm_len + 6), ($worm_shaft_r, $worm_len + 6), ($worm_shaft_r, $z_brg_r), (0, $z_brg_r)]
+    endsketch
+    revolve profile=#WormBlank axis=((0,0,1)) angle=360 mode=new
+
+    sketch name=WormFlat on=@Plane(((0,0,1)), (0,0,$z_in_tip), ((1,0,0)))
+        rect mode=2p point1=(-$in_stub_r, $in_stub_r - 1.5) point2=($in_stub_r, $in_stub_r + 2)
+    endsketch
+    extrude profile=#WormFlat distance=20 mode=cut
+
+    curve name=WormHelix
+        helix radius=@($worm_pitch_d / 2) height=$worm_len turns=$worm_turns
+    endcurve
+
+    sketch name=ThreadProfile on=@CurvePlane(#WormHelix)
+        pline closed=true pointlist=[($thread_half, -$thread_flat), ($thread_half, $thread_flat), ($thread_flat, $thread_half), (-$thread_flat, $thread_half), (-$thread_half, $thread_flat), (-$thread_half, -$thread_flat), (-$thread_flat, -$thread_half), ($thread_flat, -$thread_half)]
+    endsketch
+    sweep name=WormThread profile=#ThreadProfile Path=#WormHelix solid=true
+endpart
+
+part name=WormWheel material="Bronze"
+    .rx = 90
+    .translate = ((0, 0, $wheel_z))
+
+    sketch name=WheelGear on=@Plane(((0,0,1)), (0,0,-$wheel_width / 2), ((1,0,0)))
+        polygon pointlist=@GearProfile($wheel_teeth, $module, 20, false)
+    endsketch
+    extrude profile=#WheelGear distance=$wheel_width mode=add
+
+    sketch name=WheelHub on=@Plane(((0,0,1)), (0,0,-($wheel_width / 2 + 4)), ((1,0,0)))
+        circle mode=cr c=(0,0) r=$wheel_hub_r
+    endsketch
+    extrude profile=#WheelHub distance=@($wheel_width + 8) mode=add
+
+    sketch name=WheelBore on=@Plane(((0,0,1)), (0,0,-($wheel_width / 2 + 6)), ((1,0,0)))
+        circle mode=cr c=(0,0) r=$wheel_shaft_r
+    endsketch
+    extrude profile=#WheelBore distance=@($wheel_width + 12) mode=cut
+
+    sketch name=WheelKeyway on=@Plane(((0,0,1)), (0,0,-($wheel_width / 2 + 6)), ((1,0,0)))
+        rect mode=2p point1=(-$key_w / 2, $wheel_shaft_r - 2) point2=($key_w / 2, $wheel_shaft_r + $key_d)
+    endsketch
+    extrude profile=#WheelKeyway distance=@($wheel_width + 12) mode=cut
+endpart
+
+part name=OutputShaft material="Steel"
+    .rx = 90
+    .translate = ((0, 0, $wheel_z))
+
+    params out_z_back=@(-($housing_half_y + 2))
+    params out_z_step=@($housing_half_y + 18)
+    params out_z_tip=@($housing_half_y + 42)
+    params out_stub_r=@($wheel_shaft_r * 0.85)
+
+    sketch name=OutBlank on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+        pline closed=true pointlist=[(0, $out_z_back), ($wheel_shaft_r, $out_z_back), ($wheel_shaft_r, $out_z_step), ($out_stub_r, $out_z_step), ($out_stub_r, $out_z_tip), (0, $out_z_tip)]
+    endsketch
+    revolve profile=#OutBlank axis=((0,0,1)) angle=360 mode=new
+
+    sketch name=ShaftKeyway on=@Plane(((0,0,1)), (0,0,-($wheel_width / 2 + 4)), ((1,0,0)))
+        rect mode=2p point1=(-$key_w / 2, $wheel_shaft_r - $key_d) point2=($key_w / 2, $wheel_shaft_r + 2)
+    endsketch
+    extrude profile=#ShaftKeyway distance=@($wheel_width + 8) mode=cut
+
+    sketch name=OutFlat on=@Plane(((0,0,1)), (0,0,$out_z_step + 4), ((1,0,0)))
+        rect mode=2p point1=(-$out_stub_r, $out_stub_r - 2) point2=($out_stub_r, $out_stub_r + 2)
+    endsketch
+    extrude profile=#OutFlat distance=18 mode=cut
+endpart
+
+part name=WheelKey material="Steel"
+    .rx = 90
+    .translate = ((0, 0, $wheel_z))
+
+    sketch name=KeyProfile on=@Plane(((0,0,1)), (0,0,-($wheel_width / 2 + 3)), ((1,0,0)))
+        rect mode=2p point1=(-$key_w / 2, $wheel_shaft_r - $key_d) point2=($key_w / 2, $wheel_shaft_r + $key_d)
+    endsketch
+    extrude profile=#KeyProfile distance=@($wheel_width + 6) mode=add
+endpart
+
+// @pres step name=DriveMesh mode=parallel
+// @pres rotate target=#Model.WormShaft axis=((1,0,0)) center=(0,0,46) angle=720 duration=6
+// @pres rotate target=#Model.WormWheel axis=((0,1,0)) center=(0,0,111) angle=36 duration=6
+// @pres rotate target=#Model.OutputShaft axis=((0,1,0)) center=(0,0,111) angle=36 duration=6
+// @pres rotate target=#Model.WheelKey axis=((0,1,0)) center=(0,0,111) angle=36 duration=6
+// @pres endstep
