@@ -5557,6 +5557,40 @@
       "sortOrder": null,
       "series": "art",
       "featureOrder": null
+    },
+    "bw-3b4c479deee11c27b49ecf76a67434be": {
+      "images": [
+        "Samples/FCL/.formulacad/bw-3b4c479deee11c27b49ecf76a67434be-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/bw-3b4c479deee11c27b49ecf76a67434be-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Hinged Road Flight Case Assembly",
+      "description": "Turn the two butterfly latches and follow the lid through 95 degrees on its long rear hinge. Adjust case width, depth, base and lid heights, and foam thickness to explore the lined interior.",
+      "markdown": null,
+      "file": "Samples/FCL/bw-3b4c479deee11c27b49ecf76a67434be-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/bw-3b4c479deee11c27b49ecf76a67434be-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Road Case",
+        "Enclosure",
+        "Hinged Lid",
+        "Butterfly Latch"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2027-01-01T21:07:16.7563714+00:00",
+      "sortOrder": null,
+      "series": "machinery",
+      "featureOrder": null
     }
   }
 }

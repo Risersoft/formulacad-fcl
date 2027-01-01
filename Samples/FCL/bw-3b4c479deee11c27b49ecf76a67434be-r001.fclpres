@@ -1,0 +1,23 @@
+#Env Pres
+#refer "bw-3b4c479deee11c27b49ecf76a67434be-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Unlatch_Butterfly_Latches mode=parallel
+rotate target=#ParametricHingedRoadFlightCaseAssembly.LeftLatchWing axis=((0,1,0)) center=(130,0,190) angle=180 duration=1.0
+rotate target=#ParametricHingedRoadFlightCaseAssembly.RightLatchWing axis=((0,1,0)) center=(390,0,190) angle=180 duration=1.0
+endstep
+step name=Open_Hinged_Lid mode=parallel
+rotate target=#ParametricHingedRoadFlightCaseAssembly.HingedLid axis=((-1,0,0)) center=(260,380,190) angle=95 duration=1.5
+endstep
+step name=Close_Hinged_Lid mode=parallel
+rotate target=#ParametricHingedRoadFlightCaseAssembly.HingedLid axis=((-1,0,0)) center=(260,380,190) angle=-95 duration=1.5
+endstep
+step name=Lock_Butterfly_Latches mode=parallel
+rotate target=#ParametricHingedRoadFlightCaseAssembly.LeftLatchWing axis=((0,1,0)) center=(130,0,190) angle=-180 duration=1.0
+rotate target=#ParametricHingedRoadFlightCaseAssembly.RightLatchWing axis=((0,1,0)) center=(390,0,190) angle=-180 duration=1.0
+endstep
+step name=Deploy_Carry_Handle mode=parallel
+rotate target=#ParametricHingedRoadFlightCaseAssembly.SideHandleBail axis=((0,1,0)) center=(520,190,110) angle=90 duration=1.0
+endstep
+step name=Stow_Carry_Handle mode=parallel
+rotate target=#ParametricHingedRoadFlightCaseAssembly.SideHandleBail axis=((0,1,0)) center=(520,190,110) angle=-90 duration=1.0
+endstep

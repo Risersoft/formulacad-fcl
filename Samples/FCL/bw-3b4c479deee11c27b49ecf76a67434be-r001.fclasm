@@ -1,0 +1,657 @@
+#Env Assembly
+
+// @overview Hinged 520 x 380 x 260 mm road flight case with tongue-and-groove aluminium valances, ball corners, dual butterfly latches, rear piano hinge, and recessed side handle.
+// @features Matte-black birch panels, satin aluminium L-trim and interlocking rim, zinc-plated steel corner balls with rivets, charcoal EVA foam, and articulated latches, lid, and handle.
+// @try Change caseWidth to 650 or lidHeight to 100 to resize the shell, aluminium extrusions, foam lining, and hardware spacing automatically.
+// @tags Road Case, Enclosure, Hinged Lid, Butterfly Latch
+
+param caseWidth:number=520 input=true name="Case Width" group="Dimensions" unit="mm" min=320 max=1000 step=10
+param caseDepth:number=380 input=true name="Case Depth" group="Dimensions" unit="mm" min=240 max=800 step=10
+param baseHeight:number=190 input=true name="Base Height" group="Dimensions" unit="mm" min=150 max=500 step=10
+param lidHeight:number=70 input=true name="Lid Height" group="Dimensions" unit="mm" min=50 max=250 step=5
+param foamThickness:number=15 input=true name="Foam Thickness" group="Interior" unit="mm" min=5 max=25 step=1
+
+params trimThk=2.5, panelThk=9, rimLeg=22
+params splitZ=$baseHeight, totalH=@($baseHeight + $lidHeight)
+params latchLeftX=@($caseWidth * 0.25), latchRightX=@($caseWidth * 0.75)
+params handleY=@($caseDepth * 0.5), handlePinZ=@($baseHeight - 80)
+params hingeLen=@($caseWidth - 80), knucklePitch=@(($caseWidth - 80) / 19), knuckleLen=@(($caseWidth - 80) / 19 - 0.5)
+
+// --- BASE SHELL PANELS (Matte-black laminated birch) ---
+
+part name=BaseBottomPanel material="BlackLaminate"
+    sketch name=s on=@Plane(((0,0,1)), (0,0,$trimThk), ((1,0,0)))
+        rect mode=2p point1=($trimThk, $trimThk) point2=($caseWidth - $trimThk, $caseDepth - $trimThk)
+    endsketch
+    extrude profile=#s distance=$panelThk mode=add
+endpart
+
+part name=BaseFrontPanel material="BlackLaminate"
+    sketch name=s on=@Plane(((0,-1,0)), (0,$trimThk + $panelThk,0), ((1,0,0)))
+        rect mode=2p point1=($trimThk + $panelThk, $trimThk + $panelThk) point2=($caseWidth - $trimThk - $panelThk, $splitZ - 4)
+    endsketch
+    extrude profile=#s distance=$panelThk mode=add
+    sketch name=cutL on=@Plane(((0,-1,0)), (0,$trimThk + $panelThk + 1,0), ((1,0,0)))
+        rect mode=2p point1=($latchLeftX - 24, $splitZ - 32) point2=($latchLeftX + 24, $splitZ - 2)
+    endsketch
+    extrude profile=#cutL distance=@($panelThk + 2) mode=cut
+    sketch name=cutR on=@Plane(((0,-1,0)), (0,$trimThk + $panelThk + 1,0), ((1,0,0)))
+        rect mode=2p point1=($latchRightX - 24, $splitZ - 32) point2=($latchRightX + 24, $splitZ - 2)
+    endsketch
+    extrude profile=#cutR distance=@($panelThk + 2) mode=cut
+endpart
+
+part name=BaseRearPanel material="BlackLaminate"
+    sketch name=s on=@Plane(((0,-1,0)), (0,$caseDepth - $trimThk,0), ((1,0,0)))
+        rect mode=2p point1=($trimThk + $panelThk, $trimThk + $panelThk) point2=($caseWidth - $trimThk - $panelThk, $splitZ - 4)
+    endsketch
+    extrude profile=#s distance=$panelThk mode=add
+endpart
+
+part name=BaseLeftPanel material="BlackLaminate"
+    sketch name=s on=@Plane(((1,0,0)), ($trimThk,0,0), ((0,1,0)))
+        rect mode=2p point1=($trimThk, $trimThk + $panelThk) point2=($caseDepth - $trimThk, $splitZ - 4)
+    endsketch
+    extrude profile=#s distance=$panelThk mode=add
+endpart
+
+part name=BaseRightPanel material="BlackLaminate"
+    sketch name=s on=@Plane(((1,0,0)), ($caseWidth - $trimThk - $panelThk,0,0), ((0,1,0)))
+        rect mode=2p point1=($trimThk, $trimThk + $panelThk) point2=($caseDepth - $trimThk, $splitZ - 4)
+    endsketch
+    extrude profile=#s distance=$panelThk mode=add
+    sketch name=cutH on=@Plane(((1,0,0)), ($caseWidth - $trimThk - $panelThk - 1,0,0), ((0,1,0)))
+        rect mode=2p point1=($handleY - 48, $handlePinZ - 14) point2=($handleY + 48, $handlePinZ + 56)
+    endsketch
+    extrude profile=#cutH distance=@($panelThk + 2) mode=cut
+endpart
+
+// --- BASE CHARCOAL EVA FOAM LINING ---
+
+part name=BaseFoamFloor material="Rubber" color="#2F323A"
+    params inset=@($trimThk + $panelThk)
+    sketch name=s on=@Plane(((0,0,1)), (0,0,$inset), ((1,0,0)))
+        rect mode=2p point1=($inset, $inset) point2=($caseWidth - $inset, $caseDepth - $inset)
+    endsketch
+    extrude profile=#s distance=$foamThickness mode=add
+endpart
+
+part name=BaseFoamWalls material="Rubber" color="#2F323A"
+    params inset=@($trimThk + $panelThk)
+    params inner=@($trimThk + $panelThk + $foamThickness)
+    params z0=@($trimThk + $panelThk + $foamThickness)
+    sketch name=s on=@Plane(((0,0,1)), (0,0,$z0), ((1,0,0)))
+        rect mode=2p point1=($inset, $inset) point2=($caseWidth - $inset, $caseDepth - $inset)
+        rect mode=2p point1=($inner, $inner) point2=($caseWidth - $inner, $caseDepth - $inner)
+    endsketch
+    extrude profile=#s distance=@($splitZ - 12 - $z0) mode=add
+endpart
+
+// --- BASE SATIN ALUMINIUM L-TRIM & TONGUE VALANCE ---
+
+part name=BaseVertTrim qty=4 newdef=true material="Aluminium"
+    params cx=@Choose($index, 0, $caseWidth, $caseWidth, 0)
+    params cy=@Choose($index, 0, 0, $caseDepth, $caseDepth)
+    params ang=@Choose($index, 0, 90, 180, 270)
+    .rz = $ang
+    .translate = (($cx, $cy, 22))
+    sketch name=s
+        pline closed=true pointlist=[(0,0), ($rimLeg,0), ($rimLeg,$trimThk), ($trimThk,$trimThk), ($trimThk,$rimLeg), (0,$rimLeg)]
+    endsketch
+    extrude profile=#s distance=@($splitZ - 14 - 22) mode=add
+endpart
+
+part name=BaseBotTrimX qty=2 newdef=true material="Aluminium"
+    params sx=@Choose($index, 22, $caseWidth - 22)
+    params sy=@Choose($index, 0, $caseDepth)
+    params ang=@Choose($index, 0, 180)
+    .rz = $ang
+    .translate = (($sx, $sy, 0))
+    sketch name=s on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+        pline closed=true pointlist=[(0,0), ($rimLeg,0), ($rimLeg,$trimThk), ($trimThk,$trimThk), ($trimThk,$rimLeg), (0,$rimLeg)]
+    endsketch
+    extrude profile=#s distance=@($caseWidth - 44) mode=add
+endpart
+
+part name=BaseBotTrimY qty=2 newdef=true material="Aluminium"
+    params sx=@Choose($index, 0, $caseWidth)
+    params sy=@Choose($index, $caseDepth - 22, 22)
+    params ang=@Choose($index, 0, 180)
+    .rz = $ang
+    .translate = (($sx, $sy, 0))
+    sketch name=s on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+        pline closed=true pointlist=[(0,0), ($rimLeg,0), ($rimLeg,$trimThk), ($trimThk,$trimThk), ($trimThk,$rimLeg), (0,$rimLeg)]
+    endsketch
+    extrude profile=#s distance=@($caseDepth - 44) mode=add
+endpart
+
+part name=BaseValanceFrontLeft material="Aluminium"
+    sketch name=s on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+        pline closed=true pointlist=[(0,$splitZ-14), ($trimThk,$splitZ-14), ($trimThk,$splitZ-4), ($trimThk+$panelThk,$splitZ-4), ($trimThk+$panelThk,$splitZ-12), ($trimThk+$panelThk+2,$splitZ-12), ($trimThk+$panelThk+2,$splitZ), (8.5,$splitZ), (8.5,$splitZ+2.5), (5.5,$splitZ+2.5), (5.5,$splitZ), (0,$splitZ)]
+    endsketch
+    extrude profile=#s distance=@($latchLeftX - 28) mode=add
+endpart
+
+part name=BaseValanceFrontMid material="Aluminium"
+    sketch name=s on=@Plane(((1,0,0)), ($latchLeftX + 28,0,0), ((0,1,0)))
+        pline closed=true pointlist=[(0,$splitZ-14), ($trimThk,$splitZ-14), ($trimThk,$splitZ-4), ($trimThk+$panelThk,$splitZ-4), ($trimThk+$panelThk,$splitZ-12), ($trimThk+$panelThk+2,$splitZ-12), ($trimThk+$panelThk+2,$splitZ), (8.5,$splitZ), (8.5,$splitZ+2.5), (5.5,$splitZ+2.5), (5.5,$splitZ), (0,$splitZ)]
+    endsketch
+    extrude profile=#s distance=@($latchRightX - $latchLeftX - 56) mode=add
+endpart
+
+part name=BaseValanceFrontRight material="Aluminium"
+    sketch name=s on=@Plane(((1,0,0)), ($latchRightX + 28,0,0), ((0,1,0)))
+        pline closed=true pointlist=[(0,$splitZ-14), ($trimThk,$splitZ-14), ($trimThk,$splitZ-4), ($trimThk+$panelThk,$splitZ-4), ($trimThk+$panelThk,$splitZ-12), ($trimThk+$panelThk+2,$splitZ-12), ($trimThk+$panelThk+2,$splitZ), (8.5,$splitZ), (8.5,$splitZ+2.5), (5.5,$splitZ+2.5), (5.5,$splitZ), (0,$splitZ)]
+    endsketch
+    extrude profile=#s distance=@($caseWidth - $latchRightX - 28) mode=add
+endpart
+
+part name=BaseValanceRear material="Aluminium"
+    .rz = 180
+    .translate = (($caseWidth, $caseDepth, 0))
+    sketch name=s on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+        pline closed=true pointlist=[(0,$splitZ-14), ($trimThk,$splitZ-14), ($trimThk,$splitZ-4), ($trimThk+$panelThk,$splitZ-4), ($trimThk+$panelThk,$splitZ-12), ($trimThk+$panelThk+2,$splitZ-12), ($trimThk+$panelThk+2,$splitZ), (8.5,$splitZ), (8.5,$splitZ+2.5), (5.5,$splitZ+2.5), (5.5,$splitZ), (0,$splitZ)]
+    endsketch
+    extrude profile=#s distance=$caseWidth mode=add
+endpart
+
+part name=BaseValanceLeft material="Aluminium"
+    .rz = 270
+    .translate = ((0, $caseDepth - $trimThk, 0))
+    sketch name=s on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+        pline closed=true pointlist=[(0,$splitZ-14), ($trimThk,$splitZ-14), ($trimThk,$splitZ-4), ($trimThk+$panelThk,$splitZ-4), ($trimThk+$panelThk,$splitZ-12), ($trimThk+$panelThk+2,$splitZ-12), ($trimThk+$panelThk+2,$splitZ), (8.5,$splitZ), (8.5,$splitZ+2.5), (5.5,$splitZ+2.5), (5.5,$splitZ), (0,$splitZ)]
+    endsketch
+    extrude profile=#s distance=@($caseDepth - 2*$trimThk) mode=add
+endpart
+
+part name=BaseValanceRight material="Aluminium"
+    .rz = 90
+    .translate = (($caseWidth, $trimThk, 0))
+    sketch name=s on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+        pline closed=true pointlist=[(0,$splitZ-14), ($trimThk,$splitZ-14), ($trimThk,$splitZ-4), ($trimThk+$panelThk,$splitZ-4), ($trimThk+$panelThk,$splitZ-12), ($trimThk+$panelThk+2,$splitZ-12), ($trimThk+$panelThk+2,$splitZ), (8.5,$splitZ), (8.5,$splitZ+2.5), (5.5,$splitZ+2.5), (5.5,$splitZ), (0,$splitZ)]
+    endsketch
+    extrude profile=#s distance=@($caseDepth - 2*$trimThk) mode=add
+endpart
+
+// --- BASE BALL CORNERS & RIVETS (Zinc-plated steel) ---
+
+part name=BaseCornerWings qty=4 newdef=true material="GalvanizedSteel"
+    params cx=@Choose($index, 0, $caseWidth, $caseWidth, 0)
+    params cy=@Choose($index, 0, 0, $caseDepth, $caseDepth)
+    params ang=@Choose($index, 0, 90, 180, 270)
+    .rz = $ang
+    .translate = (($cx, $cy, 0))
+    sketch name=wbot on=@Plane(((0,0,1)), (0,0,-2.0), ((1,0,0)))
+        pline closed=true pointlist=[(-2, -2), (32, -2), (32, 14), (14, 32), (-2, 32)]
+    endsketch
+    extrude profile=#wbot distance=2.2 mode=add
+    sketch name=wx on=@Plane(((1,0,0)), (-2.0,0,0), ((0,1,0)))
+        pline closed=true pointlist=[(-2, -2), (32, -2), (32, 14), (14, 32), (-2, 32)]
+    endsketch
+    extrude profile=#wx distance=2.2 mode=add
+    sketch name=wy on=@Plane(((0,-1,0)), (0,0.2,0), ((1,0,0)))
+        pline closed=true pointlist=[(-2, -2), (32, -2), (32, 14), (14, 32), (-2, 32)]
+    endsketch
+    extrude profile=#wy distance=2.2 mode=add
+endpart
+
+part name=BaseCornerBalls qty=4 newdef=true material="GalvanizedSteel"
+    params bx=@Choose($index, 7, $caseWidth - 7, $caseWidth - 7, 7)
+    params by=@Choose($index, 7, 7, $caseDepth - 7, $caseDepth - 7)
+    .translate = (($bx, $by, 7))
+    sphere radius=14
+endpart
+
+part name=BaseCornerRivets qty=4 newdef=true material="GalvanizedSteel"
+    params cx=@Choose($index, 0, $caseWidth, $caseWidth, 0)
+    params cy=@Choose($index, 0, 0, $caseDepth, $caseDepth)
+    params ang=@Choose($index, 0, 90, 180, 270)
+    .rz = $ang
+    .translate = (($cx, $cy, 0))
+    sketch name=rx on=@Plane(((1,0,0)), (-2.0,0,0), ((0,1,0)))
+        circle mode=cr centre=(24, 6) r=2.2
+        circle mode=cr centre=(6, 24) r=2.2
+    endsketch
+    extrude profile=#rx distance=-1.6 mode=add
+    sketch name=ry on=@Plane(((0,-1,0)), (0,-2.0,0), ((1,0,0)))
+        circle mode=cr centre=(24, 6) r=2.2
+        circle mode=cr centre=(6, 24) r=2.2
+    endsketch
+    extrude profile=#ry distance=1.6 mode=add
+endpart
+
+// --- REAR PIANO HINGE BASE LEAF & PIN ---
+
+part name=PianoHingeBase material="GalvanizedSteel"
+    sketch name=leaf on=@Plane(((0,-1,0)), (0,$caseDepth + 1.8,0), ((1,0,0)))
+        rect mode=2p point1=(40, $splitZ - 24) point2=($caseWidth - 40, $splitZ - 1.5)
+    endsketch
+    extrude profile=#leaf distance=1.8 mode=add
+endpart
+
+part name=PianoHingeBaseKnuckles qty=10 newdef=true material="GalvanizedSteel"
+    params kx=@(40 + 2 * ($index - 1) * $knucklePitch)
+    .translate = (($kx, $caseDepth, $splitZ))
+    sketch name=kn on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+        circle mode=cr centre=(0,0) r=4.2
+    endsketch
+    extrude profile=#kn distance=$knuckleLen mode=add
+endpart
+
+part name=PianoHingePin material="Steel"
+    .translate = ((40, $caseDepth, $splitZ))
+    sketch name=s on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+        circle mode=cr centre=(0,0) r=2.1
+    endsketch
+    extrude profile=#s distance=$hingeLen mode=add
+endpart
+
+// --- FRONT BUTTERFLY LATCH BASE DISHES (Recessed Stamped Cups) ---
+
+part name=LeftLatchDish material="GalvanizedSteel"
+    .translate = (($latchLeftX, 0, $splitZ))
+    sketch name=flange on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+        pline closed=true pointlist=[(-28,0), (-28,-36), (28,-36), (28,0), (21,0), (21,-29), (-21,-29), (-21,0)]
+    endsketch
+    extrude profile=#flange distance=2.0 mode=add
+    sketch name=walls on=@Plane(((0,-1,0)), (0,10,0), ((1,0,0)))
+        pline closed=true pointlist=[(-23,0), (-23,-31), (23,-31), (23,0), (21,0), (21,-29), (-21,-29), (-21,0)]
+    endsketch
+    extrude profile=#walls distance=11.0 mode=add
+    sketch name=back on=@Plane(((0,-1,0)), (0,12,0), ((1,0,0)))
+        rect mode=2p point1=(-23, -31) point2=(23, 0)
+    endsketch
+    extrude profile=#back distance=3.0 mode=add
+    sketch name=boss on=@Plane(((0,-1,0)), (0,11,0), ((1,0,0)))
+        circle mode=cr centre=(0,0) r=6.5
+    endsketch
+    extrude profile=#boss distance=9.0 mode=add
+endpart
+
+part name=RightLatchDish material="GalvanizedSteel"
+    .translate = (($latchRightX, 0, $splitZ))
+    sketch name=flange on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+        pline closed=true pointlist=[(-28,0), (-28,-36), (28,-36), (28,0), (21,0), (21,-29), (-21,-29), (-21,0)]
+    endsketch
+    extrude profile=#flange distance=2.0 mode=add
+    sketch name=walls on=@Plane(((0,-1,0)), (0,10,0), ((1,0,0)))
+        pline closed=true pointlist=[(-23,0), (-23,-31), (23,-31), (23,0), (21,0), (21,-29), (-21,-29), (-21,0)]
+    endsketch
+    extrude profile=#walls distance=11.0 mode=add
+    sketch name=back on=@Plane(((0,-1,0)), (0,12,0), ((1,0,0)))
+        rect mode=2p point1=(-23, -31) point2=(23, 0)
+    endsketch
+    extrude profile=#back distance=3.0 mode=add
+    sketch name=boss on=@Plane(((0,-1,0)), (0,11,0), ((1,0,0)))
+        circle mode=cr centre=(0,0) r=6.5
+    endsketch
+    extrude profile=#boss distance=9.0 mode=add
+endpart
+
+// --- MOVABLE BUTTERFLY LATCH WINGS ---
+
+part name=LeftLatchWing material="Steel"
+    .translate = (($latchLeftX, 0, $splitZ))
+    sketch name=hub on=@Plane(((0,-1,0)), (0,2,0), ((1,0,0)))
+        circle mode=cr centre=(0,0) r=5.2
+    endsketch
+    extrude profile=#hub distance=6.5 mode=add
+    sketch name=wing on=@Plane(((0,-1,0)), (0,-2.0,0), ((1,0,0)))
+        pline closed=true pointlist=[(-18,-5), (-6,-3), (-6,-8), (6,-8), (6,-3), (18,-5), (18,5), (6,3), (6,9), (-6,9), (-6,3), (-18,5)]
+    endsketch
+    extrude profile=#wing distance=3.0 mode=add
+    sketch name=hook on=@Plane(((0,-1,0)), (0,1.5,0), ((1,0,0)))
+        rect mode=2p point1=(-5.5, 2) point2=(5.5, 20) fr=2
+    endsketch
+    extrude profile=#hook distance=3.5 mode=add
+endpart
+
+part name=RightLatchWing material="Steel"
+    .translate = (($latchRightX, 0, $splitZ))
+    sketch name=hub on=@Plane(((0,-1,0)), (0,2,0), ((1,0,0)))
+        circle mode=cr centre=(0,0) r=5.2
+    endsketch
+    extrude profile=#hub distance=6.5 mode=add
+    sketch name=wing on=@Plane(((0,-1,0)), (0,-2.0,0), ((1,0,0)))
+        pline closed=true pointlist=[(-18,-5), (-6,-3), (-6,-8), (6,-8), (6,-3), (18,-5), (18,5), (6,3), (6,9), (-6,9), (-6,3), (-18,5)]
+    endsketch
+    extrude profile=#wing distance=3.0 mode=add
+    sketch name=hook on=@Plane(((0,-1,0)), (0,1.5,0), ((1,0,0)))
+        rect mode=2p point1=(-5.5, 2) point2=(5.5, 20) fr=2
+    endsketch
+    extrude profile=#hook distance=3.5 mode=add
+endpart
+
+// --- SIDE RECESSED CARRY HANDLE DISH & PIN (Stationary Recessed Cup) ---
+
+part name=SideHandleDish material="GalvanizedSteel"
+    .translate = (($caseWidth, $handleY, $handlePinZ))
+    sketch name=flange on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+        rect mode=2p point1=(-54, -18) point2=(54, 62) fr=8
+        rect mode=2p point1=(-44, -10) point2=(44, 52) fr=5
+    endsketch
+    extrude profile=#flange distance=2.0 mode=add
+    sketch name=walls on=@Plane(((1,0,0)), (-10,0,0), ((0,1,0)))
+        rect mode=2p point1=(-46, -12) point2=(46, 54) fr=6
+        rect mode=2p point1=(-44, -10) point2=(44, 52) fr=5
+    endsketch
+    extrude profile=#walls distance=11.0 mode=add
+    sketch name=back on=@Plane(((1,0,0)), (-12,0,0), ((0,1,0)))
+        rect mode=2p point1=(-46, -12) point2=(46, 54) fr=6
+    endsketch
+    extrude profile=#back distance=3.0 mode=add
+    sketch name=ears on=@Plane(((1,0,0)), (-11,0,0), ((0,1,0)))
+        circle mode=cr centre=(-40, 0) r=5.5
+        circle mode=cr centre=(40, 0) r=5.5
+    endsketch
+    extrude profile=#ears distance=12.0 mode=add
+endpart
+
+part name=SideHandlePin material="Steel"
+    .translate = (($caseWidth, $handleY - 43, $handlePinZ))
+    sketch name=s on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+        circle mode=cr centre=(0,0) r=2.8
+    endsketch
+    extrude profile=#s distance=-86 mode=add
+endpart
+
+// --- MOVABLE SIDE CARRY HANDLE BAIL ASSEMBLY ---
+
+assembly name=SideHandleBail
+    part name=BailBar material="GalvanizedSteel"
+        .translate = (($caseWidth, $handleY, $handlePinZ))
+        sketch name=armL on=@Plane(((1,0,0)), (-7.5,0,0), ((0,1,0)))
+            rect mode=2p point1=(-39, -3) point2=(-33, 46) fr=2
+        endsketch
+        extrude profile=#armL distance=5.0 mode=add
+        sketch name=armR on=@Plane(((1,0,0)), (-7.5,0,0), ((0,1,0)))
+            rect mode=2p point1=(33, -3) point2=(39, 46) fr=2
+        endsketch
+        extrude profile=#armR distance=5.0 mode=add
+        sketch name=cross on=@Plane(((0,-1,0)), (0,-36,0), ((1,0,0)))
+            circle mode=cr centre=(-5.0, 43) r=3.0
+        endsketch
+        extrude profile=#cross distance=-72 mode=add
+    endpart
+    part name=GripSleeve material="Rubber"
+        .translate = (($caseWidth - 5.0, $handleY - 28, $handlePinZ + 43))
+        sketch name=s on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            circle mode=cr centre=(0,0) r=6.2
+        endsketch
+        extrude profile=#s distance=-56 mode=add
+    endpart
+endassembly
+
+// --- HINGED LID SUBASSEMBLY ---
+
+assembly name=HingedLid
+    part name=LidTopPanel material="BlackLaminate"
+        sketch name=s on=@Plane(((0,0,1)), (0,0,$totalH - $trimThk - $panelThk), ((1,0,0)))
+            rect mode=2p point1=($trimThk, $trimThk) point2=($caseWidth - $trimThk, $caseDepth - $trimThk)
+        endsketch
+        extrude profile=#s distance=$panelThk mode=add
+    endpart
+
+    part name=LidFrontPanel material="BlackLaminate"
+        sketch name=s on=@Plane(((0,-1,0)), (0,$trimThk + $panelThk,0), ((1,0,0)))
+            rect mode=2p point1=($trimThk + $panelThk, $splitZ + 4) point2=($caseWidth - $trimThk - $panelThk, $totalH - $trimThk - $panelThk)
+        endsketch
+        extrude profile=#s distance=$panelThk mode=add
+        sketch name=cutL on=@Plane(((0,-1,0)), (0,$trimThk + $panelThk + 1,0), ((1,0,0)))
+            rect mode=2p point1=($latchLeftX - 24, $splitZ + 2) point2=($latchLeftX + 24, $splitZ + 28)
+        endsketch
+        extrude profile=#cutL distance=@($panelThk + 2) mode=cut
+        sketch name=cutR on=@Plane(((0,-1,0)), (0,$trimThk + $panelThk + 1,0), ((1,0,0)))
+            rect mode=2p point1=($latchRightX - 24, $splitZ + 2) point2=($latchRightX + 24, $splitZ + 28)
+        endsketch
+        extrude profile=#cutR distance=@($panelThk + 2) mode=cut
+    endpart
+
+    part name=LidRearPanel material="BlackLaminate"
+        sketch name=s on=@Plane(((0,-1,0)), (0,$caseDepth - $trimThk,0), ((1,0,0)))
+            rect mode=2p point1=($trimThk + $panelThk, $splitZ + 4) point2=($caseWidth - $trimThk - $panelThk, $totalH - $trimThk - $panelThk)
+        endsketch
+        extrude profile=#s distance=$panelThk mode=add
+    endpart
+
+    part name=LidLeftPanel material="BlackLaminate"
+        sketch name=s on=@Plane(((1,0,0)), ($trimThk,0,0), ((0,1,0)))
+            rect mode=2p point1=($trimThk, $splitZ + 4) point2=($caseDepth - $trimThk, $totalH - $trimThk - $panelThk)
+        endsketch
+        extrude profile=#s distance=$panelThk mode=add
+    endpart
+
+    part name=LidRightPanel material="BlackLaminate"
+        sketch name=s on=@Plane(((1,0,0)), ($caseWidth - $trimThk - $panelThk,0,0), ((0,1,0)))
+            rect mode=2p point1=($trimThk, $splitZ + 4) point2=($caseDepth - $trimThk, $totalH - $trimThk - $panelThk)
+        endsketch
+        extrude profile=#s distance=$panelThk mode=add
+    endpart
+
+    part name=LidFoamCeiling material="Rubber" color="#2F323A"
+        params inset=@($trimThk + $panelThk)
+        params z0=@($totalH - $trimThk - $panelThk - $foamThickness)
+        sketch name=s on=@Plane(((0,0,1)), (0,0,$z0), ((1,0,0)))
+            rect mode=2p point1=($inset, $inset) point2=($caseWidth - $inset, $caseDepth - $inset)
+        endsketch
+        extrude profile=#s distance=$foamThickness mode=add
+    endpart
+
+    part name=LidFoamWalls material="Rubber" color="#2F323A"
+        params inset=@($trimThk + $panelThk)
+        params inner=@($trimThk + $panelThk + $foamThickness)
+        params zTop=@($totalH - $trimThk - $panelThk - $foamThickness)
+        params zBot=@($splitZ + 12)
+        sketch name=s on=@Plane(((0,0,1)), (0,0,$zBot), ((1,0,0)))
+            rect mode=2p point1=($inset, $inset) point2=($caseWidth - $inset, $caseDepth - $inset)
+            rect mode=2p point1=($inner, $inner) point2=($caseWidth - $inner, $caseDepth - $inner)
+        endsketch
+        extrude profile=#s distance=@($zTop - $zBot) mode=add
+    endpart
+
+    part name=LidVertTrim qty=4 newdef=true material="Aluminium"
+        params cx=@Choose($index, 0, $caseWidth, $caseWidth, 0)
+        params cy=@Choose($index, 0, 0, $caseDepth, $caseDepth)
+        params ang=@Choose($index, 0, 90, 180, 270)
+        .rz = $ang
+        .translate = (($cx, $cy, $splitZ + 14))
+        sketch name=s
+            pline closed=true pointlist=[(0,0), ($rimLeg,0), ($rimLeg,$trimThk), ($trimThk,$trimThk), ($trimThk,$rimLeg), (0,$rimLeg)]
+        endsketch
+        extrude profile=#s distance=@($lidHeight - 14 - 22) mode=add
+    endpart
+
+    part name=LidTopTrimX qty=2 newdef=true material="Aluminium"
+        params sx=@Choose($index, 22, $caseWidth - 22)
+        params sy=@Choose($index, 0, $caseDepth)
+        params ang=@Choose($index, 0, 180)
+        .rz = $ang
+        .translate = (($sx, $sy, $totalH))
+        sketch name=s on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+            pline closed=true pointlist=[(0,0), ($rimLeg,0), ($rimLeg,-$trimThk), ($trimThk,-$trimThk), ($trimThk,-$rimLeg), (0,-$rimLeg)]
+        endsketch
+        extrude profile=#s distance=@($caseWidth - 44) mode=add
+    endpart
+
+    part name=LidTopTrimY qty=2 newdef=true material="Aluminium"
+        params sx=@Choose($index, 0, $caseWidth)
+        params sy=@Choose($index, $caseDepth - 22, 22)
+        params ang=@Choose($index, 0, 180)
+        .rz = $ang
+        .translate = (($sx, $sy, $totalH))
+        sketch name=s on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[(0,0), ($rimLeg,0), ($rimLeg,-$trimThk), ($trimThk,-$trimThk), ($trimThk,-$rimLeg), (0,-$rimLeg)]
+        endsketch
+        extrude profile=#s distance=@($caseDepth - 44) mode=add
+    endpart
+
+    part name=LidValanceFrontLeft material="Aluminium"
+        sketch name=s on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+            pline closed=true pointlist=[(0,$splitZ), (5.2,$splitZ), (5.2,$splitZ+3.2), (8.8,$splitZ+3.2), (8.8,$splitZ), ($trimThk+$panelThk+2,$splitZ), ($trimThk+$panelThk+2,$splitZ+12), ($trimThk+$panelThk,$splitZ+12), ($trimThk+$panelThk,$splitZ+4), ($trimThk,$splitZ+4), ($trimThk,$splitZ+14), (0,$splitZ+14)]
+        endsketch
+        extrude profile=#s distance=@($latchLeftX - 28) mode=add
+    endpart
+
+    part name=LidValanceFrontMid material="Aluminium"
+        sketch name=s on=@Plane(((1,0,0)), ($latchLeftX + 28,0,0), ((0,1,0)))
+            pline closed=true pointlist=[(0,$splitZ), (5.2,$splitZ), (5.2,$splitZ+3.2), (8.8,$splitZ+3.2), (8.8,$splitZ), ($trimThk+$panelThk+2,$splitZ), ($trimThk+$panelThk+2,$splitZ+12), ($trimThk+$panelThk,$splitZ+12), ($trimThk+$panelThk,$splitZ+4), ($trimThk,$splitZ+4), ($trimThk,$splitZ+14), (0,$splitZ+14)]
+        endsketch
+        extrude profile=#s distance=@($latchRightX - $latchLeftX - 56) mode=add
+    endpart
+
+    part name=LidValanceFrontRight material="Aluminium"
+        sketch name=s on=@Plane(((1,0,0)), ($latchRightX + 28,0,0), ((0,1,0)))
+            pline closed=true pointlist=[(0,$splitZ), (5.2,$splitZ), (5.2,$splitZ+3.2), (8.8,$splitZ+3.2), (8.8,$splitZ), ($trimThk+$panelThk+2,$splitZ), ($trimThk+$panelThk+2,$splitZ+12), ($trimThk+$panelThk,$splitZ+12), ($trimThk+$panelThk,$splitZ+4), ($trimThk,$splitZ+4), ($trimThk,$splitZ+14), (0,$splitZ+14)]
+        endsketch
+        extrude profile=#s distance=@($caseWidth - $latchRightX - 28) mode=add
+    endpart
+
+    part name=LidValanceRear material="Aluminium"
+        .rz = 180
+        .translate = (($caseWidth, $caseDepth, 0))
+        sketch name=s on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+            pline closed=true pointlist=[(0,$splitZ), (5.2,$splitZ), (5.2,$splitZ+3.2), (8.8,$splitZ+3.2), (8.8,$splitZ), ($trimThk+$panelThk+2,$splitZ), ($trimThk+$panelThk+2,$splitZ+12), ($trimThk+$panelThk,$splitZ+12), ($trimThk+$panelThk,$splitZ+4), ($trimThk,$splitZ+4), ($trimThk,$splitZ+14), (0,$splitZ+14)]
+        endsketch
+        extrude profile=#s distance=$caseWidth mode=add
+    endpart
+
+    part name=LidValanceLeft material="Aluminium"
+        .rz = 270
+        .translate = ((0, $caseDepth - $trimThk, 0))
+        sketch name=s on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+            pline closed=true pointlist=[(0,$splitZ), (5.2,$splitZ), (5.2,$splitZ+3.2), (8.8,$splitZ+3.2), (8.8,$splitZ), ($trimThk+$panelThk+2,$splitZ), ($trimThk+$panelThk+2,$splitZ+12), ($trimThk+$panelThk,$splitZ+12), ($trimThk+$panelThk,$splitZ+4), ($trimThk,$splitZ+4), ($trimThk,$splitZ+14), (0,$splitZ+14)]
+        endsketch
+        extrude profile=#s distance=@($caseDepth - 2*$trimThk) mode=add
+    endpart
+
+    part name=LidValanceRight material="Aluminium"
+        .rz = 90
+        .translate = (($caseWidth, $trimThk, 0))
+        sketch name=s on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+            pline closed=true pointlist=[(0,$splitZ), (5.2,$splitZ), (5.2,$splitZ+3.2), (8.8,$splitZ+3.2), (8.8,$splitZ), ($trimThk+$panelThk+2,$splitZ), ($trimThk+$panelThk+2,$splitZ+12), ($trimThk+$panelThk,$splitZ+12), ($trimThk+$panelThk,$splitZ+4), ($trimThk,$splitZ+4), ($trimThk,$splitZ+14), (0,$splitZ+14)]
+        endsketch
+        extrude profile=#s distance=@($caseDepth - 2*$trimThk) mode=add
+    endpart
+
+    part name=LidCornerWings qty=4 newdef=true material="GalvanizedSteel"
+        params cx=@Choose($index, 0, $caseWidth, $caseWidth, 0)
+        params cy=@Choose($index, 0, 0, $caseDepth, $caseDepth)
+        params ang=@Choose($index, 0, 90, 180, 270)
+        .rz = $ang
+        .translate = (($cx, $cy, $totalH))
+        sketch name=wtop on=@Plane(((0,0,1)), (0,0,-0.2), ((1,0,0)))
+            pline closed=true pointlist=[(-2, -2), (32, -2), (32, 14), (14, 32), (-2, 32)]
+        endsketch
+        extrude profile=#wtop distance=2.2 mode=add
+        sketch name=wx on=@Plane(((1,0,0)), (-2.0,0,0), ((0,1,0)))
+            pline closed=true pointlist=[(-2, 2), (32, 2), (32, -14), (14, -32), (-2, -32)]
+        endsketch
+        extrude profile=#wx distance=2.2 mode=add
+        sketch name=wy on=@Plane(((0,-1,0)), (0,0.2,0), ((1,0,0)))
+            pline closed=true pointlist=[(-2, 2), (32, 2), (32, -14), (14, -32), (-2, -32)]
+        endsketch
+        extrude profile=#wy distance=2.2 mode=add
+    endpart
+
+    part name=LidCornerBalls qty=4 newdef=true material="GalvanizedSteel"
+        params bx=@Choose($index, 7, $caseWidth - 7, $caseWidth - 7, 7)
+        params by=@Choose($index, 7, 7, $caseDepth - 7, $caseDepth - 7)
+        .translate = (($bx, $by, $totalH - 7))
+        sphere radius=14
+    endpart
+
+    part name=LidCornerRivets qty=4 newdef=true material="GalvanizedSteel"
+        params cx=@Choose($index, 0, $caseWidth, $caseWidth, 0)
+        params cy=@Choose($index, 0, 0, $caseDepth, $caseDepth)
+        params ang=@Choose($index, 0, 90, 180, 270)
+        .rz = $ang
+        .translate = (($cx, $cy, $totalH))
+        sketch name=rx on=@Plane(((1,0,0)), (-2.0,0,0), ((0,1,0)))
+            circle mode=cr centre=(24, -6) r=2.2
+            circle mode=cr centre=(6, -24) r=2.2
+        endsketch
+        extrude profile=#rx distance=-1.6 mode=add
+        sketch name=ry on=@Plane(((0,-1,0)), (0,-2.0,0), ((1,0,0)))
+            circle mode=cr centre=(24, -6) r=2.2
+            circle mode=cr centre=(6, -24) r=2.2
+        endsketch
+        extrude profile=#ry distance=1.6 mode=add
+    endpart
+
+    part name=PianoHingeLid material="GalvanizedSteel"
+        sketch name=leaf on=@Plane(((0,-1,0)), (0,$caseDepth + 1.8,0), ((1,0,0)))
+            rect mode=2p point1=(40, $splitZ + 1.5) point2=($caseWidth - 40, $splitZ + 24)
+        endsketch
+        extrude profile=#leaf distance=1.8 mode=add
+    endpart
+
+    part name=PianoHingeLidKnuckles qty=9 newdef=true material="GalvanizedSteel"
+        params kx=@(40 + (2 * $index - 1) * $knucklePitch)
+        .translate = (($kx, $caseDepth, $splitZ))
+        sketch name=kn on=@Plane(((1,0,0)), (0,0,0), ((0,1,0)))
+            circle mode=cr centre=(0,0) r=4.2
+        endsketch
+        extrude profile=#kn distance=$knuckleLen mode=add
+    endpart
+
+    part name=LeftLatchCatch material="GalvanizedSteel"
+        .translate = (($latchLeftX, 0, $splitZ))
+        sketch name=flange on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[(-28,0), (-21,0), (-21,23), (21,23), (21,0), (28,0), (28,30), (-28,30)]
+        endsketch
+        extrude profile=#flange distance=2.0 mode=add
+        sketch name=walls on=@Plane(((0,-1,0)), (0,10,0), ((1,0,0)))
+            pline closed=true pointlist=[(-23,0), (-21,0), (-21,23), (21,23), (21,0), (23,0), (23,25), (-23,25)]
+        endsketch
+        extrude profile=#walls distance=11.0 mode=add
+        sketch name=back on=@Plane(((0,-1,0)), (0,12,0), ((1,0,0)))
+            rect mode=2p point1=(-23, 0) point2=(23, 25)
+        endsketch
+        extrude profile=#back distance=3.0 mode=add
+        sketch name=keeper on=@Plane(((0,-1,0)), (0,11,0), ((1,0,0)))
+            rect mode=2p point1=(-8, 16) point2=(8, 22) fr=2
+        endsketch
+        extrude profile=#keeper distance=10.0 mode=add
+    endpart
+
+    part name=RightLatchCatch material="GalvanizedSteel"
+        .translate = (($latchRightX, 0, $splitZ))
+        sketch name=flange on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            pline closed=true pointlist=[(-28,0), (-21,0), (-21,23), (21,23), (21,0), (28,0), (28,30), (-28,30)]
+        endsketch
+        extrude profile=#flange distance=2.0 mode=add
+        sketch name=walls on=@Plane(((0,-1,0)), (0,10,0), ((1,0,0)))
+            pline closed=true pointlist=[(-23,0), (-21,0), (-21,23), (21,23), (21,0), (23,0), (23,25), (-23,25)]
+        endsketch
+        extrude profile=#walls distance=11.0 mode=add
+        sketch name=back on=@Plane(((0,-1,0)), (0,12,0), ((1,0,0)))
+            rect mode=2p point1=(-23, 0) point2=(23, 25)
+        endsketch
+        extrude profile=#back distance=3.0 mode=add
+        sketch name=keeper on=@Plane(((0,-1,0)), (0,11,0), ((1,0,0)))
+            rect mode=2p point1=(-8, 16) point2=(8, 22) fr=2
+        endsketch
+        extrude profile=#keeper distance=10.0 mode=add
+    endpart
+endassembly
+
+// @pres step name=Unlatch_Butterfly_Latches mode=parallel
+// @pres rotate target=#Model.LeftLatchWing axis=((0,1,0)) center=(130,0,190) angle=180 duration=1.0
+// @pres rotate target=#Model.RightLatchWing axis=((0,1,0)) center=(390,0,190) angle=180 duration=1.0
+// @pres endstep
+// @pres step name=Open_Hinged_Lid mode=parallel
+// @pres rotate target=#Model.HingedLid axis=((-1,0,0)) center=(260,380,190) angle=95 duration=1.5
+// @pres endstep
+// @pres step name=Close_Hinged_Lid mode=parallel
+// @pres rotate target=#Model.HingedLid axis=((-1,0,0)) center=(260,380,190) angle=-95 duration=1.5
+// @pres endstep
+// @pres step name=Lock_Butterfly_Latches mode=parallel
+// @pres rotate target=#Model.LeftLatchWing axis=((0,1,0)) center=(130,0,190) angle=-180 duration=1.0
+// @pres rotate target=#Model.RightLatchWing axis=((0,1,0)) center=(390,0,190) angle=-180 duration=1.0
+// @pres endstep
+// @pres step name=Deploy_Carry_Handle mode=parallel
+// @pres rotate target=#Model.SideHandleBail axis=((0,1,0)) center=(520,190,110) angle=90 duration=1.0
+// @pres endstep
+// @pres step name=Stow_Carry_Handle mode=parallel
+// @pres rotate target=#Model.SideHandleBail axis=((0,1,0)) center=(520,190,110) angle=-90 duration=1.0
+// @pres endstep
