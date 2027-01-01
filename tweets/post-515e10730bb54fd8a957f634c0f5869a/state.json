@@ -3,8 +3,17 @@
   "id": "post-515e10730bb54fd8a957f634c0f5869a",
   "currentRevision": 2,
   "revisionHash": "48f46e873a579965699b6bd14de1ac0af5e8bc2ba409d72d2523f12bfc481afd",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "48f46e873a579965699b6bd14de1ac0af5e8bc2ba409d72d2523f12bfc481afd",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the AI-authored cylinder FCL, bore and gland profiles, twin seals and rod travel against the cutaway clip and linked model.",
+      "reviewedAt": "2027-01-01T00:44:57.397545+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
