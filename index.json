@@ -5591,6 +5591,40 @@
       "sortOrder": null,
       "series": "machinery",
       "featureOrder": null
+    },
+    "bw-012892f618febff3a490ac78be6a4f35": {
+      "images": [
+        "Samples/FCL/.formulacad/bw-012892f618febff3a490ac78be6a4f35-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/bw-012892f618febff3a490ac78be6a4f35-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Compact Microwave Oven Assembly",
+      "description": "Open the viewing door to inspect the stainless cavity and glass turntable. Change the cabinet dimensions, turntable diameter or door angle. The animation pushes the release, swings the door and turns the dial.",
+      "markdown": null,
+      "file": "Samples/FCL/bw-012892f618febff3a490ac78be6a4f35-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/bw-012892f618febff3a490ac78be6a4f35-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Appliance",
+        "Microwave",
+        "SheetMetal",
+        "Turntable"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2027-01-01T21:07:55.4938717+00:00",
+      "sortOrder": null,
+      "series": "consumer",
+      "featureOrder": null
     }
   }
 }

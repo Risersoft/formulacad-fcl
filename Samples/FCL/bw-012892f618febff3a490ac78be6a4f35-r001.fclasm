@@ -1,0 +1,291 @@
+#Env Assembly
+
+// @overview Compact countertop microwave oven assembly with folded white enamel outer shell, stainless cavity, right-hand control panel, hinged viewing door, and rotating glass turntable.
+// @features Native sheet-metal U-shell with two 90-degree bends, stepped glass turntable on a 3-arm nylon coupler, smoked acrylic door window, rotary timer dial, and recessed push-latch button.
+// @try Set doorOpenAngle to 90 deg or turntableDiameter to 270 mm to check door swing clearance and turntable fit inside the stainless cavity.
+// @tags Appliance, Microwave, SheetMetal, Turntable
+
+param cabinetWidth:number=440 input=true name="Cabinet Width" group="Dimensions" unit="mm" min=420 max=560 step=5
+param cabinetDepth:number=330 input=true name="Cabinet Depth" group="Dimensions" unit="mm" min=330 max=450 step=5
+param cabinetHeight:number=260 input=true name="Cabinet Height" group="Dimensions" unit="mm" min=220 max=340 step=5
+param turntableDiameter:number=245 input=true name="Turntable Diameter" group="Dimensions" unit="mm" min=200 max=270 step=5
+param doorOpenAngle:number=0 input=true name="Door Open Angle" group="Controls" unit="deg" min=0 max=110 step=5
+
+params shellThk=1.2, bendR=4, footH=10, baseZ=10
+params frontPanelDepth=22
+params panelWidth=90
+params panelStartX=@($cabinetWidth - $panelWidth)
+params panelCenterX=@($panelStartX + $panelWidth / 2)
+params cavityLeft=30
+params cavityRight=@($panelStartX)
+params cavityFrontY=23
+params cavityBackY=@($cabinetDepth - 23)
+params cavityFloorZ=36
+params cavityCeilingZ=@($cabinetHeight - 18)
+params cavityCenterX=@(($cavityLeft + $cavityRight) / 2)
+params cavityCenterY=@(($cavityFrontY + $cavityBackY) / 2)
+params hingeX=6, hingeY=0, hingeZBot=20, hingeZTop=@($cabinetHeight - 20)
+params turntableZ=42
+params ttRadius=@($turntableDiameter / 2)
+params dialX=@($panelCenterX), dialY=0, dialZ=@($cabinetHeight - 85)
+params buttonX=@($panelCenterX), buttonY=0, buttonZ=45
+
+assembly name=OuterHousing
+
+    part name=OuterShell material="GlossPaint" color="#F8F7F3"
+        .translate = ((0, 0, $cabinetHeight - $shellThk))
+
+        sketch name=TopPanelSketch
+            rect mode=2p p1=($bendR + $shellThk, $frontPanelDepth) p2=($cabinetWidth - $bendR - $shellThk, $cabinetDepth)
+        endsketch
+
+        sheetmetal name=TopPanel profile=#TopPanelSketch thickness=$shellThk density=7850
+        flange name=LeftSideWall parent=#TopPanel edge="faces.top[0].edges.left[0]" direction="down" angle=90 radius=$bendR length=@($cabinetHeight - $baseZ - $shellThk - $bendR)
+        flange name=RightSideWall parent=#TopPanel edge="faces.top[0].edges.right[0]" direction="down" angle=90 radius=$bendR length=@($cabinetHeight - $baseZ - $shellThk - $bendR)
+    endpart
+
+    part name=BaseChassis material="GalvanizedSteel"
+        sketch name=BasePanSketch on=@Plane(((0,0,1)), (0, 0, $baseZ), ((1,0,0)))
+            rect mode=2p p1=($shellThk, $frontPanelDepth) p2=($cabinetWidth - $shellThk, $cabinetDepth - $shellThk)
+        endsketch
+        extrude profile=#BasePanSketch distance=4 mode=add
+
+        sketch name=SupportRailsSketch on=@Plane(((0,0,1)), (0, 0, $baseZ + 3), ((1,0,0)))
+            rect mode=2p p1=($cavityLeft + 8, $cavityFrontY + 12) p2=($cavityRight - 8, $cavityBackY - 12)
+        endsketch
+        extrude profile=#SupportRailsSketch distance=@($cavityFloorZ - 1.5 - ($baseZ + 3)) mode=add
+    endpart
+
+    part name=RearBackplate material="GalvanizedSteel"
+        sketch name=BackplateSketch on=@Plane(((0,-1,0)), (0, $cabinetDepth, 0), ((1,0,0)))
+            rect mode=2p p1=($shellThk, $baseZ) p2=($cabinetWidth - $shellThk, $cabinetHeight - $shellThk)
+            rect mode=2p p1=(56, 110 + ($index - 1) * 16) p2=(146, 118 + ($index - 1) * 16) qty=6
+        endsketch
+        extrude profile=#BackplateSketch distance=1.5 mode=add
+    endpart
+
+    part name=CabinetFoot qty=4 material="Rubber"
+        .translate = ((36 + @Mod($index - 1, 2) * ($cabinetWidth - 72), $frontPanelDepth + 24 + @Floor(($index - 1) / 2) * ($cabinetDepth - $frontPanelDepth - 50), 0))
+
+        sketch name=FootSketch
+            circle mode=cr c=(0,0) r=14
+        endsketch
+        extrude profile=#FootSketch distance=$footH mode=add
+    endpart
+
+endassembly
+
+assembly name=InnerCavity
+
+    part name=CavityLiner material="StainlessSteel"
+        sketch name=CavityOuterSketch on=@Plane(((0,0,1)), (0, 0, $cavityFloorZ - 1.5), ((1,0,0)))
+            rect mode=2p p1=($cavityLeft - 1.5, $cavityFrontY) p2=($cavityRight + 1.5, $cavityBackY + 1.5)
+        endsketch
+        extrude profile=#CavityOuterSketch distance=@($cavityCeilingZ - $cavityFloorZ + 3) mode=add
+
+        sketch name=CavityCutSketch on=@Plane(((0,0,1)), (0, 0, $cavityFloorZ), ((1,0,0)))
+            rect mode=2p p1=($cavityLeft, $cavityFrontY - 2) p2=($cavityRight, $cavityBackY)
+        endsketch
+        extrude profile=#CavityCutSketch distance=@($cavityCeilingZ - $cavityFloorZ) mode=cut
+
+        sketch name=CavityFrontFlangeSketch on=@Plane(((0,-1,0)), (0, $cavityFrontY + 1, 0), ((1,0,0)))
+            rect mode=2p p1=(18, $cavityFloorZ - 10) p2=($cavityRight + 1.5, $cavityCeilingZ + 8)
+            rect mode=2p p1=($cavityLeft, $cavityFloorZ) p2=($cavityRight, $cavityCeilingZ)
+        endsketch
+        extrude profile=#CavityFrontFlangeSketch distance=@($cavityFrontY + 1 - $frontPanelDepth) mode=add
+    endpart
+
+    part name=WaveguideCover material="MattePaint" color="#C8C5BC"
+        sketch name=WaveguideSketch on=@Plane(((1,0,0)), ($cavityRight - 1.5, 0, 0), ((0,1,0)))
+            rect mode=2p p1=($cavityCenterY - 45, $cavityFloorZ + 60) p2=($cavityCenterY + 45, $cavityCeilingZ - 55) filletradius=4
+        endsketch
+        extrude profile=#WaveguideSketch distance=1.5 mode=add
+    endpart
+
+    part name=DriveShaft material="StainlessSteel"
+        .translate = (($cavityCenterX, $cavityCenterY, $cavityFloorZ - 4))
+        sketch name=ShaftSketch
+            circle mode=cr c=(0,0) r=4
+        endsketch
+        extrude profile=#ShaftSketch distance=6 mode=add
+    endpart
+
+    part name=RollerRing material="Nylon"
+        .translate = (($cavityCenterX, $cavityCenterY, $cavityFloorZ))
+        sketch name=RollerRingSketch
+            circle mode=cr c=(0,0) r=@($ttRadius * 0.66)
+            circle mode=cr c=(0,0) r=@($ttRadius * 0.58)
+        endsketch
+        extrude profile=#RollerRingSketch distance=4 mode=add
+    endpart
+
+endassembly
+
+assembly name=GlassTurntable
+    .translate = (($cavityCenterX, $cavityCenterY, $turntableZ))
+
+    part name=CouplerHub material="Nylon"
+        sketch name=HubSketch on=@Plane(((0,0,1)), (0, 0, -6), ((1,0,0)))
+            circle mode=cr c=(0,0) r=10
+        endsketch
+        extrude profile=#HubSketch distance=6 mode=add
+    endpart
+
+    part name=CouplerArm qty=3 material="Nylon"
+        .translate = ((0, 0, -5))
+        .rz = @(($index - 1) * 120)
+        sketch name=ArmSketch
+            rect mode=2p p1=(4, -3) p2=(28, 3) filletradius=2
+        endsketch
+        extrude profile=#ArmSketch distance=4.5 mode=add
+    endpart
+
+    part name=TurntableTray material="ClearGlass" color="#C8E8ED"
+        sketch name=TrayCenterSketch
+            circle mode=cr c=(0,0) r=12
+        endsketch
+        extrude profile=#TrayCenterSketch distance=5 mode=add
+
+        sketch name=TrayRimSketch on=@Plane(((0,-1,0)), (0, 0, 0), ((1,0,0)))
+            pline closed=true pointlist=[(10,0),(10,5),($ttRadius - 14,5),($ttRadius - 6,11),($ttRadius,11),($ttRadius,7),($ttRadius - 8,0.5),($ttRadius * 0.65,0.5),($ttRadius * 0.65,-2),($ttRadius * 0.59,-2),($ttRadius * 0.59,0)]
+        endsketch
+        revolve profile=#TrayRimSketch axis=((0,0,1)) angle=360 mode=add
+    endpart
+
+endassembly
+
+assembly name=ControlPanel
+
+    part name=ControlPanelBezel material="MattePaint" color="#32363F"
+        sketch name=PanelBackSketch on=@Plane(((0,-1,0)), (0, $frontPanelDepth, 0), ((1,0,0)))
+            rect mode=2p p1=($panelStartX, $baseZ + 2) p2=($cabinetWidth - $shellThk, $cabinetHeight - 2)
+        endsketch
+        extrude profile=#PanelBackSketch distance=@($frontPanelDepth - 5) mode=add
+
+        sketch name=PanelFrontFasciaSketch on=@Plane(((0,-1,0)), (0, 6, 0), ((1,0,0)))
+            rect mode=2p p1=($panelStartX, $baseZ + 2) p2=($cabinetWidth - $shellThk, $cabinetHeight - 2)
+            circle mode=cr c=($dialX, $dialZ) r=24
+            rect mode=2p p1=($buttonX - 22, $buttonZ - 12) p2=($buttonX + 22, $buttonZ + 12) filletradius=4
+        endsketch
+        extrude profile=#PanelFrontFasciaSketch distance=6 mode=add
+    endpart
+
+    part name=DisplayFrame material="StainlessSteel"
+        sketch name=DisplayFrameSketch on=@Plane(((0,-1,0)), (0, 1.5, 0), ((1,0,0)))
+            rect mode=2p p1=($panelStartX + 14, $cabinetHeight - 48) p2=($cabinetWidth - 14, $cabinetHeight - 18) filletradius=4
+            rect mode=2p p1=($panelStartX + 16, $cabinetHeight - 46) p2=($cabinetWidth - 16, $cabinetHeight - 20) filletradius=2.5
+        endsketch
+        extrude profile=#DisplayFrameSketch distance=2 mode=add
+    endpart
+
+    part name=DisplayWindow material="TintedGlass" color="#263B4D"
+        sketch name=DisplaySketch on=@Plane(((0,-1,0)), (0, 1.5, 0), ((1,0,0)))
+            rect mode=2p p1=($panelStartX + 16, $cabinetHeight - 46) p2=($cabinetWidth - 16, $cabinetHeight - 20) filletradius=2.5
+        endsketch
+        extrude profile=#DisplaySketch distance=1.5 mode=add
+    endpart
+
+    part name=DialTrimRing material="StainlessSteel"
+        .translate = (($dialX, $dialY, $dialZ))
+        sketch name=DialRingSketch on=@Plane(((0,-1,0)), (0, 6, 0), ((1,0,0)))
+            circle mode=cr c=(0,0) r=23
+            circle mode=cr c=(0,0) r=19
+        endsketch
+        extrude profile=#DialRingSketch distance=8 mode=add
+    endpart
+
+    assembly name=TimerDial
+        .translate = (($dialX, $dialY, $dialZ))
+
+        part name=DialBody material="MattePaint" color="#3E434D"
+            sketch name=DialKnobSketch on=@Plane(((0,-1,0)), (0, 2, 0), ((1,0,0)))
+                circle mode=cr c=(0,0) r=18
+            endsketch
+            extrude profile=#DialKnobSketch distance=16 mode=add
+        endpart
+
+        part name=DialPointer material="StainlessSteel"
+            sketch name=DialPointerSketch on=@Plane(((0,-1,0)), (0, -13, 0), ((1,0,0)))
+                rect mode=2p p1=(-1.8, -1) p2=(1.8, 15.5) filletradius=1
+            endsketch
+            extrude profile=#DialPointerSketch distance=3.5 mode=add
+        endpart
+    endassembly
+
+    part name=DoorReleaseButton material="MattePaint" color="#525866"
+        .translate = (($buttonX, $buttonY, $buttonZ))
+        sketch name=ButtonPadSketch on=@Plane(((0,-1,0)), (0, 6, 0), ((1,0,0)))
+            rect mode=2p p1=(-20, -10) p2=(20, 10) filletradius=3
+        endsketch
+        extrude profile=#ButtonPadSketch distance=9 mode=add
+    endpart
+
+endassembly
+
+assembly name=SwingingDoor
+    .rz = @(-$doorOpenAngle)
+    .translate = (($hingeX, $hingeY, 0))
+
+    part name=DoorOuterFrame material="GlossPaint" color="#F8F7F3"
+        sketch name=DoorOuterSketch on=@Plane(((0,-1,0)), (0, 18, 0), ((1,0,0)))
+            rect mode=2p p1=(1.5 - $hingeX, $baseZ + 2) p2=($panelStartX - 2 - $hingeX, $cabinetHeight - 2) filletradius=3
+            rect mode=2p p1=(44 - $hingeX, 52) p2=($panelStartX - 34 - $hingeX, $cabinetHeight - 42) filletradius=6
+        endsketch
+        extrude profile=#DoorOuterSketch distance=18 mode=add
+    endpart
+
+    part name=DoorWindowBezel material="MattePaint" color="#32363F"
+        sketch name=WindowBezelSketch on=@Plane(((0,-1,0)), (0, 2, 0), ((1,0,0)))
+            rect mode=2p p1=(38 - $hingeX, 46) p2=($panelStartX - 28 - $hingeX, $cabinetHeight - 36) filletradius=8
+            rect mode=2p p1=(44 - $hingeX, 52) p2=($panelStartX - 34 - $hingeX, $cabinetHeight - 42) filletradius=6
+        endsketch
+        extrude profile=#WindowBezelSketch distance=2.5 mode=add
+    endpart
+
+    part name=DoorWindow material="Acrylic" color="#2D343E"
+        sketch name=WindowGlassSketch on=@Plane(((0,-1,0)), (0, 12, 0), ((1,0,0)))
+            rect mode=2p p1=(44 - $hingeX, 52) p2=($panelStartX - 34 - $hingeX, $cabinetHeight - 42) filletradius=6
+        endsketch
+        extrude profile=#WindowGlassSketch distance=8 mode=add
+    endpart
+
+    part name=DoorChokeFrame material="MattePaint" color="#32363F"
+        sketch name=ChokeFrameSketch on=@Plane(((0,-1,0)), (0, $frontPanelDepth, 0), ((1,0,0)))
+            rect mode=2p p1=($cavityLeft - $hingeX, $cavityFloorZ) p2=($cavityRight - 4 - $hingeX, $cavityCeilingZ)
+            rect mode=2p p1=(44 - $hingeX, 52) p2=($panelStartX - 34 - $hingeX, $cabinetHeight - 42)
+        endsketch
+        extrude profile=#ChokeFrameSketch distance=4 mode=add
+    endpart
+
+    part name=DoorHandleTrim material="MattePaint" color="#32363F"
+        sketch name=HandleTrimSketch on=@Plane(((0,-1,0)), (0, 0, 0), ((1,0,0)))
+            rect mode=2p p1=($panelStartX - 18 - $hingeX, 28) p2=($panelStartX - 4 - $hingeX, $cabinetHeight - 28) filletradius=2
+        endsketch
+        extrude profile=#HandleTrimSketch distance=4 mode=add
+    endpart
+
+    part name=HingePin qty=2 material="StainlessSteel"
+        .translate = ((0, 0, @If($index < 2, $hingeZBot - 4, $hingeZTop - 8)))
+        sketch name=HingePinSketch
+            circle mode=cr c=(0,0) r=3
+        endsketch
+        extrude profile=#HingePinSketch distance=12 mode=add
+    endpart
+
+endassembly
+
+// @pres step name=DoorReleaseButton mode=sequence
+// @pres explode target=#Model.ControlPanel.DoorReleaseButton direction=((0,1,0)) distance=5 duration=0.5
+// @pres explode target=#Model.ControlPanel.DoorReleaseButton direction=((0,-1,0)) distance=5 duration=0.5
+// @pres endstep
+// @pres step name=SwingingDoor mode=sequence
+// @pres rotate target=#Model.SwingingDoor axis=((0,0,1)) center=(6,0,0) angle=-105 duration=1.5
+// @pres rotate target=#Model.SwingingDoor axis=((0,0,1)) center=(6,0,0) angle=105 duration=1.5
+// @pres endstep
+// @pres step name=TimerDial mode=sequence
+// @pres rotate target=#Model.ControlPanel.TimerDial axis=((0,1,0)) center=(395,0,175) angle=120 duration=0.75
+// @pres rotate target=#Model.ControlPanel.TimerDial axis=((0,1,0)) center=(395,0,175) angle=-120 duration=0.75
+// @pres endstep
+// @pres step name=GlassTurntable mode=sequence
+// @pres rotate target=#Model.GlassTurntable axis=((0,0,1)) center=(190,165,42) angle=360 duration=2.5
+// @pres endstep
