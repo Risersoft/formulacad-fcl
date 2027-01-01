@@ -1,0 +1,111 @@
+{
+  "sourceUrl": "https://indiabuild.wiki/power-energy/precision-turbine-blade-manufacturing",
+  "source": {
+    "provider": "IndiaBUILD",
+    "id": "ib-power-energy/precision-turbine-blade-manufacturing",
+    "text": "precision turbine blade manufacturing",
+    "query": "bracket",
+    "retrievedAt": "2027-01-01T18:32:57.4120138+00:00",
+    "createdAt": null,
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0,
+    "metricsAvailable": false
+  },
+  "selection": {
+    "series": "machinery",
+    "sampleIdentity": "",
+    "sampleReason": "New single-component shrouded fir-tree turbine blade Part with multi-station twisted airfoil lofting, distinct from multi-blade rotor and turbofan stage assemblies.",
+    "name": "Parametric Shrouded Fir-Tree Turbine Blade",
+    "sourceId": "ib-power-energy/precision-turbine-blade-manufacturing",
+    "reason": "Addresses precision turbine blade geometry from IndiaBUILD while adding single-component Part and machinery-series diversity alongside the three assemblies above. IndiaBUILD entries lack engagement metrics, so selection is driven by clear geometric depth using multi-station lofted airfoils, parametric root serrations, and sketch-driven twist profiles.",
+    "cadIdea": "A single-component nickel-alloy turbine blade Part comprising a three-lobe fir-tree mounting root, an angled base platform with root fillet transitions, a twisted multi-station lofted airfoil span (95 mm blade height), and an interlocking Z-notch tip shroud with twin labyrinth seal fins. Editable formula parameters govern blade height (70 to 130 mm), root-to-tip stagger twist (18 to 35 degrees), tip chord taper ratio (0.65 to 0.85), and fir-tree serration pitch (4.5 to 6.5 mm). Illustrative airfoil and root geometry for machining-envelope and layout study only, without aerodynamic, thermal, or structural verification.",
+    "environment": "Part"
+  },
+  "hashtags": [
+    {
+      "tag": "#Aruc",
+      "sourceIds": [
+        "2138790414333489539"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0434335807481008
+    },
+    {
+      "tag": "#AI_Aruc",
+      "sourceIds": [
+        "2138790414333489539"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0434335807309965
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2138108163077361951",
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.676827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.40673664943717414
+    },
+    {
+      "tag": "#ZooMakeathon",
+      "sourceIds": [
+        "2137954712318300296"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.676827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#BestTools",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Drafting",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Manufacturing",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Simulation",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "previewFailure": ""
+}
