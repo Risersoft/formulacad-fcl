@@ -1,0 +1,23 @@
+#Env Pres
+#refer "bw-43fde2a5ca88b17669141b9e7768b3f6-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=RemovableRoofLift mode=sequential
+explode target=#ParametricOpenBackTwoStoreyWoodenDollhouseAssembly.RoofAssembly direction=((0,0,1)) distance=90 duration=2
+endstep
+step name=RemovableRoofSeat mode=sequential
+explode target=#ParametricOpenBackTwoStoreyWoodenDollhouseAssembly.RoofAssembly direction=((0,0,-1)) distance=90 duration=2
+endstep
+step name=FrontDoorOpen mode=sequential
+rotate target=#ParametricOpenBackTwoStoreyWoodenDollhouseAssembly.FrontDoor axis=((0,0,1)) center=(245,0,15) angle=95 duration=2
+endstep
+step name=FrontDoorClose mode=sequential
+rotate target=#ParametricOpenBackTwoStoreyWoodenDollhouseAssembly.FrontDoor axis=((0,0,1)) center=(245,0,15) angle=-95 duration=2
+endstep
+step name=UpperShuttersOpen mode=parallel
+rotate target=#ParametricOpenBackTwoStoreyWoodenDollhouseAssembly.LeftShutter axis=((0,0,1)) center=(235,0,330) angle=-110 duration=2
+rotate target=#ParametricOpenBackTwoStoreyWoodenDollhouseAssembly.RightShutter axis=((0,0,1)) center=(325,0,330) angle=110 duration=2
+endstep
+step name=UpperShuttersClose mode=parallel
+rotate target=#ParametricOpenBackTwoStoreyWoodenDollhouseAssembly.LeftShutter axis=((0,0,1)) center=(235,0,330) angle=110 duration=2
+rotate target=#ParametricOpenBackTwoStoreyWoodenDollhouseAssembly.RightShutter axis=((0,0,1)) center=(325,0,330) angle=-110 duration=2
+endstep

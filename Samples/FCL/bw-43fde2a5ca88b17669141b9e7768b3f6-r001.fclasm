@@ -1,0 +1,449 @@
+#Env Assembly
+// @overview Open-back two-storey birch dollhouse with a removable pitched roof, swinging front door, and operable upper shutters.
+// @features Dado-slotted intermediate floor deck, central oak staircase with risers, louvered shutters, and roof alignment cleats.
+// @try Change roofPitchDeg from 35 to 25 to see the gable peak, beveled side walls, and terracotta roof panels flatten together.
+// @tags Toy, Dollhouse, Plywood, Miniature
+
+param houseWidth:number=560 input=true name="House Width" group="Dimensions" unit="mm" min=480 max=720 step=10
+param houseDepth:number=320 input=true name="House Depth" group="Dimensions" unit="mm" min=260 max=420 step=10
+param storeyHeight:number=170 input=true name="Storey Height" group="Dimensions" unit="mm" min=155 max=210 step=5
+param roofPitchDeg:number=35 input=true name="Roof Pitch" group="Dimensions" unit="deg" min=25 max=45 step=1
+param wallThickness:number=9 input=true name="Wall Thickness" group="Dimensions" unit="mm" min=6 max=12 step=1
+
+params halfWidth=@($houseWidth / 2)
+params dadoDepth=3
+params eavesInnerZ=@(2 * $storeyHeight)
+params eavesOuterZ=@($eavesInnerZ - $wallThickness * @TanDeg($roofPitchDeg))
+params ridgeInnerZ=@($eavesInnerZ + ($halfWidth - $wallThickness) * @TanDeg($roofPitchDeg))
+params roofVertThk=@($wallThickness / @CosDeg($roofPitchDeg))
+params ridgeOuterZ=@($ridgeInnerZ + $roofVertThk)
+params roofOverhangX=15
+params roofOverhangFront=16
+params roofOverhangBack=12
+params roofEaveXLeft=@(-$roofOverhangX)
+params roofEaveXRight=@($houseWidth + $roofOverhangX)
+params roofEaveUnderZ=@($eavesInnerZ - ($wallThickness + $roofOverhangX) * @TanDeg($roofPitchDeg))
+params roofEaveTopZ=@($roofEaveUnderZ + $roofVertThk)
+params roofDepth=@($houseDepth + $roofOverhangFront + $roofOverhangBack)
+
+params doorW=70
+params doorH=130
+params doorX0=@($halfWidth - $doorW / 2)
+params doorX1=@($halfWidth + $doorW / 2)
+params doorZ0=@($wallThickness + 6)
+params doorZ1=@($doorZ0 + $doorH)
+
+params win1W=76
+params win1H=80
+params win1CenterLeft=@($wallThickness + ($doorX0 - $wallThickness) / 2)
+params win1CenterRight=@($houseWidth - $win1CenterLeft)
+params win1Z0=55
+params win1Z1=@($win1Z0 + $win1H)
+params win2SideZ0=@($storeyHeight + 45)
+params win2SideZ1=@($win2SideZ0 + $win1H)
+
+params winGableW=90
+params winGableH=80
+params winGableX0=@($halfWidth - $winGableW / 2)
+params winGableX1=@($halfWidth + $winGableW / 2)
+params winGableZ0=@(2 * $storeyHeight - 10)
+params winGableZ1=@($winGableZ0 + $winGableH)
+
+params stairStartY=110
+params stairEndY=@($houseDepth - 60)
+params stairRun=@($stairEndY - 10 - $stairStartY)
+params treadRun=@($stairRun / 8)
+params riserH=@(($storeyHeight - $wallThickness) / 8)
+
+part name=FrontWall material="Plywood" color="#F7EAD4"
+    sketch name=FrontOutline on=@Plane(((0,-1,0)), (0,$wallThickness,0), ((1,0,0)))
+        pline closed=true pointlist=[(0,0), ($houseWidth,0), ($houseWidth,$eavesOuterZ), ($halfWidth,$ridgeInnerZ), (0,$eavesOuterZ)]
+    endsketch
+    extrude profile=#FrontOutline distance=$wallThickness mode=add
+
+    sketch name=FrontOpenings on=@Plane(((0,-1,0)), (0,$wallThickness+1,0), ((1,0,0)))
+        rect mode=2p p1=($doorX0,$doorZ0) p2=($doorX1,$doorZ1)
+        rect mode=2p p1=($win1CenterLeft-$win1W/2,$win1Z0) p2=($win1CenterLeft+$win1W/2,$win1Z1)
+        rect mode=2p p1=($win1CenterRight-$win1W/2,$win1Z0) p2=($win1CenterRight+$win1W/2,$win1Z1)
+        rect mode=2p p1=($win1CenterLeft-$win1W/2,$win2SideZ0) p2=($win1CenterLeft+$win1W/2,$win2SideZ1)
+        rect mode=2p p1=($win1CenterRight-$win1W/2,$win2SideZ0) p2=($win1CenterRight+$win1W/2,$win2SideZ1)
+        rect mode=2p p1=($winGableX0,$winGableZ0) p2=($winGableX1,$winGableZ1)
+    endsketch
+    extrude profile=#FrontOpenings distance=@($wallThickness+2) mode=cut
+endpart
+
+part name=SideWallLeft material="Plywood" color="#F7EAD4"
+    sketch name=LeftWallProfile on=@Plane(((0,-1,0)), (0,$houseDepth,0), ((1,0,0)))
+        pline closed=true pointlist=[(0,0), ($wallThickness,0), ($wallThickness,$eavesInnerZ), (0,$eavesOuterZ)]
+    endsketch
+    extrude profile=#LeftWallProfile distance=@($houseDepth-$wallThickness) mode=add
+
+    sketch name=LeftDados on=@Plane(((0,-1,0)), (0,$houseDepth+1,0), ((1,0,0)))
+        rect mode=2p p1=($wallThickness-$dadoDepth,-1) p2=($wallThickness+1,$wallThickness)
+        rect mode=2p p1=($wallThickness-$dadoDepth,$storeyHeight-$wallThickness) p2=($wallThickness+1,$storeyHeight)
+    endsketch
+    extrude profile=#LeftDados distance=@($houseDepth-$wallThickness+2) mode=cut
+endpart
+
+part name=SideWallRight material="Plywood" color="#F7EAD4"
+    sketch name=RightWallProfile on=@Plane(((0,-1,0)), (0,$houseDepth,0), ((1,0,0)))
+        pline closed=true pointlist=[($houseWidth-$wallThickness,0), ($houseWidth,0), ($houseWidth,$eavesOuterZ), ($houseWidth-$wallThickness,$eavesInnerZ)]
+    endsketch
+    extrude profile=#RightWallProfile distance=@($houseDepth-$wallThickness) mode=add
+
+    sketch name=RightDados on=@Plane(((0,-1,0)), (0,$houseDepth+1,0), ((1,0,0)))
+        rect mode=2p p1=($houseWidth-$wallThickness-1,-1) p2=($houseWidth-$wallThickness+$dadoDepth,$wallThickness)
+        rect mode=2p p1=($houseWidth-$wallThickness-1,$storeyHeight-$wallThickness) p2=($houseWidth-$wallThickness+$dadoDepth,$storeyHeight)
+    endsketch
+    extrude profile=#RightDados distance=@($houseDepth-$wallThickness+2) mode=cut
+endpart
+
+part name=BaseFloor material="Plywood" color="#F7EAD4"
+    sketch name=BaseSlab
+        rect mode=2p p1=($wallThickness-$dadoDepth,$wallThickness) p2=($houseWidth-$wallThickness+$dadoDepth,$houseDepth)
+    endsketch
+    extrude profile=#BaseSlab distance=$wallThickness mode=add
+endpart
+
+part name=IntermediateDeck material="Plywood" color="#F7EAD4"
+    sketch name=DeckSlab on=@Plane(((0,0,1)), (0,0,$storeyHeight-$wallThickness), ((1,0,0)))
+        rect mode=2p p1=($wallThickness-$dadoDepth,$wallThickness) p2=($houseWidth-$wallThickness+$dadoDepth,$houseDepth)
+    endsketch
+    extrude profile=#DeckSlab distance=$wallThickness mode=add
+
+    sketch name=StairwellCut on=@Plane(((0,0,1)), (0,0,$storeyHeight-$wallThickness-1), ((1,0,0)))
+        rect mode=2p p1=($halfWidth-34,$stairStartY) p2=($halfWidth+34,$stairEndY)
+    endsketch
+    extrude profile=#StairwellCut distance=@($wallThickness+2) mode=cut
+endpart
+
+assy name=CentralStaircase
+    part name=LeftStringer material="Oak" color="#B37438"
+        sketch name=LeftStrProfile on=@Plane(((1,0,0)), ($halfWidth-32,0,0), ((0,1,0)))
+            pline closed=true pointlist=[($stairEndY,$wallThickness), ($stairEndY-28,$wallThickness), ($stairStartY,$storeyHeight), ($stairStartY+26,$storeyHeight)]
+        endsketch
+        extrude profile=#LeftStrProfile distance=5 mode=add
+    endpart
+
+    part name=RightStringer material="Oak" color="#B37438"
+        sketch name=RightStrProfile on=@Plane(((1,0,0)), ($halfWidth+27,0,0), ((0,1,0)))
+            pline closed=true pointlist=[($stairEndY,$wallThickness), ($stairEndY-28,$wallThickness), ($stairStartY,$storeyHeight), ($stairStartY+26,$storeyHeight)]
+        endsketch
+        extrude profile=#RightStrProfile distance=5 mode=add
+    endpart
+
+    part name=StairTread qty=7 material="Oak" color="#B37438"
+        .translate = (($halfWidth-27, ($stairEndY-14)-($index-1)*$treadRun-22, $wallThickness+$index*$riserH-6))
+        sketch name=TreadRect
+            rect mode=2p p1=(0,0) p2=(54,22)
+        endsketch
+        extrude profile=#TreadRect distance=6 mode=add
+    endpart
+
+    part name=LeftHandrail material="Oak" color="#B37438"
+        sketch name=LeftRailPostBot on=@Plane(((1,0,0)), ($halfWidth-31.5,0,0), ((0,1,0)))
+            rect mode=2p p1=($stairEndY-16,$wallThickness) p2=($stairEndY-10,$wallThickness+50)
+        endsketch
+        extrude profile=#LeftRailPostBot distance=4 mode=add
+        sketch name=LeftRailPostTop on=@Plane(((1,0,0)), ($halfWidth-31.5,0,0), ((0,1,0)))
+            rect mode=2p p1=($stairStartY+6,$storeyHeight) p2=($stairStartY+12,$storeyHeight+44)
+        endsketch
+        extrude profile=#LeftRailPostTop distance=4 mode=add
+        sketch name=LeftRailBar on=@Plane(((1,0,0)), ($halfWidth-31.5,0,0), ((0,1,0)))
+            pline closed=true pointlist=[($stairEndY-18,$wallThickness+48), ($stairStartY+4,$storeyHeight+42), ($stairStartY+4,$storeyHeight+48), ($stairEndY-18,$wallThickness+54)]
+        endsketch
+        extrude profile=#LeftRailBar distance=4 mode=add
+    endpart
+
+    part name=RightHandrail material="Oak" color="#B37438"
+        sketch name=RightRailPostBot on=@Plane(((1,0,0)), ($halfWidth+27.5,0,0), ((0,1,0)))
+            rect mode=2p p1=($stairEndY-16,$wallThickness) p2=($stairEndY-10,$wallThickness+50)
+        endsketch
+        extrude profile=#RightRailPostBot distance=4 mode=add
+        sketch name=RightRailPostTop on=@Plane(((1,0,0)), ($halfWidth+27.5,0,0), ((0,1,0)))
+            rect mode=2p p1=($stairStartY+6,$storeyHeight) p2=($stairStartY+12,$storeyHeight+44)
+        endsketch
+        extrude profile=#RightRailPostTop distance=4 mode=add
+        sketch name=RightRailBar on=@Plane(((1,0,0)), ($halfWidth+27.5,0,0), ((0,1,0)))
+            pline closed=true pointlist=[($stairEndY-18,$wallThickness+48), ($stairStartY+4,$storeyHeight+42), ($stairStartY+4,$storeyHeight+48), ($stairEndY-18,$wallThickness+54)]
+        endsketch
+        extrude profile=#RightRailBar distance=4 mode=add
+    endpart
+endassy
+
+assy name=OakTrim
+    part name=DoorThreshold material="Oak" color="#B37438"
+        sketch name=ThresholdSketch on=@Plane(((0,0,1)), (0,0,$wallThickness), ((1,0,0)))
+            rect mode=2p p1=($doorX0-8,-4) p2=($doorX1+8,$wallThickness+3)
+        endsketch
+        extrude profile=#ThresholdSketch distance=6 mode=add
+    endpart
+
+    part name=FrontBeltTrim material="Oak" color="#B37438"
+        sketch name=BeltSketch on=@Plane(((0,0,1)), (0,0,$storeyHeight-$wallThickness-1), ((1,0,0)))
+            rect mode=2p p1=(0,-3) p2=($houseWidth,0)
+        endsketch
+        extrude profile=#BeltSketch distance=@($wallThickness+2) mode=add
+    endpart
+
+    part name=GroundBaseboardLeft material="Oak" color="#B37438"
+        sketch name=GBLeft on=@Plane(((0,0,1)), (0,0,$wallThickness), ((1,0,0)))
+            pline closed=true pointlist=[($wallThickness,$houseDepth), ($wallThickness+3,$houseDepth), ($wallThickness+3,$wallThickness+3), ($doorX0-8,$wallThickness+3), ($doorX0-8,$wallThickness), ($wallThickness,$wallThickness)]
+        endsketch
+        extrude profile=#GBLeft distance=11 mode=add
+    endpart
+
+    part name=GroundBaseboardRight material="Oak" color="#B37438"
+        sketch name=GBRight on=@Plane(((0,0,1)), (0,0,$wallThickness), ((1,0,0)))
+            pline closed=true pointlist=[($doorX1+8,$wallThickness), ($houseWidth-$wallThickness,$wallThickness), ($houseWidth-$wallThickness,$houseDepth), ($houseWidth-$wallThickness-3,$houseDepth), ($houseWidth-$wallThickness-3,$wallThickness+3), ($doorX1+8,$wallThickness+3)]
+        endsketch
+        extrude profile=#GBRight distance=11 mode=add
+    endpart
+
+    part name=UpperBaseboard material="Oak" color="#B37438"
+        sketch name=UBSketch on=@Plane(((0,0,1)), (0,0,$storeyHeight), ((1,0,0)))
+            pline closed=true pointlist=[($wallThickness,$houseDepth), ($wallThickness+3,$houseDepth), ($wallThickness+3,$wallThickness+3), ($houseWidth-$wallThickness-3,$wallThickness+3), ($houseWidth-$wallThickness-3,$houseDepth), ($houseWidth-$wallThickness,$houseDepth), ($houseWidth-$wallThickness,$wallThickness), ($wallThickness,$wallThickness)]
+        endsketch
+        extrude profile=#UBSketch distance=11 mode=add
+    endpart
+
+    part name=StairwellTrim material="Oak" color="#B37438"
+        sketch name=StairTrimSketch on=@Plane(((0,0,1)), (0,0,$storeyHeight), ((1,0,0)))
+            rect mode=2p p1=($halfWidth-38,$stairStartY-4) p2=($halfWidth+38,$stairEndY+4)
+            rect mode=2p p1=($halfWidth-34,$stairStartY) p2=($halfWidth+34,$stairEndY)
+        endsketch
+        extrude profile=#StairTrimSketch distance=3 mode=add
+    endpart
+endassy
+
+assy name=WindowAndDoorCasings
+    part name=DoorCasing material="Oak" color="#B37438"
+        sketch name=DoorCasingSketch on=@Plane(((0,-1,0)), (0,0.5,0), ((1,0,0)))
+            pline closed=true pointlist=[($doorX0-8,$doorZ0), ($doorX0,$doorZ0), ($doorX0,$doorZ1), ($doorX1,$doorZ1), ($doorX1,$doorZ0), ($doorX1+8,$doorZ0), ($doorX1+8,$doorZ1+8), ($doorX0-8,$doorZ1+8)]
+        endsketch
+        extrude profile=#DoorCasingSketch distance=7.5 mode=add
+    endpart
+
+    part name=GroundWindowFrame qty=2 material="Oak" color="#B37438"
+        .translate = (($win1CenterLeft+($index-1)*($win1CenterRight-$win1CenterLeft), 0, ($win1Z0+$win1Z1)/2))
+        sketch name=GWOuter on=@Plane(((0,-1,0)), (0,0.5,0), ((1,0,0)))
+            rect mode=2p p1=(-$win1W/2-5,-$win1H/2-5) p2=($win1W/2+5,$win1H/2+5)
+            rect mode=2p p1=(-$win1W/2,-$win1H/2) p2=($win1W/2,$win1H/2)
+        endsketch
+        extrude profile=#GWOuter distance=4 mode=add
+        sketch name=GWSill on=@Plane(((0,-1,0)), (0,0.5,0), ((1,0,0)))
+            rect mode=2p p1=(-$win1W/2-7,-$win1H/2-6) p2=($win1W/2+7,-$win1H/2)
+        endsketch
+        extrude profile=#GWSill distance=6.5 mode=add
+        sketch name=GWMullionH on=@Plane(((0,-1,0)), (0,3.5,0), ((1,0,0)))
+            rect mode=2p p1=(-$win1W/2-1,-2) p2=($win1W/2+1,2)
+        endsketch
+        extrude profile=#GWMullionH distance=4 mode=add
+        sketch name=GWMullionV on=@Plane(((0,-1,0)), (0,3.5,0), ((1,0,0)))
+            rect mode=2p p1=(-2,-$win1H/2-1) p2=(2,$win1H/2+1)
+        endsketch
+        extrude profile=#GWMullionV distance=4 mode=add
+    endpart
+
+    part name=UpperWindowFrame qty=2 material="Oak" color="#B37438"
+        .translate = (($win1CenterLeft+($index-1)*($win1CenterRight-$win1CenterLeft), 0, ($win2SideZ0+$win2SideZ1)/2))
+        sketch name=UWOuter on=@Plane(((0,-1,0)), (0,0.5,0), ((1,0,0)))
+            rect mode=2p p1=(-$win1W/2-5,-$win1H/2-5) p2=($win1W/2+5,$win1H/2+5)
+            rect mode=2p p1=(-$win1W/2,-$win1H/2) p2=($win1W/2,$win1H/2)
+        endsketch
+        extrude profile=#UWOuter distance=4 mode=add
+        sketch name=UWSill on=@Plane(((0,-1,0)), (0,0.5,0), ((1,0,0)))
+            rect mode=2p p1=(-$win1W/2-7,-$win1H/2-6) p2=($win1W/2+7,-$win1H/2)
+        endsketch
+        extrude profile=#UWSill distance=6.5 mode=add
+        sketch name=UWMullionH on=@Plane(((0,-1,0)), (0,3.5,0), ((1,0,0)))
+            rect mode=2p p1=(-$win1W/2-1,-2) p2=($win1W/2+1,2)
+        endsketch
+        extrude profile=#UWMullionH distance=4 mode=add
+        sketch name=UWMullionV on=@Plane(((0,-1,0)), (0,3.5,0), ((1,0,0)))
+            rect mode=2p p1=(-2,-$win1H/2-1) p2=(2,$win1H/2+1)
+        endsketch
+        extrude profile=#UWMullionV distance=4 mode=add
+    endpart
+
+    part name=GableWindowFrame material="Oak" color="#B37438"
+        sketch name=GableOuter on=@Plane(((0,-1,0)), (0,0.5,0), ((1,0,0)))
+            rect mode=2p p1=($winGableX0-6,$winGableZ0-6) p2=($winGableX1+6,$winGableZ1+6)
+            rect mode=2p p1=($winGableX0,$winGableZ0) p2=($winGableX1,$winGableZ1)
+        endsketch
+        extrude profile=#GableOuter distance=1.3 mode=add
+        sketch name=GableMullionH on=@Plane(((0,-1,0)), (0,3.5,0), ((1,0,0)))
+            rect mode=2p p1=($winGableX0-1,($winGableZ0+$winGableZ1)/2-2) p2=($winGableX1+1,($winGableZ0+$winGableZ1)/2+2)
+        endsketch
+        extrude profile=#GableMullionH distance=4 mode=add
+        sketch name=GableMullionV on=@Plane(((0,-1,0)), (0,3.5,0), ((1,0,0)))
+            rect mode=2p p1=($halfWidth-2,$winGableZ0-1) p2=($halfWidth+2,$winGableZ1+1)
+        endsketch
+        extrude profile=#GableMullionV distance=4 mode=add
+    endpart
+endassy
+
+assy name=FrontDoor
+    part name=DoorLeaf material="MattePaint" color="#6E8B74"
+        sketch name=DoorPanel on=@Plane(((0,-1,0)), (0,-0.5,0), ((1,0,0)))
+            rect mode=2p p1=($doorX0+1,$doorZ0+0.5) p2=($doorX1-1,$doorZ1-1)
+        endsketch
+        extrude profile=#DoorPanel distance=6 mode=add
+
+        sketch name=DoorMoulding on=@Plane(((0,-1,0)), (0,-6.4,0), ((1,0,0)))
+            rect mode=2p p1=($doorX0+12,$doorZ0+14) p2=($doorX1-12,$doorZ1-14)
+        endsketch
+        extrude profile=#DoorMoulding distance=1.6 mode=add
+    endpart
+
+    part name=DoorHingeStrap qty=2 material="Brass" color="#D9A84C"
+        .translate = ((0, 0, ($index-1)*($doorH-40)))
+        sketch name=DoorStrapRect on=@Plane(((0,-1,0)), (0,-6.4,0), ((1,0,0)))
+            rect mode=2p p1=($doorX0,$doorZ0+16) p2=($doorX0+14,$doorZ0+24)
+        endsketch
+        extrude profile=#DoorStrapRect distance=1.4 mode=add
+    endpart
+
+    part name=DoorHingePin qty=2 material="Brass" color="#D9A84C"
+        .translate = (($doorX0, 0, $doorZ0+14+($index-1)*90))
+        cylinder radius=1.5 height=12
+    endpart
+
+    part name=DoorKnob material="Brass" color="#D9A84C"
+        .rx = 90
+        .translate = (($doorX1-9, -6.5, $doorZ0+62))
+        cylinder radius=4 height=1.5
+    endpart
+
+    part name=DoorKnobStem material="Brass" color="#D9A84C"
+        .rx = 90
+        .translate = (($doorX1-9, -8.0, $doorZ0+62))
+        cylinder radius=1.6 height=4
+    endpart
+
+    part name=DoorKnobBall material="Brass" color="#D9A84C"
+        .translate = (($doorX1-9, -13.5, $doorZ0+62))
+        sphere radius=3.5
+    endpart
+endassy
+
+assy name=LeftShutter
+    part name=LeftShutterBody material="MattePaint" color="#6E8B74"
+        sketch name=LSFrame on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            rect mode=2p p1=($winGableX0+2.5,$winGableZ0+0.5) p2=($halfWidth-1,$winGableZ1-0.5)
+            rect mode=2p p1=($winGableX0+8.5,$winGableZ0+7.5) p2=($halfWidth-7,$winGableZ1-7.5)
+        endsketch
+        extrude profile=#LSFrame distance=5 mode=add
+
+        sketch name=LSLouvers on=@Plane(((1,0,0)), ($winGableX0+6.5,0,0), ((0,1,0)))
+            pline closed=true qty=8 pointlist=[(-4.5,$winGableZ0+10+($index-1)*7.6), (-0.5,$winGableZ0+12.5+($index-1)*7.6), (-0.5,$winGableZ0+14.5+($index-1)*7.6), (-4.5,$winGableZ0+12+($index-1)*7.6)]
+        endsketch
+        extrude profile=#LSLouvers distance=@($halfWidth-$winGableX0-11.5) mode=add
+    endpart
+
+    part name=LeftShutterStrap qty=2 material="Brass" color="#D9A84C"
+        .translate = ((0, 0, ($index-1)*($winGableH-31)))
+        sketch name=LSStrapRect on=@Plane(((0,-1,0)), (0,-4.9,0), ((1,0,0)))
+            rect mode=2p p1=($winGableX0,$winGableZ0+12) p2=($winGableX0+11,$winGableZ0+19)
+        endsketch
+        extrude profile=#LSStrapRect distance=1.4 mode=add
+    endpart
+
+    part name=LeftShutterPin qty=2 material="Brass" color="#D9A84C"
+        .translate = (($winGableX0, 0, $winGableZ0+11+($index-1)*48))
+        cylinder radius=1.5 height=10
+    endpart
+endassy
+
+assy name=RightShutter
+    part name=RightShutterBody material="MattePaint" color="#6E8B74"
+        sketch name=RSFrame on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+            rect mode=2p p1=($halfWidth+1,$winGableZ0+0.5) p2=($winGableX1-2.5,$winGableZ1-0.5)
+            rect mode=2p p1=($halfWidth+7,$winGableZ0+7.5) p2=($winGableX1-8.5,$winGableZ1-7.5)
+        endsketch
+        extrude profile=#RSFrame distance=5 mode=add
+
+        sketch name=RSLouvers on=@Plane(((1,0,0)), ($halfWidth+5,0,0), ((0,1,0)))
+            pline closed=true qty=8 pointlist=[(-4.5,$winGableZ0+10+($index-1)*7.6), (-0.5,$winGableZ0+12.5+($index-1)*7.6), (-0.5,$winGableZ0+14.5+($index-1)*7.6), (-4.5,$winGableZ0+12+($index-1)*7.6)]
+        endsketch
+        extrude profile=#RSLouvers distance=@($winGableX1-$halfWidth-11.5) mode=add
+    endpart
+
+    part name=RightShutterStrap qty=2 material="Brass" color="#D9A84C"
+        .translate = ((0, 0, ($index-1)*($winGableH-31)))
+        sketch name=RSStrapRect on=@Plane(((0,-1,0)), (0,-4.9,0), ((1,0,0)))
+            rect mode=2p p1=($winGableX1-11,$winGableZ0+12) p2=($winGableX1,$winGableZ0+19)
+        endsketch
+        extrude profile=#RSStrapRect distance=1.4 mode=add
+    endpart
+
+    part name=RightShutterPin qty=2 material="Brass" color="#D9A84C"
+        .translate = (($winGableX1, 0, $winGableZ0+11+($index-1)*48))
+        cylinder radius=1.5 height=10
+    endpart
+endassy
+
+assy name=RoofAssembly
+    part name=LeftRoofPanel material="MattePaint" color="#B85A3A"
+        sketch name=LeftRoofProfile on=@Plane(((0,-1,0)), (0,$houseDepth+$roofOverhangBack,0), ((1,0,0)))
+            pline closed=true pointlist=[($roofEaveXLeft,$roofEaveUnderZ), ($halfWidth,$ridgeInnerZ), ($halfWidth,$ridgeOuterZ), ($roofEaveXLeft,$roofEaveTopZ)]
+        endsketch
+        extrude profile=#LeftRoofProfile distance=$roofDepth mode=add
+    endpart
+
+    part name=RightRoofPanel material="MattePaint" color="#B85A3A"
+        sketch name=RightRoofProfile on=@Plane(((0,-1,0)), (0,$houseDepth+$roofOverhangBack,0), ((1,0,0)))
+            pline closed=true pointlist=[($halfWidth,$ridgeInnerZ), ($roofEaveXRight,$roofEaveUnderZ), ($roofEaveXRight,$roofEaveTopZ), ($halfWidth,$ridgeOuterZ)]
+        endsketch
+        extrude profile=#RightRoofProfile distance=$roofDepth mode=add
+    endpart
+
+    part name=RidgeCap material="MattePaint" color="#9E472C"
+        sketch name=RidgeCapProfile on=@Plane(((0,-1,0)), (0,$houseDepth+$roofOverhangBack,0), ((1,0,0)))
+            pline closed=true pointlist=[($halfWidth-12,$ridgeOuterZ-12*@TanDeg($roofPitchDeg)-1), ($halfWidth,$ridgeOuterZ-1), ($halfWidth+12,$ridgeOuterZ-12*@TanDeg($roofPitchDeg)-1), ($halfWidth+12,$ridgeOuterZ-12*@TanDeg($roofPitchDeg)+3), ($halfWidth,$ridgeOuterZ+3), ($halfWidth-12,$ridgeOuterZ-12*@TanDeg($roofPitchDeg)+3)]
+        endsketch
+        extrude profile=#RidgeCapProfile distance=$roofDepth mode=add
+    endpart
+
+    part name=LeftEaveCleat material="Plywood" color="#F7EAD4"
+        sketch name=LeftCleatProfile on=@Plane(((0,-1,0)), (0,$houseDepth-15,0), ((1,0,0)))
+            pline closed=true pointlist=[($wallThickness+0.5,$eavesInnerZ-14), ($wallThickness+9.5,$eavesInnerZ-14), ($wallThickness+9.5,$eavesInnerZ+9.5*@TanDeg($roofPitchDeg)), ($wallThickness+0.5,$eavesInnerZ+0.5*@TanDeg($roofPitchDeg))]
+        endsketch
+        extrude profile=#LeftCleatProfile distance=@($houseDepth-$wallThickness-30) mode=add
+    endpart
+
+    part name=RightEaveCleat material="Plywood" color="#F7EAD4"
+        sketch name=RightCleatProfile on=@Plane(((0,-1,0)), (0,$houseDepth-15,0), ((1,0,0)))
+            pline closed=true pointlist=[($houseWidth-$wallThickness-9.5,$eavesInnerZ-14), ($houseWidth-$wallThickness-0.5,$eavesInnerZ-14), ($houseWidth-$wallThickness-0.5,$eavesInnerZ+0.5*@TanDeg($roofPitchDeg)), ($houseWidth-$wallThickness-9.5,$eavesInnerZ+9.5*@TanDeg($roofPitchDeg))]
+        endsketch
+        extrude profile=#RightCleatProfile distance=@($houseDepth-$wallThickness-30) mode=add
+    endpart
+
+    part name=FrontPeakCleat material="Plywood" color="#F7EAD4"
+        sketch name=FrontCleatProfile on=@Plane(((0,-1,0)), (0,$wallThickness+9.5,0), ((1,0,0)))
+            pline closed=true pointlist=[($halfWidth-36,$ridgeInnerZ-36*@TanDeg($roofPitchDeg)-12), ($halfWidth+36,$ridgeInnerZ-36*@TanDeg($roofPitchDeg)-12), ($halfWidth+36,$ridgeInnerZ-36*@TanDeg($roofPitchDeg)), ($halfWidth,$ridgeInnerZ), ($halfWidth-36,$ridgeInnerZ-36*@TanDeg($roofPitchDeg))]
+        endsketch
+        extrude profile=#FrontCleatProfile distance=9 mode=add
+    endpart
+endassy
+
+// @pres step name=RemovableRoofLift mode=sequential
+// @pres explode target=#Model.RoofAssembly direction=((0,0,1)) distance=90 duration=2
+// @pres endstep
+// @pres step name=RemovableRoofSeat mode=sequential
+// @pres explode target=#Model.RoofAssembly direction=((0,0,-1)) distance=90 duration=2
+// @pres endstep
+// @pres step name=FrontDoorOpen mode=sequential
+// @pres rotate target=#Model.FrontDoor axis=((0,0,1)) center=(245,0,15) angle=95 duration=2
+// @pres endstep
+// @pres step name=FrontDoorClose mode=sequential
+// @pres rotate target=#Model.FrontDoor axis=((0,0,1)) center=(245,0,15) angle=-95 duration=2
+// @pres endstep
+// @pres step name=UpperShuttersOpen mode=parallel
+// @pres rotate target=#Model.LeftShutter axis=((0,0,1)) center=(235,0,330) angle=-110 duration=2
+// @pres rotate target=#Model.RightShutter axis=((0,0,1)) center=(325,0,330) angle=110 duration=2
+// @pres endstep
+// @pres step name=UpperShuttersClose mode=parallel
+// @pres rotate target=#Model.LeftShutter axis=((0,0,1)) center=(235,0,330) angle=110 duration=2
+// @pres rotate target=#Model.RightShutter axis=((0,0,1)) center=(325,0,330) angle=-110 duration=2
+// @pres endstep
