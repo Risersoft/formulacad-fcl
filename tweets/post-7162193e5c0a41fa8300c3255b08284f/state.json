@@ -3,8 +3,17 @@
   "id": "post-7162193e5c0a41fa8300c3255b08284f",
   "currentRevision": 2,
   "revisionHash": "aaddcf9dd09db9d49a23c874e3f3db9c1e0607e4ca886ca7a61054b853b4ce23",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "aaddcf9dd09db9d49a23c874e3f3db9c1e0607e4ca886ca7a61054b853b4ce23",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the AI-authored rack, tier spacing controls and complete roll and spindle removal and reseating against the linked model.",
+      "reviewedAt": "2027-01-01T00:44:27.6322629+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
