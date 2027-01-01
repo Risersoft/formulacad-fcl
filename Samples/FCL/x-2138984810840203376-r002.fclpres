@@ -1,0 +1,9 @@
+#Env Pres
+#refer "x-2138984810840203376-r002.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=DriveMesh mode=parallel
+rotate target=#ParametricCutawayWormAndWheelGearboxAssembly.WormShaft axis=((1,0,0)) center=(0,0,46) angle=720 duration=6
+rotate target=#ParametricCutawayWormAndWheelGearboxAssembly.WormWheel axis=((0,1,0)) center=(0,0,111) angle=36 duration=6
+rotate target=#ParametricCutawayWormAndWheelGearboxAssembly.OutputShaft axis=((0,1,0)) center=(0,0,111) angle=36 duration=6
+rotate target=#ParametricCutawayWormAndWheelGearboxAssembly.WheelKey axis=((0,1,0)) center=(0,0,111) angle=36 duration=6
+endstep

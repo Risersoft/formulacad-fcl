@@ -1,0 +1,111 @@
+{
+  "sourceUrl": "https://x.com/i/web/status/2138984810840203376",
+  "source": {
+    "provider": "X",
+    "id": "2138984810840203376",
+    "text": "This is f*cking unreal \n\n21 GitHub repos that turn GPT-6.3 Astra into your personal AutoCAD drafting assistant\n\nThey help Codex, OpenAI\u0027s coding agent, work on detailed drawings of machine parts. \n\nThe goal is a drawing with sizes marked, cutaway views that show the inside, and a https://t.co/PXVqyjiT3S https://t.co/1RdpUkiyjp",
+    "query": "(\u0022Zoo\u0022 OR \u0022Zookeeper\u0022 OR \u0022Adam\u0022 OR \u0022CADAM\u0022) CAD",
+    "retrievedAt": "2027-01-01T18:32:51.676827+00:00",
+    "createdAt": "2027-01-01T13:04:53+00:00",
+    "likes": 65,
+    "reposts": 4,
+    "replies": 8,
+    "quotes": 1,
+    "metricsAvailable": true
+  },
+  "selection": {
+    "series": "mechanical",
+    "sampleIdentity": "",
+    "sampleReason": "New multi-component right-angle worm gearbox assembly with cutaway housing and associative 2D section drawing, distinct from prior planetary gearbox, spur gear pump, and pedestal block models.",
+    "name": "Parametric Cutaway Worm-and-Wheel Gearbox Assembly",
+    "sourceId": "2138984810840203376",
+    "reason": "Addresses machine-part cutaway views and dimensioned technical drawings, showcasing FormulaCAD\u0027s multi-component Assembly, sectioned housing, formula-driven shaft geometry, and associative 2D section drawing capabilities. Ranked first among X candidates for combining high engagement (65 likes, 4 reposts, 8 replies) with Jan 1 recency; while X post 2138082894073720890 has higher engagement (154 likes, 26 replies) as a broader tool roundup, 2138984810840203376 focuses directly on cutaway internal views and marked dimensions.",
+    "cadIdea": "A cutaway right-angle worm-and-wheel speed reducer assembly featuring a sectioned cast-iron housing with bolted top cover and four-hole mounting base, a horizontal stepped steel worm shaft with helical thread profile, a vertical keyed bronze worm wheel, bearing retainer caps, and a brass fill plug. Editable parameters include shaft center distance (50 to 80 mm), worm pitch diameter (24 to 36 mm), gear reduction ratio (15 to 30), and housing cutaway angle (0 to 135 degrees), paired with an associative multi-view 2D drawing showing section cutaways and driving envelope dimensions. Illustrative tooth geometry and layout study only, without load, contact, or thermal rating.",
+    "environment": "Assembly"
+  },
+  "hashtags": [
+    {
+      "tag": "#Aruc",
+      "sourceIds": [
+        "2138790414333489539"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.0434332351749072
+    },
+    {
+      "tag": "#AI_Aruc",
+      "sourceIds": [
+        "2138790414333489539"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 1.04343323517046
+    },
+    {
+      "tag": "#CAD",
+      "sourceIds": [
+        "2138108163077361951",
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.676827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0.40673658425709736
+    },
+    {
+      "tag": "#ZooMakeathon",
+      "sourceIds": [
+        "2137954712318300296"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.676827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#AI",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#BestTools",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Drafting",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Manufacturing",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    },
+    {
+      "tag": "#Simulation",
+      "sourceIds": [
+        "2138904173043388655"
+      ],
+      "lastSeen": "2027-01-01T18:32:51.0378827+00:00",
+      "inSelectedSource": false,
+      "engagementScore": 0
+    }
+  ],
+  "previewFailure": ""
+}

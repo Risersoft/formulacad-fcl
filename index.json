@@ -5353,6 +5353,41 @@
       "sortOrder": null,
       "series": "process",
       "featureOrder": null
+    },
+    "x-2138984810840203376": {
+      "images": [
+        "Samples/FCL/.formulacad/x-2138984810840203376-r002.fclasm/thumb.png",
+        "Samples/FCL/.formulacad/x-2138984810840203376-r002.fclasm/view-2.png"
+      ],
+      "presentation": "Samples/FCL/x-2138984810840203376-r002.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Cutaway Worm-and-Wheel Gearbox Assembly",
+      "description": "Cutaway right-angle worm-and-wheel speed reducer showing the internal steel worm drive, vertical keyed bronze wheel, bearing retainer caps, bolted top cover, and brass fill plug.",
+      "markdown": null,
+      "file": "Samples/FCL/x-2138984810840203376-r002.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/x-2138984810840203376-r002.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Mechanical",
+        "Gearbox",
+        "Worm Drive",
+        "Cutaway"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2027-01-01T19:01:47.9736376+00:00",
+      "sortOrder": null,
+      "series": "mechanical",
+      "featureOrder": null
     }
   }
 }
