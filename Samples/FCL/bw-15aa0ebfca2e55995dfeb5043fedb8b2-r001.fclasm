@@ -1,0 +1,173 @@
+#Env Assembly
+
+param tineCount:number=17 input=true name="Tine Count" group="Tines" min=11 max=21 step=2
+param bodyWidth:number=135 input=true name="Body Width" group="Body" unit="mm" min=100 max=180 step=5
+param bodyLength:number=180 input=true name="Body Length" group="Body" unit="mm" min=150 max=240 step=5
+param baseTineLength:number=115 input=true name="Base Tine Length" group="Tines" unit="mm" min=85 max=135 step=5
+
+params bodyThk=26, cornerR=14, bodyChamfer=2.5
+params soundHoleR=16, soundHoleY=@($bodyLength * 0.75)
+params halfCount=@(($tineCount - 1) / 2), centerIdx=@(($tineCount + 1) / 2)
+params maxSpan=@($bodyWidth - 24)
+params spanCount=@Max(1, $tineCount - 1)
+params rawPitch=@($maxSpan / $spanCount)
+params tinePitch=@Min(6.5, $rawPitch)
+params rawWidth=@($tinePitch * 0.6)
+params tineWidth=@Min(3.8, $rawWidth)
+params tineGap=@($tinePitch - $tineWidth)
+params tineSpan=@($spanCount * $tinePitch)
+params bridgeWidthCand=@($tineSpan + 24)
+params bodyClearWidth=@($bodyWidth - 10)
+params bridgeWidth=@Min($bodyClearWidth, $bridgeWidthCand)
+params clampWidth=@($bridgeWidth - 2)
+params gapScrewR=@(($tineGap - 0.4) / 2)
+params screwR=@Min(1.1, $gapScrewR)
+params holeClearR=@($screwR + 0.15)
+params rawHeadR=@($screwR * 2.1)
+params headR=@Max(1.6, $rawHeadR)
+params outerCandA=@($bridgeWidth / 2 - $headR - 1.5)
+params outerCandB=@($tineSpan / 2 + $tineWidth / 2 + $headR + 0.8)
+params outerScrewX=@Min($outerCandA, $outerCandB)
+
+part name=WalnutBody material="Walnut"
+    sketch name=BodyPlan
+        rect mode=plw point1=(-$bodyWidth/2, 0) length=$bodyWidth width=$bodyLength filletradius=$cornerR
+    endsketch
+
+    extrude name=BodySolid profile=#BodyPlan distance=$bodyThk mode=add
+
+    chamfer3d name=TopPerimeterChamfer edge="faces.top[0].edges.front[0]" distance=$bodyChamfer
+    chamfer3d name=BottomPerimeterChamfer edge="faces.bottom[0].edges.front[0]" distance=$bodyChamfer
+
+    sketch name=SoundHoleCutProfile on=@Plane(((0,0,1)), (0,0,-1), ((1,0,0)))
+        circle mode=cr centre=(0, $soundHoleY) radius=$soundHoleR
+    endsketch
+
+    extrude name=SoundHoleCut profile=#SoundHoleCutProfile distance=@($bodyThk + 2) mode=cut
+
+    sketch name=BodyPilotHoles on=@Plane(((0,0,1)), (0,0,19.5), ((1,0,0)))
+        circle mode=cr centre=(-$outerScrewX, 18) radius=$screwR
+        circle mode=cr centre=(-2.5 * $tinePitch, 18) radius=$screwR
+        circle mode=cr centre=(2.5 * $tinePitch, 18) radius=$screwR
+        circle mode=cr centre=($outerScrewX, 18) radius=$screwR
+    endsketch
+
+    extrude name=BodyPilotCuts profile=#BodyPilotHoles distance=7 mode=cut
+endpart
+
+part name=MapleBridge material="Maple"
+    sketch name=BridgeProfile on=@Plane(((1,0,0)), (-$bridgeWidth/2, 0, 0), ((0,1,0)))
+        pline closed=true pointlist=[(6,26), (39,26), (39,30), (38,31), (21.5,31), (21.5,34), (14.5,34), (14.5,31), (7,31), (6,30)]
+    endsketch
+
+    extrude name=BridgeSolid profile=#BridgeProfile distance=$bridgeWidth mode=add
+
+    sketch name=BridgeHoles on=@Plane(((0,0,1)), (0,0,25.5), ((1,0,0)))
+        circle mode=cr centre=(-$outerScrewX, 18) radius=$holeClearR
+        circle mode=cr centre=(-2.5 * $tinePitch, 18) radius=$holeClearR
+        circle mode=cr centre=(2.5 * $tinePitch, 18) radius=$holeClearR
+        circle mode=cr centre=($outerScrewX, 18) radius=$holeClearR
+    endsketch
+
+    extrude name=BridgeHoleCuts profile=#BridgeHoles distance=9 mode=cut
+endpart
+
+part name=MapleSaddle material="Maple"
+    sketch name=SaddleProfile on=@Plane(((1,0,0)), (-$bridgeWidth/2, 0, 0), ((0,1,0)))
+        line mode=2p p1=(32, 31) p2=(38, 31)
+        line mode=2p p1=(38, 31) p2=(38, 32.5)
+        arc mode=3p p1=(38, 32.5) p2=(35, 34) p3=(32, 32.5)
+        line mode=2p p1=(32, 32.5) p2=(32, 31)
+    endsketch
+
+    extrude name=SaddleSolid profile=#SaddleProfile distance=$bridgeWidth mode=add
+endpart
+
+part name=FulcrumRod material="Brass"
+    sketch name=RodProfile on=@Plane(((1,0,0)), (-$bridgeWidth/2, 0, 0), ((0,1,0)))
+        circle mode=cr centre=(10, 32.5) radius=1.5
+    endsketch
+
+    extrude name=RodSolid profile=#RodProfile distance=$bridgeWidth mode=add
+endpart
+
+part name=ClampBar material="Steel"
+    sketch name=ClampProfile on=@Plane(((1,0,0)), (-$clampWidth/2, 0, 0), ((0,1,0)))
+        pline closed=true pointlist=[(14.5, 35), (21.5, 35), (21.5, 38.2), (20.7, 39), (15.3, 39), (14.5, 38.2)]
+    endsketch
+
+    extrude name=ClampSolid profile=#ClampProfile distance=$clampWidth mode=add
+
+    sketch name=ClampHoles on=@Plane(((0,0,1)), (0,0,34.5), ((1,0,0)))
+        circle mode=cr centre=(-$outerScrewX, 18) radius=$holeClearR
+        circle mode=cr centre=(-2.5 * $tinePitch, 18) radius=$holeClearR
+        circle mode=cr centre=(2.5 * $tinePitch, 18) radius=$holeClearR
+        circle mode=cr centre=($outerScrewX, 18) radius=$holeClearR
+    endsketch
+
+    extrude name=ClampHoleCuts profile=#ClampHoles distance=5 mode=cut
+endpart
+
+part name=ClampScrew qty=4 newdef=true material="Brass"
+    params sx=@Choose($index, -$outerScrewX, -2.5 * $tinePitch, 2.5 * $tinePitch, $outerScrewX)
+    .translate = (($sx, 18, 20))
+
+    sketch name=ScrewProfile on=@Plane(((0,-1,0)), (0,0,0), ((1,0,0)))
+        pline closed=true pointlist=[(0, 0), ($screwR, 0), ($screwR, 19), ($headR, 19), ($headR, 20.6), ($headR - 0.7, 21.4), (0, 21.4)]
+    endsketch
+
+    revolve name=ScrewSolid profile=#ScrewProfile axis=((0,0,1)) angle=360 mode=add
+endpart
+
+part name=Tine qty=$tineCount newdef=true material="StainlessSteel"
+    params idxOffset=@($index - $centerIdx)
+    params tineX=@($idxOffset * $tinePitch)
+    params absOffset=@Abs($idxOffset)
+    params normDist=@($absOffset / $halfCount)
+    params lenFactor=@Power($normDist, 0.9)
+    params tineLen=@($baseTineLength * (1 - 0.38 * $lenFactor))
+    params tineEndY=@(6 + $tineLen)
+    .translate = (($tineX, 0, 0))
+
+    sketch name=TineProfile on=@Plane(((1,0,0)), (-$tineWidth/2, 0, 0), ((0,1,0)))
+        line mode=2p p1=(6, 34) p2=($tineEndY - 7, 34)
+        arc mode=3p p1=($tineEndY - 7, 34) p2=($tineEndY - 3.5, 33.65) p3=($tineEndY - 0.4, 32.8)
+        arc mode=3p p1=($tineEndY - 0.4, 32.8) p2=($tineEndY, 33.3) p3=($tineEndY - 0.4, 33.8)
+        arc mode=3p p1=($tineEndY - 0.4, 33.8) p2=($tineEndY - 3.5, 34.65) p3=($tineEndY - 7, 35)
+        line mode=2p p1=($tineEndY - 7, 35) p2=(6, 35)
+        line mode=2p p1=(6, 35) p2=(6, 34)
+    endsketch
+
+    extrude name=TineSolid profile=#TineProfile distance=$tineWidth mode=add
+endpart
+
+// @overview Parametric 17-key walnut thumb piano with maple bridge rails, a brass fulcrum rod, and graduated spring-steel tines anchored over a circular sound hole.
+// @features Chamfered walnut body with 32 mm sound hole, profiled maple bridge and saddle rails, brass fulcrum rod, steel clamp bar, four brass screws, and curved-tip tines.
+// @try Change tineCount from 17 to 13 or 21, or adjust baseTineLength to re-scale the graduated tine fan and pitch spacing across the maple bridge.
+// @tags Music, Kalimba, Walnut, Tines
+// @pres step name=CenterTinePluck mode=parallel
+// @pres rotate target=#Model.Tine[9] axis=((1,0,0)) center=(0,35,34) angle=-4 duration=0.8
+// @pres endstep
+// @pres step name=CenterTineRelease mode=parallel
+// @pres rotate target=#Model.Tine[9] axis=((1,0,0)) center=(0,35,34) angle=4 duration=0.8
+// @pres endstep
+// @pres step name=OuterTinesPluck mode=parallel
+// @pres rotate target=#Model.Tine[1] axis=((1,0,0)) center=(0,35,34) angle=-3 duration=0.8
+// @pres rotate target=#Model.Tine[17] axis=((1,0,0)) center=(0,35,34) angle=-3 duration=0.8
+// @pres endstep
+// @pres step name=OuterTinesRelease mode=parallel
+// @pres rotate target=#Model.Tine[1] axis=((1,0,0)) center=(0,35,34) angle=3 duration=0.8
+// @pres rotate target=#Model.Tine[17] axis=((1,0,0)) center=(0,35,34) angle=3 duration=0.8
+// @pres endstep
+// @pres step name=ClampScrewsLift mode=parallel
+// @pres explode target=#Model.ClampScrew[1] direction=((0,0,1)) distance=6 duration=1.0
+// @pres explode target=#Model.ClampScrew[2] direction=((0,0,1)) distance=6 duration=1.0
+// @pres explode target=#Model.ClampScrew[3] direction=((0,0,1)) distance=6 duration=1.0
+// @pres explode target=#Model.ClampScrew[4] direction=((0,0,1)) distance=6 duration=1.0
+// @pres endstep
+// @pres step name=ClampScrewsSeat mode=parallel
+// @pres explode target=#Model.ClampScrew[1] direction=((0,0,-1)) distance=6 duration=1.0
+// @pres explode target=#Model.ClampScrew[2] direction=((0,0,-1)) distance=6 duration=1.0
+// @pres explode target=#Model.ClampScrew[3] direction=((0,0,-1)) distance=6 duration=1.0
+// @pres explode target=#Model.ClampScrew[4] direction=((0,0,-1)) distance=6 duration=1.0
+// @pres endstep

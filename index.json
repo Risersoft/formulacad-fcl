@@ -5523,6 +5523,40 @@
       "sortOrder": null,
       "series": "machinery",
       "featureOrder": null
+    },
+    "bw-15aa0ebfca2e55995dfeb5043fedb8b2": {
+      "images": [
+        "Samples/FCL/.formulacad/bw-15aa0ebfca2e55995dfeb5043fedb8b2-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/bw-15aa0ebfca2e55995dfeb5043fedb8b2-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Hardwood Kalimba Assembly",
+      "description": "Seventeen graduated steel tines span a walnut body with a circular sound hole. Vary the tine count, length and body dimensions, then watch the middle and outer keys move above the maple saddle.",
+      "markdown": null,
+      "file": "Samples/FCL/bw-15aa0ebfca2e55995dfeb5043fedb8b2-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/bw-15aa0ebfca2e55995dfeb5043fedb8b2-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Music",
+        "Kalimba",
+        "Walnut",
+        "Tines"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2027-01-01T21:06:38.4939133+00:00",
+      "sortOrder": null,
+      "series": "art",
+      "featureOrder": null
     }
   }
 }

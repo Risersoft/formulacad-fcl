@@ -1,0 +1,29 @@
+#Env Pres
+#refer "bw-15aa0ebfca2e55995dfeb5043fedb8b2-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=CenterTinePluck mode=parallel
+rotate target=#ParametricHardwoodKalimbaAssembly.Tine[9] axis=((1,0,0)) center=(0,35,34) angle=-4 duration=0.8
+endstep
+step name=CenterTineRelease mode=parallel
+rotate target=#ParametricHardwoodKalimbaAssembly.Tine[9] axis=((1,0,0)) center=(0,35,34) angle=4 duration=0.8
+endstep
+step name=OuterTinesPluck mode=parallel
+rotate target=#ParametricHardwoodKalimbaAssembly.Tine[1] axis=((1,0,0)) center=(0,35,34) angle=-3 duration=0.8
+rotate target=#ParametricHardwoodKalimbaAssembly.Tine[17] axis=((1,0,0)) center=(0,35,34) angle=-3 duration=0.8
+endstep
+step name=OuterTinesRelease mode=parallel
+rotate target=#ParametricHardwoodKalimbaAssembly.Tine[1] axis=((1,0,0)) center=(0,35,34) angle=3 duration=0.8
+rotate target=#ParametricHardwoodKalimbaAssembly.Tine[17] axis=((1,0,0)) center=(0,35,34) angle=3 duration=0.8
+endstep
+step name=ClampScrewsLift mode=parallel
+explode target=#ParametricHardwoodKalimbaAssembly.ClampScrew[1] direction=((0,0,1)) distance=6 duration=1.0
+explode target=#ParametricHardwoodKalimbaAssembly.ClampScrew[2] direction=((0,0,1)) distance=6 duration=1.0
+explode target=#ParametricHardwoodKalimbaAssembly.ClampScrew[3] direction=((0,0,1)) distance=6 duration=1.0
+explode target=#ParametricHardwoodKalimbaAssembly.ClampScrew[4] direction=((0,0,1)) distance=6 duration=1.0
+endstep
+step name=ClampScrewsSeat mode=parallel
+explode target=#ParametricHardwoodKalimbaAssembly.ClampScrew[1] direction=((0,0,-1)) distance=6 duration=1.0
+explode target=#ParametricHardwoodKalimbaAssembly.ClampScrew[2] direction=((0,0,-1)) distance=6 duration=1.0
+explode target=#ParametricHardwoodKalimbaAssembly.ClampScrew[3] direction=((0,0,-1)) distance=6 duration=1.0
+explode target=#ParametricHardwoodKalimbaAssembly.ClampScrew[4] direction=((0,0,-1)) distance=6 duration=1.0
+endstep
