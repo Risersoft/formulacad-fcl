@@ -2,8 +2,18 @@
 #refer "bw-3c0d984d3d028f00b6161760b7b41047-r001.fclasm"
 setup units=mm timeunits=s angleunits=deg easing=smooth
 step name=Extend mode=parallel
-explode target=#ParametricSectionedHydraulicCylinderAssembly.PistonRodAssy direction=((1,0,0)) distance=120 duration=3
+explode target=#ParametricSectionedHydraulicCylinderAssembly.PistonRodAssy direction=((1,0,0)) distance=45 duration=3
+explode target=#ParametricSectionedHydraulicCylinderAssembly.Barrel direction=((-1,0,0)) distance=45 duration=3
+explode target=#ParametricSectionedHydraulicCylinderAssembly.BaseCap direction=((-1,0,0)) distance=45 duration=3
+explode target=#ParametricSectionedHydraulicCylinderAssembly.ClevisPin direction=((-1,0,0)) distance=45 duration=3
+explode target=#ParametricSectionedHydraulicCylinderAssembly.GlandCap direction=((-1,0,0)) distance=45 duration=3
+explode target=#ParametricSectionedHydraulicCylinderAssembly.BronzeBushing direction=((-1,0,0)) distance=45 duration=3
 endstep
 step name=Retract mode=parallel
-explode target=#ParametricSectionedHydraulicCylinderAssembly.PistonRodAssy direction=((-1,0,0)) distance=120 duration=3
+explode target=#ParametricSectionedHydraulicCylinderAssembly.PistonRodAssy direction=((-1,0,0)) distance=45 duration=3
+explode target=#ParametricSectionedHydraulicCylinderAssembly.Barrel direction=((1,0,0)) distance=45 duration=3
+explode target=#ParametricSectionedHydraulicCylinderAssembly.BaseCap direction=((1,0,0)) distance=45 duration=3
+explode target=#ParametricSectionedHydraulicCylinderAssembly.ClevisPin direction=((1,0,0)) distance=45 duration=3
+explode target=#ParametricSectionedHydraulicCylinderAssembly.GlandCap direction=((1,0,0)) distance=45 duration=3
+explode target=#ParametricSectionedHydraulicCylinderAssembly.BronzeBushing direction=((1,0,0)) distance=45 duration=3
 endstep
