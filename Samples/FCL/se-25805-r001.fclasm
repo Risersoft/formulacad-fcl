@@ -1,0 +1,252 @@
+#Env Assembly
+// @overview Parametric benchtop laboratory centrifuge with housing base, brushless motor pedestal, rotating angled tube carrier, color-coded sample tubes, and hinged clear safety lid.
+// @features Powder-coated housing on rubber feet, central motor pedestal and spindle, anodized rotor with tilted tube sleeves, color-coded sample tubes, and rear-hinged tinted lid.
+// @try Change tube_count to 8 or rotor_radius to 72 mm to see the carrier re-index tubes and resize the rotor chamber automatically.
+// @tags Laboratory, Centrifuge, Rotor, Enclosure
+
+param housing_width:number=220 input=true name="Housing Width" group="Housing" unit="mm" min=190 max=260 step=5
+param rotor_radius:number=60 input=true name="Rotor Radius" group="Rotor" unit="mm" min=60 max=72 step=1
+param tube_count:number=6 input=true name="Tube Count" group="Rotor" min=4 max=8 step=1
+param lid_angle:number=0 input=true name="Lid Angle" group="Motion" unit="deg" min=0 max=95 step=5
+param rotor_angle:number=0 input=true name="Rotor Angle" group="Motion" unit="deg" min=0 max=180 step=10
+
+params chamber_r = @($rotor_radius + 12)
+params tilt_deg = 22
+params tube_pitch_r = @($rotor_radius - 20)
+params tube_mid_z = 104
+
+assy name=HousingBase
+    part name=RubberFoot qty=4 newdef=true material="Rubber"
+        params fx = @(@Choose($index, -1, 1, -1, 1) * ($housing_width/2 - 24))
+        params fy = @Choose($index, -92, -92, 96, 96)
+        .translate = (($fx, $fy, 0))
+        cone name=FootCone radius=12 topradius=10 height=8
+    endpart
+
+    part name=HousingShell material="PowderCoated" color="#D6DCE2"
+        sketch name=LowerDeck on=@Plane(((0,0,1)), (0,0,8), ((1,0,0)))
+            rect mode=2p point1=(-$housing_width/2, -116) point2=($housing_width/2, 120) filletradius=18
+        endsketch
+        extrude name=LowerDeckSolid profile=#LowerDeck distance=26 mode=add
+
+        sketch name=ChamberWall on=@Plane(((0,0,1)), (0,0,32), ((1,0,0)))
+            rect mode=2p point1=(-$housing_width/2, -116) point2=($housing_width/2, 120) filletradius=18
+            circle mode=cr centre=(0, 0) radius=$chamber_r
+        endsketch
+        extrude name=ChamberWallSolid profile=#ChamberWall distance=93 mode=add
+
+        sketch name=UpperDeck on=@Plane(((0,0,1)), (0,0,123), ((1,0,0)))
+            rect mode=2p point1=(-$housing_width/2, -116) point2=($housing_width/2, 94) filletradius=18
+            circle mode=cr centre=(0, 0) radius=$chamber_r
+        endsketch
+        extrude name=UpperDeckSolid profile=#UpperDeck distance=12 mode=add
+
+        sketch name=HingeMountL on=@Plane(((1,0,0)), (-60, 0, 0), ((0,1,0)))
+            rect mode=2p point1=(96, 123) point2=(114, 143) filletradius=6
+            circle mode=cr centre=(105, 135) radius=3.2
+        endsketch
+        extrude name=HingeMountLSolid profile=#HingeMountL distance=16 mode=add
+
+        sketch name=HingeMountR on=@Plane(((1,0,0)), (44, 0, 0), ((0,1,0)))
+            rect mode=2p point1=(96, 123) point2=(114, 143) filletradius=6
+            circle mode=cr centre=(105, 135) radius=3.2
+        endsketch
+        extrude name=HingeMountRSolid profile=#HingeMountR distance=16 mode=add
+    endpart
+
+    part name=ChamberSeal material="Rubber"
+        sketch name=RimSeal on=@Plane(((0,0,1)), (0,0,134), ((1,0,0)))
+            circle mode=cr centre=(0, 0) radius=@($chamber_r + 5)
+            circle mode=cr centre=(0, 0) radius=$chamber_r
+        endsketch
+        extrude name=RimSealSolid profile=#RimSeal distance=3 mode=add
+    endpart
+
+    part name=HingePin material="StainlessSteel"
+        .ry = 90
+        .translate = ((-62, 105, 135))
+        cylinder name=PinRod radius=3.0 height=124
+    endpart
+
+    part name=ConsoleBezel material="ABS" color="#2C323B"
+        sketch name=BezelSk on=@Plane(((0,-1,0)), (0, -116, 0), ((1,0,0)))
+            rect mode=2p point1=(-65, 42) point2=(65, 106) filletradius=6
+        endsketch
+        extrude name=BezelSolid profile=#BezelSk distance=3 mode=add
+    endpart
+
+    part name=DisplayScreen material="TintedGlass" color="#235A78"
+        sketch name=DisplaySk on=@Plane(((0,-1,0)), (0, -119, 0), ((1,0,0)))
+            rect mode=2p point1=(-52, 66) point2=(12, 96) filletradius=3
+        endsketch
+        extrude name=DisplaySolid profile=#DisplaySk distance=1 mode=add
+    endpart
+
+    part name=ControlDial material="AnodizedAluminium" color="#4A6B82"
+        .rx = 90
+        .translate = ((36, -118, 81))
+        cylinder name=DialKnob radius=11 height=5
+    endpart
+
+    part name=ControlBtn qty=3 newdef=true material="ABS" color=@Choose($index, "#008653", "#D90335", "#123FCE")
+        params bx = @(-40 + ($index - 1) * 20)
+        sketch name=BtnSk on=@Plane(((0,-1,0)), (0, -119, 0), ((1,0,0)))
+            circle mode=cr centre=($bx, 54) radius=5.5
+        endsketch
+        extrude name=BtnSolid profile=#BtnSk distance=1.5 mode=add
+    endpart
+endassy
+
+assy name=MotorPedestal
+    part name=MotorFlange material="MildSteel"
+        .translate = ((0, 0, 32))
+        cylinder name=FlangeCyl radius=30 height=8
+    endpart
+
+    part name=MotorBody material="AnodizedAluminium" color="#3E4650"
+        .translate = ((0, 0, 40))
+        cylinder name=StatorCyl radius=24 height=32
+    endpart
+
+    part name=BearingBoss material="Steel"
+        .translate = ((0, 0, 72))
+        cylinder name=BossCyl radius=14 height=8
+    endpart
+
+    part name=DriveSpindle material="StainlessSteel"
+        .translate = ((0, 0, 80))
+        cylinder name=SpindleShaft radius=6 height=28
+    endpart
+endassy
+
+assy name=TubeCarrier
+    .rz = $rotor_angle
+
+    part name=RotorHub material="AnodizedAluminium" color="#285A8E"
+        sketch name=RotorBaseSk on=@Plane(((0,0,1)), (0,0,72), ((1,0,0)))
+            circle mode=cr centre=(0, 0) radius=$rotor_radius
+            circle mode=cr centre=(0, 0) radius=16
+        endsketch
+        extrude name=RotorBaseSolid profile=#RotorBaseSk distance=10 mode=add
+
+        sketch name=RotorRimSk on=@Plane(((0,0,1)), (0,0,80), ((1,0,0)))
+            circle mode=cr centre=(0, 0) radius=$rotor_radius
+            circle mode=cr centre=(0, 0) radius=@($rotor_radius - 2)
+        endsketch
+        extrude name=RotorRimSolid profile=#RotorRimSk distance=6 mode=add
+
+        sketch name=RotorMidSk on=@Plane(((0,0,1)), (0,0,80), ((1,0,0)))
+            circle mode=cr centre=(0, 0) radius=22
+            circle mode=cr centre=(0, 0) radius=15
+        endsketch
+        extrude name=RotorMidSolid profile=#RotorMidSk distance=8 mode=add
+
+        sketch name=RotorBossSk on=@Plane(((0,0,1)), (0,0,86), ((1,0,0)))
+            circle mode=cr centre=(0, 0) radius=17
+            circle mode=cr centre=(0, 0) radius=6.2
+        endsketch
+        extrude name=RotorBossSolid profile=#RotorBossSk distance=22 mode=add
+    endpart
+
+    part name=SpindleNut material="StainlessSteel"
+        .translate = ((0, 0, 108))
+        cylinder name=LockNut radius=10 height=7
+    endpart
+
+    part name=TubeSleeve qty=$tube_count newdef=true material="AnodizedAluminium" color="#285A8E"
+        params theta = @((($index - 1) * 360) / $tube_count)
+        params px = @($tube_pitch_r * @CosDeg($theta))
+        params py = @($tube_pitch_r * @SinDeg($theta))
+        .ry = @(-$tilt_deg)
+        .rz = $theta
+        .translate = (($px, $py, $tube_mid_z))
+        sketch name=SleeveSk on=@Plane(((0,0,1)), (0, 0, -22), ((1,0,0)))
+            circle mode=cr centre=(0, 0) radius=8.5
+            circle mode=cr centre=(0, 0) radius=6.4
+        endsketch
+        extrude name=SleeveSolid profile=#SleeveSk distance=39 mode=add
+    endpart
+
+    part name=TubeGlass qty=$tube_count newdef=true material="ClearGlass"
+        params theta = @((($index - 1) * 360) / $tube_count)
+        params px = @($tube_pitch_r * @CosDeg($theta))
+        params py = @($tube_pitch_r * @SinDeg($theta))
+        .ry = @(-$tilt_deg)
+        .rz = $theta
+        .translate = (($px, $py, $tube_mid_z))
+        sketch name=TubeBottomSk on=@Plane(((0,0,1)), (0, 0, -21), ((1,0,0)))
+            circle mode=cr centre=(0, 0) radius=6.0
+        endsketch
+        extrude name=TubeBottomSolid profile=#TubeBottomSk distance=5 mode=add
+
+        sketch name=TubeWallSk on=@Plane(((0,0,1)), (0, 0, -17), ((1,0,0)))
+            circle mode=cr centre=(0, 0) radius=6.0
+            circle mode=cr centre=(0, 0) radius=4.6
+        endsketch
+        extrude name=TubeWallSolid profile=#TubeWallSk distance=34 mode=add
+    endpart
+
+    part name=TubeCap qty=$tube_count newdef=true material="ABS" color=@Choose($index, "#D90335", "#123FCE", "#008653", "#E68C22", "#7D49C4", "#00C1C6", "#E6C400", "#D9468F")
+        params theta = @((($index - 1) * 360) / $tube_count)
+        params px = @($tube_pitch_r * @CosDeg($theta))
+        params py = @($tube_pitch_r * @SinDeg($theta))
+        .ry = @(-$tilt_deg)
+        .rz = $theta
+        .translate = (($px, $py, $tube_mid_z))
+        sketch name=CapSk on=@Plane(((0,0,1)), (0, 0, 17), ((1,0,0)))
+            circle mode=cr centre=(0, 0) radius=7.0
+        endsketch
+        extrude name=CapSolid profile=#CapSk distance=7 mode=add
+    endpart
+endassy
+
+assy name=SafetyLid
+    .rx = @(-$lid_angle)
+    .translate = ((0, 105, 135))
+
+    part name=LidDome material="TintedGlass"
+        sketch name=LidSkirt on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+            rect mode=2p point1=(-$housing_width/2, -221) point2=($housing_width/2, -9.5) filletradius=18
+            rect mode=2p point1=(-$housing_width/2 + 10, -211) point2=($housing_width/2 - 10, -19.5) filletradius=12
+        endsketch
+        extrude name=LidSkirtSolid profile=#LidSkirt distance=34 mode=add
+
+        sketch name=LidTop on=@Plane(((0,0,1)), (0,0,32), ((1,0,0)))
+            rect mode=2p point1=(-$housing_width/2, -221) point2=($housing_width/2, -9.5) filletradius=18
+        endsketch
+        extrude name=LidTopSolid profile=#LidTop distance=8 mode=add
+    endpart
+
+    part name=LidHingeArms material="AnodizedAluminium" color="#4A5562"
+        sketch name=ArmL on=@Plane(((1,0,0)), (-42, 0, 0), ((0,1,0)))
+            rect mode=2p point1=(-10.5, -8) point2=(8, 8) filletradius=6
+            circle mode=cr centre=(0, 0) radius=3.2
+        endsketch
+        extrude name=ArmLSolid profile=#ArmL distance=16 mode=add
+
+    endpart
+    part name=RightHingeArm material="AnodizedAluminium" color="#4A5562"
+        sketch name=ArmR on=@Plane(((1,0,0)), (26, 0, 0), ((0,1,0)))
+            rect mode=2p point1=(-10.5, -8) point2=(8, 8) filletradius=6
+            circle mode=cr centre=(0, 0) radius=3.2
+        endsketch
+        extrude name=ArmRSolid profile=#ArmR distance=16 mode=add
+    endpart
+
+    part name=LidLatch material="ABS" color="#3D4652"
+        sketch name=LatchSk on=@Plane(((0,0,1)), (0,0,0), ((1,0,0)))
+            rect mode=2p point1=(-22, -225) point2=(22, -220) filletradius=2
+        endsketch
+        extrude name=LatchSolid profile=#LatchSk distance=8 mode=add
+    endpart
+endassy
+
+// @pres step name=OpenLid mode=sequential
+// @pres rotate target=#Model.SafetyLid axis=((-1,0,0)) center=(0,105,135) angle=95 duration=2.5
+// @pres endstep
+// @pres step name=IndexCarrier mode=sequential
+// @pres rotate target=#Model.TubeCarrier axis=((0,0,1)) center=(0,0,0) angle=180 duration=3.0
+// @pres endstep
+// @pres step name=CloseLid mode=sequential
+// @pres rotate target=#Model.SafetyLid axis=((-1,0,0)) center=(0,105,135) angle=-95 duration=2.5
+// @pres endstep

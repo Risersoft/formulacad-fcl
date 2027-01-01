@@ -5724,6 +5724,40 @@
       "sortOrder": null,
       "series": "infrastructure",
       "featureOrder": null
+    },
+    "se-25805": {
+      "images": [
+        "Samples/FCL/.formulacad/se-25805-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/se-25805-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Parametric Desktop Lab Centrifuge Assembly",
+      "description": "Open the tinted lid and follow six colour-coded tubes as the carrier indexes through half a turn. Change the rotor radius, tube count, housing width and lid angle to inspect the layout around the central spindle.",
+      "markdown": null,
+      "file": "Samples/FCL/se-25805-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/se-25805-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "Laboratory",
+        "Centrifuge",
+        "Rotor",
+        "Enclosure"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2027-01-01T21:23:42.2972283+00:00",
+      "sortOrder": null,
+      "series": "process",
+      "featureOrder": null
     }
   }
 }

@@ -1,0 +1,12 @@
+#Env Pres
+#refer "se-25805-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=OpenLid mode=sequential
+rotate target=#ParametricDesktopLabCentrifugeAssembly.SafetyLid axis=((-1,0,0)) center=(0,105,135) angle=95 duration=2.5
+endstep
+step name=IndexCarrier mode=sequential
+rotate target=#ParametricDesktopLabCentrifugeAssembly.TubeCarrier axis=((0,0,1)) center=(0,0,0) angle=180 duration=3.0
+endstep
+step name=CloseLid mode=sequential
+rotate target=#ParametricDesktopLabCentrifugeAssembly.SafetyLid axis=((-1,0,0)) center=(0,105,135) angle=-95 duration=2.5
+endstep
