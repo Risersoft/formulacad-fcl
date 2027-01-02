@@ -3,8 +3,17 @@
   "id": "post-65269d2016934991b4125a82f0807d99",
   "currentRevision": 1,
   "revisionHash": "f822e52b6496104272a4eecd1026921a17334eb8a89d9a42ab9f95ce6ebb37c6",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "f822e52b6496104272a4eecd1026921a17334eb8a89d9a42ab9f95ce6ebb37c6",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the six stepped blades, moving cam ring, sweep and clearance controls in the sample and clip.",
+      "reviewedAt": "2027-01-02T00:39:25.9513447+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
