@@ -1,0 +1,28 @@
+{
+  "sourceUrl": "https://engineering.stackexchange.com/questions/30067",
+  "source": {
+    "provider": "Engineering Stack Exchange",
+    "id": "se-30067",
+    "text": "What is the difference between a bogie and a chassis",
+    "query": "",
+    "retrievedAt": "2027-01-02T11:56:00.5223475+00:00",
+    "createdAt": null,
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0,
+    "metricsAvailable": false
+  },
+  "selection": {
+    "series": "machinery",
+    "sampleIdentity": "",
+    "sampleReason": "",
+    "name": "Kestrel Six-Wheel Mars Survey Rover",
+    "sourceId": "se-30067",
+    "reason": "The exposed pivots show how each two-wheel bogie joins the rocker beneath a separate instrument chassis.",
+    "cadIdea": "Design a six-wheel survey rover with a separate equipment chassis and paired rocker-bogie links. Show the two-wheel bogie pivots, tool turret, sample rack and scanning stereo head. Original geometry inspired by NASA Perseverance and the JPL open-source rover.",
+    "environment": "Assembly"
+  },
+  "hashtags": [],
+  "previewFailure": ""
+}

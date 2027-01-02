@@ -1,0 +1,972 @@
+#Env Assembly
+// @overview Kestrel is a six-wheel planetary survey rover with a stereo camera head, folded tool arm and finned aft power module.
+// @features Open spoke wheels, transverse grousers, paired rocker and bogie links, steer actuators, navigation optics, sample turret and directional antenna.
+// @try Pan the camera head or adjust the mast extension and wheel rib count.
+// Original concept. Layout references: https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/ and https://github.com/nasa-jpl/open-source-rover/tree/master/mechanical/rocker_bogie
+param pan:number=-18 input=true name="Camera azimuth" group="Survey mast" min=-90 max=90 step=3
+param lift:number=180 input=true name="Mast extension" group="Survey mast" unit="mm" min=0 max=320 step=20
+param ribs:number=24 input=true name="Grousers per wheel" group="Running gear" min=18 max=32 step=2
+// Wheelset and hub axes point outboard. Floor is Z=0.
+assembly name=RunningGear qty=2
+  .rz = @(360 * ($index - 1) / 2)
+  .translate = ((0, 0, 0))
+  assembly name=DriveWheel qty=3
+    .rx = 90
+    .translate = ((($index - 2) * 940, -1030, 248))
+    part name=Drum color="#313943"
+      .translate = ((0, 0, -145))
+      sketch name=Outer
+        circle mode=cr c=(0,0) r=234
+      endsketch
+      extrude profile=#Outer distance=290 mode=add
+      sketch name=Bore
+        circle mode=cr c=(0,0) r=216
+      endsketch
+      extrude profile=#Bore distance=290 mode=cut
+    endpart
+    part name=OuterLip color="#A4AFB8"
+      .translate = ((0, 0, 132))
+      sketch name=Outer
+        circle mode=cr c=(0,0) r=237
+      endsketch
+      extrude profile=#Outer distance=13 mode=add
+      sketch name=Bore
+        circle mode=cr c=(0,0) r=206
+      endsketch
+      extrude profile=#Bore distance=13 mode=cut
+    endpart
+    part name=InnerLip color="#647484"
+      .translate = ((0, 0, -145))
+      sketch name=Outer
+        circle mode=cr c=(0,0) r=237
+      endsketch
+      extrude profile=#Outer distance=13 mode=add
+      sketch name=Bore
+        circle mode=cr c=(0,0) r=206
+      endsketch
+      extrude profile=#Bore distance=13 mode=cut
+    endpart
+    assembly name=Grouser qty=$ribs
+      .rz = @(360 * ($index - 1) / $ribs)
+      .translate = ((0, 0, 0))
+      part name=Rib color="#647484"
+        .translate = ((233, -7, -144))
+        box length=15 width=14 height=288
+      endpart
+    endassembly
+    assembly name=Spider qty=8
+      .rz = @(360 * ($index - 1) / 8)
+      .translate = ((0, 0, 0))
+      part name=Spoke color="#A4AFB8"
+        .translate = ((64, -12, 28))
+        box length=153 width=24 height=30
+      endpart
+      part name=Lug color="#E9E9DF"
+        .translate = ((58, 0, 93))
+        cylinder radius=8 height=10
+      endpart
+    endassembly
+    part name=FinalDrive color="#647484"
+      .translate = ((0, 0, -236))
+      cylinder radius=79 height=309
+    endpart
+    part name=Flange color="#A4AFB8"
+      .translate = ((0, 0, 73))
+      cylinder radius=87 height=20
+    endpart
+    part name=BearingCover color="#CB882D"
+      .translate = ((0, 0, 93))
+      cylinder radius=44 height=24
+    endpart
+    part name=EndCap color="#313943"
+      .translate = ((0, 0, 117))
+      cylinder radius=28 height=9
+    endpart
+  endassembly
+endassembly
+assembly name=Starboard
+  .translate = ((0, 0, 0))
+  part name=ForwardRocker color="#E9E9DF"
+    .ry = 8.6782
+    .translate = ((93.21, -790, 645.515))
+    box length=576.601 width=76 height=90
+  endpart
+  part name=Knee color="#E9E9DF"
+    .ry = 34.8494
+    .translate = ((644.286, -790, 566.07))
+    box length=329.005 width=76 height=90
+  endpart
+  part name=AftRocker color="#E9E9DF"
+    .ry = 162.3289
+    .translate = ((86.34, -790, 732.877))
+    box length=592.98 width=76 height=90
+  endpart
+  part name=BogieFront color="#A4AFB8"
+    .ry = 29.3987
+    .translate = ((-483.408, -784.5, 477.329))
+    box length=533.731 width=65 height=75
+  endpart
+  part name=BogieRear color="#A4AFB8"
+    .ry = 168.6901
+    .translate = ((-472.354, -784.5, 546.772))
+    box length=484.407 width=65 height=75
+  endpart
+  part name=Trunnion color="#647484"
+    .rx = 90
+    .translate = ((100, -692, 690))
+    cylinder radius=97 height=120
+  endpart
+  part name=TrunnionPlate color="#E9E9DF"
+    .rx = 90
+    .translate = ((100, -812, 690))
+    cylinder radius=75.66 height=17
+  endpart
+  part name=TrunnionBoss color="#CB882D"
+    .rx = 90
+    .translate = ((100, -829, 690))
+    cylinder radius=40.74 height=12
+  endpart
+  part name=Equalizer color="#647484"
+    .rx = 90
+    .translate = ((-465, -692, 510))
+    cylinder radius=78 height=120
+  endpart
+  part name=EqualizerPlate color="#E9E9DF"
+    .rx = 90
+    .translate = ((-465, -812, 510))
+    cylinder radius=60.84 height=17
+  endpart
+  part name=EqualizerBoss color="#CB882D"
+    .rx = 90
+    .translate = ((-465, -829, 510))
+    cylinder radius=32.76 height=12
+  endpart
+  part name=KneePin color="#647484"
+    .rx = 90
+    .translate = ((670, -692, 603))
+    cylinder radius=54 height=120
+  endpart
+  part name=KneePinPlate color="#E9E9DF"
+    .rx = 90
+    .translate = ((670, -812, 603))
+    cylinder radius=42.120000000000005 height=17
+  endpart
+  part name=KneePinBoss color="#CB882D"
+    .rx = 90
+    .translate = ((670, -829, 603))
+    cylinder radius=22.68 height=12
+  endpart
+  part name=Centre color="#647484"
+    .rx = 90
+    .translate = ((0, -692, 248))
+    cylinder radius=68 height=120
+  endpart
+  part name=CentrePlate color="#E9E9DF"
+    .rx = 90
+    .translate = ((0, -812, 248))
+    cylinder radius=53.04 height=17
+  endpart
+  part name=CentreBoss color="#CB882D"
+    .rx = 90
+    .translate = ((0, -829, 248))
+    cylinder radius=28.56 height=12
+  endpart
+  part name=Shoulder color="#313943"
+    .rx = 90
+    .translate = ((100, -550, 690))
+    cylinder radius=72 height=142
+  endpart
+  assembly name=RearKnuckle
+    .translate = ((-940, -752, 248))
+    part name=BevelHousing color="#647484"
+      .translate = ((0, 0, -58))
+      cylinder radius=73 height=137
+    endpart
+    part name=Kingpin color="#CB882D"
+      .translate = ((0, 0, 79))
+      cylinder radius=43 height=60
+    endpart
+    part name=SteeringGear color="#313943"
+      .translate = ((0, 0, 139))
+      cylinder radius=83 height=73
+    endpart
+    part name=Motor color="#E9E9DF"
+      .translate = ((0, 0, 212))
+      cylinder radius=60 height=68
+    endpart
+    part name=DustCap color="#A4AFB8"
+      .translate = ((0, 0, 280))
+      cylinder radius=52 height=12
+    endpart
+  endassembly
+  assembly name=FrontKnuckle
+    .translate = ((940, -752, 248))
+    part name=BevelHousing color="#647484"
+      .translate = ((0, 0, -58))
+      cylinder radius=73 height=137
+    endpart
+    part name=Kingpin color="#CB882D"
+      .translate = ((0, 0, 79))
+      cylinder radius=43 height=60
+    endpart
+    part name=SteeringGear color="#313943"
+      .translate = ((0, 0, 139))
+      cylinder radius=83 height=73
+    endpart
+    part name=Motor color="#E9E9DF"
+      .translate = ((0, 0, 212))
+      cylinder radius=60 height=68
+    endpart
+    part name=DustCap color="#A4AFB8"
+      .translate = ((0, 0, 280))
+      cylinder radius=52 height=12
+    endpart
+  endassembly
+endassembly
+assembly name=Port
+  .translate = ((0, 0, 0))
+  part name=ForwardRocker color="#E9E9DF"
+    .ry = 8.6782
+    .translate = ((93.21, 714, 645.515))
+    box length=576.601 width=76 height=90
+  endpart
+  part name=Knee color="#E9E9DF"
+    .ry = 34.8494
+    .translate = ((644.286, 714, 566.07))
+    box length=329.005 width=76 height=90
+  endpart
+  part name=AftRocker color="#E9E9DF"
+    .ry = 162.3289
+    .translate = ((86.34, 714, 732.877))
+    box length=592.98 width=76 height=90
+  endpart
+  part name=BogieFront color="#A4AFB8"
+    .ry = 29.3987
+    .translate = ((-483.408, 719.5, 477.329))
+    box length=533.731 width=65 height=75
+  endpart
+  part name=BogieRear color="#A4AFB8"
+    .ry = 168.6901
+    .translate = ((-472.354, 719.5, 546.772))
+    box length=484.407 width=65 height=75
+  endpart
+  part name=Trunnion color="#647484"
+    .rx = 90
+    .translate = ((100, 812, 690))
+    cylinder radius=97 height=120
+  endpart
+  part name=TrunnionPlate color="#E9E9DF"
+    .rx = -90
+    .translate = ((100, 812, 690))
+    cylinder radius=75.66 height=17
+  endpart
+  part name=TrunnionBoss color="#CB882D"
+    .rx = -90
+    .translate = ((100, 829, 690))
+    cylinder radius=40.74 height=12
+  endpart
+  part name=Equalizer color="#647484"
+    .rx = 90
+    .translate = ((-465, 812, 510))
+    cylinder radius=78 height=120
+  endpart
+  part name=EqualizerPlate color="#E9E9DF"
+    .rx = -90
+    .translate = ((-465, 812, 510))
+    cylinder radius=60.84 height=17
+  endpart
+  part name=EqualizerBoss color="#CB882D"
+    .rx = -90
+    .translate = ((-465, 829, 510))
+    cylinder radius=32.76 height=12
+  endpart
+  part name=KneePin color="#647484"
+    .rx = 90
+    .translate = ((670, 812, 603))
+    cylinder radius=54 height=120
+  endpart
+  part name=KneePinPlate color="#E9E9DF"
+    .rx = -90
+    .translate = ((670, 812, 603))
+    cylinder radius=42.120000000000005 height=17
+  endpart
+  part name=KneePinBoss color="#CB882D"
+    .rx = -90
+    .translate = ((670, 829, 603))
+    cylinder radius=22.68 height=12
+  endpart
+  part name=Centre color="#647484"
+    .rx = 90
+    .translate = ((0, 812, 248))
+    cylinder radius=68 height=120
+  endpart
+  part name=CentrePlate color="#E9E9DF"
+    .rx = -90
+    .translate = ((0, 812, 248))
+    cylinder radius=53.04 height=17
+  endpart
+  part name=CentreBoss color="#CB882D"
+    .rx = -90
+    .translate = ((0, 829, 248))
+    cylinder radius=28.56 height=12
+  endpart
+  part name=Shoulder color="#313943"
+    .rx = -90
+    .translate = ((100, 550, 690))
+    cylinder radius=72 height=142
+  endpart
+  assembly name=RearKnuckle
+    .translate = ((-940, 752, 248))
+    part name=BevelHousing color="#647484"
+      .translate = ((0, 0, -58))
+      cylinder radius=73 height=137
+    endpart
+    part name=Kingpin color="#CB882D"
+      .translate = ((0, 0, 79))
+      cylinder radius=43 height=60
+    endpart
+    part name=SteeringGear color="#313943"
+      .translate = ((0, 0, 139))
+      cylinder radius=83 height=73
+    endpart
+    part name=Motor color="#E9E9DF"
+      .translate = ((0, 0, 212))
+      cylinder radius=60 height=68
+    endpart
+    part name=DustCap color="#A4AFB8"
+      .translate = ((0, 0, 280))
+      cylinder radius=52 height=12
+    endpart
+  endassembly
+  assembly name=FrontKnuckle
+    .translate = ((940, 752, 248))
+    part name=BevelHousing color="#647484"
+      .translate = ((0, 0, -58))
+      cylinder radius=73 height=137
+    endpart
+    part name=Kingpin color="#CB882D"
+      .translate = ((0, 0, 79))
+      cylinder radius=43 height=60
+    endpart
+    part name=SteeringGear color="#313943"
+      .translate = ((0, 0, 139))
+      cylinder radius=83 height=73
+    endpart
+    part name=Motor color="#E9E9DF"
+      .translate = ((0, 0, 212))
+      cylinder radius=60 height=68
+    endpart
+    part name=DustCap color="#A4AFB8"
+      .translate = ((0, 0, 280))
+      cylinder radius=52 height=12
+    endpart
+  endassembly
+endassembly
+assembly name=AvionicsBay
+  .translate = ((0, 0, 0))
+  part name=Keel color="#647484"
+    .translate = ((-780, -476, 470))
+    box length=1560 width=952 height=98
+  endpart
+  part name=LowerSeal color="#313943"
+    .translate = ((-836, -550, 557))
+    box length=1672 width=1100 height=28
+  endpart
+  part name=Bus color="#E9E9DF"
+    .translate = ((-820, -550, 585))
+    box length=1640 width=1100 height=315
+  endpart
+  part name=DeckGasket color="#313943"
+    .translate = ((-866, -584, 900))
+    box length=1732 width=1168 height=27
+  endpart
+  part name=ScienceDeck color="#E9E9DF"
+    .translate = ((-890, -600, 927))
+    box length=1780 width=1200 height=46
+  endpart
+  assembly name=RightRail
+    .translate = ((0, -550, 0))
+    part name=ThermalPanel qty=1 color="#CB882D"
+      .translate = ((-795, -12, 609))
+      box length=310 width=12 height=262
+    endpart
+    part name=Hatch qty=4 color="#A4AFB8"
+      .translate = ((-460 + ($index - 1) * 322, -14, 610))
+      box length=302 width=14 height=261
+    endpart
+    part name=HatchCore qty=4 color="#E9E9DF"
+      .translate = ((-450 + ($index - 1) * 322, -18, 622))
+      box length=282 width=4 height=237
+    endpart
+    part name=RailBolt qty=18 color="#647484"
+      .translate = ((-850 + ($index - 1) * 100, -19, 973))
+      cylinder radius=9 height=6
+    endpart
+  endassembly
+  assembly name=LeftRail
+    .translate = ((0, 550, 0))
+    part name=ThermalPanel qty=1 color="#CB882D"
+      .translate = ((-795, 0, 609))
+      box length=310 width=12 height=262
+    endpart
+    part name=Hatch qty=4 color="#A4AFB8"
+      .translate = ((-460 + ($index - 1) * 322, 0, 610))
+      box length=302 width=14 height=261
+    endpart
+    part name=HatchCore qty=4 color="#E9E9DF"
+      .translate = ((-450 + ($index - 1) * 322, 14, 622))
+      box length=282 width=4 height=237
+    endpart
+    part name=RailBolt qty=18 color="#647484"
+      .translate = ((-850 + ($index - 1) * 100, 19, 973))
+      cylinder radius=9 height=6
+    endpart
+  endassembly
+  part name=NosePlate color="#647484"
+    .translate = ((820, -520, 602))
+    box length=28 width=1040 height=262
+  endpart
+  part name=Bumper color="#E9E9DF"
+    .translate = ((848, -535, 813))
+    box length=60 width=1070 height=53
+  endpart
+  assembly name=RightHazcam
+    .translate = ((848, -440, 736))
+    part name=Bracket color="#313943"
+      .translate = ((0, -64, -55))
+      box length=72 width=128 height=110
+    endpart
+    part name=Bezel color="#A4AFB8"
+      .ry = 90
+      .translate = ((72, 0, 0))
+      cylinder radius=42 height=25
+    endpart
+    part name=Optic color="#195484"
+      .ry = 90
+      .translate = ((97, 0, 0))
+      cylinder radius=31 height=8
+    endpart
+  endassembly
+  assembly name=LeftHazcam
+    .translate = ((848, 440, 736))
+    part name=Bracket color="#313943"
+      .translate = ((0, -64, -55))
+      box length=72 width=128 height=110
+    endpart
+    part name=Bezel color="#A4AFB8"
+      .ry = 90
+      .translate = ((72, 0, 0))
+      cylinder radius=42 height=25
+    endpart
+    part name=Optic color="#195484"
+      .ry = 90
+      .translate = ((97, 0, 0))
+      cylinder radius=31 height=8
+    endpart
+  endassembly
+endassembly
+assembly name=PowerPack
+  .translate = ((-820, 0, 750))
+  part name=Mount color="#313943"
+    .translate = ((-115, -245, -166))
+    box length=115 width=490 height=332
+  endpart
+  part name=Core color="#647484"
+    .ry = 90
+    .translate = ((-610, 0, 0))
+    cylinder radius=154 height=495
+  endpart
+  part name=Band color="#CB882D"
+    .ry = 90
+    .translate = ((-580, 0, 0))
+    cylinder radius=166 height=18
+  endpart
+  part name=EndPlate color="#A4AFB8"
+    .ry = 90
+    .translate = ((-633, 0, 0))
+    cylinder radius=133 height=23
+  endpart
+  assembly name=RadialArray qty=12
+    .rx = @(($index - 1) * 30)
+    .translate = ((0, 0, 0))
+    part name=Fin color="#A4AFB8"
+      .translate = ((-606, -6, 150))
+      box length=482 width=12 height=110
+    endpart
+  endassembly
+endassembly
+assembly name=SensorMast
+  .translate = ((550, -300, 973))
+  part name=Plinth color="#647484"
+    .translate = ((-148, -148, 0))
+    box length=296 width=296 height=50
+  endpart
+  part name=Pedestal color="#313943"
+    .translate = ((0, 0, 50))
+    cylinder radius=123 height=100
+  endpart
+  part name=Collar color="#CB882D"
+    .translate = ((0, 0, 150))
+    cylinder radius=114 height=24
+  endpart
+  part name=Outer color="#E9E9DF"
+    .translate = ((0, 0, 174))
+    cylinder radius=86 height=405
+  endpart
+  part name=Latch color="#647484"
+    .translate = ((0, 0, 555))
+    cylinder radius=96 height=38
+  endpart
+  part name=Inner color="#A4AFB8"
+    .translate = ((0, 0, 593))
+    cylinder radius=65 height=@($lift + 60)
+  endpart
+endassembly
+assembly name=PanHead
+  .rz = $pan
+  .translate = ((550, -300, 653 + $lift + 973))
+  part name=Azimuth color="#313943"
+    .translate = ((0, 0, 0))
+    cylinder radius=108 height=68
+  endpart
+  part name=Cradle color="#A4AFB8"
+    .translate = ((-86, -225, 68))
+    box length=172 width=450 height=51
+  endpart
+  part name=Housing color="#E9E9DF"
+    .translate = ((-117, -274, 119))
+    box length=234 width=548 height=184
+  endpart
+  part name=Face color="#313943"
+    .translate = ((117, -266, 128))
+    box length=14 width=532 height=166
+  endpart
+  part name=Visor color="#A4AFB8"
+    .translate = ((-120, -283, 303))
+    box length=315 width=566 height=16
+  endpart
+  assembly name=RightEye
+    .translate = ((131, -173, 211))
+    part name=LensTube color="#18232F"
+      .ry = 90
+      .translate = ((0, 0, 0))
+      cylinder radius=75 height=61
+    endpart
+    part name=FocusRing color="#CB882D"
+      .ry = 90
+      .translate = ((61, 0, 0))
+      cylinder radius=71 height=12
+    endpart
+    part name=FrontStop color="#313943"
+      .ry = 90
+      .translate = ((73, 0, 0))
+      cylinder radius=64 height=9
+    endpart
+    part name=Coating color="#195484"
+      .ry = 90
+      .translate = ((82, 0, 0))
+      cylinder radius=51 height=4
+    endpart
+  endassembly
+  assembly name=LeftEye
+    .translate = ((131, 173, 211))
+    part name=LensTube color="#18232F"
+      .ry = 90
+      .translate = ((0, 0, 0))
+      cylinder radius=75 height=61
+    endpart
+    part name=FocusRing color="#CB882D"
+      .ry = 90
+      .translate = ((61, 0, 0))
+      cylinder radius=71 height=12
+    endpart
+    part name=FrontStop color="#313943"
+      .ry = 90
+      .translate = ((73, 0, 0))
+      cylinder radius=64 height=9
+    endpart
+    part name=Coating color="#195484"
+      .ry = 90
+      .translate = ((82, 0, 0))
+      cylinder radius=51 height=4
+    endpart
+  endassembly
+  part name=Rangefinder color="#A4AFB8"
+    .translate = ((131, -66, 158))
+    box length=36 width=132 height=106
+  endpart
+  part name=Emitter color="#18232F"
+    .ry = 90
+    .translate = ((167, 0, 211))
+    cylinder radius=37 height=20
+  endpart
+  part name=Window color="#C54B24"
+    .ry = 90
+    .translate = ((187, 0, 211))
+    cylinder radius=26 height=3
+  endpart
+  part name=TopSensor color="#E9E9DF"
+    .translate = ((-81, -69, 319))
+    box length=162 width=138 height=83
+  endpart
+  part name=Aperture color="#18232F"
+    .ry = 90
+    .translate = ((81, 0, 360))
+    cylinder radius=31 height=32
+  endpart
+endassembly
+assembly name=StarboardFittings
+  .translate = ((0, 0, 0))
+  part name=RockerConduit color="#313943"
+    .ry = 8.772
+    .translate = ((160.78, -800, 673.094))
+    box length=504.906 width=10 height=16
+  endpart
+  part name=BrakeLine color="#313943"
+    .ry = 34.9101
+    .translate = ((675.422, -800, 589.44))
+    box length=286.568 width=10 height=16
+  endpart
+  part name=BogieConduit color="#313943"
+    .ry = 29.4606
+    .translate = ((-414.443, -795.5, 473.905))
+    box length=424.948 width=11 height=14
+  endpart
+  assembly name=TrunnionFasteners qty=6
+    .ry = @(($index - 1) * 60)
+    .translate = ((100, -841, 690))
+    part name=Socket color="#313943"
+      .rx = 90
+      .translate = ((52, 12, 0))
+      cylinder radius=6 height=7
+    endpart
+  endassembly
+  assembly name=BogieFasteners qty=6
+    .ry = @(($index - 1) * 60)
+    .translate = ((-465, -841, 510))
+    part name=Socket color="#313943"
+      .rx = 90
+      .translate = ((52, 12, 0))
+      cylinder radius=6 height=7
+    endpart
+  endassembly
+  part name=Latch qty=4 color="#313943"
+    .translate = ((-419 + ($index - 1) * 322, -578, 814))
+    box length=62 width=10 height=22
+  endpart
+  part name=HeatTape qty=5 color="#F0BB54"
+    .translate = ((-768 + ($index - 1) * 56, -567, 628))
+    box length=9 width=5 height=224
+  endpart
+  part name=DeckEdge qty=5 color="#313943"
+    .translate = ((-790 + ($index - 1) * 353, -603, 934))
+    box length=168 width=3 height=31
+  endpart
+endassembly
+assembly name=PortFittings
+  .translate = ((0, 0, 0))
+  part name=RockerConduit color="#313943"
+    .ry = 8.772
+    .translate = ((160.78, 790, 673.094))
+    box length=504.906 width=10 height=16
+  endpart
+  part name=BrakeLine color="#313943"
+    .ry = 34.9101
+    .translate = ((675.422, 790, 589.44))
+    box length=286.568 width=10 height=16
+  endpart
+  part name=BogieConduit color="#313943"
+    .ry = 29.4606
+    .translate = ((-414.443, 784.5, 473.905))
+    box length=424.948 width=11 height=14
+  endpart
+  assembly name=TrunnionFasteners qty=6
+    .ry = @(($index - 1) * 60)
+    .translate = ((100, 841, 690))
+    part name=Socket color="#313943"
+      .rx = -90
+      .translate = ((52, -12, 0))
+      cylinder radius=6 height=7
+    endpart
+  endassembly
+  assembly name=BogieFasteners qty=6
+    .ry = @(($index - 1) * 60)
+    .translate = ((-465, 841, 510))
+    part name=Socket color="#313943"
+      .rx = -90
+      .translate = ((52, -12, 0))
+      cylinder radius=6 height=7
+    endpart
+  endassembly
+  part name=Latch qty=4 color="#313943"
+    .translate = ((-419 + ($index - 1) * 322, 568, 814))
+    box length=62 width=10 height=22
+  endpart
+  part name=HeatTape qty=5 color="#F0BB54"
+    .translate = ((-768 + ($index - 1) * 56, 562, 628))
+    box length=9 width=5 height=224
+  endpart
+  part name=DeckEdge qty=5 color="#313943"
+    .translate = ((-790 + ($index - 1) * 353, 600, 934))
+    box length=168 width=3 height=31
+  endpart
+endassembly
+assembly name=MastDetails
+  .translate = ((550, -300, 973))
+  part name=Gland color="#647484"
+    .translate = ((0, 0, 194))
+    cylinder radius=90 height=25
+  endpart
+  part name=Clamp color="#647484"
+    .translate = ((0, 0, 480))
+    cylinder radius=90 height=25
+  endpart
+  part name=Raceway color="#313943"
+    .translate = ((-21, -98, 172))
+    box length=42 width=19 height=392
+  endpart
+  part name=Cable color="#CB882D"
+    .translate = ((-8, -103, 180))
+    box length=16 width=5 height=376
+  endpart
+  assembly name=BaseBolts qty=4
+    .rz = @(360 * ($index - 1) / 4)
+    .translate = ((0, 0, 0))
+    part name=Stud color="#313943"
+      .translate = ((116, 116, 50))
+      cylinder radius=13 height=11
+    endpart
+  endassembly
+endassembly
+assembly name=Calibration
+  .translate = ((18, -43, 973))
+  part name=Foot color="#18232F"
+    .translate = ((0, 100, 0))
+    cylinder radius=82 height=42
+  endpart
+  part name=Tile color="#E9E9DF"
+    .translate = ((0, 100, 42))
+    cylinder radius=76 height=8
+  endpart
+  part name=ShadowPin color="#647484"
+    .translate = ((0, 100, 50))
+    cylinder radius=9 height=76
+  endpart
+  part name=Patch0 color="#C54B24"
+    .translate = ((46, 100, 50))
+    cylinder radius=18 height=4
+  endpart
+  part name=Patch1 color="#CB882D"
+    .translate = ((0, 146, 50))
+    cylinder radius=18 height=4
+  endpart
+  part name=Patch2 color="#195484"
+    .translate = ((-46, 100, 50))
+    cylinder radius=18 height=4
+  endpart
+  part name=Patch3 color="#313943"
+    .translate = ((0, 54, 50))
+    cylinder radius=18 height=4
+  endpart
+endassembly
+assembly name=Radio
+  .translate = ((-473, 247, 973))
+  part name=Base color="#647484"
+    .translate = ((0, 0, 0))
+    cylinder radius=138 height=39
+  endpart
+  part name=AzDrive color="#E9E9DF"
+    .translate = ((0, 0, 39))
+    cylinder radius=80 height=210
+  endpart
+  part name=Tilt color="#313943"
+    .rx = 90
+    .translate = ((0, 110, 249))
+    cylinder radius=80 height=220
+  endpart
+  assembly name=DirectionalArray
+    .ry = 36
+    .translate = ((0, 0, 249))
+    part name=Neck color="#CB882D"
+      .translate = ((0, 0, 63))
+      cylinder radius=55 height=78
+    endpart
+    part name=Panel color="#E9E9DF"
+      .translate = ((0, 0, 141))
+      cylinder radius=284 height=42
+    endpart
+    part name=Radome color="#CB882D"
+      .translate = ((0, 0, 183))
+      cylinder radius=266 height=12
+    endpart
+    part name=Trim color="#E9E9DF"
+      .translate = ((0, 0, 195))
+      sketch name=Outer
+        circle mode=cr c=(0,0) r=261
+      endsketch
+      extrude profile=#Outer distance=6 mode=add
+      sketch name=Bore
+        circle mode=cr c=(0,0) r=250
+      endsketch
+      extrude profile=#Bore distance=6 mode=cut
+    endpart
+    part name=Button color="#A4AFB8"
+      .translate = ((0, 0, 195))
+      cylinder radius=39 height=10
+    endpart
+  endassembly
+endassembly
+assembly name=DeckInstruments
+  .translate = ((0, 0, 973))
+  part name=Lab color="#A4AFB8"
+    .translate = ((-230, -488, 0))
+    box length=442 width=423 height=117
+  endpart
+  part name=Lid color="#E9E9DF"
+    .translate = ((-240, -498, 117))
+    box length=462 width=443 height=20
+  endpart
+  part name=Louver qty=11 color="#647484"
+    .translate = ((-202 + ($index - 1) * 37, -440, 137))
+    box length=19 width=354 height=17
+  endpart
+  part name=Relay color="#CB882D"
+    .translate = ((-803, -490, 0))
+    box length=290 width=260 height=107
+  endpart
+  part name=AerialBase color="#313943"
+    .translate = ((-670, -360, 107))
+    cylinder radius=80 height=87
+  endpart
+  part name=Aerial color="#E9E9DF"
+    .translate = ((-670, -360, 194))
+    cylinder radius=26 height=380
+  endpart
+  part name=Tip color="#C54B24"
+    .translate = ((-670, -360, 574))
+    cylinder radius=27 height=26
+  endpart
+  part name=SampleRack color="#647484"
+    .translate = ((126, 118, 0))
+    box length=635 width=346 height=64
+  endpart
+  assembly name=SampleSlot qty=6
+    .translate = ((193 + ($index - 1) * 100, 198, 64))
+    part name=Well color="#18232F"
+      .translate = ((0, 0, 0))
+      cylinder radius=42 height=34
+    endpart
+    part name=Seal color="#CB882D"
+      .translate = ((0, 0, 34))
+      cylinder radius=32 height=12
+    endpart
+    part name=RearWell color="#18232F"
+      .translate = ((0, 152, 0))
+      cylinder radius=42 height=34
+    endpart
+    part name=RearSeal color="#A4AFB8"
+      .translate = ((0, 152, 34))
+      cylinder radius=32 height=12
+    endpart
+  endassembly
+endassembly
+assembly name=Manipulator
+  .translate = ((0, 0, 0))
+  part name=Anchor color="#313943"
+    .translate = ((846, -298, 612))
+    box length=150 width=220 height=178
+  endpart
+  part name=Shoulder color="#E9E9DF"
+    .ry = 90
+    .translate = ((995, -188, 700))
+    cylinder radius=93 height=237
+  endpart
+  part name=ShoulderPlate color="#CB882D"
+    .ry = 90
+    .translate = ((1232, -188, 700))
+    cylinder radius=72 height=18
+  endpart
+  part name=Boom color="#E9E9DF"
+    .translate = ((1025, -188, 651))
+    box length=85 width=632 height=98
+  endpart
+  part name=Harness color="#313943"
+    .translate = ((1110, -100, 682))
+    box length=13 width=485 height=36
+  endpart
+  part name=Elbow color="#647484"
+    .ry = 90
+    .translate = ((996, 444, 700))
+    cylinder radius=93 height=257
+  endpart
+  part name=ElbowCover color="#E9E9DF"
+    .ry = 90
+    .translate = ((1253, 444, 700))
+    cylinder radius=74 height=20
+  endpart
+  part name=Encoder color="#CB882D"
+    .ry = 90
+    .translate = ((1273, 444, 700))
+    cylinder radius=39 height=15
+  endpart
+  part name=Forearm color="#A4AFB8"
+    .translate = ((1135, 14, 657))
+    box length=78 width=430 height=86
+  endpart
+  part name=Wrist color="#313943"
+    .ry = 90
+    .translate = ((1119, 14, 700))
+    cylinder radius=69 height=186
+  endpart
+  part name=Turret color="#E9E9DF"
+    .ry = 90
+    .translate = ((1305, 14, 700))
+    cylinder radius=132 height=151
+  endpart
+  part name=ToolPlate color="#647484"
+    .ry = 90
+    .translate = ((1456, 14, 700))
+    cylinder radius=118 height=15
+  endpart
+  part name=Drill color="#CB882D"
+    .ry = 90
+    .translate = ((1471, 14, 700))
+    cylinder radius=44 height=89
+  endpart
+  part name=Bit color="#313943"
+    .ry = 90
+    .translate = ((1560, 14, 700))
+    cylinder radius=17 height=89
+  endpart
+  assembly name=Tools qty=4
+    .rx = @(($index - 1) * 90)
+    .translate = ((1471, 14, 700))
+    part name=Probe color="#18232F"
+      .ry = 90
+      .translate = ((0, 0, 85))
+      cylinder radius=26 height=42
+    endpart
+    part name=Sensor color="#A4AFB8"
+      .ry = 90
+      .translate = ((42, 0, 85))
+      cylinder radius=19 height=8
+    endpart
+  endassembly
+endassembly
+// @pres step name=Acquire mode=sequential
+// @pres rotate target=#Model.PanHead axis=((0,0,1)) center=(550,-300,1806) angle=74 duration=2.5
+// @pres endstep
+// @pres step name=RadioLock mode=sequential
+// @pres rotate target=#Model.Radio axis=((0,0,1)) center=(-473,247,973) angle=112 duration=2.7
+// @pres endstep
+// @pres step name=Sweep mode=sequential
+// @pres rotate target=#Model.PanHead axis=((0,0,1)) center=(550,-300,1806) angle=-136 duration=4
+// @pres endstep
+// @pres step name=ResetLink mode=sequential
+// @pres rotate target=#Model.Radio axis=((0,0,1)) center=(-473,247,973) angle=-112 duration=2.7
+// @pres endstep
+// @pres step name=Home mode=sequential
+// @pres rotate target=#Model.PanHead axis=((0,0,1)) center=(550,-300,1806) angle=62 duration=2.2
+// @pres endstep
+
+

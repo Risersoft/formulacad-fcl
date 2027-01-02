@@ -1,0 +1,18 @@
+#Env Pres
+#refer "se-30067-r001.fclasm"
+setup units=mm timeunits=s angleunits=deg easing=smooth
+step name=Acquire mode=sequential
+rotate target=#KestrelSixWheelMarsSurveyRover.PanHead axis=((0,0,1)) center=(550,-300,1806) angle=74 duration=2.5
+endstep
+step name=RadioLock mode=sequential
+rotate target=#KestrelSixWheelMarsSurveyRover.Radio axis=((0,0,1)) center=(-473,247,973) angle=112 duration=2.7
+endstep
+step name=Sweep mode=sequential
+rotate target=#KestrelSixWheelMarsSurveyRover.PanHead axis=((0,0,1)) center=(550,-300,1806) angle=-136 duration=4
+endstep
+step name=ResetLink mode=sequential
+rotate target=#KestrelSixWheelMarsSurveyRover.Radio axis=((0,0,1)) center=(-473,247,973) angle=-112 duration=2.7
+endstep
+step name=Home mode=sequential
+rotate target=#KestrelSixWheelMarsSurveyRover.PanHead axis=((0,0,1)) center=(550,-300,1806) angle=62 duration=2.2
+endstep

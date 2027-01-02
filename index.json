@@ -5803,6 +5803,39 @@
       "sortOrder": null,
       "series": "process",
       "featureOrder": null
+    },
+    "se-30067": {
+      "images": [
+        "Samples/FCL/.formulacad/se-30067-r001.fclasm/thumb.png"
+      ],
+      "presentation": "Samples/FCL/se-30067-r001.fclpres",
+      "videoPending": true,
+      "env": "Assy",
+      "name": "Kestrel Six-Wheel Mars Survey Rover",
+      "description": "Kestrel carries a stereo camera mast, a steerable antenna and a folded drill arm on a six-wheel chassis. Follow the exposed links from each side pivot to the two-wheel bogie. Adjust the mast extension, camera azimuth and tread rib count. The presentation sweeps the stereo head and turns the antenna while the chassis stays parked.",
+      "markdown": null,
+      "file": "Samples/FCL/se-30067-r001.fclasm",
+      "build": null,
+      "native": null,
+      "sourceHash": null,
+      "buildId": null,
+      "image": "Samples/FCL/.formulacad/se-30067-r001.fclasm/thumb.png",
+      "doc": null,
+      "tags": [
+        "machinery",
+        "Kestrel",
+        "Six"
+      ],
+      "features": [
+        "Adjustable parameters"
+      ],
+      "difficulty": null,
+      "relatedLibrary": null,
+      "hideInList": false,
+      "publishedAt": "2027-01-02T11:57:25.4097261+00:00",
+      "sortOrder": null,
+      "series": "machinery",
+      "featureOrder": null
     }
   }
 }
