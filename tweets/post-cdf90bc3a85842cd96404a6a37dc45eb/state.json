@@ -3,8 +3,17 @@
   "id": "post-cdf90bc3a85842cd96404a6a37dc45eb",
   "currentRevision": 2,
   "revisionHash": "de9463d2de36e2e367b8017fde48288163fd8bbaf6b807763caa2347da04264c",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 2,
+      "revisionHash": "de9463d2de36e2e367b8017fde48288163fd8bbaf6b807763caa2347da04264c",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Reviewed the revised clip. The lid stays in frame and closes before the angled tubes index together. Tube count and rotor radius match the editable model.",
+      "reviewedAt": "2027-01-02T00:40:57.5175761+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
