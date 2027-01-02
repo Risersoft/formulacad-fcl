@@ -3,8 +3,17 @@
   "id": "post-3df13ed38c124890bf025f5d0e197769",
   "currentRevision": 1,
   "revisionHash": "8de120c5293c928b7517034e236f6f113bafc475b1c2bf3ddb6040effbdd9f94",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "8de120c5293c928b7517034e236f6f113bafc475b1c2bf3ddb6040effbdd9f94",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Verified the adjustable twist, taper and root pitch against the blade source and rotating view.",
+      "reviewedAt": "2027-01-02T00:40:26.8204518+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
