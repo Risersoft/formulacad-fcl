@@ -1846,6 +1846,13 @@
         }
       ],
       "presentation": "Samples/FCL/bw-3798113c13efeab44cab4a60e49bf73a-finish-r002.fclpres",
+      "tweets": [
+        {
+          "id": "2139210483026849846",
+          "url": "https://x.com/i/web/status/2139210483026849846",
+          "publishedOn": "2027-01-02T04:01:38.7163783+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Powered Roller Conveyor Module Assembly",
       "description": "Conveyor layout with 60 mm rollers at 120 mm pitch. The requested length sets the largest whole roller pattern that fits. Compare 1200 and 800 mm targets.",
