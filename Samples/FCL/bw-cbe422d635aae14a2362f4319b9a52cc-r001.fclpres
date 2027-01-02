@@ -2,10 +2,10 @@
 #refer "bw-cbe422d635aae14a2362f4319b9a52cc-r001.fclasm"
 setup units=mm timeunits=s angleunits=deg easing=smooth
 step name=CounterweightedBoomArm_Raise mode=sequential
-rotate target=#ParametricCounterweightedRailwayCrossingBoomGateAssembly.CounterweightedBoomArm axis=((0,1,0)) center=(190,190,960) angle=-82 duration=2.0
+rotate target=#ParametricCounterweightedRailwayCrossingBoomGateAssembly.CounterweightedBoomArm axis=((0,1,0)) center=(190,190,960) angle=-34 duration=2.0
 endstep
 step name=CounterweightedBoomArm_Lower mode=sequential
-rotate target=#ParametricCounterweightedRailwayCrossingBoomGateAssembly.CounterweightedBoomArm axis=((0,1,0)) center=(190,190,960) angle=82 duration=2.0
+rotate target=#ParametricCounterweightedRailwayCrossingBoomGateAssembly.CounterweightedBoomArm axis=((0,1,0)) center=(190,190,960) angle=34 duration=2.0
 endstep
 step name=PedestalServiceDoor_Open mode=sequential
 rotate target=#ParametricCounterweightedRailwayCrossingBoomGateAssembly.PedestalServiceDoor axis=((0,0,1)) center=(30,190,400) angle=-100 duration=1.5
@@ -13,3 +13,4 @@ endstep
 step name=PedestalServiceDoor_Close mode=sequential
 rotate target=#ParametricCounterweightedRailwayCrossingBoomGateAssembly.PedestalServiceDoor axis=((0,0,1)) center=(30,190,400) angle=100 duration=1.5
 endstep
+
