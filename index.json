@@ -5621,10 +5621,11 @@
       ],
       "videos": [
         {
-          "file": "Samples/FCL/.formulacad/bw-012892f618febff3a490ac78be6a4f35-r001.fclasm/video.mp4",
-          "animationType": "automatic",
-          "publishedOn": "2027-01-01T21:19:22.5431864+00:00",
-          "duration": 6
+          "file": "Samples/FCL/.formulacad/bw-012892f618febff3a490ac78be6a4f35-r001.fclasm/video-a958f0b2dede6e9aa665cb776ec97126801528eba99bf828f646cdb014d4eaf0.mp4",
+          "presentation": "Samples/FCL/bw-012892f618febff3a490ac78be6a4f35-r001.fclpres",
+          "animationType": "presentation",
+          "publishedOn": "2027-01-02T00:29:58.3876869+00:00",
+          "duration": 8
         }
       ],
       "presentation": "Samples/FCL/bw-012892f618febff3a490ac78be6a4f35-r001.fclpres",

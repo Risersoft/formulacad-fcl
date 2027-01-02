@@ -1,18 +1,19 @@
 #Env Pres
 #refer "bw-012892f618febff3a490ac78be6a4f35-r001.fclasm"
 setup units=mm timeunits=s angleunits=deg easing=smooth
-step name=DoorReleaseButton mode=sequence
+step name=DoorReleaseButton mode=sequential
 explode target=#ParametricCompactMicrowaveOvenAssembly.ControlPanel.DoorReleaseButton direction=((0,1,0)) distance=5 duration=0.5
 explode target=#ParametricCompactMicrowaveOvenAssembly.ControlPanel.DoorReleaseButton direction=((0,-1,0)) distance=5 duration=0.5
 endstep
-step name=SwingingDoor mode=sequence
-rotate target=#ParametricCompactMicrowaveOvenAssembly.SwingingDoor axis=((0,0,1)) center=(6,0,0) angle=-105 duration=1.5
-rotate target=#ParametricCompactMicrowaveOvenAssembly.SwingingDoor axis=((0,0,1)) center=(6,0,0) angle=105 duration=1.5
+step name=SwingingDoor mode=sequential
+rotate target=#ParametricCompactMicrowaveOvenAssembly.SwingingDoor axis=((0,0,1)) center=(6,0,0) angle=-50 duration=1.5
+rotate target=#ParametricCompactMicrowaveOvenAssembly.SwingingDoor axis=((0,0,1)) center=(6,0,0) angle=50 duration=1.5
 endstep
-step name=TimerDial mode=sequence
+step name=TimerDial mode=sequential
 rotate target=#ParametricCompactMicrowaveOvenAssembly.ControlPanel.TimerDial axis=((0,1,0)) center=(395,0,175) angle=120 duration=0.75
 rotate target=#ParametricCompactMicrowaveOvenAssembly.ControlPanel.TimerDial axis=((0,1,0)) center=(395,0,175) angle=-120 duration=0.75
 endstep
-step name=GlassTurntable mode=sequence
+step name=GlassTurntable mode=sequential
 rotate target=#ParametricCompactMicrowaveOvenAssembly.GlassTurntable axis=((0,0,1)) center=(190,165,42) angle=360 duration=2.5
 endstep
+
