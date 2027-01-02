@@ -1801,6 +1801,13 @@
         }
       ],
       "presentation": "Samples/FCL/ib-b519e7965afb4ec3a268471ac2721c2d-finish.fclpres",
+      "tweets": [
+        {
+          "id": "2139162501979971955",
+          "url": "https://x.com/i/web/status/2139162501979971955",
+          "publishedOn": "2027-01-02T00:50:59.1431285+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric CNC Ball-Screw Linear Slide Assembly",
       "description": "A 250 mm stroke CNC slide with twin rails, four runner blocks and a 16 mm screw. Reviewed at 35% and full travel.",
