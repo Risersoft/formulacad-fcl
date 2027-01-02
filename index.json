@@ -1890,6 +1890,13 @@
         }
       ],
       "presentation": "Samples/FCL/ib-fdb78618799b11974bd26eb332d1d23c-finish-r002.fclpres",
+      "tweets": [
+        {
+          "id": "2139256237426712725",
+          "url": "https://x.com/i/web/status/2139256237426712725",
+          "publishedOn": "2027-01-02T07:03:27.4095611+00:00"
+        }
+      ],
       "env": "Assy",
       "name": "Parametric Cutaway Pneumatic Diaphragm Valve Actuator Assembly",
       "description": "Sectioned pneumatic valve with a 50 mm bore and 20 mm stroke. Local rebuilds at half and full travel show plug lift and spring compression.",
