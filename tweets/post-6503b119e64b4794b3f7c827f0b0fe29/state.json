@@ -3,8 +3,17 @@
   "id": "post-6503b119e64b4794b3f7c827f0b0fe29",
   "currentRevision": 1,
   "revisionHash": "9f3e8ae41f2fbd34559d557b6da9ff653e9735bfc4ab19353c6633a83345baed",
-  "status": "pendingReview",
-  "reviews": [],
+  "status": "readyForApproval",
+  "reviews": [
+    {
+      "revision": 1,
+      "revisionHash": "9f3e8ae41f2fbd34559d557b6da9ff653e9735bfc4ab19353c6633a83345baed",
+      "reviewer": "codex",
+      "decision": "accepted",
+      "comment": "Checked the 1 mm channel, ceramic spacers, platen slots and fastener positions against the source and exploded view.",
+      "reviewedAt": "2027-01-02T00:39:55.5307099+00:00"
+    }
+  ],
   "approval": null,
   "galleryApproval": null,
   "publication": {
